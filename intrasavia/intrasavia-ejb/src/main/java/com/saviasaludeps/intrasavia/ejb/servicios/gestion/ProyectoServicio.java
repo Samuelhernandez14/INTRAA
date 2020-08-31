@@ -446,11 +446,9 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                     } catch (Exception e) {
                         obj.setNombre("- " + per.getNombre());
                     }
-                    if (!listResult.contains(obj)) {
+                    if (!isSetProyecto(listResult, obj.getId())) {
                         listResult.add(obj);
-
                     }
-
                 }
             }
         } catch (NoResultException e) {
@@ -593,6 +591,10 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
         } finally {
             cerrarEntityManager();
         }
+    }
+    
+    public boolean isSetProyecto(final List<Proyecto> list, final int id){
+        return list.stream().filter(o -> o.getId()==id).findFirst().isPresent();
     }
 
 }

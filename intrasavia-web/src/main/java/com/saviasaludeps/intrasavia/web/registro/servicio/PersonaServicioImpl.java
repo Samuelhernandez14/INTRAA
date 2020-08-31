@@ -7,7 +7,9 @@ package com.saviasaludeps.intrasavia.web.registro.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.Rol;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
+import com.saviasaludeps.intrasavia.dominio.administracion.UsuarioRol;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
@@ -21,6 +23,7 @@ import com.saviasaludeps.intrasavia.negocio.registro.AreaRemoto;
 import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.web.registro.bean.PersonaBean;
 import com.saviasaludeps.intrasavia.web.utilidades.Correo;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -142,9 +145,8 @@ public class PersonaServicioImpl extends AccionesBO implements PersonaServicioIf
         try {
             if (bean.getObjeto().isUsuarioAsignado()
                     && (bean.getObjeto().getUsuarioNombre() == null
-                    || bean.getObjeto().getUsuarioNombre().equals("")
-                    || bean.getObjeto().getPerfil() == null)) {
-                throw new Exception("Para asignar un usuario, debe ingresar un Nombre de Usuario y seleccionar un Perfil");
+                    || bean.getObjeto().getUsuarioNombre().equals(""))) {
+                throw new Exception("Para asignar un usuario, debe ingresar un Nombre de Usuario");
             }
             //Generación de usuario
             if (bean.getObjeto().isUsuarioAsignado()) {
@@ -164,11 +166,18 @@ public class PersonaServicioImpl extends AccionesBO implements PersonaServicioIf
                 usu.setActivo(true);
                 usu.setFechaInicio(new Date());
                 bean.auditoriaGuardar(usu);
+                //Leer Roles
+                List<UsuarioRol> usuarioRoles = new ArrayList<>();
+                for (Integer rolSel : bean.getSeleccionRoles()) {
+                    UsuarioRol perfil = new UsuarioRol(new Rol(rolSel));
+                    usuarioRoles.add(perfil);
+                }
+                usu.setListaRoles(usuarioRoles);
                 usu.setId(getUsuarioRemoto().insertar(usu));
                 bean.getObjeto().setUsuario(usu);
                 bean.addMensaje("Se creo un usuario de manera exitosa. "
-                    + "En los póximos minutos el usuario recibirá un correo "
-                    + "con los datos de acceso al sistema");
+                        + "En los póximos minutos el usuario recibirá un correo "
+                        + "con los datos de acceso al sistema");
                 enviarCorreoInsert(usu);
             }
             //Generador de códigos
@@ -266,7 +275,7 @@ public class PersonaServicioImpl extends AccionesBO implements PersonaServicioIf
         } catch (Exception ex) {
         }
     }
-    
+
     private void enviarCorreoInsert(Usuario usuario) {
         HttpServletRequest request = (HttpServletRequest) FacesContext.getCurrentInstance().getExternalContext().getRequest();
         String RequestURI = request.getRequestURI();
