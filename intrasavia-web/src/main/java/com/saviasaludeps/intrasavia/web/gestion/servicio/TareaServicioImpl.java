@@ -21,6 +21,7 @@ import com.saviasaludeps.intrasavia.negocio.gestion.TareaRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.web.gestion.bean.TareaBean;
+import com.saviasaludeps.intrasavia.web.utilidades.Correo;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -32,6 +33,8 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
+import javax.faces.context.FacesContext;
+import javax.servlet.http.HttpServletRequest;
 import org.apache.poi.util.IOUtils;
 
 /**
@@ -218,6 +221,9 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                     bean.auditoriaGuardar(adjuntoNuevo);
                     getTareaRemoto().insertarAdjunto(adjuntoNuevo);
                 }
+            }
+            if (bean.getObjeto().getTipo() == Tarea.RECURRENCIA_NO_RECURRENTE) {
+                enviarCorreoAsignacion(bean.getObjeto());
             }
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -565,14 +571,13 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
 
     private TareaBean validar(TareaBean bean) {
         try {
-
             //Concordancia entre Fecha Inicio y Fecha Actual 
-            SimpleDateFormat sdf = new SimpleDateFormat("yyyy/MM/dd");
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
             Date fechaActual = sdf.parse(sdf.format(new Date()));
-            if (!bean.getObjeto().getFechaInicio().after(fechaActual)) {
-                bean.addError("La fecha inicio debe ser superior a la fecha actual");
-                return bean;
-            }
+//            if (!bean.getObjeto().getFechaInicio().after(fechaActual)) {
+//                bean.addError("La fecha inicio debe ser superior a la fecha actual");
+//                return bean;
+//            }
             //Concordancia entre Fecha Inicio y Fecha Fin
             if (bean.getObjeto().getFechaFin() != null) {
                 if (bean.getObjeto().getFechaInicio().after(bean.getObjeto().getFechaFin())) {
@@ -590,7 +595,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             }
             //Regla sin asignación solo se permite al dueño del proyecto
             if (bean.getObjeto().getPersona() == null
-                    && bean.getObjeto().getProyecto().getPersona().getId() != bean.getConexion().getPersona().getId()) {
+                    && !Objects.equals(bean.getObjeto().getProyecto().getPersona().getId(), bean.getConexion().getPersona().getId())) {
                 bean.addError("Solamente el responsable del proyecto puede crear tareas sin un asignado (Las tareas sin asignados son tareas compartidas para todo el equipo)");
                 return bean;
             }
@@ -599,9 +604,9 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
         }
         return bean;
     }
-    
+
     private void registrarCambioEstado(TareaBean bean) throws Exception {
-        if(bean.getEstadoAnterior() == null){
+        if (bean.getEstadoAnterior() == null) {
             Actividad actividad = new Actividad();
             actividad.setFechaHora(new Date());
             actividad.setTarea(new Tarea(bean.getObjeto().getId()));
@@ -610,7 +615,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             actividad.setDescripcion("Primer estado: " + bean.getObjeto().getEstadoStr());
             bean.auditoriaGuardar(actividad);
             getActividadRemoto().insertar(actividad);
-        }else if (bean.getEstadoAnterior() != bean.getObjeto().getEstado()) {
+        } else if (bean.getEstadoAnterior() != bean.getObjeto().getEstado()) {
             Actividad actividad = new Actividad();
             actividad.setFechaHora(new Date());
             actividad.setTarea(new Tarea(bean.getObjeto().getId()));
@@ -619,6 +624,30 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             actividad.setDescripcion("Nuevo estado: " + bean.getObjeto().getEstadoStr());
             bean.auditoriaGuardar(actividad);
             getActividadRemoto().insertar(actividad);
+        }
+    }
+
+    private void enviarCorreoAsignacion(Tarea tarea) {
+        if (tarea.getPersona() != null && tarea.getPersona().getCorreoElectronico() != null) {
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+            HttpServletRequest request = (HttpServletRequest) FacesContext.getCurrentInstance().getExternalContext().getRequest();
+            String RequestURI = request.getRequestURI();
+            String requiestURL = String.valueOf(request.getRequestURL());
+            String ContextPath = request.getContextPath();
+            String url = requiestURL.replace(RequestURI, "") + ContextPath + "/";
+            String correo = tarea.getPersona().getCorreoElectronico();
+            String encabezado = "IntraSavia: Asignación de tarea";
+            String mensaje = "Sr(a) " + tarea.getPersona().getNombreCompleto() + "."
+                    + " Acaba de ser asignada una nueva tarea en el módulo de"
+                    + " Proyectos y Procesos de IntraSavia."
+                    + " Proyecto: '" + tarea.getAgrupador().getProyecto().getNombre() + "' "
+                    + " Agrupador: '" + tarea.getAgrupador().getNombre() + "' "
+                    + " Tarea: '" + tarea.getNombre() + "' "
+                    + " Inicio: '" + sdf.format(tarea.getFechaInicio()) + "' "
+                    + " Asignado por: '" + tarea.getUsuarioCrea() + "' "
+                    + " Para acceder al sistema lo puede hacer por la siguiente dirección '" + url + "'";
+            //Se arranca el hilo, para que comiencen su ejecución
+            new Thread(new Correo(correo, encabezado, mensaje)).start();
         }
     }
 

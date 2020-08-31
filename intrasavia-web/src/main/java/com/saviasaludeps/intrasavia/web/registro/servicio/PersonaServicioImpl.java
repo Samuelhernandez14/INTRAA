@@ -253,7 +253,7 @@ public class PersonaServicioImpl extends AccionesBO implements PersonaServicioIf
             }
             bean.setListaAreas(listaAreas);
             bean.setHashAreas(hashAreas);
-            bean.setListaPerfiles(getPerfilRemoto().consultarTodos());
+//            bean.setListaPerfiles(getPerfilRemoto().consultarTodos());
             bean.setListaRoles(getRolRemoto().consultarTodos());
             //CARGAR USUARIOS
             HashMap<Integer, Usuario> hashUsuarios = new HashMap();

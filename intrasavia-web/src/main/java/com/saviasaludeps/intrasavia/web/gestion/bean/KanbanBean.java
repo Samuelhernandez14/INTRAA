@@ -199,7 +199,7 @@ public class KanbanBean extends Url {
         dashboard.setModel(model);
         if (this.getRegistros() != null) {
             for (Tarea tarea : this.getRegistros()) {
-                if (tarea.getRecurrencia() != Tarea.RECURRENCIA_UNICA) {
+                if (tarea.getRecurrencia() != Tarea.RECURRENCIA_NO_RECURRENTE) {
                     continue;
                 }
                 Panel panel = (Panel) application.createComponent(fc, "org.primefaces.component.Panel", "org.primefaces.component.PanelRenderer");
@@ -337,7 +337,7 @@ public class KanbanBean extends Url {
     public void crear() {
         super.setAccion(ACCION_CREAR);
         getKanbanServicio().Accion(this);
-        getObjeto().setRecurrencia(Tarea.RECURRENCIA_UNICA);
+        getObjeto().setRecurrencia(Tarea.RECURRENCIA_NO_RECURRENTE);
         RequestContext.getCurrentInstance().reset("frmCrear");
         RequestContext.getCurrentInstance().update("frmCrear");
         RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");

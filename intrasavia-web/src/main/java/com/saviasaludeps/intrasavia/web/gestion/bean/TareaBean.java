@@ -312,8 +312,8 @@ public class TareaBean extends Url {
                 getObjeto().setAgrupador(getHashAgrupadores().get(Integer.parseInt(agrupadorId)));
             }
         }
-        if (recurrencia == Tarea.RECURRENCIA_UNICA) {
-            getObjeto().setRecurrencia(Tarea.RECURRENCIA_UNICA);
+        if (recurrencia == Tarea.RECURRENCIA_NO_RECURRENTE) {
+            getObjeto().setRecurrencia(Tarea.RECURRENCIA_NO_RECURRENTE);
             RequestContext.getCurrentInstance().reset("frmCrear");
             RequestContext.getCurrentInstance().update("frmCrear");
             RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");

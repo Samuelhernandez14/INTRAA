@@ -258,16 +258,15 @@ public class ProyectoBean extends Url {
 //        if (getObjeto().getProveedor() != null) {
 //            getObjeto().setProveedor(getHashProveedores().get(getObjeto().getProveedor().getId()));
 //        }
+//        if (getObjeto().getContrato() != null) {
+//            getObjeto().setContrato(getHashContratos().get(getObjeto().getContrato().getId()));
+//        }
         if (getObjeto().getArea() != null) {
             getObjeto().setArea(getHashAreas().get(getObjeto().getArea().getId()));
         }
         if (getObjeto().getPersona() != null) {
             getObjeto().setPersona(getHashPersonas().get(getObjeto().getPersona().getId()));
         }
-
-//        if (getObjeto().getContrato() != null) {
-//            getObjeto().setContrato(getHashContratos().get(getObjeto().getContrato().getId()));
-//        }
         RequestContext.getCurrentInstance().reset("frmEditar");
         RequestContext.getCurrentInstance().update("frmEditar");
         RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");

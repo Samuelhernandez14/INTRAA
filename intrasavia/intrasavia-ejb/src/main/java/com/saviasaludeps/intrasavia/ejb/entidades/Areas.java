@@ -57,7 +57,7 @@ public class Areas implements Serializable {
     private Integer id;
     @Column(name = "mae_tipo_area")
     private Integer maeTipoArea;
-    @Size(max = 32)
+    @Size(max = 128)
     @Column(name = "nombre")
     private String nombre;
     @Size(max = 1024)

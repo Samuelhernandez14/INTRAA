@@ -166,17 +166,19 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
             per.setId(id);
             obj.setId(id);
             //Actualizar roles
-            List<RolesUsuario> listaIngreso = new ArrayList();
-            for (UsuarioRol rol : obj.getListaRoles()) {
-                RolesUsuario rolEntity = new RolesUsuario();
-                rolEntity.setUsuariosId(new Usuarios(per.getId()));
-                rolEntity.setRolesId(new Roles(rol.getRol().getId()));
-                rolEntity.setUsuarioCrea(per.getUsuarioCrea());
-                rolEntity.setTerminalCrea(per.getTerminalCrea());
-                rolEntity.setFechaHoraCrea(per.getFechaHoraCrea());
-                listaIngreso.add(rolEntity);
+            if (obj.getListaRoles() != null) {
+                List<RolesUsuario> listaIngreso = new ArrayList();
+                for (UsuarioRol rol : obj.getListaRoles()) {
+                    RolesUsuario rolEntity = new RolesUsuario();
+                    rolEntity.setUsuariosId(new Usuarios(per.getId()));
+                    rolEntity.setRolesId(new Roles(rol.getRol().getId()));
+                    rolEntity.setUsuarioCrea(per.getUsuarioCrea());
+                    rolEntity.setTerminalCrea(per.getTerminalCrea());
+                    rolEntity.setFechaHoraCrea(per.getFechaHoraCrea());
+                    listaIngreso.add(rolEntity);
+                }
+                actualizarRoles(per, listaIngreso);
             }
-            actualizarRoles(per, listaIngreso);
         } catch (NoResultException e) {
             id = 0;
         } catch (Exception e) {

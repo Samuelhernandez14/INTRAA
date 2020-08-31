@@ -7,13 +7,14 @@ package com.saviasaludeps.intrasavia.web.registro.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
-import com.saviasaludeps.intrasavia.dominio.administracion.Perfil;
 import com.saviasaludeps.intrasavia.dominio.administracion.Rol;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
+import com.saviasaludeps.intrasavia.dominio.administracion.UsuarioRol;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.web.registro.servicio.PersonaServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -51,8 +52,8 @@ public class PersonaBean extends Url {
     private HashMap<Integer, Area> hashAreas;
     private List<Usuario> listaUsuarios;
     private HashMap<Integer, Usuario> hashUsuarios;
-    private List<Perfil> listaPerfiles;
     private List<Rol> listaRoles;
+    private List<Integer> seleccionRoles = new ArrayList();
 
     public PersonaBean() {
         this.objeto = new Persona();
@@ -288,20 +289,30 @@ public class PersonaBean extends Url {
         this.hashUsuarios = hashUsuarios;
     }
 
-    public List<Perfil> getListaPerfiles() {
-        return listaPerfiles;
-    }
-
-    public void setListaPerfiles(List<Perfil> listaPerfiles) {
-        this.listaPerfiles = listaPerfiles;
-    }
-
     public List<Rol> getListaRoles() {
         return listaRoles;
     }
 
     public void setListaRoles(List<Rol> listaRoles) {
         this.listaRoles = listaRoles;
+    }
+    
+//    public void setObjeto(Usuario objeto) {
+//        seleccionRoles = new ArrayList();
+//        if(objeto != null && objeto.getListaRoles() != null && objeto.getListaRoles().size() > 0){
+//            for (UsuarioRol rol : objeto.getListaRoles()) {
+//                seleccionRoles.add(rol.getRol().getId());
+//            }
+//        }
+//        this.objeto = objeto;
+//    }
+
+    public List<Integer> getSeleccionRoles() {
+        return seleccionRoles;
+    }
+
+    public void setSeleccionRoles(List<Integer> seleccionRoles) {
+        this.seleccionRoles = seleccionRoles;
     }
 
     public PersonaServicioIface getPersonaServicio() {

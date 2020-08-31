@@ -257,7 +257,7 @@
                                             <f:selectItems value="#{kanbanBean.listaPersonas}" var="persona" itemValue="#{persona.id}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
                                         </p:selectOneMenu>
                                     </f:facet>
-                                    <h:outputText value="#{actividad.persona.nombreCompleto}" title="#{actividad.persona.usuarioCrea}"/>
+                                    <h:outputText value="#{actividad.persona.nombreCompleto}" title="#{actividad.persona.nombreCompleto}"/>
                                 </p:column>
                                 <p:column headerText="Tipo" filterBy="#{actividad.tipo}">
                                     <f:facet name="filter">
@@ -710,7 +710,7 @@
                                             <f:selectItems value="#{kanbanBean.listaPersonas}" var="persona" itemValue="#{persona.id}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
                                         </p:selectOneMenu>
                                     </f:facet>
-                                    <h:outputText value="#{actividad.persona.nombreCompleto}" title="#{actividad.persona.usuarioCrea}"/>
+                                    <h:outputText value="#{actividad.persona.nombreCompleto}" title="#{actividad.persona.nombreCompleto}"/>
                                 </p:column>
                                 <p:column headerText="Tipo" filterBy="#{actividad.tipo}">
                                     <f:facet name="filter">
