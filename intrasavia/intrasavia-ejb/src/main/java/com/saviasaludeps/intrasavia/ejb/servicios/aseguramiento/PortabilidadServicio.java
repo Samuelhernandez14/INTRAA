@@ -88,6 +88,9 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
                         case "ubicacion.nombre":
                             strQuery += "AND a.ubicacionesId.nombre LIKE '%" + e.getValue() + "%' ";
                             break;
+                        case "cntPrestadorSede.nombreSede":
+                            strQuery += "AND a.cntPrestadorSedesId.nombreSede LIKE '%" + e.getValue() + "%' ";
+                        break;
                     }
                 }
             }
@@ -150,6 +153,9 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
                     case "ubicacion.nombre":
                             strQuery += "AND a.ubicacionesId.nombre LIKE '%" + e.getValue() + "%' ";
                             break;
+                    case "cntPrestadorSede.nombreSede":
+                            strQuery += "AND a.cntPrestadorSedesId.nombreSede LIKE '%" + e.getValue() + "%' ";
+                        break;
                 }
             }
         }
