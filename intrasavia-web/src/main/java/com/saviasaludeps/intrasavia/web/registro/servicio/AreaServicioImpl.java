@@ -140,18 +140,30 @@ public class AreaServicioImpl extends AccionesBO implements AreaServicioIface {
         try {
             switch (bean.getAccion()) {
                 case Url.ACCION_LISTAR:
-//                    bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.TIPO_DOCUMENTO));
-//                    bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipo(Maestro.TIPO_DOCUMENTO));
-//                    bean.setHashUbicaciones(getUbicacionRemoto().consultarMunicipios());
-//                    bean.setListaUbicaciones(getUbicacionRemoto().consultarPorTipo(Ubicacion.TIPO_MUNICIPIO));
+                    bean.setListaAreasFiltro(getAreaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId()));
                     break;
                 case Url.ACCION_VER:
+                    bean.setHashAreas(getAreaRemoto().consultarHashTodos(bean.getConexion().getEmpresa().getId()));
                     break;
                 case Url.ACCION_CREAR:
+                    bean.setListaAreas(getAreaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId()));
+                    break;
                 case Url.ACCION_EDITAR:
-                    cargarAreas(bean);
-//                    bean.setHashUbicaciones(getUbicacionRemoto().consultarMunicipios());
-//                    bean.setListaUbicaciones(getUbicacionRemoto().consultarPorTipo(Ubicacion.TIPO_MUNICIPIO));
+                    HashMap<Integer, Area> hashAreas = new HashMap();
+                    List<Area> listaAreas = getAreaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
+                    Area areaActual = null;
+                    for (Area area : listaAreas) {
+                        if (bean.getObjeto() != null && Objects.equals(area.getId(), bean.getObjeto().getId())) {
+                            areaActual = area;
+                        } else {
+                            hashAreas.put(area.getId(), area);
+                        }
+                    }
+                    if (areaActual != null) {
+                        listaAreas.remove(areaActual);
+                    }
+                    bean.setListaAreas(listaAreas);
+                    bean.setHashAreas(hashAreas);
                     break;
                 default:
                     break;
@@ -172,29 +184,10 @@ public class AreaServicioImpl extends AccionesBO implements AreaServicioIface {
             }
             bean.setListaPersonas(listaPersonas);
             bean.setHashPersonas(hashPersonas);
-
             bean.setListaMaeTiposArea(getMaestroRemoto().consultarPorTipo(Maestro.REG_TIPO_AREA));
             bean.setHashMaeTiposArea(getMaestroRemoto().consultarHashPorTipo(Maestro.REG_TIPO_AREA));
         } catch (Exception ex) {
         }
     }
-
-    private void cargarAreas(AreaBean bean) {
-        try {
-            //CARGAR AREAS
-            HashMap<Integer, Area> hashAreas = new HashMap();
-            List<Area> listaAreas = getAreaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
-            for (Area area : listaAreas) {
-                if (bean.getObjeto() != null && Objects.equals(area.getId(), bean.getObjeto().getId())) {
-                    listaAreas.remove(area);
-                } else {
-                    hashAreas.put(area.getId(), area);
-                }
-            }
-            bean.setListaAreas(listaAreas);
-            bean.setHashAreas(hashAreas);
-        } catch (Exception ex) {
-        }
-    }
-
+    
 }

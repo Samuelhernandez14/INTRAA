@@ -225,7 +225,7 @@
                         </p:panel>
 
                         <p:panel id="pAdjuntos" header="Adjuntos" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{kanbanBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron regsitros">
+                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{kanbanBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros">
                                 <p:column headerText="Nombre">
                                     <h:outputText value="#{adjunto.nombre}"/>
                                 </p:column>
@@ -249,7 +249,7 @@
                         </p:panel>
 
                         <p:panel id="pActividades" header="Actividades" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:dataTable id="tablaActividades" var="actividad" value="#{kanbanBean.listaActividades}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron regsitros">
+                            <p:dataTable id="tablaActividades" var="actividad" value="#{kanbanBean.listaActividades}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros">
                                 <p:column headerText="Nombre" filterBy="#{actividad.persona}">
                                     <f:facet name="filter">
                                         <p:selectOneMenu onchange="PF('tablaWidgetActividades').filter()" style="width: 88%;" >
@@ -447,7 +447,7 @@
                         </p:panel>
 
                         <p:panel id="pAdjuntos" header="Adjuntos" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{kanbanBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron regsitros">
+                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{kanbanBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros">
                                 <p:column headerText="Nombre">
                                     <h:outputText value="#{adjunto.nombre}"/>
                                 </p:column>
@@ -655,7 +655,7 @@
                         </p:panel>
 
                         <p:panel id="pAdjuntos" header="Adjuntos" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{kanbanBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron regsitros">
+                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{kanbanBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros">
                                 <p:column headerText="Nombre">
                                     <h:outputText value="#{adjunto.nombre}"/>
                                 </p:column>
@@ -701,7 +701,7 @@
                             <p:dataTable id="tablaActividades" var="actividad" value="#{kanbanBean.listaActividades}" 
                                          widgetVar="tablaWidgetActividades" 
                                          scrollable="true" 
-                                         emptyMessage="No se encontraron regsitros"
+                                         emptyMessage="No se encontraron registros"
                                          rowKey="#{actividad.id}" reflow="true">
                                 <p:column headerText="Nombre" filterBy="#{actividad.persona.id}">
                                     <f:facet name="filter">
