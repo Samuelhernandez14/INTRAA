@@ -7,6 +7,7 @@
                 xmlns:ui="http://java.sun.com/jsf/facelets"
                 xmlns:p="http://primefaces.org/ui">
     <ui:define name="bodyJR">
+        <h:outputScript name="js/calendar-localization.js"/>
         <center>
             <h:form id="frmActividades">
                 <p:toolbar>
@@ -15,13 +16,13 @@
                         <p:spacer width="30"/>                        
                         <p:outputLabel value="Desde"/>
 
-                        <p:calendar id="fInicial" value="#{actividadBean.paramConsulta.parametroConsulta1}" style="width: 115px;" pattern="yyyy-MM-dd HH:mm">
+                        <p:calendar locale="es" id="fInicial" value="#{actividadBean.paramConsulta.parametroConsulta1}" style="width: 115px;" pattern="yyyy-MM-dd HH:mm">
                             <p:ajax event="dateSelect" update="tablaRegistros"/>
                         </p:calendar>
                         <p:spacer width="10"/>                        
                         <p:outputLabel value="Hasta"/>
                         <p:spacer width="5"/>
-                        <p:calendar id="fFinal" value="#{actividadBean.paramConsulta.parametroConsulta2}" style="width: 115px;" pattern="yyyy-MM-dd HH:mm">
+                        <p:calendar locale="es" id="fFinal" value="#{actividadBean.paramConsulta.parametroConsulta2}" style="width: 115px;" pattern="yyyy-MM-dd HH:mm">
                             <p:ajax event="dateSelect" update="tablaRegistros"/>
                         </p:calendar>
                     </f:facet>
@@ -314,5 +315,6 @@
 
             </p:dialog>
         </center>
+
     </ui:define>
 </ui:composition>
