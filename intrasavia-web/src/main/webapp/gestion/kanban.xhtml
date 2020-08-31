@@ -8,6 +8,7 @@
                 xmlns:p="http://primefaces.org/ui">
 
     <ui:define name="bodyJR">
+        <h:outputScript name="js/calendar-localization.js"/>
         <center>
             <h:form id="frmKanban" class="form_kanban">
                 <p:remoteCommand process="@this" name="remoteActualizarKanban" actionListener="#{kanbanBean.refrescarKanban()}"/>
@@ -432,14 +433,14 @@
                                         <p:outputLabel value="Fecha Inicio" for="fechaInicio"/>
                                     </p:column>
                                     <p:column>
-                                        <p:calendar id="fechaInicio" label="Fecha Inicio" navigator="true" pattern="yyyy-MM-dd"  value="#{kanbanBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
+                                        <p:calendar locale="es" id="fechaInicio" label="Fecha Inicio" navigator="true" pattern="yyyy-MM-dd"  value="#{kanbanBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
                                         </p:calendar>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Fecha Fin" for="fechaFin"/>
                                     </p:column>
                                     <p:column>
-                                        <p:calendar id="fechaFin" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd"  value="#{kanbanBean.objeto.fechaFin}" size="7" maxlength="10">
+                                        <p:calendar locale="es" id="fechaFin" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd"  value="#{kanbanBean.objeto.fechaFin}" size="7" maxlength="10">
                                         </p:calendar>
                                     </p:column>
                                 </p:row>
@@ -639,14 +640,14 @@
                                         <p:outputLabel value="Fecha Inicio Real" for="fechaInicioReal"/>
                                     </p:column>
                                     <p:column>
-                                        <p:calendar id="fechaInicioReal" label="Fecha Inicio Real" navigator="true" pattern="yyyy-MM-dd"  value="#{kanbanBean.objeto.fechaInicioReal}" size="7" maxlength="10">
+                                        <p:calendar locale="es" id="fechaInicioReal" label="Fecha Inicio Real" navigator="true" pattern="yyyy-MM-dd"  value="#{kanbanBean.objeto.fechaInicioReal}" size="7" maxlength="10">
                                         </p:calendar>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Fecha Fin Real" for="fechaFinReal"/>
                                     </p:column>
                                     <p:column>
-                                        <p:calendar id="fechaFinReal" label="Fecha Fin Real" navigator="true" pattern="yyyy-MM-dd"  value="#{kanbanBean.objeto.fechaFinReal}" size="7" maxlength="10">
+                                        <p:calendar locale="es" id="fechaFinReal" label="Fecha Fin Real" navigator="true" pattern="yyyy-MM-dd"  value="#{kanbanBean.objeto.fechaFinReal}" size="7" maxlength="10">
                                         </p:calendar>
                                     </p:column>
                                 </p:row>
@@ -768,7 +769,7 @@
                                     <p:outputLabel rendered="#{kanbanBean.actividad.tipo == 0}" value="Fecha" for="fechaHora" />
                                 </p:column>
                                 <p:column>
-                                    <p:calendar rendered="#{kanbanBean.actividad.tipo == 0}" id="fechaHora"
+                                    <p:calendar locale="es" rendered="#{kanbanBean.actividad.tipo == 0}" id="fechaHora"
                                                 label="Fecha" navigator="true" pattern="yyyy-MM-dd"  value="#{kanbanBean.actividad.fechaHora}" size="7" maxlength="10" required="true" requiredMessage="Fecha : Este campo es obligatorio.">
                                     </p:calendar>
                                 </p:column>

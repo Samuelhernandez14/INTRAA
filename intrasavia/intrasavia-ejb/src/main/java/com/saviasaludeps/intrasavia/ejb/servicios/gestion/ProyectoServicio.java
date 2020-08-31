@@ -438,7 +438,6 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                 if (personaId != null) {
                     query.setParameter("persona_tarea_id", personaId);
                 }
-                
                 list = query.getResultList();
                 for (GpProyectos per : list) {
                     Proyecto obj = castEntidadNegocio(per);

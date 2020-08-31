@@ -8,7 +8,7 @@
                 xmlns:p="http://primefaces.org/ui">
 
     <ui:define name="bodyJR">
-
+        <h:outputScript name="js/calendar-localization.js"/>
         <center>
             <h:form id="frmTareas">
                 <p:toolbar>
@@ -489,14 +489,14 @@
                                         <p:outputLabel value="Fecha Inicio" for="fechaInicio"/>
                                     </p:column>
                                     <p:column>
-                                        <p:calendar id="fechaInicio" label="Fecha Inicio" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
+                                        <p:calendar locale="es" id="fechaInicio" label="Fecha Inicio" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
                                         </p:calendar>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Fecha Fin" for="fechaFin"/>
                                     </p:column>
                                     <p:column>
-                                        <p:calendar id="fechaFin" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaFin}" size="7" maxlength="10">
+                                        <p:calendar locale="es" id="fechaFin" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaFin}" size="7" maxlength="10">
                                         </p:calendar>
                                     </p:column>
                                 </p:row>
@@ -697,14 +697,14 @@
                                         <p:outputLabel value="Fecha Desde" for="fechaInicio"/>
                                     </p:column>
                                     <p:column>
-                                        <p:calendar id="fechaInicio" label="Fecha Desde" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
+                                        <p:calendar locale="es" id="fechaInicio" label="Fecha Desde" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
                                         </p:calendar>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Fecha Hasta" for="fechaFin"/>
                                     </p:column>
                                     <p:column>
-                                        <p:calendar id="fechaFin" label="Fecha Hasta" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaFin}" size="7" maxlength="10">
+                                        <p:calendar locale="es" id="fechaFin" label="Fecha Hasta" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaFin}" size="7" maxlength="10">
                                         </p:calendar>
                                     </p:column>
                                 </p:row>
