@@ -377,8 +377,10 @@ public class ActividadBean extends Url {
 
         CellStyle style = wb.createCellStyle();
         style.setFillBackgroundColor(IndexedColors.AQUA.getIndex());
+        /*
         String[] borrar = new String[this.registros.size()+1];
         int y = 0;
+        
         for (Row row : sheet) {
             int x = -1;
             for (Cell cell : row) {
@@ -399,6 +401,7 @@ public class ActividadBean extends Url {
             if (borrar[x]!=null)
                 removeRow(sheet,x);
         }
+        */
     }
 
     public static void removeRow(HSSFSheet sheet, int rowIndex) {
