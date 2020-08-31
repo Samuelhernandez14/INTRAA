@@ -483,10 +483,14 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             //CARGAR PROYECTOS
             HashMap<Integer, Proyecto> hashProyectos = new HashMap();
             List<Proyecto> listaProyectos;
-            if (objAreaCargo == null) {
+            if (!bean.isAccionAdicional1()) {
+                if (objAreaCargo == null) {
                 listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), null, objPersona.getId(), null);
-            } else {
+                    } else {
                 listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), objAreaCargo.getId(), objPersona.getId(), null);
+                }
+            } else {
+                listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), null, null, null);
             }
             for (Proyecto proveedor : listaProyectos) {
                 hashProyectos.put(proveedor.getId(), proveedor);

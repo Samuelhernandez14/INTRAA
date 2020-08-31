@@ -22,10 +22,6 @@ import java.util.HashMap;
 import java.util.List;
 import javax.faces.model.SelectItemGroup;
 
-/**
- *
- * @author raul-palacios
- */
 public class AgrupadorServicioImpl extends AccionesBO implements AgrupadorServicioIface {
 
     private AgrupadorRemoto getAgrupadorRemoto() throws Exception {

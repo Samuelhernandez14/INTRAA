@@ -385,6 +385,16 @@
     </managed-bean>
     
     <managed-bean>
+        <managed-bean-name>GPReporteBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.gestion.bean.GPReporteBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>gpReporteServicio</property-name>
+            <value>#{gpReporteServicio}</value>
+        </managed-property>
+    </managed-bean>
+    
+    <managed-bean>
         <managed-bean-name>gestionActividadBean</managed-bean-name>
         <managed-bean-class>com.saviasaludeps.intrasavia.web.gestion.bean.GestionActividadBean</managed-bean-class>
         <managed-bean-scope>view</managed-bean-scope>

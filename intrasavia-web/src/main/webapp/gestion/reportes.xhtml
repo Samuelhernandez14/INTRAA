@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<ui:composition template="/home.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+
+    <ui:define name="bodyJR">
+        <style type="text/css">
+            .responsivefix {overflow-y: scroll;max-height:100vh;max-width: 95%!important;margin-left: -2.5%!important;left: 5%!important;}
+            @media only screen and (max-width: 960px) { 
+                .responsivefix {height:90vh!important;}
+                .smallModal{
+                    width: 50%!important;
+                    left: 50%!important;
+                    margin-left: -25%!important;}
+            }
+
+        </style>
+
+        <div id="overlay">
+            <div class="loader">Cargando...</div>
+        </div>
+        <center>
+            <h:form id="frmImpresionAutorizacion">
+                <p:toolbar>
+
+                </p:toolbar>
+                <p:chart type="bar" model="#{gpReporteBean.modeloBarras}" style="height:300px"/>
+            </h:form>
+
+        </center>
+    </ui:define>
+</ui:composition>
+
