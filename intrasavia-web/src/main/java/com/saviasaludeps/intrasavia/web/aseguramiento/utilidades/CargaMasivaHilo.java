@@ -1840,6 +1840,8 @@ public class CargaMasivaHilo extends Thread {
             }
         } catch (NumberFormatException e) {
             return resultado;
+        } catch (Exception ex) {
+            return resultado;
         }
         return resultado;
     }
