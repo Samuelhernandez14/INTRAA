@@ -28,7 +28,7 @@ public interface ReporteCuentasMedicasRemoto {
      * @return
      * @throws Exception 
      */
-    Reporte generarReporteEPS(ParamConsulta paramConsulta) throws Exception;
+    Reporte generarReporteRespuestaDetalles(ParamConsulta paramConsulta) throws Exception;
     
     
 }
