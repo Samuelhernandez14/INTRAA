@@ -72,10 +72,8 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                     guardar(bean);
                     break;
                 case Url.ACCION_EDITAR:
-                    editar(bean);
                     break;
                 case Url.ACCION_MODIFICAR:
-                    modificar(bean);
                     break;
                 case Url.ACCION_BORRAR:
                     break;
@@ -88,6 +86,9 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                             break;
                         case Url.ACCION_MODIFICAR:
                             modificarGestion(bean);
+                            break;
+                        case Url.ACCION_ADICIONAL_1:
+                            modificar(bean);
                             break;
                     }
                     gestionar(bean);

@@ -113,7 +113,10 @@ public class KanbanBean extends Url {
                     break;
                 case Url.ACCION_LISTAR:
                     break;
+                case Url.ACCION_ADICIONAL_1:
+                    break;
                 case Url.ACCION_ADICIONAL_2:
+                    construirKanban();
                     break;
                 default:
                     break;
@@ -147,7 +150,8 @@ public class KanbanBean extends Url {
                 getObjeto().setEstado(Tarea.ESTADO_CANCELADO);
                 break;
         }
-        super.setAccion(Url.ACCION_MODIFICAR);
+        super.setAccion(ACCION_ADICIONAL_2);
+        super.setDoAccion(ACCION_ADICIONAL_1);
         getKanbanServicio().Accion(this);
         procesoFinal();
     }
