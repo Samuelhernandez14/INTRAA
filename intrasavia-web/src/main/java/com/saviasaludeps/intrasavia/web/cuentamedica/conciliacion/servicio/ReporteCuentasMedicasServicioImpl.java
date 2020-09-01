@@ -64,8 +64,8 @@ public class ReporteCuentasMedicasServicioImpl extends AccionesBO implements Rep
                     reporte = getReporteCuentasMedicasRemoto().generarReporteMotivos(bean.getParamConsulta());
                     reporte.setNombreReporte("reporteMotivos_"+postname+".txt");
                     break;
-                case Reporte.REPORTE_EPS:
-                    reporte = getReporteCuentasMedicasRemoto().generarReporteEPS(bean.getParamConsulta());
+                case Reporte.REPORTE_RESPUESTA_DETALLES:
+                    reporte = getReporteCuentasMedicasRemoto().generarReporteRespuestaDetalles(bean.getParamConsulta());
                     reporte.setNombreReporte("reporteRespuestaDetalles_"+postname+".txt");
                     break;
                 default:

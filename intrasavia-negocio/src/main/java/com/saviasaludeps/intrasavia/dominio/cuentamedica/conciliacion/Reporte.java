@@ -15,7 +15,7 @@ import java.util.Date;
 public class Reporte implements Serializable{
     
     public static final int REPORTE_MOTIVOS = 1;
-    public static final int REPORTE_EPS = 2;
+    public static final int REPORTE_RESPUESTA_DETALLES = 2;
     private Integer tipoReporte;
     private byte[] contenidoEnBytes;
     private String nombreReporte;
@@ -64,7 +64,7 @@ public class Reporte implements Serializable{
 
     public boolean isReporteEps() {
         reporteEps = false;
-        if(getTipoReporte()!= null && getTipoReporte() == REPORTE_EPS){
+        if(getTipoReporte()!= null && getTipoReporte() == REPORTE_RESPUESTA_DETALLES){
           reporteEps = true;
         }
         return reporteEps;

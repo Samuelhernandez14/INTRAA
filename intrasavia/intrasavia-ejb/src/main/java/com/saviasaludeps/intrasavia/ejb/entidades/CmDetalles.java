@@ -55,6 +55,9 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "CmDetalles.findByValorPendiente", query = "SELECT c FROM CmDetalles c WHERE c.valorPendiente = :valorPendiente")
     , @NamedQuery(name = "CmDetalles.findByValorPendienteActual", query = "SELECT c FROM CmDetalles c WHERE c.valorPendienteActual = :valorPendienteActual")
     , @NamedQuery(name = "CmDetalles.findByValorAceptadoIps", query = "SELECT c FROM CmDetalles c WHERE c.valorAceptadoIps = :valorAceptadoIps")
+    , @NamedQuery(name = "CmDetalles.findByValorPagadoEps", query = "SELECT c FROM CmDetalles c WHERE c.valorPagadoEps = :valorPagadoEps")
+    , @NamedQuery(name = "CmDetalles.findByPorcentajePagadoEps", query = "SELECT c FROM CmDetalles c WHERE c.porcentajePagadoEps = :porcentajePagadoEps")
+    , @NamedQuery(name = "CmDetalles.findByPorcentajeAceptadoIps", query = "SELECT c FROM CmDetalles c WHERE c.porcentajeAceptadoIps = :porcentajeAceptadoIps")
     , @NamedQuery(name = "CmDetalles.findByUsuarioCrea", query = "SELECT c FROM CmDetalles c WHERE c.usuarioCrea = :usuarioCrea")
     , @NamedQuery(name = "CmDetalles.findByTerminalCrea", query = "SELECT c FROM CmDetalles c WHERE c.terminalCrea = :terminalCrea")
     , @NamedQuery(name = "CmDetalles.findByFechaHoraCrea", query = "SELECT c FROM CmDetalles c WHERE c.fechaHoraCrea = :fechaHoraCrea")
@@ -136,6 +139,16 @@ public class CmDetalles implements Serializable {
     @Size(min = 1, max = 2147483647)
     @Column(name = "observacion")
     private String observacion;
+    @Column(name = "valor_pagado_eps")
+    private BigDecimal valorPagadoEps;
+    @Column(name = "porcentaje_pagado_eps")
+    private BigDecimal porcentajePagadoEps;
+    @Column(name = "porcentaje_aceptado_ips")
+    private BigDecimal porcentajeAceptadoIps;
+    @Lob
+    @Size(max = 2147483647)
+    @Column(name = "observacion_respuesta_detalles")
+    private String observacionRespuestaDetalles;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 45)
@@ -329,6 +342,38 @@ public class CmDetalles implements Serializable {
 
     public void setObservacion(String observacion) {
         this.observacion = observacion;
+    }
+
+    public BigDecimal getValorPagadoEps() {
+        return valorPagadoEps;
+    }
+
+    public void setValorPagadoEps(BigDecimal valorPagadoEps) {
+        this.valorPagadoEps = valorPagadoEps;
+    }
+
+    public BigDecimal getPorcentajePagadoEps() {
+        return porcentajePagadoEps;
+    }
+
+    public void setPorcentajePagadoEps(BigDecimal porcentajePagadoEps) {
+        this.porcentajePagadoEps = porcentajePagadoEps;
+    }
+
+    public BigDecimal getPorcentajeAceptadoIps() {
+        return porcentajeAceptadoIps;
+    }
+
+    public void setPorcentajeAceptadoIps(BigDecimal porcentajeAceptadoIps) {
+        this.porcentajeAceptadoIps = porcentajeAceptadoIps;
+    }
+
+    public String getObservacionRespuestaDetalles() {
+        return observacionRespuestaDetalles;
+    }
+
+    public void setObservacionRespuestaDetalles(String observacionRespuestaDetalles) {
+        this.observacionRespuestaDetalles = observacionRespuestaDetalles;
     }
 
     public String getUsuarioCrea() {

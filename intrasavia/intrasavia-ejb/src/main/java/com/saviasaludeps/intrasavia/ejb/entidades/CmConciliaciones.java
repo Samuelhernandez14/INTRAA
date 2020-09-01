@@ -44,6 +44,10 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "CmConciliaciones.findByPorcentajePagadoEps", query = "SELECT c FROM CmConciliaciones c WHERE c.porcentajePagadoEps = :porcentajePagadoEps")
     , @NamedQuery(name = "CmConciliaciones.findByValorAceptadoIps", query = "SELECT c FROM CmConciliaciones c WHERE c.valorAceptadoIps = :valorAceptadoIps")
     , @NamedQuery(name = "CmConciliaciones.findByPorcentajeAceptadoIps", query = "SELECT c FROM CmConciliaciones c WHERE c.porcentajeAceptadoIps = :porcentajeAceptadoIps")
+    , @NamedQuery(name = "CmConciliaciones.findByEstadoProceso", query = "SELECT c FROM CmConciliaciones c WHERE c.estadoProceso = :estadoProceso")
+    , @NamedQuery(name = "CmConciliaciones.findByCantidadFacturas", query = "SELECT c FROM CmConciliaciones c WHERE c.cantidadFacturas = :cantidadFacturas")
+    , @NamedQuery(name = "CmConciliaciones.findByCantidadFacturasRegistradas", query = "SELECT c FROM CmConciliaciones c WHERE c.cantidadFacturasRegistradas = :cantidadFacturasRegistradas")
+    , @NamedQuery(name = "CmConciliaciones.findByHoraFinalizacionRegistro", query = "SELECT c FROM CmConciliaciones c WHERE c.horaFinalizacionRegistro = :horaFinalizacionRegistro")
     , @NamedQuery(name = "CmConciliaciones.findByUsuarioCrea", query = "SELECT c FROM CmConciliaciones c WHERE c.usuarioCrea = :usuarioCrea")
     , @NamedQuery(name = "CmConciliaciones.findByTerminalCrea", query = "SELECT c FROM CmConciliaciones c WHERE c.terminalCrea = :terminalCrea")
     , @NamedQuery(name = "CmConciliaciones.findByFechaHoraCrea", query = "SELECT c FROM CmConciliaciones c WHERE c.fechaHoraCrea = :fechaHoraCrea")})
@@ -80,6 +84,15 @@ public class CmConciliaciones implements Serializable {
     @NotNull
     @Column(name = "porcentaje_aceptado_ips")
     private BigDecimal porcentajeAceptadoIps;
+    @Column(name = "estado_proceso")
+    private Integer estadoProceso;
+    @Column(name = "cantidad_facturas")
+    private Integer cantidadFacturas;
+    @Column(name = "cantidad_facturas_registradas")
+    private Integer cantidadFacturasRegistradas;
+    @Column(name = "hora_finalizacion_registro")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date horaFinalizacionRegistro;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
@@ -177,6 +190,38 @@ public class CmConciliaciones implements Serializable {
 
     public void setPorcentajeAceptadoIps(BigDecimal porcentajeAceptadoIps) {
         this.porcentajeAceptadoIps = porcentajeAceptadoIps;
+    }
+
+    public Integer getEstadoProceso() {
+        return estadoProceso;
+    }
+
+    public void setEstadoProceso(Integer estadoProceso) {
+        this.estadoProceso = estadoProceso;
+    }
+
+    public Integer getCantidadFacturas() {
+        return cantidadFacturas;
+    }
+
+    public void setCantidadFacturas(Integer cantidadFacturas) {
+        this.cantidadFacturas = cantidadFacturas;
+    }
+
+    public Integer getCantidadFacturasRegistradas() {
+        return cantidadFacturasRegistradas;
+    }
+
+    public void setCantidadFacturasRegistradas(Integer cantidadFacturasRegistradas) {
+        this.cantidadFacturasRegistradas = cantidadFacturasRegistradas;
+    }
+
+    public Date getHoraFinalizacionRegistro() {
+        return horaFinalizacionRegistro;
+    }
+
+    public void setHoraFinalizacionRegistro(Date horaFinalizacionRegistro) {
+        this.horaFinalizacionRegistro = horaFinalizacionRegistro;
     }
 
     public String getUsuarioCrea() {
