@@ -33,13 +33,17 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
     
     public final static String SEPARADOR = "|";
     public SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
-    public final static String ENCABEZADO_MOTIVOS= "Nit      | IPS | Numero Facturado | Numero Radicado | Fecha Radicacion | "
+    public final static String ENCABEZADO_MOTIVOS= "Nit      | IPS | Numero Facturado | Numero Radicado | "
             + " Valor Factura | Valor Pendiente Actual Factura | Codigo Servicio | Nombre Servicio | Valor Pendiente Actual Servicio | "
             + "Motivo Glosa | Observacion Servicio \n";
     
-    public final static String ENCABEZADO_EPS= "Nit     | IPS | Numero Facturado | Numero Radicado |"
+    public final static String ENCABEZADO_RESPUESTA_DETALLES= "Nit     | IPS | Numero Facturado | Numero Radicado |"
             + " Valor Factura | Valor Pendiente Actual Factura | Codigo Servicio | Nombre Servicio |"
-            + " Valor Aceptado EPS Servicio | Valor Aceptado IPS Servicio | Observacion Glosa Servicio \n";
+            + " Valor Aceptado EPS Servicio | Valor Aceptado IPS Servicio | Valor Pendiente Actual Servicio |"
+            + " Observacion Glosa Servicio \n";
+    
+    public final static String SEPARADOS_PUNTO = ".";
+    public final static String SEPARADOS_COMA  = ",";
     
     @Override
     public Reporte generarReporteMotivos(ParamConsulta paramConsulta) throws Exception {
@@ -51,11 +55,11 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
         try {
              
             String strQuery = "SELECT cmf.nit, cmf.ips, cmf.numero_facturado,"
-                    + " cmf.numero_radicado, cmf.fecha_radicacion , cmf.valor_factura,"
+                    + " cmf.numero_radicado, cmf.valor_factura,"
                     + " cmf.valor_pendiente_actual as valor_pendiente_factura,"
                     + " cmd.codigo_servicio, cmd.nombre_servicio, "
-                    + " cmd.valor_pendiente_actual as valor_pendiente_servicio, "
-                    + " cmd.motivo_glosa, cmd.observacion as observacion_servicio FROM intra_savia.cm_facturas cmf "
+                    + " cmd.valor_pendiente_actual as valor_pendiente_servicio, cmd.motivo_glosa"
+                    + " cmd.observacion as observacion_servicio FROM intra_savia.cm_facturas cmf "
                     + " INNER JOIN intra_savia.cm_detalles cmd ON cmd.cm_facturas_id = cmf.id "
                     + " where 1 = 1 ";
             
@@ -91,15 +95,24 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(resultSet.getString("numero_radicado"));
                     builderCadena.append(SEPARADOR);
-                    builderCadena.append(resultSet.getString("fecha_radicacion"));
+                    String valorFactura = resultSet.getString("valor_factura") == null ?
+                                          "" : resultSet.getString("valor_factura") ;
+                    valorFactura = valorFactura.replace(SEPARADOS_PUNTO, SEPARADOS_COMA);
+                    builderCadena.append(valorFactura);
                     builderCadena.append(SEPARADOR);
-                    builderCadena.append(resultSet.getString("valor_factura"));
-                    builderCadena.append(SEPARADOR);
-                    builderCadena.append(resultSet.getString("valor_pendiente_factura"));
+                    String valorPendienteFactura = resultSet.getString("valor_pendiente_factura") == null ? 
+                                                   "" : resultSet.getString("valor_pendiente_factura");
+                    valorPendienteFactura = valorPendienteFactura.replace(SEPARADOS_PUNTO, SEPARADOS_COMA);
+                    builderCadena.append(valorPendienteFactura);
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(resultSet.getString("codigo_servicio"));
                     builderCadena.append(SEPARADOR);
-                    builderCadena.append(resultSet.getString("valor_pendiente_servicio"));
+                    builderCadena.append(resultSet.getString("nombre_servicio"));
+                    builderCadena.append(SEPARADOR);
+                    String valorPendienteServicio = resultSet.getString("valor_pendiente_servicio") == null ?
+                                                    "" : resultSet.getString("valor_pendiente_servicio");
+                    valorPendienteServicio = valorPendienteServicio.replace(SEPARADOS_PUNTO, SEPARADOS_COMA);
+                    builderCadena.append(valorPendienteServicio);
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(resultSet.getString("motivo_glosa"));
                     builderCadena.append(SEPARADOR);
@@ -127,7 +140,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
     }
     
     @Override
-    public Reporte generarReporteEPS(ParamConsulta paramConsulta) throws Exception {
+    public Reporte generarReporteRespuestaDetalles(ParamConsulta paramConsulta) throws Exception {
         Reporte reporte = new Reporte();
         Connection dbConnection = null;
         PreparedStatement preparedStatement;
@@ -135,7 +148,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
         StringBuilder builderCadena = new StringBuilder();
         try {
             String strQuery = "SELECT cmf.nit, cmf.ips, cmf.numero_facturado, cmf.numero_radicado, "
-                    + " cmf.fecha_radicacion , cmf.valor_factura, cmf.valor_pendiente_actual as valor_pendiente_factura,"
+                    + " cmf.valor_factura, cmf.valor_pendiente_actual as valor_pendiente_factura,"
                     + " cmd.codigo_servicio , cmd.nombre_servicio, cmrd.valor_aceptado_ips as valor_aceptado_ips_servicio, "
                     + " cmrd.valor_pagado_eps as valor_aceptado_eps_servicio, "
                     + " cmrd.observacion as observacion_respuesta_servicio "
@@ -174,19 +187,29 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(resultSet.getString("numero_radicado"));
                     builderCadena.append(SEPARADOR);
-                    builderCadena.append(resultSet.getString("fecha_radicacion"));
+                    String valorFactura = resultSet.getString("valor_factura") == null ?
+                                          "" : resultSet.getString("valor_factura") ;
+                    valorFactura = valorFactura.replace(SEPARADOS_PUNTO, SEPARADOS_COMA);
+                    builderCadena.append(valorFactura);
                     builderCadena.append(SEPARADOR);
-                    builderCadena.append(resultSet.getString("valor_factura"));
-                    builderCadena.append(SEPARADOR);
-                    builderCadena.append(resultSet.getString("valor_pendiente_factura"));
+                    String valorPendienteFactura = resultSet.getString("valor_pendiente_factura") == null ? 
+                                                   "" : resultSet.getString("valor_pendiente_factura");
+                    valorPendienteFactura = valorPendienteFactura.replace(SEPARADOS_PUNTO, SEPARADOS_COMA);
+                    builderCadena.append(valorPendienteFactura);
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(resultSet.getString("codigo_servicio"));
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(resultSet.getString("nombre_servicio"));
                     builderCadena.append(SEPARADOR);
-                    builderCadena.append(resultSet.getString("valor_aceptado_ips_servicio"));
+                    String valorAceptadoIps = resultSet.getString("valor_aceptado_ips_servicio") == null ? 
+                                              "" : resultSet.getString("valor_aceptado_ips_servicio");
+                    valorAceptadoIps = valorAceptadoIps.replace(SEPARADOS_PUNTO, SEPARADOS_COMA);
+                    builderCadena.append(valorAceptadoIps);
                     builderCadena.append(SEPARADOR);
-                    builderCadena.append(resultSet.getString("valor_aceptado_eps_servicio"));
+                    String valorAceptadoEps = resultSet.getString("valor_aceptado_eps_servicio") == null ? 
+                                              "" : resultSet.getString("valor_aceptado_eps_servicio");
+                    valorAceptadoEps = valorAceptadoEps.replace(SEPARADOS_PUNTO, SEPARADOS_COMA);
+                    builderCadena.append(valorAceptadoEps);
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(resultSet.getString("observacion_respuesta_servicio"));
                     builderCadena.append("\n");
@@ -195,7 +218,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                 
             if(builderCadena.length()> 0){
               StringBuilder builderFinal = new StringBuilder(); 
-              builderFinal.append(ENCABEZADO_EPS);
+              builderFinal.append(ENCABEZADO_RESPUESTA_DETALLES);
               builderFinal.append(builderCadena);
               reporte.setContenidoEnBytes(builderFinal.toString().getBytes());
             }
