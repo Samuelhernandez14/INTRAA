@@ -59,12 +59,12 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
         try {
              
             String strQuery = "SELECT cmf.nit, cmf.ips, cmf.numero_facturado,"
-                    + " cmf.numero_radicado,cmf.fecha_radicacion, cmf.valor_factura,"
+                    + " cmf.numero_radicado,cmf.valor_factura,"
                     + " cmf.valor_pendiente_actual as valor_pendiente_factura,"
                     + " cmd.codigo_servicio, cmd.nombre_servicio, "
                     + " cmd.valor_pendiente_actual as valor_pendiente_servicio, cmd.motivo_glosa, "
                     + " cmd.observacion as observacion_servicio ,cmd.documento, "
-                    + " cmd.nombre_completo_afiliado FROM intra_savia.cm_facturas cmf "
+                    + " cmd.nombre_completo_afiliado, cmf.fecha_radicacion FROM intra_savia.cm_facturas cmf "
                     + " INNER JOIN intra_savia.cm_detalles cmd ON cmd.cm_facturas_id = cmf.id "
                     + " where 1 = 1 ";
             
