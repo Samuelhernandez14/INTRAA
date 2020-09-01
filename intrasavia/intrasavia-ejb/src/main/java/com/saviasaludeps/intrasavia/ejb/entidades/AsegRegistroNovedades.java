@@ -38,6 +38,7 @@ import javax.xml.bind.annotation.XmlRootElement;
     , @NamedQuery(name = "AsegRegistroNovedades.findByIdAfiliado", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.idAfiliado = :idAfiliado")
     , @NamedQuery(name = "AsegRegistroNovedades.findByFechaNovedad", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.fechaNovedad = :fechaNovedad")
     , @NamedQuery(name = "AsegRegistroNovedades.findByFechaMarcacion", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.fechaMarcacion = :fechaMarcacion")
+    , @NamedQuery(name = "AsegRegistroNovedades.findByAsegInformesIdMarcacion", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.asegInformesIdMarcacion = :asegInformesIdMarcacion")
     , @NamedQuery(name = "AsegRegistroNovedades.findByMaeEstadoNovedad", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.maeEstadoNovedad = :maeEstadoNovedad")
     , @NamedQuery(name = "AsegRegistroNovedades.findBySincronizado", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.sincronizado = :sincronizado")
     , @NamedQuery(name = "AsegRegistroNovedades.findByUsuarioCrea", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.usuarioCrea = :usuarioCrea")
@@ -74,6 +75,8 @@ public class AsegRegistroNovedades implements Serializable {
     @Column(name = "fecha_marcacion")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaMarcacion;
+    @Column(name = "aseg_informes_id_marcacion")
+    private Integer asegInformesIdMarcacion;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 8)
@@ -176,6 +179,14 @@ public class AsegRegistroNovedades implements Serializable {
 
     public void setFechaMarcacion(Date fechaMarcacion) {
         this.fechaMarcacion = fechaMarcacion;
+    }
+
+    public Integer getAsegInformesIdMarcacion() {
+        return asegInformesIdMarcacion;
+    }
+
+    public void setAsegInformesIdMarcacion(Integer asegInformesIdMarcacion) {
+        this.asegInformesIdMarcacion = asegInformesIdMarcacion;
     }
 
     public String getMaeEstadoNovedad() {

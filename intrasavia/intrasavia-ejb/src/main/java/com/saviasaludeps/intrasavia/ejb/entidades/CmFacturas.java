@@ -57,6 +57,7 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "CmFacturas.findByFechaMarcacion", query = "SELECT c FROM CmFacturas c WHERE c.fechaMarcacion = :fechaMarcacion")
     , @NamedQuery(name = "CmFacturas.findByFechaVencimiento", query = "SELECT c FROM CmFacturas c WHERE c.fechaVencimiento = :fechaVencimiento")
     , @NamedQuery(name = "CmFacturas.findByTipoAuditoria", query = "SELECT c FROM CmFacturas c WHERE c.tipoAuditoria = :tipoAuditoria")
+    , @NamedQuery(name = "CmFacturas.findByHistorialProceso", query = "SELECT c FROM CmFacturas c WHERE c.historialProceso = :historialProceso")
     , @NamedQuery(name = "CmFacturas.findByUsuarioCrea", query = "SELECT c FROM CmFacturas c WHERE c.usuarioCrea = :usuarioCrea")
     , @NamedQuery(name = "CmFacturas.findByTerminalCrea", query = "SELECT c FROM CmFacturas c WHERE c.terminalCrea = :terminalCrea")
     , @NamedQuery(name = "CmFacturas.findByFechaHoraCrea", query = "SELECT c FROM CmFacturas c WHERE c.fechaHoraCrea = :fechaHoraCrea")
@@ -147,6 +148,9 @@ public class CmFacturas implements Serializable {
     @NotNull
     @Column(name = "tipo_auditoria")
     private int tipoAuditoria;
+    @Size(max = 512)
+    @Column(name = "historial_proceso")
+    private String historialProceso;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
@@ -360,6 +364,14 @@ public class CmFacturas implements Serializable {
 
     public void setTipoAuditoria(int tipoAuditoria) {
         this.tipoAuditoria = tipoAuditoria;
+    }
+
+    public String getHistorialProceso() {
+        return historialProceso;
+    }
+
+    public void setHistorialProceso(String historialProceso) {
+        this.historialProceso = historialProceso;
     }
 
     public String getUsuarioCrea() {
