@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.ejb.servicios.cuentamedica.conciliacion;
 
 
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.Reporte;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
@@ -15,6 +16,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
+import java.util.HashMap;
 import javax.ejb.Local;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
@@ -33,13 +35,15 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
     
     public final static String SEPARADOR = "|";
     public SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
-    public final static String ENCABEZADO_MOTIVOS= "Nit      | IPS | Numero Facturado | Numero Radicado | "
-            + " Valor Factura | Valor Pendiente Actual Factura | Codigo Servicio | Nombre Servicio | Valor Pendiente Actual Servicio | "
-            + "Motivo Glosa | Observacion Servicio \n";
+    public final static String ENCABEZADO_MOTIVOS= "Nit      | IPS | Numero Facturado | Numero Radicado  |"
+            + " Valor Factura  | Valor Pendiente Actual Servicio | Motivo Glosa | Codigo Servicio | Nombre Servicio |"
+            + " Observacion Servicio | Numero Documento Usuario | Nombre Usuario | Valor Pendiente Actual Factura |"
+            + " Fecha Radicacion \n";
     
     public final static String ENCABEZADO_RESPUESTA_DETALLES= "Nit     | IPS | Numero Facturado | Numero Radicado |"
-            + " Valor Factura | Valor Pendiente Actual Factura | Codigo Servicio | Nombre Servicio |"
-            + " Valor Aceptado EPS Servicio | Valor Aceptado IPS Servicio | Valor Pendiente Actual Servicio |"
+            + " Valor Factura | Valor Facturado Servicio | Valor Pendiente Actual Servicio | Valor Pendiente Actual Factura |"
+            + " Tipo Respuesta | Codigo Servicio | Nombre Servicio |"
+            + " Valor Aceptado EPS Servicio | Valor Aceptado IPS Servicio | "
             + " Observacion Glosa Servicio \n";
     
     public final static String SEPARADOS_PUNTO = ".";
@@ -55,11 +59,12 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
         try {
              
             String strQuery = "SELECT cmf.nit, cmf.ips, cmf.numero_facturado,"
-                    + " cmf.numero_radicado, cmf.valor_factura,"
+                    + " cmf.numero_radicado,cmf.fecha_radicacion, cmf.valor_factura,"
                     + " cmf.valor_pendiente_actual as valor_pendiente_factura,"
                     + " cmd.codigo_servicio, cmd.nombre_servicio, "
-                    + " cmd.valor_pendiente_actual as valor_pendiente_servicio, cmd.motivo_glosa"
-                    + " cmd.observacion as observacion_servicio FROM intra_savia.cm_facturas cmf "
+                    + " cmd.valor_pendiente_actual as valor_pendiente_servicio, cmd.motivo_glosa, "
+                    + " cmd.observacion as observacion_servicio ,cmd.documento, "
+                    + " cmd.nombre_completo_afiliado FROM intra_savia.cm_facturas cmf "
                     + " INNER JOIN intra_savia.cm_detalles cmd ON cmd.cm_facturas_id = cmf.id "
                     + " where 1 = 1 ";
             
@@ -100,15 +105,6 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     valorFactura = valorFactura.replace(SEPARADOS_PUNTO, SEPARADOS_COMA);
                     builderCadena.append(valorFactura);
                     builderCadena.append(SEPARADOR);
-                    String valorPendienteFactura = resultSet.getString("valor_pendiente_factura") == null ? 
-                                                   "" : resultSet.getString("valor_pendiente_factura");
-                    valorPendienteFactura = valorPendienteFactura.replace(SEPARADOS_PUNTO, SEPARADOS_COMA);
-                    builderCadena.append(valorPendienteFactura);
-                    builderCadena.append(SEPARADOR);
-                    builderCadena.append(resultSet.getString("codigo_servicio"));
-                    builderCadena.append(SEPARADOR);
-                    builderCadena.append(resultSet.getString("nombre_servicio"));
-                    builderCadena.append(SEPARADOR);
                     String valorPendienteServicio = resultSet.getString("valor_pendiente_servicio") == null ?
                                                     "" : resultSet.getString("valor_pendiente_servicio");
                     valorPendienteServicio = valorPendienteServicio.replace(SEPARADOS_PUNTO, SEPARADOS_COMA);
@@ -116,7 +112,22 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(resultSet.getString("motivo_glosa"));
                     builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("codigo_servicio"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("nombre_servicio"));
+                    builderCadena.append(SEPARADOR);
                     builderCadena.append(resultSet.getString("observacion_servicio"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("documento"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("nombre_completo_afiliado"));
+                    builderCadena.append(SEPARADOR);
+                    String valorPendienteFactura = resultSet.getString("valor_pendiente_factura") == null ? 
+                                                   "" : resultSet.getString("valor_pendiente_factura");
+                    valorPendienteFactura = valorPendienteFactura.replace(SEPARADOS_PUNTO, SEPARADOS_COMA);
+                    builderCadena.append(valorPendienteFactura);
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("fecha_radicacion"));
                     builderCadena.append("\n");
                 }
             }
@@ -148,9 +159,13 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
         StringBuilder builderCadena = new StringBuilder();
         try {
             String strQuery = "SELECT cmf.nit, cmf.ips, cmf.numero_facturado, cmf.numero_radicado, "
-                    + " cmf.valor_factura, cmf.valor_pendiente_actual as valor_pendiente_factura,"
-                    + " cmd.codigo_servicio , cmd.nombre_servicio, cmrd.valor_aceptado_ips as valor_aceptado_ips_servicio, "
+                    + " cmf.valor_factura, cmd.valor_facturado as valor_facturado_servicio,  "
+                    + " cmf.valor_pendiente_actual as valor_pendiente_factura, "
+                    + " cmr.tipo_respuesta, "
+                    + " cmd.codigo_servicio , cmd.nombre_servicio, "
                     + " cmrd.valor_pagado_eps as valor_aceptado_eps_servicio, "
+                    + " cmrd.valor_aceptado_ips as valor_aceptado_ips_servicio, "
+                    + " cmd.valor_pendiente_actual as valor_pendiente_actual_servicio, "
                     + " cmrd.observacion as observacion_respuesta_servicio "
                     + " FROM intra_savia.cm_facturas cmf  INNER JOIN intra_savia.cm_glosa_respuestas cmr ON "
                     + " cmr.cm_facturas_id = cmf.id INNER JOIN intra_savia.cm_glosa_respuesta_detalles cmrd ON "
@@ -178,6 +193,18 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                 
                 preparedStatement = dbConnection.prepareStatement(strQuery);
                 resultSet = preparedStatement.executeQuery();
+                
+                HashMap<String,String> estados = new HashMap<>();
+                CmGlosaRespuesta objRest = new CmGlosaRespuesta();
+                objRest.setTipoRespuesta(CmGlosaRespuesta.TIPO_RESPUESTA_RESPUESTA);
+                CmGlosaRespuesta objCon = new CmGlosaRespuesta();
+                objCon.setTipoRespuesta(CmGlosaRespuesta.TIPO_RESPUESTA_CONCILIACION);
+                CmGlosaRespuesta objRat = new CmGlosaRespuesta();
+                objRat.setTipoRespuesta(CmGlosaRespuesta.TIPO_RESPUESTA_RATIFICACION);
+                estados.put(String.valueOf(objRest.getTipoRespuesta()) ,objRest.getTipoRespuestaStr());
+                estados.put(String.valueOf(objCon.getTipoRespuesta())  ,objCon.getTipoRespuestaStr());
+                estados.put(String.valueOf(objRat.getTipoRespuesta())  ,objRat.getTipoRespuestaStr());
+                
                 while (resultSet.next()) {
                     builderCadena.append(resultSet.getString("nit"));
                     builderCadena.append(SEPARADOR);
@@ -192,24 +219,39 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     valorFactura = valorFactura.replace(SEPARADOS_PUNTO, SEPARADOS_COMA);
                     builderCadena.append(valorFactura);
                     builderCadena.append(SEPARADOR);
+                    String valorFacturadoServicio = resultSet.getString("valor_facturado_servicio") == null ?
+                                          "" : resultSet.getString("valor_facturado_servicio") ;
+                    valorFacturadoServicio = valorFacturadoServicio.replace(SEPARADOS_PUNTO, SEPARADOS_COMA);
+                    builderCadena.append(valorFacturadoServicio);
+                    builderCadena.append(SEPARADOR);
+                    String valorPendienteActualServicio = resultSet.getString("valor_pendiente_actual_servicio") == null ? 
+                                              "" : resultSet.getString("valor_pendiente_actual_servicio");
+                    valorPendienteActualServicio = valorPendienteActualServicio.replace(SEPARADOS_PUNTO, SEPARADOS_COMA);
+                    builderCadena.append(valorPendienteActualServicio);
+                    builderCadena.append(SEPARADOR);
                     String valorPendienteFactura = resultSet.getString("valor_pendiente_factura") == null ? 
                                                    "" : resultSet.getString("valor_pendiente_factura");
                     valorPendienteFactura = valorPendienteFactura.replace(SEPARADOS_PUNTO, SEPARADOS_COMA);
                     builderCadena.append(valorPendienteFactura);
                     builderCadena.append(SEPARADOR);
+                    String tipoRespuesta = resultSet.getString("tipo_respuesta") == null ? 
+                                                   "" : resultSet.getString("tipo_respuesta");
+                    tipoRespuesta = estados.get(tipoRespuesta) != null ? estados.get(tipoRespuesta): ""; 
+                    builderCadena.append(tipoRespuesta);
+                    builderCadena.append(SEPARADOR);
                     builderCadena.append(resultSet.getString("codigo_servicio"));
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(resultSet.getString("nombre_servicio"));
-                    builderCadena.append(SEPARADOR);
-                    String valorAceptadoIps = resultSet.getString("valor_aceptado_ips_servicio") == null ? 
-                                              "" : resultSet.getString("valor_aceptado_ips_servicio");
-                    valorAceptadoIps = valorAceptadoIps.replace(SEPARADOS_PUNTO, SEPARADOS_COMA);
-                    builderCadena.append(valorAceptadoIps);
                     builderCadena.append(SEPARADOR);
                     String valorAceptadoEps = resultSet.getString("valor_aceptado_eps_servicio") == null ? 
                                               "" : resultSet.getString("valor_aceptado_eps_servicio");
                     valorAceptadoEps = valorAceptadoEps.replace(SEPARADOS_PUNTO, SEPARADOS_COMA);
                     builderCadena.append(valorAceptadoEps);
+                    builderCadena.append(SEPARADOR);
+                    String valorAceptadoIps = resultSet.getString("valor_aceptado_ips_servicio") == null ? 
+                                              "" : resultSet.getString("valor_aceptado_ips_servicio");
+                    valorAceptadoIps = valorAceptadoIps.replace(SEPARADOS_PUNTO, SEPARADOS_COMA);
+                    builderCadena.append(valorAceptadoIps);
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(resultSet.getString("observacion_respuesta_servicio"));
                     builderCadena.append("\n");
