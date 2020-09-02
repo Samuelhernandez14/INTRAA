@@ -197,6 +197,10 @@ public class KanbanBean extends Url {
             model.addColumn(column);
         }
         dashboard.setModel(model);
+        dashboard.setDisabled(true);
+        if (isAccionAdicional2())
+            dashboard.setDisabled(false);
+        
         if (this.getRegistros() != null) {
             for (Tarea tarea : this.getRegistros()) {
                 if (tarea.getRecurrencia() != Tarea.RECURRENCIA_NO_RECURRENTE) {
