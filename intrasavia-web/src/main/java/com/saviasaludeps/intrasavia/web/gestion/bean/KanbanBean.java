@@ -197,8 +197,7 @@ public class KanbanBean extends Url {
             model.addColumn(column);
         }
         dashboard.setModel(model);
-        dashboard.setDisabled(true);
-        if (isAccionAdicional2())
+        if (!isAccionAdicional2())
             dashboard.setDisabled(false);
         
         if (this.getRegistros() != null) {
