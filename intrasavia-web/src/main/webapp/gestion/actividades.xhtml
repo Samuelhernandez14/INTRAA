@@ -163,16 +163,6 @@
             <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true">
                 <h:form id="frmCrear">
                     <p:panelGrid id="panelCrear">
-
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Asignado"/>
-                            </p:column>
-                            <p:column colspan="3">
-                                <p:outputLabel value="#{actividadBean.objeto.persona.nombreCompleto}" title="#{actividadBean.objeto.persona.documento}" />
-                            </p:column>                            
-                        </p:row>
-
                         <p:row>
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Proyecto" for="proyecto"/>
