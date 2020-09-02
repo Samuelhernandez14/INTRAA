@@ -145,6 +145,9 @@ public class GpTareas implements Serializable {
     @JoinColumn(name = "personas_id", referencedColumnName = "id")
     @ManyToOne
     private Personas personasId;
+    @JoinColumn(name = "personas_id_crea", referencedColumnName = "id")
+    @ManyToOne
+    private Personas personasIdCrea;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpTareasPadreId")
     private List<GpTareaDependencias> gpTareaDependenciasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpTareasHijoId")
@@ -359,6 +362,14 @@ public class GpTareas implements Serializable {
 
     public void setPersonasId(Personas personasId) {
         this.personasId = personasId;
+    }
+
+    public Personas getPersonasIdCrea() {
+        return personasIdCrea;
+    }
+
+    public void setPersonasIdCrea(Personas personasIdCrea) {
+        this.personasIdCrea = personasIdCrea;
     }
 
     @XmlTransient

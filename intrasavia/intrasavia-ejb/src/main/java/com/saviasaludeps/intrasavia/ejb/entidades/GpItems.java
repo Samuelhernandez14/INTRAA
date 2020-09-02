@@ -37,6 +37,7 @@ import javax.xml.bind.annotation.XmlRootElement;
     , @NamedQuery(name = "GpItems.findByNombre", query = "SELECT g FROM GpItems g WHERE g.nombre = :nombre")
     , @NamedQuery(name = "GpItems.findByDescripcion", query = "SELECT g FROM GpItems g WHERE g.descripcion = :descripcion")
     , @NamedQuery(name = "GpItems.findByCompletada", query = "SELECT g FROM GpItems g WHERE g.completada = :completada")
+    , @NamedQuery(name = "GpItems.findByValor", query = "SELECT g FROM GpItems g WHERE g.valor = :valor")
     , @NamedQuery(name = "GpItems.findByUsuarioCrea", query = "SELECT g FROM GpItems g WHERE g.usuarioCrea = :usuarioCrea")
     , @NamedQuery(name = "GpItems.findByTerminalCrea", query = "SELECT g FROM GpItems g WHERE g.terminalCrea = :terminalCrea")
     , @NamedQuery(name = "GpItems.findByFechaHoraCrea", query = "SELECT g FROM GpItems g WHERE g.fechaHoraCrea = :fechaHoraCrea")
@@ -61,6 +62,10 @@ public class GpItems implements Serializable {
     private String descripcion;
     @Column(name = "completada")
     private Boolean completada;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "valor")
+    private int valor;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
@@ -96,9 +101,10 @@ public class GpItems implements Serializable {
         this.id = id;
     }
 
-    public GpItems(Integer id, String nombre, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public GpItems(Integer id, String nombre, int valor, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.nombre = nombre;
+        this.valor = valor;
         this.usuarioCrea = usuarioCrea;
         this.terminalCrea = terminalCrea;
         this.fechaHoraCrea = fechaHoraCrea;
@@ -134,6 +140,14 @@ public class GpItems implements Serializable {
 
     public void setCompletada(Boolean completada) {
         this.completada = completada;
+    }
+
+    public int getValor() {
+        return valor;
+    }
+
+    public void setValor(int valor) {
+        this.valor = valor;
     }
 
     public String getUsuarioCrea() {
