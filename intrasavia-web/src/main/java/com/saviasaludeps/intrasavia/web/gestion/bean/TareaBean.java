@@ -61,7 +61,7 @@ public class TareaBean extends Url {
     private List<Actividad> listaActividades;
     private Adjunto adjunto;
     private List<Adjunto> listaAdjuntos;
-    
+
     private Integer estadoAnterior;
 
 //    private List<SelectItem> categoriasAgrupadores;
@@ -287,7 +287,6 @@ public class TareaBean extends Url {
 
     public void listar() {
         super.setAccion(Url.ACCION_LISTAR);
-        getTareaServicio().Accion(this);
         procesoFinal();
     }
 
@@ -295,6 +294,12 @@ public class TareaBean extends Url {
         getObjeto().setId(id);
         super.setAccion(ACCION_VER);
         getTareaServicio().Accion(this);
+        if (getObjeto().getProyecto() != null) {
+            getObjeto().setProyecto(getHashProyectos().get(getObjeto().getProyecto().getId()));
+        }
+        if (getObjeto().getPersona() != null) {
+            getObjeto().setPersona(getObjeto().getPersona());
+        }
         RequestContext.getCurrentInstance().update("frmVer");
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
         procesoFinal();
@@ -365,12 +370,12 @@ public class TareaBean extends Url {
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_EDITAR);
         getTareaServicio().Accion(this);
-        /*if (getObjeto().getProyecto() != null) {
+        if (getObjeto().getProyecto() != null) {
             getObjeto().setProyecto(getHashProyectos().get(getObjeto().getProyecto().getId()));
         }
         if (getObjeto().getPersona() != null) {
             getObjeto().setPersona(getObjeto().getPersona());
-        }*/
+        }
         RequestContext.getCurrentInstance().reset("frmGestionar");
         RequestContext.getCurrentInstance().update("frmGestionar");
         RequestContext.getCurrentInstance().execute("PF('dialogoGestionar').show()");
@@ -396,14 +401,31 @@ public class TareaBean extends Url {
 
     private void procesoFinal() {
         if (!super.isError()) {
-            crearLog(getObjeto().toString());
             switch (getAccion()) {
+                case Url.ACCION_CREAR:
+                case Url.ACCION_EDITAR:
+                    break;
                 case Url.ACCION_GUARDAR:
                 case Url.ACCION_MODIFICAR:
                 case Url.ACCION_BORRAR:
+                case Url.ACCION_LISTAR:
+                    crearLog(getObjeto().toString());
                     RequestContext.getCurrentInstance().update("frmTareas");
                     break;
-                case Url.ACCION_LISTAR:
+                case Url.ACCION_ADICIONAL_1:
+                    break;
+                case Url.ACCION_ADICIONAL_2:
+                    switch (getDoAccion()) {
+                        case Url.ACCION_EDITAR:
+                            crearLog("Crear Gestion", getObjeto().toString());
+                            break;
+                        case Url.ACCION_MODIFICAR:
+                            crearLog("Guardar Gestion", getObjeto().toString());
+                            break;
+                    }
+                    break;
+                case Url.ACCION_ADICIONAL_3:
+                    crearLog("", getObjeto().toString());
                     break;
             }
         }

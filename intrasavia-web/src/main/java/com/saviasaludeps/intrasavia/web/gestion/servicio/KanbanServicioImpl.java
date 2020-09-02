@@ -540,7 +540,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             actividad.setFechaHora(new Date());
             actividad.setTarea(new Tarea(bean.getObjeto().getId()));
             actividad.setPersona(new Persona(bean.getConexion().getPersona().getId()));
-            actividad.setTipo(Actividad.TIPO_ESTADO);
+            actividad.setTipo(Actividad.TIPO_REGISTRO);
             actividad.setDescripcion("Primer estado: " + bean.getObjeto().getEstadoStr());
             bean.auditoriaGuardar(actividad);
             getActividadRemoto().insertar(actividad);

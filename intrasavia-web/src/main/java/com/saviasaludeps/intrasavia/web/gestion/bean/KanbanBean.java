@@ -329,6 +329,12 @@ public class KanbanBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getKanbanServicio().Accion(this);
+        if (getObjeto().getProyecto() != null) {
+            getObjeto().setProyecto(getHashProyectos().get(getObjeto().getProyecto().getId()));
+        }
+        if (getObjeto().getPersona() != null) {
+            getObjeto().setPersona(getObjeto().getPersona());
+        }
         RequestContext.getCurrentInstance().update("frmVer");
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
         procesoFinal();
@@ -349,9 +355,9 @@ public class KanbanBean extends Url {
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_EDITAR);
         getKanbanServicio().Accion(this);
-        /*if (getObjeto().getProyecto() != null && getHashProyectos() != null) {
+        if (getObjeto().getProyecto() != null) {
             getObjeto().setProyecto(getHashProyectos().get(getObjeto().getProyecto().getId()));
-        }*/
+        }
         if (getObjeto().getPersona() != null) {
             getObjeto().setPersona(getObjeto().getPersona());
         }

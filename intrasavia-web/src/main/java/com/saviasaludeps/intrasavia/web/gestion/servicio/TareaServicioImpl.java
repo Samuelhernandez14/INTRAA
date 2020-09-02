@@ -222,7 +222,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                     getTareaRemoto().insertarAdjunto(adjuntoNuevo);
                 }
             }
-            if (bean.getObjeto().getTipo() == Tarea.RECURRENCIA_NO_RECURRENTE) {
+            if (bean.getObjeto().getRecurrencia() == Tarea.RECURRENCIA_NO_RECURRENTE) {
                 enviarCorreoAsignacion(bean.getObjeto());
             }
         } catch (Exception e) {
@@ -615,7 +615,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             actividad.setFechaHora(new Date());
             actividad.setTarea(new Tarea(bean.getObjeto().getId()));
             actividad.setPersona(new Persona(bean.getConexion().getPersona().getId()));
-            actividad.setTipo(Actividad.TIPO_ESTADO);
+            actividad.setTipo(Actividad.TIPO_REGISTRO);
             actividad.setDescripcion("Primer estado: " + bean.getObjeto().getEstadoStr());
             bean.auditoriaGuardar(actividad);
             getActividadRemoto().insertar(actividad);
