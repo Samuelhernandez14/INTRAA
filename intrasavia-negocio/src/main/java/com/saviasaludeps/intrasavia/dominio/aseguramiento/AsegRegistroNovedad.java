@@ -20,6 +20,7 @@ public class AsegRegistroNovedad extends Auditoria {
     private String valorAnterior;
     private String valorNuevo;
     private Date fechaMarcacion;
+    private Integer asegInformesIdMarcacion;
     private String maeEstadoNovedad;
     private String observacion;
     private Integer sincronizado;
@@ -141,6 +142,20 @@ public class AsegRegistroNovedad extends Auditoria {
     @Override
     public String toString() {
         return "AsegRegistroNovedad{" + "id=" + id + ", idAfiliado=" + idAfiliado + ", fechaNovedad=" + fechaNovedad + ", valorAnterior=" + valorAnterior + ", valorNuevo=" + valorNuevo + ", fechaMarcacion=" + fechaMarcacion + ", maeEstadoNovedad=" + maeEstadoNovedad + ", observacion=" + observacion + ", sincronizado=" + sincronizado + ", radicadoNovedad=" + radicadoNovedad + ", asegMaNovedad=" + asegMaNovedad + ", asegReporteNovedad=" + asegReporteNovedad + '}';
+    }
+
+    /**
+     * @return the asegInformesIdMarcacion
+     */
+    public Integer getAsegInformesIdMarcacion() {
+        return asegInformesIdMarcacion;
+    }
+
+    /**
+     * @param asegInformesIdMarcacion the asegInformesIdMarcacion to set
+     */
+    public void setAsegInformesIdMarcacion(Integer asegInformesIdMarcacion) {
+        this.asegInformesIdMarcacion = asegInformesIdMarcacion;
     }
     
 }

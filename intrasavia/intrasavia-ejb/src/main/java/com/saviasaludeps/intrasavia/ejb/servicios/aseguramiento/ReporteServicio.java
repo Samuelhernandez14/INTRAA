@@ -239,6 +239,7 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
         obj.setRegistros(per.getRegistros());
         obj.setRuta(per.getRuta());
         obj.setArchivo(per.getArchivo());
+        obj.setObservacion(per.getObservacion());
         // auditoria
         obj.setFechaHoraCrea(per.getFechaHoraCrea());
         obj.setTerminalCrea(per.getTerminalCrea());
@@ -260,6 +261,7 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
         per.setRegistros(obj.getRegistros());
         per.setRuta(obj.getRuta());
         per.setArchivo(obj.getArchivo());
+        per.setObservacion(obj.getObservacion());
         // auditoria
         per.setFechaHoraCrea(obj.getFechaHoraCrea());
         per.setTerminalCrea(obj.getTerminalCrea());
@@ -291,7 +293,7 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
     }
 
     @Override
-    public List<VAsegMaestrosSubsidiado> consultarReporteAfiliadosNuevosMS(Date fechaInicio, Date fechaFin) throws java.lang.Exception {
+    public List<VAsegMaestrosSubsidiado> consultarReporteAfiliadosNuevosMS(int idReporte, Date fechaInicio, Date fechaFin) throws java.lang.Exception {
         List<VAsegMaestrosSubsidiado> listResult = new ArrayList();
         int i = 0;
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
@@ -348,7 +350,7 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
     }
     
     @Override
-    public List<VAsegNovedadSubsidiado> consultarReporteNovedadesAfiliadoNS(Date fechaInicio, Date fechaFin) throws java.lang.Exception {
+    public List<VAsegNovedadSubsidiado> consultarReporteNovedadesAfiliadoNS(int idReporte, Date fechaInicio, Date fechaFin) throws java.lang.Exception {
         List<VAsegNovedadSubsidiado> listResult = new ArrayList();
         int i = 0;
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
@@ -406,7 +408,7 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
     }
     
     @Override
-    public List<VAsegTraslado> consultarReporteTrasladoS1(Date fechaInicio, Date fechaFin) throws java.lang.Exception {
+    public List<VAsegTraslado> consultarReporteTrasladoS1(int idReporte, Date fechaInicio, Date fechaFin) throws java.lang.Exception {
         List<VAsegTraslado> listResult = new ArrayList();
         int i = 0;
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
