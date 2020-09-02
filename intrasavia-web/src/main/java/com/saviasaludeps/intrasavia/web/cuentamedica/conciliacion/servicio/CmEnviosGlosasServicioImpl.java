@@ -49,7 +49,7 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
     
     public static final int TIPO_ACTUALIZACION_CONCILIACION_FINAL   = 1;
     public static final int TIPO_ACTUALIZACION_CONCILIACION_PARCIAL = 2;
-    public static final int CANTIDAD_FACURAS_ACTUALIZAR = 2;
+    public static final int CANTIDAD_FACURAS_ACTUALIZAR = 50;
 
     public Conexion getConexion() {
         return conexion;
