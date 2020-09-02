@@ -670,6 +670,7 @@
                                             <f:selectItem itemLabel="Trimestral" itemValue="7" />
                                             <f:selectItem itemLabel="Semestral" itemValue="8" />
                                             <f:selectItem itemLabel="Anual" itemValue="9" />
+                                            <p:ajax update="frmCrearPlantilla"/>
                                         </p:selectOneRadio>
                                     </p:column>
                                 </p:row>
@@ -706,10 +707,10 @@
                                         </p:calendar>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Fecha Hasta" for="fechaFin"/>
+                                        <p:outputLabel rendered="#{tareaBean.objeto.recurrencia gt 1}" value="Fecha Hasta" for="fechaFin"/>
                                     </p:column>
                                     <p:column>
-                                        <p:calendar locale="es" id="fechaFin" label="Fecha Hasta" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaFin}" size="7" maxlength="10">
+                                        <p:calendar rendered="#{tareaBean.objeto.recurrencia gt 1}" locale="es" id="fechaFin" label="Fecha Hasta" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaFin}" size="7" maxlength="10">
                                         </p:calendar>
                                     </p:column>
                                 </p:row>
@@ -777,12 +778,7 @@
                                         <p:outputLabel value="Nombre" for="proyecto"/>
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu id="proyecto" label="Proyecto" value="#{tareaBean.objeto.proyecto}" converter="proyectoConverterTarea" effect="fold" editable="fase" required="true">  
-                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                            <f:selectItems value="#{tareaBean.listaProyectos}" var="proyecto" itemValue="#{proyecto}" itemLabel="#{proyecto.nombre}" itemDescription="#{proyecto.descripcion}"/>
-                                            <p:ajax listener="#{tareaBean.cargarAgrupaciones}" 
-                                                    update="proyectoAvance,proyectoAreaNombre,proyectoPersonaNombre,proyectoDescripcion,proyectoFechaInicio,proyectoFechaFin,agrupadorCreacion" />
-                                        </p:selectOneMenu>
+                                        <p:outputLabel id="proyecto" value="#{tareaBean.objeto.proyecto.nombre}" />
                                     </p:column>                                    
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Avance" />
@@ -836,10 +832,7 @@
                                         <p:outputLabel value="Carpeta"/>
                                     </p:column>
                                     <p:column colspan="3">
-                                        <p:selectOneMenu id="agrupadorCreacion" label="Agrupador" value="#{tareaBean.objeto.agrupador}" converter="agrupadorConverterTarea"  effect="fold" editable="fase" required="true" rendered="true" requiredMessage="Agrupador : Este campo es obligatorio." >  
-                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                            <f:selectItems value="#{tareaBean.listaAgrupadores}" var="agrupador" itemValue="#{agrupador}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
-                                        </p:selectOneMenu>
+                                        <p:outputLabel id="agrupador" value="#{tareaBean.objeto.agrupador.nombre}" />
                                     </p:column>                           
                                 </p:row>                                
                             </p:panelGrid>
@@ -874,10 +867,10 @@
                                 </p:row>
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Estado" for="estado"/>
+                                        <p:outputLabel value="Estado" rendered="#{tareaBean.objeto.recurrencia eq 0}" for="estado"/>
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneRadio id="estado" label="Estado" value="#{tareaBean.objeto.estado}" required="true">
+                                        <p:selectOneRadio rendered="#{tareaBean.objeto.recurrencia eq 0}" id="estado" label="Estado" value="#{tareaBean.objeto.estado}" required="true">
                                             <f:selectItem itemLabel="Por Iniciar" itemValue="0" />
                                             <f:selectItem itemLabel="En Proceso" itemValue="1" />
                                             <f:selectItem itemLabel="Suspendido" itemValue="2" />
@@ -886,42 +879,44 @@
                                         </p:selectOneRadio>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel rendered="#{tareaBean.objeto.recurrencia == 0}" value="Avance" for="avance"/>
+                                        <p:outputLabel rendered="#{tareaBean.objeto.recurrencia eq 0}" value="Avance" for="avance"/>
                                     </p:column>
                                     <p:column>
-                                        <p:inputNumber rendered="#{tareaBean.objeto.recurrencia == 0}" id="avance" label="Avance" value="#{tareaBean.objeto.avance}" minValue="0" maxValue="100" decimalPlaces="0" symbol="%" symbolPosition="s" emptyValue="sign" required="true">  
+                                        <p:inputNumber rendered="#{tareaBean.objeto.recurrencia eq 0}" id="avance" label="Avance" value="#{tareaBean.objeto.avance}" minValue="0" maxValue="100" decimalPlaces="0" symbol="%" symbolPosition="s" emptyValue="sign" required="true">  
                                         </p:inputNumber>
                                     </p:column>
                                 </p:row>
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Fecha Inicio" for="fechaInicio"/>
+                                        <p:outputLabel rendered="#{tareaBean.objeto.recurrencia eq 0}" value="Fecha Inicio" for="fechaInicio"/>
+                                        <p:outputLabel rendered="#{tareaBean.objeto.recurrencia gt 0}" value="Fecha Desde" for="fechaInicio"/>
                                     </p:column>
                                     <p:column>
                                         <p:calendar id="fechaInicio" label="Fecha Inicio" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
                                         </p:calendar>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Fecha Fin" for="fechaFin"/>
+                                        <p:outputLabel rendered="#{tareaBean.objeto.recurrencia eq 0}" value="Fecha Fin" for="fechaFin"/>
+                                        <p:outputLabel rendered="#{tareaBean.objeto.recurrencia gt 1}" value="Fecha Hasta" for="fechaInicio"/>
                                     </p:column>
                                     <p:column>
-                                        <p:calendar id="fechaFin" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaFin}" size="7" maxlength="10">
+                                        <p:calendar id="fechaFin" rendered="#{tareaBean.objeto.recurrencia gt 1}" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaFin}" size="7" maxlength="10">
                                         </p:calendar>
                                     </p:column>
                                 </p:row>
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Fecha Inicio Real" for="fechaInicioReal"/>
+                                        <p:outputLabel rendered="#{tareaBean.objeto.recurrencia eq 0}" value="Fecha Inicio Real" for="fechaInicioReal"/>
                                     </p:column>
                                     <p:column>
-                                        <p:calendar id="fechaInicioReal" label="Fecha Inicio Real" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaInicioReal}" size="7" maxlength="10">
+                                        <p:calendar id="fechaInicioReal" rendered="#{tareaBean.objeto.recurrencia eq 0}" label="Fecha Inicio Real" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaInicioReal}" size="7" maxlength="10">
                                         </p:calendar>
                                     </p:column>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Fecha Fin Real" for="fechaFinReal"/>
+                                    <p:column styleClass="ui-widget-header" >
+                                        <p:outputLabel value="Fecha Fin Real" rendered="#{tareaBean.objeto.recurrencia eq 0}" for="fechaFinReal"/>
                                     </p:column>
                                     <p:column>
-                                        <p:calendar id="fechaFinReal" label="Fecha Fin Real" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaFinReal}" size="7" maxlength="10">
+                                        <p:calendar id="fechaFinReal" rendered="#{tareaBean.objeto.recurrencia eq 0}" label="Fecha Fin Real" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaFinReal}" size="7" maxlength="10">
                                         </p:calendar>
                                     </p:column>
                                 </p:row>
@@ -964,7 +959,7 @@
                                           allowTypes="/(\.|\/)(gif|jpe?g|png|pdf|doc|docx|xls|xlsx)$/" />
                         </p:panel>
 
-                        <p:panel id="pActividades" header="Actividades" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                        <p:panel id="pActividades" rendered="#{tareaBean.objeto.recurrencia eq 0}" header="Actividades" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                             <p:dataTable id="tablaActividades" var="actividad" value="#{tareaBean.listaActividades}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros">
                                 <p:column headerText="Nombre">
                                     <h:outputText value="#{actividad.persona.nombreCompleto}" title="#{actividad.persona.nombreCompleto}"/>
@@ -1016,6 +1011,7 @@
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
+            
 
             <p:dialog header="Gestionar" widgetVar="dialogoGestionar" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
                 <p:scrollPanel mode="native" style="height:500px">
