@@ -53,6 +53,9 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
                         case "nit":
                             strQuery += " AND cmd.nit LIKE '%" + e.getValue() + "%' ";
                             break;
+                        case "estadoProceso":
+                            strQuery += " AND cmd.estadoProceso = '" + e.getValue() + "' ";
+                            break;
                     }
                 }
             }
@@ -85,12 +88,14 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
             
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
-                     switch ((String) e.getKey()) {
+                    switch ((String) e.getKey()) {
                         case "numeroRadicado":
                             strQuery += " AND cmd.numeroRadicado LIKE '%" + e.getValue() + "%' ";
                             break;
                         case "nit":
                             strQuery += " AND cmd.nit LIKE '%" + e.getValue() + "%' ";
+                        case "estadoProceso":
+                            strQuery += " AND cmd.estadoProceso = '" + e.getValue() + "' ";
                             break;
                     }
                 }
@@ -167,7 +172,47 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
     @Override
     public void actualizar(CmConciliacion obj) throws Exception {
         try {
-            obj.setId((int) getEntityManager().merge(castNegocioEntidad(obj)).getId());
+            
+             CmConciliaciones neg = castNegocioEntidad(obj);
+             //obj.setId((int) getEntityManager().merge(castNegocioEntidad(obj)).getId());
+            
+              String hql = "UPDATE CmConciliaciones SET"
+                    + " valor = :valor,"
+                    + " porcentaje  = :porcentaje,"
+                    + " valorPagadoEps = :valorPagadoEps,"
+                    + " porcentajePagadoEps  = :porcentajePagadoEps,"
+                    + " valorAceptadoIps = :valorAceptadoIps,"
+                    + " porcentajeAceptadoIps = :porcentajeAceptadoIps,"
+                    + " estadoProceso = :estadoProceso,"
+                    + " cantidadFacturas = :cantidadFacturas,"
+                    + " cantidadFacturasRegistradas = :cantidadFacturasRegistradas,"
+                    + " horaFinalizacionRegistro = : horaFinalizacionRegistro ,"
+                    + " usuarioCrea = : usuarioCrea ,"
+                    + " terminalCrea = :terminalCrea, "
+                    + " fechaHoraCrea = :fechaHoraCrea,"
+                    + " cntPrestadoresId.id = : cntPrestadoresId";
+                hql += " WHERE id = :id";
+                
+            Query query = getEntityManager().createQuery(hql);
+            query.setParameter("valor", neg.getValor());
+            query.setParameter("porcentaje", neg.getPorcentaje());
+            query.setParameter("valorPagadoEps", neg.getValorPagadoEps());
+            query.setParameter("porcentajePagadoEps", neg.getPorcentajePagadoEps());
+            query.setParameter("valorAceptadoIps", neg.getValorAceptadoIps());
+            query.setParameter("porcentajeAceptadoIps", neg.getPorcentajeAceptadoIps());
+            query.setParameter("estadoProceso", neg.getEstadoProceso());
+            query.setParameter("cantidadFacturas", neg.getCantidadFacturas());
+            query.setParameter("cantidadFacturasRegistradas", neg.getCantidadFacturasRegistradas());
+            query.setParameter("horaFinalizacionRegistro", neg.getHoraFinalizacionRegistro());
+            query.setParameter("usuarioCrea", neg.getUsuarioCrea());
+            query.setParameter("terminalCrea", neg.getTerminalCrea());
+            query.setParameter("fechaHoraCrea", neg.getFechaHoraCrea());
+            Integer idPrestador = neg.getCntPrestadoresId() != null && neg.getCntPrestadoresId().getId() != null ?
+                                  neg.getCntPrestadoresId().getId() : 0;
+            query.setParameter("cntPrestadoresId", idPrestador);
+            query.setParameter("id", obj.getId());
+            query.executeUpdate();
+            
         } catch (NoResultException e) {
 
         } catch (Exception e) {
@@ -206,6 +251,10 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
          ent.setPorcentajePagadoEps(neg.getPorcentajePagadoEps());
          ent.setPorcentajeAceptadoIps(neg.getPorcentajeAceptadoIps());
          ent.setValorAceptadoIps(neg.getValorAceptadoIps());
+         ent.setEstadoProceso(neg.getEstadoProceso());
+         ent.setCantidadFacturas(neg.getCantidadFacturas());
+         ent.setCantidadFacturasRegistradas(neg.getCantidadFacturasRegistradas());
+         ent.setHoraFinalizacionRegistro(neg.getHoraFinalizacionRegistro());
          ent.setUsuarioCrea(neg.getUsuarioCrea());
          ent.setTerminalCrea(neg.getTerminalCrea());
          ent.setFechaHoraCrea(neg.getFechaHoraCrea());
@@ -221,6 +270,10 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
          neg.setValorPagadoEps(ent.getValorPagadoEps());
          neg.setPorcentajePagadoEps(ent.getPorcentajePagadoEps());
          neg.setValorAceptadoIps(ent.getValorAceptadoIps());
+         neg.setEstadoProceso(ent.getEstadoProceso());
+         neg.setCantidadFacturas(ent.getCantidadFacturas());
+         neg.setCantidadFacturasRegistradas(ent.getCantidadFacturasRegistradas());
+         neg.setHoraFinalizacionRegistro(ent.getHoraFinalizacionRegistro());
          neg.setPorcentajeAceptadoIps(ent.getPorcentajeAceptadoIps());
          neg.setUsuarioCrea(ent.getUsuarioCrea());
          neg.setTerminalCrea(ent.getTerminalCrea());
