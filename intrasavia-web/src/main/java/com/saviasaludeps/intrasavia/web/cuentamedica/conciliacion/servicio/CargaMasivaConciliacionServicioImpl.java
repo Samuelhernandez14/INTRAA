@@ -110,6 +110,7 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
         if (super.ValidarSesion(bean)) {
             switch (bean.getAccion()) {
                 case Url.ACCION_LISTAR:
+                    listar(bean);
                     break;
                 case Url.ACCION_VER:
                     switch (bean.getDoAccion()) {
@@ -157,6 +158,15 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
             bean.setListaIps(getCmFacturaRemoto().consultarIps(bean.getParamConsulta()));
             bean.getParamConsulta().setParametroConsulta1(null);
             bean.getParamConsulta().setParametroConsulta2(null);
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+      private void listar(CargaMasivaConciliacionBean bean) {
+        try {
+            bean.getParamConsultaListaConciliaciones().setCantidadRegistros(getCmConciliacionRemoto().consultarCantidadLista(bean.getParamConsultaListaConciliaciones()));
+            bean.setRegistros(getCmConciliacionRemoto().consultarLista(bean.getParamConsultaListaConciliaciones()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -491,6 +501,11 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
                         || bean.getCmConciliacion().getObservacion().equals("") ? " "
                         : bean.getCmConciliacion().getObservacion();
                 cmConciliacion.setObservacion(observacionConciliacion);
+                
+                int totalFacturasPorProcesar = bean.getFacturasEncontradas() != null ? 
+                                    bean.getFacturasEncontradas().size() : 0 ;
+                cmConciliacion.setCantidadFacturas(totalFacturasPorProcesar);
+                cmConciliacion.setEstadoProceso(CmConciliacion.ESTADO_EN_PROCESO);
 
 
                 int idConciliacion = getCmConciliacionRemoto().insertar(cmConciliacion);
