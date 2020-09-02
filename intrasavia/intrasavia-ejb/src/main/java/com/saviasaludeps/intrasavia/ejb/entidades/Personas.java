@@ -180,12 +180,16 @@ public class Personas implements Serializable {
     private List<PcContratoSupervisiones> pcContratoSupervisionesList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
     private List<GpProyectos> gpProyectosList;
+    @OneToMany(mappedBy = "personasIdCrea")
+    private List<GpProyectos> gpProyectosList1;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
     private List<IntPersonaNovedades> intPersonaNovedadesList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
     private List<Proyectos> proyectosList;
     @OneToMany(mappedBy = "personasId")
     private List<GpTareas> gpTareasList;
+    @OneToMany(mappedBy = "personasIdCrea")
+    private List<GpTareas> gpTareasList1;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
     private List<PcContratos> pcContratosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
@@ -520,6 +524,15 @@ public class Personas implements Serializable {
     }
 
     @XmlTransient
+    public List<GpProyectos> getGpProyectosList1() {
+        return gpProyectosList1;
+    }
+
+    public void setGpProyectosList1(List<GpProyectos> gpProyectosList1) {
+        this.gpProyectosList1 = gpProyectosList1;
+    }
+
+    @XmlTransient
     public List<IntPersonaNovedades> getIntPersonaNovedadesList() {
         return intPersonaNovedadesList;
     }
@@ -544,6 +557,15 @@ public class Personas implements Serializable {
 
     public void setGpTareasList(List<GpTareas> gpTareasList) {
         this.gpTareasList = gpTareasList;
+    }
+
+    @XmlTransient
+    public List<GpTareas> getGpTareasList1() {
+        return gpTareasList1;
+    }
+
+    public void setGpTareasList1(List<GpTareas> gpTareasList1) {
+        this.gpTareasList1 = gpTareasList1;
     }
 
     @XmlTransient

@@ -174,6 +174,12 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
             } else if (paramConsulta.getOrden().contains("asegAfiliado.maeTipoDocumento")) {
                 strQuery += "a.asegAfiliadosId.maeTipoDocumentoId "
                         + (paramConsulta.isAscendente() ? "ASC" : "DESC");
+            } else if (paramConsulta.getOrden().contains("ubicacion.nombre")) {
+                strQuery += "a.ubicacionesId.nombre "
+                        + (paramConsulta.isAscendente() ? "ASC" : "DESC");
+            } else if (paramConsulta.getOrden().contains("cntPrestadorSede.nombreSede")) {
+                strQuery += "a.cntPrestadorSedesId.nombreSede "
+                        + (paramConsulta.isAscendente() ? "ASC" : "DESC");
             } else {
                 strQuery += "a." + paramConsulta.getOrden().replace("asegAfiliado.", "asegAfiliadosId.") + " "
                         + (paramConsulta.isAscendente() ? "ASC" : "DESC");

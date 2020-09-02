@@ -113,7 +113,10 @@ public class KanbanBean extends Url {
                     break;
                 case Url.ACCION_LISTAR:
                     break;
+                case Url.ACCION_ADICIONAL_1:
+                    break;
                 case Url.ACCION_ADICIONAL_2:
+                    construirKanban();
                     break;
                 default:
                     break;
@@ -147,7 +150,8 @@ public class KanbanBean extends Url {
                 getObjeto().setEstado(Tarea.ESTADO_CANCELADO);
                 break;
         }
-        super.setAccion(Url.ACCION_MODIFICAR);
+        super.setAccion(ACCION_ADICIONAL_2);
+        super.setDoAccion(ACCION_ADICIONAL_1);
         getKanbanServicio().Accion(this);
         procesoFinal();
     }
@@ -193,6 +197,9 @@ public class KanbanBean extends Url {
             model.addColumn(column);
         }
         dashboard.setModel(model);
+        if (!isAccionAdicional2())
+            dashboard.setDisabled(false);
+        
         if (this.getRegistros() != null) {
             for (Tarea tarea : this.getRegistros()) {
                 if (tarea.getRecurrencia() != Tarea.RECURRENCIA_NO_RECURRENTE) {
@@ -325,6 +332,12 @@ public class KanbanBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getKanbanServicio().Accion(this);
+        if (getObjeto().getProyecto() != null) {
+            getObjeto().setProyecto(getHashProyectos().get(getObjeto().getProyecto().getId()));
+        }
+        if (getObjeto().getPersona() != null) {
+            getObjeto().setPersona(getObjeto().getPersona());
+        }
         RequestContext.getCurrentInstance().update("frmVer");
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
         procesoFinal();
@@ -345,9 +358,9 @@ public class KanbanBean extends Url {
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_EDITAR);
         getKanbanServicio().Accion(this);
-        /*if (getObjeto().getProyecto() != null && getHashProyectos() != null) {
+        if (getObjeto().getProyecto() != null) {
             getObjeto().setProyecto(getHashProyectos().get(getObjeto().getProyecto().getId()));
-        }*/
+        }
         if (getObjeto().getPersona() != null) {
             getObjeto().setPersona(getObjeto().getPersona());
         }

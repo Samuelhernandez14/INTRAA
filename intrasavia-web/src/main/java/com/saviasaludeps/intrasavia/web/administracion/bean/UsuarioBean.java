@@ -258,6 +258,6 @@ public class UsuarioBean extends Url{
                     break;
             }
         }
-        generarMensajes();        
+        generarMensajes();
     }
 }

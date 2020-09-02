@@ -23,10 +23,8 @@ import javax.faces.bean.ViewScoped;
 import org.apache.poi.hssf.usermodel.HSSFRow;
 import org.apache.poi.hssf.usermodel.HSSFSheet;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
-import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellStyle;
 import org.apache.poi.ss.usermodel.IndexedColors;
-import org.apache.poi.ss.usermodel.Row;
 import org.primefaces.context.RequestContext;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
@@ -246,7 +244,6 @@ public class ActividadBean extends Url {
 
     public void listar() {
         super.setAccion(Url.ACCION_LISTAR);
-        getActividadServicio().Accion(this);
         procesoFinal();
     }
 
@@ -320,7 +317,7 @@ public class ActividadBean extends Url {
 
     public void cargarTareas() {
         List<Tarea> lista = new ArrayList();
-        if (getObjeto().getProyecto() != null)  {
+        if (getObjeto().getProyecto() != null) {
             for (Tarea tar : this.listaTareas) {
 //                if (Objects.equals(tar.getProyecto().getId(), getObjeto().getProyecto().getId())
 //                        && Objects.equals(tar.getPersona().getUsuario().getId(), getConexion().getUsuario().getId())) {
@@ -350,16 +347,26 @@ public class ActividadBean extends Url {
 
     private void procesoFinal() {
         if (!super.isError()) {
-            crearLog(getObjeto().toString());
             switch (getAccion()) {
+                case Url.ACCION_CREAR:
+                case Url.ACCION_EDITAR:
+                    break;
                 case Url.ACCION_GUARDAR:
                 case Url.ACCION_MODIFICAR:
                 case Url.ACCION_BORRAR:
                 case Url.ACCION_LISTAR:
+                    crearLog(getObjeto().toString());
                     RequestContext.getCurrentInstance().update("frmActividades");
                     break;
+                case Url.ACCION_ADICIONAL_1:                    
+                    break;
+                case Url.ACCION_ADICIONAL_2:
+                    crearLog("", getObjeto().toString());
+                    break;
+                case Url.ACCION_ADICIONAL_3:
+                    crearLog("", getObjeto().toString());
+                    break;
             }
-
         }
         generarMensajes();
     }
@@ -401,7 +408,7 @@ public class ActividadBean extends Url {
             if (borrar[x]!=null)
                 removeRow(sheet,x);
         }
-        */
+         */
     }
 
     public static void removeRow(HSSFSheet sheet, int rowIndex) {

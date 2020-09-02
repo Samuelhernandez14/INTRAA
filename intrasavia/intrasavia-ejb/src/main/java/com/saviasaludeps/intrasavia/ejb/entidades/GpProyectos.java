@@ -139,6 +139,9 @@ public class GpProyectos implements Serializable {
     @JoinColumn(name = "personas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Personas personasId;
+    @JoinColumn(name = "personas_id_crea", referencedColumnName = "id")
+    @ManyToOne
+    private Personas personasIdCrea;
     @JoinColumn(name = "proveedores_id", referencedColumnName = "id")
     @ManyToOne
     private Proveedores proveedoresId;
@@ -335,6 +338,14 @@ public class GpProyectos implements Serializable {
 
     public void setPersonasId(Personas personasId) {
         this.personasId = personasId;
+    }
+
+    public Personas getPersonasIdCrea() {
+        return personasIdCrea;
+    }
+
+    public void setPersonasIdCrea(Personas personasIdCrea) {
+        this.personasIdCrea = personasIdCrea;
     }
 
     public Proveedores getProveedoresId() {

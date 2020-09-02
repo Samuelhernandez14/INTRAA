@@ -3,6 +3,7 @@ package com.saviasaludeps.intrasavia.web.gestion.bean;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.dominio.gestion.GPReporteTareaEstado;
+import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
 import java.util.List;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
@@ -11,41 +12,136 @@ import org.primefaces.model.chart.AxisType;
 import org.primefaces.model.chart.BarChartModel;
 import org.primefaces.model.chart.ChartSeries;
 import com.saviasaludeps.intrasavia.web.gestion.servicio.GPReporteServicioIface;
+import java.util.ArrayList;
+import javax.annotation.PostConstruct;
+import org.primefaces.context.RequestContext;
+import org.primefaces.model.chart.CategoryAxis;
+import org.primefaces.model.chart.LineChartModel;
+import org.primefaces.model.chart.LineChartSeries;
+import org.primefaces.model.chart.MeterGaugeChartModel;
+import org.primefaces.model.chart.PieChartModel;
 
 @ManagedBean
 @ViewScoped
 public class GPReporteBean extends Url{
     
-    private GPReporteServicioIface gpReportesServicio;
+    private GPReporteServicioIface gpReporteServicio;
     private List<GPReporteTareaEstado> gpReportesPorEstado;
     private BarChartModel modeloBarras;
-
+    private MeterGaugeChartModel modeloAcelerador;
+    private LineChartModel modeloLinear;
+    private LineChartModel modeloLinear2;
+    private PieChartModel modeloTorta;
+    private Tarea objeto;
     public GPReporteBean (){
         Modulo mod = super.validarModulo(Modulo.ID_GP_REPORTES);
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
         } else {
-            
+            super.setModulo(mod);
+            super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
+            if (super.isAccionAdicional1()) {
+                super.getParamConsulta().setUsuarioId(null);
+            } else {
+                super.getParamConsulta().setUsuarioId(super.getConexion().getUsuario().getId());
+            }
         }
     }
+    
+    @PostConstruct
+    public void postConstruct() {
+        getGpReporteServicio().cargaInial(this);
+        listar();
+    } 
     
     private void crearModeloDeBarras() {
         modeloBarras = initBarModel();
  
-        modeloBarras.setTitle("Bar Chart");
+        modeloBarras.setTitle("Tareas por Estado");
         modeloBarras.setLegendPosition("ne");
  
         Axis xAxis = modeloBarras.getAxis(AxisType.X);
-        xAxis.setLabel("Gender");
+        xAxis.setLabel("Días");
  
         Axis yAxis = modeloBarras.getAxis(AxisType.Y);
+        yAxis.setLabel("Cantidad de tareas");
+        yAxis.setMin(0);
+        yAxis.setMax(30);
+    }
+    
+    private void crearModeloAcelerador() {
+        modeloAcelerador = initMeterGaugeModel();
+        modeloAcelerador.setTitle("Tareas Completadas");
+        modeloAcelerador.setGaugeLabel("tareas completadas");
+        modeloAcelerador.setGaugeLabelPosition("bottom");
+        modeloAcelerador.setShadow(true);
+    }
+    
+    private LineChartModel initModeloLinear() {
+        LineChartModel model = new LineChartModel();
+ 
+        LineChartSeries series1 = new LineChartSeries();
+        series1.setLabel("Gestión kanban");
+ 
+        series1.set(1, 2);
+        series1.set(2, 1);
+        series1.set(3, 3);
+        series1.set(4, 6);
+        series1.set(5, 8);
+ 
+        LineChartSeries series2 = new LineChartSeries();
+        series2.setLabel("Notificación factura");
+ 
+        series2.set(1, 6);
+        series2.set(2, 3);
+        series2.set(3, 2);
+        series2.set(4, 7);
+        series2.set(5, 9);
+ 
+        model.addSeries(series1);
+        model.addSeries(series2);
+ 
+        return model;
+    }
+    
+      private void crearModeloTorta() {
+        modeloTorta = new PieChartModel();
+ 
+        modeloTorta .set("Pendientes", 4);
+        modeloTorta .set("En ejecución", 2);
+        modeloTorta .set("Suspendida", 5);
+        modeloTorta .set("Finalizada", 16);
+        modeloTorta .set("Cancelada", 15);
+ 
+        modeloTorta.setTitle("Tareas por estado");
+        modeloTorta.setLegendPosition("w");
+        modeloTorta.setShadow(true);
+    }
+ 
+ 
+    
+    private void crearModeloLinear() {
+        modeloLinear = initModeloLinear();
+        modeloLinear.setTitle("Tareas por Proyecto");
+        modeloLinear.setLegendPosition("e");
+        Axis yAxis = modeloLinear.getAxis(AxisType.Y);
+        yAxis.setMin(0);
+        yAxis.setMax(10);
+ 
+        modeloLinear2 = initModeloCategoria();
+        modeloLinear2.setTitle("Tareas por proyecto");
+        modeloLinear2.setLegendPosition("e");
+        modeloLinear2.setShowPointLabels(true);
+        modeloLinear2.getAxes().put(AxisType.X, new CategoryAxis("Years"));
+        yAxis = modeloLinear2.getAxis(AxisType.Y);
         yAxis.setLabel("Births");
         yAxis.setMin(0);
         yAxis.setMax(200);
+
     }
     
-    private BarChartModel initBarModel() {
-        BarChartModel model = new BarChartModel();
+    private LineChartModel initModeloCategoria() {
+        LineChartModel model = new LineChartModel();
  
         ChartSeries boys = new ChartSeries();
         boys.setLabel("Boys");
@@ -60,7 +156,7 @@ public class GPReporteBean extends Url{
         girls.set("2004", 52);
         girls.set("2005", 60);
         girls.set("2006", 110);
-        girls.set("2007", 135);
+        girls.set("2007", 90);
         girls.set("2008", 120);
  
         model.addSeries(boys);
@@ -68,13 +164,69 @@ public class GPReporteBean extends Url{
  
         return model;
     }
-
-    public GPReporteServicioIface getGpReportesServicio() {
-        return gpReportesServicio;
+    
+    public void listar() {
+        super.setAccion(Url.ACCION_LISTAR);
+        getGpReporteServicio().Accion(this);
+        crearModeloDeBarras();
+        crearModeloAcelerador();
+        crearModeloLinear();
+        crearModeloTorta();
+        procesoFinal();
     }
+    
+    private BarChartModel initBarModel() {
+        BarChartModel model = new BarChartModel();
+        model.setShowPointLabels(true);
+        
+        ChartSeries pendientes = new ChartSeries();
+        pendientes.setLabel("Pendientes");
+        pendientes.set("2020/10/01", 4);
+        pendientes.set("2020/10/02", 3);
+        pendientes.set("2020/10/03", 1);
+        pendientes.set("2020/10/04", 2);
+ 
+        ChartSeries finalizados = new ChartSeries();
+        finalizados.setLabel("Finalizado");
+        finalizados.set("2020/10/01", 5);
+        finalizados.set("2020/10/02", 8);
+        finalizados.set("2020/10/03", 1);
+        finalizados.set("2020/10/04", 3);
+        
+        model.addSeries(pendientes);
+        model.addSeries(finalizados);
+ 
+        return model;
+    }
+    
+    private MeterGaugeChartModel initMeterGaugeModel() {
+        List<Number> intervals = new ArrayList<Number>() {
+            {
+                add(20);
+                add(50);
+                add(120);
+                add(220);
+            }
+        };
+        MeterGaugeChartModel modelo = new MeterGaugeChartModel(140, intervals);
+        modelo.setShadow(true);
+        return modelo;
+    }
+    
+    private void procesoFinal() {
+        if (!super.isError()) {
+            switch (getAccion()) {
+                case Url.ACCION_GUARDAR:
+                case Url.ACCION_MODIFICAR:
+                case Url.ACCION_BORRAR:
+                    break;
+                case Url.ACCION_LISTAR:
+                    
+                    break;
+            }
 
-    public void setGpReportesServicio(GPReporteServicioIface gpReportesServicio) {
-        this.gpReportesServicio = gpReportesServicio;
+        }
+        generarMensajes();
     }
 
     public List<GPReporteTareaEstado> getGpReportesPorEstado() {
@@ -93,8 +245,52 @@ public class GPReporteBean extends Url{
         this.modeloBarras = modeloBarras;
     }
 
+    public Tarea getObjeto() {
+        return objeto;
+    }
 
-    
-    
+    public void setObjeto(Tarea objeto) {
+        this.objeto = objeto;
+    }
 
+    public GPReporteServicioIface getGpReporteServicio() {
+        return gpReporteServicio;
+    }
+
+    public void setGpReporteServicio(GPReporteServicioIface gpReporteServicio) {
+        this.gpReporteServicio = gpReporteServicio;
+    }
+
+    public MeterGaugeChartModel getModeloAcelerador() {
+        return modeloAcelerador;
+    }
+
+    public void setModeloAcelerador(MeterGaugeChartModel modeloAcelerador) {
+        this.modeloAcelerador = modeloAcelerador;
+    }
+
+    public LineChartModel getModeloLinear() {
+        return modeloLinear;
+    }
+
+    public void setModeloLinear(LineChartModel modeloLinear) {
+        this.modeloLinear = modeloLinear;
+    }
+
+    public LineChartModel getModeloLinear2() {
+        return modeloLinear2;
+    }
+
+    public void setModeloLinear2(LineChartModel modeloLinear2) {
+        this.modeloLinear2 = modeloLinear2;
+    }
+
+    public PieChartModel getModeloTorta() {
+        return modeloTorta;
+    }
+
+    public void setModeloTorta(PieChartModel modeloTorta) {
+        this.modeloTorta = modeloTorta;
+    }
+    
 }

@@ -143,7 +143,7 @@ public class CmDetalles implements Serializable {
     private BigDecimal valorPagadoEps;
     @Column(name = "porcentaje_pagado_eps")
     private BigDecimal porcentajePagadoEps;
-    @Column(name = "porcentaje_aceptado _ips")
+    @Column(name = "porcentaje_aceptado_ips")
     private BigDecimal porcentajeAceptadoIps;
     @Lob
     @Size(max = 2147483647)

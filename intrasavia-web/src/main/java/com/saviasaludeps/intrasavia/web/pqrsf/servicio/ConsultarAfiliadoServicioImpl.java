@@ -146,8 +146,8 @@ public class ConsultarAfiliadoServicioImpl extends AccionesBO implements Consult
     @Override
     public void cargaInial(ConsultarAfiliadoBean bean) {
         try {
-            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.GN_TIPO_DOCUMENTO));
-            bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipo(Maestro.GN_TIPO_DOCUMENTO));    
+            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.ASEG_TIPO_DOCUMENTO));
+            bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_TIPO_DOCUMENTO));    
             bean.setHashTiposGenero(getMaestroRemoto().consultarHashPorTipo(Maestro.GN_SEXO));
             bean.setHashOrigenAfiliado(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_ORIGEN_AFILIADO));
             bean.setHashEstadosAfiliacion(getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_ESTADO_AFILIACION));

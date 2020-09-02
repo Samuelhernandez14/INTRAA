@@ -72,10 +72,8 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                     guardar(bean);
                     break;
                 case Url.ACCION_EDITAR:
-                    editar(bean);
                     break;
                 case Url.ACCION_MODIFICAR:
-                    modificar(bean);
                     break;
                 case Url.ACCION_BORRAR:
                     break;
@@ -88,6 +86,9 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                             break;
                         case Url.ACCION_MODIFICAR:
                             modificarGestion(bean);
+                            break;
+                        case Url.ACCION_ADICIONAL_1:
+                            modificar(bean);
                             break;
                     }
                     gestionar(bean);
@@ -539,7 +540,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             actividad.setFechaHora(new Date());
             actividad.setTarea(new Tarea(bean.getObjeto().getId()));
             actividad.setPersona(new Persona(bean.getConexion().getPersona().getId()));
-            actividad.setTipo(Actividad.TIPO_ESTADO);
+            actividad.setTipo(Actividad.TIPO_REGISTRO);
             actividad.setDescripcion("Primer estado: " + bean.getObjeto().getEstadoStr());
             bean.auditoriaGuardar(actividad);
             getActividadRemoto().insertar(actividad);

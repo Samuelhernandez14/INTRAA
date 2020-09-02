@@ -5,7 +5,6 @@
 package com.saviasaludeps.intrasavia.web.gestion.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
-import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.web.gestion.bean.TareaBean;
 import java.util.List;
 

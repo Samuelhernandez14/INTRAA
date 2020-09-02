@@ -96,6 +96,7 @@ public class ProyectoBean extends Url {
     @PostConstruct
     public void postConstruct() {
         getProyectoServicio().cargaInial(this);
+        listar();
     }
 
     public Proyecto getObjeto() {
@@ -221,6 +222,11 @@ public class ProyectoBean extends Url {
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
         getProyectoServicio().Accion(this);
+    }
+
+    public void listar() {
+        super.setAccion(Url.ACCION_LISTAR);
+        procesoFinal();
     }
 
     public void ver(int _id) {
@@ -361,17 +367,24 @@ public class ProyectoBean extends Url {
 
     private void procesoFinal() {
         if (!super.isError()) {
-            crearLog(getObjeto().toString());
             switch (getAccion()) {
+                case Url.ACCION_CREAR:
+                case Url.ACCION_EDITAR:
+                    break;
                 case Url.ACCION_GUARDAR:
                 case Url.ACCION_MODIFICAR:
                 case Url.ACCION_BORRAR:
+                case Url.ACCION_LISTAR:
+                    crearLog(getObjeto().toString());
                     RequestContext.getCurrentInstance().update("frmProyectos");
                     break;
-                case Url.ACCION_LISTAR:
+                case Url.ACCION_ADICIONAL_1:                    
+                    break;
+                case Url.ACCION_ADICIONAL_2:
+                    break;
+                case Url.ACCION_ADICIONAL_3:
                     break;
             }
-
         }
         generarMensajes();
     }
