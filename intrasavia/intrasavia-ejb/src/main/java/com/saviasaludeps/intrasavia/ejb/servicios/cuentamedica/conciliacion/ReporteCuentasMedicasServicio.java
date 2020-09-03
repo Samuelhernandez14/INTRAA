@@ -36,11 +36,12 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
     public final static String SEPARADOR = "|";
     public SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
     public final static String ENCABEZADO_MOTIVOS= "Nit      | IPS | Numero Facturado | Numero Radicado  |"
-            + " Valor Factura  | Valor Pendiente Actual Servicio | Motivo Glosa | Codigo Servicio | Nombre Servicio |"
+            + " Fecha Prestacion Factura | Valor Factura  | Consecutivo Detalle | Valor Pendiente Actual Servicio | Motivo Glosa | Codigo Servicio | Nombre Servicio |"
             + " Observacion Servicio | Numero Documento Usuario | Nombre Usuario | Valor Pendiente Actual Factura |"
             + " Fecha Radicacion \n";
     
     public final static String ENCABEZADO_RESPUESTA_DETALLES= "Nit     | IPS | Numero Facturado | Numero Radicado |"
+            + " Numero Respuesta Glosa  | Consecutivo Detalle |"
             + " Valor Factura | Valor Facturado Servicio | Valor Pendiente Actual Servicio | Valor Pendiente Actual Factura |"
             + " Tipo Respuesta | Codigo Servicio | Nombre Servicio |"
             + " Valor Aceptado EPS Servicio | Valor Aceptado IPS Servicio | "
@@ -58,9 +59,9 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
         ResultSet resultSet;
         try {
              
-            String strQuery = "SELECT cmf.nit, cmf.ips, cmf.numero_facturado,"
-                    + " cmf.numero_radicado,cmf.valor_factura,"
-                    + " cmf.valor_pendiente_actual as valor_pendiente_factura,"
+            String strQuery = "SELECT cmf.nit, cmf.ips, cmf.numero_facturado, "
+                    + " cmf.numero_radicado,cmf.fecha_prestacion , cmf.valor_factura, cmd.consecutivo_item, "
+                    + " cmf.valor_pendiente_actual as valor_pendiente_factura, "
                     + " cmd.codigo_servicio, cmd.nombre_servicio, "
                     + " cmd.valor_pendiente_actual as valor_pendiente_servicio, cmd.motivo_glosa, "
                     + " cmd.observacion as observacion_servicio ,cmd.documento, "
@@ -100,10 +101,14 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(resultSet.getString("numero_radicado"));
                     builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("fecha_prestacion"));
+                    builderCadena.append(SEPARADOR);
                     String valorFactura = resultSet.getString("valor_factura") == null ?
                                           "" : resultSet.getString("valor_factura") ;
                     valorFactura = valorFactura.replace(SEPARADOS_PUNTO, SEPARADOS_COMA);
-                    builderCadena.append(valorFactura);
+                    builderCadena.append(valorFactura);                  
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("consecutivo_item"));     
                     builderCadena.append(SEPARADOR);
                     String valorPendienteServicio = resultSet.getString("valor_pendiente_servicio") == null ?
                                                     "" : resultSet.getString("valor_pendiente_servicio");
@@ -161,7 +166,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
             String strQuery = "SELECT cmf.nit, cmf.ips, cmf.numero_facturado, cmf.numero_radicado, "
                     + " cmf.valor_factura, cmd.valor_facturado as valor_facturado_servicio,  "
                     + " cmf.valor_pendiente_actual as valor_pendiente_factura, "
-                    + " cmr.tipo_respuesta, "
+                    + " cmr.tipo_respuesta, cmd.consecutivo_item, cmr.id as id_respuesta_glosa, "
                     + " cmd.codigo_servicio , cmd.nombre_servicio, "
                     + " cmrd.valor_pagado_eps as valor_aceptado_eps_servicio, "
                     + " cmrd.valor_aceptado_ips as valor_aceptado_ips_servicio, "
@@ -213,6 +218,10 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     builderCadena.append(resultSet.getString("numero_facturado"));
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(resultSet.getString("numero_radicado"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("id_respuesta_glosa"));  
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("consecutivo_item"));     
                     builderCadena.append(SEPARADOR);
                     String valorFactura = resultSet.getString("valor_factura") == null ?
                                           "" : resultSet.getString("valor_factura") ;

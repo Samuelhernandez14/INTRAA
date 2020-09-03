@@ -173,6 +173,11 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                         : bean.getCmConciliacion().getObservacion();
                 cmConciliacion.setObservacion(observacionConciliacion);
                 
+                int totalFacturasPorProcesar = bean.getRegistrosFacturaSelected() != null ? 
+                                    bean.getRegistrosFacturaSelected().size() : 0 ;
+                cmConciliacion.setCantidadFacturas(totalFacturasPorProcesar);
+                cmConciliacion.setEstadoProceso(CmConciliacion.ESTADO_EN_PROCESO);
+                
                 String representanteEPS = bean.getCmConciliacion().getRepresentanteEps() ;
                 String representanteIPS = bean.getCmConciliacion().getRepresentanteIps();
              

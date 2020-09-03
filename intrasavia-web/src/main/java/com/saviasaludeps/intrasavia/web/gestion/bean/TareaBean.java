@@ -355,6 +355,22 @@ public class TareaBean extends Url {
         RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
         procesoFinal();
     }
+    
+    public void editarPlantilla(int id) {
+        getObjeto().setId(id);
+        super.setAccion(ACCION_EDITAR);
+        getTareaServicio().Accion(this);
+        if (getObjeto().getProyecto() != null) {
+            getObjeto().setProyecto(getHashProyectos().get(getObjeto().getProyecto().getId()));
+        }
+        if (getObjeto().getPersona() != null) {
+            getObjeto().setPersona(getObjeto().getPersona());
+        }
+        RequestContext.getCurrentInstance().reset("frmEditarPlantilla");
+        RequestContext.getCurrentInstance().update("frmEditarPlantilla");
+        RequestContext.getCurrentInstance().execute("PF('dialogoEditarPlantilla').show()");
+        procesoFinal();
+    }
 
     public void modificar() {
         super.setAccion(ACCION_MODIFICAR);
