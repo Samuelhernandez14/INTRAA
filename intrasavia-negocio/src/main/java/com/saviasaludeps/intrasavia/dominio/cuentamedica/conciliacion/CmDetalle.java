@@ -42,6 +42,7 @@ public class CmDetalle extends Auditoria {
     private BigDecimal porcentajeAceptadoIPS;
     private String observacionGlosa;
     private List<CmConceptoContable> cmConceptoContableList;
+    private String observacionRespuestaDetalles;
     
     public static final int TAMANIO_OBSERVACION = 20;
     public static final int TAMANIO_NOMBRE_SERVICIO= 20;
@@ -236,9 +237,15 @@ public class CmDetalle extends Auditoria {
     public void setObservacionDetalleCorto(String observacionDetalleCorto) {
         this.observacionDetalleCorto = observacionDetalleCorto;
     }
-    
-    
 
+    public String getObservacionRespuestaDetalles() {
+        return observacionRespuestaDetalles;
+    }
+
+    public void setObservacionRespuestaDetalles(String observacionRespuestaDetalles) {
+        this.observacionRespuestaDetalles = observacionRespuestaDetalles;
+    }
+    
     public CmFactura getCmFacturas() {
         return cmFacturas;
     }
