@@ -36,7 +36,7 @@ import javax.xml.bind.annotation.XmlRootElement;
     , @NamedQuery(name = "ModuloVersiones.findById", query = "SELECT m FROM ModuloVersiones m WHERE m.id = :id")
     , @NamedQuery(name = "ModuloVersiones.findByVersion", query = "SELECT m FROM ModuloVersiones m WHERE m.version = :version")
     , @NamedQuery(name = "ModuloVersiones.findByFechaVersion", query = "SELECT m FROM ModuloVersiones m WHERE m.fechaVersion = :fechaVersion")
-    , @NamedQuery(name = "ModuloVersiones.findByDescripci\u00f3n", query = "SELECT m FROM ModuloVersiones m WHERE m.descripci\u00f3n = :descripci\u00f3n")
+    , @NamedQuery(name = "ModuloVersiones.findByDescripcion", query = "SELECT m FROM ModuloVersiones m WHERE m.descripcion = :descripcion")
     , @NamedQuery(name = "ModuloVersiones.findByUsuarioCrea", query = "SELECT m FROM ModuloVersiones m WHERE m.usuarioCrea = :usuarioCrea")
     , @NamedQuery(name = "ModuloVersiones.findByTerminalCrea", query = "SELECT m FROM ModuloVersiones m WHERE m.terminalCrea = :terminalCrea")
     , @NamedQuery(name = "ModuloVersiones.findByFechaHoraCrea", query = "SELECT m FROM ModuloVersiones m WHERE m.fechaHoraCrea = :fechaHoraCrea")})
@@ -59,8 +59,8 @@ public class ModuloVersiones implements Serializable {
     @Temporal(TemporalType.DATE)
     private Date fechaVersion;
     @Size(max = 1024)
-    @Column(name = "descripci\u00f3n")
-    private String descripción;
+    @Column(name = "descripcion")
+    private String descripcion;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
@@ -120,12 +120,12 @@ public class ModuloVersiones implements Serializable {
         this.fechaVersion = fechaVersion;
     }
 
-    public String getDescripción() {
-        return descripción;
+    public String getDescripcion() {
+        return descripcion;
     }
 
-    public void setDescripción(String descripción) {
-        this.descripción = descripción;
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
     }
 
     public String getUsuarioCrea() {

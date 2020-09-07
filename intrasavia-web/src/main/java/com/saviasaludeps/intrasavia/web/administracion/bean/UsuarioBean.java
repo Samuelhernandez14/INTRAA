@@ -236,7 +236,6 @@ public class UsuarioBean extends Url{
         getObjeto().setId(_id);
         super.setAccion(ACCION_ADICIONAL_1);
         getUsuarioServicio().Accion(this);
-        crearLog("Restauración de Contraseña", getObjeto().toString());
         procesoFinal();
     }
     
