@@ -75,6 +75,7 @@ public class ReporteCuentasMedicasServicioImpl extends AccionesBO implements Rep
             if (reporte != null) {
                 if (reporte.getContenidoEnBytes() != null && reporte.getContenidoEnBytes().length > 0) {
                     generarInforme(bean, reporte);
+                    mensajeProceso = "Se ha generado con exito el informe. "+reporte.getNombreReporte();
                 } else {
                     mensajeProceso = "No se encontrarón registros con los filtros de búsqueda indicados.";
                 }

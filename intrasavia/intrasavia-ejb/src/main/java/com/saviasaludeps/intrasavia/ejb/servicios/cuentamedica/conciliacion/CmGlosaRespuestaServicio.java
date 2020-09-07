@@ -234,7 +234,7 @@ public class CmGlosaRespuestaServicio extends GenericoServicio implements CmGlos
             query.setParameter("valorFacturado", respuestasGlosa.getValorFacturado());
             query.setParameter("valorPagado", respuestasGlosa.getValorPagado());
             query.setParameter("vaorPagadoEps",respuestasGlosa.getVaorPagadoEps());
-            query.setParameter("valorPendiente", respuestasGlosa.getValorPagado());
+            query.setParameter("valorPendiente", respuestasGlosa.getValorPendiente());
             query.setParameter("valorAceptadoIps", respuestasGlosa.getValorAceptadoIps());
             query.setParameter("observacion", respuestasGlosa.getObservacion());
             query.setParameter("estadoSincronizacion", respuestasGlosa.getEstadoSincronizacion());

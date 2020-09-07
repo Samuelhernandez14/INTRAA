@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmConceptoContable;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmConciliacion;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuestaDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmRadicado;
@@ -13,6 +14,7 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincroni
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionEncabezado;
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
+import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmConciliacionRemoto;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean.CmEnviosGlosaBean;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
@@ -44,6 +46,10 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
     public static final int TIPO_CONCILIACION_MASIVA = 2;
     public static final int TIPO_RESPUESTA_GLOSA = 3;
     private Conexion conexion = null;
+    
+    public static final int TIPO_ACTUALIZACION_CONCILIACION_FINAL   = 1;
+    public static final int TIPO_ACTUALIZACION_CONCILIACION_PARCIAL = 2;
+    public static final int CANTIDAD_FACURAS_ACTUALIZAR = 50;
 
     public Conexion getConexion() {
         return conexion;
@@ -71,6 +77,10 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
 
     private CmGlosaRespuestaRemoto getCmGlosaRespuestaRemoto() throws Exception {
         return (CmGlosaRespuestaRemoto) RemotoEJB.getEJBRemoto("CmGlosaRespuestaServicio", CmGlosaRespuestaRemoto.class.getName());
+    }
+    
+    private CmConciliacionRemoto getCmConciliacionRemoto() throws Exception {
+        return (CmConciliacionRemoto) RemotoEJB.getEJBRemoto("CmConciliacionServicio", CmConciliacionRemoto.class.getName());
     }
 
     private NotificacionFacturaServicio getNotificacionFacturaServicio() {
@@ -188,6 +198,7 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
             BigDecimal valor_operacion = BigDecimal.ZERO;
 
             if (idCmRadicado != 0) {
+                int cantidadFacturas = 0;
                 for (CmGlosaRespuesta cmGlosaRespuesta : listaGlosaRespuesta) {
                     cmSincronizacionEncabezado = new CmSincronizacionEncabezado();
                     cmSincronizacionEncabezado.setCmRadicadosId(new CmRadicado(idCmRadicado));
@@ -234,8 +245,15 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
                         cmSincronizacionDetalle1.setCmSincronizacionEncabezadosId(new CmSincronizacionEncabezado(idSincronizacionEncabezado));
                         getCmSincronizacionDetalleRemoto().insertar(cmSincronizacionDetalle1);
                     }
+                    
+                    cantidadFacturas++;
+                    if( CANTIDAD_FACURAS_ACTUALIZAR ==  cantidadFacturas){
+                        if( TIPO_CONCILIACION_MASIVA == tipoOperacion ){
+                           actualizarProcesoConciliacion(valorOperacion, cantidadFacturas, TIPO_ACTUALIZACION_CONCILIACION_PARCIAL);
+                        }
+                    }
                 }
-
+               
                 List<SincronizacionNotificacionFactura> listSincornizacionNotificacion = new ArrayList<>();
                 SincronizacionNotificacionFactura sincronizacionNotificacion = new SincronizacionNotificacionFactura();    
                 sincronizacionNotificacion.setRadicadoId(idCmRadicado);
@@ -245,6 +263,7 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
                 }
                 if( TIPO_CONCILIACION_MASIVA == tipoOperacion ){
                      sincronizacionNotificacion.setConciliacionId(valorOperacion);
+                     actualizarProcesoConciliacion(valorOperacion, cantidadFacturas, TIPO_ACTUALIZACION_CONCILIACION_FINAL);
                 }
                 
                 listSincornizacionNotificacion.add(sincronizacionNotificacion);
@@ -280,7 +299,9 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
             bean.addError(e.getMessage());
         }
     }
-     
+     //al utilizar proceso de envio de envio en hilos las variables
+     //sesion de primefaces falla entonces si hay excepcion se procede
+     //utilizar el armado de auditoria a pedal.
      private void setVariablesAuditoria( Auditoria objAuditoria){
          
          Url url = null;
@@ -305,4 +326,18 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
              Logger.getLogger(CmEnviosGlosasServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
          }
      }
+     
+    private void actualizarProcesoConciliacion(int idConciliacion, int cantidadFacturas, int tipoActualizacion) {
+        try {
+            CmConciliacion obj = getCmConciliacionRemoto().consultar(idConciliacion);
+            obj.setCantidadFacturasRegistradas(cantidadFacturas);
+            if(TIPO_ACTUALIZACION_CONCILIACION_FINAL == tipoActualizacion){
+                obj.setHoraFinalizacionRegistro(new Date());
+                obj.setEstadoProceso(CmConciliacion.ESTADO_REGISTRADA);
+            }
+            getCmConciliacionRemoto().actualizar(obj);
+        } catch (Exception ex) {
+            Logger.getLogger(CmEnviosGlosasServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
 }

@@ -243,15 +243,14 @@ public class UsuarioBean extends Url{
     private void procesoFinal() {
         if (!super.isError()) {
             switch (getAccion()) {
-                case Url.ACCION_CREAR:
-                case Url.ACCION_EDITAR:
-                    break;
                 case Url.ACCION_GUARDAR:
                 case Url.ACCION_MODIFICAR:
                 case Url.ACCION_BORRAR:
                 case Url.ACCION_LISTAR:
+                    RequestContext.getCurrentInstance().update("frmUsuarios");                    
+                case Url.ACCION_CREAR:
+                case Url.ACCION_EDITAR:
                     crearLog(getObjeto().toString());
-                    RequestContext.getCurrentInstance().update("frmUsuarios");
                     break;
                 case Url.ACCION_ADICIONAL_1:
                     crearLog("Restauración de Contraseña", getObjeto().toString());
