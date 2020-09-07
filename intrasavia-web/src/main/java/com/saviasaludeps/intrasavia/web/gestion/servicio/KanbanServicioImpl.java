@@ -204,6 +204,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                 return;
             }
             bean.auditoriaGuardar(bean.getObjeto());
+            bean.getObjeto().setPersonaCrea(bean.getConexion().getPersona());
             bean.getObjeto().setId(getTareaRemoto().insertar(bean.getObjeto()));
             registrarCambioEstado(bean);
             getProyectoRemoto().actualizarAvance(bean.getObjeto().getProyecto().getId());
