@@ -42,9 +42,11 @@ public class CmDetalle extends Auditoria {
     private BigDecimal porcentajeAceptadoIPS;
     private String observacionGlosa;
     private List<CmConceptoContable> cmConceptoContableList;
+    private String observacionRespuestaDetalles;
     
     public static final int TAMANIO_OBSERVACION = 20;
     public static final int TAMANIO_NOMBRE_SERVICIO= 20;
+    private Boolean existeObservacionHistorica = false;
 
     public CmDetalle() {
     }
@@ -195,9 +197,19 @@ public class CmDetalle extends Auditoria {
     public void setObservacionGlosa(String observacionGlosa) {
         this.observacionGlosa = observacionGlosa;
     }
-    
-    
 
+    public Boolean getExisteObservacionHistorica() {
+        if(this.getObservacionRespuestaDetalles() != null && 
+           this.getObservacionRespuestaDetalles().trim().length() > 1 ){
+            existeObservacionHistorica = true;
+        }
+        return existeObservacionHistorica;
+    }
+
+    public void setExisteObservacionHistorica(Boolean existeObservacionHistorica) {
+        this.existeObservacionHistorica = existeObservacionHistorica;
+    }
+    
      public String getNombreServicioCorto() {
         if (nombreServicio != null && nombreServicio.length() >= TAMANIO_NOMBRE_SERVICIO) {
             return nombreServicio.substring(0, TAMANIO_NOMBRE_SERVICIO) + "...   ";
@@ -236,9 +248,15 @@ public class CmDetalle extends Auditoria {
     public void setObservacionDetalleCorto(String observacionDetalleCorto) {
         this.observacionDetalleCorto = observacionDetalleCorto;
     }
-    
-    
 
+    public String getObservacionRespuestaDetalles() {
+        return observacionRespuestaDetalles;
+    }
+
+    public void setObservacionRespuestaDetalles(String observacionRespuestaDetalles) {
+        this.observacionRespuestaDetalles = observacionRespuestaDetalles;
+    }
+    
     public CmFactura getCmFacturas() {
         return cmFacturas;
     }
