@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.web.registro.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.Perfil;
 import com.saviasaludeps.intrasavia.dominio.administracion.Rol;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.administracion.UsuarioRol;
@@ -23,6 +24,7 @@ import com.saviasaludeps.intrasavia.negocio.registro.AreaRemoto;
 import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.web.registro.bean.PersonaBean;
 import com.saviasaludeps.intrasavia.web.utilidades.Correo;
+import com.saviasaludeps.intrasavia.web.utilidades.GeneradorContrasena;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -87,8 +89,25 @@ public class PersonaServicioImpl extends AccionesBO implements PersonaServicioIf
                     borrar(bean);
                     break;
                 case Url.ACCION_ADICIONAL_1:
+                    switch(bean.getDoAccion()) {
+                        case Url.ACCION_LISTAR:
+                            listarUsuario(bean);
+                            break;
+                        case Url.ACCION_ADICIONAL_1:
+                            seleccionarUsuario(bean);
+                            break;
+                    }
+                    
                     break;
                 case Url.ACCION_ADICIONAL_2:
+                    switch (bean.getDoAccion()) {
+                        case Url.ACCION_CREAR:
+                            crearUsuario(bean);
+                            break;
+                        case Url.ACCION_GUARDAR:
+                            guardarUsuario(bean);
+                            break;
+                    }
                     break;
                 case Url.ACCION_ADICIONAL_3:
                     break;
@@ -113,6 +132,9 @@ public class PersonaServicioImpl extends AccionesBO implements PersonaServicioIf
     private void ver(PersonaBean bean) {
         try {
             bean.setObjeto(getPersonaRemoto().consultar(bean.getObjeto().getId()));
+            if (bean.getObjeto().isUsuarioAsignado()) {
+                bean.getObjeto().setUsuario(getUsuarioRemoto().consultar(bean.getObjeto().getUsuario().getId()));
+            }
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -132,7 +154,7 @@ public class PersonaServicioImpl extends AccionesBO implements PersonaServicioIf
             Area area = bean.getHashAreas().get(persona.getArea().getId());
             persona.setArea(area);
             if (persona.getUsuario() != null) {
-                Usuario usuario = bean.getHashUsuarios().get(persona.getUsuario().getId());
+                Usuario usuario = getUsuarioRemoto().consultar(persona.getUsuario().getId());
                 persona.setUsuario(usuario);
             }
             bean.setObjeto(persona);
@@ -143,44 +165,12 @@ public class PersonaServicioImpl extends AccionesBO implements PersonaServicioIf
 
     private void guardar(PersonaBean bean) {
         try {
-            if (bean.getObjeto().isUsuarioAsignado()
-                    && (bean.getObjeto().getUsuarioNombre() == null
-                    || bean.getObjeto().getUsuarioNombre().equals(""))) {
-                throw new Exception("Para asignar un usuario, debe ingresar un Nombre de Usuario");
-            }
-            //Generación de usuario
-            if (bean.getObjeto().isUsuarioAsignado()) {
-                Usuario usuario = getUsuarioRemoto().consultarPorUsuario(bean.getObjeto().getUsuarioNombre());
-                if (usuario != null) {
-                    throw new Exception("El usuario que intente crear ya existe");
-                }
-                Usuario usu = new Usuario();
-                usu.setEmpresa(new Empresa(bean.getObjeto().getEmpresa().getId()));
-                usu.setPerfil(bean.getObjeto().getPerfil());
-                usu.setNombre(bean.getObjeto().getNombres() + " " + bean.getObjeto().getApellidos());
-                usu.setUsuario(bean.getObjeto().getUsuarioNombre());
-                usu.setContrasena(bean.getObjeto().getDocumento());
-                usu.setCorreoElectronico(bean.getObjeto().getCorreoElectronico());
-                usu.setTelefono(bean.getObjeto().getTelefono());
-                usu.setCelular(bean.getObjeto().getCelular());
-                usu.setActivo(true);
-                usu.setFechaInicio(new Date());
-                bean.auditoriaGuardar(usu);
-                //Leer Roles
-                List<UsuarioRol> usuarioRoles = new ArrayList<>();
-                for (Integer rolSel : bean.getSeleccionRoles()) {
-                    UsuarioRol perfil = new UsuarioRol(new Rol(rolSel));
-                    usuarioRoles.add(perfil);
-                }
-                usu.setListaRoles(usuarioRoles);
-                usu.setId(getUsuarioRemoto().insertar(usu));
-                bean.getObjeto().setUsuario(usu);
-                bean.addMensaje("Se creo un usuario de manera exitosa. "
-                        + "En los póximos minutos el usuario recibirá un correo "
-                        + "con los datos de acceso al sistema");
-                enviarCorreoInsert(usu);
-            }
             //Generador de códigos
+            if (bean.getObjeto().getUsuario() != null) {
+                bean.getObjeto().setUsuarioAsignado(true);
+            } else {
+                bean.getObjeto().setUsuarioAsignado(false);
+            }
             bean.auditoriaGuardar(bean.getObjeto());
             getPersonaRemoto().insertar(bean.getObjeto());
             bean.addMensaje("Se creo una persona de manera exitosa");
@@ -272,6 +262,9 @@ public class PersonaServicioImpl extends AccionesBO implements PersonaServicioIf
             }
             bean.setListaUsuarios(listaUsuarios);
             bean.setHashUsuarios(hashUsuarios);
+            
+            bean.setPerfilesList(getPerfilRemoto().consultarTodos());
+            bean.setRolesList(getRolRemoto().consultarTodos());
         } catch (Exception ex) {
         }
     }
@@ -292,6 +285,71 @@ public class PersonaServicioImpl extends AccionesBO implements PersonaServicioIf
                 + " Para acceder al sistema lo puede hacer por la siguiente dirección '" + url + "'";
         //Se arranca el hilo, para que comiencen su ejecución
         new Thread(new Correo(correo, encabezado, mensaje)).start();
+    }
+    
+    private void listarUsuario(PersonaBean bean) {
+        try {
+            bean.getParamConsultaUsuarios().setCantidadRegistros(getUsuarioRemoto().consultarCantidadLista(bean.getParamConsultaUsuarios()));
+            bean.setListaUsuarios(getUsuarioRemoto().consultarLista(bean.getParamConsultaUsuarios()));
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+    private void seleccionarUsuario(PersonaBean bean) {
+        try {
+            bean.getObjeto().setUsuario(getUsuarioRemoto().consultar(bean.getObjeto().getUsuario().getId()));
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+    private void crearUsuario(PersonaBean bean) {
+        try {
+            bean.getObjeto().setUsuario(new Usuario());
+            bean.getObjeto().getUsuario().setPerfil(new Perfil());
+            bean.getObjeto().getUsuario().setRol(new Rol());
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+    private void guardarUsuario(PersonaBean bean) {
+        try {
+            if (bean.getObjeto().isUsuarioAsignado()) {
+                Usuario usuario = getUsuarioRemoto().consultarPorUsuario(bean.getObjeto().getUsuario().getUsuario());
+                if (usuario != null) {
+                    throw new Exception("El usuario que intente crear ya existe");
+                }
+                Usuario usu = new Usuario();
+                usu.setEmpresa(new Empresa(bean.getObjeto().getEmpresa().getId()));
+                usu.setPerfil(bean.getObjeto().getUsuario().getPerfil());
+                usu.setNombre(bean.getObjeto().getUsuario().getNombre());
+                usu.setUsuario(bean.getObjeto().getUsuario().getUsuario());
+                usu.setContrasena(GeneradorContrasena.getPassword());
+                usu.setCorreoElectronico(bean.getObjeto().getUsuario().getCorreoElectronico());
+                usu.setTelefono(bean.getObjeto().getUsuario().getTelefono());
+                usu.setCelular(bean.getObjeto().getUsuario().getCelular());
+                usu.setActivo(true);
+                usu.setFechaInicio(new Date());
+                bean.auditoriaGuardar(usu);
+                //Leer Roles
+                List<UsuarioRol> usuarioRoles = new ArrayList<>();
+                for (Integer rolSel : bean.getSeleccionRoles()) {
+                    UsuarioRol perfil = new UsuarioRol(new Rol(rolSel));
+                    usuarioRoles.add(perfil);
+                }
+                usu.setListaRoles(usuarioRoles);
+                usu.setId(getUsuarioRemoto().insertar(usu));
+                bean.getObjeto().setUsuario(usu);
+                bean.addMensaje("Se creo un usuario de manera exitosa. "
+                        + "En los póximos minutos el usuario recibirá un correo "
+                        + "con los datos de acceso al sistema");
+                enviarCorreoInsert(usu);
+            }
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
     }
 
 }
