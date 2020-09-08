@@ -18,6 +18,7 @@ import com.saviasaludeps.intrasavia.ejb.entidades.CmGlosaRespuestas;
 import com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadores;
 import com.saviasaludeps.intrasavia.ejb.entidades.Empresas;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaGlosaRemoto;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -484,6 +485,75 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
             Exception(ACTUALIZAR, e);
         } finally {
             cerrarEntityManager();
+        }
+    }
+    @Override
+    public void actualizarValoresAuditoria(ParamConsulta paramConsulta)throws java.lang.Exception {
+        
+        boolean editarEps = false;
+        boolean editarIps = false;
+        boolean editarObservacion = false;
+        if(paramConsulta.getParametroConsulta1() != null && paramConsulta.getParametroConsulta2() != null){
+           editarEps = true;
+        }
+        if(paramConsulta.getParametroConsulta3() != null && paramConsulta.getParametroConsulta4() != null){
+           editarIps = true;
+        }
+        if(paramConsulta.getParametroConsulta5() != null){
+           editarObservacion = true;
+        }
+        
+     if ( ( editarEps || editarIps || editarObservacion ) && paramConsulta.getParametroConsulta6() != null) {
+              String hql = "UPDATE CmDetalles cmd SET ";
+        if (editarEps) {
+             hql += " cmd.valorPagadoEps =:valorPagadoEps, ";
+             hql += " cmd.porcentajePagadoEps =:porcentajePagadoEps ";
+         }
+
+         if (editarIps) {
+             hql += editarEps ? " , ": "" ;
+             hql += " cmd.valorAceptadoIps =:valorAceptadoIps, ";
+             hql += " cmd.porcentajeAceptadoIps =:porcentajeAceptadoIps ";
+         }
+
+         if (editarObservacion) {
+             hql += editarEps || editarIps ? " , ": "" ;
+             hql += " cmd.observacionRespuestaDetalles =:observacionRespuestaDetalles ";
+         }
+
+         hql += " WHERE cmd.id = :id ";
+         Query query = getEntityManager().createQuery(hql);
+         if (editarEps) {
+             query.setParameter("valorPagadoEps", paramConsulta.getParametroConsulta1());
+             query.setParameter("porcentajePagadoEps", paramConsulta.getParametroConsulta2());
+         }
+         if (editarIps) {
+             query.setParameter("valorAceptadoIps", paramConsulta.getParametroConsulta3());
+             query.setParameter("porcentajeAceptadoIps", paramConsulta.getParametroConsulta4());
+         }
+
+         if (editarObservacion) {
+             query.setParameter("observacionRespuestaDetalles", paramConsulta.getParametroConsulta5());
+         }
+
+         query.setParameter("id", paramConsulta.getParametroConsulta6());
+         query.executeUpdate();
+        }
+    }
+  
+    @Override
+    public void borrarValoresAuditoria(ParamConsulta paramConsulta)throws java.lang.Exception {
+        if (paramConsulta.getParametroConsulta1() != null) {
+            String hql = "UPDATE CmDetalles cmd SET ";
+            hql += " cmd.valorPagadoEps = NULL , ";
+            hql += " cmd.porcentajePagadoEps = NULL , ";
+            hql += " cmd.valorAceptadoIps = 0, ";
+            hql += " cmd.porcentajeAceptadoIps = NULL , ";
+            hql += " cmd.observacionRespuestaDetalles = NULL ";
+            hql += " WHERE cmd.id = :id ";
+            Query query = getEntityManager().createQuery(hql);
+            query.setParameter("id", paramConsulta.getParametroConsulta1());
+            query.executeUpdate();
         }
     }
 
