@@ -5,10 +5,8 @@
  */
 package com.saviasaludeps.intrasavia.web.aseguramiento.utilidades;
 
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegInforme;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRegistroNovedad;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTraslado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.NovedadAseguramiento;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegCartillaDerechoDeber;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegDigitacionesNovedad;
@@ -84,16 +82,6 @@ public class ReporteHilo extends Thread {
     private NovedadAfiliadoRemoto getNovedadAfiliadoRemoto() throws Exception {
         Object object = RemotoEJB.getEJBRemoto("NovedadAfiliadoServicio", NovedadAfiliadoRemoto.class.getName());
         return (NovedadAfiliadoRemoto) object;
-    }
-    
-    private AfiliadoRemoto getAfiliadoRemoto() throws Exception {
-        Object object = RemotoEJB.getEJBRemoto("AfiliadoServicio", AfiliadoRemoto.class.getName());
-        return (AfiliadoRemoto) object;
-    }
-    
-    private TrasladoRemoto getTrasladoRemoto() throws Exception {
-        Object object = RemotoEJB.getEJBRemoto("TrasladoServicio", TrasladoRemoto.class.getName());
-        return (TrasladoRemoto) object;
     }
     
     private NovedadAseguramientoRemoto getNovedadAseguramientoRemoto() throws Exception {
