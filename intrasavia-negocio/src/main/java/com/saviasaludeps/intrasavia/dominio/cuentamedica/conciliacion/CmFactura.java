@@ -67,6 +67,7 @@ public class CmFactura extends Auditoria implements Cloneable{
     private int tipoCalculoConciliacion;
     private boolean bloqueda;
     private int numeroLineaArchivo;
+    private String historialProceso;
     
     public CmFactura() {
     }
@@ -464,6 +465,14 @@ public class CmFactura extends Auditoria implements Cloneable{
 
     public void setMarcacion(int marcacion) {
         this.marcacion = marcacion;
+    }
+
+    public String getHistorialProceso() {
+        return historialProceso;
+    }
+
+    public void setHistorialProceso(String historialProceso) {
+        this.historialProceso = historialProceso;
     }
     
     @Override

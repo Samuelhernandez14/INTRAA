@@ -46,6 +46,9 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "Modulos.findByOrden", query = "SELECT m FROM Modulos m WHERE m.orden = :orden")
     , @NamedQuery(name = "Modulos.findByUrl", query = "SELECT m FROM Modulos m WHERE m.url = :url")
     , @NamedQuery(name = "Modulos.findByIcono", query = "SELECT m FROM Modulos m WHERE m.icono = :icono")
+    , @NamedQuery(name = "Modulos.findByAmbiente", query = "SELECT m FROM Modulos m WHERE m.ambiente = :ambiente")
+    , @NamedQuery(name = "Modulos.findByVersion", query = "SELECT m FROM Modulos m WHERE m.version = :version")
+    , @NamedQuery(name = "Modulos.findByFechaVersion", query = "SELECT m FROM Modulos m WHERE m.fechaVersion = :fechaVersion")
     , @NamedQuery(name = "Modulos.findByAdicional1Nombre", query = "SELECT m FROM Modulos m WHERE m.adicional1Nombre = :adicional1Nombre")
     , @NamedQuery(name = "Modulos.findByAdicional2Nombre", query = "SELECT m FROM Modulos m WHERE m.adicional2Nombre = :adicional2Nombre")
     , @NamedQuery(name = "Modulos.findByAdicional3Nombre", query = "SELECT m FROM Modulos m WHERE m.adicional3Nombre = :adicional3Nombre")
@@ -103,6 +106,16 @@ public class Modulos implements Serializable {
     @Size(max = 32)
     @Column(name = "icono")
     private String icono;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "ambiente")
+    private int ambiente;
+    @Size(max = 8)
+    @Column(name = "version")
+    private String version;
+    @Column(name = "fecha_version")
+    @Temporal(TemporalType.DATE)
+    private Date fechaVersion;
     @Size(max = 45)
     @Column(name = "adicional1_nombre")
     private String adicional1Nombre;
@@ -162,11 +175,15 @@ public class Modulos implements Serializable {
     private Date fechaHoraModifica;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "modulos")
     private List<Permisos> permisosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "modulosId")
+    private List<ModuloManuales> moduloManualesList;
     @OneToMany(mappedBy = "modulosId")
     private List<Modulos> modulosList;
     @JoinColumn(name = "modulos_id", referencedColumnName = "id")
     @ManyToOne
     private Modulos modulosId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "modulosId")
+    private List<ModuloVersiones> moduloVersionesList;
 
     public Modulos() {
     }
@@ -175,13 +192,14 @@ public class Modulos implements Serializable {
         this.id = id;
     }
 
-    public Modulos(Integer id, String nombre, String tipo, boolean activo, String privilegios, int orden, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public Modulos(Integer id, String nombre, String tipo, boolean activo, String privilegios, int orden, int ambiente, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.nombre = nombre;
         this.tipo = tipo;
         this.activo = activo;
         this.privilegios = privilegios;
         this.orden = orden;
+        this.ambiente = ambiente;
         this.usuarioCrea = usuarioCrea;
         this.terminalCrea = terminalCrea;
         this.fechaHoraCrea = fechaHoraCrea;
@@ -257,6 +275,30 @@ public class Modulos implements Serializable {
 
     public void setIcono(String icono) {
         this.icono = icono;
+    }
+
+    public int getAmbiente() {
+        return ambiente;
+    }
+
+    public void setAmbiente(int ambiente) {
+        this.ambiente = ambiente;
+    }
+
+    public String getVersion() {
+        return version;
+    }
+
+    public void setVersion(String version) {
+        this.version = version;
+    }
+
+    public Date getFechaVersion() {
+        return fechaVersion;
+    }
+
+    public void setFechaVersion(Date fechaVersion) {
+        this.fechaVersion = fechaVersion;
     }
 
     public String getAdicional1Nombre() {
@@ -405,6 +447,15 @@ public class Modulos implements Serializable {
     }
 
     @XmlTransient
+    public List<ModuloManuales> getModuloManualesList() {
+        return moduloManualesList;
+    }
+
+    public void setModuloManualesList(List<ModuloManuales> moduloManualesList) {
+        this.moduloManualesList = moduloManualesList;
+    }
+
+    @XmlTransient
     public List<Modulos> getModulosList() {
         return modulosList;
     }
@@ -419,6 +470,15 @@ public class Modulos implements Serializable {
 
     public void setModulosId(Modulos modulosId) {
         this.modulosId = modulosId;
+    }
+
+    @XmlTransient
+    public List<ModuloVersiones> getModuloVersionesList() {
+        return moduloVersionesList;
+    }
+
+    public void setModuloVersionesList(List<ModuloVersiones> moduloVersionesList) {
+        this.moduloVersionesList = moduloVersionesList;
     }
 
     @Override

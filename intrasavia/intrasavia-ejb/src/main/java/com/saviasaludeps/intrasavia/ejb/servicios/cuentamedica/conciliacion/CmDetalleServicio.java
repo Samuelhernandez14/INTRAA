@@ -14,6 +14,7 @@ import com.saviasaludeps.intrasavia.ejb.entidades.CmDetalles;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmFacturas;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmDetalleRemoto;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -376,7 +377,6 @@ public class CmDetalleServicio extends GenericoServicio implements CmDetalleLoca
                     + " valorPagado = :valorPagado,"
                     + " valorPendiente = :valorPendiente,"
                     + " valorPendienteActual = :valorPendienteActual,"
-                    + " valorAceptadoIps = :valorAceptadoIps,"
                     + " observacion = :observacion,"
                     + " usuarioModifica = :usuarioModifica,"
                     + " terminalModifica = :terminalModifica,"
@@ -398,7 +398,6 @@ public class CmDetalleServicio extends GenericoServicio implements CmDetalleLoca
             query.setParameter("valorPagado", detalles.getValorPagado());
             query.setParameter("valorPendiente", detalles.getValorPendiente());
             query.setParameter("valorPendienteActual", detalles.getValorPendienteActual());
-            query.setParameter("valorAceptadoIps", detalles.getValorAceptadoIps());
             query.setParameter("observacion", detalles.getObservacion());
             query.setParameter("usuarioModifica", detalles.getUsuarioModifica());
             query.setParameter("terminalModifica", detalles.getTerminalModifica());
@@ -458,6 +457,13 @@ public class CmDetalleServicio extends GenericoServicio implements CmDetalleLoca
          ent.setValorPagado(neg.getValorPagado());
          ent.setValorPendienteActual(neg.getValorPendienteActual());
          ent.setObservacion(neg.getObservacion());
+         ent.setValorPagadoEPS(neg.getValorPagadoEps());
+         ent.setPorcentajePagadoEPS(neg.getPorcentajePagadoEps());
+         BigDecimal valorAceptadoIps = neg.getValorAceptadoIps() != null && 
+                                       neg.getValorAceptadoIps().compareTo(new BigDecimal("0.0000")) == 0 ? null: neg.getValorAceptadoIps() ; 
+         ent.setValorAceptadoIPS(valorAceptadoIps);
+         ent.setPorcentajeAceptadoIPS(neg.getPorcentajeAceptadoIps());
+         ent.setObservacionRespuestaDetalles(neg.getObservacionRespuestaDetalles());
          ent.setUsuarioCrea(neg.getUsuarioCrea());
          ent.setTerminalCrea(neg.getTerminalCrea());
          ent.setFechaHoraCrea(neg.getFechaHoraCrea());
@@ -498,6 +504,10 @@ public class CmDetalleServicio extends GenericoServicio implements CmDetalleLoca
          neg.setValorPagado(ent.getValorPagado());
          neg.setValorPendienteActual(ent.getValorPendienteActual());
          String observacion = ent.getObservacion().equals("")? " " : ent.getObservacion();
+         neg.setValorPagadoEps(ent.getValorPagadoEPS());
+         neg.setPorcentajePagadoEps(ent.getPorcentajePagadoEPS());
+         neg.setValorAceptadoIps(ent.getValorAceptadoIPS());
+         neg.setPorcentajeAceptadoIps(ent.getPorcentajeAceptadoIPS());
          neg.setObservacion(observacion);
          neg.setUsuarioCrea(ent.getUsuarioCrea());
          neg.setTerminalCrea(ent.getTerminalCrea());

@@ -79,6 +79,7 @@ public final class CmFacturaGlosaBean extends Url {
     public static int TIPO_CAMPO_VALOR_PAGADO_EPS = 1;
     public static int TIPO_CAMPO_VALOR_ACEPTADO_IPS = 2;
     
+    public static final char ACCION_GUARDAR_VALORES_AUDITORIA = 'R';
     public static final char ACCION_MODIFICAR_ESTADO_AUDITORIA = 'S';
     public static final char ACCION_BUSCAR_FACTURAS_BLOQUEDAS = 'T';
     public static final char ACCION_VER_FACTURA = 'U';
@@ -101,6 +102,8 @@ public final class CmFacturaGlosaBean extends Url {
     private ParamConsulta paramConsultaRespuestaGlosa;
     private ParamConsulta paramConsultaDestallesGlosa;
     private ParamConsulta paramConsultaUtilitario;
+    private ParamConsulta paramConsultaAuditoria;
+    private ArrayList<CmDetalle> destallesConValoresAuditar; 
     
     CmDetalle detalleEditadoActual;
     
@@ -351,6 +354,30 @@ public final class CmFacturaGlosaBean extends Url {
         this.paramConsultaDestallesGlosa = paramConsultaDestallesGlosa;
     }
 
+    public ParamConsulta getParamConsultaAuditoria() {
+        if (paramConsultaAuditoria == null) {
+            paramConsultaAuditoria = new ParamConsulta();
+        }
+        return paramConsultaAuditoria;
+    }
+
+    public void setParamConsultaAuditoria(ParamConsulta paramConsultaAuditoria) {
+        this.paramConsultaAuditoria = paramConsultaAuditoria;
+    }
+
+    public ArrayList<CmDetalle> getDestallesConValoresAuditar() {
+        if (destallesConValoresAuditar == null) {
+            destallesConValoresAuditar = new ArrayList<>();
+        }
+        return destallesConValoresAuditar;
+    }
+
+    public void setDestallesConValoresAuditar(ArrayList<CmDetalle> destallesConValoresAuditar) {
+        this.destallesConValoresAuditar = destallesConValoresAuditar;
+    }
+    
+    
+
     public ParamConsulta getParamConsultaUtilitario() {
         if (paramConsultaUtilitario == null) {
             paramConsultaUtilitario = new ParamConsulta();
@@ -499,32 +526,54 @@ public final class CmFacturaGlosaBean extends Url {
                                                    new BigDecimal("0") : this.getObjeto().getValorPendienteActual();
         BigDecimal sumaPendienteActualDetalles  =  respuestaGlosa.getValorPendienteActualItemsSeleccionados() == null ?
                                                    new BigDecimal("0") : respuestaGlosa.getValorPendienteActualItemsSeleccionados();
-        
+        BigDecimal SumaEpsIps = valorIPS.add(valorEPS);
+        int contadorDetallesReconocer = 0;
            
         if (CmGlosaRespuesta.TIPO_RESPUESTA_RATIFICACION == respuestaGlosa.getTipoEstadoRespuesta()) {
-            if (valorIPS.compareTo(new BigDecimal("0")) > 0 && valorEPS.compareTo(new BigDecimal("0")) > 0) {
-                this.addError("Para la ratificar la glosa los servicios o detalles no deben tener valores EPS ni valores aceptados IPS ");
+            
+            if (valorIPS.compareTo(new BigDecimal("0")) > 0 || valorEPS.compareTo(new BigDecimal("0")) > 0) {
+                this.addError("Para la ratificar la glosa los servicios o detalles no deben tener valores EPS "
+                        + "ni valores aceptados IPS, solo deben tener observación.");
                 validacionProceso = false;
+            }
+            if(validacionProceso){
+               int contadorObservaciones = 0;
+               for (CmDetalle detalle : this.getRegistrosDetalles()) {
+                    String nuevaObservacion = detalle.getObservacionGlosa() == null ? "" : 
+                                              detalle.getObservacionGlosa() ; 
+                    String observacionHistorica = detalle.getObservacionRespuestaDetalles() == null? "" :
+                                                  detalle.getObservacionRespuestaDetalles(); 
+                    String observacionGlosaFinal = nuevaObservacion + observacionHistorica;
+                    if (observacionGlosaFinal != null && 
+                        LONGITUD_OBSERVACION_RATIFICACION < observacionGlosaFinal.trim().length() ) {
+                        contadorObservaciones++;
+                    }
+               }      
+                if (this.getRegistrosDetalles().size() != contadorObservaciones) {
+                    this.addError("Para realizar el proceso los detalles deseados deben tener solo observación.");
+                    validacionProceso = false;
+                }
             }
         }
         
         if (CmGlosaRespuesta.TIPO_RESPUESTA_RESPUESTA == respuestaGlosa.getTipoEstadoRespuesta()) {
-            if (valorIPS.compareTo(new BigDecimal("0")) == 0
-                    && valorEPS.compareTo(new BigDecimal("0")) == 0
-                    && this.getRegistrosDetalles() != null) {
-                int contador = 0;
+          
+            if (valorIPS.compareTo(new BigDecimal("0")) == 0 &&
+                valorEPS.compareTo(new BigDecimal("0")) == 0 && 
+                this.getRegistrosDetalles() != null) {
+               
                 for (CmDetalle detalle : this.getRegistrosDetalles()) {
-                    if (detalle.getObservacionGlosa() != null && 
-                        LONGITUD_OBSERVACION_RATIFICACION < detalle.getObservacionGlosa().trim().length() ) {
-                        contador++;
+                    String nuevaObservacion = detalle.getObservacionGlosa() == null ? "" : 
+                                              detalle.getObservacionGlosa() ; 
+                    String observacionHistorica = detalle.getObservacionRespuestaDetalles() == null? "" :
+                                                  detalle.getObservacionRespuestaDetalles();   
+                    String observacionGlosaFinal = nuevaObservacion + observacionHistorica;
+                    if (observacionGlosaFinal != null && 
+                        LONGITUD_OBSERVACION_RATIFICACION < observacionGlosaFinal.trim().length() ) {
+                        contadorDetallesReconocer++;
                     }
                 }
-                if (this.getRegistrosDetalles().size() != contador) {
-                    this.addError("Para realizar el proceso los detalles deseados deben tener solo observación para ratificar o para glosar el valor EPS o valor aceptado IPS ");
-                    validacionProceso = false;
-                }
             }
-
             if (respuestaGlosa.getValorPendienteActualPrecalculado().compareTo(new BigDecimal("0")) == 0) {
                 this.addError("El valor suma pendiente actual debe ser mayor a cero.");
                 validacionProceso = false;
@@ -534,6 +583,11 @@ public final class CmFacturaGlosaBean extends Url {
         if( validacionProceso && sumaPendienteActualDetalles.compareTo(valorPendienteActualFactura) > 0 ){
                this.addError("La sumatoria de los valores pendientes actuales de detalles superan el pendiente actual de factura, por favor verifique los datos.");
                validacionProceso = false;
+        }
+        
+        if( validacionProceso && ( contadorDetallesReconocer == 0 && SumaEpsIps.compareTo(new BigDecimal("0"))== 0) ){
+          this.addError("Para realizar la respuesta de glosa, debe ratificar o glosar minímo un detalle.");
+          validacionProceso = false;
         }
                   
          if (validacionProceso) {
@@ -1276,7 +1330,7 @@ public final class CmFacturaGlosaBean extends Url {
         super.setDoAccion(ACCION_MODIFICAR_ESTADO_AUDITORIA);
         getCmFacturaGlosaServicio().Accion(this);
         if (!this.isError()) {
-            //RequestContext.getCurrentInstance().update("frmGestionarGlosas:pEdicionAuditoria");
+            guardarValoresAuditoria();
             generarMensajes();
         }
     }
@@ -1304,6 +1358,39 @@ public final class CmFacturaGlosaBean extends Url {
        RequestContext.getCurrentInstance().reset("frmObservacionDetalle");
        RequestContext.getCurrentInstance().update("frmObservacionDetalle");
        RequestContext.getCurrentInstance().execute("PF('dlgObservacionDetalle').hide()");
+    }
+    
+    public void guardarValoresAuditoria(){
+        
+        this.setParamConsultaAuditoria(new ParamConsulta());  
+        ArrayList<CmDetalle> destallesAuditar = new ArrayList<>();
+        for (CmDetalle registrosDetalle : this.getRegistrosDetalles()) {
+            boolean actualizacionEPS = false;
+            boolean actualizacionIPS = false;
+            boolean actualizacionObservacion = false;
+            if (registrosDetalle.getValorPagadoEPS() != null && 
+                registrosDetalle.getPorcentajePagadoEPS() != null) {
+                actualizacionEPS = true;
+            }
+            if (registrosDetalle.getValorAceptadoIPS() != null && 
+                registrosDetalle.getPorcentajeAceptadoIPS() != null) {
+                actualizacionIPS = true;
+            }
+
+            if (registrosDetalle.getObservacionGlosa() != null) {
+                actualizacionObservacion = true;
+            }
+            if ((actualizacionEPS) || (actualizacionIPS) || actualizacionObservacion) {
+                destallesAuditar.add(registrosDetalle);
+            }
+        }
+
+        if (!destallesAuditar.isEmpty()) {
+            this.setDestallesConValoresAuditar(destallesAuditar);
+            super.setAccion(ACCION_ADICIONAL_1);
+            super.setDoAccion(ACCION_GUARDAR_VALORES_AUDITORIA);
+            getCmFacturaGlosaServicio().Accion(this);
+        }
     }
       
 }

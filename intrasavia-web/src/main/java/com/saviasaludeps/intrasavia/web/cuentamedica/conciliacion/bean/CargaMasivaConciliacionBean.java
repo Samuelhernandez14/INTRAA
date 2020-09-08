@@ -39,6 +39,8 @@ import org.primefaces.context.RequestContext;
 import org.primefaces.event.FileUploadEvent;
 import org.primefaces.event.RowEditEvent;
 import org.primefaces.model.DefaultStreamedContent;
+import org.primefaces.model.LazyDataModel;
+import org.primefaces.model.SortOrder;
 import org.primefaces.model.StreamedContent;
 import org.primefaces.model.UploadedFile;
 
@@ -58,11 +60,14 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
     private Map<String, String> listaIps;
     private StringBuilder mensajeErrorFormatoConciliacion;
     private boolean hayDescargaErrores = false;
+    private LazyDataModel<CmConciliacion> lazyConciliaciones;
+    private List<CmConciliacion> registros;
     
     private List<CmFactura> facturasEncontradas;
     private CmConciliacion cmConciliacion;
     private ParamConsulta paramConsultaUtilitario;
     private String mensajeGeneral;
+    private ParamConsulta paramConsultaListaConciliaciones;
     
     //Datos para reporte conciliacion
     private ReporteConciliacion reporteConciliacion;
@@ -73,8 +78,46 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
         Modulo mod = super.validarModulo(Modulo.ID_FACTURA_CARGA_MASIVA_CONC);
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
+        }else{
+            super.setModulo(mod);
+            
+            lazyConciliaciones = new LazyDataModel<CmConciliacion>() {
+
+                private List<CmConciliacion> conciliaciones;
+
+                @Override
+                public List<CmConciliacion> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                    getParamConsultaListaConciliaciones().setPrimerRegistro(primerRegistro);
+                    getParamConsultaListaConciliaciones().setRegistrosPagina(registrosPagina);
+                    getParamConsultaListaConciliaciones().setOrden(orden);
+                    getParamConsultaListaConciliaciones().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsultaListaConciliaciones().setFiltros(filtros);
+                    refrescar();
+                    generarMensajes();
+                    conciliaciones = getRegistros();
+                    setRowCount(getParamConsultaListaConciliaciones().getCantidadRegistros());
+                    return conciliaciones;
+                }
+
+                @Override
+                public Object getRowKey(CmConciliacion conciliacion) {
+                    return conciliacion.getId();
+                }
+
+                @Override
+                public CmConciliacion getRowData(String conciliacionId) {
+                    Integer id = Integer.valueOf(conciliacionId);
+                    for (CmConciliacion conciliacion : conciliaciones) {
+                        if (id.equals(conciliacion.getId())) {
+                            return conciliacion;
+                        }
+                    }
+                    return null;
+                }
+
+            };
         }
-        super.setModulo(mod);
+   
     }
     
     @Override
@@ -141,6 +184,17 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
         this.paramConsultaUtilitario = paramConsultaUtilitario;
     }
 
+    public ParamConsulta getParamConsultaListaConciliaciones() {
+        if(paramConsultaListaConciliaciones == null){
+            paramConsultaListaConciliaciones = new ParamConsulta();
+        }
+        return paramConsultaListaConciliaciones;
+    }
+
+    public void setParamConsultaListaConciliaciones(ParamConsulta paramConsultaListaConciliaciones) {
+        this.paramConsultaListaConciliaciones = paramConsultaListaConciliaciones;
+    }
+    
     public boolean isHayDescargaErrores() {
         return hayDescargaErrores;
     }
@@ -183,6 +237,22 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
 
     public void setMensajeGeneral(String mensajeGeneral) {
         this.mensajeGeneral = mensajeGeneral;
+    }
+
+    public LazyDataModel<CmConciliacion> getLazyConciliaciones() {
+        return lazyConciliaciones;
+    }
+
+    public void setLazyConciliaciones(LazyDataModel<CmConciliacion> lazyConciliaciones) {
+        this.lazyConciliaciones = lazyConciliaciones;
+    }
+
+    public List<CmConciliacion> getRegistros() {
+        return registros;
+    }
+
+    public void setRegistros(List<CmConciliacion> registros) {
+        this.registros = registros;
     }
 
     public void refrescar() {
@@ -352,6 +422,7 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
             RequestContext.getCurrentInstance().execute("PF('dialogoFinProcesoConciliacionMasiva').show()");
         }
         RequestContext.getCurrentInstance().update("frmCargaMasiva");
+        RequestContext.getCurrentInstance().update("frmConsultaCargaMasiva");
     }
     
     public void asignacionValorPorcentaje(CmFactura factura) {
@@ -753,6 +824,23 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
             generarMensajes();
         }
         return streamedContent2;
+    }
+    
+    public StreamedContent generarReportePorConciliacion(int idConciliacion){
+       StreamedContent streamedContent;
+       ReporteConciliacion reporte = new ReporteConciliacion();
+       reporte.setId(idConciliacion);
+       this.setReporteConciliacion(reporte); 
+       streamedContent = generarReporteConciliacion();
+       return streamedContent;
+    }
+    
+    public boolean habilitarDescargaReporteConciliacion(CmConciliacion objeto){
+        boolean habilitarGeneracion = false;
+        if(objeto.getEstadoProceso() != null && CmConciliacion.ESTADO_REGISTRADA == objeto.getEstadoProceso()){
+            habilitarGeneracion = true;
+        }
+        return habilitarGeneracion;
     }
         
 }

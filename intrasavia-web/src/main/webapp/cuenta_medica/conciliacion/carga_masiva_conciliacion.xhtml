@@ -113,8 +113,73 @@
                                 </p:row>
                                                               
                             </p:panelGrid>
-                        </p:panel>
+                </p:panel>
             </h:form>
+            
+             <p:panel id="panelConsultaConcilicionMasivaConciliacion" header="Consulta Conciliaciónes Masivas" style="margin-bottom:10px;">
+                 <h:form id="frmConsultaCargaMasiva">
+                 <p:dataTable var="obj" value="#{cargaMasivaConciliacionBean.lazyConciliaciones}" paginator="true" rows="5" 
+                             emptyMessage="No se encontraron registros"
+                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
+                             widgetVar="tablaWidget"
+                             style="font-size:11px;"
+                             scrollable="true"
+                             scrollWidth="100%"
+                             rowKey="#{obj.id}" reflow="true">
+
+                    <p:column style="text-align: center;">
+                        <f:facet name="header">
+                            <h:outputText value="Acciones"/>
+                        </f:facet>    
+                        <p:commandButton rendered="#{cargaMasivaConciliacionBean.accionAdicional1 and cargaMasivaConciliacionBean.habilitarDescargaReporteConciliacion(obj)}"  title="Generar Reporte" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-document">
+                            <p:fileDownload value="#{cargaMasivaConciliacionBean.generarReportePorConciliacion(obj.id)}" />
+                        </p:commandButton>
+                    </p:column>
+                        
+                    <p:column headerText="Id Conciliacion" sortBy="#{obj.id}">                        
+                        <h:outputText value="#{obj.id}" title="#{obj.id}"/>
+                    </p:column>
+                        
+                     <p:column headerText="Estado" sortBy="#{obj.estadoProceso}" filterBy="#{obj.estadoProceso}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItem itemLabel="En proceso" itemValue="0" />
+                                <f:selectItem itemLabel="Registrada" itemValue="1" />
+                            </p:selectOneMenu>
+                        </f:facet>
+                         <h:outputText value="#{obj.estadoProcesoStr}"/>
+                    </p:column>
+                     
+                     <p:column headerText="Facturas contenidas" sortBy="#{obj.cantidadFacturas}">
+                        <h:outputText value="#{obj.cantidadFacturas}" title="#{obj.cantidadFacturas}"/>
+                    </p:column>
+                     
+                     <p:column headerText="Facturas Registradas Exitosamente">
+                        <h:outputText value="#{obj.cantidadFacturasRegistradas}" title="#{obj.cantidadFacturasRegistradas}"/>
+                    </p:column>
+
+                    <p:column headerText="Usuario Crea" sortBy="#{obj.usuarioCrea}">
+                        <h:outputText value="#{obj.usuarioCrea}" title="#{obj.usuarioCrea}"/>
+                    </p:column>
+
+                     <p:column headerText="Fecha Creación" sortBy="#{obj.fechaHoraCrea}">                        
+                        <h:outputText value="#{obj.fechaHoraCrea}" title="#{obj.fechaHoraCrea}"/>
+                    </p:column>
+                     
+                     <p:column headerText="Fecha Fin Procesamiento" sortBy="#{obj.horaFinalizacionRegistro}">                        
+                        <h:outputText value="#{obj.horaFinalizacionRegistro}" title="#{obj.horaFinalizacionRegistro}"/>
+                    </p:column>  
+                        
+                    <p:column headerText="Valor">                        
+                        <h:outputText value="#{obj.valor}" title="#{obj.valor}"/>
+                    </p:column>
+                    
+                </p:dataTable>
+                 </h:form>
+             </p:panel>
             
              <p:dialog header="Conciliaciones Masivas" id="dialogoResponderConciliaciones" widgetVar="dialogoGestionarConciliaciones" appendTo="@(body)" modal="true"  width="95%" dynamic="true">
                 <p:ajax event="open" oncomplete="PF('tablaWidgetDetallesResponder').filter();"/>

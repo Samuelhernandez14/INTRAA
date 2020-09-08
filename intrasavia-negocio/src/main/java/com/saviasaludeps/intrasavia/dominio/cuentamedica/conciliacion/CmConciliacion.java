@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.math.BigDecimal;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -35,6 +36,13 @@ public class CmConciliacion extends Auditoria implements Cloneable{
     private BigDecimal porcentaje;
     private String representanteEps;
     private String representanteIps;
+    private Integer estadoProceso;
+    private Integer cantidadFacturas;
+    private Integer cantidadFacturasRegistradas;
+    private Date horaFinalizacionRegistro;
+    
+    public static final int ESTADO_EN_PROCESO = 0;
+    public static final int ESTADO_REGISTRADA = 1;
     
     public CmConciliacion() {
     }
@@ -206,12 +214,61 @@ public class CmConciliacion extends Auditoria implements Cloneable{
     public void setRepresentanteIps(String representanteIps) {
         this.representanteIps = representanteIps;
     }
-     
-    @Override
-    public String toString() {
-        return "CmConciliacion{" + "id=" + id + ", cntPrestadores=" + cntPrestadores + ", cmGlosaRespuestas=" + cmGlosaRespuestas + ", valorFacturasPrecalculado=" + valorFacturasPrecalculado + ", valorFacturasGlosaInicialPrecalculado=" + valorFacturasGlosaInicialPrecalculado + ", valorFacturasPendienteActualPrecalculado=" + valorFacturasPendienteActualPrecalculado + ", tipoEstadoRespuesta=" + tipoEstadoRespuesta + ", porcentajeAceptadoIps=" + porcentajeAceptadoIps + ", valorAceptadoIps=" + valorAceptadoIps + ", porcentajePagadoEps=" + porcentajePagadoEps + ", valorPagadoEps=" + valorPagadoEps + ", observacion=" + observacion + '}';
+
+    public Integer getEstadoProceso() {
+        return estadoProceso;
     }
 
-   
-  
+    public void setEstadoProceso(Integer estadoProceso) {
+        this.estadoProceso = estadoProceso;
+    }
+
+    public Integer getCantidadFacturas() {
+        return cantidadFacturas;
+    }
+
+    public void setCantidadFacturas(Integer cantidadFacturas) {
+        this.cantidadFacturas = cantidadFacturas;
+    }
+
+    public Integer getCantidadFacturasRegistradas() {
+        return cantidadFacturasRegistradas;
+    }
+
+    public void setCantidadFacturasRegistradas(Integer cantidadFacturasRegistradas) {
+        this.cantidadFacturasRegistradas = cantidadFacturasRegistradas;
+    }
+
+    public Date getHoraFinalizacionRegistro() {
+        return horaFinalizacionRegistro;
+    }
+
+    public void setHoraFinalizacionRegistro(Date horaFinalizacionRegistro) {
+        this.horaFinalizacionRegistro = horaFinalizacionRegistro;
+    }
+
+     public String getEstadoProcesoStr() {
+        String _str = "";     
+         if (estadoProceso != null) {
+             switch (estadoProceso) {
+                 case ESTADO_EN_PROCESO:
+                     _str = "En proceso";
+                     break;
+                 case ESTADO_REGISTRADA:
+                     _str = "Registrada";
+                     break;
+                 default:
+                     _str = "";
+                     break;
+             }
+         }
+     
+        return _str;
+    }
+
+    @Override
+    public String toString() {
+        return "CmConciliacion{" + "id=" + id + ", cntPrestadores=" + cntPrestadores + ", valorFacturasPrecalculado=" + valorFacturasPrecalculado + ", valorFacturasGlosaInicialPrecalculado=" + valorFacturasGlosaInicialPrecalculado + ", valorFacturasPendienteActualPrecalculado=" + valorFacturasPendienteActualPrecalculado + ", valorFacturasPendienteActualMasivo=" + valorFacturasPendienteActualMasivo + ", valorFacturasPagadoEpsPrecalculado=" + valorFacturasPagadoEpsPrecalculado + ", valorFacturasAceptadoIpsPrecalculado=" + valorFacturasAceptadoIpsPrecalculado + ", tipoEstadoRespuesta=" + tipoEstadoRespuesta + ", porcentajeAceptadoIps=" + porcentajeAceptadoIps + ", valorAceptadoIps=" + valorAceptadoIps + ", porcentajePagadoEps=" + porcentajePagadoEps + ", valorPagadoEps=" + valorPagadoEps + ", observacion=" + observacion + ", valor=" + valor + ", porcentaje=" + porcentaje + ", representanteEps=" + representanteEps + ", representanteIps=" + representanteIps + ", estadoProceso=" + estadoProceso + ", cantidadFacturas=" + cantidadFacturas + '}';
+    }
+     
 }
