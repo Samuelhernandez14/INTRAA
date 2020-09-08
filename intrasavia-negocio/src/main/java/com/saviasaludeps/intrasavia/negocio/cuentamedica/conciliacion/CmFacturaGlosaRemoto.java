@@ -75,6 +75,19 @@ public interface CmFacturaGlosaRemoto {
      * @throws Exception 
      */
     void actualizarTipoAuditoria(ParamConsulta paramConsulta) throws Exception;
+    /**
+     * Metodo que permite actualizar los valors de detalles para ser cargados y
+     * aprobador por perfiles de auditoria
+     * @param paramConsulta
+     * @throws Exception 
+     */
+    void actualizarValoresAuditoria(ParamConsulta paramConsulta) throws Exception;
     
+    /**
+     * Metodo que permite borrar los valores temporales de auditoria
+     * @param paramConsulta
+     * @throws java.lang.Exception 
+     */
+    void borrarValoresAuditoria(ParamConsulta paramConsulta)throws java.lang.Exception;
     
 }

@@ -24,6 +24,7 @@ public class AsegInforme extends Auditoria {
     private int registros;
     private String ruta;
     private String archivo;
+    private String observacion;
     //private String usuarioCrea;
     //private String terminalCrea;
     //private Date fechaHoraCrea;
@@ -151,6 +152,20 @@ public class AsegInforme extends Auditoria {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.AsegInformes[ id=" + id + " ]";
+    }
+
+    /**
+     * @return the observacion
+     */
+    public String getObservacion() {
+        return observacion;
+    }
+
+    /**
+     * @param observacion the observacion to set
+     */
+    public void setObservacion(String observacion) {
+        this.observacion = observacion;
     }
     
 }

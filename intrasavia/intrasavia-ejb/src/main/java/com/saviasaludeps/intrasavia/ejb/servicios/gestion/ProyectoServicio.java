@@ -498,6 +498,9 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
         obj.setUsuarioModifica(per.getUsuarioModifica());
         obj.setTerminalModifica(per.getTerminalModifica());
         obj.setFechaHoraModifica(per.getFechaHoraModifica());
+        if (per.getPersonasIdCrea()!=null){
+            obj.setPersonaCrea(new Persona (per.getPersonasIdCrea().getId()));
+        }
         return obj;
     }
 
@@ -513,7 +516,9 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
         }
         per.setAreasId(new Areas(obj.getArea().getId()));
         per.setPersonasId(new Personas(obj.getPersona().getId()));
-        per.setPersonasIdCrea(new Personas(obj.getPersonaCrea().getId()));
+        if (obj.getPersonaCrea()!=null) {
+            per.setPersonasIdCrea(new Personas(obj.getPersonaCrea().getId()));
+        }
         per.setNombre(obj.getNombre());
         per.setDescripcion(obj.getDescripcion());
         per.setTipoGenerico(obj.isTipoGenerico());

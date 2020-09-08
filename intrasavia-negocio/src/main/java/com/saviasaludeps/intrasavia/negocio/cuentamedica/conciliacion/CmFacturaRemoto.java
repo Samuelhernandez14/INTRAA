@@ -101,4 +101,11 @@ public interface CmFacturaRemoto {
      */
     public Map<String, CmFactura> hashCosultarPorRadicado(ParamConsulta paramConsulta) throws java.lang.Exception;
     
+    /**
+     * metodo que permite realizar historial de proceso a una factura
+     * @param paramConsulta
+     * @throws Exception 
+     */
+    public void actualizarHistorialProcesoFactura(ParamConsulta paramConsulta) throws Exception;
+    
 }
