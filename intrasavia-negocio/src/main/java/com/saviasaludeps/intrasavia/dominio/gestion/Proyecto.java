@@ -27,6 +27,7 @@ public class Proyecto extends Auditoria {
     private Contrato contrato;
     private Area area;
     private Persona persona;
+    private Persona personaCrea;
     private Proveedor proveedor;
     private boolean tipoGenerico;
     private String nombre;
@@ -219,5 +220,15 @@ public class Proyecto extends Auditoria {
     public void setListaAgrupadores(List<Agrupador> listaAgrupadores) {
         this.listaAgrupadores = listaAgrupadores;
     }
+
+    public Persona getPersonaCrea() {
+        return personaCrea;
+    }
+
+    public void setPersonaCrea(Persona personaCrea) {
+        this.personaCrea = personaCrea;
+    }
+    
+    
 
 }

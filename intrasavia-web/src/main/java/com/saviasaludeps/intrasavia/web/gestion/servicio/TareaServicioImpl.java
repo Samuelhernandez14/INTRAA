@@ -204,6 +204,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                 return;
             }
             bean.auditoriaGuardar(bean.getObjeto());
+            bean.getObjeto().setPersonaCrea(bean.getObjeto().getPersona());
             bean.getObjeto().setId(getTareaRemoto().insertar(bean.getObjeto()));
             registrarCambioEstado(bean);
             getProyectoRemoto().actualizarAvance(bean.getObjeto().getProyecto().getId());
