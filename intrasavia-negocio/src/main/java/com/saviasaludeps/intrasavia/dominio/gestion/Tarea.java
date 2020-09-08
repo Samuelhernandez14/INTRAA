@@ -49,6 +49,7 @@ public class Tarea extends Auditoria {
     private Persona persona;
     private Agrupador agrupador;
     private Agrupador agrupadorHijo;
+    private Persona personaCrea;
 
     public Tarea() {
     }
@@ -291,5 +292,15 @@ public class Tarea extends Auditoria {
     public String toString() {
         return "Tarea{" + "id=" + id + ", proyecto=" + proyecto + ", tipo=" + tipo + ", estado=" + estado + ", nombre=" + nombre + ", descripcion=" + descripcion + ", recurrencia=" + recurrencia + ", priorizacion=" + priorizacion + ", maeEstado=" + maeEstado + ", fechaInicio=" + fechaInicio + ", fechaFin=" + fechaFin + ", fechaInicioReal=" + fechaInicioReal + ", fechaFinReal=" + fechaFinReal + ", avance=" + avance + ", listaActividades=" + listaActividades + ", listaAdjuntos=" + listaAdjuntos + ", persona=" + persona + ", agrupador=" + agrupador + ", agrupadorHijo=" + agrupadorHijo + '}';
     }
+
+    public Persona getPersonaCrea() {
+        return personaCrea;
+    }
+
+    public void setPersonaCrea(Persona personaCrea) {
+        this.personaCrea = personaCrea;
+    }
+    
+    
 
 }

@@ -156,6 +156,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
     private void guardar(ProyectoBean bean) {
         try {
             bean.auditoriaGuardar(bean.getObjeto());
+            bean.getObjeto().setPersonaCrea(bean.getConexion().getPersona());
             bean.getObjeto().setId(getProyectoRemoto().insertar(bean.getObjeto()));
             if (bean.getObjeto().getListaAgrupadores() != null) {
                 for (Agrupador agrupador : bean.getObjeto().getListaAgrupadores()) {

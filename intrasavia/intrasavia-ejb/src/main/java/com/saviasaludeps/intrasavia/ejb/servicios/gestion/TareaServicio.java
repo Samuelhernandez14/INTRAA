@@ -537,6 +537,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
         if (obj.getPersona() != null) {
             per.setPersonasId(new Personas(obj.getPersona().getId()));
         }
+        per.setPersonasIdCrea(new Personas(obj.getPersonaCrea().getId()));
         per.setRecurrencia(obj.getRecurrencia());
         per.setNombre(obj.getNombre());
         per.setDescripcion(obj.getDescripcion());

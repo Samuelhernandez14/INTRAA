@@ -116,7 +116,7 @@ public class KanbanBean extends Url {
                 case Url.ACCION_ADICIONAL_1:
                     break;
                 case Url.ACCION_ADICIONAL_2:
-                    construirKanban();
+                    //construirKanban();
                     break;
                 default:
                     break;
@@ -314,6 +314,7 @@ public class KanbanBean extends Url {
                         .createMethodExpression(fc.getELContext(),
                                 "#{kanbanBean.gestionar(" + tarea.getId() + ")}", null,
                                 new Class[]{KanbanServicioIface.class});
+                btnEditar.setOncomplete("remoteActualizarKanban");
                 btnEditar.addActionListener(new MethodExpressionActionListener(methodExpressionEditar));
                 panel.getChildren().add(descripcion);
                 panel.getChildren().add(responsable);
