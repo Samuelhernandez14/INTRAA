@@ -352,6 +352,7 @@ public class CmFacturaServicio extends GenericoServicio implements CmFacturaLoca
          ent.setMarcacion(neg.getMarcacion());
          ent.setFechaMarcacion(neg.getFechaMarcacion());
          ent.setFechaVencimiento(neg.getFechaVencimiento());
+         ent.setHistorialProceso(neg.getHistorialProceso());
          ent.setTipoAuditoria(neg.getTipoAuditoria());
          ent.setUsuarioCrea(neg.getUsuarioCrea());
          ent.setTerminalCrea(neg.getTerminalCrea());
@@ -392,6 +393,7 @@ public class CmFacturaServicio extends GenericoServicio implements CmFacturaLoca
          neg.setValorInicialGlosa(ent.getValorInicialGlosa());
          neg.setValorPendienteActual(ent.getValorPendienteActual());
          neg.setUsuarioGestiona(ent.getUsuarioGestiona());
+         neg.setHistorialProceso(ent.getHistorialProceso());
          neg.setMarcacion(ent.getMarcacion());
          neg.setFechaMarcacion(ent.getFechaMarcacion());
          neg.setFechaVencimiento(ent.getFechaVencimiento());
@@ -541,6 +543,25 @@ public class CmFacturaServicio extends GenericoServicio implements CmFacturaLoca
         }
         return mapFacturasEncontradas;
     }
-     
+    @Override
+    public void actualizarHistorialProcesoFactura(ParamConsulta paramConsulta) throws java.lang.Exception {
+       try {         
+           if (paramConsulta.getParametroConsulta1() != null
+                   && paramConsulta.getParametroConsulta2() != null) {
 
+               String hql = "UPDATE CmFacturas f SET"
+                       + " f.historialProceso =:historialProceso"
+                       + " WHERE f.id = :id ";
+               Query query = getEntityManager().createQuery(hql);
+               query.setParameter("historialProceso", paramConsulta.getParametroConsulta1());
+               query.setParameter("id", paramConsulta.getParametroConsulta2());
+               query.executeUpdate();
+           }
+        } catch (Exception e) {
+            Exception(ACTUALIZAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+    }
+    
 }
