@@ -101,7 +101,7 @@ public interface ReporteRemoto {
      * @return
      * @throws Exception 
      */
-    List<VAsegMaestrosSubsidiado> consultarReporteAfiliadosNuevosMS (Date fechaInicio, Date fechaFin) throws Exception;
+    List<VAsegMaestrosSubsidiado> consultarReporteAfiliadosNuevosMS (int idReporte, Date fechaInicio, Date fechaFin) throws Exception;
     
     /**
      * Consultar registros de la Vista VAsegNovedadesAfiliado que 
@@ -111,7 +111,7 @@ public interface ReporteRemoto {
      * @return
      * @throws Exception 
      */
-    List<VAsegNovedadSubsidiado> consultarReporteNovedadesAfiliadoNS(Date fechaInicio, Date fechaFin) throws Exception;
+    List<VAsegNovedadSubsidiado> consultarReporteNovedadesAfiliadoNS(int idReporte, Date fechaInicio, Date fechaFin) throws Exception;
     
     /**
      * Consultar registros de la Vista VAsegTraslados que 
@@ -121,7 +121,7 @@ public interface ReporteRemoto {
      * @return
      * @throws Exception 
      */
-    List<VAsegTraslado> consultarReporteTrasladoS1(Date fechaInicio, Date fechaFin) throws Exception;
+    List<VAsegTraslado> consultarReporteTrasladoS1(int idReporte, Date fechaInicio, Date fechaFin) throws Exception;
     
     /**
      * Consultar registros de la Vista VAsegPortabilidades que 

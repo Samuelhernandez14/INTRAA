@@ -267,7 +267,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
             strQuery += " a.primerApellido = :primerApellido ,";
             strQuery += " a.segundoApellido = :segundoApellido ,";
             //Cambio fecha nacimiento
-            SimpleDateFormat formatoFecha = new SimpleDateFormat("YYYY-MM-dd");
+            SimpleDateFormat formatoFecha = new SimpleDateFormat("yyyy-MM-dd");
             String fechaNacimiento = formatoFecha.format(obj.getFechaNacimiento());
             strQuery += " a.fechaNacimiento = '" + fechaNacimiento + "', ";
 //            strQuery += " a.fechaNacimiento = :fechaNacimiento ,";

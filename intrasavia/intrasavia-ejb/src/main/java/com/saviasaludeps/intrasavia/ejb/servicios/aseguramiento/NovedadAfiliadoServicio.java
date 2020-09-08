@@ -271,6 +271,7 @@ public class NovedadAfiliadoServicio extends GenericoServicio implements Novedad
         obj.setValorAnterior(per.getValorAnterior());
         obj.setValorNuevo(per.getValorNuevo());
         obj.setFechaMarcacion(per.getFechaMarcacion());
+        obj.setAsegInformesIdMarcacion(per.getAsegInformesIdMarcacion());
         obj.setMaeEstadoNovedad(per.getMaeEstadoNovedad());// validar porqué esta este campo si tenemos una relación con la tabla maestra
         obj.setObservacion(per.getObservacion());
         obj.setSincronizado(per.getSincronizado());
@@ -328,6 +329,7 @@ public class NovedadAfiliadoServicio extends GenericoServicio implements Novedad
         per.setValorAnterior(obj.getValorAnterior());
         per.setValorNuevo(obj.getValorNuevo());
         per.setFechaMarcacion(obj.getFechaMarcacion());
+        per.setAsegInformesIdMarcacion(obj.getAsegInformesIdMarcacion());
         per.setMaeEstadoNovedad(obj.getMaeEstadoNovedad());// validar porqué esta este campo si tenemos una relación con la tabla maestra
         per.setObservacion(obj.getObservacion());
         per.setSincronizado(obj.getSincronizado());
@@ -433,6 +435,124 @@ public class NovedadAfiliadoServicio extends GenericoServicio implements Novedad
             cerrarEntityManager();
         }
         return novedadResult;
+    }
+    
+    @Override
+    public void actualizarNovedadesReporteAfiliadosNuevosMS (AsegRegistroNovedad novedad, Date fechaDesde, Date fechaHasta) throws java.lang.Exception {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        SimpleDateFormat sdfCorto = new SimpleDateFormat("yyyy-MM-dd");
+        try {
+            //getEntityManager().merge(castNegocioEntidad(obj));
+            Session session = getEntityManager().unwrap(Session.class);
+            String strQuery = "UPDATE AsegRegistroNovedades a SET ";
+            strQuery += " a.fechaMarcacion = '" + sdf.format(novedad.getFechaMarcacion()) + "' ,";
+            strQuery += " a.asegInformesIdMarcacion = " + novedad.getAsegInformesIdMarcacion() + " ,";
+            strQuery += " a.usuarioModifica = '" + novedad.getUsuarioModifica()+ "' ,";
+            strQuery += " a.fechaHoraModifica = '"+ sdf.format(novedad.getFechaHoraModifica()) + "' ,";
+            strQuery += " a.terminalModifica = '" + novedad.getTerminalModifica() + "' ";
+            strQuery += " WHERE a.fechaMarcacion IS NULL ";
+            strQuery += " AND a.fechaNovedad >= '" + sdfCorto.format(fechaDesde) + "' ";
+            strQuery += " AND a.fechaNovedad <= '" + sdfCorto.format(fechaHasta) + "' ";
+            strQuery += " AND a.asegMaNovedadesId.id = 233 "; // id de Afiliado Nuevo
+            org.hibernate.Query query = session.createQuery(strQuery);
+            
+            //query.setProperties(regn);
+            query.executeUpdate();
+            
+        } catch (NoResultException e) {
+
+        } catch (Exception e) {
+            Exception(ACTUALIZAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+    }
+    
+    @Override
+    public void actualizarNovedadesReporteNovedadesNS (AsegRegistroNovedad novedad, Date fechaDesde, Date fechaHasta) throws java.lang.Exception {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        SimpleDateFormat sdfCorto = new SimpleDateFormat("yyyy-MM-dd");
+        try {
+            //getEntityManager().merge(castNegocioEntidad(obj));
+            Session session = getEntityManager().unwrap(Session.class);
+            String strQuery = "UPDATE AsegRegistroNovedades a SET ";
+            strQuery += " a.fechaMarcacion = '" + sdf.format(novedad.getFechaMarcacion()) + "' ,";
+            strQuery += " a.asegInformesIdMarcacion = " + novedad.getAsegInformesIdMarcacion() + " ,";
+            strQuery += " a.usuarioModifica = '" + novedad.getUsuarioModifica()+ "' ,";
+            strQuery += " a.fechaHoraModifica = '"+ sdf.format(novedad.getFechaHoraModifica()) + "' ,";
+            strQuery += " a.terminalModifica = '" + novedad.getTerminalModifica() + "' ";
+            strQuery += " WHERE a.fechaMarcacion IS NULL ";
+            strQuery += " AND a.fechaNovedad >= '" + sdfCorto.format(fechaDesde) + "' ";
+            strQuery += " AND a.fechaNovedad <= '" + sdfCorto.format(fechaHasta) + "' ";
+            strQuery += " AND a.asegMaNovedadesId.id <> 233 "; // id de Afiliado Nuevo que no debe incluirse
+            org.hibernate.Query query = session.createQuery(strQuery);
+            
+            //query.setProperties(regn);
+            query.executeUpdate();
+            
+        } catch (NoResultException e) {
+
+        } catch (Exception e) {
+            Exception(ACTUALIZAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+    }
+    
+    @Override
+    public void actualizarNovedadesReporteTrasladosS1 (AsegRegistroNovedad novedad, Date fechaDesde, Date fechaHasta) throws java.lang.Exception {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        SimpleDateFormat sdfCorto = new SimpleDateFormat("yyyy-MM-dd");
+        try {
+            //getEntityManager().merge(castNegocioEntidad(obj));
+            Session session = getEntityManager().unwrap(Session.class);
+            String strQuery = "UPDATE AsegRegistroNovedades a SET ";
+            strQuery += " a.fechaMarcacion = '" + sdf.format(novedad.getFechaMarcacion()) + "' ,";
+            strQuery += " a.asegInformesIdMarcacion = " + novedad.getAsegInformesIdMarcacion() + " ,";
+            strQuery += " a.usuarioModifica = '" + novedad.getUsuarioModifica()+ "' ,";
+            strQuery += " a.fechaHoraModifica = '"+ sdf.format(novedad.getFechaHoraModifica()) + "' ,";
+            strQuery += " a.terminalModifica = '" + novedad.getTerminalModifica() + "' ";
+            strQuery += " WHERE a.fechaMarcacion IS NULL ";
+            strQuery += " AND a.fechaNovedad >= '" + sdfCorto.format(fechaDesde) + "' ";
+            strQuery += " AND a.fechaNovedad <= '" + sdfCorto.format(fechaHasta) + "' ";
+            strQuery += " AND a.asegMaNovedadesId.id = 233 "; // id Afiliado nuevo y traslado PENDIENTE RESPUESTA NEGOCIO
+            org.hibernate.Query query = session.createQuery(strQuery);
+            
+            //query.setProperties(regn);
+            query.executeUpdate();
+            
+        } catch (NoResultException e) {
+
+        } catch (Exception e) {
+            Exception(ACTUALIZAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+    }
+    
+    @Override
+    public void actualizarNovedadesPorIdReporte (int idReporte) throws java.lang.Exception {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        SimpleDateFormat sdfCorto = new SimpleDateFormat("yyyy-MM-dd");
+        try {
+            //getEntityManager().merge(castNegocioEntidad(obj));
+            Session session = getEntityManager().unwrap(Session.class);
+            String strQuery = "UPDATE AsegRegistroNovedades a SET ";
+            strQuery += " a.fechaMarcacion = NULL , ";
+            strQuery += " a.asegInformesIdMarcacion = NULL  ";
+            strQuery += " WHERE a.asegInformesIdMarcacion = " + idReporte; 
+            org.hibernate.Query query = session.createQuery(strQuery);
+            
+            //query.setProperties(regn);
+            query.executeUpdate();
+            
+        } catch (NoResultException e) {
+
+        } catch (Exception e) {
+            Exception(ACTUALIZAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
     }
 
 }
