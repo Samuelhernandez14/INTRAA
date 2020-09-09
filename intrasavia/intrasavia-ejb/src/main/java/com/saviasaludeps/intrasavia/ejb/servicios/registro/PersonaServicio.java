@@ -14,6 +14,7 @@ import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.ejb.entidades.Areas;
 import com.saviasaludeps.intrasavia.ejb.entidades.Empresas;
+import com.saviasaludeps.intrasavia.ejb.entidades.GpConfiguracion;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpProyectos;
 import com.saviasaludeps.intrasavia.ejb.entidades.Usuarios;
 import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
@@ -410,6 +411,28 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
         Integer idPersonaArea = (per.getAreasId().getPersonasId() != null
                 && per.getAreasId().getPersonasId().getId() != null)
                 ? per.getAreasId().getPersonasId().getId() : null;
+        if (per.getGpConfiguracionList() != null) {
+            obj.setListaGpConfiguracion(new ArrayList<>());
+            com.saviasaludeps.intrasavia.dominio.registro.GpConfiguracion objConfiguracion = new com.saviasaludeps.intrasavia.dominio.registro.GpConfiguracion();
+            for (GpConfiguracion gpConfiguracion : per.getGpConfiguracionList()) {
+                objConfiguracion.setFechaHoraCrea(gpConfiguracion.getFechaHoraCrea());
+                objConfiguracion.setFechaHoraModifica(gpConfiguracion.getFechaHoraModifica());
+                objConfiguracion.setId(gpConfiguracion.getId());
+                objConfiguracion.setPersona(new Persona(gpConfiguracion.getPersonasId().getId()));
+                objConfiguracion.setProyectoAsignacion(gpConfiguracion.getProyectoAsignacion());
+                objConfiguracion.setProyectoGestion(gpConfiguracion.getProyectoGestion());
+                objConfiguracion.setReporteDiario(gpConfiguracion.getReporteDiario());
+                objConfiguracion.setTareaAsignacion(gpConfiguracion.getTareaAsignacion());
+                objConfiguracion.setTareaGestion(gpConfiguracion.getTareaGestion());
+                objConfiguracion.setTareaVence(gpConfiguracion.getTareaVence());
+                objConfiguracion.setTareaVencida(gpConfiguracion.getTareaVencida());
+                objConfiguracion.setTerminalCrea(gpConfiguracion.getTerminalCrea());
+                objConfiguracion.setTerminalModifica(gpConfiguracion.getTerminalModifica());
+                objConfiguracion.setUsuarioCrea(gpConfiguracion.getUsuarioCrea());
+                objConfiguracion.setUsuarioModifica(gpConfiguracion.getUsuarioModifica());
+                obj.getListaGpConfiguracion().add(objConfiguracion);
+            }
+        }     
         area.setPersona(new Persona(idPersonaArea));
         obj.setArea(area);
         obj.setMaeCargo(per.getMaeCargo());
@@ -465,26 +488,27 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
         return per;
     }
 
-//    @Override
-//    public List<Persona> consultarPorUsuario(int usuarioId) throws Exception {
-//        List<Persona> listResult = new ArrayList();
-//        try {
-//            String strQuery = "FROM Personas p "
-//                    + "WHERE p.usuariosId.id = :usuarioId "
-//                    + "ORDER BY p.nombreCompleto ASC";
-//            List<Personas> list = getEntityManager().createQuery(strQuery)
-//                    .setParameter("usuarioId", usuarioId)
-//                    .getResultList();
-//            for (Personas per : list) {
-//                listResult.add(castEntidadNegocio(per));
-//            }
-//        } catch (NoResultException e) {
-//            listResult = new ArrayList();
-//        } catch (Exception e) {
-//            Exception(CONSULTAR_TODOS, e);
-//        } finally {
-//            cerrarEntityManager();
-//        }
-//        return listResult;
-//    }
+    @Override
+    public Persona consultarPorUsuario(int usuarioId) throws Exception {
+        Persona obj = new Persona();
+        try {
+            String strQuery = "FROM Personas p "
+                    + "WHERE p.usuariosId.id = :usuarioId "
+                    + "ORDER BY p.nombreCompleto ASC";
+            Personas result = (Personas) getEntityManager().createQuery(strQuery)
+                    .setParameter("usuarioId", usuarioId)
+                    .setMaxResults(1)
+                    .getSingleResult();
+            if (result != null) {
+                obj = castEntidadNegocio(result);
+            }
+        } catch (NoResultException e) {
+            obj = null;
+        } catch (Exception e) {
+            Exception(CONSULTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return obj;
+    }
 }
