@@ -814,10 +814,10 @@
                 </p:scrollPanel>
             </p:dialog>
 
-            <p:dialog header="Consultar Usuarios" widgetVar="dialogoUsuarioCrear" appendTo="@(body)" modal="true" style="max-width: 90%;" dynamic="true" onHide="asignarUsuario()">
+            <p:dialog header="Consultar Usuarios" widgetVar="dialogoUsuarioCrear" appendTo="@(body)" modal="true" style="max-width: 90%;" dynamic="true" onShow="PF('tablaWidget').filter()" onHide="asignarUsuario()">
                     <h:form id="frmUsuarioCrear">
                         <div align="right">
-                            <p:commandButton rendered="#{personaBean.accionAdicional1}" title="Refrescar" actionListener="#{personaBean.refrescarUsuario()}" icon="ui-icon-refresh"/>
+                            <p:commandButton rendered="#{personaBean.accionAdicional1}" title="Refrescar" actionListener="#{personaBean.refrescarUsuario()}" oncomplete="PF('tablaWidget').filter()" icon="ui-icon-refresh"/>
                             <p:commandButton rendered="#{personaBean.accionAdicional2}" immediate="true" action="#{personaBean.crearUsuario()}" icon="ui-icon-document" title="Crear"/>
                         </div>
                         <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="obj" value="#{personaBean.lazyUsuario}" rowKey="#{obj.id}"
@@ -859,10 +859,10 @@
                     </h:form>
             </p:dialog>
             
-            <p:dialog header="Consultar Usuarios" widgetVar="dialogoUsuarioEditar" appendTo="@(body)" modal="true" style="max-width: 90%;" dynamic="true" onHide="asignarUsuario()">
+            <p:dialog header="Consultar Usuarios" widgetVar="dialogoUsuarioEditar" appendTo="@(body)" modal="true" style="max-width: 90%;" dynamic="true" onShow="PF('tablaWidget').filter()" onHide="asignarUsuario()">
                     <h:form id="frmUsuarioEditar">
                         <div align="right">
-                            <p:commandButton rendered="#{personaBean.accionAdicional1}" title="Refrescar" actionListener="#{personaBean.refrescarUsuario()}" icon="ui-icon-refresh"/>
+                            <p:commandButton rendered="#{personaBean.accionAdicional1}" title="Refrescar" actionListener="#{personaBean.refrescarUsuario()}" oncomplete="PF('tablaWidget').filter()" icon="ui-icon-refresh"/>
                             <p:commandButton rendered="#{personaBean.accionAdicional2}" immediate="true" action="#{personaBean.crearUsuario()}" icon="ui-icon-document" title="Crear"/>
                         </div>
                         <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="obj" value="#{personaBean.lazyUsuario}" rowKey="#{obj.id}"
