@@ -210,7 +210,7 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
             paramConsulta.setCantidadRegistros(10000);
             paramConsulta.setRegistrosPagina(10000);
             paramConsulta.setParametroConsulta2(bean.getConexion().getUsuario().getId());
-            if (objArea != null) {
+            if (objArea != null && objAreaCargo == null) {
                 paramConsulta.setParametroConsulta3(objArea.getId());
             }
             List<Tarea> listaTareas = getTareaRemoto().consultarLista(paramConsulta);
