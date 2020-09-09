@@ -722,5 +722,15 @@
             <value>#{reporteCuentasMedicasServicio}</value>
         </managed-property>
     </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>configuracionBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.registro.bean.ConfiguracionBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>configuracionServicio</property-name>
+            <value>#{configuracionServicio}</value>
+        </managed-property>
+    </managed-bean>
 
 </faces-config>

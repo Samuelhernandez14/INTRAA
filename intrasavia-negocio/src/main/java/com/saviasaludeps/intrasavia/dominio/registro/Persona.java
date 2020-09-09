@@ -49,6 +49,8 @@ public class Persona extends Auditoria {
     private Date fechaNacimiento;
     private List<Proyecto> listaProyectos;
     private List<Tarea> listaTareas;
+    private List<GpConfiguracion> listaGpConfiguracion;
+    private GpConfiguracion gpConfiguracion;
 
     public Persona() {
     }
@@ -283,6 +285,22 @@ public class Persona extends Auditoria {
 
     public void setModSistemas(boolean modSistemas) {
         this.modSistemas = modSistemas;
+    }
+
+    public List<GpConfiguracion> getListaGpConfiguracion() {
+        return listaGpConfiguracion;
+    }
+
+    public void setListaGpConfiguracion(List<GpConfiguracion> listaGpConfiguracion) {
+        this.listaGpConfiguracion = listaGpConfiguracion;
+    }
+
+    public GpConfiguracion getGpConfiguracion() {
+        return gpConfiguracion;
+    }
+
+    public void setGpConfiguracion(GpConfiguracion gpConfiguracion) {
+        this.gpConfiguracion = gpConfiguracion;
     }
 
     @Override

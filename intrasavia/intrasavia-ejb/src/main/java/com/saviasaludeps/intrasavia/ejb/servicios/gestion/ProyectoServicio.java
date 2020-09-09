@@ -433,18 +433,12 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                 strQuery = "SELECT DISTINCT p FROM GpTareas t "
                         + "LEFT JOIN t.gpAgrupadoresId a "
                         + "LEFT JOIN a.gpProyectosId p "
-                        + "WHERE p.personasId.id = :persona_tarea_id ";
-                
-                if (areaId != null) {
-                    strQuery += "AND p.areasId.id = :area_id ";
-                }
+                        + "WHERE (p.personasId.id = :persona_tarea_id " 
+                        + "OR t.personasId.id = :persona_tarea_id) ";
                 
                 query = getEntityManager().createQuery(strQuery);
                 if (personaId != null) {
                     query.setParameter("persona_tarea_id", personaId);
-                }
-                if (areaId != null) {
-                    query.setParameter("area_id", areaId);
                 }
                 list = query.getResultList();
                 for (GpProyectos per : list) {
