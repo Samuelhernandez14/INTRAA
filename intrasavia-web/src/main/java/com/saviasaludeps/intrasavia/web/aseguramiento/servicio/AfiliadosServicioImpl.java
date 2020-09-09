@@ -628,6 +628,18 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
                     // se adiciona la lista a la nueva lista de maestros
                     bean.setListaEstadosAfiliacion(listaEstadosActualizados);
                     break;
+                //2020-09-09 jyperez INC 298 permitir al rol analista poder editar un afiliado fallecido
+                case AfiliadosBean.ESTADO_AFILIACION_FALLECIDO:
+                    if (bean.isAccionAdicional5()) {
+                        listaEstadosActualizados.add(bean.getHashValorEstadosAfiliacion().get(AfiliadosBean.ESTADO_AFILIACION_FALLECIDO));
+                        listaEstadosActualizados.add(bean.getHashValorEstadosAfiliacion().get(AfiliadosBean.ESTADO_AFILIACION_RETIRADO));
+                    } else {
+                        // Se contemplan los estados Retirado, Fallecido y Pendiente de Soporte los cuales cargarán solo su propia opción
+                        listaEstadosActualizados.add(bean.getHashEstadosAfiliacion().get(bean.getObjeto().getMaeEstadoAfiliacion()));
+                    }
+                    // se adiciona la lista a la nueva lista de maestros
+                    bean.setListaEstadosAfiliacion(listaEstadosActualizados);
+                    break;
                 default:
                     // Se contemplan los estados Retirado, Fallecido y Pendiente de Soporte los cuales cargarán solo su propia opción
                     listaEstadosActualizados.add(bean.getHashEstadosAfiliacion().get(bean.getObjeto().getMaeEstadoAfiliacion()));
