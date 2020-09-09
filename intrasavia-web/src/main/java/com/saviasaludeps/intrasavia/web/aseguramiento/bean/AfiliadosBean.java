@@ -2186,8 +2186,10 @@ public class AfiliadosBean extends Url {
     public boolean validarEstadoFallecido(int estado) {
         boolean habilitar = false;
         try{
+            
             if (hashEstadosAfiliacion.get(estado).getValor().equals(ESTADO_AFILIACION_FALLECIDO)) {
-                habilitar = true;
+                //2020-09-09 jyperez INC 298 permitir al rol analista poder editar un afiliado fallecido
+                habilitar = !this.isAccionAdicional5();
             }
         }catch (Exception ex) {
             habilitar = false;
