@@ -211,6 +211,7 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
             paramConsulta.setRegistrosPagina(10000);
             List<Tarea> listaTareas = getTareaRemoto().consultarLista(paramConsulta);
             bean.setListaTareasFiltro(listaTareas);
+            bean.setListaTareas(listaTareas);
             //--------------------------------------
             //CARGAR PERSONAS (Depende del permiso adicional 1)
             //GENERAL --> Solo las personas de mi área
