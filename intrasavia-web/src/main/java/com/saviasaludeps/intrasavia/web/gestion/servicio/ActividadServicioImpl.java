@@ -189,15 +189,12 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
             } else {
                 listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), null, null, null);
             }
-            
             for (Proyecto proveedor : listaProyectos) {
                 hashProyectos.put(proveedor.getId(), proveedor);
             }
-            
             bean.setListaProyectos(listaProyectos);
             bean.setListaProyectosFiltro(listaProyectos);
             bean.setHashProyectos(hashProyectos);
-
             //CARGAR TAREAS
             ParamConsulta paramConsulta = new ParamConsulta();
             if (!bean.isAccionAdicional1()) {
@@ -215,7 +212,6 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
             }
             List<Tarea> listaTareas = getTareaRemoto().consultarLista(paramConsulta);
             bean.setListaTareasFiltro(listaTareas);
-            bean.setListaTareas(listaTareas);
 
             //--------------------------------------
             //CARGAR PERSONAS (Depende del permiso adicional 1)
@@ -251,9 +247,7 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
                 hashPersonas.put(persona.getId(), persona);
             }
             bean.setListaPersonas(listaPersonas);
-
             bean.setHashPersonas(hashPersonas);
-
         } catch (Exception ex) {
         }
     }
