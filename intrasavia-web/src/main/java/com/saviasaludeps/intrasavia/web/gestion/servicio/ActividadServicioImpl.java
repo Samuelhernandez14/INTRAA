@@ -189,15 +189,12 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
             } else {
                 listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), null, null, null);
             }
-            
             for (Proyecto proveedor : listaProyectos) {
                 hashProyectos.put(proveedor.getId(), proveedor);
             }
-            
             bean.setListaProyectos(listaProyectos);
             bean.setListaProyectosFiltro(listaProyectos);
             bean.setHashProyectos(hashProyectos);
-
             //CARGAR TAREAS
             ParamConsulta paramConsulta = new ParamConsulta();
             if (!bean.isAccionAdicional1()) {
@@ -205,18 +202,16 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
                 paramConsulta.setParametroConsulta2((persona == null) ? 0 : persona.getId());
                 //Área a cargo
                 paramConsulta.setParametroConsulta3((objAreaCargo == null) ? 0 : objAreaCargo.getId());
+                //if (objAreaCargo == null) {
+                //    paramConsulta.setParametroConsulta3(objArea.getId());
+                //}
             }
-            paramConsulta.setPrimerRegistro(1);
+            paramConsulta.setPrimerRegistro(0);
             paramConsulta.setCantidadRegistros(10000);
             paramConsulta.setRegistrosPagina(10000);
-            paramConsulta.setParametroConsulta2(bean.getConexion().getUsuario().getId());
-            if (objArea != null) {
-                paramConsulta.setParametroConsulta3(objArea.getId());
-            }
             List<Tarea> listaTareas = getTareaRemoto().consultarLista(paramConsulta);
             bean.setListaTareasFiltro(listaTareas);
             bean.setListaTareas(listaTareas);
-
             //--------------------------------------
             //CARGAR PERSONAS (Depende del permiso adicional 1)
             //GENERAL --> Solo las personas de mi área
@@ -251,9 +246,7 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
                 hashPersonas.put(persona.getId(), persona);
             }
             bean.setListaPersonas(listaPersonas);
-
             bean.setHashPersonas(hashPersonas);
-
         } catch (Exception ex) {
         }
     }
@@ -265,7 +258,6 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
                 bean.addMensaje("Debes escribir el nombre de la tarea");
                 return;
             }
-
             //CARGAR TAREAS
             HashMap<Integer, Tarea> hashTareas = new HashMap();
             List<Tarea> listaTareas = getTareaRemoto().consultarTodasPorNombre(bean.getParamConsulta());
@@ -282,5 +274,4 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
             //TODO: Catch exception
         }
     }
-
 }

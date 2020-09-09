@@ -142,7 +142,9 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
         CmConciliacion obj = null;
         try {
             CmConciliaciones per = (CmConciliaciones) getEntityManager().find(CmConciliaciones.class, id);
-            obj = castEntidadNegocio(per);
+            if(per != null){
+                obj = castEntidadNegocio(per);
+            }
         } catch (NoResultException e) {
             obj = null;
         } catch (Exception e) {
