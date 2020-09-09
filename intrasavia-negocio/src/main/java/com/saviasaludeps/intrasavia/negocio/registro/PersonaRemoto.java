@@ -97,6 +97,7 @@ public interface PersonaRemoto {
      * @throws java.lang.Exception 
      */
     List<Persona> consultarLista(int empresaId, Integer areaId, Integer proyectoId, String nombre) throws Exception;
-//    List<Persona> consultarPorNombre(ParamConsulta parametroConsulta) throws Exception;
+    
+    Persona consultarPorUsuario(int usuarioId) throws Exception;
     
 }

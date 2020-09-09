@@ -298,7 +298,14 @@ public class PersonaServicioImpl extends AccionesBO implements PersonaServicioIf
     
     private void seleccionarUsuario(PersonaBean bean) {
         try {
+            Persona persona = getPersonaRemoto().consultarPorUsuario(bean.getObjeto().getUsuario().getId());
+            
+            if (persona != null) {
+                bean.getObjeto().setUsuario(null);
+                throw new Exception("El usuario ya se encuentra asignado.");
+            }
             bean.getObjeto().setUsuario(getUsuarioRemoto().consultar(bean.getObjeto().getUsuario().getId()));
+            
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }

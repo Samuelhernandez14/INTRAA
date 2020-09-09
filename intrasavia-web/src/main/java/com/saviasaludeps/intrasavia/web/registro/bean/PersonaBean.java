@@ -552,6 +552,10 @@ public class PersonaBean extends Url {
         super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_ADICIONAL_1);
         getPersonaServicio().Accion(this);
+        if (getErrores().size() >= 1) {
+            generarMensajes();
+            return;
+        }
         setParamConsultaUsuarios(new ParamConsulta());
         RequestContext.getCurrentInstance().execute("PF('tablaWidget').clearFilters();");
         RequestContext.getCurrentInstance().execute("PF('dialogoUsuarioEditar').hide();");
