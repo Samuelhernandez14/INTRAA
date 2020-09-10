@@ -43,30 +43,30 @@ public class GpConfiguracionServicio  extends GenericoServicio implements GpConf
 
         try {
             String hql = "UPDATE GpConfiguracion SET "
-                    + " proyectoAsignacion = :proyectoAsignacion "
-                    + " proyectoGestion = :proyectoGestion "
-                    + " tareaAsignacion = :tareaAsignacion "
-                    + " tareaVence = :tareaVence "
-                    + " tareaVencida = :tareaVencida "
-                    + " tareaGestion = :tareaGestion "
-                    + " reporteDiario = :reporteDiario "
-                    + " usuarioModifica = :usuarioModifica "
-                    + " terminalModifica = :terminalModifica "
-                    + " fechaHoraModifica = :fechaHoraModifica "
+                    + "proyectoAsignacion = :proyectoAsignacion, "
+                    + "proyectoGestion = :proyectoGestion, "
+                    + "tareaAsignacion = :tareaAsignacion, "
+                    + "tareaVence = :tareaVence, "
+                    + "tareaVencida = :tareaVencida, "
+                    + "tareaGestion = :tareaGestion, "
+                    + "reporteDiario = :reporteDiario, "
+                    + "usuarioModifica = :usuarioModifica, "
+                    + "terminalModifica = :terminalModifica, "
+                    + "fechaHoraModifica = :fechaHoraModifica "
                     + "WHERE id = :id";
 
             Query query = getEntityManager().createQuery(hql);
             query.setParameter("proyectoAsignacion", obj.isProyectoAsignacion());
-            query.setParameter("proyectoGestion", obj.isProyectoAsignacion());
-            query.setParameter("tareaAsignacion", obj.isProyectoAsignacion());
-            query.setParameter("tareaVence", obj.isProyectoAsignacion());
-            query.setParameter("tareaVencida", obj.isProyectoAsignacion());
-            query.setParameter("tareaGestion", obj.isProyectoAsignacion());
-            query.setParameter("reporteDiario", obj.isProyectoAsignacion());
-            query.setParameter("usuarioModifica", obj.isProyectoAsignacion());
-            query.setParameter("terminalModifica", obj.isProyectoAsignacion());
-            query.setParameter("fechaHoraModifica", obj.isProyectoAsignacion());
-            query.setParameter("id", obj.isProyectoAsignacion());
+            query.setParameter("proyectoGestion", obj.isProyectoGestion());
+            query.setParameter("tareaAsignacion", obj.isTareaAsignacion());
+            query.setParameter("tareaVence", obj.isTareaVence());
+            query.setParameter("tareaVencida", obj.isTareaVencida());
+            query.setParameter("tareaGestion", obj.isTareaGestion());
+            query.setParameter("reporteDiario", obj.isReporteDiario());
+            query.setParameter("usuarioModifica", obj.getUsuarioModifica());
+            query.setParameter("terminalModifica", obj.getTerminalModifica());
+            query.setParameter("fechaHoraModifica", obj.getFechaHoraModifica());
+            query.setParameter("id", obj.getId());
             query.executeUpdate();
 
         } catch (NoResultException e) {
