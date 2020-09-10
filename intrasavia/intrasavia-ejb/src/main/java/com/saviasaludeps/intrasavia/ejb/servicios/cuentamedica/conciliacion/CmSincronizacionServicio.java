@@ -157,7 +157,7 @@ public class CmSincronizacionServicio extends GenericoServicio implements CmSinc
         } catch (NoResultException e) {
             id = 0;
         } catch (Exception e) {
-            Exception(INSERTAR, e, "Error al insertar la detalle");
+            Exception(INSERTAR, e, "Error al insertar una CmSincronizacion");
         } finally {
             cerrarEntityManager();
         }
@@ -246,6 +246,24 @@ public class CmSincronizacionServicio extends GenericoServicio implements CmSinc
             cerrarEntityManager();
         }
         return listResult;
+    }
+    
+    @Override
+    public int consultarCantidadPorConciliacion(int cm_conciliaciones_id) throws Exception {
+       int cant = 0;
+        try {
+            String strQuery = "SELECT COUNT(cms) FROM CmSincronizaciones cms ";         
+            strQuery += " WHERE cms.cmConciliacionesId.id = :idConciliacion";
+            Query query = getEntityManager().createQuery(strQuery).setParameter("idConciliacion",cm_conciliaciones_id);   
+            cant = (int) (long) query.getSingleResult();
+        } catch (NoResultException e) {
+            cant = 0;
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return cant;
     }
 
     @Override
