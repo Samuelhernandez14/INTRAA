@@ -116,7 +116,20 @@ public class KanbanBean extends Url {
                 case Url.ACCION_ADICIONAL_1:
                     break;
                 case Url.ACCION_ADICIONAL_2:
-                    //construirKanban();
+                    break;
+                default:
+                    break;
+            }
+        }
+        generarMensajes();
+    }
+    
+    private void procesoFinalMover() {
+        if (!super.isError()) {
+            crearLog(getObjeto().toString());
+            switch (getAccion()) {
+                case Url.ACCION_ADICIONAL_2:
+                    construirKanban();
                     break;
                 default:
                     break;
@@ -153,7 +166,7 @@ public class KanbanBean extends Url {
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_ADICIONAL_1);
         getKanbanServicio().Accion(this);
-        procesoFinal();
+        procesoFinalMover();
     }
 
     public void handleClose(CloseEvent event) {
