@@ -99,6 +99,7 @@ public class ConfiguracionServicioImpl extends AccionesBO implements Configuraci
                 bean.getObjeto().getGpConfiguracion().setUsuarioCrea(bean.getObjeto().getUsuarioModifica());
                 bean.getObjeto().getGpConfiguracion().setTerminalCrea(bean.getObjeto().getTerminalModifica());
                 bean.getObjeto().getGpConfiguracion().setFechaHoraCrea(new Date());
+                bean.getObjeto().getGpConfiguracion().setId(getGpConfiguracionRemoto().insertar(bean.getObjeto().getGpConfiguracion()));
             } else {
                 bean.getObjeto().getGpConfiguracion().setUsuarioModifica(bean.getObjeto().getUsuarioModifica());
                 bean.getObjeto().getGpConfiguracion().setTerminalModifica(bean.getObjeto().getTerminalModifica());

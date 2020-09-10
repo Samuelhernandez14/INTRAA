@@ -540,6 +540,10 @@ public class PersonaBean extends Url {
         super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_ADICIONAL_1);
         getPersonaServicio().Accion(this);
+        if (getErrores().size() >= 1) {
+            generarMensajes();
+            return;
+        }
         this.paramConsultaUsuarios.setFiltros(new HashMap<String, Object>());
         RequestContext.getCurrentInstance().update("frmCrear:pnlUsuario");
         RequestContext.getCurrentInstance().update("frmUsuarioCrear:tablaRegistros");
