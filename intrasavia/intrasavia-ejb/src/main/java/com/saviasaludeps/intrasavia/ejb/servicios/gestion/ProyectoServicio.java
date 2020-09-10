@@ -581,8 +581,8 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
             }
             //Actualizar proyecto            
             String hql = "UPDATE GpProyectos SET "
-                    + " fechaInicioReal =:fechaInicioReal, "
-                    + " fechaFinReal =:fechaFinReal,"
+                    + " fechaInicioReal = :fechaInicioReal, "
+                    + " fechaFinReal = :fechaFinReal,"
                     + estado
                     + " avance = :avance"
                     + " WHERE id = :id";
