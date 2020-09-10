@@ -433,9 +433,9 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                 strQuery = "SELECT DISTINCT p FROM GpTareas t "
                         + "LEFT JOIN t.gpAgrupadoresId a "
                         + "LEFT JOIN a.gpProyectosId p "
-                        + "WHERE (p.personasId.id = :persona_tarea_id " 
+                        + "WHERE (p.personasId.id = :persona_tarea_id "
                         + "OR t.personasId.id = :persona_tarea_id) ";
-                
+
                 query = getEntityManager().createQuery(strQuery);
                 if (personaId != null) {
                     query.setParameter("persona_tarea_id", personaId);
@@ -492,8 +492,8 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
         obj.setUsuarioModifica(per.getUsuarioModifica());
         obj.setTerminalModifica(per.getTerminalModifica());
         obj.setFechaHoraModifica(per.getFechaHoraModifica());
-        if (per.getPersonasIdCrea()!=null){
-            obj.setPersonaCrea(new Persona (per.getPersonasIdCrea().getId()));
+        if (per.getPersonasIdCrea() != null) {
+            obj.setPersonaCrea(new Persona(per.getPersonasIdCrea().getId()));
         }
         return obj;
     }
@@ -510,7 +510,7 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
         }
         per.setAreasId(new Areas(obj.getArea().getId()));
         per.setPersonasId(new Personas(obj.getPersona().getId()));
-        if (obj.getPersonaCrea()!=null) {
+        if (obj.getPersonaCrea() != null) {
             per.setPersonasIdCrea(new Personas(obj.getPersonaCrea().getId()));
         }
         per.setNombre(obj.getNombre());
@@ -600,9 +600,9 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
             cerrarEntityManager();
         }
     }
-    
-    public boolean isSetProyecto(final List<Proyecto> list, final int id){
-        return list.stream().filter(o -> o.getId()==id).findFirst().isPresent();
+
+    public boolean isSetProyecto(final List<Proyecto> list, final int id) {
+        return list.stream().filter(o -> o.getId() == id).findFirst().isPresent();
     }
 
 }
