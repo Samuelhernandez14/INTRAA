@@ -58,7 +58,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                             strQuery += "AND p.regimen LIKE '%" + e.getValue() + "%' ";
                             break;
                         case "idAfiliado":
-                            strQuery += "AND p.idAfiliado LIKE '%" + e.getValue() + "%' ";
+                            strQuery += "AND p.idAfiliado = '" + e.getValue() + "' ";
                             break;
                         case "serialBdua":
                             strQuery += "AND p.serialBdua LIKE '%" + e.getValue() + "%' ";
@@ -141,7 +141,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
                             strQuery += "AND p.regimen LIKE '%" + e.getValue() + "%' ";
                             break;
                         case "idAfiliado":
-                            strQuery += "AND p.idAfiliado LIKE '%" + e.getValue() + "%' ";
+                            strQuery += "AND p.idAfiliado = '" + e.getValue() + "' ";
                             break;
                         case "serialBdua":
                             strQuery += "AND p.serialBdua LIKE '%" + e.getValue() + "%' ";

@@ -9,14 +9,17 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
+import com.saviasaludeps.intrasavia.web.conexion.bean.HomeBean;
 import com.saviasaludeps.intrasavia.web.registro.servicio.ConfiguracionServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_MODIFICAR;
 import java.util.HashMap;
 import java.util.List;
 import javax.annotation.PostConstruct;
+import javax.faces.application.FacesMessage;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
+import javax.faces.context.FacesContext;
 import org.primefaces.context.RequestContext;
 
 /**
@@ -48,11 +51,8 @@ public class ConfiguracionBean extends Url {
     
     @PostConstruct
     public void postConstruct() {
-        getConfiguracionServicio().cargaInial(this);
-        
-        if (this.getErrores().size() > 1) {
-            super.redireccionar("/intrasavia/home.faces");
-        }
+        getConfiguracionServicio().cargaInial(this);       
+        RequestContext.getCurrentInstance().execute("validarUsuario()");
     }
 
     public ConfiguracionServicioIface getConfiguracionServicio() {
@@ -109,12 +109,18 @@ public class ConfiguracionBean extends Url {
 
     public void setHashAreas(HashMap<Integer, Area> hashAreas) {
         this.hashAreas = hashAreas;
-    }    
-    
+    }
+
     public void modificar() {
         super.setAccion(ACCION_MODIFICAR);
         getConfiguracionServicio().Accion(this);        
         procesoFinal();
+    }
+    
+    public void validarUsuario() {
+        if (this.getErrores().size() > 0) {
+            generarMensajes();
+        }
     }
     
     private void procesoFinal() {

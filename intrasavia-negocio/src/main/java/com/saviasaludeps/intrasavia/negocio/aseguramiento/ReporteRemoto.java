@@ -111,7 +111,7 @@ public interface ReporteRemoto {
      * @return
      * @throws Exception 
      */
-    List<VAsegNovedadSubsidiado> consultarReporteNovedadesAfiliadoNS(int idReporte, Date fechaInicio, Date fechaFin) throws Exception;
+    List<VAsegNovedadSubsidiado> consultarReporteNovedadesAfiliadoNS(int idReporte) throws Exception;
     
     /**
      * Consultar registros de la Vista VAsegTraslados que 
