@@ -350,14 +350,12 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
     }
     
     @Override
-    public List<VAsegNovedadSubsidiado> consultarReporteNovedadesAfiliadoNS(int idReporte, Date fechaInicio, Date fechaFin) throws java.lang.Exception {
+    public List<VAsegNovedadSubsidiado> consultarReporteNovedadesAfiliadoNS(int idReporte) throws java.lang.Exception {
         List<VAsegNovedadSubsidiado> listResult = new ArrayList();
         int i = 0;
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         try {
             String strQuery = "FROM VAsegNovedadesSubsidiado p "
-                    + "WHERE p.fechaHoraCrea >= '" + sdf.format(fechaInicio) + "' "
-                    + "AND p.fechaHoraCrea <= '" + sdf.format(fechaFin) + "' ";
+                    + "WHERE p.idReporte = " + idReporte;
             
             List<VAsegNovedadesSubsidiado> list = getEntityManager().createQuery(strQuery).getResultList();
             for (VAsegNovedadesSubsidiado reg : list) {
@@ -402,6 +400,9 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
         if (reg.getCodigoCausaNovedad() != null) {
             obj.setCodigoCausaNovedad(reg.getCodigoCausaNovedad());
         }
+        // 2020-09-09 jyperez 
+        obj.setIdReporte(reg.getIdReporte());
+        obj.setFechaHoraReporte(reg.getFechaHoraReporte());
         obj.setFechaHoraCrea(reg.getFechaHoraCrea());
         obj.setUsuarioCrea(reg.getUsuarioCrea());
         return obj;

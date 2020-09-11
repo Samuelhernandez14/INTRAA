@@ -484,14 +484,17 @@ public class NovedadAfiliadoServicio extends GenericoServicio implements Novedad
             strQuery += " WHERE a.fechaMarcacion IS NULL ";
             strQuery += " AND a.fechaNovedad >= '" + sdfCorto.format(fechaDesde) + "' ";
             strQuery += " AND a.fechaNovedad <= '" + sdfCorto.format(fechaHasta) + "' ";
-            strQuery += " AND a.asegMaNovedadesId.id <> 233 "; // id de Afiliado Nuevo que no debe incluirse
+            //2020-09-11 jyperez ajuste para consultar las novedades cruzandolas con la vista 
+            strQuery += " AND a.asegReporteNovedadesId.id IN ( SELECT vans.id FROM VAsegNovedadesSubsidiado vans WHERE vans.id = a.asegReporteNovedadesId.id " +
+                        "AND vans.fechaNovedad >= '" + sdfCorto.format(fechaDesde)
+             +"' AND vans.fechaNovedad <= '" + sdfCorto.format(fechaHasta) +"') ";
             org.hibernate.Query query = session.createQuery(strQuery);
             
             //query.setProperties(regn);
             query.executeUpdate();
             
         } catch (NoResultException e) {
-
+            Exception(ACTUALIZAR, e);
         } catch (Exception e) {
             Exception(ACTUALIZAR, e);
         } finally {

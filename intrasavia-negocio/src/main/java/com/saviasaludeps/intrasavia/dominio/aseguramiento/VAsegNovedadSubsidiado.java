@@ -41,6 +41,9 @@ public class VAsegNovedadSubsidiado extends Auditoria {
     private String usuarioCrea;
     // 2020-08-24 jyperez INC 280 cambios Reportes
     private Integer codigoCausaNovedad;
+    // 2020-09-09 jyperez nuevos campos - campo id reporte
+    private Date fechaHoraReporte;
+    private Integer idReporte;
     
     // campos adicionales
     private boolean novedadActualizada;
@@ -254,6 +257,62 @@ public class VAsegNovedadSubsidiado extends Auditoria {
         this.novedadActualizada = novedadActualizada;
     }
     
+        /**
+     * @return the id
+     */
+    public int getId() {
+        return id;
+    }
+
+    /**
+     * @param id the id to set
+     */
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    /**
+     * @return the codigoCausaNovedad
+     */
+    public Integer getCodigoCausaNovedad() {
+        return codigoCausaNovedad;
+    }
+
+    /**
+     * @param codigoCausaNovedad the codigoCausaNovedad to set
+     */
+    public void setCodigoCausaNovedad(Integer codigoCausaNovedad) {
+        this.codigoCausaNovedad = codigoCausaNovedad;
+    }
+
+    /**
+     * @return the fechaHoraReporte
+     */
+    public Date getFechaHoraReporte() {
+        return fechaHoraReporte;
+    }
+
+    /**
+     * @param fechaHoraReporte the fechaHoraReporte to set
+     */
+    public void setFechaHoraReporte(Date fechaHoraReporte) {
+        this.fechaHoraReporte = fechaHoraReporte;
+    }
+
+    /**
+     * @return the idReporte
+     */
+    public Integer getIdReporte() {
+        return idReporte;
+    }
+
+    /**
+     * @param idReporte the idReporte to set
+     */
+    public void setIdReporte(Integer idReporte) {
+        this.idReporte = idReporte;
+    }
+    
     @Override
     public String toString() {
         return id + "," +
@@ -283,39 +342,10 @@ public class VAsegNovedadSubsidiado extends Auditoria {
         fechaHoraCrea + "," +
         usuarioCrea + "\n";
     }
-    
+  
     public static String getEncabezado() {
         return "id,codigo_eps,tipo_documento,numero_documento,primer_apellido,segundo_apellido,primer_nombre,segundo_nombre,fecha_nacimiento,"
                             + "codigo_departamento,codigo_municipio,codigo_novedad,fecha_novedad,valor_1,valor_2,valor_3,valor_4,valor_5,valor_6,valor_7,contrato_afiliado,"
                             + "estado_afiliacion,causa_novedad,codigo_causa_novedad,fecha_hora_crea,usuario_crea\n";
     }
-
-    /**
-     * @return the id
-     */
-    public int getId() {
-        return id;
-    }
-
-    /**
-     * @param id the id to set
-     */
-    public void setId(int id) {
-        this.id = id;
-    }
-
-    /**
-     * @return the codigoCausaNovedad
-     */
-    public Integer getCodigoCausaNovedad() {
-        return codigoCausaNovedad;
-    }
-
-    /**
-     * @param codigoCausaNovedad the codigoCausaNovedad to set
-     */
-    public void setCodigoCausaNovedad(Integer codigoCausaNovedad) {
-        this.codigoCausaNovedad = codigoCausaNovedad;
-    }
-    
 }

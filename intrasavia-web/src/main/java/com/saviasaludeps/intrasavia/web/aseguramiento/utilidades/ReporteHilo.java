@@ -205,10 +205,10 @@ public class ReporteHilo extends Thread {
             reporte.setEstado(ESTADO_RECHAZADO);
         }
         //2. Realizamos la consulta de la vista del reporte, siempre y cuando no haya fallado la actualización
-        if (!reporte.getObservacion().trim().equals("")) {
+        if (reporte.getObservacion().trim().equals("")) {
             try {
                 //1. tomamos los datos del reporte, para realizar la consulta de la vista
-                listaNovedadesAfiliadoNS = getReporteRemoto().consultarReporteNovedadesAfiliadoNS(this.reporte.getId() ,this.reporte.getFechaDesde(),this.reporte.getFechaHasta());
+                listaNovedadesAfiliadoNS = getReporteRemoto().consultarReporteNovedadesAfiliadoNS(this.reporte.getId());
             } catch (Exception ex) {
                 reporte.setObservacion("Ocurrió un error consultando la vista del Reporte. Mensaje : " + ex.getMessage());
                 reporte.setEstado(ESTADO_RECHAZADO);
