@@ -1263,16 +1263,17 @@ public final class CmFacturaGlosaBean extends Url {
         StreamedContent streamedContent2 = null;
         
         try {
-            listaReporteRespuestaGlosa = new ArrayList();
+            //listaReporteRespuestaGlosa = new ArrayList();
+            setListaReporteRespuestaGlosa(new ArrayList());
             reporteRespuestaGlosa = new ReporteRespuestaGlosa();
             getReporteRespuestaGlosa().setId(id);
             super.setAccion(ACCION_ADICIONAL_3);
             getCmFacturaGlosaServicio().Accion(this);
-            if(listaReporteRespuestaGlosa.size() > 0){
+            if( getListaReporteRespuestaGlosa().size() > 0){
                 
                 //Estrucutra de JasperReport
                 InputStream is = getClass().getResourceAsStream("/reportes/respuesta_glosa.jasper");
-                JRBeanCollectionDataSource beanColDataSource = new JRBeanCollectionDataSource(listaReporteRespuestaGlosa);
+                JRBeanCollectionDataSource beanColDataSource = new JRBeanCollectionDataSource(getListaReporteRespuestaGlosa());
                 
                 Map parameters = new HashMap();
                 parameters.put(JRParameter.REPORT_LOCALE, new Locale("es", "CO"));
