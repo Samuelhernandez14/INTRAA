@@ -814,93 +814,106 @@
                 </p:scrollPanel>
             </p:dialog>
 
-            <p:dialog header="Consultar Usuarios" widgetVar="dialogoUsuarioCrear" appendTo="@(body)" modal="true" style="max-width: 90%;" dynamic="true" onShow="PF('tablaWidget').filter()" onHide="asignarUsuario()">
-                    <h:form id="frmUsuarioCrear">
-                        <div align="right">
-                            <p:commandButton rendered="#{personaBean.accionAdicional1}" title="Refrescar" actionListener="#{personaBean.refrescarUsuario()}" oncomplete="PF('tablaWidget').filter()" icon="ui-icon-refresh"/>
-                            <p:commandButton rendered="#{personaBean.accionAdicional2}" immediate="true" action="#{personaBean.crearUsuario()}" icon="ui-icon-document" title="Crear"/>
-                        </div>
-                        <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="obj" value="#{personaBean.lazyUsuario}" rowKey="#{obj.id}"
-                                     rows="#{personaBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
-                                     currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
-                                     paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                                     rowsPerPageTemplate="5,10,30,50,100" 
-                                     emptyMessage="No se encontraron registros" selectionMode="single" scrollable="true" scrollHeight="500">
-                            <p:ajax event="rowSelect" listener="#{personaBean.onRowSelectCrear}" />
-                            <p:column headerText="Usuario" sortBy="#{obj.usuario}" filterBy="#{obj.usuario}">
-                                <f:facet name="filter">
-                                    <p:inputText label="Usuario" maxlength="128" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
-                                </f:facet>
-                                <h:outputText value="#{obj.usuario}"/>
-                            </p:column>
-                            <p:column headerText="Nombre" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}">
-                                <f:facet name="filter">
-                                    <p:inputText label="Nombre" maxlength="128" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
-                                </f:facet>
-                                <h:outputText value="#{obj.nombre}"/>
-                            </p:column>
-                            <p:column headerText="Correo Electrónico" sortBy="#{obj.correoElectronico}" filterBy="#{obj.correoElectronico}">
-                                <f:facet name="filter">
-                                    <p:inputText label="Correo Electrónico" maxlength="128" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
-                                </f:facet>
-                                <h:outputText value="#{obj.correoElectronico}"/>
-                            </p:column>
-                            <p:column headerText="Activo" filterBy="#{obj.activo}">
-                                <f:facet name="filter">
-                                    <p:selectOneMenu onchange="PF('tablaWidget').filter()" >
-                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                        <f:selectItem itemLabel="SI" itemValue="true" />
-                                        <f:selectItem itemLabel="NO" itemValue="false" />
-                                    </p:selectOneMenu>
-                                </f:facet>
-                                <h:outputText value="#{obj.activoStr}"/>
-                            </p:column>
-                        </p:dataTable>
-                    </h:form>
+            <p:dialog header="Consultar Usuarios" widgetVar="dialogoUsuarioCrear" appendTo="@(body)" modal="true" style="max-width: 90%;max-height: 90%;" dynamic="true" onShow="PF('tablaWidget').filter()" onHide="asignarUsuario()">
+                <h:form id="frmUsuarioCrear">
+                    <div align="right">
+                        <p:commandButton rendered="#{personaBean.accionAdicional1}" title="Refrescar" actionListener="#{personaBean.refrescarUsuario()}" oncomplete="PF('tablaWidget').filter()" icon="ui-icon-refresh"/>
+                        <p:commandButton rendered="#{personaBean.accionAdicional2}" immediate="true" action="#{personaBean.crearUsuario()}" icon="ui-icon-document" title="Crear"/>
+                    </div>
+                    <p:panelGrid id="panelVer2" style="height:auto;" columns="7">
+                        <p:row>
+                            <p:scrollPanel mode="native" style="max-height: 550px;">
+                                <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="obj" value="#{personaBean.lazyUsuario}" rowKey="#{obj.id}"
+                                             rows="#{personaBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
+                                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                             rowsPerPageTemplate="5,10,30,50,100" 
+                                             emptyMessage="No se encontraron registros" selectionMode="single">
+                                    <p:ajax event="rowSelect" listener="#{personaBean.onRowSelectCrear}" />
+                                    <p:column headerText="Usuario" sortBy="#{obj.usuario}" filterBy="#{obj.usuario}">
+                                        <f:facet name="filter">
+                                            <p:inputText label="Usuario" maxlength="128" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                                        </f:facet>
+                                        <h:outputText value="#{obj.usuario}"/>
+                                    </p:column>
+                                    <p:column headerText="Nombre" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}">
+                                        <f:facet name="filter">
+                                            <p:inputText label="Nombre" maxlength="128" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                                        </f:facet>
+                                        <h:outputText value="#{obj.nombre}"/>
+                                    </p:column>
+                                    <p:column headerText="Correo Electrónico" sortBy="#{obj.correoElectronico}" filterBy="#{obj.correoElectronico}">
+                                        <f:facet name="filter">
+                                            <p:inputText label="Correo Electrónico" maxlength="128" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                                        </f:facet>
+                                        <h:outputText value="#{obj.correoElectronico}"/>
+                                    </p:column>
+                                    <p:column headerText="Activo" filterBy="#{obj.activo}">
+                                        <f:facet name="filter">
+                                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" >
+                                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                <f:selectItem itemLabel="SI" itemValue="true" />
+                                                <f:selectItem itemLabel="NO" itemValue="false" />
+                                            </p:selectOneMenu>
+                                        </f:facet>
+                                        <h:outputText value="#{obj.activoStr}"/>
+                                    </p:column>
+                                </p:dataTable>
+                            </p:scrollPanel>
+                        </p:row>
+                    </p:panelGrid>
+                </h:form>
             </p:dialog>
             
-            <p:dialog header="Consultar Usuarios" widgetVar="dialogoUsuarioEditar" appendTo="@(body)" modal="true" style="max-width: 90%;" dynamic="true" onShow="PF('tablaWidget').filter()" onHide="asignarUsuario()">
-                    <h:form id="frmUsuarioEditar">
+            <p:dialog header="Consultar Usuarios" widgetVar="dialogoUsuarioEditar" appendTo="@(body)" modal="true" style="max-width: 90%;max-height: 90%;" dynamic="true" onShow="PF('tablaWidget').filter()" onHide="asignarUsuario()">
+                <h:form id="frmUsuarioEditar">
                         <div align="right">
                             <p:commandButton rendered="#{personaBean.accionAdicional1}" title="Refrescar" actionListener="#{personaBean.refrescarUsuario()}" oncomplete="PF('tablaWidget').filter()" icon="ui-icon-refresh"/>
                             <p:commandButton rendered="#{personaBean.accionAdicional2}" immediate="true" action="#{personaBean.crearUsuario()}" icon="ui-icon-document" title="Crear"/>
                         </div>
-                        <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="obj" value="#{personaBean.lazyUsuario}" rowKey="#{obj.id}"
-                                     rows="#{personaBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
-                                     currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
-                                     paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                                     rowsPerPageTemplate="5,10,30,50,100" 
-                                     emptyMessage="No se encontraron registros" selectionMode="single" scrollable="true" scrollHeight="500">
-                            <p:ajax event="rowSelect" listener="#{personaBean.onRowSelectEditar}" />
-                            <p:column headerText="Usuario" sortBy="#{obj.usuario}" filterBy="#{obj.usuario}">
-                                <f:facet name="filter">
-                                    <p:inputText label="Usuario" maxlength="128" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
-                                </f:facet>
-                                <h:outputText value="#{obj.usuario}"/>
-                            </p:column>
-                            <p:column headerText="Nombre" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}">
-                                <f:facet name="filter">
-                                    <p:inputText label="Nombre" maxlength="128" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
-                                </f:facet>
-                                <h:outputText value="#{obj.nombre}"/>
-                            </p:column>
-                            <p:column headerText="Correo Electrónico" sortBy="#{obj.correoElectronico}" filterBy="#{obj.correoElectronico}">
-                                <f:facet name="filter">
-                                    <p:inputText label="Correo Electrónico" maxlength="128" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
-                                </f:facet>
-                                <h:outputText value="#{obj.correoElectronico}"/>
-                            </p:column>
-                            <p:column headerText="Activo" filterBy="#{obj.activo}">
-                                <f:facet name="filter">
-                                    <p:selectOneMenu onchange="PF('tablaWidget').filter()" >
-                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                        <f:selectItem itemLabel="SI" itemValue="true" />
-                                        <f:selectItem itemLabel="NO" itemValue="false" />
-                                    </p:selectOneMenu>
-                                </f:facet>
-                                <h:outputText value="#{obj.activoStr}"/>
-                            </p:column>
-                        </p:dataTable>                
+                    <p:panelGrid id="panelVer2" style="height:auto;" columns="7">
+                        <p:row>
+                            <p:scrollPanel mode="native" style="max-height: 550px;">
+                                <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="obj" value="#{personaBean.lazyUsuario}" rowKey="#{obj.id}"
+                                             rows="#{personaBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
+                                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                             rowsPerPageTemplate="5,10,30,50,100" 
+                                             emptyMessage="No se encontraron registros" selectionMode="single">
+                                    <p:ajax event="rowSelect" listener="#{personaBean.onRowSelectEditar}" />
+                                    <p:column headerText="Usuario" sortBy="#{obj.usuario}" filterBy="#{obj.usuario}">
+                                        <f:facet name="filter">
+                                            <p:inputText label="Usuario" maxlength="128" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                                        </f:facet>
+                                        <h:outputText value="#{obj.usuario}"/>
+                                    </p:column>
+                                    <p:column headerText="Nombre" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}">
+                                        <f:facet name="filter">
+                                            <p:inputText label="Nombre" maxlength="128" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                                        </f:facet>
+                                        <h:outputText value="#{obj.nombre}"/>
+                                    </p:column>
+                                    <p:column headerText="Correo Electrónico" sortBy="#{obj.correoElectronico}" filterBy="#{obj.correoElectronico}">
+                                        <f:facet name="filter">
+                                            <p:inputText label="Correo Electrónico" maxlength="128" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                                        </f:facet>
+                                        <h:outputText value="#{obj.correoElectronico}"/>
+                                    </p:column>
+                                    <p:column headerText="Activo" filterBy="#{obj.activo}">
+                                        <f:facet name="filter">
+                                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" >
+                                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                <f:selectItem itemLabel="SI" itemValue="true" />
+                                                <f:selectItem itemLabel="NO" itemValue="false" />
+                                            </p:selectOneMenu>
+                                        </f:facet>
+                                        <h:outputText value="#{obj.activoStr}"/>
+                                    </p:column>
+                                </p:dataTable>     
+                            </p:scrollPanel>
+                        </p:row>
+                    </p:panelGrid>
+                                       
                     </h:form>
             </p:dialog>
             
