@@ -11,8 +11,10 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuestaDetalle;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacion;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CntPrestador;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteConciliacion;
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmConciliacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmDetalleRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
@@ -21,8 +23,10 @@ import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmGlosaRespuestaDetalleRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmGlosaRespuestaRemoto;
+import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionRemoto;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean.CargaMasivaConciliacionBean;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.utilidades.CargaMasivaConciliacionHilo;
+import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.utilidades.EjecucionRegistroTablasSincronizacionHilo;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -104,6 +108,10 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
     private CmGlosaRespuestaDetalleRemoto getCmGlosaRespuestaDetalleRemoto() throws Exception {
         return (CmGlosaRespuestaDetalleRemoto) RemotoEJB.getEJBRemoto("CmGlosaRespuestaDetalleServicio", CmGlosaRespuestaDetalleRemoto.class.getName());
     }
+    
+     private CmSincronizacionRemoto getCmSincronizacionRemoto() throws Exception {
+        return (CmSincronizacionRemoto) RemotoEJB.getEJBRemoto("CmSincronizacionServicio", CmSincronizacionRemoto.class.getName());
+    }
 
     @Override
     public void Accion(CargaMasivaConciliacionBean bean) {
@@ -142,6 +150,9 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
                     break;
                 case Url.ACCION_ADICIONAL_1:
                     ReporteConciliacion(bean);
+                    break;
+                case Url.ACCION_ADICIONAL_2:
+                    registrarEjecucionSincronizacion(bean);
                     break;
                 case Url.ACCION_ADICIONAL_3:
                     break;
@@ -990,6 +1001,52 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
             bean.addError(ex.getMessage());
         }
         return facturaPermitida;
+    }
+     
+    private void registrarEjecucionSincronizacion( CargaMasivaConciliacionBean bean ) {
+        try {
+
+            CmConciliacion conciliacion = getCmConciliacionRemoto().consultar(bean.getObjeto().getIdConciliacionMasiva());
+            
+            if (conciliacion != null) {
+                
+                if ( conciliacion.getEstadoProceso() == null || 
+                     conciliacion.getEstadoProceso() != CmConciliacion.ESTADO_REGISTRADA) {
+                    
+                    CargaMasivaConciliacionBean copiaBean = (CargaMasivaConciliacionBean) bean.clone();
+                    int numeroSincronizacionesAsociadas =  getCmSincronizacionRemoto().consultarCantidadPorConciliacion(bean.getObjeto().getIdConciliacionMasiva());
+                   
+                    if (numeroSincronizacionesAsociadas > 0) {
+                        bean.addError("El identificador ya ha participado en proceso de envío a Sap.");
+                    }else{
+                        
+                        int numeroFacturasAsociadas = getCmGlosaRespuestaRemoto().consultarCantidadPorConciliacion(bean.getObjeto().getIdConciliacionMasiva());
+                        
+                        CmConciliacion obj = getCmConciliacionRemoto().consultar(bean.getObjeto().getIdConciliacionMasiva());
+                        if (obj != null) {
+                            obj.setCantidadFacturas(numeroFacturasAsociadas);
+                            obj.setEstadoProceso(CmConciliacion.ESTADO_EN_PROCESO);
+                            getCmConciliacionRemoto().actualizar(obj);
+                        }
+                          
+                        EjecucionRegistroTablasSincronizacionHilo ejecucionRegistroHilo = new EjecucionRegistroTablasSincronizacionHilo(copiaBean);
+                        ejecucionRegistroHilo.start();
+                        bean.addMensaje("Se ha lanzado el proceso de manera exitosa.");
+                    }
+                  
+                } else {
+                    if (conciliacion.getEstadoProceso() == CmConciliacion.ESTADO_REGISTRADA) {
+                       bean.addError("El identificador ya sido procesado en el registro de encabezados sincronizados.");
+                    }
+                }
+            } else {
+                bean.addError("El identificador de conciliación masiva no existe, por favor verifique.");
+            }
+
+
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
     }
 
 }

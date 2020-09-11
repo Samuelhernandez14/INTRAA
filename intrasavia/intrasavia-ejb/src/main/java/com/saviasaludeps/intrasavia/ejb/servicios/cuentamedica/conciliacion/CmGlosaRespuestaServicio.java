@@ -501,5 +501,23 @@ public class CmGlosaRespuestaServicio extends GenericoServicio implements CmGlos
         return listaReportes;
     }
     
+    @Override
+    public int consultarCantidadPorConciliacion(int cm_conciliaciones_id) throws Exception {
+        int cant = 0;
+        try {
+            String strQuery = "SELECT COUNT(cmg) FROM CmGlosaRespuestas cmg ";         
+            strQuery += " WHERE cmg.cmConciliacionesId.id = :idConciliacion";
+            Query query = getEntityManager().createQuery(strQuery).setParameter("idConciliacion",cm_conciliaciones_id);   
+            cant = (int) (long) query.getSingleResult();
+        } catch (NoResultException e) {
+            cant = 0;
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return cant;
+    }
+    
     
 }

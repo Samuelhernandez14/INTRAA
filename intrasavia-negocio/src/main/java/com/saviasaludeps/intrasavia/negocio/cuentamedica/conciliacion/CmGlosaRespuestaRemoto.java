@@ -75,4 +75,11 @@ public interface CmGlosaRespuestaRemoto {
     List<CmGlosaRespuesta> consultarXCmFacturasId(int cm_facturas_id, int tipoRespuesta) throws Exception;
     
     List<CmGlosaRespuesta> consultarXCmGlosaRta(int cm_glosa_respuestas_id) throws Exception;
+    /**
+     * Metodo que permite consultar la cantidad de respuestas por conciliacion.
+     * @param cm_conciliaciones_id
+     * @return
+     * @throws Exception 
+     */
+    int consultarCantidadPorConciliacion(int cm_conciliaciones_id) throws Exception;
 }
