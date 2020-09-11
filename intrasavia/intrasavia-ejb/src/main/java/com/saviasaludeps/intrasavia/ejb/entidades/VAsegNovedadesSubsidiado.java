@@ -54,7 +54,9 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "VAsegNovedadesSubsidiado.findByCausaNovedad", query = "SELECT v FROM VAsegNovedadesSubsidiado v WHERE v.causaNovedad = :causaNovedad"),
     @NamedQuery(name = "VAsegNovedadesSubsidiado.findByCodigoCausaNovedad", query = "SELECT v FROM VAsegNovedadesSubsidiado v WHERE v.codigoCausaNovedad = :codigoCausaNovedad"),
     @NamedQuery(name = "VAsegNovedadesSubsidiado.findByFechaHoraCrea", query = "SELECT v FROM VAsegNovedadesSubsidiado v WHERE v.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "VAsegNovedadesSubsidiado.findByUsuarioCrea", query = "SELECT v FROM VAsegNovedadesSubsidiado v WHERE v.usuarioCrea = :usuarioCrea")})
+    @NamedQuery(name = "VAsegNovedadesSubsidiado.findByUsuarioCrea", query = "SELECT v FROM VAsegNovedadesSubsidiado v WHERE v.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "VAsegNovedadesSubsidiado.findByFechaHoraReporte", query = "SELECT v FROM VAsegNovedadesSubsidiado v WHERE v.fechaHoraReporte = :fechaHoraReporte"),
+    @NamedQuery(name = "VAsegNovedadesSubsidiado.findByIdReporte", query = "SELECT v FROM VAsegNovedadesSubsidiado v WHERE v.idReporte = :idReporte")})
 public class VAsegNovedadesSubsidiado implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -165,6 +167,11 @@ public class VAsegNovedadesSubsidiado implements Serializable {
     @Size(min = 1, max = 64)
     @Column(name = "usuario_crea")
     private String usuarioCrea;
+    @Column(name = "fecha_hora_reporte")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date fechaHoraReporte;
+    @Column(name = "id_reporte")
+    private Integer idReporte;
 
     public VAsegNovedadesSubsidiado() {
     }
@@ -375,6 +382,22 @@ public class VAsegNovedadesSubsidiado implements Serializable {
 
     public void setUsuarioCrea(String usuarioCrea) {
         this.usuarioCrea = usuarioCrea;
+    }
+
+    public Date getFechaHoraReporte() {
+        return fechaHoraReporte;
+    }
+
+    public void setFechaHoraReporte(Date fechaHoraReporte) {
+        this.fechaHoraReporte = fechaHoraReporte;
+    }
+
+    public Integer getIdReporte() {
+        return idReporte;
+    }
+
+    public void setIdReporte(Integer idReporte) {
+        this.idReporte = idReporte;
     }
     
 }
