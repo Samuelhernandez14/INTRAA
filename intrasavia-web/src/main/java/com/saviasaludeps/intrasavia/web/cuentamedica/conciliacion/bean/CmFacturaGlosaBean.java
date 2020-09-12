@@ -1263,9 +1263,8 @@ public final class CmFacturaGlosaBean extends Url {
         StreamedContent streamedContent2 = null;
         
         try {
-            //listaReporteRespuestaGlosa = new ArrayList();
             setListaReporteRespuestaGlosa(new ArrayList());
-            reporteRespuestaGlosa = new ReporteRespuestaGlosa();
+            setReporteRespuestaGlosa(new ReporteRespuestaGlosa());
             getReporteRespuestaGlosa().setId(id);
             super.setAccion(ACCION_ADICIONAL_3);
             getCmFacturaGlosaServicio().Accion(this);
