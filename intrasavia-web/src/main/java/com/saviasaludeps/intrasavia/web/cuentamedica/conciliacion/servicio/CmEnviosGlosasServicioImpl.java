@@ -251,7 +251,7 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
                     banderaCambioNumero++;
                     if( TIPO_CONCILIACION_MASIVA == tipoOperacion  && CANTIDAD_FACURAS_ACTUALIZAR ==  banderaCambioNumero){
                            actualizarProcesoConciliacion(valorOperacion, cantidadFacturas, TIPO_ACTUALIZACION_CONCILIACION_PARCIAL);
-                           banderaCambioNumero = 1;
+                           banderaCambioNumero = 0;
                     }
                 }
                
