@@ -31,10 +31,17 @@
 
                     <p:column headerText="Proyecto" filterBy="#{obj.proyecto.id}" >
                         <f:facet name="filter">
-                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" value="#{tareaBean.objeto.proyecto}"
+                                             panelStyle="width:180px" converter="proyectoConverterTarea"
+                                             effect="fade" var="p" style="width:160px" filter="true" filterMatchMode="startsWith">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItems value="#{tareaBean.listaProyectos}" var="proyecto" itemValue="#{proyecto.id}" itemLabel="#{proyecto.nombre}" itemDescription="#{proyecto.descripcion}"/>
-                                <p:ajax listener="#{tareaBean.cargarAgrupacionesFiltro}" update="agrupadorFiltro" />
+                                <f:selectItems value="#{tareaBean.listaProyectos}" var="proyecto" itemLabel="#{proyecto.nombre}" itemValue="#{proyecto}" />
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="Nombre del proyecto"/>
+                                    </f:facet>
+                                    <h:outputText value="#{p.nombre}" />
+                                </p:column>
                             </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{obj.proyecto.nombre}" title="#{obj.proyecto.descripcion}"/>
@@ -55,6 +62,14 @@
                             <p:inputText label="Nombre" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
                         <h:outputText value="#{obj.nombre}" title="#{obj.descripcion}"/>
+                    </p:column>
+                    
+                    <p:column headerText="Area" filterBy="#{obj.persona.area.id}" >
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{tareaBean.listaAreas}" var="area" itemValue="#{area.id}" itemLabel="#{area.nombre}"/>
+                            </p:selectOneMenu>
+                        <h:outputText value="#{obj.persona.area.nombre}" title="#{obj.persona.area.nombre}"/>
                     </p:column>
 
                     <p:column headerText="Asignado" style="text-align:center;" filterBy="#{obj.persona.id}">
@@ -996,7 +1011,7 @@
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
-            
+
             <p:dialog header="Editar Plantilla" widgetVar="dialogoEditarPlantilla" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmEditarPlantilla">
@@ -1114,8 +1129,8 @@
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Recurrencia" for="recurrencia"/>
                                     </p:column>
-                                 <p:column colspan="3">
-                                     <p:selectOneRadio id="recurrencia" label="Recurrencia" value="#{tareaBean.objeto.recurrencia}">
+                                    <p:column colspan="3">
+                                        <p:selectOneRadio id="recurrencia" label="Recurrencia" value="#{tareaBean.objeto.recurrencia}">
                                             <f:selectItem itemLabel="Única" itemValue="1" />
                                             <f:selectItem itemLabel="Diaria" itemValue="2" />
                                             <f:selectItem itemLabel="Semanal" itemValue="3" />
@@ -1168,7 +1183,7 @@
                                           allowTypes="/(\.|\/)(gif|jpe?g|png|pdf|doc|docx|xls|xlsx)$/" />
                         </p:panel>
 
-                      
+
 
                         <p:panelGrid  style="width:100%;margin:10px 0px">
                             <f:facet name="footer">
@@ -1182,15 +1197,14 @@
                                 </p:row>
                             </f:facet>
                         </p:panelGrid>
-
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
-            
 
-            <p:dialog header="Gestionar" widgetVar="dialogoGestionar" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
-                <p:scrollPanel mode="native" style="height:500px">
-                    <h:form id="frmGestionar">
+            <p:dialog header="Gestionar" widgetVar="dialogoGestionar" closable="false" closeOnEscape="false" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
+                <h:form id="frmGestionar">    
+                    <p:scrollPanel mode="native" style="height:500px">
+
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;" collapsed="true" toggleable="true">
                             <p:panelGrid id="panelProyecto" style="width:100%;margin:10px 0px;">
                                 <p:row>
@@ -1434,20 +1448,27 @@
                             </p:dataTable>
                         </p:panel>
 
-                        <p:panelGrid  style="width:100%;margin:10px 0px">
-                            <f:facet name="footer">
-                                <p:row>
-                                    <p:column style="text-align: center">
-                                        <h:panelGroup style="display:block; text-align:center;">
-                                            <p:commandButton action="#{tareaBean.modificarGestion()}" value="Guardar"/>
-                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoGestionar').hide()" immediate="true" style="margin-left: 5px;"/>
-                                        </h:panelGroup>
-                                    </p:column>
-                                </p:row>
-                            </f:facet>
-                        </p:panelGrid>
-                    </h:form>
-                </p:scrollPanel>
+                    </p:scrollPanel>
+                    <p:panelGrid  style="width:100%;margin:10px 0px">
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column style="text-align: center">
+                                    <h:panelGroup style="display:block; text-align:center;">
+                                        <p:commandButton action="#{tareaBean.modificarGestion()}" value="Guardar" />
+
+                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoGestionar').hide()" immediate="true" style="margin-left: 5px;">
+                                            <p:confirm header="Confirmación" message="¿Estás seguro que deseas salir sin guardar los cambios?" icon="pi pi-exclamation-triangle" />
+                                        </p:commandButton> 
+                                        <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                                            <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="pi pi-check" />
+                                            <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="pi pi-times" />
+                                        </p:confirmDialog>      
+                                    </h:panelGroup>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
             </p:dialog>
 
             <p:dialog header="Crear Actividad"  widgetVar="dialogoCrearActividad" appendTo="@(body)" modal="true" width="60%" dynamic="true">

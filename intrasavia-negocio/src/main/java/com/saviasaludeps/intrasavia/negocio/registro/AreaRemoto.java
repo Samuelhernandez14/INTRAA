@@ -72,6 +72,14 @@ public interface AreaRemoto {
     List<Area> consultarTodas(int empresaId) throws Exception;
     
     /**
+     * Consultar todas las Areas en Proyectos
+     * @param empresaId
+     * @return
+     * @throws Exception 
+     */
+    List<Area> consultarTodasFiltrosGP(int empresaId, Integer areaId, Integer personaId) throws Exception;
+    
+    /**
      * Consulta lista de areas
      * @param empresaId
      * @return

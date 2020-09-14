@@ -222,6 +222,7 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
             List<Areas> list = getEntityManager().createQuery(strQuery)
                     .setParameter("empresa_id", empresaId)
                     .getResultList();
+            
             for (Areas per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
@@ -257,6 +258,33 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
             cerrarEntityManager();
         }
         return hashAreas;
+    }
+    
+    @Override
+    public List<Area> consultarTodasFiltrosGP(int empresaId, Integer areaId, Integer personaId) throws Exception {
+        List<Area> listResult = new ArrayList();
+        try {
+            String strQuery = "SELECT DISTINCT area FROM GpTareas t "
+                        + "LEFT JOIN t.gpAgrupadoresId a "
+                        + "LEFT JOIN a.gpProyectosId p "
+                        + "LEFT JOIN p.personasId.id per "
+                        + "LEFT JOIN per.AreasId.id area "
+                        + "WHERE (area.id = :area_id "
+                        + "OR t.personasId.id = :persona_tarea_id) ";
+             List<Areas> list = getEntityManager().createQuery(strQuery)
+                    .setParameter("empresa_id", empresaId)
+                    .getResultList();
+            for (Areas per : list) {
+                listResult.add(castEntidadNegocio(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
     }
 
     public static Area castEntidadNegocio(Areas per) {

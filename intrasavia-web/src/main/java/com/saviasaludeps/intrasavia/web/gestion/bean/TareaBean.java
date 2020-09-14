@@ -11,6 +11,7 @@ import com.saviasaludeps.intrasavia.dominio.gestion.Adjunto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
+import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.web.gestion.servicio.TareaServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
@@ -47,21 +48,19 @@ public class TareaBean extends Url {
     private Tarea objeto;
     private List<Tarea> registros;
     private LazyDataModel<Tarea> lazyTarea;
-
     private List<Proyecto> listaProyectos;
+    private Proyecto proyecto;
     private HashMap<Integer, Proyecto> hashProyectos;
     private List<Persona> listaPersonas;
     private HashMap<Integer, Persona> hashPersonas;
-
     private List<Agrupador> listaAgrupadores;
+    private List<Area> listaAreas;
     private HashMap<Integer, Agrupador> hashAgrupadores;
     private List<Agrupador> listaAgrupadoresFiltro;
-
     private Actividad actividad;
     private List<Actividad> listaActividades;
     private Adjunto adjunto;
     private List<Adjunto> listaAdjuntos;
-
     private Integer estadoAnterior;
 
 //    private List<SelectItem> categoriasAgrupadores;
@@ -611,4 +610,21 @@ public class TareaBean extends Url {
         this.estadoAnterior = estadoAnterior;
     }
 
+    public Proyecto getProyecto() {
+        return proyecto;
+    }
+
+    public void setProyecto(Proyecto proyecto) {
+        this.proyecto = proyecto;
+    }
+
+    public List<Area> getListaAreas() {
+        return listaAreas;
+    }
+
+    public void setListaAreas(List<Area> listaAreas) {
+        this.listaAreas = listaAreas;
+    }
+    
+    
 }

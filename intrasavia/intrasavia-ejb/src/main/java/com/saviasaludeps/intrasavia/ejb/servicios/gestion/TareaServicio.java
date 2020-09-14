@@ -11,6 +11,7 @@ import com.saviasaludeps.intrasavia.dominio.gestion.Adjunto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
+import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpAdjuntos;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpAgrupadores;
@@ -72,7 +73,8 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "proyecto.id":
-                            strQuery += "AND t.gpAgrupadoresId.gpProyectosId.id = " + e.getValue() + " ";
+                            Proyecto proyecto = (Proyecto) e.getValue();
+                            strQuery += "AND t.gpAgrupadoresId.gpProyectosId.id = " + proyecto.getId() + " ";
                             break;
                         case "persona.id":
                             strQuery += "AND t.personasId.id = " + e.getValue() + " ";
@@ -155,7 +157,11 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "proyecto.id":
-                            strQuery += "AND t.gpAgrupadoresId.gpProyectosId.id = " + e.getValue() + " ";
+                            Proyecto proyecto = (Proyecto) e.getValue();
+                            strQuery += "AND t.gpAgrupadoresId.gpProyectosId.id = " + proyecto.getId() + " ";
+                            break;
+                        case "areas.id":
+                            strQuery += "AND t.personasId.areasId.id = " + e.getValue() + " ";
                             break;
                         case "persona.id":
                             strQuery += "AND t.personasId.id = " + e.getValue() + " ";
@@ -449,6 +455,11 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
             if (per.getPersonasId().getUsuariosId() != null) {
                 Usuario usuario = new Usuario(per.getPersonasId().getUsuariosId().getId());
                 persona.setUsuario(usuario);
+                if (per.getPersonasId().getAreasId()!=null) {
+                    Area area = new Area(per.getPersonasId().getAreasId().getId());
+                    area.setNombre(per.getPersonasId().getAreasId().getNombre());
+                    persona.setArea(area);
+                }
             }
             obj.setPersona(persona);
         }
@@ -487,9 +498,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
         obj.setUsuarioModifica(per.getUsuarioModifica());
         obj.setTerminalModifica(per.getTerminalModifica());
         obj.setFechaHoraModifica(per.getFechaHoraModifica());
-
         asignarAgrupadoresArbol(obj, per);
-
         return obj;
     }
 
