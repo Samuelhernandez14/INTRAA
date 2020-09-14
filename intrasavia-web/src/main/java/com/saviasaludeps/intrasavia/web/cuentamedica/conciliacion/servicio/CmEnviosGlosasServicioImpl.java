@@ -199,6 +199,7 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
 
             if (idCmRadicado != 0) {
                 int cantidadFacturas = 0;
+                int banderaCambioNumero = 0;
                 for (CmGlosaRespuesta cmGlosaRespuesta : listaGlosaRespuesta) {
                     cmSincronizacionEncabezado = new CmSincronizacionEncabezado();
                     cmSincronizacionEncabezado.setCmRadicadosId(new CmRadicado(idCmRadicado));
@@ -247,10 +248,10 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
                     }
                     
                     cantidadFacturas++;
-                    if( CANTIDAD_FACURAS_ACTUALIZAR ==  cantidadFacturas){
-                        if( TIPO_CONCILIACION_MASIVA == tipoOperacion ){
+                    banderaCambioNumero++;
+                    if( TIPO_CONCILIACION_MASIVA == tipoOperacion  && CANTIDAD_FACURAS_ACTUALIZAR ==  banderaCambioNumero){
                            actualizarProcesoConciliacion(valorOperacion, cantidadFacturas, TIPO_ACTUALIZACION_CONCILIACION_PARCIAL);
-                        }
+                           banderaCambioNumero = 1;
                     }
                 }
                
