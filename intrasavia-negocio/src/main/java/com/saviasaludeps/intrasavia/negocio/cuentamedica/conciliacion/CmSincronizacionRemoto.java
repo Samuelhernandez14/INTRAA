@@ -70,5 +70,13 @@ public interface CmSincronizacionRemoto {
      * @throws Exception 
      */
    List<CmSincronizacion> consultarPorRadicado(ParamConsulta paramConsulta) throws Exception;
+  
+   /**
+    * Metodo que permite realizar busqueda de conciliaciones segun criterio de atributos
+    * @param idConciliacion
+    * @return
+    * @throws Exception 
+    */
+   int consultarCantidadPorConciliacion(int idConciliacion) throws Exception ;
     
 }

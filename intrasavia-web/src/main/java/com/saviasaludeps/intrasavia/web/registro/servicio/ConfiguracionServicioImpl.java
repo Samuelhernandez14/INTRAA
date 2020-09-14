@@ -60,7 +60,7 @@ public class ConfiguracionServicioImpl extends AccionesBO implements Configuraci
             bean.setObjeto(getPersonaRemoto().consultarPorUsuario(bean.getConexion().getUsuario().getId()));
             
             if (bean.getObjeto() == null) {
-                bean.addError("El usuario de sessión no tiene una persona asignada en el sistema.");
+                bean.addError("El usuario de sessión no tiene una persona asignada y no puede actualizar la información.");
                 return;
             }
             
