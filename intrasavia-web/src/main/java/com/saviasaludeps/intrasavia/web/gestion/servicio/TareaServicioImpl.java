@@ -18,6 +18,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.negocio.gestion.ProyectoRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.TareaRemoto;
+import com.saviasaludeps.intrasavia.negocio.registro.AreaRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.web.gestion.bean.TareaBean;
@@ -61,6 +62,10 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
 
     private ActividadRemoto getActividadRemoto() throws Exception {
         return (ActividadRemoto) RemotoEJB.getEJBRemoto("ActividadServicio", ActividadRemoto.class.getName());
+    }
+    
+    private AreaRemoto getAreaRemoto() throws Exception {
+        return (AreaRemoto) RemotoEJB.getEJBRemoto("AreaServicio", AreaRemoto.class.getName());
     }
 
     @Override
@@ -498,6 +503,19 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             }
             bean.setListaProyectos(listaProyectos);
             bean.setHashProyectos(hashProyectos);
+            //CARGAR AREAS
+            //GENERAL -- Solo las personas de mi área
+            //ADICIONAL1 --> Todas las áreas
+//            HashMap<Integer, Area> hashAreas = new HashMap();
+//            List<Area> listaAreas;
+//            if (bean.isAccionAdicional1()) {
+//                listaAreas = getAreaRemoto().consultarTodasFiltrosGP(
+//                 bean.getConexion().getEmpresa().getId()
+//                ,bean.getConexion().getAreaCargo()
+//                ,);
+//            } else {
+//                
+//            }
             //--------------------------------------
             //CARGAR PERSONAS (Depende del permiso adicional 1)
             //GENERAL --> Solo las personas de mi área
