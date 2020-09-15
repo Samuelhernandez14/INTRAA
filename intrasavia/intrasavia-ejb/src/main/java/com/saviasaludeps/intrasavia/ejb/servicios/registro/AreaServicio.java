@@ -261,7 +261,7 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
     }
     
     @Override
-    public List<Area> consultarTodasFiltrosGP(int empresaId, Integer areaId, Integer personaId) throws Exception {
+    public List<Area> consultarTodasFiltro(int empresaId, Integer areaId, Integer personaId) throws Exception {
         List<Area> listResult = new ArrayList();
         try {
             String strQuery = "SELECT DISTINCT area FROM GpTareas t "

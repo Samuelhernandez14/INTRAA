@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.ejb.servicios.registro;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.ejb.entidades.Sistemas;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
@@ -190,7 +191,7 @@ public class SistemaServicio extends GenericoServicio implements SistemaLocal, S
         }
         return listResult;
     }
-
+    
     public static Sistema castEntidadNegocio(Sistemas per) {
         Sistema obj = new Sistema();
         obj.setId(per.getId());
@@ -202,8 +203,15 @@ public class SistemaServicio extends GenericoServicio implements SistemaLocal, S
             persona.setNombres(per.getPersonasId().getNombres());
             persona.setApellidos(per.getPersonasId().getApellidos());
             persona.setNombreCompleto(per.getPersonasId().getNombreCompleto());
+            if(per.getPersonasId().getAreasId()!=null){
+                Area area = new Area (per.getPersonasId().getId());
+                area.setNombre(per.getPersonasId().getAreasId().getNombre());
+                area.setId(per.getPersonasId().getAreasId().getId());
+                persona.setArea(area);
+            }
             obj.setPersona(persona);
         }
+
         //Auditoría
         obj.setUsuarioCrea(per.getUsuarioCrea());
         obj.setTerminalCrea(per.getTerminalCrea());
