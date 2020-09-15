@@ -91,16 +91,18 @@ public class ConexionServicioImpl implements ConexionServicioIface {
         List<Modulo> lista = new ArrayList();
         try {
 //            lista = getModuloRemoto().consultarModulosPorUsuario(obj);
-            for (Modulo _mod : getModuloRemoto().consultarModulosPorUsuario(obj)) {
+            for (Modulo mod : getModuloRemoto().consultarModulosPorUsuario(obj)) {
                 Modulo _obj = new Modulo();
-                _obj.setId(_mod.getId());
-                _obj.setTipo(_mod.getTipo());
-                _obj.setNombre(_mod.getNombre());
-                _obj.setDescripcion(_mod.getDescripcion());
-                _obj.setActivo(_mod.isActivo());
-                _obj.setOrden(_mod.getOrden());
-                _obj.setPrivilegios(_mod.getPrivilegios());
-                _obj.setUrl(_mod.getUrl());
+                _obj.setId(mod.getId());
+                _obj.setTipo(mod.getTipo());
+                _obj.setNombre(mod.getNombre());
+                _obj.setDescripcion(mod.getDescripcion());
+                _obj.setActivo(mod.isActivo());
+                _obj.setOrden(mod.getOrden());
+                _obj.setPrivilegios(mod.getPrivilegios());
+                _obj.setUrl(mod.getUrl());
+                _obj.setVersion(mod.getVersion());
+                _obj.setFechaVersion(mod.getFechaVersion());
                 lista.add(_obj);
             }
         } catch (Exception ex) {
@@ -157,7 +159,7 @@ public class ConexionServicioImpl implements ConexionServicioIface {
         String RequestURI = request.getRequestURI();
         String requiestURL = String.valueOf(request.getRequestURL());
         String ContextPath = request.getContextPath();
-        String url = requiestURL.replace(RequestURI, "")+ContextPath+"/";
+        String url = requiestURL.replace(RequestURI, "") + ContextPath + "/";
         String correo = usu.getCorreoElectronico();
         String encabezado = "IntraSavia: Restauración de contraseña";
         String mensaje = "Señor " + usu.getNombre() + ". Su contraseña, la cual corresponde al usuario " + usu.getUsuario() + ", ha sido restablecida. Su nueva contraseña es :" + usu.getContrasena();
