@@ -984,6 +984,9 @@ public class CargaMasivaHilo extends Thread {
                 aux = obj.getErrorCarga() + "[segundo_apellido]: " + aux;
                 obj.setErrorCarga(aux);
             }
+            //2020-09-15 jyperez INC 300 permitir valor vacio en segundo apellido
+        } else if (campos[i] != null && campos[i].trim().equals("")) {
+            obj.setSegundoApellido(campos[i].trim());
         }
         i++;
         //primer_nombre
@@ -1009,6 +1012,9 @@ public class CargaMasivaHilo extends Thread {
                 aux = obj.getErrorCarga() + "[segundo_nombre]: " + aux;
                 obj.setErrorCarga(aux);
             }
+            //2020-09-15 jyperez INC 300 permitir valor vacio en segundo apellido
+        } else if (campos[i] != null && campos[i].trim().equals("")) {
+            obj.setSegundoNombre(campos[i].trim());
         }
         i++;
         //fecha_nacimiento
