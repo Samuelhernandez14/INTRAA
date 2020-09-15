@@ -22,12 +22,12 @@ public class VAsegMaestrosSubsidiado extends Auditoria {
     private String segundoApellido;
     private String primerNombre;
     private String segundoNombre;
-    private Date fechaNacimiento;
+    private String fechaNacimiento;
     private String sexo;
     private String codigoDepartamento;
     private String codigoMunicipio;
     private String zona;
-    private Date fechaAfiliacionEps;
+    private String fechaAfiliacionEps;
     private String grupoPoblacional;
     private String nivelSisben;
     private String codigoHabilitacionSede;
@@ -36,10 +36,9 @@ public class VAsegMaestrosSubsidiado extends Auditoria {
     private String tipoDocumentoBdua;
     private String numeroDocumentoBdua;
     private String origenAfiliado;
-    private Date fechaHoraCrea;
+    private String fechaHoraCrea;
     // 2020-08-24 jyperez INC 280 cambios Reportes
     private String usuarioCrea;
-    
     //campos adicionales
     private boolean novedadActualizada;
 
@@ -102,11 +101,11 @@ public class VAsegMaestrosSubsidiado extends Auditoria {
         this.segundoNombre = segundoNombre;
     }
 
-    public Date getFechaNacimiento() {
+    public String getFechaNacimiento() {
         return fechaNacimiento;
     }
 
-    public void setFechaNacimiento(Date fechaNacimiento) {
+    public void setFechaNacimiento(String fechaNacimiento) {
         this.fechaNacimiento = fechaNacimiento;
     }
 
@@ -142,11 +141,11 @@ public class VAsegMaestrosSubsidiado extends Auditoria {
         this.zona = zona;
     }
 
-    public Date getFechaAfiliacionEps() {
+    public String getFechaAfiliacionEps() {
         return fechaAfiliacionEps;
     }
 
-    public void setFechaAfiliacionEps(Date fechaAfiliacionEps) {
+    public void setFechaAfiliacionEps(String fechaAfiliacionEps) {
         this.fechaAfiliacionEps = fechaAfiliacionEps;
     }
 
@@ -214,11 +213,11 @@ public class VAsegMaestrosSubsidiado extends Auditoria {
         this.origenAfiliado = origenAfiliado;
     }
 
-    public Date getFechaHoraCrea() {
+    public String getFechaHoraCreaString() {
         return fechaHoraCrea;
     }
 
-    public void setFechaHoraCrea(Date fechaHoraCrea) {
+    public void setFechaHoraCrea(String fechaHoraCrea) {
         this.fechaHoraCrea = fechaHoraCrea;
     }
 
