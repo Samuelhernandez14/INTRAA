@@ -625,6 +625,5 @@ public class TareaBean extends Url {
     public void setListaAreas(List<Area> listaAreas) {
         this.listaAreas = listaAreas;
     }
-    
-    
+
 }

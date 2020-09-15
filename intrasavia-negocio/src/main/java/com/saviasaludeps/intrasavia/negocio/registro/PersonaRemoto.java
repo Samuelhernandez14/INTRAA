@@ -84,6 +84,15 @@ public interface PersonaRemoto {
     List<Persona> consultarTodas(int empresaId) throws Exception;
     
     /**
+     * Método para consultar personas a cargo
+     * @param empresaId
+     * @param personaId
+     * @return
+     * @throws Exception 
+     */
+    List<Persona> consultarTodasFiltroAreaCargo(int empresaId, Integer personaId, Integer directivoId) throws Exception;
+    
+    /**
      * Método pára consultar personas de manera segmentrada dependiedo de las 
      * variables ingresadas.
      *

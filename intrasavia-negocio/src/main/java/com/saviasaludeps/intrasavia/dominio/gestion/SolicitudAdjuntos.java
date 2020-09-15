@@ -9,7 +9,6 @@ import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.io.Serializable;
 import java.util.Date;
 
-
 public class SolicitudAdjuntos extends Auditoria implements Serializable {
 
     private static final long serialVersionUID = 1L;
