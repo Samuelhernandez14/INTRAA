@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.dominio.administracion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -123,6 +124,8 @@ public class Modulo extends Auditoria {
     private int orden = 0;
     private String url = "";
     private String icono;
+    private String version;
+    private Date fechaVersion;
     private List<Modulo> modulosHijos = new ArrayList();
     private boolean listarPermiso;
     private boolean verPermiso;
@@ -154,6 +157,8 @@ public class Modulo extends Auditoria {
     private String adicional11Nombre;
 
     private Permiso permiso;
+    
+    private String manual;
 
     public boolean isListarPermiso() {
         listarPermiso = privilegios.contains("L");
@@ -484,6 +489,14 @@ public class Modulo extends Auditoria {
         this.icono = icono;
     }
 
+    public Date getFechaVersion() {
+        return fechaVersion;
+    }
+
+    public void setFechaVersion(Date fechaVersion) {
+        this.fechaVersion = fechaVersion;
+    }
+
     public List<Modulo> getModulosHijos() {
         return modulosHijos;
     }
@@ -503,6 +516,22 @@ public class Modulo extends Auditoria {
 
     public void setPermiso(Permiso permiso) {
         this.permiso = permiso;
+    }
+
+    public String getManual() {
+        return manual;
+    }
+
+    public void setManual(String manual) {
+        this.manual = manual;
+    }
+
+    public String getVersion() {
+        return version;
+    }
+
+    public void setVersion(String version) {
+        this.version = version;
     }
 
 }
