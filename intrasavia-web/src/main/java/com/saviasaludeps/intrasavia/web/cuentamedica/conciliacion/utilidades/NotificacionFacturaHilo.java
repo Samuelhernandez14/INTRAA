@@ -44,7 +44,20 @@ public class NotificacionFacturaHilo extends Thread {
     RespuestaTokenIntersavia token;
     String jsonEntrada;
     List<CmSincronizacion> listaSincronizacion = new ArrayList<>();
+    public static StringBuilder buildErrores;
     
+    public final static int LONGITUD_MENSAJE_RESPUESTA = 512;
+
+    public static StringBuilder getBuildErrores() {
+        if(buildErrores == null){
+          buildErrores = new StringBuilder();
+        }
+        return buildErrores;
+    }
+
+    public static void setBuildErrores(StringBuilder buildErrores) {
+        NotificacionFacturaHilo.buildErrores = buildErrores;
+    }
     public NotificacionFacturaHilo(String httpUrl, RespuestaTokenIntersavia token, String jsonEntrada,  List<CmSincronizacion> listaSincronizacion ) {
        this.httpUrl = httpUrl;
        this.token = token;
@@ -72,7 +85,7 @@ public class NotificacionFacturaHilo extends Thread {
         gsonBuilderRespuesta.serializeNulls();
         Gson gson = gsonBuilderRespuesta.create();
         List<CmRadicado> listaRadicados = new ArrayList<>();
-    
+        setBuildErrores( new StringBuilder() );
         try {  
              
             Response response = consumoPostGenerico(httpUrl, token, jsonEntrada);
@@ -113,6 +126,18 @@ public class NotificacionFacturaHilo extends Thread {
                     getCmRadicadoRemoto().actualizar(radicado);
                 }
             }
+            
+            if (response == null) {
+                for (CmSincronizacion cmSincronizacion : listaSincronizacion) {
+                    String mensajeError = getBuildErrores().length() > 0 ? getBuildErrores().toString() : "";
+                    mensajeError = mensajeError.length() > LONGITUD_MENSAJE_RESPUESTA
+                            ? mensajeError.substring(0, LONGITUD_MENSAJE_RESPUESTA) : mensajeError;
+                    cmSincronizacion.setMensajeRespuesta(mensajeError);
+                    cmSincronizacion.setFechaHoraRespuesta(new Date());
+                    getCmSincronizacionRemoto().actualizar(cmSincronizacion);
+                }
+            }
+            
         } catch (Exception ex) {
           Logger.getLogger("Error al notificar factura a SAP : "+NotificacionFacturaHilo.class.getName()).log(Level.SEVERE, null, ex);
         }   
@@ -144,7 +169,13 @@ public class NotificacionFacturaHilo extends Thread {
             try {
                 read = new InputStreamReader(conn.getInputStream(), "UTF-8");
             } catch (IOException exception) {
-                read = new InputStreamReader(conn.getErrorStream(), "UTF-8");
+                if(conn.getErrorStream() == null){
+                  getBuildErrores().append(" ->");
+                  getBuildErrores().append(exception.getMessage());
+                  Logger.getLogger("Error SAP : "+NotificacionFacturaHilo.class.getName()).log(Level.SEVERE, null, exception);
+                }else{
+                  read = new InputStreamReader(conn.getErrorStream(), "UTF-8");
+                }
             }
             if (conn.getResponseCode() != 200 && conn.getResponseCode() != 201) {
                 //Lectura por linea
@@ -171,10 +202,16 @@ public class NotificacionFacturaHilo extends Thread {
                 }
             }
         } catch (MalformedURLException ex) {
+            getBuildErrores().append(" ->");
+            getBuildErrores().append(ex.getMessage());
             Logger.getLogger("Error al consumir servicio SAP : "+NotificacionFacturaHilo.class.getName()).log(Level.SEVERE, null, ex);
         } catch (IOException ex) {
+            getBuildErrores().append(" ->");
+            getBuildErrores().append(ex.getMessage());
             Logger.getLogger("Error al consumir servicio SAP : "+NotificacionFacturaHilo.class.getName()).log(Level.SEVERE, null, ex);
         } catch (JsonSyntaxException | org.primefaces.json.JSONException ex) {
+            getBuildErrores().append(" ->");
+            getBuildErrores().append(ex.getMessage());
             Logger.getLogger("Error al consumir servicio SAP : "+NotificacionFacturaHilo.class.getName()).log(Level.SEVERE, null, ex);
         }
         return response;
