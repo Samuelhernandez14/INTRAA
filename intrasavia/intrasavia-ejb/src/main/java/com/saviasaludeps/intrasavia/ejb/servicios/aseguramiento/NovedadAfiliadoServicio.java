@@ -482,12 +482,12 @@ public class NovedadAfiliadoServicio extends GenericoServicio implements Novedad
             strQuery += " a.fechaHoraModifica = '"+ sdf.format(novedad.getFechaHoraModifica()) + "' ,";
             strQuery += " a.terminalModifica = '" + novedad.getTerminalModifica() + "' ";
             strQuery += " WHERE a.fechaMarcacion IS NULL ";
-            strQuery += " AND a.fechaNovedad >= '" + sdfCorto.format(fechaDesde) + "' ";
-            strQuery += " AND a.fechaNovedad <= '" + sdfCorto.format(fechaHasta) + "' ";
+            strQuery += " AND a.fechaHoraCrea >= '" + sdfCorto.format(fechaDesde) + "' ";
+            strQuery += " AND a.fechaHoraCrea < '" + sdfCorto.format(fechaHasta) + "' ";
             //2020-09-11 jyperez ajuste para consultar las novedades cruzandolas con la vista 
             strQuery += " AND a.asegReporteNovedadesId.id IN ( SELECT vans.id FROM VAsegNovedadesSubsidiado vans WHERE vans.id = a.asegReporteNovedadesId.id " +
-                        "AND vans.fechaNovedad >= '" + sdfCorto.format(fechaDesde)
-             +"' AND vans.fechaNovedad <= '" + sdfCorto.format(fechaHasta) +"') ";
+                        "AND vans.fechaHoraCrea >= '" + sdfCorto.format(fechaDesde)
+             +"' AND vans.fechaHoraCrea < '" + sdfCorto.format(fechaHasta) +"') ";
             org.hibernate.Query query = session.createQuery(strQuery);
             
             //query.setProperties(regn);

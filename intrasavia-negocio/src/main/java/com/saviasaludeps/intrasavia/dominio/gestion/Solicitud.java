@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package com.saviasaludeps.intrasavia.dominio.gestion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
@@ -40,24 +35,18 @@ public class Solicitud extends Auditoria implements Serializable  {
     private List<SolicitudAdjuntos> listaSolicitudAdjuntos;
     private List<SolicitudHistorico> listaSolicitudHistoricos;
     private boolean habilitarAutorizacion;
-    
     private String datosCreacion;
     private String datosModificacion;
-    
     private SolicitudHistorico solicitudHistorico;
-    
     public static final int TIPO_SOLICITUD_MEJORA = 1;
     public static final int TIPO_SOLICITUD_NORMATIVO = 2;
     public static final int TIPO_SOLICITUD_NUEVO= 3;
-    
     public static final int PRIORIDAD_BAJA  = 1;
     public static final int PRIORIDAD_MEDIA = 2;
     public static final int PRIORIDAD_ALTA  = 3;
-    
     public static final int GRUPO_PENDIENTE  = 1;
     public static final int GRUPO_PROCESO    = 2;
     public static final int GRUPO_FINALIZADO = 3;
-    
     public static final int ORDENAMIENTO_FINAL = 999;
     
     public List<Integer> listaGrupo;
@@ -111,7 +100,6 @@ public class Solicitud extends Auditoria implements Serializable  {
             case TIPO_SOLICITUD_NUEVO:
                 _str = "Nuevo";
                 break;  
-                
             default:
                 _str = "Ninguno";
                 break;
@@ -373,5 +361,4 @@ public class Solicitud extends Auditoria implements Serializable  {
     public String toString() {
         return "Solicitud{" + "id=" + id + ", nombre=" + nombre + ", tipo=" + tipo + ", que=" + que + ", para=" + para + ", como=" + como + ", procesosAfectados=" + procesosAfectados + ", prioridad=" + prioridad + ", maeEstado=" + maeEstado + ", orden=" + orden + ", usuarioModifica=" + usuarioModifica + ", terminalModifica=" + terminalModifica + ", fechaHoraModifica=" + fechaHoraModifica + ", personaAsignada=" + personaAsignada + ", personaSolicitante=" + personaSolicitante + ", personaSistema=" + personaSistema + ", personaDirectivo=" + personaDirectivo + ", sistemas=" + sistemas + ", criteriosAceptacion=" + criteriosAceptacion + ", listaSolicitudAdjuntos=" + listaSolicitudAdjuntos + ", listaSolicitudHistoricos=" + listaSolicitudHistoricos + ", datosCreacion=" + datosCreacion + ", datosModificacion=" + datosModificacion + '}';
     }
-
 }

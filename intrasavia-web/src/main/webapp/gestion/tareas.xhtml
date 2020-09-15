@@ -65,11 +65,13 @@
                     </p:column>
                     
                     <p:column headerText="Area" filterBy="#{obj.persona.area.id}" >
+                        <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                 <f:selectItems value="#{tareaBean.listaAreas}" var="area" itemValue="#{area.id}" itemLabel="#{area.nombre}"/>
                             </p:selectOneMenu>
-                        <h:outputText value="#{obj.persona.area.nombre}" title="#{obj.persona.area.nombre}"/>
+                        </f:facet>
+                          <h:outputText value="#{obj.persona.area.nombre}" title="#{obj.persona.area.nombre}"/>
                     </p:column>
 
                     <p:column headerText="Asignado" style="text-align:center;" filterBy="#{obj.persona.id}">

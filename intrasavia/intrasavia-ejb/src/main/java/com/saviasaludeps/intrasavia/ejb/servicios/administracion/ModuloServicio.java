@@ -380,6 +380,8 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto {
         obj.setOrden(per.getOrden());
         obj.setUrl(per.getUrl());
         obj.setIcono(per.getIcono());
+        obj.setVersion(per.getVersion());
+        obj.setFechaVersion(per.getFechaVersion());
         obj.setAdicional1Nombre(per.getAdicional1Nombre());
         obj.setAdicional2Nombre(per.getAdicional2Nombre());
         obj.setAdicional3Nombre(per.getAdicional3Nombre());
@@ -413,6 +415,8 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto {
         per.setOrden(obj.getOrden());
         per.setUrl(obj.getUrl());
         per.setIcono(obj.getIcono());
+        per.setVersion(obj.getVersion());
+        per.setFechaVersion(obj.getFechaVersion());
         //Auditoría
         per.setUsuarioCrea(obj.getUsuarioCrea());
         per.setTerminalCrea(obj.getTerminalCrea());
