@@ -172,7 +172,7 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
                             && (!solicitud.getDocumento().equals("") && !solicitud.getTipoDocumento().equals(""))
                             && solicitud.getSolicitudPortabilidad() == null || solicitud.getSolicitudPortabilidad().equals("")) {
 
-                        Maestro mae = getMaestroRemoto().consultarPorValor(solicitud.getTipoDocumento());
+                        Maestro mae = getMaestroRemoto().consultarPorValorTipo(solicitud.getTipoDocumento(), Maestro.ASEG_TIPO_DOCUMENTO);
                         if (mae != null) {
                             AsegAfiliado afiliado = getAfiliadoRemoto().consultar(mae.getId(), solicitud.getDocumento());
                             if (afiliado != null) {
