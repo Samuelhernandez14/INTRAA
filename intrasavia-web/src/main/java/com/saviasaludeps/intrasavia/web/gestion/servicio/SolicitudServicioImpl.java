@@ -73,7 +73,18 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
                     ver(bean);
                     break;
                 case Url.ACCION_CREAR:
-                    crear(bean);
+                    switch (bean.getDoAccion()) {
+                        case Url.ACCION_CREAR:
+                            crear(bean);
+                            break;
+                        case Url.ACCION_ADICIONAL_1:
+                            autoCompletarPersonaSistema(bean);
+                            break;
+                        case Url.ACCION_ADICIONAL_2:
+                            autoCompletarPersonaAsignada(bean);
+                            break;
+                    }
+                    
                     break;
                 case Url.ACCION_GUARDAR:
                     guardar(bean);
@@ -119,6 +130,7 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
                         case Url.ACCION_ADICIONAL_3:
                             modificarOrdenamiento(bean);
                     }
+                    
                     break;
                 default:
                     break;

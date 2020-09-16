@@ -251,6 +251,7 @@ public class SolicitudBean extends Url {
 
     public void crear() {
         super.setAccion(ACCION_CREAR);
+        super.setDoAccion(ACCION_CREAR);
         getSolicitudServicio().Accion(this);
         this.getObjeto().setPersonaAsignada(getHashPersonasJefes().get(getObjeto().getPersonaDirectivo()));
         RequestContext.getCurrentInstance().reset("frmCrear");
@@ -424,17 +425,19 @@ public class SolicitudBean extends Url {
     }
 
     public void autoCompletarResponsableSistema() {
-        super.setAccion(ACCION_EDITAR);
+        super.setAccion(ACCION_CREAR);
         super.setDoAccion(ACCION_ADICIONAL_1);
         getSolicitudServicio().Accion(this);
     }
     
     public void autoCompletarAsignadoSistema() {
-        super.setAccion(ACCION_EDITAR);
+        super.setAccion(ACCION_CREAR);
         super.setDoAccion(ACCION_ADICIONAL_2);
         getSolicitudServicio().Accion(this);
         objeto.setPersonaAsignada(getHashPersonas().get(objeto.getPersonaAsignada()));
     }
+    
+    
 
     public LazyDataModel<Solicitud> getLazySolicitud() {
         return lazySolicitud;
