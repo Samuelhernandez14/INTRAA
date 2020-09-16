@@ -144,6 +144,24 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
         }
         return objRes;
     }
+    
+     @Override
+    public Maestro consultarPorValorTipo(String valor, String tipo) throws Exception {
+        Maestro objRes = null;
+        try {
+            String strQuery = "FROM Maestros m "
+                    + "WHERE m.valor ='" + valor 
+                    + "' AND m.tipo='" + tipo + "'";
+            objRes = castEntidadNegocio((Maestros) getEntityManager().createQuery(strQuery).getSingleResult());
+        } catch (NoResultException e) {
+            objRes = null;
+        } catch (Exception e) {
+            Exception(CONSULTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return objRes;
+    }
 
     @Override
     public int insertar(Maestro obj) throws Exception {
