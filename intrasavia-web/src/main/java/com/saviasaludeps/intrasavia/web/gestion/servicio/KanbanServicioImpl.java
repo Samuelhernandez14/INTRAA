@@ -54,6 +54,12 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
     private ActividadRemoto getActividadRemoto() throws Exception {
         return (ActividadRemoto) RemotoEJB.getEJBRemoto("ActividadServicio", ActividadRemoto.class.getName());
     }
+    
+    private final static int PENDIENTE =0; 
+    private final static int EN_PROCESO =1; 
+    private final static int SUSPENDIDO =2; 
+    private final static int FINALIZADO =3; 
+    private final static int CANCELADA =4; 
 
     @Override
     public void Accion(KanbanBean bean) {
@@ -126,12 +132,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
 
     private void listar(KanbanBean bean) {
         try {
-            bean.getParamConsulta().setPrimerRegistro(0);
-            bean.getParamConsulta().setRegistrosPagina(10000);
-            bean.getParamConsulta().setOrden("fechaFin");
-            bean.getParamConsulta().setAscendente(true);
             Map<String, Object> filtros = new HashMap<String, Object>();
-
             if (!bean.isAccionAdicional1()) {
                 Persona objPersona = bean.getConexion().getUsuario().getPersona();
                 bean.getParamConsulta().setParametroConsulta2((objPersona == null) ? 0 : objPersona.getId());
@@ -139,7 +140,6 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                 Area objAreaCargo = bean.getConexion().getAreaCargo();
                 bean.getParamConsulta().setParametroConsulta3((objAreaCargo == null) ? 0 : objAreaCargo.getId());
             }
-
             bean.getParamConsulta().setFiltros(filtros);
             if (bean.getObjeto() != null) {
                 if (bean.getProyectoFiltro() != null) {
@@ -158,7 +158,19 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                     }
                 }
             }
+            //TODAS LAS TAREAS
+            bean.getParamConsulta().setPrimerRegistro(0);
+            bean.getParamConsulta().setRegistrosPagina(10000);
+            bean.getParamConsulta().setOrden("fechaFin");
+            bean.getParamConsulta().setAscendente(true);
             bean.setRegistros(getTareaRemoto().consultarLista(bean.getParamConsulta()));
+            //TAREAS FINALIZADAS, CANCELADAS Y SUSPENDIDAS
+//            int estados[] = {FINALIZADO,CANCELADA,SUSPENDIDO};
+//            bean.getRegistros().addAll(getTareaRemoto().consultarLista(bean.getParamConsulta()));
+//            bean.getParamConsulta().setParametroConsulta1(estados);
+//            bean.getParamConsulta().setRegistrosPagina(50);
+//            bean.getRegistros().addAll(getTareaRemoto().consultarLista(bean.getParamConsulta()));
+          
             bean.setDashboard(null);
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -417,18 +429,22 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             Persona objPersona = bean.getConexion().getPersona();
             Area objArea = bean.getConexion().getArea();
             Area objAreaCargo = bean.getConexion().getAreaCargo();
+            Integer[] estados = {Proyecto.ESTADO_EN_PROCESO, Proyecto.ESTADO_FINALIZADO};
             //--------------------------------------
             //CARGAR PROYECTOS
             HashMap<Integer, Proyecto> hashProyectos = new HashMap();
             List<Proyecto> listaProyectos;
             if (!bean.isAccionAdicional1()) {
                 if (objAreaCargo == null) {
-                    listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), null, objPersona.getId(), null);
+                    listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(),
+                            null, objPersona.getId(), null, estados);
                 } else {
-                    listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), objAreaCargo.getId(), objPersona.getId(), null);
+                    listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(),
+                            objAreaCargo.getId(), objPersona.getId(), null, estados);
                 }
             } else {
-                listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), null, null, null);
+                listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), 
+                        null, null, null, estados);
             }
 
             for (Proyecto proveedor : listaProyectos) {

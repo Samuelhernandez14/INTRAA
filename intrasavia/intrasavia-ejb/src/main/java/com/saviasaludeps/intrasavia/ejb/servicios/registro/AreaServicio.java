@@ -261,19 +261,47 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
     }
     
     @Override
-    public List<Area> consultarTodasFiltro(int empresaId, Integer areaId, Integer personaId) throws Exception {
+    public List<Area> consultarTodasFiltro(int empresaId, Integer areaId, Integer areaCargoId, Integer personaId) throws Exception {
         List<Area> listResult = new ArrayList();
         try {
-            String strQuery = "SELECT DISTINCT area FROM GpTareas t "
-                        + "LEFT JOIN t.gpAgrupadoresId a "
-                        + "LEFT JOIN a.gpProyectosId p "
-                        + "LEFT JOIN p.personasId.id per "
-                        + "LEFT JOIN per.AreasId.id area "
-                        + "WHERE (area.id = :area_id "
-                        + "OR t.personasId.id = :persona_tarea_id) ";
-             List<Areas> list = getEntityManager().createQuery(strQuery)
-                    .setParameter("empresa_id", empresaId)
-                    .getResultList();
+            String strQuery = "SELECT DISTINCT ar.* FROM gp_tareas t "
+                        + "INNER JOIN gp_agrupadores a ON a.id= t.gp_agrupadores_id "
+                        + "INNER JOIN gp_proyectos p ON p.id = a.gp_proyectos_id " 
+                        + "INNER JOIN personas per "
+                        + "ON (per.areas_id = p.personas_id OR per.areas_id = p.personas_id_crea "
+                        + "OR t.personas_id_crea = p.personas_id) "
+                        + "INNER JOIN areas ar ON ar.personas_id = per.id "
+                        + "WHERE ar.empresas_id = :empresa_id ";
+            if (areaId!=null || areaCargoId!=null || areaCargoId!=null){
+                strQuery +="AND ( ";
+            }
+            if (areaId!=null){
+                strQuery += "ar.id = :area_id ";
+            }
+            if (areaCargoId!=null){
+                strQuery += "OR ar.id = :area_cargo_id ";
+            }
+            if (personaId!=null) {
+                strQuery += "OR t.personas_id = :persona_tarea_id OR p.personas_id_crea = :persona_proyecto_crea OR t.personas_id_crea = :persona_tarea_crea ";
+            }
+            if (areaId!=null || areaCargoId!=null || areaCargoId!=null){
+                strQuery +=") ";
+            }
+            strQuery += "ORDER BY ar.nombre ASC";
+            Query query = em.createNativeQuery(strQuery,Areas.class);
+            query.setParameter("empresa_id",empresaId);
+            if (areaId!=null){
+                query.setParameter("area_id",areaId);
+            }
+            if (areaCargoId!=null){
+                query.setParameter("area_cargo_id",areaCargoId);
+            }
+            if (personaId!=null) {
+                query.setParameter("persona_id",personaId);
+                query.setParameter("persona_proyecto_crea",personaId);
+                query.setParameter("persona_tarea_crea",personaId);
+            }
+             List<Areas> list = query.getResultList();
             for (Areas per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
@@ -339,5 +367,6 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
         per.setFechaHoraModifica(obj.getFechaHoraModifica());
         return per;
     }
+
 
 }

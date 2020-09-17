@@ -235,12 +235,13 @@ public class AgrupadorServicioImpl extends AccionesBO implements AgrupadorServic
     public void cargaInial(AgrupadorBean bean) {
         try {
             HashMap<Integer, Proyecto> hashProyectos = new HashMap();
-            
+            Integer[] estados = {Proyecto.ESTADO_EN_PROCESO, Proyecto.ESTADO_FINALIZADO};
             Integer usuarioProyectoId = null;
             if (!bean.isAccionAdicional1()) {
                 usuarioProyectoId = bean.getConexion().getUsuario().getId();
             }
-            List<Proyecto> listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), bean.getConexion().getUsuario().getPersona().getId(), null, null);
+            List<Proyecto> listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(),
+                    bean.getConexion().getUsuario().getPersona().getId(), null, null, estados);
 //            List<Proyecto> listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), (Integer) bean.getParamConsulta().getUsuarioId(), null);
             for (Proyecto proyecto : listaProyectos) {
                 hashProyectos.put(proyecto.getId(), proyecto);
