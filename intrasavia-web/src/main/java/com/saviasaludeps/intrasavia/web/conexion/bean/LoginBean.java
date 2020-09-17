@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.web.conexion.bean;
 import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
 import com.saviasaludeps.intrasavia.dominio.administracion.Login;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
+import com.saviasaludeps.intrasavia.dominio.administracion.ModuloVersion;
 import com.saviasaludeps.intrasavia.web.utilidades.Conexion;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.ArrayList;
@@ -23,6 +24,7 @@ import org.primefaces.model.menu.DefaultSubMenu;
 import org.primefaces.model.menu.MenuElement;
 import org.primefaces.model.menu.MenuModel;
 import com.saviasaludeps.intrasavia.web.administracion.servicio.ConexionServicioIface;
+import javax.annotation.PostConstruct;
 import javax.servlet.http.HttpServletRequest;
 import org.primefaces.context.RequestContext;
 
@@ -35,10 +37,27 @@ import org.primefaces.context.RequestContext;
 public class LoginBean extends Url {
 
     private Login objeto = new Login();
-
+    private ModuloVersion moduloVersion;
     private List<Empresa> empresas = new ArrayList();
 
     private ConexionServicioIface conexionServicio;
+    
+    @PostConstruct
+    public void init() {
+        try {
+            moduloVersion = getConexionServicio().consultarVersion();
+        } catch (Exception e) {
+            moduloVersion = null;
+        }
+    }
+
+    public ModuloVersion getModuloVersion() {
+        return moduloVersion;
+    }
+
+    public void setModuloVersion(ModuloVersion moduloVersion) {
+        this.moduloVersion = moduloVersion;
+    }
 
     public ConexionServicioIface getConexionServicio() {
         return conexionServicio;
