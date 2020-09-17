@@ -48,6 +48,9 @@ public class VAsegTraslado extends Auditoria {
     private String origenAfiliado;
     private String epsAnterior;
     private String codigoEpsAnterior;
+    //2020-09-15 jyperez cambios adicionales reporte
+    private String idReporte;
+    private String fechaMarcacion;
     
     // campos adicionales
     private boolean novedadActualizada;
@@ -402,5 +405,33 @@ public class VAsegTraslado extends Auditoria {
      */
     public void setUsuarioCrea(String usuarioCrea) {
         this.usuarioCrea = usuarioCrea;
+    }
+
+    /**
+     * @return the idReporte
+     */
+    public String getIdReporte() {
+        return idReporte;
+    }
+
+    /**
+     * @param idReporte the idReporte to set
+     */
+    public void setIdReporte(String idReporte) {
+        this.idReporte = idReporte;
+    }
+
+    /**
+     * @return the fechaMarcacion
+     */
+    public String getFechaMarcacion() {
+        return fechaMarcacion;
+    }
+
+    /**
+     * @param fechaMarcacion the fechaMarcacion to set
+     */
+    public void setFechaMarcacion(String fechaMarcacion) {
+        this.fechaMarcacion = fechaMarcacion;
     }
 }

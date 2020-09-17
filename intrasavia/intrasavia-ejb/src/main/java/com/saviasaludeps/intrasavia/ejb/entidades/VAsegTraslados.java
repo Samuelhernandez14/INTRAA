@@ -68,7 +68,7 @@ public class VAsegTraslados implements Serializable {
     @Size(min = 1, max = 11)
     @Column(name = "id")
     @Id
-    private int id;
+    private String id;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 6)

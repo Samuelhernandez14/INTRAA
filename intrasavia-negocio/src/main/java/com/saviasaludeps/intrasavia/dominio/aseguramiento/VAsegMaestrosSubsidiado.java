@@ -39,6 +39,9 @@ public class VAsegMaestrosSubsidiado extends Auditoria {
     private String fechaHoraCrea;
     // 2020-08-24 jyperez INC 280 cambios Reportes
     private String usuarioCrea;
+    //2020-09-15 jyperez cambios adicionales reporte
+    private String idReporte;
+    private String fechaMarcacion;
     //campos adicionales
     private boolean novedadActualizada;
 
@@ -280,5 +283,33 @@ public class VAsegMaestrosSubsidiado extends Auditoria {
      */
     public void setUsuarioCrea(String usuarioCrea) {
         this.usuarioCrea = usuarioCrea;
+    }
+
+    /**
+     * @return the idReporte
+     */
+    public String getIdReporte() {
+        return idReporte;
+    }
+
+    /**
+     * @param idReporte the idReporte to set
+     */
+    public void setIdReporte(String idReporte) {
+        this.idReporte = idReporte;
+    }
+
+    /**
+     * @return the fechaMarcacion
+     */
+    public String getFechaMarcacion() {
+        return fechaMarcacion;
+    }
+
+    /**
+     * @param fechaMarcacion the fechaMarcacion to set
+     */
+    public void setFechaMarcacion(String fechaMarcacion) {
+        this.fechaMarcacion = fechaMarcacion;
     }
 }
