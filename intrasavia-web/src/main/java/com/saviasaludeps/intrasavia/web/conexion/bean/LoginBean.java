@@ -127,6 +127,7 @@ public class LoginBean extends Url {
                     conexion.setEmpresa(obj.getEmpresa());
                     crearLogInicioSesion(conexion, "Inicio de Sesion");
                     sessionMap.put("conexion", conexion);
+                    sessionMap.put("version", moduloVersion);
                     return "/home?faces-redirect=true";
                 } else {
 //                    addError("Usuario y/o Contraseña inválido para la Empresa seleccionada");

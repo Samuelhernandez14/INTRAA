@@ -44,7 +44,8 @@ public class HomeBean extends Url{
     @PostConstruct
     public void init() {
         try {
-            moduloVersion = getConexionServicio().consultarVersion();
+            Map<String, Object> sessionMap = FacesContext.getCurrentInstance().getExternalContext().getSessionMap();
+            moduloVersion = (ModuloVersion) sessionMap.get("version");
         } catch (Exception e) {
             moduloVersion = null;
         }
