@@ -72,7 +72,7 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
             String tokenWs = PropApl.getInstance().get(PropApl.WS_SERVIDOR_TOKEN);
             if (bearerToken != null && bearerToken.equals(tokenWs)) {
                 if (solicitud != null) {
-                    Maestro mae = getMaestroRemoto().consultarPorValor(solicitud.getTipoDocumento());
+                    Maestro mae = getMaestroRemoto().consultarPorValorTipo(solicitud.getTipoDocumento(), Maestro.ASEG_TIPO_DOCUMENTO);
                     if (mae != null) {
 
                         AsegAfiliado afiliado = getAfiliadoRemoto().consultar(mae.getId(), solicitud.getDocumento());

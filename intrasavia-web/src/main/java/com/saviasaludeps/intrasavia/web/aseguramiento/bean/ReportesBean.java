@@ -51,6 +51,8 @@ public class ReportesBean extends Url {
     public final static int TIPO_ARCHIVO_DIGITACION_USUARIOS = 5;
     public final static int TIPO_ARCHIVO_ENCUESTAS_AFILIADOS = 6;
     public final static int TIPO_ARCHIVO_NOVEDADES_ASEGURAMIENTO = 7;
+    //2020-09-17 jyperez adición nuevo reporte respaldo - No se imprime
+    public final static int TIPO_ARCHIVO_AFILIADOS_RESPALDO = 8;
     
     
     public final static int IDENTIFICADOR_DEPARTAMENTO_POR_DEFECTO = 2;
@@ -253,6 +255,9 @@ public class ReportesBean extends Url {
             case TIPO_ARCHIVO_NOVEDADES_ASEGURAMIENTO:
                 descripcion = "Actualización de Datos";
             break;
+            case TIPO_ARCHIVO_AFILIADOS_RESPALDO:
+                descripcion = "Reporte Afiliados - Respaldo";
+            break;
             default:
                 descripcion = "";
             break;
@@ -280,9 +285,10 @@ public class ReportesBean extends Url {
         return descripcion;
     }
     
-    public boolean validarEstadoCarga(int estado) {
+    public boolean validarEstadoCarga(int estado, int tipo) {
         boolean deshabilitar = true;
-        if (estado == ESTADO_PROCESADO) {
+        //2020-09-17 jyperez adición nuevo reporte respaldo - No se imprime
+        if (estado == ESTADO_PROCESADO && tipo != TIPO_ARCHIVO_AFILIADOS_RESPALDO) {
             deshabilitar = false;
         }
         return deshabilitar;

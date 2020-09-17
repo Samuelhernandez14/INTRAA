@@ -45,6 +45,8 @@
 
                     <p:column style="text-align: center;" headerText="Acciones">
                         <p:commandButton title="Editar" actionListener="#{moduloBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                        <p:commandButton title="Versión" rendered="#{moduloBean.accionAdicional1}" actionListener="#{moduloBean.crearVersion(obj.id)}" icon="ui-icon-tag"/>
+                        <p:commandButton title="Manual" rendered="#{moduloBean.accionAdicional2}" actionListener="#{moduloBean.editar(obj.id)}" icon="ui-icon-bookmark"/>
                     </p:column>
                 </p:treeTable>
             </h:form>
@@ -54,7 +56,7 @@
                 <h:form id="frmEditar">
                     <p:panelGrid id="panelEditar">
 
-                        <p:row>
+                        <p:row rendered="#{moduloBean.objeto.tipo != 'A'}">
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Padre" for="padre"/>
                             </p:column>
@@ -76,7 +78,7 @@
                             </p:column>
                         </p:row>
 
-                        <p:row>
+                        <p:row rendered="#{moduloBean.objeto.tipo != 'A'}">
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Icono" for="icono" />
                             </p:column>
@@ -86,7 +88,7 @@
                             </p:column>
                         </p:row>
 
-                        <p:row>
+                        <p:row rendered="#{moduloBean.objeto.tipo != 'A'}">
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Activo" for="activo"/>
                             </p:column>
@@ -107,7 +109,7 @@
                             </p:column>
                         </p:row>
 
-                        <p:row>
+                        <p:row rendered="#{moduloBean.objeto.tipo != 'A'}">
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Orden" for="orden"/>
                             </p:column>
@@ -118,7 +120,7 @@
                             </p:column>
                         </p:row>
 
-                        <p:row>
+                        <p:row rendered="#{moduloBean.objeto.tipo != 'A'}">
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Privilegios"/>
                             </p:column>
@@ -138,6 +140,96 @@
                         </f:facet>
 
                     </p:panelGrid>
+                </h:form>
+            </p:dialog>
+
+            <p:dialog header="Versiones" widgetVar="dialogoVersion" appendTo="@(body)" position="center" width="80%" modal="true" >
+                <h:form id="frmVersion">
+                    <p:panel id="pnlCrear" header="Crear" style="margin-bottom:10px;" toggleable="true">
+                        <p:panelGrid id="panelCrearVersion" style="width: 99%;">
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Versión" for="version"/>
+                                </p:column>                                    
+                                <p:column>
+                                    <p:inputText value="#{moduloBean.objetoModVer.version}" id="version" label="Versión" required="true" maxlength="8"/>
+                                </p:column>                                    
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Fecha" for="fecha"/>
+                                </p:column>
+                                <p:column>
+                                    <p:calendar value="#{moduloBean.objetoModVer.fechaVersion}" 
+                                                id="fecha" 
+                                                label="Fecha" 
+                                                navigator="true" 
+                                                pattern="yyyy-MM-dd" 
+                                                yearRange="c-100:c" 
+                                                size="30" 
+                                                maxlength="10" 
+                                                required="true">
+                                    </p:calendar>
+                                </p:column>                                
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Descripción" for="descripcion"/>
+                                </p:column>                                
+                                <p:column style="width: 60%;">
+                                    <p:inputText value="#{moduloBean.objetoModVer.descripcion}" id="descripcion" required="true" maxlength="1024" style="width: 99%;"/>
+                                </p:column>                                
+                                <p:column>
+                                    <p:commandButton title="Crear Versión" actionListener="#{moduloBean.guardarVersion()}" icon="ui-icon-plus">
+                                        <p:confirm header="Confirmación" message="¿Está seguro que desea crear la versión?" icon="ui-icon-alert" />
+                                    </p:commandButton>
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
+                    </p:panel>
+                    <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                        <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
+                        <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
+                    </p:confirmDialog>
+
+                    <p:panel id="pnlListar" header="Listar" style="margin-bottom:10px;" toggleable="true">
+                        <p:scrollPanel mode="native" style="max-height:400px">
+                        <p:dataTable var="objModVer" value="#{moduloBean.lazyModuloVersion}" paginator="true" rows="#{moduloBean.tamanoPagina}" 
+                                     emptyMessage="No se encontraron registros"
+                                     currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                                     paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                     rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
+                                     widgetVar="tablaWidgetModVer"
+                                     rowKey="#{obj.id}">
+                            <p:column headerText="Versión" sortBy="#{objModVer.version}" filterBy="#{objModVer.version}">
+                                <f:facet name="filter">
+                                    <p:inputText label="Usuario" onchange="PF('tablaWidgetModVer').filter()"/>
+                                </f:facet>
+                                <h:outputText value="#{objModVer.version}"/>
+                            </p:column>
+                            <p:column headerText="Fecha" sortBy="#{objModVer.fechaVersion}" filterBy="#{objModVer.fechaVersion}">
+                                <f:facet name="filter">
+                                    <p:inputText label="Usuario" onchange="PF('tablaWidgetModVer').filter()"/>
+                                </f:facet>
+                                <h:outputText value="#{objModVer.fechaVersion}"/>
+                            </p:column>
+                            <p:column headerText="Usuario" sortBy="#{objModVer.usuarioCrea}" filterBy="#{objModVer.usuarioCrea}">
+                                <f:facet name="filter">
+                                    <p:inputText label="Usuario" onchange="PF('tablaWidgetModVer').filter()"/>
+                                </f:facet>
+                                <h:outputText value="#{objModVer.usuarioCrea}"/>
+                            </p:column>
+                            <p:column headerText="Fecha Hora Creación" sortBy="#{objModVer.fechaHoraCrea}" filterBy="#{objModVer.fechaHoraCrea}">
+                                <f:facet name="filter">
+                                    <p:inputText label="Usuario" onchange="PF('tablaWidgetModVer').filter()"/>
+                                </f:facet>
+                                <h:outputText value="#{objModVer.fechaHoraCrea}"/>
+                            </p:column>
+                            <p:column headerText="Descripción" sortBy="#{objModVer.descripcion}" filterBy="#{objModVer.descripcion}">
+                                <f:facet name="filter">
+                                    <p:inputText label="Descripción" onchange="PF('tablaWidgetModVer').filter()"/>
+                                </f:facet>
+                                <h:outputText value="#{objModVer.descripcion}"/>
+                            </p:column>
+                        </p:dataTable>
+                        </p:scrollPanel>
+                    </p:panel>
                 </h:form>
             </p:dialog>
         </center>

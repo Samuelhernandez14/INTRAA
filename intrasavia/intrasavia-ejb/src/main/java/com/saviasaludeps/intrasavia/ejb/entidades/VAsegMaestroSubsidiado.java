@@ -6,7 +6,6 @@
 package com.saviasaludeps.intrasavia.ejb.entidades;
 
 import java.io.Serializable;
-import java.util.Date;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -14,8 +13,6 @@ import javax.persistence.Id;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
 import javax.persistence.Table;
-import javax.persistence.Temporal;
-import javax.persistence.TemporalType;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
@@ -51,7 +48,9 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "VAsegMaestroSubsidiado.findByNumeroDocumentoBdua", query = "SELECT v FROM VAsegMaestroSubsidiado v WHERE v.numeroDocumentoBdua = :numeroDocumentoBdua"),
     @NamedQuery(name = "VAsegMaestroSubsidiado.findByOrigenAfiliado", query = "SELECT v FROM VAsegMaestroSubsidiado v WHERE v.origenAfiliado = :origenAfiliado"),
     @NamedQuery(name = "VAsegMaestroSubsidiado.findByFechaHoraCrea", query = "SELECT v FROM VAsegMaestroSubsidiado v WHERE v.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "VAsegMaestroSubsidiado.findByUsuarioCrea", query = "SELECT v FROM VAsegMaestroSubsidiado v WHERE v.usuarioCrea = :usuarioCrea")})
+    @NamedQuery(name = "VAsegMaestroSubsidiado.findByUsuarioCrea", query = "SELECT v FROM VAsegMaestroSubsidiado v WHERE v.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "VAsegMaestroSubsidiado.findByFechaMarcacion", query = "SELECT v FROM VAsegMaestroSubsidiado v WHERE v.fechaMarcacion = :fechaMarcacion"),
+    @NamedQuery(name = "VAsegMaestroSubsidiado.findByIdReporte", query = "SELECT v FROM VAsegMaestroSubsidiado v WHERE v.idReporte = :idReporte")})
 public class VAsegMaestroSubsidiado implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -60,7 +59,9 @@ public class VAsegMaestroSubsidiado implements Serializable {
     @Size(min = 1, max = 6)
     @Column(name = "codigo_eps")
     private String codigoEps;
-    @Size(max = 16)
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 16)
     @Column(name = "tipo_documento")
     private String tipoDocumento;
     @Basic(optional = false)
@@ -73,7 +74,9 @@ public class VAsegMaestroSubsidiado implements Serializable {
     @Size(min = 1, max = 64)
     @Column(name = "primer_apellido")
     private String primerApellido;
-    @Size(max = 64)
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 64)
     @Column(name = "segundo_apellido")
     private String segundoApellido;
     @Basic(optional = false)
@@ -81,15 +84,19 @@ public class VAsegMaestroSubsidiado implements Serializable {
     @Size(min = 1, max = 64)
     @Column(name = "primer_nombre")
     private String primerNombre;
-    @Size(max = 64)
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 64)
     @Column(name = "segundo_nombre")
     private String segundoNombre;
     @Basic(optional = false)
     @NotNull
+    @Size(min = 1, max = 10)
     @Column(name = "fecha_nacimiento")
-    @Temporal(TemporalType.DATE)
-    private Date fechaNacimiento;
-    @Size(max = 16)
+    private String fechaNacimiento;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 16)
     @Column(name = "sexo")
     private String sexo;
     @Basic(optional = false)
@@ -97,7 +104,9 @@ public class VAsegMaestroSubsidiado implements Serializable {
     @Size(min = 1, max = 2)
     @Column(name = "codigo_departamento")
     private String codigoDepartamento;
-    @Size(max = 5)
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 5)
     @Column(name = "codigo_municipio")
     private String codigoMunicipio;
     @Basic(optional = false)
@@ -107,10 +116,12 @@ public class VAsegMaestroSubsidiado implements Serializable {
     private String zona;
     @Basic(optional = false)
     @NotNull
+    @Size(min = 1, max = 10)
     @Column(name = "fecha_afiliacion_eps")
-    @Temporal(TemporalType.DATE)
-    private Date fechaAfiliacionEps;
-    @Size(max = 16)
+    private String fechaAfiliacionEps;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 16)
     @Column(name = "grupo_poblacional")
     private String grupoPoblacional;
     @Basic(optional = false)
@@ -118,7 +129,9 @@ public class VAsegMaestroSubsidiado implements Serializable {
     @Size(min = 1, max = 8)
     @Column(name = "nivel_sisben")
     private String nivelSisben;
-    @Size(max = 16)
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 16)
     @Column(name = "codigo_habilitacion_sede")
     private String codigoHabilitacionSede;
     @Basic(optional = false)
@@ -127,28 +140,46 @@ public class VAsegMaestroSubsidiado implements Serializable {
     @Column(name = "contrato_afiliado")
     @Id
     private String contratoAfiliado;
-    @Size(max = 512)
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 512)
     @Column(name = "estado_afiliacion")
     private String estadoAfiliacion;
-    @Size(max = 16)
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 16)
     @Column(name = "tipo_documento_bdua")
     private String tipoDocumentoBdua;
-    @Size(max = 16)
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 16)
     @Column(name = "numero_documento_bdua")
     private String numeroDocumentoBdua;
-    @Size(max = 512)
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 512)
     @Column(name = "origen_afiliado")
     private String origenAfiliado;
     @Basic(optional = false)
     @NotNull
+    @Size(min = 1, max = 19)
     @Column(name = "fecha_hora_crea")
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date fechaHoraCrea;
+    private String fechaHoraCrea;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 64)
     @Column(name = "usuario_crea")
     private String usuarioCrea;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 19)
+    @Column(name = "fecha_marcacion")
+    private String fechaMarcacion;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 11)
+    @Column(name = "id_reporte")
+    private String idReporte;
 
     public VAsegMaestroSubsidiado() {
     }
@@ -209,11 +240,11 @@ public class VAsegMaestroSubsidiado implements Serializable {
         this.segundoNombre = segundoNombre;
     }
 
-    public Date getFechaNacimiento() {
+    public String getFechaNacimiento() {
         return fechaNacimiento;
     }
 
-    public void setFechaNacimiento(Date fechaNacimiento) {
+    public void setFechaNacimiento(String fechaNacimiento) {
         this.fechaNacimiento = fechaNacimiento;
     }
 
@@ -249,11 +280,11 @@ public class VAsegMaestroSubsidiado implements Serializable {
         this.zona = zona;
     }
 
-    public Date getFechaAfiliacionEps() {
+    public String getFechaAfiliacionEps() {
         return fechaAfiliacionEps;
     }
 
-    public void setFechaAfiliacionEps(Date fechaAfiliacionEps) {
+    public void setFechaAfiliacionEps(String fechaAfiliacionEps) {
         this.fechaAfiliacionEps = fechaAfiliacionEps;
     }
 
@@ -321,11 +352,11 @@ public class VAsegMaestroSubsidiado implements Serializable {
         this.origenAfiliado = origenAfiliado;
     }
 
-    public Date getFechaHoraCrea() {
+    public String getFechaHoraCrea() {
         return fechaHoraCrea;
     }
 
-    public void setFechaHoraCrea(Date fechaHoraCrea) {
+    public void setFechaHoraCrea(String fechaHoraCrea) {
         this.fechaHoraCrea = fechaHoraCrea;
     }
 
@@ -335,6 +366,22 @@ public class VAsegMaestroSubsidiado implements Serializable {
 
     public void setUsuarioCrea(String usuarioCrea) {
         this.usuarioCrea = usuarioCrea;
+    }
+
+    public String getFechaMarcacion() {
+        return fechaMarcacion;
+    }
+
+    public void setFechaMarcacion(String fechaMarcacion) {
+        this.fechaMarcacion = fechaMarcacion;
+    }
+
+    public String getIdReporte() {
+        return idReporte;
+    }
+
+    public void setIdReporte(String idReporte) {
+        this.idReporte = idReporte;
     }
     
 }

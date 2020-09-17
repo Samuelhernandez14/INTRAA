@@ -293,15 +293,12 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
     }
 
     @Override
-    public List<VAsegMaestrosSubsidiado> consultarReporteAfiliadosNuevosMS(int idReporte, Date fechaInicio, Date fechaFin) throws java.lang.Exception {
+    public List<VAsegMaestrosSubsidiado> consultarReporteAfiliadosNuevosMS(int idReporte) throws java.lang.Exception {
         List<VAsegMaestrosSubsidiado> listResult = new ArrayList();
-        int i = 0;
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         try {
             // 2020-08-24 jyperez INC 280 cambios Reportes
             String strQuery = "FROM VAsegMaestroSubsidiado p "
-                    + "WHERE p.fechaAfiliacionEps >= '" + sdf.format(fechaInicio) + "' "
-                    + "AND p.fechaAfiliacionEps <= '" + sdf.format(fechaFin) + "' ";
+                    + "WHERE p.idReporte = " + idReporte;
             
             List<VAsegMaestroSubsidiado> list = getEntityManager().createQuery(strQuery).getResultList();
             for (VAsegMaestroSubsidiado reg : list) {
@@ -344,8 +341,9 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
         obj.setFechaHoraCrea(per.getFechaHoraCrea());
         // 2020-08-24 jyperez INC 280 cambios Reportes
         obj.setUsuarioCrea(per.getUsuarioCrea());
-        //objetos
-
+        //2020-09-15 jyperez cambios adicionales reporte
+        obj.setIdReporte(per.getIdReporte());
+        obj.setFechaMarcacion(per.getFechaMarcacion());
         return obj;
     }
     
@@ -409,15 +407,12 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
     }
     
     @Override
-    public List<VAsegTraslado> consultarReporteTrasladoS1(int idReporte, Date fechaInicio, Date fechaFin) throws java.lang.Exception {
+    public List<VAsegTraslado> consultarReporteTrasladoS1(int idReporte) throws java.lang.Exception {
         List<VAsegTraslado> listResult = new ArrayList();
-        int i = 0;
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         try {
             // 2020-08-24 jyperez INC 280 cambios Reportes
             String strQuery = "FROM VAsegTraslados p "
-                    + "WHERE p.fechaAfiliacionEps >= '" + sdf.format(fechaInicio) + "' "
-                    + "AND p.fechaAfiliacionEps <= '" + sdf.format(fechaFin) + "' ";
+                    + " WHERE p.idReporte = " + idReporte;
             
             List<VAsegTraslados> list = getEntityManager().createQuery(strQuery).getResultList();
             for (VAsegTraslados reg : list) {
@@ -469,6 +464,9 @@ public class ReporteServicio extends GenericoServicio implements ReporteRemoto {
         obj.setOrigenAfiliado(reg.getOrigenAfiliado());
         obj.setEpsAnterior(reg.getEpsAnterior());
         obj.setCodigoEpsAnterior(reg.getCodigoEpsAnterior());
+        //2020-09-15 jyperez campos adicionales id Reporte
+        obj.setIdReporte(reg.getIdReporte());
+        obj.setFechaMarcacion(reg.getFechaMarcacion());
         return obj;
     }
     
