@@ -73,7 +73,6 @@ public class KanbanBean extends Url {
     private Persona personaFiltro;
     private Proyecto proyectoFiltro;
     private Agrupador agrupadorFiltro;
-    
     private Integer estadoAnterior;
 
     public KanbanBean() {
@@ -96,7 +95,6 @@ public class KanbanBean extends Url {
     public void postConstruct() {
         getKanbanServicio().cargaInicial(this);
         listar();
-
     }
 
     private void procesoFinal() {
