@@ -47,7 +47,7 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
-                        <p:commandButton rendered="#{reportesBean.accionAdicional1}" title="Descargar" disabled="#{reportesBean.validarEstadoCarga(obj.estado)}" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-circle-arrow-s">
+                        <p:commandButton rendered="#{reportesBean.accionAdicional1}" title="Descargar" disabled="#{reportesBean.validarEstadoCarga(obj.estado,obj.tipo)}" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-circle-arrow-s">
                             <p:fileDownload value="#{reportesBean.generarArchivoReporte(obj)}" />
                         </p:commandButton>
                     </p:column>
@@ -74,6 +74,7 @@
                                 <f:selectItem itemLabel="Digitado por Usuario" itemValue="5" />
                                 <f:selectItem itemLabel="Encuestas Afiliados" itemValue="6" />
                                 <f:selectItem itemLabel="Actualización de Datos" itemValue="7" />
+                                <f:selectItem itemLabel="Reporte Afiliados - Respaldo" itemValue="8" />
                             </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{reportesBean.getTipoArchivo(obj.tipo)} " title="#{reportesBean.getTipoArchivo(obj.tipo)}"/>
