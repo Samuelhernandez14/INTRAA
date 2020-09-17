@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.web.conexion.bean;
 import com.saviasaludeps.intrasavia.web.administracion.bean.EmpresaBean;
 import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
+import com.saviasaludeps.intrasavia.dominio.administracion.ModuloVersion;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.web.utilidades.Conexion;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -24,6 +25,7 @@ import javax.faces.context.FacesContext;
 import javax.servlet.http.HttpSession;
 import com.saviasaludeps.intrasavia.web.administracion.servicio.ConexionServicioIface;
 import java.util.Objects;
+import javax.annotation.PostConstruct;
 
 /**
  *
@@ -34,9 +36,20 @@ import java.util.Objects;
 public class HomeBean extends Url{
     private Usuario usuario = new Usuario();
     private Empresa empresa = new Empresa();
+    private ModuloVersion moduloVersion;
     private GregorianCalendar fechaHoraConexion = null;
     private List<EmpresaBean> empresas = new ArrayList();
     private List<Empresa> empresasConFiltro;
+    
+    @PostConstruct
+    public void init() {
+        try {
+            Map<String, Object> sessionMap = FacesContext.getCurrentInstance().getExternalContext().getSessionMap();
+            moduloVersion = (ModuloVersion) sessionMap.get("version");
+        } catch (Exception e) {
+            moduloVersion = null;
+        }
+    }
 
     private ConexionServicioIface conexionServicio;
     public ConexionServicioIface getConexionServicio() {
@@ -66,6 +79,14 @@ public class HomeBean extends Url{
     }
     public void setFechaHoraConexion(GregorianCalendar fechaHoraConexion) {
         this.fechaHoraConexion = fechaHoraConexion;
+    }
+
+    public ModuloVersion getModuloVersion() {
+        return moduloVersion;
+    }
+
+    public void setModuloVersion(ModuloVersion moduloVersion) {
+        this.moduloVersion = moduloVersion;
     }
 
     public List<Empresa> getEmpresasActivas() {

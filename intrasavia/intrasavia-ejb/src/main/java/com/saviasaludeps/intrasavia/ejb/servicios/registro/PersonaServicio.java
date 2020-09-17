@@ -520,7 +520,7 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
             String strQuery = "SELECT p.areasId.personasId FROM Personas p "
                     + "INNER JOIN p.areasId a "
                     + "LEFT JOIN p.areasId a "
-                    + "WHERE p.empresasId.id = :empresaid ";            
+                    + "WHERE p.empresasId.id = :empresaid ";
             if (personaId!=null && personaDirectivoId == null)
                 strQuery += "AND p.id = :personaid ";
             if (personaDirectivoId !=null && personaId== null)

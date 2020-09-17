@@ -8,12 +8,15 @@ package com.saviasaludeps.intrasavia.web.administracion.servicio;
 import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
 import com.saviasaludeps.intrasavia.dominio.administracion.Login;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
+import com.saviasaludeps.intrasavia.dominio.administracion.ModuloVersion;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.negocio.administracion.ConexionRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.EmpresaRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.ModuloRemoto;
+import com.saviasaludeps.intrasavia.negocio.administracion.ModuloVersionRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.UsuarioRemoto;
 import com.saviasaludeps.intrasavia.web.conexion.bean.ContrasenaBean;
+import com.saviasaludeps.intrasavia.web.conexion.bean.LoginBean;
 import com.saviasaludeps.intrasavia.web.utilidades.Correo;
 import com.saviasaludeps.intrasavia.web.utilidades.GeneradorContrasena;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
@@ -42,6 +45,10 @@ public class ConexionServicioImpl implements ConexionServicioIface {
 
     private UsuarioRemoto getUsuarioRemoto() throws Exception {
         return (UsuarioRemoto) RemotoEJB.getEJBRemoto("UsuarioServicio", UsuarioRemoto.class.getName());
+    }
+    
+    private ModuloVersionRemoto getModuloVersionRemoto() throws Exception {
+        return (ModuloVersionRemoto) RemotoEJB.getEJBRemoto("ModuloVersionServicio", ModuloVersionRemoto.class.getName());
     }
 
     @Override
@@ -165,6 +172,15 @@ public class ConexionServicioImpl implements ConexionServicioIface {
         String mensaje = "Señor " + usu.getNombre() + ". Su contraseña, la cual corresponde al usuario " + usu.getUsuario() + ", ha sido restablecida. Su nueva contraseña es :" + usu.getContrasena();
         getUsuarioRemoto().cambioContrasena(usu);
         new Thread(new Correo(correo, encabezado, mensaje)).start();
+    }
+    
+    
+    
+    @Override
+    public ModuloVersion consultarVersion() throws Exception {
+        ModuloVersion moduloVersion = null;        
+        moduloVersion = getModuloVersionRemoto().consultarActualByModulo(1);
+        return moduloVersion;
     }
 
 }

@@ -506,16 +506,16 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             //CARGAR AREAS
             //GENERAL -- Solo las personas de mi área
             //ADICIONAL1 --> Todas las áreas
-            HashMap<Integer, Area> hashAreas = new HashMap();
-            List<Area> listaAreas;
-            if (bean.isAccionAdicional1()) {
-                listaAreas = getAreaRemoto().consultarTodasFiltro(
-                 bean.getConexion().getEmpresa().getId()
-                ,bean.getConexion().getAreaCargo().getId()
-                ,null);
-            } else {
-                
-            }
+//            HashMap<Integer, Area> hashAreas = new HashMap();
+//            List<Area> listaAreas;
+//            if (bean.isAccionAdicional1()) {
+//                listaAreas = getAreaRemoto().consultarTodasFiltro(
+//                 bean.getConexion().getEmpresa().getId()
+//                ,bean.getConexion().getAreaCargo().getId()
+//                ,null);
+//            } else {
+//                
+//            }
             //--------------------------------------
             //CARGAR PERSONAS (Depende del permiso adicional 1)
             //GENERAL --> Solo las personas de mi área
