@@ -129,6 +129,8 @@ public class CmGlosaRespuestas implements Serializable {
     private List<CmGlosaRespuestaDetalles> cmGlosaRespuestaDetallesList;
     @OneToMany(mappedBy = "cmGlosaRespuestasId")
     private List<CmSincronizaciones> cmSincronizacionesList;
+    @OneToMany(mappedBy = "cmGlosaRespuestasId")
+    private List<CmRadicados> cmRadicadosList;
 
     public CmGlosaRespuestas() {
     }
@@ -304,6 +306,15 @@ public class CmGlosaRespuestas implements Serializable {
 
     public void setCmSincronizacionesList(List<CmSincronizaciones> cmSincronizacionesList) {
         this.cmSincronizacionesList = cmSincronizacionesList;
+    }
+
+    @XmlTransient
+    public List<CmRadicados> getCmRadicadosList() {
+        return cmRadicadosList;
+    }
+
+    public void setCmRadicadosList(List<CmRadicados> cmRadicadosList) {
+        this.cmRadicadosList = cmRadicadosList;
     }
 
     @Override

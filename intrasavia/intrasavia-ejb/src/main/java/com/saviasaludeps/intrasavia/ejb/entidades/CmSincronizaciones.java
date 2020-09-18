@@ -101,8 +101,6 @@ public class CmSincronizaciones implements Serializable {
     @JoinColumn(name = "cm_radicados_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private CmRadicados cmRadicadosId;
-    @OneToMany(mappedBy = "cmSincronizacionesId")
-    private List<CmRadicados> cmRadicadosList;
 
     public CmSincronizaciones() {
     }
@@ -239,15 +237,6 @@ public class CmSincronizaciones implements Serializable {
 
     public void setCmRadicadosId(CmRadicados cmRadicadosId) {
         this.cmRadicadosId = cmRadicadosId;
-    }
-
-    @XmlTransient
-    public List<CmRadicados> getCmRadicadosList() {
-        return cmRadicadosList;
-    }
-
-    public void setCmRadicadosList(List<CmRadicados> cmRadicadosList) {
-        this.cmRadicadosList = cmRadicadosList;
     }
 
     @Override

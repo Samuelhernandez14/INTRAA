@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author drgiraldo
  */
 @Entity
 @Table(name = "gp_solicitudes")
@@ -128,6 +128,10 @@ public class GpSolicitudes implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
+    @OneToMany(mappedBy = "gpSolicitudesId")
+    private List<GpSolicitudAdjuntos> gpSolicitudAdjuntosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpSolicitudesId")
+    private List<GpSolicitudHistoricos> gpSolicitudHistoricosList;
     @JoinColumn(name = "asignado_personas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Personas asignadoPersonasId;
@@ -143,10 +147,6 @@ public class GpSolicitudes implements Serializable {
     @JoinColumn(name = "sistemas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Sistemas sistemasId;
-    @OneToMany(mappedBy = "gpSolicitudesId")
-    private List<GpSolicitudAdjuntos> gpSolicitudAdjuntosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpSolicitudesId")
-    private List<GpSolicitudHistoricos> gpSolicitudHistoricosList;
 
     public GpSolicitudes() {
     }
@@ -306,6 +306,24 @@ public class GpSolicitudes implements Serializable {
         this.fechaHoraModifica = fechaHoraModifica;
     }
 
+    @XmlTransient
+    public List<GpSolicitudAdjuntos> getGpSolicitudAdjuntosList() {
+        return gpSolicitudAdjuntosList;
+    }
+
+    public void setGpSolicitudAdjuntosList(List<GpSolicitudAdjuntos> gpSolicitudAdjuntosList) {
+        this.gpSolicitudAdjuntosList = gpSolicitudAdjuntosList;
+    }
+
+    @XmlTransient
+    public List<GpSolicitudHistoricos> getGpSolicitudHistoricosList() {
+        return gpSolicitudHistoricosList;
+    }
+
+    public void setGpSolicitudHistoricosList(List<GpSolicitudHistoricos> gpSolicitudHistoricosList) {
+        this.gpSolicitudHistoricosList = gpSolicitudHistoricosList;
+    }
+
     public Personas getAsignadoPersonasId() {
         return asignadoPersonasId;
     }
@@ -344,24 +362,6 @@ public class GpSolicitudes implements Serializable {
 
     public void setSistemasId(Sistemas sistemasId) {
         this.sistemasId = sistemasId;
-    }
-
-    @XmlTransient
-    public List<GpSolicitudAdjuntos> getGpSolicitudAdjuntosList() {
-        return gpSolicitudAdjuntosList;
-    }
-
-    public void setGpSolicitudAdjuntosList(List<GpSolicitudAdjuntos> gpSolicitudAdjuntosList) {
-        this.gpSolicitudAdjuntosList = gpSolicitudAdjuntosList;
-    }
-
-    @XmlTransient
-    public List<GpSolicitudHistoricos> getGpSolicitudHistoricosList() {
-        return gpSolicitudHistoricosList;
-    }
-
-    public void setGpSolicitudHistoricosList(List<GpSolicitudHistoricos> gpSolicitudHistoricosList) {
-        this.gpSolicitudHistoricosList = gpSolicitudHistoricosList;
     }
 
     @Override
