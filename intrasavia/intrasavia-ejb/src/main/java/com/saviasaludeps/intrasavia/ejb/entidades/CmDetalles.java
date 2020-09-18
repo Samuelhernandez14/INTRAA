@@ -129,8 +129,6 @@ public class CmDetalles implements Serializable {
     private BigDecimal valorPendiente;
     @Column(name = "valor_pendiente_actual")
     private BigDecimal valorPendienteActual;
-    @Basic(optional = false)
-    @NotNull
     @Column(name = "valor_aceptado_ips")
     private BigDecimal valorAceptadoIps;
     @Basic(optional = false)
@@ -188,7 +186,7 @@ public class CmDetalles implements Serializable {
         this.id = id;
     }
 
-    public CmDetalles(Integer id, String tipoDocumento, String documento, String nombreCompletoAfiliado, int consecutivoItem, String codigoServicio, String nombreServicio, BigDecimal valorTotalDetalle, BigDecimal valorCopago, BigDecimal valorFacturado, BigDecimal valorPagado, BigDecimal valorPendiente, BigDecimal valorAceptadoIps, String observacion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public CmDetalles(Integer id, String tipoDocumento, String documento, String nombreCompletoAfiliado, int consecutivoItem, String codigoServicio, String nombreServicio, BigDecimal valorTotalDetalle, BigDecimal valorCopago, BigDecimal valorFacturado, BigDecimal valorPagado, BigDecimal valorPendiente, String observacion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.tipoDocumento = tipoDocumento;
         this.documento = documento;
@@ -201,7 +199,6 @@ public class CmDetalles implements Serializable {
         this.valorFacturado = valorFacturado;
         this.valorPagado = valorPagado;
         this.valorPendiente = valorPendiente;
-        this.valorAceptadoIps = valorAceptadoIps;
         this.observacion = observacion;
         this.usuarioCrea = usuarioCrea;
         this.terminalCrea = terminalCrea;

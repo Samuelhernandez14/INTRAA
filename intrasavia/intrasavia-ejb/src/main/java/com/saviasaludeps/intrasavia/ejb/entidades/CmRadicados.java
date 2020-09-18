@@ -15,6 +15,8 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
 import javax.persistence.OneToMany;
@@ -74,6 +76,12 @@ public class CmRadicados implements Serializable {
     private List<CmSincronizacionEncabezados> cmSincronizacionEncabezadosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmRadicadosId")
     private List<CmSincronizaciones> cmSincronizacionesList;
+    @JoinColumn(name = "cm_conciliaciones_id", referencedColumnName = "id")
+    @ManyToOne
+    private CmConciliaciones cmConciliacionesId;
+    @JoinColumn(name = "cm_sincronizaciones_id", referencedColumnName = "id")
+    @ManyToOne
+    private CmSincronizaciones cmSincronizacionesId;
 
     public CmRadicados() {
     }
@@ -154,6 +162,22 @@ public class CmRadicados implements Serializable {
 
     public void setCmSincronizacionesList(List<CmSincronizaciones> cmSincronizacionesList) {
         this.cmSincronizacionesList = cmSincronizacionesList;
+    }
+
+    public CmConciliaciones getCmConciliacionesId() {
+        return cmConciliacionesId;
+    }
+
+    public void setCmConciliacionesId(CmConciliaciones cmConciliacionesId) {
+        this.cmConciliacionesId = cmConciliacionesId;
+    }
+
+    public CmSincronizaciones getCmSincronizacionesId() {
+        return cmSincronizacionesId;
+    }
+
+    public void setCmSincronizacionesId(CmSincronizaciones cmSincronizacionesId) {
+        this.cmSincronizacionesId = cmSincronizacionesId;
     }
 
     @Override

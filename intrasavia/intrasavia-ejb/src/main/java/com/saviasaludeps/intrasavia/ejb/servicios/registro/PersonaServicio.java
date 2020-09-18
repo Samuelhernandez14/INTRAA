@@ -307,7 +307,6 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
         return listResult;
     }
 
-
     @Override
     public List<Persona> consultarLista(int empresaId, Integer areaId, Integer proyectoId, String nombre) throws Exception {
         List<Persona> listResult = new ArrayList();
@@ -345,6 +344,35 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
                 query.setParameter("nombre", "%" + nombre + "%");
             }
             List<Personas> list = query.getResultList();
+            for (Personas per : list) {
+                listResult.add(castEntidadNegocio(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+
+    @Override
+    public List<Persona> consultarTodasPorArea(Integer areaId) throws Exception {
+        List<Persona> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM Personas p "
+                    + "WHERE 1 = 1 ";
+            if (areaId != null) {
+                strQuery += "AND  p.areasId.id = :area_id ";
+            }
+            strQuery += "ORDER BY p.nombres ASC";
+            Query query = getEntityManager().createQuery(strQuery);
+            if (areaId != null) {
+                query.setParameter("area_id", areaId);
+            }
+            List<Personas> list = query
+                    .getResultList();
             for (Personas per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
@@ -433,7 +461,7 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
                 objConfiguracion.setUsuarioModifica(gpConfiguracion.getUsuarioModifica());
                 obj.getListaGpConfiguracion().add(objConfiguracion);
             }
-        }     
+        }
         area.setPersona(new Persona(idPersonaArea));
         obj.setArea(area);
         obj.setMaeCargo(per.getMaeCargo());
@@ -521,17 +549,21 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
                     + "INNER JOIN p.areasId a "
                     + "LEFT JOIN p.areasId a "
                     + "WHERE p.empresasId.id = :empresaid ";
-            if (personaId!=null && personaDirectivoId == null)
+            if (personaId != null && personaDirectivoId == null) {
                 strQuery += "AND p.id = :personaid ";
-            if (personaDirectivoId !=null && personaId== null)
+            }
+            if (personaDirectivoId != null && personaId == null) {
                 strQuery += "AND p.id = :persona_directivo_id ";
+            }
             strQuery += "ORDER BY p.nombreCompleto ASC";
             Query query = getEntityManager().createQuery(strQuery);
             query.setParameter("empresaid", empresaId);
-            if (personaId!=null)
+            if (personaId != null) {
                 query.setParameter("personaid", personaId);
-            if (personaDirectivoId!=null)
+            }
+            if (personaDirectivoId != null) {
                 query.setParameter("persona_directivo_id", personaDirectivoId);
+            }
             List<Personas> list = query.getResultList();
             for (Personas per : list) {
                 if (!isSetSolicitud(listResult, per.getId())) {
@@ -547,8 +579,8 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
         }
         return listResult;
     }
-    
-        public boolean isSetSolicitud(final List<Persona> list, final int id) {
+
+    public boolean isSetSolicitud(final List<Persona> list, final int id) {
         return list.stream().filter(o -> o.getId() == id).findFirst().isPresent();
     }
 }

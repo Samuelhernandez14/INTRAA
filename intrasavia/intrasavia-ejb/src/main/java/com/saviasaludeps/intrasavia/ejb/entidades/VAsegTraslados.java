@@ -6,7 +6,6 @@
 package com.saviasaludeps.intrasavia.ejb.entidades;
 
 import java.io.Serializable;
-import java.util.Date;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -14,8 +13,6 @@ import javax.persistence.Id;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
 import javax.persistence.Table;
-import javax.persistence.Temporal;
-import javax.persistence.TemporalType;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
@@ -55,26 +52,31 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "VAsegTraslados.findByNivelSisben", query = "SELECT v FROM VAsegTraslados v WHERE v.nivelSisben = :nivelSisben"),
     @NamedQuery(name = "VAsegTraslados.findByTipoTraslado", query = "SELECT v FROM VAsegTraslados v WHERE v.tipoTraslado = :tipoTraslado"),
     @NamedQuery(name = "VAsegTraslados.findByEstadoAfiliado", query = "SELECT v FROM VAsegTraslados v WHERE v.estadoAfiliado = :estadoAfiliado"),
-    @NamedQuery(name = "VAsegTraslados.findByFechaHoraCrea", query = "SELECT v FROM VAsegTraslados v WHERE v.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "VAsegTraslados.findByUsuarioCrea", query = "SELECT v FROM VAsegTraslados v WHERE v.usuarioCrea = :usuarioCrea"),
     @NamedQuery(name = "VAsegTraslados.findByContratoAfiliado", query = "SELECT v FROM VAsegTraslados v WHERE v.contratoAfiliado = :contratoAfiliado"),
     @NamedQuery(name = "VAsegTraslados.findByOrigenAfiliado", query = "SELECT v FROM VAsegTraslados v WHERE v.origenAfiliado = :origenAfiliado"),
     @NamedQuery(name = "VAsegTraslados.findByEpsAnterior", query = "SELECT v FROM VAsegTraslados v WHERE v.epsAnterior = :epsAnterior"),
-    @NamedQuery(name = "VAsegTraslados.findByCodigoEpsAnterior", query = "SELECT v FROM VAsegTraslados v WHERE v.codigoEpsAnterior = :codigoEpsAnterior")})
+    @NamedQuery(name = "VAsegTraslados.findByCodigoEpsAnterior", query = "SELECT v FROM VAsegTraslados v WHERE v.codigoEpsAnterior = :codigoEpsAnterior"),
+    @NamedQuery(name = "VAsegTraslados.findByFechaHoraCrea", query = "SELECT v FROM VAsegTraslados v WHERE v.fechaHoraCrea = :fechaHoraCrea"),
+    @NamedQuery(name = "VAsegTraslados.findByUsuarioCrea", query = "SELECT v FROM VAsegTraslados v WHERE v.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "VAsegTraslados.findByFechaMarcacion", query = "SELECT v FROM VAsegTraslados v WHERE v.fechaMarcacion = :fechaMarcacion"),
+    @NamedQuery(name = "VAsegTraslados.findByIdReporte", query = "SELECT v FROM VAsegTraslados v WHERE v.idReporte = :idReporte")})
 public class VAsegTraslados implements Serializable {
 
     private static final long serialVersionUID = 1L;
     @Basic(optional = false)
     @NotNull
+    @Size(min = 1, max = 11)
     @Column(name = "id")
     @Id
-    private int id;
+    private String id;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 6)
     @Column(name = "codigo_entidad")
     private String codigoEntidad;
-    @Size(max = 16)
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 16)
     @Column(name = "tipo_documento_bdua")
     private String tipoDocumentoBdua;
     @Basic(optional = false)
@@ -87,7 +89,9 @@ public class VAsegTraslados implements Serializable {
     @Size(min = 1, max = 64)
     @Column(name = "primer_apellido_bdua")
     private String primerApellidoBdua;
-    @Size(max = 64)
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 64)
     @Column(name = "segundo_apellido_bdua")
     private String segundoApellidoBdua;
     @Basic(optional = false)
@@ -95,20 +99,24 @@ public class VAsegTraslados implements Serializable {
     @Size(min = 1, max = 64)
     @Column(name = "primer_nombre_bdua")
     private String primerNombreBdua;
-    @Size(max = 64)
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 64)
     @Column(name = "segundo_nombre_bdua")
     private String segundoNombreBdua;
     @Basic(optional = false)
     @NotNull
+    @Size(min = 1, max = 10)
     @Column(name = "fecha_nacimiento_bdua")
-    @Temporal(TemporalType.DATE)
-    private Date fechaNacimientoBdua;
+    private String fechaNacimientoBdua;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 2)
     @Column(name = "genero_bdua")
     private String generoBdua;
-    @Size(max = 16)
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 16)
     @Column(name = "tipo_documento")
     private String tipoDocumento;
     @Basic(optional = false)
@@ -121,7 +129,9 @@ public class VAsegTraslados implements Serializable {
     @Size(min = 1, max = 64)
     @Column(name = "primer_apellido")
     private String primerApellido;
-    @Size(max = 64)
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 64)
     @Column(name = "segundo_apellido")
     private String segundoApellido;
     @Basic(optional = false)
@@ -129,14 +139,16 @@ public class VAsegTraslados implements Serializable {
     @Size(min = 1, max = 64)
     @Column(name = "primer_nombre")
     private String primerNombre;
-    @Size(max = 64)
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 64)
     @Column(name = "segundo_nombre")
     private String segundoNombre;
     @Basic(optional = false)
     @NotNull
+    @Size(min = 1, max = 10)
     @Column(name = "fecha_nacimiento")
-    @Temporal(TemporalType.DATE)
-    private Date fechaNacimiento;
+    private String fechaNacimiento;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 2)
@@ -147,7 +159,9 @@ public class VAsegTraslados implements Serializable {
     @Size(min = 1, max = 2)
     @Column(name = "codigo_departamento_afiliacion")
     private String codigoDepartamentoAfiliacion;
-    @Size(max = 5)
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 5)
     @Column(name = "codigo_municipio_afiliacion")
     private String codigoMunicipioAfiliacion;
     @Basic(optional = false)
@@ -157,10 +171,12 @@ public class VAsegTraslados implements Serializable {
     private String zona;
     @Basic(optional = false)
     @NotNull
+    @Size(min = 1, max = 10)
     @Column(name = "fecha_afiliacion_eps")
-    @Temporal(TemporalType.DATE)
-    private Date fechaAfiliacionEps;
-    @Size(max = 16)
+    private String fechaAfiliacionEps;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 16)
     @Column(name = "codigo_grupo_poblacional")
     private String codigoGrupoPoblacional;
     @Basic(optional = false)
@@ -173,14 +189,36 @@ public class VAsegTraslados implements Serializable {
     @Size(min = 1, max = 1)
     @Column(name = "tipo_traslado")
     private String tipoTraslado;
-    @Size(max = 512)
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 512)
     @Column(name = "estado_afiliado")
     private String estadoAfiliado;
     @Basic(optional = false)
     @NotNull
+    @Size(min = 1, max = 45)
+    @Column(name = "contrato_afiliado")
+    private String contratoAfiliado;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 512)
+    @Column(name = "origen_afiliado")
+    private String origenAfiliado;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 512)
+    @Column(name = "eps_anterior")
+    private String epsAnterior;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 16)
+    @Column(name = "codigo_eps_anterior")
+    private String codigoEpsAnterior;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 19)
     @Column(name = "fecha_hora_crea")
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date fechaHoraCrea;
+    private String fechaHoraCrea;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 64)
@@ -188,27 +226,23 @@ public class VAsegTraslados implements Serializable {
     private String usuarioCrea;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 45)
-    @Column(name = "contrato_afiliado")
-    private String contratoAfiliado;
-    @Size(max = 512)
-    @Column(name = "origen_afiliado")
-    private String origenAfiliado;
-    @Size(max = 512)
-    @Column(name = "eps_anterior")
-    private String epsAnterior;
-    @Size(max = 16)
-    @Column(name = "codigo_eps_anterior")
-    private String codigoEpsAnterior;
+    @Size(min = 1, max = 19)
+    @Column(name = "fecha_marcacion")
+    private String fechaMarcacion;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 11)
+    @Column(name = "id_reporte")
+    private String idReporte;
 
     public VAsegTraslados() {
     }
 
-    public int getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(String id) {
         this.id = id;
     }
 
@@ -268,11 +302,11 @@ public class VAsegTraslados implements Serializable {
         this.segundoNombreBdua = segundoNombreBdua;
     }
 
-    public Date getFechaNacimientoBdua() {
+    public String getFechaNacimientoBdua() {
         return fechaNacimientoBdua;
     }
 
-    public void setFechaNacimientoBdua(Date fechaNacimientoBdua) {
+    public void setFechaNacimientoBdua(String fechaNacimientoBdua) {
         this.fechaNacimientoBdua = fechaNacimientoBdua;
     }
 
@@ -332,11 +366,11 @@ public class VAsegTraslados implements Serializable {
         this.segundoNombre = segundoNombre;
     }
 
-    public Date getFechaNacimiento() {
+    public String getFechaNacimiento() {
         return fechaNacimiento;
     }
 
-    public void setFechaNacimiento(Date fechaNacimiento) {
+    public void setFechaNacimiento(String fechaNacimiento) {
         this.fechaNacimiento = fechaNacimiento;
     }
 
@@ -372,11 +406,11 @@ public class VAsegTraslados implements Serializable {
         this.zona = zona;
     }
 
-    public Date getFechaAfiliacionEps() {
+    public String getFechaAfiliacionEps() {
         return fechaAfiliacionEps;
     }
 
-    public void setFechaAfiliacionEps(Date fechaAfiliacionEps) {
+    public void setFechaAfiliacionEps(String fechaAfiliacionEps) {
         this.fechaAfiliacionEps = fechaAfiliacionEps;
     }
 
@@ -412,22 +446,6 @@ public class VAsegTraslados implements Serializable {
         this.estadoAfiliado = estadoAfiliado;
     }
 
-    public Date getFechaHoraCrea() {
-        return fechaHoraCrea;
-    }
-
-    public void setFechaHoraCrea(Date fechaHoraCrea) {
-        this.fechaHoraCrea = fechaHoraCrea;
-    }
-
-    public String getUsuarioCrea() {
-        return usuarioCrea;
-    }
-
-    public void setUsuarioCrea(String usuarioCrea) {
-        this.usuarioCrea = usuarioCrea;
-    }
-
     public String getContratoAfiliado() {
         return contratoAfiliado;
     }
@@ -458,6 +476,38 @@ public class VAsegTraslados implements Serializable {
 
     public void setCodigoEpsAnterior(String codigoEpsAnterior) {
         this.codigoEpsAnterior = codigoEpsAnterior;
+    }
+
+    public String getFechaHoraCrea() {
+        return fechaHoraCrea;
+    }
+
+    public void setFechaHoraCrea(String fechaHoraCrea) {
+        this.fechaHoraCrea = fechaHoraCrea;
+    }
+
+    public String getUsuarioCrea() {
+        return usuarioCrea;
+    }
+
+    public void setUsuarioCrea(String usuarioCrea) {
+        this.usuarioCrea = usuarioCrea;
+    }
+
+    public String getFechaMarcacion() {
+        return fechaMarcacion;
+    }
+
+    public void setFechaMarcacion(String fechaMarcacion) {
+        this.fechaMarcacion = fechaMarcacion;
+    }
+
+    public String getIdReporte() {
+        return idReporte;
+    }
+
+    public void setIdReporte(String idReporte) {
+        this.idReporte = idReporte;
     }
     
 }

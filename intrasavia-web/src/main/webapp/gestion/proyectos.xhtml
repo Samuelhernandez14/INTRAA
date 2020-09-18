@@ -290,7 +290,6 @@
                                         <p:selectBooleanButton id="tipoGenerico" value="#{proyectoBean.objeto.tipoGenerico}" onLabel="SI" offLabel="NO" style="width:60px" />
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Avance" />
                                     </p:column>
                                     <p:column>
                                         <p:outputLabel value="#{proyectoBean.objeto.avance}%" />
@@ -308,10 +307,10 @@
 
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Fecha Inicio" for="fechaInicio"/>
+                                        <p:outputLabel value="Fecha Inicio" for="fechaDesde"/>
                                     </p:column>
                                     <p:column>
-                                        <p:calendar locale="es" id="fechaInicio" label="Fecha Inicio" navigator="true" pattern="yyyy-MM-dd"  value="#{proyectoBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
+                                        <p:calendar locale="es" id="fechaDesde" label="Fecha Inicio" binding="#{fechaDesde}" navigator="true" pattern="yyyy-MM-dd"  value="#{proyectoBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
                                         </p:calendar>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
@@ -319,6 +318,8 @@
                                     </p:column>
                                     <p:column>
                                         <p:calendar locale="es" id="fechaFin" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd"  value="#{proyectoBean.objeto.fechaFin}" size="7" maxlength="10">
+                                            <f:validator validatorId="validarIntervaloFechas" />
+                                            <f:attribute name="fechaDesde" value="#{fechaDesde}" />
                                         </p:calendar>
                                     </p:column>
                                 </p:row>
@@ -342,7 +343,7 @@
                                     <h:outputText value="#{agrupador.descripcion}"/>
                                 </p:column>
                                 <p:column headerText="Acciones" style="text-align: center;">
-                                    <p:commandButton rendered="#{proyectoBean.accionBorrar}" title="Retirar Carpeta" action="#{proyectoBean.retirarAgrupador(agrupador.idInsertar)}" icon="ui-icon-close" immediate="true">
+                                    <p:commandButton title="Retirar Carpeta" action="#{proyectoBean.retirarAgrupador(agrupador.idInsertar)}" icon="ui-icon-close" immediate="true">
                                         <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                                     </p:commandButton>
                                 </p:column>
@@ -445,7 +446,7 @@
                                         <p:outputLabel value="Fecha Inicio" for="fechaInicio"/>
                                     </p:column>
                                     <p:column>
-                                        <p:calendar locale="es" id="fechaInicio" label="Fecha Inicio" navigator="true" pattern="yyyy-MM-dd"  value="#{proyectoBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
+                                        <p:calendar locale="es" id="fechaInicio" binding="#{fechaDesdeEditar}" label="Fecha Inicio" navigator="true" pattern="yyyy-MM-dd"  value="#{proyectoBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
                                         </p:calendar>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
@@ -453,6 +454,8 @@
                                     </p:column>
                                     <p:column>
                                         <p:calendar locale="es" id="fechaFin" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd"  value="#{proyectoBean.objeto.fechaFin}" size="7" maxlength="10">
+                                            <f:validator validatorId="validarIntervaloFechasModificar" />
+                                            <f:attribute name="fechaDesde" value="#{fechaDesdeEditar}" />
                                         </p:calendar>
                                     </p:column>
                                 </p:row>

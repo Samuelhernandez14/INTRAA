@@ -51,6 +51,7 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "GpTareas.findByMaeEstado", query = "SELECT g FROM GpTareas g WHERE g.maeEstado = :maeEstado")
     , @NamedQuery(name = "GpTareas.findByPriorizacion", query = "SELECT g FROM GpTareas g WHERE g.priorizacion = :priorizacion")
     , @NamedQuery(name = "GpTareas.findByAvance", query = "SELECT g FROM GpTareas g WHERE g.avance = :avance")
+    , @NamedQuery(name = "GpTareas.findByFechaLanzamiento", query = "SELECT g FROM GpTareas g WHERE g.fechaLanzamiento = :fechaLanzamiento")
     , @NamedQuery(name = "GpTareas.findByUsuarioCrea", query = "SELECT g FROM GpTareas g WHERE g.usuarioCrea = :usuarioCrea")
     , @NamedQuery(name = "GpTareas.findByTerminalCrea", query = "SELECT g FROM GpTareas g WHERE g.terminalCrea = :terminalCrea")
     , @NamedQuery(name = "GpTareas.findByFechaHoraCrea", query = "SELECT g FROM GpTareas g WHERE g.fechaHoraCrea = :fechaHoraCrea")
@@ -113,6 +114,9 @@ public class GpTareas implements Serializable {
     @NotNull
     @Column(name = "avance")
     private int avance;
+    @Column(name = "fecha_lanzamiento")
+    @Temporal(TemporalType.DATE)
+    private Date fechaLanzamiento;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
@@ -289,6 +293,14 @@ public class GpTareas implements Serializable {
 
     public void setAvance(int avance) {
         this.avance = avance;
+    }
+
+    public Date getFechaLanzamiento() {
+        return fechaLanzamiento;
+    }
+
+    public void setFechaLanzamiento(Date fechaLanzamiento) {
+        this.fechaLanzamiento = fechaLanzamiento;
     }
 
     public String getUsuarioCrea() {

@@ -22,6 +22,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -35,6 +36,8 @@ import org.primefaces.event.FileUploadEvent;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import org.primefaces.model.UploadedFile;
+import java.util.Calendar;
+import java.util.regex.Pattern;
 
 /**
  *
@@ -50,18 +53,23 @@ public class TareaBean extends Url {
     private LazyDataModel<Tarea> lazyTarea;
     private List<Proyecto> listaProyectos;
     private Proyecto proyecto;
+    private Area area;
     private HashMap<Integer, Proyecto> hashProyectos;
     private List<Persona> listaPersonas;
     private HashMap<Integer, Persona> hashPersonas;
     private List<Agrupador> listaAgrupadores;
     private List<Area> listaAreas;
+    private List<Area> listaAreasFiltro;
+    private HashMap<Integer, Area> hashAreas;
     private HashMap<Integer, Agrupador> hashAgrupadores;
     private List<Agrupador> listaAgrupadoresFiltro;
+    private List<Persona> listaPersonasFiltro;
     private Actividad actividad;
     private List<Actividad> listaActividades;
     private Adjunto adjunto;
     private List<Adjunto> listaAdjuntos;
     private Integer estadoAnterior;
+    private Date fechaActual;
 
 //    private List<SelectItem> categoriasAgrupadores;
 //    private String seleccion;
@@ -124,6 +132,13 @@ public class TareaBean extends Url {
     @PostConstruct
     public void postConstruct() {
         getTareaServicio().cargaInial(this);
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(new Date());
+        cal.set(Calendar.HOUR_OF_DAY, 0);
+        cal.set(Calendar.MINUTE, 0);
+        cal.set(Calendar.SECOND, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+        this.fechaActual= cal.getTime();
         listar();
     }
 
@@ -304,7 +319,7 @@ public class TareaBean extends Url {
         procesoFinal();
     }
 
-    public void crear(int recurrencia) {
+    public void crear() {
         super.setAccion(ACCION_CREAR);
         getTareaServicio().Accion(this);
         String proyectoId = (String) getParamConsulta().getFiltros().get("proyecto.id");
@@ -316,16 +331,9 @@ public class TareaBean extends Url {
                 getObjeto().setAgrupador(getHashAgrupadores().get(Integer.parseInt(agrupadorId)));
             }
         }
-        if (recurrencia == Tarea.RECURRENCIA_NO_RECURRENTE) {
-            getObjeto().setRecurrencia(Tarea.RECURRENCIA_NO_RECURRENTE);
-            RequestContext.getCurrentInstance().reset("frmCrear");
-            RequestContext.getCurrentInstance().update("frmCrear");
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
-        } else {
-            RequestContext.getCurrentInstance().reset("frmCrearPlantilla");
-            RequestContext.getCurrentInstance().update("frmCrearPlantilla");
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrearPlantilla').show()");
-        }
+        RequestContext.getCurrentInstance().reset("frmCrear");
+        RequestContext.getCurrentInstance().update("frmCrear");
+        RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
         procesoFinal();
     }
 
@@ -346,8 +354,16 @@ public class TareaBean extends Url {
         if (getObjeto().getProyecto() != null) {
             getObjeto().setProyecto(getHashProyectos().get(getObjeto().getProyecto().getId()));
         }
-        if (getObjeto().getPersona() != null) {
-            getObjeto().setPersona(getObjeto().getPersona());
+        if (getObjeto().getProyecto().getArea()!= null) {
+            getObjeto().setArea(getHashAreas().get(getObjeto().getArea().getId()));
+            cargarPersonas(getObjeto().getArea().getId());
+        } else {
+            addError("No se encuentra el área del proyecto asociado a esta tarea");
+        }
+        if (hashPersonas != null) {
+            getObjeto().setPersona(getHashPersonas().get(getObjeto().getPersona().getId()));
+        } else {
+            addError("Error no se cargo el listado de personas para asignación");
         }
         RequestContext.getCurrentInstance().reset("frmEditar");
         RequestContext.getCurrentInstance().update("frmEditar");
@@ -448,8 +464,23 @@ public class TareaBean extends Url {
     }
 
     public void cargarAgrupacionesFiltro() {
-        String proyectoId = (String) getParamConsulta().getFiltros().get("proyecto.id");
-        listaAgrupadoresFiltro = getTareaServicio().consultarAgrupadoresPorProyecto((proyectoId == null) ? null : Integer.parseInt(proyectoId));
+        try {
+            Proyecto proyecto = (Proyecto) getParamConsulta().getFiltros().get("proyecto.id");
+            listaAgrupadoresFiltro = getTareaServicio().consultarAgrupadoresPorProyecto((proyecto == null) ? null : proyecto.getId());
+        } catch (Exception ex)
+        {
+            addError("Error cargando las carpetas: " + ex.toString());
+        }
+    }
+    
+    public void cargarPersonasFiltro() {
+        try {
+            Area area = (Area) getParamConsulta().getFiltros().get("persona.area.id");
+            listaPersonasFiltro = getTareaServicio().consultarAsignadosPorAreaFiltro((area == null) ? null : area.getId());
+        } catch (Exception ex)
+        {
+            addError("Error cargando los asignados: " + ex.toString());
+        }
     }
 
     public void cargarAgrupaciones() {
@@ -460,6 +491,14 @@ public class TareaBean extends Url {
         }
     }
 
+    public void cargarPersonas(Integer areaId) {
+        try {
+            getTareaServicio().consultarAsignadosPorArea(this);
+        } catch (Exception ex)
+        {
+            addError("Error cargando los asignados: " + ex.toString());
+        }
+    }
     /*----------------------
     --------ADJUNTOS--------
     ------------------------*/
@@ -601,6 +640,26 @@ public class TareaBean extends Url {
         }
         RequestContext.getCurrentInstance().update("frmEditar:tablaActividades");
     }
+    
+    public String crearEnlaces(String content){
+        String[] linksPosibles = content.split(" ");
+        for (int i = 0; i < linksPosibles.length; i++){
+            String regex = "^(https?:\\/\\/)?(www\\.)?([\\w]+\\.)+[‌​\\w]{2,63}\\/?$"; 
+            if(Pattern.matches(regex, linksPosibles[i])){
+                if (linksPosibles[i].startsWith("www"))
+                    linksPosibles[i] = "https://" + linksPosibles[i];
+                linksPosibles[i] = "<a href='"+linksPosibles[i]+"' target='_blank'>"+linksPosibles[i]+"</a>";
+            }
+        }
+        StringBuilder sbStr = new StringBuilder();
+        for (int i = 0; i <= (linksPosibles.length-1); i++) {
+            if (i > 0) {
+                sbStr.append(" ");
+            }
+            sbStr.append(linksPosibles[i]);
+        }
+        return sbStr.toString();
+    }
 
     public Integer getEstadoAnterior() {
         return estadoAnterior;
@@ -626,4 +685,44 @@ public class TareaBean extends Url {
         this.listaAreas = listaAreas;
     }
 
+    public HashMap<Integer, Area> getHashAreas() {
+        return hashAreas;
+    }
+
+    public void setHashAreas(HashMap<Integer, Area> hashAreas) {
+        this.hashAreas = hashAreas;
+    }
+
+    public Date getFechaActual() {
+        return fechaActual;
+    }
+
+    public void setFechaActual(Date fechaActual) {
+        this.fechaActual = fechaActual;
+    }
+
+    public Area getArea() {
+        return area;
+    }
+
+    public void setArea(Area area) {
+        this.area = area;
+    }
+
+    public List<Persona> getListaPersonasFiltro() {
+        return listaPersonasFiltro;
+    }
+
+    public void setListaPersonasFiltro(List<Persona> listaPersonasFiltro) {
+        this.listaPersonasFiltro = listaPersonasFiltro;
+    }
+
+    public List<Area> getListaAreasFiltro() {
+        return listaAreasFiltro;
+    }
+
+    public void setListaAreasFiltro(List<Area> listaAreasFiltro) {
+        this.listaAreasFiltro = listaAreasFiltro;
+    }
+    
 }

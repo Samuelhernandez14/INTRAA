@@ -139,9 +139,9 @@ public class ReporteHilo extends Thread {
             reporte.setEstado(ESTADO_RECHAZADO);
         }
         //2. Realizamos la consulta de la vista del reporte, siempre y cuando no haya fallado la actualización
-        if (!reporte.getObservacion().trim().equals("")) {
+        if (reporte.getObservacion().trim().equals("")) {
             try {
-                listaAfiliadosNuevosMS = getReporteRemoto().consultarReporteAfiliadosNuevosMS(reporte.getId(),reporte.getFechaDesde(), reporte.getFechaHasta());//falta incluir valor id Reporte            
+                listaAfiliadosNuevosMS = getReporteRemoto().consultarReporteAfiliadosNuevosMS(reporte.getId());
             } catch (Exception ex) {
                 reporte.setObservacion("Ocurrió un error consultando la vista del Reporte. Mensaje : " + ex.getMessage());
                 reporte.setEstado(ESTADO_RECHAZADO);
@@ -272,10 +272,10 @@ public class ReporteHilo extends Thread {
             reporte.setEstado(ESTADO_RECHAZADO);
         }
         //2. Realizamos la consulta de la vista del reporte, siempre y cuando no haya fallado la actualización
-        if (!reporte.getObservacion().trim().equals("")) {
+        if (reporte.getObservacion().trim().equals("")) {
             try {
                 //1. tomamos los datos del reporte, para realizar la consulta de la vista
-                listaTrasladosAfiliadosS1 = getReporteRemoto().consultarReporteTrasladoS1(this.reporte.getId(),this.reporte.getFechaDesde(),this.reporte.getFechaHasta());
+                listaTrasladosAfiliadosS1 = getReporteRemoto().consultarReporteTrasladoS1(this.reporte.getId());
             } catch (Exception ex) {
                 reporte.setObservacion("Ocurrió un error consultando la vista del Reporte. Mensaje : " + ex.getMessage());
                 reporte.setEstado(ESTADO_RECHAZADO);

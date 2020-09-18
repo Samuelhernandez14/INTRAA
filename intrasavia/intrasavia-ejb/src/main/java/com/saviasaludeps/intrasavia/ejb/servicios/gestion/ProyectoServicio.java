@@ -390,7 +390,7 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
     }
 
     @Override
-    public List<Proyecto> consultarTodos(int empresaId, Integer areaId, Integer personaId, String nombre) throws Exception {
+    public List<Proyecto> consultarTodos(int empresaId, Integer areaId, Integer personaId, String nombre, Integer[] estados) throws Exception {
         List<Proyecto> listResult = new ArrayList();
         try {
             String strQuery = "SELECT p FROM GpProyectos p "
@@ -405,6 +405,18 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
             }
             if (nombre != null) {
                 strQuery += "AND p.nombre LIKE '%:nombre%' ";
+            }
+            if (estados != null) {
+                boolean primero = true;
+                for (int i = 0; i <= (estados.length - 1); i++) {
+                    if (primero) {
+                        strQuery += "AND (p.estado = " + estados[i] + " ";
+                        primero = false;
+                    } else {
+                        strQuery += "OR p.estado = " + estados[i] + " ";
+                    }
+                }
+                strQuery += ") ";
             }
             strQuery += "ORDER BY p.nombre ASC";
             Query query = getEntityManager().createQuery(strQuery);
@@ -435,7 +447,19 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                         + "LEFT JOIN a.gpProyectosId p "
                         + "WHERE (p.personasId.id = :persona_tarea_id "
                         + "OR t.personasId.id = :persona_tarea_id) ";
-
+                if (estados != null) {
+                    boolean primero = true;
+                    for (int i = 0; i <= (estados.length - 1); i++) {
+                        if (primero) {
+                            strQuery += "AND (p.estado = " + estados[i] + " ";
+                            primero = false;
+                        } else {
+                            strQuery += "OR p.estado = " + estados[i] + " ";
+                        }
+                    }
+                    strQuery += ") ";
+                }
+                strQuery += "ORDER BY p.nombre ASC";
                 query = getEntityManager().createQuery(strQuery);
                 if (personaId != null) {
                     query.setParameter("persona_tarea_id", personaId);

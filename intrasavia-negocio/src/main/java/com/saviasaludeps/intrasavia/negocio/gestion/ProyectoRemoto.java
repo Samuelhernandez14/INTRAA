@@ -90,10 +90,11 @@ public interface ProyectoRemoto {
      * @param areaId (Opcional) área asignada a los proyectos
      * @param personaId (Opcional) persona asignada a los proyectos
      * @param nombre (opcional) Like del nombre
+     * @param estados (opcional) Array de id de estados del proyecto
      * @return
      * @throws Exception
      */
-    List<Proyecto> consultarTodos(int empresaId, Integer areaId, Integer personaId, String nombre) throws Exception;
+    List<Proyecto> consultarTodos(int empresaId, Integer areaId, Integer personaId, String nombre, Integer[] estados) throws Exception;
 
     /**
      * Actualizar avances y fechas inicio y final de prosecto partiendo de sus tareas
