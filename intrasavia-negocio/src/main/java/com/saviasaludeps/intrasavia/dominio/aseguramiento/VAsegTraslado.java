@@ -14,7 +14,7 @@ import java.util.Date;
  */
 public class VAsegTraslado extends Auditoria {
 
-    private int id;
+    private String id;
     private String codigoEntidad;
     private String tipoDocumentoBdua;
     private String numeroDocumentoBdua;
@@ -22,7 +22,7 @@ public class VAsegTraslado extends Auditoria {
     private String segundoApellidoBdua;
     private String primerNombreBdua;
     private String segundoNombreBdua;
-    private Date fechaNacimientoBdua;
+    private String fechaNacimientoBdua;
     private String generoBdua;
     private String tipoDocumento;
     private String numeroDocumento;
@@ -30,24 +30,27 @@ public class VAsegTraslado extends Auditoria {
     private String segundoApellido;
     private String primerNombre;
     private String segundoNombre;
-    private Date fechaNacimiento;
+    private String fechaNacimiento;
     private String genero;
     // 2020-08-24 jyperez INC 280 cambios Reportes
     private String codigoDepartamentoAfiliacion;
     private String codigoMunicipioAfiliacion;
     private String zona;
-    private Date fechaAfiliacionEps;
+    private String fechaAfiliacionEps;
     private String codigoGrupoPoblacional;
     private String nivelSisben;
     private String tipoTraslado;
     private String estadoAfiliado;
-    private Date fechaHoraCrea;
+    private String fechaHoraCrea;
     // 2020-08-24 jyperez INC 280 cambios Reportes
     private String usuarioCrea;
     private String contratoAfiliado;
     private String origenAfiliado;
     private String epsAnterior;
     private String codigoEpsAnterior;
+    //2020-09-15 jyperez cambios adicionales reporte
+    private String idReporte;
+    private String fechaMarcacion;
     
     // campos adicionales
     private boolean novedadActualizada;
@@ -111,11 +114,11 @@ public class VAsegTraslado extends Auditoria {
         this.segundoNombreBdua = segundoNombreBdua;
     }
 
-    public Date getFechaNacimientoBdua() {
+    public String getFechaNacimientoBdua() {
         return fechaNacimientoBdua;
     }
 
-    public void setFechaNacimientoBdua(Date fechaNacimientoBdua) {
+    public void setFechaNacimientoBdua(String fechaNacimientoBdua) {
         this.fechaNacimientoBdua = fechaNacimientoBdua;
     }
 
@@ -175,11 +178,11 @@ public class VAsegTraslado extends Auditoria {
         this.segundoNombre = segundoNombre;
     }
 
-    public Date getFechaNacimiento() {
+    public String getFechaNacimiento() {
         return fechaNacimiento;
     }
 
-    public void setFechaNacimiento(Date fechaNacimiento) {
+    public void setFechaNacimiento(String fechaNacimiento) {
         this.fechaNacimiento = fechaNacimiento;
     }
 
@@ -215,11 +218,11 @@ public class VAsegTraslado extends Auditoria {
         this.zona = zona;
     }
 
-    public Date getFechaAfiliacionEps() {
+    public String getFechaAfiliacionEps() {
         return fechaAfiliacionEps;
     }
 
-    public void setFechaAfiliacionEps(Date fechaAfiliacionEps) {
+    public void setFechaAfiliacionEps(String fechaAfiliacionEps) {
         this.fechaAfiliacionEps = fechaAfiliacionEps;
     }
 
@@ -255,11 +258,11 @@ public class VAsegTraslado extends Auditoria {
         this.estadoAfiliado = estadoAfiliado;
     }
 
-    public Date getFechaHoraCrea() {
+    public String getFechaHoraCreaString() {
         return fechaHoraCrea;
     }
 
-    public void setFechaHoraCrea(Date fechaHoraCrea) {
+    public void setFechaHoraCrea(String fechaHoraCrea) {
         this.fechaHoraCrea = fechaHoraCrea;
     }
 
@@ -323,14 +326,14 @@ public class VAsegTraslado extends Auditoria {
     /**
      * @return the id
      */
-    public int getId() {
+    public String getId() {
         return id;
     }
 
     /**
      * @param id the id to set
      */
-    public void setId(int id) {
+    public void setId(String id) {
         this.id = id;
     }
 
@@ -402,5 +405,33 @@ public class VAsegTraslado extends Auditoria {
      */
     public void setUsuarioCrea(String usuarioCrea) {
         this.usuarioCrea = usuarioCrea;
+    }
+
+    /**
+     * @return the idReporte
+     */
+    public String getIdReporte() {
+        return idReporte;
+    }
+
+    /**
+     * @param idReporte the idReporte to set
+     */
+    public void setIdReporte(String idReporte) {
+        this.idReporte = idReporte;
+    }
+
+    /**
+     * @return the fechaMarcacion
+     */
+    public String getFechaMarcacion() {
+        return fechaMarcacion;
+    }
+
+    /**
+     * @param fechaMarcacion the fechaMarcacion to set
+     */
+    public void setFechaMarcacion(String fechaMarcacion) {
+        this.fechaMarcacion = fechaMarcacion;
     }
 }

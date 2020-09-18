@@ -113,6 +113,10 @@ public class Modulo extends Auditoria {
 
     public Modulo() {
     }
+    
+    public Modulo(Integer id) {
+        this.id = id;
+    }
 
     private Modulo moduloPadre = null;
     private Integer id;

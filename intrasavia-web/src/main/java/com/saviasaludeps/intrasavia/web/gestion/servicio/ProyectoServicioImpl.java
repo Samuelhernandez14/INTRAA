@@ -36,7 +36,6 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
 //    private ProveedorRemoto getProveedorRemoto() throws Exception {
 //        return (ProveedorRemoto) RemotoEJB.getEJBRemoto("ProveedorServicio", ProveedorRemoto.class.getName());
 //    }
-
     private PersonaRemoto getPersonaRemoto() throws Exception {
         return (PersonaRemoto) RemotoEJB.getEJBRemoto("PersonaServicio", PersonaRemoto.class.getName());
     }
@@ -44,7 +43,6 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
 //    private ContratoRemoto getContratoRemoto() throws Exception {
 //        return (ContratoRemoto) com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB.getEJBRemoto("ContratoServicio", ContratoRemoto.class.getName());
 //    }
-
     private AreaRemoto getAreaRemoto() throws Exception {
         return (AreaRemoto) com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB.getEJBRemoto("AreaServicio", AreaRemoto.class.getName());
     }
@@ -155,17 +153,26 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
 
     private void guardar(ProyectoBean bean) {
         try {
-            bean.auditoriaGuardar(bean.getObjeto());
-            bean.getObjeto().setPersonaCrea(bean.getConexion().getPersona());
-            bean.getObjeto().setId(getProyectoRemoto().insertar(bean.getObjeto()));
-            if (bean.getObjeto().getListaAgrupadores() != null) {
-                for (Agrupador agrupador : bean.getObjeto().getListaAgrupadores()) {
-                    agrupador.setProyecto(new Proyecto(bean.getObjeto().getId()));
-                    bean.auditoriaGuardar(agrupador);
-                    getAgrupadorRemoto().insertar(agrupador);
-                }
+            if (bean.getObjeto().getListaAgrupadores() == null) {
+                bean.addError("Se requiere crear al menos una carpeta por proyecto");
+                return;
             }
-            bean.addMensaje("Se creo un registro de manera exitosa");
+            if (bean.getObjeto().getListaAgrupadores().size() == 0) {
+                bean.addError("Se requiere crear al menos una carpeta por proyecto");
+                return;
+            } else {
+                bean.auditoriaGuardar(bean.getObjeto());
+                bean.getObjeto().setPersonaCrea(bean.getConexion().getPersona());
+                bean.getObjeto().setId(getProyectoRemoto().insertar(bean.getObjeto()));
+                if (bean.getObjeto().getListaAgrupadores() != null) {
+                    for (Agrupador agrupador : bean.getObjeto().getListaAgrupadores()) {
+                        agrupador.setProyecto(new Proyecto(bean.getObjeto().getId()));
+                        bean.auditoriaGuardar(agrupador);
+                        getAgrupadorRemoto().insertar(agrupador);
+                    }
+                }
+                bean.addMensaje("Se creo un registro de manera exitosa");
+            }
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -175,12 +182,12 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
         try {
             if (bean.getObjeto().getEstado() == Proyecto.ESTADO_FINALIZADO) {
                 int tareasPendientes = getTareaRemoto().validarPendientes(bean.getObjeto().getId());
-                if(tareasPendientes > 0){
+                if (tareasPendientes > 0) {
                     throw new Exception("No puede finalizar este proyecto debido a que aun tiene " + tareasPendientes + " tareas pendientes");
                 }
                 bean.getObjeto().setAvance(100);
             } else {
-                if(bean.getObjeto().getAvance() == 100){
+                if (bean.getObjeto().getAvance() == 100) {
                     throw new Exception("No puede reactivar un proyecto con un avance del 100%");
                 }
             }

@@ -33,3 +33,93 @@
 .ui-fileupload-files {
     margin: 0px!important;
 }
+
+.alerta-tarea{
+    max-width: 18px;
+    position: absolute;
+    top: 3px;
+    left: 50%;
+    margin-left: -10px;
+}
+
+td {
+    position:relative;
+}
+
+.tblTareas td {
+    height:58px;
+}
+
+.centered-align {
+    text-align:center;
+}
+.left-align {
+    text-align:left;
+}
+
+.tblTareas table { 
+    table-layout:auto;
+}
+
+.mw100 {
+    max-width:100px;
+}
+
+.tblTareas th {
+    width: 8%;
+    padding-left: 0px!important;
+    margin-left: 0px!important;
+    margin-right:0px!important;
+    padding-right:0px!important;
+}
+
+.ui-selectonemenu {
+    padding-right: 0.5em!important;
+    width:94%;
+}
+
+.w50 {
+    width:50%;
+}
+.w100 {
+    width:100%;
+}
+.w25 {
+    width:25%;
+}
+.w75 {
+    width:75%;
+}
+
+.radio-button-tareas {
+    width: 18px;
+    background: #f5f5f5;
+    text-align: center;
+    width: 100%;
+    font-size: 13px!important;
+}
+
+.modalTareas {
+    width:85%!important;
+    max-width:960px;
+}
+
+.ui-radiobutton .ui-radiobutton-box {
+    margin-left: -5px;
+}
+
+.tblTareasModal{
+    table-layout:auto;
+}
+
+.lblRadio .ui-radiobutton{
+    margin:0px!important;
+}
+
+.txtCalendar input {
+    min-width:98%;
+}
+
+.tblFixed table{
+    table-layout:fixed;
+}

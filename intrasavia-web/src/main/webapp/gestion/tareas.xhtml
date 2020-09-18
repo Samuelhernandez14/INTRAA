@@ -8,7 +8,9 @@
                 xmlns:p="http://primefaces.org/ui">
 
     <ui:define name="bodyJR">
+        <h:outputStylesheet name="css/gp.css"/>
         <h:outputScript name="js/calendar-localization.js"/>
+        <h:outputScript name="js/anchorme.min.js"/>
         <center>
             <h:form id="frmTareas">
                 <p:toolbar>
@@ -17,23 +19,22 @@
                     </f:facet>
                     <f:facet name="right">
                         <p:commandButton rendered="#{tareaBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{tareaBean.refrescar()}" icon="ui-icon-refresh"/>
-                        <p:commandButton rendered="#{tareaBean.accionCrear}" title="Crear" actionListener="#{tareaBean.crear(0)}" icon="ui-icon-document"/>
-                        <p:commandButton rendered="#{tareaBean.accionCrear}" title="Crear Plantilla" actionListener="#{tareaBean.crear(1)}" icon="ui-icon-folder-open"/>
+                        <p:commandButton rendered="#{tareaBean.accionCrear}" title="Crear" actionListener="#{tareaBean.crear}" icon="ui-icon-document"/>
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable var="obj" value="#{tareaBean.lazyTarea}" paginator="true" rows="#{tareaBean.tamanoPagina}" 
-                             emptyMessage="No se encontraron registros"
+                             emptyMessage="No se encontraron registros" class="tblTareas"
                              currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                              rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
                              widgetVar="tablaWidget"
                              rowKey="#{obj.id}" reflow="true">                    
 
-                    <p:column headerText="Proyecto" filterBy="#{obj.proyecto.id}" >
-                        <f:facet name="filter">
+                    <p:column headerText="Proyecto" class="mw100" filterBy="#{obj.proyecto.id}" >
+                        <f:facet name="filter" >
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" value="#{tareaBean.objeto.proyecto}"
-                                             panelStyle="width:180px" converter="proyectoConverterTarea"
-                                             effect="fade" var="p" style="width:160px" filter="true" filterMatchMode="startsWith">
+                                             converter="proyectoConverterTarea"
+                                             effect="fade" var="p" style="width:95%" filter="true" filterMatchMode="startsWith">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                 <f:selectItems value="#{tareaBean.listaProyectos}" var="proyecto" itemLabel="#{proyecto.nombre}" itemValue="#{proyecto}" />
                                 <p:column>
@@ -42,12 +43,13 @@
                                     </f:facet>
                                     <h:outputText value="#{p.nombre}" />
                                 </p:column>
+                                <p:ajax listener="#{tareaBean.cargarAgrupacionesFiltro}" update="agrupadorFiltro" />
                             </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{obj.proyecto.nombre}" title="#{obj.proyecto.descripcion}"/>
                     </p:column>
 
-                    <p:column headerText="Carpeta" filterBy="#{obj.agrupador.id}" >
+                    <p:column headerText="Carpeta" class="mw100" filterBy="#{obj.agrupador.id}" >
                         <f:facet name="filter">
                             <p:selectOneMenu id="agrupadorFiltro" onchange="PF('tablaWidget').filter()" style="width: 85%;">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
@@ -57,28 +59,43 @@
                         <h:outputText value="#{obj.agrupador.nombre}" title="#{obj.agrupador.nombre}"/>
                     </p:column>
 
-                    <p:column headerText="Nombre" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}" >
+                    <p:column headerText="Nombre" class="mw100" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}" >
                         <f:facet name="filter">
                             <p:inputText label="Nombre" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
                         <h:outputText value="#{obj.nombre}" title="#{obj.descripcion}"/>
                     </p:column>
-                    
-                    <p:column headerText="Area" filterBy="#{obj.persona.area.id}" >
+
+                    <p:column headerText="Area" class="leftAlign mw100" filterBy="#{obj.persona.area.id}" >
                         <f:facet name="filter">
-                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" value="#{tareaBean.objeto.area}"
+                                             converter="areaConverterTareaFiltro"
+                                             effect="fade" var="a" style="width:95%" filter="true" filterMatchMode="startsWith">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItems value="#{tareaBean.listaAreas}" var="area" itemValue="#{area.id}" itemLabel="#{area.nombre}"/>
+                                <f:selectItems value="#{tareaBean.listaAreasFiltro}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}"/>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="Nombre del área"/>
+                                    </f:facet>
+                                    <h:outputText value="#{a.nombre}" />
+                                </p:column>
+                                <p:ajax listener="#{tareaBean.cargarPersonasFiltro}" update="personasFiltro" />
                             </p:selectOneMenu>
                         </f:facet>
-                          <h:outputText value="#{obj.persona.area.nombre}" title="#{obj.persona.area.nombre}"/>
+                        <h:outputText value="#{obj.persona.area.nombre}" title="#{obj.persona.area.nombre}"/>
                     </p:column>
-
-                    <p:column headerText="Asignado" style="text-align:center;" filterBy="#{obj.persona.id}">
+                    <p:column headerText="Asignado" class="leftAlign mw100" filterBy="#{obj.persona.id}">
                         <f:facet name="filter" >
-                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
+                            <p:selectOneMenu id="personasFiltro" onchange="PF('tablaWidget').filter()" value="#{tareaBean.objeto.persona}" converter="personaConverterTarea"
+                                             effect="fade" var="per" style="width:95%" filter="true" filterMatchMode="startsWith">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItems value="#{tareaBean.listaPersonas}" var="persona" itemValue="#{persona.id}" itemLabel="#{persona.nombreCompleto}"/>
+                                <f:selectItems value="#{tareaBean.listaPersonasFiltro}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona}" />
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="Asignado"/>
+                                    </f:facet>
+                                    <h:outputText value="#{per.nombreCompleto}" />
+                                </p:column>
                             </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{obj.persona.nombreCompleto}" title="#{obj.persona.documento}"/>
@@ -117,17 +134,20 @@
                         <h:outputText value="#{obj.estadoStr}"/>
                     </p:column>
 
-                    <p:column headerText="Avance">
+                    <p:column headerText="Avance" class="centered-align">
                         <h:outputText rendered="#{obj.recurrencia == 0}" title="#{obj.avance}%" value="#{obj.avance}%"/>
                     </p:column>
 
-                    <p:column headerText="Inicio" sortBy="#{obj.fechaInicio}" >
+                    <p:column class="centered-align" headerText="Inicio" sortBy="#{obj.fechaInicio}" >
                         <h:outputText value="#{obj.fechaInicio}" title="#{obj.fechaInicio} - #{obj.fechaInicioReal}">
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                         </h:outputText>
                     </p:column>
 
-                    <p:column headerText="Fin" sortBy="#{obj.fechaFin}" >
+                    <p:column class="centered-align"  headerText="Fin" sortBy="#{obj.fechaFin}" >
+                        <h:graphicImage rendered="#{obj.fechaFin lt tareaBean.fechaActual and (obj.estado eq 0 or obj.estado eq 1) and obj.recurrencia eq 0}" class="alerta-tarea" url="/resources/images/gp-vencida.png" />
+                        <h:graphicImage rendered="#{obj.fechaFin eq tareaBean.fechaActual and (obj.estado eq 0 or obj.estado eq 1) and obj.recurrencia eq 0}" class="alerta-tarea" url="/resources/images/gp-today.png" />
+                        <h:graphicImage rendered="#{obj.fechaFin gt tareaBean.fechaActual and (obj.estado eq 0 or obj.estado eq 1) and obj.recurrencia eq 0}" class="alerta-tarea" url="/resources/images/gp-ok.png" />
                         <h:outputText value="#{obj.fechaFin}" title="#{obj.fechaFin} - #{obj.fechaFinReal}">
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                         </h:outputText>
@@ -386,11 +406,11 @@
                 </p:scrollPanel>
             </p:dialog>
 
-            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true" styleClass="modalTareas" dynamic="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmCrear">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:panelGrid id="panelProyecto" style="width:100%;margin:10px 0px;">
+                            <p:panelGrid id="panelProyecto" class="tblModal tblFixed" style="width:100%;margin:10px 0px;">
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Nombre" for="proyecto"/>
@@ -441,6 +461,7 @@
                                             <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                         </p:outputLabel>
                                     </p:column>
+
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Fecha Fin" />
                                     </p:column>
@@ -454,8 +475,10 @@
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Carpeta"/>
                                     </p:column>
-                                    <p:column colspan="3">
-                                        <p:selectOneMenu id="agrupadorCreacion" label="Agrupador" value="#{tareaBean.objeto.agrupador}" converter="agrupadorConverterTarea"  effect="fold" editable="fase" required="true" rendered="true" requiredMessage="Carpeta : Este campo es obligatorio." >  
+                                    <p:column class="w50">
+                                        <p:selectOneMenu id="agrupadorCreacion" label="Agrupador" value="#{tareaBean.objeto.agrupador}" 
+                                                         converter="agrupadorConverterTarea"  effect="fold" editable="fase" required="true" rendered="true"
+                                                         requiredMessage="Carpeta : Este campo es obligatorio." >  
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                             <f:selectItems value="#{tareaBean.listaAgrupadores}" var="agrupador" itemValue="#{agrupador}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
                                         </p:selectOneMenu>
@@ -464,31 +487,79 @@
                             </p:panelGrid>
                         </p:panel>
                         <p:panel id="pTarea" header="Tarea" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:panelGrid id="panelTarea" style="width:100%;margin:10px 0px;">
+                            <p:panelGrid id="panelTarea" class="tblTareasModal" style="width:100%;margin:10px 0px;">
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Recurrencia" for="recurrencia"/>
+                                    </p:column>
+                                    <p:column colspan="3">
+                                        <p:selectOneRadio id="recurrencia" label="Recurrencia" class="radio-button-tareas" value="#{tareaBean.objeto.recurrencia}" required="true">
+                                            <f:selectItem itemLabel="Única" itemValue="1"/>
+                                            <f:selectItem itemLabel="Diaria" itemValue="2" />
+                                            <f:selectItem itemLabel="Semanal" itemValue="3" />
+                                            <f:selectItem itemLabel="Quincenal" itemValue="4" />
+                                            <f:selectItem itemLabel="Mensual" itemValue="5" />
+                                            <f:selectItem itemLabel="Bimensual" itemValue="6" />
+                                            <f:selectItem itemLabel="Trimestral" itemValue="7" />
+                                            <f:selectItem itemLabel="Semestral" itemValue="8" />
+                                            <f:selectItem itemLabel="Anual" itemValue="9" />
+                                            <p:ajax update="frmCrear:pTarea"/>
+                                        </p:selectOneRadio>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column colspan="1" styleClass="ui-widget-header">
                                         <p:outputLabel value="Nombre" for="nombre" />
                                     </p:column>
-                                    <p:column>
-                                        <p:inputText id="nombre" label="Nombre" value="#{tareaBean.objeto.nombre}" size="64" maxlength="64" required="true">
+                                    <p:column style="max-width:140px;">
+                                        <p:inputText id="nombre" label="Nombre" value="#{tareaBean.objeto.nombre}" size="64" maxlength="64"
+                                                     required="true" style="width:98%;padding-right:3px;">
                                         </p:inputText>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Asignado" for="asignado"/>
+                                        <p:outputLabel value="Área" for="area" />
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu id="asignado" label="Asignado" value="#{tareaBean.objeto.persona}" converter="personaConverterTarea" effect="fold" editable="fase">  
-                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                            <f:selectItems value="#{tareaBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
+                                        <p:selectOneMenu id="area" value="#{tareaBean.objeto.area}"
+                                                         converter="areaConverterTarea"
+                                                         effect="fade" var="a" style="width:95%;min-width:100px;" filter="true" filterMatchMode="startsWith">
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItems value="#{tareaBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}"/>
+                                            <p:ajax listener="#{tareaBean.cargarPersonas(tareaBean.objeto.area.id)}" update="personasFiltro" />
+                                            <p:column>
+
+                                                <f:facet name="header">
+                                                    <h:outputText value="Nombre del área"/>
+                                                </f:facet>
+                                                <h:outputText value="#{a.nombre}" />
+                                            </p:column>
+                                        </p:selectOneMenu>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Asignado" for="personasFiltro"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:selectOneMenu id="personasFiltro" value="#{tareaBean.objeto.persona}" converter="personaConverterTarea"
+                                                         effect="fade" var="per" style="width:99%;min-width:100px;" filter="true" filterMatchMode="startsWith">
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItems value="#{tareaBean.listaPersonas}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona}" />
+                                            <p:column>
+                                                <f:facet name="header">
+                                                    <h:outputText value="Asignado"/>
+                                                </f:facet>
+                                                <h:outputText value="#{per.nombreCompleto}" />
+                                            </p:column>
                                         </p:selectOneMenu>
                                     </p:column>                            
                                 </p:row>
                                 <p:row>                            
-                                    <p:column styleClass="ui-widget-header">
+                                    <p:column colspan="1" styleClass="ui-widget-header">
                                         <p:outputLabel value="Descripcion" for="descripcion"/>
                                     </p:column>
-                                    <p:column colspan="3">
-                                        <p:inputTextarea id="descripcion" label="Descripción" value="#{tareaBean.objeto.descripcion}" cols="100" maxlength="2048"/>
+                                    <p:column colspan="4">
+                                        <p:inputTextarea id="descripcion" label="Descripción" value="#{tareaBean.objeto.descripcion}" style="min-width:98%;" maxlength="2048"/>
                                     </p:column>
                                 </p:row>
                                 <p:row>
@@ -496,7 +567,7 @@
                                         <p:outputLabel value="Estado" for="estado"/>
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneRadio id="estado" label="Estado" value="#{tareaBean.objeto.estado}" required="true">
+                                        <p:selectOneRadio id="estado" styleClass="lblRadio" label="Estado" style="margin:0px;" value="#{tareaBean.objeto.estado}" required="true">
                                             <f:selectItem itemLabel="Por Iniciar" itemValue="0" />
                                         </p:selectOneRadio>
                                     </p:column>
@@ -504,7 +575,10 @@
                                         <p:outputLabel value="Avance" for="avance"/>
                                     </p:column>
                                     <p:column>
-                                        <p:inputNumber id="avance" label="Avance" value="#{tareaBean.objeto.avance}" minValue="0" maxValue="100" decimalPlaces="0" symbol="%" symbolPosition="s" emptyValue="sign" required="true">  
+                                        <p:inputNumber id="avance" label="Avance"
+                                                       value="#{tareaBean.objeto.avance}" minValue="0" style="width:91%;"
+                                                       maxValue="100" decimalPlaces="0" symbol="%" 
+                                                       symbolPosition="s" emptyValue="sign" required="true">  
                                         </p:inputNumber>
                                     </p:column>
                                 </p:row>
@@ -513,14 +587,14 @@
                                         <p:outputLabel value="Fecha Inicio" for="fechaInicio"/>
                                     </p:column>
                                     <p:column>
-                                        <p:calendar locale="es" id="fechaInicio" label="Fecha Inicio" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
+                                        <p:calendar locale="es" id="fechaInicio" class="txtCalendar" label="Fecha Inicio"  navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
                                         </p:calendar>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Fecha Fin" for="fechaFin"/>
+                                        <p:outputLabel rendered="#{tareaBean.objeto.recurrencia gt 1}" value="Fecha Fin" for="fechaFin"/>
                                     </p:column>
                                     <p:column>
-                                        <p:calendar locale="es" id="fechaFin" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaFin}" size="7" maxlength="10">
+                                        <p:calendar locale="es" rendered="#{tareaBean.objeto.recurrencia gt 1}" id="fechaFin" class="txtCalendar"  label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaFin}" size="7" maxlength="10">
                                         </p:calendar>
                                     </p:column>
                                 </p:row>
@@ -567,200 +641,6 @@
                                         <h:panelGroup style="display:block; text-align:center;">
                                             <p:commandButton action="#{tareaBean.guardar()}" value="Guardar"/>
                                             <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
-                                        </h:panelGroup>
-                                    </p:column>
-                                </p:row>
-                            </f:facet>
-                        </p:panelGrid>
-
-                    </h:form>
-                </p:scrollPanel>
-            </p:dialog>
-
-            <p:dialog header="Crear Plantilla" widgetVar="dialogoCrearPlantilla" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
-                <p:scrollPanel mode="native" style="height:500px">
-                    <h:form id="frmCrearPlantilla">
-                        <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:panelGrid id="panelProyecto" style="width:100%;margin:10px 0px;">
-                                <p:row>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Nombre" for="proyecto"/>
-                                    </p:column>
-                                    <p:column>
-                                        <p:selectOneMenu id="proyecto" label="Proyecto" value="#{tareaBean.objeto.proyecto}" converter="proyectoConverterTarea" effect="fold" editable="fase" required="true">  
-                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                            <f:selectItems value="#{tareaBean.listaProyectos}" var="proyecto" itemValue="#{proyecto}" itemLabel="#{proyecto.nombre}" itemDescription="#{proyecto.descripcion}"/>
-                                            <p:ajax listener="#{tareaBean.cargarAgrupaciones}" 
-                                                    update="proyectoAvance,proyectoAreaNombre,proyectoPersonaNombre,proyectoDescripcion,proyectoFechaInicio,proyectoFechaFin,agrupadorCreacion" />
-                                        </p:selectOneMenu>
-                                    </p:column>                                    
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Avance" />
-                                    </p:column>
-                                    <p:column>
-                                        <p:outputLabel id="proyectoAvance" value="#{tareaBean.objeto.proyecto.avance}%" />
-                                    </p:column>
-                                </p:row>
-                                <p:row> 
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Área"/>
-                                    </p:column>
-                                    <p:column>
-                                        <p:outputLabel id="proyectoAreaNombre" value="#{tareaBean.objeto.proyecto.area.nombre}" title="#{tareaBean.objeto.proyecto.area.descripcion}" />
-                                    </p:column>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Responsable"/>
-                                    </p:column>
-                                    <p:column>
-                                        <p:outputLabel id="proyectoPersonaNombre" value="#{tareaBean.objeto.proyecto.persona.nombreCompleto}" title="#{tareaBean.objeto.proyecto.persona.documento}" />
-                                    </p:column>
-                                </p:row>
-                                <p:row>                            
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Descripcion" />
-                                    </p:column>
-                                    <p:column colspan="3">
-                                        <p:outputLabel id="proyectoDescripcion" value="#{tareaBean.objeto.proyecto.descripcion}" />
-                                    </p:column>
-                                </p:row>
-                                <p:row>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Fecha Inicio" />
-                                    </p:column>
-                                    <p:column>
-                                        <p:outputLabel id="proyectoFechaInicio" value="#{tareaBean.objeto.proyecto.fechaInicio}" >
-                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
-                                        </p:outputLabel>
-                                    </p:column>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Fecha Fin" />
-                                    </p:column>
-                                    <p:column>
-                                        <p:outputLabel id="proyectoFechaFin" value="#{tareaBean.objeto.proyecto.fechaFin}" >
-                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
-                                        </p:outputLabel>
-                                    </p:column>
-                                </p:row>
-                                <p:row>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Carpeta"/>
-                                    </p:column>
-                                    <p:column colspan="3">
-                                        <p:selectOneMenu id="agrupadorCreacion" label="Agrupador" value="#{tareaBean.objeto.agrupador}" converter="agrupadorConverterTarea"  effect="fold" editable="fase" required="true" rendered="true" requiredMessage="Carpeta : Este campo es obligatorio." >  
-                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                            <f:selectItems value="#{tareaBean.listaAgrupadores}" var="agrupador" itemValue="#{agrupador}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
-                                        </p:selectOneMenu>
-                                    </p:column>                           
-                                </p:row>                                
-                            </p:panelGrid>
-                        </p:panel>
-                        <p:panel id="pTarea" header="Tarea" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:panelGrid id="panelTarea" style="width:100%;margin:10px 0px;">
-                                <p:row>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Nombre" for="nombre" />
-                                    </p:column>
-                                    <p:column>
-                                        <p:inputText id="nombre" label="Nombre" value="#{tareaBean.objeto.nombre}" size="64" maxlength="64" required="true">
-                                        </p:inputText>
-                                    </p:column>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Asignado" for="asignado"/>
-                                    </p:column>
-                                    <p:column>
-                                        <p:selectOneMenu id="asignado" label="Asignado" value="#{tareaBean.objeto.persona}" required="true" converter="personaConverterTarea" effect="fold" editable="fase">  
-                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                            <f:selectItems value="#{tareaBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
-                                        </p:selectOneMenu>
-                                    </p:column>                            
-                                </p:row>
-                                <p:row>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Recurrencia" for="recurrencia"/>
-                                    </p:column>
-                                    <p:column colspan="3">
-                                        <p:selectOneRadio id="recurrencia" label="Recurrencia" value="#{tareaBean.objeto.recurrencia}" required="true">
-                                            <f:selectItem itemLabel="Única" itemValue="1" />
-                                            <f:selectItem itemLabel="Diaria" itemValue="2" />
-                                            <f:selectItem itemLabel="Semanal" itemValue="3" />
-                                            <f:selectItem itemLabel="Quincenal" itemValue="4" />
-                                            <f:selectItem itemLabel="Mensual" itemValue="5" />
-                                            <f:selectItem itemLabel="Bimensual" itemValue="6" />
-                                            <f:selectItem itemLabel="Trimestral" itemValue="7" />
-                                            <f:selectItem itemLabel="Semestral" itemValue="8" />
-                                            <f:selectItem itemLabel="Anual" itemValue="9" />
-                                            <p:ajax update="frmCrearPlantilla"/>
-                                        </p:selectOneRadio>
-                                    </p:column>
-                                </p:row>
-                                <p:row>                            
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Descripcion" for="descripcion"/>
-                                    </p:column>
-                                    <p:column colspan="3">
-                                        <p:inputTextarea id="descripcion" label="Descripción" value="#{tareaBean.objeto.descripcion}" cols="100" maxlength="2048"/>
-                                    </p:column>
-                                </p:row>
-                                <p:row>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Fecha Desde" for="fechaInicio"/>
-                                    </p:column>
-                                    <p:column>
-                                        <p:calendar locale="es" id="fechaInicio" label="Fecha Desde" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
-                                        </p:calendar>
-                                    </p:column>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel rendered="#{tareaBean.objeto.recurrencia gt 1}" value="Fecha Hasta" for="fechaFin"/>
-                                    </p:column>
-                                    <p:column>
-                                        <p:calendar rendered="#{tareaBean.objeto.recurrencia gt 1}" locale="es" id="fechaFin" label="Fecha Hasta" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaFin}" size="7" maxlength="10">
-                                        </p:calendar>
-                                    </p:column>
-                                </p:row>
-
-                            </p:panelGrid>
-                        </p:panel>
-
-                        <p:panel id="pAdjuntos" header="Adjuntos" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{tareaBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros">
-                                <p:column headerText="Nombre">
-                                    <h:outputText value="#{adjunto.nombre}"/>
-                                </p:column>
-                                <p:column headerText="Tipo">
-                                    <h:outputText value="#{adjunto.tipoStr}"/>
-                                </p:column>
-                                <p:column headerText="Usuario">
-                                    <h:outputText value="#{adjunto.usuarioCrea}"/>
-                                </p:column>
-                                <p:column headerText="F.H. Crea">
-                                    <h:outputText value="#{adjunto.fechaHoraCrea}">
-                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
-                                    </h:outputText>
-                                </p:column>
-                                <p:column headerText="Acciones" style="text-align: center;">
-                                    <p:commandButton title="Borrar" action="#{tareaBean.retirarAdjunto(adjunto.idInsertar)}" icon="ui-icon-trash" update="tablaAdjuntos" immediate="true">
-                                        <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
-                                    </p:commandButton>
-                                </p:column>
-                            </p:dataTable>
-                            <p:fileUpload id="anexo" label="Agregar archivo" uploadLabel="Subir" cancelLabel="Cancelar"
-                                          fileLimitMessage="Máximo número de archivos excedido"
-                                          invalidFileMessage="Tipo de archivo Iinválido"
-                                          fileUploadListener="#{tareaBean.adicionarAdjunto}"
-                                          mode="advanced"
-                                          update="tablaAdjuntos"
-                                          dragDropSupport="true" auto="true" multiple="true"
-                                          fileLimit="5" sizeLimit="5000000"
-                                          allowTypes="/(\.|\/)(gif|jpe?g|png|pdf|doc|docx|xls|xlsx)$/" />
-                        </p:panel>
-
-                        <p:panelGrid  style="width:100%;margin:10px 0px">
-                            <f:facet name="footer">
-                                <p:row>
-                                    <p:column style="text-align: center">
-                                        <h:panelGroup style="display:block; text-align:center;">
-                                            <p:commandButton action="#{tareaBean.guardar()}" value="Guardar"/>
-                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrearPlantilla').hide()" immediate="true" style="margin-left: 5px;"/>
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
@@ -851,14 +731,42 @@
                                         </p:inputText>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Asignado" for="asignado"/>
+                                        <p:outputLabel value="Área" for="area" />
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu id="asignado" label="Asignado" value="#{tareaBean.objeto.persona}" converter="personaConverterTarea" effect="fold" editable="fase" required="true">  
-                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                            <f:selectItems value="#{tareaBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
+                                        <p:selectOneMenu id="area" value="#{tareaBean.objeto.area}"
+                                                         converter="areaConverterTarea"
+                                                         effect="fade" var="a" style="width:95%;min-width:100px;" filter="true" filterMatchMode="startsWith">
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItems value="#{tareaBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}"/>
+                                            <p:ajax listener="#{tareaBean.cargarPersonas(tareaBean.objeto.area.id)}" update="personasFiltro" />
+                                            <p:column>
+
+                                                <f:facet name="header">
+                                                    <h:outputText value="Nombre del área"/>
+                                                </f:facet>
+                                                <h:outputText value="#{a.nombre}" />
+                                            </p:column>
                                         </p:selectOneMenu>
-                                    </p:column>                            
+                                    </p:column>
+                                    </p:row>
+                                     <p:row>  
+                                     <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Asignado" for="personasFiltro"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:selectOneMenu id="personasFiltro" value="#{tareaBean.objeto.persona}" converter="personaConverterTarea"
+                                                         effect="fade" var="per" style="width:99%;min-width:100px;" filter="true" filterMatchMode="startsWith">
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItems value="#{tareaBean.listaPersonas}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona}" />
+                                            <p:column>
+                                                <f:facet name="header">
+                                                    <h:outputText value="Asignado"/>
+                                                </f:facet>
+                                                <h:outputText value="#{per.nombreCompleto}" />
+                                            </p:column>
+                                        </p:selectOneMenu>
+                                    </p:column> 
                                 </p:row>
                                 <p:row>                            
                                     <p:column styleClass="ui-widget-header">
@@ -1432,7 +1340,7 @@
                                     <h:outputText value="#{actividad.tipoStr}"/>
                                 </p:column>
                                 <p:column headerText="Descripción">
-                                    <h:outputText value="#{actividad.descripcion}"/>
+                                    <h:outputText escape="false" value="#{tareaBean.crearEnlaces(actividad.descripcion)}"/>
                                 </p:column>
                                 <p:column headerText="Tiempo(Min)">
                                     <h:outputText rendered="#{actividad.tipo == 0}" value="#{actividad.tiempo} Min"/>
@@ -1519,7 +1427,6 @@
                                 </p:row>
                             </f:facet>
                         </p:panelGrid>
-
                     </h:form>
                 </p:scrollPanel> 
             </p:dialog>

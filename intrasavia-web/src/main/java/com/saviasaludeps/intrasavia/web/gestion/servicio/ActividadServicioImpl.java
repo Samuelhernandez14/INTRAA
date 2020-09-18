@@ -175,19 +175,22 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
             Persona objPersona = bean.getConexion().getPersona();
             Area objArea = bean.getConexion().getArea();
             Area objAreaCargo = bean.getConexion().getAreaCargo();
-
+            Integer[] estados = {Proyecto.ESTADO_EN_PROCESO, Proyecto.ESTADO_FINALIZADO};
             //--------------------------------------
             //CARGAR PROYECTOS
             HashMap<Integer, Proyecto> hashProyectos = new HashMap();
             List<Proyecto> listaProyectos;
             if (!bean.isAccionAdicional1()) {
                 if (objAreaCargo == null) {
-                    listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), null, objPersona.getId(), null);
+                    listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(),
+                            null, objPersona.getId(), null, estados);
                 } else {
-                    listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), objAreaCargo.getId(), objPersona.getId(), null);
+                    listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), 
+                            objAreaCargo.getId(), objPersona.getId(), null, estados);
                 }
             } else {
-                listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), null, null, null);
+                listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(),
+                        null, null, null, estados);
             }
             for (Proyecto proveedor : listaProyectos) {
                 hashProyectos.put(proveedor.getId(), proveedor);

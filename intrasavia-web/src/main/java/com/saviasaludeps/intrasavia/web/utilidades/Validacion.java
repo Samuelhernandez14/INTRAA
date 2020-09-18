@@ -5,6 +5,8 @@
  */
 package com.saviasaludeps.intrasavia.web.utilidades;
 
+import com.saviasaludeps.intrasavia.dominio.registro.Area;
+import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import java.util.Date;
 
 /**
@@ -30,6 +32,14 @@ public class Validacion {
             esFechaValida = fechaNacEncontrada.equals(fechaNacPuesta);
         }
         return esFechaValida;
+    }
+    
+    //Validaciones para gestión de proyectos
+    public static boolean validarAreaPersona(Persona persona, Area area){
+        if (persona==null || area == null){
+            return false;
+        }
+        return true;
     }
     
 }

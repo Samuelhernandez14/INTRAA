@@ -8,8 +8,10 @@ package com.saviasaludeps.intrasavia.web.administracion.servicio;
 import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
 import com.saviasaludeps.intrasavia.dominio.administracion.Login;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
+import com.saviasaludeps.intrasavia.dominio.administracion.ModuloVersion;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.web.conexion.bean.ContrasenaBean;
+import com.saviasaludeps.intrasavia.web.conexion.bean.LoginBean;
 import java.util.List;
 
 /**
@@ -66,5 +68,12 @@ public interface ConexionServicioIface {
      * @throws Exception 
      */
     void restaurarContrasena(Login obj) throws Exception;
+    
+    /**
+     * Método para consultar la versión actual del sistema
+     * @param bean
+     * @throws Exception 
+     */
+    ModuloVersion consultarVersion() throws Exception;
     
 }
