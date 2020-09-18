@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author drgiraldo
+ * @author rpalacios
  */
 @Entity
 @Table(name = "gp_proyectos")
@@ -127,6 +127,8 @@ public class GpProyectos implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
+    @OneToMany(mappedBy = "gpProyectosId")
+    private List<GpAgrupadores> gpAgrupadoresList;
     @JoinColumn(name = "areas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Areas areasId;
@@ -148,8 +150,6 @@ public class GpProyectos implements Serializable {
     @JoinColumn(name = "sistemas_id", referencedColumnName = "id")
     @ManyToOne
     private Sistemas sistemasId;
-    @OneToMany(mappedBy = "gpProyectosId")
-    private List<GpAgrupadores> gpAgrupadoresList;
 
     public GpProyectos() {
     }
@@ -308,6 +308,15 @@ public class GpProyectos implements Serializable {
         this.fechaHoraModifica = fechaHoraModifica;
     }
 
+    @XmlTransient
+    public List<GpAgrupadores> getGpAgrupadoresList() {
+        return gpAgrupadoresList;
+    }
+
+    public void setGpAgrupadoresList(List<GpAgrupadores> gpAgrupadoresList) {
+        this.gpAgrupadoresList = gpAgrupadoresList;
+    }
+
     public Areas getAreasId() {
         return areasId;
     }
@@ -362,15 +371,6 @@ public class GpProyectos implements Serializable {
 
     public void setSistemasId(Sistemas sistemasId) {
         this.sistemasId = sistemasId;
-    }
-
-    @XmlTransient
-    public List<GpAgrupadores> getGpAgrupadoresList() {
-        return gpAgrupadoresList;
-    }
-
-    public void setGpAgrupadoresList(List<GpAgrupadores> gpAgrupadoresList) {
-        this.gpAgrupadoresList = gpAgrupadoresList;
     }
 
     @Override
