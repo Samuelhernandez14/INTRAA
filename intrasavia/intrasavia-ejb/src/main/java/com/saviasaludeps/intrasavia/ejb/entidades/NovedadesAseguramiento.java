@@ -53,10 +53,10 @@ import javax.xml.bind.annotation.XmlRootElement;
     , @NamedQuery(name = "NovedadesAseguramiento.findByEmail", query = "SELECT n FROM NovedadesAseguramiento n WHERE n.email = :email")
     , @NamedQuery(name = "NovedadesAseguramiento.findByFechaExpedicionDocumento", query = "SELECT n FROM NovedadesAseguramiento n WHERE n.fechaExpedicionDocumento = :fechaExpedicionDocumento")
     , @NamedQuery(name = "NovedadesAseguramiento.findByObservacion", query = "SELECT n FROM NovedadesAseguramiento n WHERE n.observacion = :observacion")
+    , @NamedQuery(name = "NovedadesAseguramiento.findByFechaHoraNotificacion", query = "SELECT n FROM NovedadesAseguramiento n WHERE n.fechaHoraNotificacion = :fechaHoraNotificacion")
     , @NamedQuery(name = "NovedadesAseguramiento.findByUsuarioCrea", query = "SELECT n FROM NovedadesAseguramiento n WHERE n.usuarioCrea = :usuarioCrea")
     , @NamedQuery(name = "NovedadesAseguramiento.findByTerminalCrea", query = "SELECT n FROM NovedadesAseguramiento n WHERE n.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "NovedadesAseguramiento.findByFechaHoraCrea", query = "SELECT n FROM NovedadesAseguramiento n WHERE n.fechaHoraCrea = :fechaHoraCrea")
-    , @NamedQuery(name = "NovedadesAseguramiento.findByFechaHoraNotificacion", query = "SELECT n FROM NovedadesAseguramiento n WHERE n.fechaHoraNotificacion = :fechaHoraNotificacion")})
+    , @NamedQuery(name = "NovedadesAseguramiento.findByFechaHoraCrea", query = "SELECT n FROM NovedadesAseguramiento n WHERE n.fechaHoraCrea = :fechaHoraCrea")})
 public class NovedadesAseguramiento implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -159,6 +159,9 @@ public class NovedadesAseguramiento implements Serializable {
     @Size(max = 1000)
     @Column(name = "observacion")
     private String observacion;
+    @Column(name = "fecha_hora_notificacion")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date fechaHoraNotificacion;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
@@ -174,9 +177,6 @@ public class NovedadesAseguramiento implements Serializable {
     @Column(name = "fecha_hora_crea")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraCrea;
-    @Column(name = "fecha_hora_notificacion")
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date fechaHoraNotificacion;
 
     public NovedadesAseguramiento() {
     }
@@ -383,6 +383,14 @@ public class NovedadesAseguramiento implements Serializable {
         this.observacion = observacion;
     }
 
+    public Date getFechaHoraNotificacion() {
+        return fechaHoraNotificacion;
+    }
+
+    public void setFechaHoraNotificacion(Date fechaHoraNotificacion) {
+        this.fechaHoraNotificacion = fechaHoraNotificacion;
+    }
+
     public String getUsuarioCrea() {
         return usuarioCrea;
     }
@@ -405,14 +413,6 @@ public class NovedadesAseguramiento implements Serializable {
 
     public void setFechaHoraCrea(Date fechaHoraCrea) {
         this.fechaHoraCrea = fechaHoraCrea;
-    }
-
-    public Date getFechaHoraNotificacion() {
-        return fechaHoraNotificacion;
-    }
-
-    public void setFechaHoraNotificacion(Date fechaHoraNotificacion) {
-        this.fechaHoraNotificacion = fechaHoraNotificacion;
     }
 
     @Override
