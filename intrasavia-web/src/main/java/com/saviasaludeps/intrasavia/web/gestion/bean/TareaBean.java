@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package com.saviasaludeps.intrasavia.web.gestion.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
@@ -38,6 +33,7 @@ import org.primefaces.model.SortOrder;
 import org.primefaces.model.UploadedFile;
 import java.util.Calendar;
 import java.util.regex.Pattern;
+import org.primefaces.event.UnselectEvent;
 
 /**
  *
@@ -70,16 +66,10 @@ public class TareaBean extends Url {
     private List<Adjunto> listaAdjuntos;
     private Integer estadoAnterior;
     private Date fechaActual;
+    private Integer[] areasSeleccionadas;
+    private Integer[] personasSeleccionadas;
+    private Boolean tareaSwitch;
 
-//    private List<SelectItem> categoriasAgrupadores;
-//    private String seleccion;
-//    public String getSeleccion() {
-//        return seleccion;
-//    }
-//
-//    public void setSeleccion(String seleccion) {
-//        this.seleccion = seleccion;
-//    }
     public TareaBean() {
         this.objeto = new Tarea();
         Modulo mod = super.validarModulo(Modulo.ID_TAREAS);
@@ -142,158 +132,6 @@ public class TareaBean extends Url {
         listar();
     }
 
-    public Tarea getObjeto() {
-        return objeto;
-    }
-
-    public void setObjeto(Tarea objeto) {
-        this.objeto = objeto;
-    }
-
-    public List<Tarea> getRegistros() {
-        return registros;
-    }
-
-    public void setRegistros(List<Tarea> registros) {
-        this.registros = registros;
-    }
-
-    public LazyDataModel<Tarea> getLazyTarea() {
-        return lazyTarea;
-    }
-
-    public void setLazyTarea(LazyDataModel<Tarea> lazyTarea) {
-        this.lazyTarea = lazyTarea;
-    }
-
-    public TareaServicioIface getVendedorServicio() {
-        return vendedorServicio;
-    }
-
-    public void setVendedorServicio(TareaServicioIface vendedorServicio) {
-        this.vendedorServicio = vendedorServicio;
-    }
-
-    public List<Proyecto> getListaProyectos() {
-        return listaProyectos;
-    }
-
-    public void setListaProyectos(List<Proyecto> listaProyectos) {
-        this.listaProyectos = listaProyectos;
-    }
-
-    public HashMap<Integer, Proyecto> getHashProyectos() {
-        return hashProyectos;
-    }
-
-    public void setHashProyectos(HashMap<Integer, Proyecto> hashProyectos) {
-        this.hashProyectos = hashProyectos;
-    }
-
-    public List<Persona> getListaPersonas() {
-        return listaPersonas;
-    }
-
-    public void setListaPersonas(List<Persona> listaPersonas) {
-        this.listaPersonas = listaPersonas;
-    }
-
-    public HashMap<Integer, Persona> getHashPersonas() {
-        return hashPersonas;
-    }
-
-    public void setHashPersonas(HashMap<Integer, Persona> hashPersonas) {
-        this.hashPersonas = hashPersonas;
-    }
-
-    public TareaServicioIface getTareaServicio() {
-        return vendedorServicio;
-    }
-
-    public void setTareaServicio(TareaServicioIface vendedorServicio) {
-        this.vendedorServicio = vendedorServicio;
-    }
-
-    public List<Agrupador> getListaAgrupadores() {
-        if (listaAgrupadores == null) {
-            listaAgrupadores = new ArrayList<>();
-        }
-        return listaAgrupadores;
-    }
-
-    public void setListaAgrupadores(List<Agrupador> listaAgrupadores) {
-        this.listaAgrupadores = listaAgrupadores;
-    }
-
-    public List<Agrupador> getListaAgrupadoresFiltro() {
-        return listaAgrupadoresFiltro;
-    }
-
-    public void setListaAgrupadoresFiltro(List<Agrupador> listaAgrupadoresFiltro) {
-        this.listaAgrupadoresFiltro = listaAgrupadoresFiltro;
-    }
-
-    public Actividad getActividad() {
-        return actividad;
-    }
-
-    public void setActividad(Actividad actividad) {
-        this.actividad = actividad;
-    }
-
-    public List<Actividad> getListaActividades() {
-        return listaActividades;
-    }
-
-    public void setListaActividades(List<Actividad> listaActividades) {
-        this.listaActividades = listaActividades;
-    }
-
-    public Adjunto getAdjunto() {
-        return adjunto;
-    }
-
-    public void setAdjunto(Adjunto adjunto) {
-        this.adjunto = adjunto;
-    }
-
-    public List<Adjunto> getListaAdjuntos() {
-        return listaAdjuntos;
-    }
-
-    public void setListaAdjuntos(List<Adjunto> listaAdjuntos) {
-        this.listaAdjuntos = listaAdjuntos;
-    }
-
-    public HashMap<Integer, Agrupador> getHashAgrupadores() {
-
-        return hashAgrupadores;
-    }
-
-    public void setHashAgrupadores(HashMap<Integer, Agrupador> hashAgrupadores) {
-        this.hashAgrupadores = hashAgrupadores;
-    }
-
-//    public List<SelectItem> getCategoriasAgrupadores() {
-//        if (categoriasAgrupadores == null) {
-//            categoriasAgrupadores = new ArrayList<>();
-//            SelectItemGroup group1 = new SelectItemGroup("Proyecto");
-//            SelectItem item = new SelectItem(1, "Simsa");
-//            SelectItem item1 = new SelectItem(2, "Simsa1");
-//            SelectItem item2 = new SelectItem(3, "Simsa2");
-//            SelectItem item3 = new SelectItem(4, "Simsa3");
-//            SelectItemGroup group2 = new SelectItemGroup("Proyecto2");
-//            group1.setSelectItems(new SelectItem[]{item, item1, item2, item3});
-//            group2.setSelectItems(new SelectItem[]{item, item1, item2, item3});
-//            categoriasAgrupadores.add(group1);
-//            categoriasAgrupadores.add(group2);
-//
-//        }
-//        return categoriasAgrupadores;
-//    }
-//    public void setCategoriasAgrupadores(List<SelectItem> categoriasAgrupadores) {
-//        this.categoriasAgrupadores = categoriasAgrupadores;
-//    }
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
         getTareaServicio().Accion(this);
@@ -322,15 +160,7 @@ public class TareaBean extends Url {
     public void crear() {
         super.setAccion(ACCION_CREAR);
         getTareaServicio().Accion(this);
-        String proyectoId = (String) getParamConsulta().getFiltros().get("proyecto.id");
-        if (proyectoId != null) {
-            getObjeto().setProyecto(getHashProyectos().get(Integer.parseInt(proyectoId)));
-            cargarAgrupaciones();
-            String agrupadorId = (String) getParamConsulta().getFiltros().get("agrupador.id");
-            if (agrupadorId != null) {
-                getObjeto().setAgrupador(getHashAgrupadores().get(Integer.parseInt(agrupadorId)));
-            }
-        }
+        this.setTareaSwitch(true);
         RequestContext.getCurrentInstance().reset("frmCrear");
         RequestContext.getCurrentInstance().update("frmCrear");
         RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
@@ -342,7 +172,6 @@ public class TareaBean extends Url {
         getTareaServicio().Accion(this);
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrearPlantilla').hide();");
         }
         procesoFinal();
     }
@@ -353,17 +182,6 @@ public class TareaBean extends Url {
         getTareaServicio().Accion(this);
         if (getObjeto().getProyecto() != null) {
             getObjeto().setProyecto(getHashProyectos().get(getObjeto().getProyecto().getId()));
-        }
-        if (getObjeto().getProyecto().getArea()!= null) {
-            getObjeto().setArea(getHashAreas().get(getObjeto().getArea().getId()));
-            cargarPersonas(getObjeto().getArea().getId());
-        } else {
-            addError("No se encuentra el área del proyecto asociado a esta tarea");
-        }
-        if (hashPersonas != null) {
-            getObjeto().setPersona(getHashPersonas().get(getObjeto().getPersona().getId()));
-        } else {
-            addError("Error no se cargo el listado de personas para asignación");
         }
         RequestContext.getCurrentInstance().reset("frmEditar");
         RequestContext.getCurrentInstance().update("frmEditar");
@@ -401,12 +219,6 @@ public class TareaBean extends Url {
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_EDITAR);
         getTareaServicio().Accion(this);
-        //if (getObjeto().getProyecto() != null) {
-        //    getObjeto().setProyecto(getHashProyectos().get(getObjeto().getProyecto().getId()));
-        //}
-        //if (getObjeto().getPersona() != null) {
-        //    getObjeto().setPersona(getObjeto().getPersona());
-        //}
         RequestContext.getCurrentInstance().reset("frmGestionar");
         RequestContext.getCurrentInstance().update("frmGestionar");
         RequestContext.getCurrentInstance().execute("PF('dialogoGestionar').show()");
@@ -437,6 +249,7 @@ public class TareaBean extends Url {
                 case Url.ACCION_EDITAR:
                     break;
                 case Url.ACCION_GUARDAR:
+                    RequestContext.getCurrentInstance().update("frmTareas");
                 case Url.ACCION_MODIFICAR:
                 case Url.ACCION_BORRAR:
                 case Url.ACCION_LISTAR:
@@ -448,21 +261,24 @@ public class TareaBean extends Url {
                 case Url.ACCION_ADICIONAL_2:
                     switch (getDoAccion()) {
                         case Url.ACCION_EDITAR:
-                            crearLog("Crear Gestion", getObjeto().toString());
+                            crearLog("Crear Gestión", getObjeto().toString());
                             break;
                         case Url.ACCION_MODIFICAR:
-                            crearLog("Guardar Gestion", getObjeto().toString());
+                            crearLog("Guardar Gestión", getObjeto().toString());
                             break;
                     }
                     break;
                 case Url.ACCION_ADICIONAL_3:
-                    crearLog("", getObjeto().toString());
+                    crearLog("Reasignar Gestión", getObjeto().toString());
+                    RequestContext.getCurrentInstance().update("frmTareas");
                     break;
             }
         }
         generarMensajes();
     }
-
+    /*----------------------
+    --------FILTROS--------
+    ------------------------*/
     public void cargarAgrupacionesFiltro() {
         try {
             Proyecto proyecto = (Proyecto) getParamConsulta().getFiltros().get("proyecto.id");
@@ -476,7 +292,7 @@ public class TareaBean extends Url {
     public void cargarPersonasFiltro() {
         try {
             Area area = (Area) getParamConsulta().getFiltros().get("persona.area.id");
-            listaPersonasFiltro = getTareaServicio().consultarAsignadosPorAreaFiltro((area == null) ? null : area.getId());
+            //listaPersonasFiltro = getTareaServicio().consultarAsignadosPorAreaFiltro((area == null) ? null : area.getId());
         } catch (Exception ex)
         {
             addError("Error cargando los asignados: " + ex.toString());
@@ -491,13 +307,68 @@ public class TareaBean extends Url {
         }
     }
 
-    public void cargarPersonas(Integer areaId) {
+    public void cargarPersonas() {
         try {
+            if (areasSeleccionadas.length>0) {
+                getTareaServicio().consultarAsignadosPorArea(this);
+            } else {
+                listaPersonas = new ArrayList<Persona>();
+            }
+
+        } catch (Exception ex)
+        {
+            addError("Error cargando los asignados: " + ex.toString());
+        }
+    }
+    
+    public void cargarPersonasFiltro(int id) {
+        try {
+            Integer[] areaId={id};
+            areasSeleccionadas=areaId;
             getTareaServicio().consultarAsignadosPorArea(this);
         } catch (Exception ex)
         {
             addError("Error cargando los asignados: " + ex.toString());
         }
+    }
+    /*----------------------
+    --------ASIGNACIONES---
+    ------------------------*/  
+    public void editarAsignado() {
+        listaPersonas = new ArrayList<Persona>();
+        areasSeleccionadas= null;
+        personasSeleccionadas=null;
+        RequestContext.getCurrentInstance().reset("frmAsignar");
+        RequestContext.getCurrentInstance().update("frmAsignar");
+        RequestContext.getCurrentInstance().execute("PF('dialogoAsignar').show()");
+    }
+    
+    public void modificarAsignado() {
+        RequestContext.getCurrentInstance().update("frmCrear:colAsignado");
+        RequestContext.getCurrentInstance().execute("PF('dialogoAsignar').hide()");
+    }
+    
+    public void editarAsignadoLista(int id) {
+        getObjeto().setId(id);
+        super.setAccion(ACCION_ADICIONAL_3);
+        super.setDoAccion(ACCION_EDITAR);
+        getTareaServicio().Accion(this);
+        listaPersonas = new ArrayList<Persona>();
+        areasSeleccionadas= null;
+        personasSeleccionadas=null;
+        RequestContext.getCurrentInstance().reset("frmReasignar");
+        RequestContext.getCurrentInstance().update("frmReasignar");
+        RequestContext.getCurrentInstance().execute("PF('dialogoReasignar').show()");
+    }
+    
+    public void modificarAsignadoLista() {
+        super.setAccion(ACCION_ADICIONAL_3);
+        super.setDoAccion(ACCION_MODIFICAR);
+        getTareaServicio().Accion(this);
+        if (!super.isError()) {
+            RequestContext.getCurrentInstance().execute("PF('dialogoReasignar').hide();");
+        }
+        procesoFinal();
     }
     /*----------------------
     --------ADJUNTOS--------
@@ -587,7 +458,6 @@ public class TareaBean extends Url {
         }
         procesoFinal();
     }
-
     /*----------------------
     ------ACTIVIDADES-------
     ------------------------*/
@@ -725,4 +595,182 @@ public class TareaBean extends Url {
         this.listaAreasFiltro = listaAreasFiltro;
     }
     
+    public void onItemUnselect(UnselectEvent event) {
+       //msg.setSummary("Item unselected: " + event.getObject().toString());
+
+    }
+
+    public Integer[] getAreasSeleccionadas() {
+        return areasSeleccionadas;
+    }
+
+    public void setAreasSeleccionadas(Integer[] areasSeleccionadas) {
+        this.areasSeleccionadas = areasSeleccionadas;
+    }
+
+    public Integer[] getPersonasSeleccionadas() {
+        return personasSeleccionadas;
+    }
+
+    public void setPersonasSeleccionadas(Integer[] personasSeleccionadas) {
+        this.personasSeleccionadas = personasSeleccionadas;
+    }
+    
+    public int getPersonasSeleccionadasLength() { 
+        if (this.personasSeleccionadas==null){
+            return 0;
+        } else {
+            return this.personasSeleccionadas.length; 
+        }
+    }
+
+    public Boolean getTareaSwitch() {
+        return tareaSwitch;
+    }
+
+    public void setTareaSwitch(Boolean tarea) {
+        this.tareaSwitch = tarea;
+    }
+    
+    public void switchTarea() {
+        if (tareaSwitch) {
+            getObjeto().setRecurrencia(0);
+        }
+        RequestContext.getCurrentInstance().update("frmCrear:panelTarea");
+    }
+    /*----------------------
+    -------GETTERS SETTERS--
+    ------------------------*/
+    public Tarea getObjeto() {
+        return objeto;
+    }
+
+    public void setObjeto(Tarea objeto) {
+        this.objeto = objeto;
+    }
+
+    public List<Tarea> getRegistros() {
+        return registros;
+    }
+
+    public void setRegistros(List<Tarea> registros) {
+        this.registros = registros;
+    }
+
+    public LazyDataModel<Tarea> getLazyTarea() {
+        return lazyTarea;
+    }
+
+    public void setLazyTarea(LazyDataModel<Tarea> lazyTarea) {
+        this.lazyTarea = lazyTarea;
+    }
+
+    public TareaServicioIface getVendedorServicio() {
+        return vendedorServicio;
+    }
+
+    public void setVendedorServicio(TareaServicioIface vendedorServicio) {
+        this.vendedorServicio = vendedorServicio;
+    }
+
+    public List<Proyecto> getListaProyectos() {
+        return listaProyectos;
+    }
+
+    public void setListaProyectos(List<Proyecto> listaProyectos) {
+        this.listaProyectos = listaProyectos;
+    }
+
+    public HashMap<Integer, Proyecto> getHashProyectos() {
+        return hashProyectos;
+    }
+
+    public void setHashProyectos(HashMap<Integer, Proyecto> hashProyectos) {
+        this.hashProyectos = hashProyectos;
+    }
+
+    public List<Persona> getListaPersonas() {
+        return listaPersonas;
+    }
+
+    public void setListaPersonas(List<Persona> listaPersonas) {
+        this.listaPersonas = listaPersonas;
+    }
+
+    public HashMap<Integer, Persona> getHashPersonas() {
+        return hashPersonas;
+    }
+
+    public void setHashPersonas(HashMap<Integer, Persona> hashPersonas) {
+        this.hashPersonas = hashPersonas;
+    }
+
+    public TareaServicioIface getTareaServicio() {
+        return vendedorServicio;
+    }
+
+    public void setTareaServicio(TareaServicioIface vendedorServicio) {
+        this.vendedorServicio = vendedorServicio;
+    }
+
+    public List<Agrupador> getListaAgrupadores() {
+        if (listaAgrupadores == null) {
+            listaAgrupadores = new ArrayList<>();
+        }
+        return listaAgrupadores;
+    }
+
+    public void setListaAgrupadores(List<Agrupador> listaAgrupadores) {
+        this.listaAgrupadores = listaAgrupadores;
+    }
+
+    public List<Agrupador> getListaAgrupadoresFiltro() {
+        return listaAgrupadoresFiltro;
+    }
+
+    public void setListaAgrupadoresFiltro(List<Agrupador> listaAgrupadoresFiltro) {
+        this.listaAgrupadoresFiltro = listaAgrupadoresFiltro;
+    }
+
+    public Actividad getActividad() {
+        return actividad;
+    }
+
+    public void setActividad(Actividad actividad) {
+        this.actividad = actividad;
+    }
+
+    public List<Actividad> getListaActividades() {
+        return listaActividades;
+    }
+
+    public void setListaActividades(List<Actividad> listaActividades) {
+        this.listaActividades = listaActividades;
+    }
+
+    public Adjunto getAdjunto() {
+        return adjunto;
+    }
+
+    public void setAdjunto(Adjunto adjunto) {
+        this.adjunto = adjunto;
+    }
+
+    public List<Adjunto> getListaAdjuntos() {
+        return listaAdjuntos;
+    }
+
+    public void setListaAdjuntos(List<Adjunto> listaAdjuntos) {
+        this.listaAdjuntos = listaAdjuntos;
+    }
+
+    public HashMap<Integer, Agrupador> getHashAgrupadores() {
+
+        return hashAgrupadores;
+    }
+
+    public void setHashAgrupadores(HashMap<Integer, Agrupador> hashAgrupadores) {
+        this.hashAgrupadores = hashAgrupadores;
+    }
+
 }

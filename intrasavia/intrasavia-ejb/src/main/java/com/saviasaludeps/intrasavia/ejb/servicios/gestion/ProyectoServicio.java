@@ -54,6 +54,8 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                 if (paramConsulta.getParametroConsulta1() != null) {
                     where += "AND ( ";
                     where += "p.areasId.id = " + paramConsulta.getParametroConsulta1() + " ";
+                    where += "OR p.personasId.areasId.id = " + paramConsulta.getParametroConsulta1() + " ";
+                    where += "OR p.personasIdCrea.areasId.id = " + paramConsulta.getParametroConsulta1() + " ";
                 }
                 if (paramConsulta.getParametroConsulta2() != null) {
                     if (where.equals("")) {
@@ -62,6 +64,7 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                         where += "OR ";
                     }
                     where += "p.personasId.id = " + paramConsulta.getParametroConsulta2() + " ";
+                    where += "OR p.personasIdCrea.id = " + paramConsulta.getParametroConsulta2() + " ";
                 }
                 where += ") ";
                 strQuery += where;
@@ -115,6 +118,7 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                 if (paramConsulta.getParametroConsulta1() != null) {
                     where += "AND ( ";
                     where += "p.areasId.id = " + paramConsulta.getParametroConsulta1() + " ";
+                    where += "OR p.personasId.areasId.id = " + paramConsulta.getParametroConsulta1() + " ";
                 }
                 if (paramConsulta.getParametroConsulta2() != null) {
                     if (where.equals("")) {
@@ -123,6 +127,7 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                         where += "OR ";
                     }
                     where += "p.personasId.id = " + paramConsulta.getParametroConsulta2() + " ";
+                    where += "OR p.personasIdCrea.id = " + paramConsulta.getParametroConsulta2() + " ";
                 }
                 where += ") ";
                 strQuery += where;

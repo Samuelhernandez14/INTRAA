@@ -109,6 +109,6 @@ public interface PersonaRemoto {
     
     Persona consultarPorUsuario(int usuarioId) throws Exception;
     
-    List<Persona> consultarTodasPorArea(Integer areaId) throws Exception;
+    List<Persona> consultarTodasPorArea(Integer[] areaId) throws Exception;
     
 }

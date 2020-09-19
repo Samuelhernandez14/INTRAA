@@ -19,7 +19,7 @@ import com.saviasaludeps.intrasavia.negocio.registro.AreaRemoto;
 import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.web.gestion.bean.ProyectoBean;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.HashMap;   
 import java.util.List;
 import java.util.Objects;
 
@@ -98,10 +98,12 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
 
     private void listar(ProyectoBean bean) {
         try {
+            Persona objPersona = bean.getConexion().getUsuario().getPersona();
+            Area objAreaCargo = bean.getConexion().getAreaCargo();
+            if (objPersona ==null) {
+                bean.addError("No esta definida la persona para el usuario actual");
+            }
             if (!bean.isAccionAdicional1()) {
-                Persona objPersona = bean.getConexion().getUsuario().getPersona();
-                Area objAreaCargo = bean.getConexion().getAreaCargo();
-                Area objArea = bean.getConexion().getArea();
                 bean.getParamConsulta().setParametroConsulta1((objAreaCargo == null) ? 0 : objAreaCargo.getId());
                 bean.getParamConsulta().setParametroConsulta2((objPersona == null) ? 0 : objPersona.getId());
             }

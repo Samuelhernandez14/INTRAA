@@ -12,6 +12,7 @@ import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
+import com.saviasaludeps.intrasavia.negocio.administracion.CalendarioRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.ActividadRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.AgrupadorRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -20,10 +21,10 @@ import com.saviasaludeps.intrasavia.negocio.gestion.ProyectoRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.TareaRemoto;
 import com.saviasaludeps.intrasavia.negocio.registro.AreaRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
+import com.saviasaludeps.intrasavia.web.utilidades.Validacion;
 import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.web.gestion.bean.TareaBean;
 import com.saviasaludeps.intrasavia.web.utilidades.Correo;
-import static com.saviasaludeps.intrasavia.web.utilidades.Validacion.validarAreaPersona;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -70,6 +71,11 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
     private AreaRemoto getAreaRemoto() throws Exception {
         return (AreaRemoto) RemotoEJB.getEJBRemoto("AreaServicio", AreaRemoto.class.getName());
     }
+    
+    private CalendarioRemoto getCalendarioRemoto() throws Exception {
+        return (CalendarioRemoto) RemotoEJB.getEJBRemoto("CalendarioServicio", CalendarioRemoto.class.getName());
+    }
+    
 
     @Override
     public void Accion(TareaBean bean) {
@@ -109,8 +115,16 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                     }
                     break;
                 case Url.ACCION_ADICIONAL_3:
+                    switch (bean.getDoAccion()) {
+                        case Url.ACCION_EDITAR:
+                            editarAsignado(bean);
+                            break;
+                        case Url.ACCION_MODIFICAR:
+                            modificarAsignado(bean);
+                            break;
+                    }
                     break;
-                case Url.ACCION_ADICIONAL_4:
+                  case Url.ACCION_ADICIONAL_4:
                     break;
                 case Url.ACCION_ADICIONAL_5:
                     break;
@@ -188,6 +202,10 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
     private void editar(TareaBean bean) {
         try {
             Tarea tarea = getTareaRemoto().consultar(bean.getObjeto().getId());
+            if (tarea.getPersona() != bean.getConexion().getPersona() && tarea.getPersonaCrea()!= bean.getConexion().getPersona()){
+                bean.addMensaje("No tienes esta tarea asignada");
+                return;
+            }
             bean.setEstadoAnterior(tarea.getEstado());
             //Actividades
             List<Actividad> listaActividades = getActividadRemoto().consultarTodas(
@@ -230,35 +248,84 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             bean.addError(e.getMessage());
         }
     }
+    
+    private void editarAsignado(TareaBean bean) {
+        try {
+            Tarea tarea = getTareaRemoto().consultar(bean.getObjeto().getId());
+            bean.setObjeto(tarea);
+            List<Area> listaAreas;
+            HashMap<Integer, Area> hashAreas = new HashMap();
+            //Todas las áreas
+            listaAreas = getAreaRemoto().consultarTodasFiltro(
+                            bean.getConexion().getEmpresa().getId(),
+                            null,null,null
+                    );
+            for (Area area : listaAreas) {
+                hashAreas.put(area.getId(), area);
+            }
+            bean.setListaAreas(listaAreas);
+            bean.setHashAreas(hashAreas);
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
 
     private void guardar(TareaBean bean) {
+        if (bean.getPersonasSeleccionadas()==null){
+            bean.addError("Ocurrio un error seleccionando las tareas");
+        } 
+        if (bean.getPersonasSeleccionadas().length==0){
+            bean.addError("Debe seleccionar al menos una persona");
+        }
+        if (bean.getConexion().getPersona()==null){
+            bean.addError("Error valor nulo en persona");
+        }
+        if (isDiaHabil(bean.getObjeto().getFechaInicio())) {
+            bean.addError("Error la fecha inicio debe ser un día habil");
+        }
         try {
-            bean = validar(bean);
-            if (!bean.getErrores().isEmpty()) {
-                return;
-            }
-            bean.auditoriaGuardar(bean.getObjeto());
-            bean.getObjeto().setPersonaCrea(bean.getObjeto().getPersona());
-            bean.getObjeto().setId(getTareaRemoto().insertar(bean.getObjeto()));
-            registrarCambioEstado(bean);
-            getProyectoRemoto().actualizarAvance(bean.getObjeto().getProyecto().getId());
-            bean.addMensaje("Se creo un registro de manera exitosa");
-            //ADJUNTOS
-            List<Adjunto> adjuntosNuevos = bean.getListaAdjuntos();
-            //Insertar nuevos
-            for (Adjunto adjuntoNuevo : adjuntosNuevos) {
-                if (adjuntoNuevo.getIdInsertar() != null && adjuntoNuevo.getIdInsertar() != 0) {
+            for (int x=0;x<=(bean.getPersonasSeleccionadas().length-1);x++)
+            {
+                bean.getObjeto().setId(null);
+                bean.getObjeto().setPersona(new Persona(bean.getPersonasSeleccionadas()[x]));
+                bean = validar(bean);
+                if (!bean.getErrores().isEmpty()) {
+                    return;
+                }
+                bean.auditoriaGuardar(bean.getObjeto());
+                bean.getObjeto().setPersonaCrea(bean.getConexion().getPersona());
+                bean.getObjeto().setId(getTareaRemoto().insertar(bean.getObjeto()));
+                registrarCambioEstado(bean);
+                getProyectoRemoto().actualizarAvance(bean.getObjeto().getProyecto().getId());
+                //Insertar
+                Actividad actividad = new Actividad();
+                actividad.setProyecto(new Proyecto(bean.getObjeto().getId()));
+                actividad.setPersona(new Persona(bean.getConexion().getPersona().getId()));
+                actividad.setTarea(new Tarea(bean.getObjeto().getId()));
+                actividad.setTipo(Actividad.TIPO_INICIAL);
+                actividad.setDescripcion("Fecha de creación: " + new Date());
+                //ADJUNTOS
+                List<Adjunto> adjuntosNuevos = bean.getListaAdjuntos();
+                //Insertar nuevos
+                for (Adjunto adjuntoNuevo : adjuntosNuevos) {
+                    if (adjuntoNuevo.getIdInsertar() != null && adjuntoNuevo.getIdInsertar() != 0) {
                     //Insertar
-                    adjuntoNuevo.setTarea(new Tarea(bean.getObjeto().getId()));
-                    adjuntoNuevo.getGenerarArchivo();
-                    crearArchivo(adjuntoNuevo);
-                    adjuntoNuevo.setInputStream(null);
-                    bean.auditoriaGuardar(adjuntoNuevo);
-                    getTareaRemoto().insertarAdjunto(adjuntoNuevo);
+                        adjuntoNuevo.setTarea(new Tarea(bean.getObjeto().getId()));
+                        adjuntoNuevo.getGenerarArchivo();
+                        crearArchivo(adjuntoNuevo);
+                        adjuntoNuevo.setInputStream(null);
+                        bean.auditoriaGuardar(adjuntoNuevo);
+                        getTareaRemoto().insertarAdjunto(adjuntoNuevo);
+                    }
+                }
+                if (bean.getObjeto().getRecurrencia() == Tarea.RECURRENCIA_NO_RECURRENTE) {
+                    enviarCorreoAsignacion(bean.getObjeto());
                 }
             }
-            if (bean.getObjeto().getRecurrencia() == Tarea.RECURRENCIA_NO_RECURRENTE) {
-                enviarCorreoAsignacion(bean.getObjeto());
+            if (bean.getPersonasSeleccionadas().length==1) {
+                bean.addMensaje("Se creo la tarea satisfactoriamente");
+            } else {
+                bean.addMensaje("Se crearon " + bean.getPersonasSeleccionadas().length + " tareas");
             }
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -352,11 +419,42 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             bean.addError(e.getMessage());
         }
     }
+    
+    private void modificarAsignado(TareaBean bean) {
+        try {
+            Tarea tarea = getTareaRemoto().consultar(bean.getObjeto().getId());
+            if (bean.getObjeto().getPersona()==null){
+                bean.addError("Error la persona regreso un valor ");
+            }
+            bean.auditoriaModificar(bean.getObjeto());
+            getTareaRemoto().actualizar(bean.getObjeto());
+            bean.addMensaje("Se ha reasignado la tarea " + bean.getObjeto().getNombre());
+            //Insertar
+            Actividad actividad = new Actividad();
+            actividad.setProyecto(new Proyecto(bean.getObjeto().getId()));
+            actividad.setPersona(bean.getConexion().getPersona());
+            actividad.setTarea(new Tarea(bean.getObjeto().getId()));
+            actividad.setTipo(Actividad.TIPO_REASIGNACION);
+            actividad.setDescripcion("De: " + tarea.getPersona().getNombreCompleto() + " a " 
+                    + bean.getObjeto().getPersona().getNombreCompleto());
+            bean.auditoriaGuardar(actividad);
+            if (actividad.getFechaHora() == null) {
+                actividad.setFechaHora(new Date());
+            }
+            getActividadRemoto().insertar(actividad);
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
 
     private void gestionar(TareaBean bean) {
         try {
             Tarea tarea = getTareaRemoto().consultar(bean.getObjeto().getId());
             bean.setEstadoAnterior(tarea.getEstado());
+            //Prevenir que un estado retroceda en gestión
+            if (!Validacion.validarEstadoTareaGestion(tarea.getEstado(),bean.getObjeto().getEstado())) {
+                bean.addMensaje("No puedes regresar la tarea a un estado anterior desde la opción gestionar");
+            }
             //ACTIVIDADES
             List<Actividad> listaActividades = getActividadRemoto().consultarTodas(
                     bean.getConexion().getEmpresa().getId(),
@@ -516,7 +614,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             Area objArea = bean.getConexion().getArea();
             Integer[] estadosProyectos = {Proyecto.ESTADO_EN_PROCESO};
             //Validar datos necesarios
-            if (!validarAreaPersona(objPersona, objArea)) {
+            if (!Validacion.validarAreaPersona(objPersona, objArea)) {
                 bean.addError("Su usuario no cuenta con un área o persona asociada");
                 return;
             }
@@ -738,7 +836,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
         HashMap<Integer, Persona> hashPersonas = new HashMap();
         try {
             listaPersonas = getPersonaRemoto().
-                consultarTodasPorArea(bean.getObjeto().getArea().getId());
+                consultarTodasPorArea(bean.getAreasSeleccionadas());
             for (Persona persona : listaPersonas) {
                 hashPersonas.put(persona.getId(), persona);
             }
@@ -747,20 +845,17 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
         } catch (Exception ex) {
         }
     }
-    
-    @Override
-    public List<Persona> consultarAsignadosPorAreaFiltro(Integer areaId) {
-        List<Persona> listaPersonas = new ArrayList();
-        HashMap<Integer, Persona> hashPersonas = new HashMap();
+
+    public boolean isDiaHabil(Date fecha) {
         try {
-            listaPersonas = getPersonaRemoto().
-                consultarTodasPorArea(areaId);
-            for (Persona persona : listaPersonas) {
-                hashPersonas.put(persona.getId(), persona);
+            if (getCalendarioRemoto().consultarDia(fecha)!=null)
+            {
+                return false;
             }
         } catch (Exception ex) {
+            Logger.getLogger(Validacion.class.getName()).log(Level.SEVERE, null, ex);
+            return false;
         }
-        return listaPersonas;
+        return false;
     }
-
 }

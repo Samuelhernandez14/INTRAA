@@ -358,19 +358,27 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
     }
 
     @Override
-    public List<Persona> consultarTodasPorArea(Integer areaId) throws Exception {
+    public List<Persona> consultarTodasPorArea(Integer[] areasId) throws Exception {
         List<Persona> listResult = new ArrayList();
         try {
             String strQuery = "FROM Personas p "
                     + "WHERE 1 = 1 ";
-            if (areaId != null) {
-                strQuery += "AND  p.areasId.id = :area_id ";
+            if (areasId != null) {
+                boolean primeravez = true;
+                if (areasId.length>0){
+                    for (int x=0;x<=(areasId.length-1);x++){
+                        if (primeravez){
+                            strQuery += "AND  (p.areasId.id = " + areasId[x] + " ";
+                            primeravez=false;
+                        } else {
+                            strQuery += "OR p.areasId.id = " + areasId[x] + " ";
+                        }
+                    }
+                    strQuery += ") ";
+                }
             }
             strQuery += "ORDER BY p.nombres ASC";
             Query query = getEntityManager().createQuery(strQuery);
-            if (areaId != null) {
-                query.setParameter("area_id", areaId);
-            }
             List<Personas> list = query
                     .getResultList();
             for (Personas per : list) {

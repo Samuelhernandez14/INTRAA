@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.negocio.administracion;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.DiaHabil;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -22,6 +23,7 @@ public interface CalendarioRemoto {
      * @throws java.lang.Exception 
      */
     public List<DiaHabil> consultarTodos(ParamConsulta paramConsulta) throws Exception;
+    public DiaHabil consultarDia(Date fecha) throws Exception;
     
     /**
      * Método para crear una nuevo registro

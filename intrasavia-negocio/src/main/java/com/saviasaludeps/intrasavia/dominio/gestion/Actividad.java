@@ -16,6 +16,8 @@ public class Actividad extends Auditoria {
     public static final int TIPO_COMENTARIO = 2;
     public static final int TIPO_ESTADO = 3;
     public static final int TIPO_REGISTRO = 4;
+    public static final int TIPO_INICIAL = 5;
+    public static final int TIPO_AVANCE = 6;
 
     private Integer id;
     private Integer idInsertar;
@@ -106,6 +108,8 @@ public class Actividad extends Auditoria {
                 return "Cambio de estado";
             case TIPO_REGISTRO:
                 return "Registro";
+            case TIPO_INICIAL:
+                return "Inicial";
             default:
                 return "N/A";
         }
