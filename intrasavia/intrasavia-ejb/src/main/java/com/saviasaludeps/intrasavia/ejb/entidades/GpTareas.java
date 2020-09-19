@@ -44,6 +44,7 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "GpTareas.findByNombre", query = "SELECT g FROM GpTareas g WHERE g.nombre = :nombre")
     , @NamedQuery(name = "GpTareas.findByDescripcion", query = "SELECT g FROM GpTareas g WHERE g.descripcion = :descripcion")
     , @NamedQuery(name = "GpTareas.findByRecurrencia", query = "SELECT g FROM GpTareas g WHERE g.recurrencia = :recurrencia")
+    , @NamedQuery(name = "GpTareas.findByRecurrenciaDuracionTarea", query = "SELECT g FROM GpTareas g WHERE g.recurrenciaDuracionTarea = :recurrenciaDuracionTarea")
     , @NamedQuery(name = "GpTareas.findByFechaInicio", query = "SELECT g FROM GpTareas g WHERE g.fechaInicio = :fechaInicio")
     , @NamedQuery(name = "GpTareas.findByFechaFin", query = "SELECT g FROM GpTareas g WHERE g.fechaFin = :fechaFin")
     , @NamedQuery(name = "GpTareas.findByFechaInicioReal", query = "SELECT g FROM GpTareas g WHERE g.fechaInicioReal = :fechaInicioReal")
@@ -88,6 +89,10 @@ public class GpTareas implements Serializable {
     @NotNull
     @Column(name = "recurrencia")
     private int recurrencia;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "recurrencia_duracion_tarea")
+    private int recurrenciaDuracionTarea;
     @Basic(optional = false)
     @NotNull
     @Column(name = "fecha_inicio")
@@ -168,12 +173,13 @@ public class GpTareas implements Serializable {
         this.id = id;
     }
 
-    public GpTareas(Integer id, int tipoElemento, int estado, String nombre, int recurrencia, Date fechaInicio, int maeEstado, int priorizacion, int avance, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public GpTareas(Integer id, int tipoElemento, int estado, String nombre, int recurrencia, int recurrenciaDuracionTarea, Date fechaInicio, int maeEstado, int priorizacion, int avance, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.tipoElemento = tipoElemento;
         this.estado = estado;
         this.nombre = nombre;
         this.recurrencia = recurrencia;
+        this.recurrenciaDuracionTarea = recurrenciaDuracionTarea;
         this.fechaInicio = fechaInicio;
         this.maeEstado = maeEstado;
         this.priorizacion = priorizacion;
@@ -237,6 +243,14 @@ public class GpTareas implements Serializable {
 
     public void setRecurrencia(int recurrencia) {
         this.recurrencia = recurrencia;
+    }
+
+    public int getRecurrenciaDuracionTarea() {
+        return recurrenciaDuracionTarea;
+    }
+
+    public void setRecurrenciaDuracionTarea(int recurrenciaDuracionTarea) {
+        this.recurrenciaDuracionTarea = recurrenciaDuracionTarea;
     }
 
     public Date getFechaInicio() {
