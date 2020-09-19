@@ -35,10 +35,12 @@
 }
 
 .alerta-tarea{
-    max-width: 18px;
-    position: absolute;
-    top: 3px;
+    max-width: 12px;
     left: 50%;
+    float: left;
+    margin-right: 1px;
+    position: absolute;
+    top: 65%;
     margin-left: -10px;
 }
 
