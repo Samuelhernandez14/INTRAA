@@ -161,6 +161,7 @@ public class TareaBean extends Url {
         super.setAccion(ACCION_CREAR);
         getTareaServicio().Accion(this);
         this.setTareaSwitch(true);
+        getObjeto().setRecurrencia(Tarea.RECURRENCIA_NO_RECURRENTE);
         RequestContext.getCurrentInstance().reset("frmCrear");
         RequestContext.getCurrentInstance().update("frmCrear");
         RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
@@ -313,6 +314,7 @@ public class TareaBean extends Url {
                 getTareaServicio().consultarAsignadosPorArea(this);
             } else {
                 listaPersonas = new ArrayList<Persona>();
+                addMensaje("Debes elegir al menos un área");
             }
 
         } catch (Exception ex)

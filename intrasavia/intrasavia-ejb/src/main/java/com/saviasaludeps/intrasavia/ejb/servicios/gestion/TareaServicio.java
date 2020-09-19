@@ -526,6 +526,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
             obj.setAgrupador(agrupador);
         }
         obj.setRecurrencia(per.getRecurrencia());
+        obj.setRecurrenciaDuracionTarea(per.getRecurrenciaDuracionTarea());
         obj.setNombre(per.getNombre());
         obj.setDescripcion(per.getDescripcion());
         obj.setEstado(per.getEstado());
@@ -593,6 +594,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
         }
         per.setPersonasIdCrea(new Personas(obj.getPersonaCrea().getId()));
         per.setRecurrencia(obj.getRecurrencia());
+        per.setRecurrenciaDuracionTarea(obj.getRecurrenciaDuracionTarea());
         per.setNombre(obj.getNombre());
         per.setDescripcion(obj.getDescripcion());
         per.setEstado(obj.getEstado());

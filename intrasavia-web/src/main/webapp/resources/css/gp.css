@@ -161,3 +161,25 @@ td {
 .flechader img {
     max-width: 49px;
 }
+
+.ui-selectcheckboxmenu-multiple-container.ui-inputfield {
+    padding: 0 22px 0 0;
+    border: 0;
+    max-height: 88px;
+    min-height: 88px;
+    overflow-y: scroll;
+    width:100%;
+}
+
+.multi-select {
+    width:96%;
+}
+
+.ui-inputswitch {
+    font-size:10px;
+}
+
+.ui-inputswitch .ui-inputswitch-on {
+    background: #0f446f;
+    color: white;
+}

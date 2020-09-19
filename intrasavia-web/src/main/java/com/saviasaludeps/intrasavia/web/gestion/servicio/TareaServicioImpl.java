@@ -272,26 +272,27 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
 
     private void guardar(TareaBean bean) {
         if (bean.getPersonasSeleccionadas()==null){
-            bean.addError("Ocurrio un error seleccionando las tareas");
+            bean.addError("Debe seleccionar al menos una persona asignada, presione el botón seleccionar en el apartado Asignado");
+            return;
         } 
         if (bean.getPersonasSeleccionadas().length==0){
-            bean.addError("Debe seleccionar al menos una persona");
+            bean.addError("Debe seleccionar al menos una persona asignada, presione el botón seleccionar en el apartado Asignado");
+            return;
         }
         if (bean.getConexion().getPersona()==null){
             bean.addError("Error valor nulo en persona");
+            return;
         }
-        if (isDiaHabil(bean.getObjeto().getFechaInicio())) {
+        if (!isDiaHabil(bean.getObjeto().getFechaInicio())) {
             bean.addError("Error la fecha inicio debe ser un día habil");
+            return;
         }
         try {
             for (int x=0;x<=(bean.getPersonasSeleccionadas().length-1);x++)
             {
                 bean.getObjeto().setId(null);
                 bean.getObjeto().setPersona(new Persona(bean.getPersonasSeleccionadas()[x]));
-                bean = validar(bean);
-                if (!bean.getErrores().isEmpty()) {
-                    return;
-                }
+                bean.getObjeto().setEstado(Tarea.ESTADO_PENDIENTE);
                 bean.auditoriaGuardar(bean.getObjeto());
                 bean.getObjeto().setPersonaCrea(bean.getConexion().getPersona());
                 bean.getObjeto().setId(getTareaRemoto().insertar(bean.getObjeto()));
@@ -334,10 +335,6 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
 
     private void modificar(TareaBean bean) {
         try {
-            bean = validar(bean);
-            if (!bean.getErrores().isEmpty()) {
-                return;
-            }
             bean.auditoriaModificar(bean.getObjeto());
             getTareaRemoto().actualizar(bean.getObjeto());
             //ACTUALIZAR AVANCE DEL PROYECTO
@@ -748,42 +745,6 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
         return guardado;
     }
 
-    private TareaBean validar(TareaBean bean) {
-        try {
-            //Concordancia entre Fecha Inicio y Fecha Actual 
-            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
-            Date fechaActual = sdf.parse(sdf.format(new Date()));
-//            if (!bean.getObjeto().getFechaInicio().after(fechaActual)) {
-//                bean.addError("La fecha inicio debe ser superior a la fecha actual");
-//                return bean;
-//            }
-            //Concordancia entre Fecha Inicio y Fecha Fin
-            if (bean.getObjeto().getFechaFin() != null) {
-                if (bean.getObjeto().getFechaInicio().after(bean.getObjeto().getFechaFin())) {
-                    bean.addError("La fecha fin no puede ser superior a la fecha inicio");
-                    return bean;
-                }
-            }
-
-            //Concordancia Fecha Inicio Real y Fecha Fin Real
-            if (bean.getObjeto().getFechaInicioReal() != null && bean.getObjeto().getFechaFinReal() != null) {
-                if (bean.getObjeto().getFechaInicioReal().after(bean.getObjeto().getFechaFinReal())) {
-                    bean.addError("La fecha fin real no puede ser superior a la fecha inicio real");
-                    return bean;
-                }
-            }
-            //Regla sin asignación solo se permite al dueño del proyecto
-            if (bean.getObjeto().getPersona() == null
-                    && !Objects.equals(bean.getObjeto().getProyecto().getPersona().getId(), bean.getConexion().getPersona().getId())) {
-                bean.addError("Solamente el responsable del proyecto puede crear tareas sin un asignado (Las tareas sin asignados son tareas compartidas para todo el equipo)");
-                return bean;
-            }
-        } catch (ParseException ex) {
-            bean.addError(ex.toString());
-        }
-        return bean;
-    }
-
     private void registrarCambioEstado(TareaBean bean) throws Exception {
         if (bean.getEstadoAnterior() == null) {
             Actividad actividad = new Actividad();
@@ -854,8 +815,8 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             }
         } catch (Exception ex) {
             Logger.getLogger(Validacion.class.getName()).log(Level.SEVERE, null, ex);
-            return false;
+            return true;
         }
-        return false;
+        return true;
     }
 }
