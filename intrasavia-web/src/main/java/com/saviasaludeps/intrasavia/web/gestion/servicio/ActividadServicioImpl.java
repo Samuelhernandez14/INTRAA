@@ -178,25 +178,40 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
             Integer[] estados = {Proyecto.ESTADO_EN_PROCESO, Proyecto.ESTADO_FINALIZADO};
             //--------------------------------------
             //CARGAR PROYECTOS
+            Integer[] estadosProyectos = {Proyecto.ESTADO_EN_PROCESO};
             HashMap<Integer, Proyecto> hashProyectos = new HashMap();
             List<Proyecto> listaProyectos;
             if (!bean.isAccionAdicional1()) {
                 if (objAreaCargo == null) {
-                    listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(),
-                            null, objPersona.getId(), null, estados);
+                    listaProyectos = getProyectoRemoto().consultarTodos(
+                            bean.getConexion().getEmpresa().getId(),
+                            objArea.getId(),
+                            null,
+                            objPersona.getId(), 
+                            estadosProyectos
+                    );
                 } else {
-                    listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), 
-                            objAreaCargo.getId(), objPersona.getId(), null, estados);
+                    listaProyectos = getProyectoRemoto().consultarTodos(
+                            bean.getConexion().getEmpresa().getId(),
+                            objArea.getId(), 
+                            objAreaCargo.getId(), 
+                            objPersona.getId(),
+                            estadosProyectos);
                 }
+            //CARGAR TODOS LOS PROYECTOS
             } else {
-                listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(),
-                        null, null, null, estados);
+                listaProyectos = getProyectoRemoto().consultarTodos(
+                        bean.getConexion().getEmpresa().getId(),
+                        null, 
+                        null, 
+                        null, 
+                        null
+                );
             }
             for (Proyecto proveedor : listaProyectos) {
                 hashProyectos.put(proveedor.getId(), proveedor);
             }
             bean.setListaProyectos(listaProyectos);
-            bean.setListaProyectosFiltro(listaProyectos);
             bean.setHashProyectos(hashProyectos);
             //CARGAR TAREAS
             ParamConsulta paramConsulta = new ParamConsulta();

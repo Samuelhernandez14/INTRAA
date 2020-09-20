@@ -626,7 +626,6 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             bean.setListaPersonas(new ArrayList<Persona>());
             Persona objPersona = bean.getConexion().getUsuario().getPersona();
             Area objArea = bean.getConexion().getArea();
-            Integer[] estadosProyectos = {Proyecto.ESTADO_EN_PROCESO};
             //Validar datos necesarios
             if (!Validacion.validarAreaPersona(objPersona, objArea)) {
                 bean.addError("Su usuario no cuenta con un área o persona asociada");
@@ -635,19 +634,35 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             Area objAreaCargo = bean.getConexion().getAreaCargo();
             //--------------------------------------
             //CARGAR PROYECTOS
+            Integer[] estadosProyectos = {Proyecto.ESTADO_EN_PROCESO};
             HashMap<Integer, Proyecto> hashProyectos = new HashMap();
             List<Proyecto> listaProyectos;
             if (!bean.isAccionAdicional1()) {
                 if (objAreaCargo == null) {
-                    listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(),
-                            null, objPersona.getId(), null, estadosProyectos);
+                    listaProyectos = getProyectoRemoto().consultarTodos(
+                            bean.getConexion().getEmpresa().getId(),
+                            objArea.getId(),
+                            null,
+                            objPersona.getId(), 
+                            estadosProyectos
+                    );
                 } else {
-                    listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(),
-                            objAreaCargo.getId(), objPersona.getId(), null, estadosProyectos);
+                    listaProyectos = getProyectoRemoto().consultarTodos(
+                            bean.getConexion().getEmpresa().getId(),
+                            objArea.getId(), 
+                            objAreaCargo.getId(), 
+                            objPersona.getId(),
+                            estadosProyectos);
                 }
+            //CARGAR TODOS LOS PROYECTOS
             } else {
-                listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(),
-                        null, null, null, null);
+                listaProyectos = getProyectoRemoto().consultarTodos(
+                        bean.getConexion().getEmpresa().getId(),
+                        null, 
+                        null, 
+                        null, 
+                        null
+                );
             }
             for (Proyecto proveedor : listaProyectos) {
                 hashProyectos.put(proveedor.getId(), proveedor);
