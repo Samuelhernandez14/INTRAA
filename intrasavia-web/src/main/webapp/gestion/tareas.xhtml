@@ -374,6 +374,7 @@
                                     </h:outputText>
                                 </p:column>
                             </p:dataTable>
+                            <p:remoteCommand name="remoteMensajes" action="#{tareaBean.afterLoad()}"  />
                         </p:panel>
 
                         <p:panelGrid  style="width:100%;margin:10px 0px">
@@ -391,9 +392,11 @@
                 </p:scrollPanel>
             </p:dialog>
 
-            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true" styleClass="modalTareas" dynamic="true">
-                <p:scrollPanel mode="native" style="height:500px">
-                    <h:form id="frmCrear">
+            <p:dialog header="Crear" widgetVar="dialogoCrear" 
+                      style="padding:0px;" appendTo="@(body)" resizable="false"
+                      modal="true" styleClass="modalTareas" dynamic="true">
+                <h:form id="frmCrear">
+                    <p:scrollPanel mode="native" style="height:500px">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                             <p:panelGrid id="panelProyecto" class="tblModal tblFixed" style="width:100%;margin:10px 0px;">
                                 <p:row>
@@ -563,16 +566,16 @@
                                 </p:row>
                                 <p:row>
                                     <p:column colspan="1" styleClass="ui-widget-header">
-                                        <p:outputLabel value="Duración de la tarea" />
+                                        <p:outputLabel rendered="#{!tareaBean.tareaSwitch}" value="Duración de la tarea (días)" />
                                     </p:column>
                                     <p:column colspan="1">
-                                        <p:inputText value="#{tareaBean.objeto.recurrenciaDuracionTarea}" />
+                                        <p:inputNumber rendered="#{!tareaBean.tareaSwitch}" minValue="1" maxValue="3650" decimalPlaces="0" value="#{tareaBean.objeto.recurrenciaDuracionTarea}" />
                                     </p:column>
                                 </p:row>
                             </p:panelGrid>
                         </p:panel>
 
-                        <p:panel id="pAdjuntos" header="Adjuntos" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                        <p:panel id="pAdjuntos" header="Adjuntos" style="margin-bottom:10px;" collapsed="true" toggleable="true">
                             <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{tareaBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros">
                                 <p:column headerText="Nombre">
                                     <h:outputText value="#{adjunto.nombre}"/>
@@ -604,22 +607,22 @@
                                           fileLimit="5" sizeLimit="5000000"
                                           allowTypes="/(\.|\/)(gif|jpe?g|png|pdf|doc|docx|xls|xlsx)$/" />
                         </p:panel>
+                    </p:scrollPanel>
+                    <p:panelGrid  style="width:100%;margin:10px 0px 6px 0px">
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column style="text-align: center">
+                                    <h:panelGroup style="display:block; text-align:center;">
+                                        <p:commandButton action="#{tareaBean.guardar()}" value="Guardar"/>
+                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
+                                    </h:panelGroup>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
 
-                        <p:panelGrid  style="width:100%;margin:10px 0px">
-                            <f:facet name="footer">
-                                <p:row>
-                                    <p:column style="text-align: center">
-                                        <h:panelGroup style="display:block; text-align:center;">
-                                            <p:commandButton action="#{tareaBean.guardar()}" value="Guardar"/>
-                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
-                                        </h:panelGroup>
-                                    </p:column>
-                                </p:row>
-                            </f:facet>
-                        </p:panelGrid>
+                </h:form>
 
-                    </h:form>
-                </p:scrollPanel>
             </p:dialog>
 
             <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
@@ -1378,13 +1381,13 @@
                                 </p:column>
                                 <p:column>
                                     <p:selectCheckboxMenu class="multi-select" id="areas" value="#{tareaBean.areasSeleccionadas}"  label="Areas" multiple="true"
-                                                       onchange="remotePersonas();" filter="true" filterMatchMode="startsWith" panelStyle="width:350px;" >
+                                                          onchange="remotePersonas();" filter="true" filterMatchMode="startsWith" panelStyle="width:350px;" >
                                         <p:ajax event="toggleSelect" listener="#{tareaBean.cargarPersonas()}" />
                                         <f:selectItems value="#{tareaBean.listaAreas}"
                                                        var="area" itemLabel="#{area.nombre}" itemValue="#{area.id}"/>
                                     </p:selectCheckboxMenu>
                                     <p:remoteCommand name="remotePersonas" update="personasFiltro"
-                                             actionListener="#{tareaBean.cargarPersonas()}"/>
+                                                     actionListener="#{tareaBean.cargarPersonas()}"/>
                                 </p:column>
                             </p:row>
                             <p:row>  
@@ -1393,7 +1396,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:selectCheckboxMenu class="multi-select" id="personasFiltro" value="#{tareaBean.personasSeleccionadas}"  label="Personas" multiple="true"
-                                                           filter="true" filterMatchMode="startsWith" panelStyle="width:350px" >
+                                                          filter="true" filterMatchMode="startsWith" panelStyle="width:350px" >
                                         <f:selectItems value="#{tareaBean.listaPersonas}"
                                                        var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona.id}"/>
                                     </p:selectCheckboxMenu>

@@ -515,12 +515,16 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
                             bean.getConexion().getEmpresa().getId(),
                             areaCargo.getId(),
                             null,
+                            null,
+                            null,
                             null)
                     );
                 }
                 listaPersonasAsignadas.addAll(getPersonaRemoto().consultarLista(
                             bean.getConexion().getEmpresa().getId(),
                             bean.getObjeto().getPersonaSistema().getArea().getId(),
+                            null,
+                            null,
                             null,
                             null)
                 );

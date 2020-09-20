@@ -236,26 +236,30 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
             //ADICIONAL 1 --> Todas las personas
             HashMap<Integer, Persona> hashPersonas = new HashMap();
             List<Persona> listaPersonas;
+            listaPersonas = new ArrayList();
             if (bean.isAccionAdicional1()) {
-                listaPersonas = getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
+                listaPersonas.addAll(getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId()));
             } else {
-                listaPersonas = new ArrayList();
-                listaPersonas.add(objPersona);
-                listaPersonas.addAll(
+                if (objAreaCargo!=null) {
+                    listaPersonas.addAll(
                         getPersonaRemoto().consultarLista(
-                                bean.getConexion().getEmpresa().getId(),
-                                ((objArea == null) ? 0 : objArea.getId()),
-                                null,
-                                null
+                        bean.getConexion().getEmpresa().getId(),
+                        objArea.getId(),
+                        objAreaCargo.getId(),
+                        null,
+                        null,
+                        null
                         )
-                );
-                if (objAreaCargo != null) {
+                    );
+                } else {
                     listaPersonas.addAll(
                             getPersonaRemoto().consultarLista(
-                                    bean.getConexion().getEmpresa().getId(),
-                                    objAreaCargo.getId(),
-                                    null,
-                                    null
+                            bean.getConexion().getEmpresa().getId(),
+                            objArea.getId(),
+                            null,
+                            null,
+                            null,
+                            null
                             )
                     );
                 }

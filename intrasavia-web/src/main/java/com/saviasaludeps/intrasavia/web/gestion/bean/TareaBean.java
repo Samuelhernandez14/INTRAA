@@ -73,8 +73,8 @@ public class TareaBean extends Url {
     public TareaBean() {
         this.objeto = new Tarea();
         Modulo mod = super.validarModulo(Modulo.ID_TAREAS);
-        if (mod == null) {
-            super.redireccionar("/intrasavia/home.faces");
+        if (mod == null || getConexion().getUsuario().getPersona()==null) {
+            super.redireccionar("/intrasavia/home.faces"); 
         } else {
             super.setModulo(mod);
             super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
@@ -121,6 +121,11 @@ public class TareaBean extends Url {
 
     @PostConstruct
     public void postConstruct() {
+        if (getConexion().getUsuario().getPersona()==null){
+            addError("El usuario no tiene una persona asignada");
+            generarMensajes();
+            return;
+         }
         getTareaServicio().cargaInial(this);
         Calendar cal = Calendar.getInstance();
         cal.setTime(new Date());
@@ -158,6 +163,10 @@ public class TareaBean extends Url {
     }
 
     public void crear() {
+        if (getConexion().getUsuario().getPersona()==null){
+            addError("El usuario no tiene una persona asignada");
+            return;
+         }
         super.setAccion(ACCION_CREAR);
         getTareaServicio().Accion(this);
         this.setTareaSwitch(true);
@@ -268,6 +277,7 @@ public class TareaBean extends Url {
                             break;
                         case Url.ACCION_MODIFICAR:
                             crearLog("Guardar Gestión", getObjeto().toString());
+                            RequestContext.getCurrentInstance().update("frmTareas");
                             break;
                     }
                     break;
@@ -314,11 +324,7 @@ public class TareaBean extends Url {
         try {
             if (areasSeleccionadas.length>0) {
                 getTareaServicio().consultarAsignadosPorArea(this);
-            } else {
-                listaPersonas = new ArrayList<Persona>();
-                addMensaje("Debes elegir al menos un área");
-            }
-
+            } 
         } catch (Exception ex)
         {
             addError("Error cargando los asignados: " + ex.toString());

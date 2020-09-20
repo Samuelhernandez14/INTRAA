@@ -52,7 +52,7 @@ public class Validacion {
             case Tarea.ESTADO_CANCELADO :
                 break;
             case Tarea.ESTADO_PENDIENTE :
-                    return false;
+                break;
             case Tarea.ESTADO_EN_PROCESO :
                 if (nuevoEstado==Tarea.ESTADO_PENDIENTE)
                     return false;

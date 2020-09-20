@@ -462,11 +462,6 @@ public class KanbanBean extends Url {
         }
     }
 
-    public List<Persona> autoCompletarPersona(String nombre) {
-        this.setListaPersonas(getKanbanServicio().consultarPersonasPorNombre(getConexion().getEmpresa().getId(), nombre));
-        return this.listaPersonas;
-    }
-
     /*----------------------
     --------ADJUNTOS--------
     ------------------------*/

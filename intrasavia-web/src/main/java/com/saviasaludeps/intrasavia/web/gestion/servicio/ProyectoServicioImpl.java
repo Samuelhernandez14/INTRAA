@@ -293,6 +293,8 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
                         bean.getConexion().getEmpresa().getId(),
                         ((objAreaCargo == null) ? 0 : objAreaCargo.getId()),
                         null,
+                        null,
+                        null,
                         null
                 );
                 listaPersonas.add(objPersona);
@@ -349,7 +351,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
     public List<Persona> consultarPersonasPorNombre(int empresaId, Integer areaId, String nombre) {
         List<Persona> listaPersonas;
         try {
-            listaPersonas = getPersonaRemoto().consultarLista(empresaId, areaId, null, nombre);
+            listaPersonas = getPersonaRemoto().consultarLista(empresaId, areaId, null, null, null, nombre);
         } catch (Exception ex) {
             listaPersonas = new ArrayList();
         }

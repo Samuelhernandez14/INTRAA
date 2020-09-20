@@ -185,3 +185,6 @@ td {
     background: #0f446f;
     color: white;
 }
+.ui-dialog.ui-widget-content .ui-dialog-content {
+    padding-bottom: 0px;
+}
