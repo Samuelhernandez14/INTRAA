@@ -172,7 +172,7 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
     @Override
     public void cargaInial(ActividadBean bean) {
         try {
-            Persona objPersona = bean.getConexion().getPersona();
+            Persona objPersona = bean.getConexion().getUsuario().getPersona();
             Area objArea = bean.getConexion().getArea();
             Area objAreaCargo = bean.getConexion().getAreaCargo();
             Integer[] estados = {Proyecto.ESTADO_EN_PROCESO, Proyecto.ESTADO_FINALIZADO};

@@ -184,9 +184,11 @@ public class TareaBean extends Url {
         if (getObjeto().getProyecto() != null) {
             getObjeto().setProyecto(getHashProyectos().get(getObjeto().getProyecto().getId()));
         }
-        RequestContext.getCurrentInstance().reset("frmEditar");
-        RequestContext.getCurrentInstance().update("frmEditar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
+        if (!super.isError()) { 
+            RequestContext.getCurrentInstance().reset("frmEditar");
+            RequestContext.getCurrentInstance().update("frmEditar");
+            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
+        }
         procesoFinal();
     }
     
@@ -482,7 +484,7 @@ public class TareaBean extends Url {
 //            actividad.setTipo(2);
 //        }
         actividad.setIdInsertar(idInsertar);
-        actividad.setPersona(getConexion().getPersona());
+        actividad.setPersona(getConexion().getUsuario().getPersona());
         auditoriaGuardar(actividad);
         listaActividades.add(actividad);
         RequestContext.getCurrentInstance().update("frmEditar:tablaActividades");

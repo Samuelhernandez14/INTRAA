@@ -507,6 +507,10 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                 }
             }
             obj.setPersona(persona);
+            if (per.getPersonasIdCrea()!=null) {
+                Persona personaCrea = new Persona(per.getPersonasIdCrea().getId(), per.getPersonasIdCrea().getNombreCompleto());
+                obj.setPersonaCrea(personaCrea);
+            }
         }
         if (per.getGpAgrupadoresId() != null) {
             Proyecto proyecto = null;

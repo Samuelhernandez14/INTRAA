@@ -216,7 +216,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                 return;
             }
             bean.auditoriaGuardar(bean.getObjeto());
-            bean.getObjeto().setPersonaCrea(bean.getConexion().getPersona());
+            bean.getObjeto().setPersonaCrea(bean.getConexion().getUsuario().getPersona());
             bean.getObjeto().setId(getTareaRemoto().insertar(bean.getObjeto()));
             registrarCambioEstado(bean);
             getProyectoRemoto().actualizarAvance(bean.getObjeto().getProyecto().getId());
@@ -426,7 +426,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
     @Override
     public void cargaInicial(KanbanBean bean) {
         try {
-            Persona objPersona = bean.getConexion().getPersona();
+            Persona objPersona = bean.getConexion().getUsuario().getPersona();
             Area objArea = bean.getConexion().getArea();
             Area objAreaCargo = bean.getConexion().getAreaCargo();
             Integer[] estados = {Proyecto.ESTADO_EN_PROCESO, Proyecto.ESTADO_FINALIZADO};

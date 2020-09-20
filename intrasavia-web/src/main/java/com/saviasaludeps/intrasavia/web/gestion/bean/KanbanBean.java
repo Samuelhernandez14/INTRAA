@@ -18,6 +18,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -26,6 +27,7 @@ import javax.el.MethodExpression;
 import javax.faces.application.Application;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
+import javax.faces.component.UIOutput;
 import javax.faces.component.html.HtmlOutputText;
 import javax.faces.context.ExternalContext;
 import javax.faces.context.FacesContext;
@@ -33,6 +35,7 @@ import javax.faces.event.MethodExpressionActionListener;
 import org.apache.commons.lang3.time.DateUtils;
 import org.primefaces.component.commandbutton.CommandButton;
 import org.primefaces.component.dashboard.Dashboard;
+import org.primefaces.component.graphicimage.GraphicImage;
 import org.primefaces.component.panel.Panel;
 import org.primefaces.context.RequestContext;
 import org.primefaces.event.CloseEvent;
@@ -74,6 +77,7 @@ public class KanbanBean extends Url {
     private Proyecto proyectoFiltro;
     private Agrupador agrupadorFiltro;
     private Integer estadoAnterior;
+    private Date fechaActual;
 
     public KanbanBean() {
         this.objeto = new Tarea();
@@ -94,6 +98,13 @@ public class KanbanBean extends Url {
     @PostConstruct
     public void postConstruct() {
         getKanbanServicio().cargaInicial(this);
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(new Date());
+        cal.set(Calendar.HOUR_OF_DAY, 0);
+        cal.set(Calendar.MINUTE, 0);
+        cal.set(Calendar.SECOND, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+        this.fechaActual= cal.getTime();
         listar();
     }
 
@@ -217,9 +228,30 @@ public class KanbanBean extends Url {
                     continue;
                 }
                 Panel panel = (Panel) application.createComponent(fc, "org.primefaces.component.Panel", "org.primefaces.component.PanelRenderer");
+                GraphicImage iconoAlerta = (GraphicImage) application.createComponent(fc, "org.primefaces.component.GraphicImage", "org.primefaces.component.GraphicImageRenderer");
+                //Iconos vencimiento kanban
+                if (tarea.getFechaFin()!=null && (tarea.getEstado()==Tarea.ESTADO_EN_PROCESO || tarea.getEstado()==Tarea.ESTADO_PENDIENTE)){
+                    if (tarea.getFechaFin().before(this.fechaActual)) {
+                        iconoAlerta.setValue("/resources/images/gp-vencida.png");
+                    } 
+                    if (tarea.getFechaFin().after(this.fechaActual)) {
+                        iconoAlerta.setValue("/resources/images/gp-ok.png");
+                    } 
+                    if (tarea.getFechaFin().compareTo(this.fechaActual)==0) {
+                        iconoAlerta.setValue("/resources/images/gp-today.png");
+                    } 
+                } else {
+                     iconoAlerta.setValue("/resources/images/gp-nothing.png");
+                }
+                iconoAlerta.setStyleClass("kanban_icono_estado");
                 panel.setId("id" + tarea.getId().toString());
                 int longitudTitulo = (tarea.getNombre().length() < MAX_CHAR_TITULO) ? tarea.getNombre().length() : MAX_CHAR_TITULO;
-                panel.setHeader(tarea.getNombre().substring(0, longitudTitulo));
+                UIOutput tituloAlerta = (UIOutput) application.createComponent(UIOutput.COMPONENT_TYPE);
+                tituloAlerta.setValue(tarea.getNombre().substring(0, longitudTitulo));
+                //panel.setHeader(tarea.getNombre().substring(0, longitudTitulo));
+                iconoAlerta.getChildren().add(tituloAlerta);
+                panel.getFacets().put("header", iconoAlerta);
+                
                 panel.setToggleable(true);
                 panel.setStyleClass("kanban_tarea");
                 //Cambiar clase si tiene fecha fin y ya expiró
@@ -543,7 +575,7 @@ public class KanbanBean extends Url {
             }
         }
         actividad.setIdInsertar(idInsertar);
-        actividad.setPersona(getConexion().getPersona());
+        actividad.setPersona(getConexion().getUsuario().getPersona());
         auditoriaGuardar(actividad);
         listaActividades.add(actividad);
         RequestContext.getCurrentInstance().update("frmGestionar:tablaActividades");
@@ -736,4 +768,12 @@ public class KanbanBean extends Url {
         this.estadoAnterior = estadoAnterior;
     }
 
+    public Date getFechaActual() {
+        return fechaActual;
+    }
+
+    public void setFechaActual(Date fechaActual) {
+        this.fechaActual = fechaActual;
+    }
+    
 }

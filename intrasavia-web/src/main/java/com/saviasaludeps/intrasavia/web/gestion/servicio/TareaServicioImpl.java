@@ -139,6 +139,10 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
 
     private void listar(TareaBean bean) {
         try {
+            if (bean.getConexion().getUsuario().getPersona() == null){
+                bean.addError("No tienes una persona asociada al usuario");
+                return;
+            }
             Integer[] estados = {Proyecto.ESTADO_EN_PROCESO, Proyecto.ESTADO_FINALIZADO};
             if (!bean.isAccionAdicional1()) {
                 bean.getParamConsulta().setParametroConsulta4(estados);
@@ -202,8 +206,17 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
     private void editar(TareaBean bean) {
         try {
             Tarea tarea = getTareaRemoto().consultar(bean.getObjeto().getId());
-            if (tarea.getPersona() != bean.getConexion().getPersona() && tarea.getPersonaCrea()!= bean.getConexion().getPersona()){
-                bean.addMensaje("No tienes esta tarea asignada");
+            if (tarea.getPersona()==null){
+                bean.addError("Error: la tarea no tiene una persona asignada");
+                return;
+            }
+            if (tarea.getPersonaCrea()==null){
+                bean.addError("Error: no se encuentra quien es la persona creadora de esta tarea.");
+                return;
+            }
+            if (tarea.getPersona().getId() != bean.getConexion().getUsuario().getPersona().getId() &&
+                    tarea.getPersonaCrea().getId() != bean.getConexion().getUsuario().getPersona().getId()){
+                bean.addError("No tienes esta tarea asignada");
                 return;
             }
             bean.setEstadoAnterior(tarea.getEstado());
@@ -279,7 +292,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             bean.addError("Debe seleccionar al menos una persona asignada, presione el botón seleccionar en el apartado Asignado");
             return;
         }
-        if (bean.getConexion().getPersona()==null){
+        if (bean.getConexion().getUsuario().getPersona()==null){
             bean.addError("Error valor nulo en persona");
             return;
         }
@@ -294,14 +307,14 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                 bean.getObjeto().setPersona(new Persona(bean.getPersonasSeleccionadas()[x]));
                 bean.getObjeto().setEstado(Tarea.ESTADO_PENDIENTE);
                 bean.auditoriaGuardar(bean.getObjeto());
-                bean.getObjeto().setPersonaCrea(bean.getConexion().getPersona());
+                bean.getObjeto().setPersonaCrea(bean.getConexion().getUsuario().getPersona());
                 bean.getObjeto().setId(getTareaRemoto().insertar(bean.getObjeto()));
                 registrarCambioEstado(bean);
                 getProyectoRemoto().actualizarAvance(bean.getObjeto().getProyecto().getId());
                 //Insertar
                 Actividad actividad = new Actividad();
                 actividad.setProyecto(new Proyecto(bean.getObjeto().getId()));
-                actividad.setPersona(new Persona(bean.getConexion().getPersona().getId()));
+                actividad.setPersona(new Persona(bean.getConexion().getUsuario().getPersona().getId()));
                 actividad.setTarea(new Tarea(bean.getObjeto().getId()));
                 actividad.setTipo(Actividad.TIPO_INICIAL);
                 actividad.setDescripcion("Fecha de creación: " + new Date());
@@ -429,7 +442,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             //Insertar
             Actividad actividad = new Actividad();
             actividad.setProyecto(new Proyecto(bean.getObjeto().getId()));
-            actividad.setPersona(bean.getConexion().getPersona());
+            actividad.setPersona(bean.getConexion().getUsuario().getPersona());
             actividad.setTarea(new Tarea(bean.getObjeto().getId()));
             actividad.setTipo(Actividad.TIPO_REASIGNACION);
             actividad.setDescripcion("De: " + tarea.getPersona().getNombreCompleto() + " a " 
@@ -606,6 +619,10 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
     @Override
     public void cargaInial(TareaBean bean) {
         try {
+            if (bean.getConexion().getUsuario().getPersona()==null){
+                bean.addError("Su usuario no cuenta con una persona asignada");
+                return;
+            }
             bean.setListaPersonas(new ArrayList<Persona>());
             Persona objPersona = bean.getConexion().getUsuario().getPersona();
             Area objArea = bean.getConexion().getArea();
@@ -750,7 +767,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             Actividad actividad = new Actividad();
             actividad.setFechaHora(new Date());
             actividad.setTarea(new Tarea(bean.getObjeto().getId()));
-            actividad.setPersona(new Persona(bean.getConexion().getPersona().getId()));
+            actividad.setPersona(new Persona(bean.getConexion().getUsuario().getPersona().getId()));
             actividad.setTipo(Actividad.TIPO_REGISTRO);
             actividad.setDescripcion("Primer estado: " + bean.getObjeto().getEstadoStr());
             bean.auditoriaGuardar(actividad);
@@ -759,7 +776,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             Actividad actividad = new Actividad();
             actividad.setFechaHora(new Date());
             actividad.setTarea(new Tarea(bean.getObjeto().getId()));
-            actividad.setPersona(new Persona(bean.getConexion().getPersona().getId()));
+            actividad.setPersona(new Persona(bean.getConexion().getUsuario().getPersona().getId()));
             actividad.setTipo(Actividad.TIPO_ESTADO);
             actividad.setDescripcion("Nuevo estado: " + bean.getObjeto().getEstadoStr());
             bean.auditoriaGuardar(actividad);

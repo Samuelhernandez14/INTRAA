@@ -164,7 +164,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
                 return;
             } else {
                 bean.auditoriaGuardar(bean.getObjeto());
-                bean.getObjeto().setPersonaCrea(bean.getConexion().getPersona());
+                bean.getObjeto().setPersonaCrea(bean.getConexion().getUsuario().getPersona());
                 bean.getObjeto().setId(getProyectoRemoto().insertar(bean.getObjeto()));
                 if (bean.getObjeto().getListaAgrupadores() != null) {
                     for (Agrupador agrupador : bean.getObjeto().getListaAgrupadores()) {
@@ -277,7 +277,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
     public void cargaInial(ProyectoBean bean) {
         try {
 //            Usuario objUsuario = bean.getConexion().getUsuario();
-            Persona objPersona = bean.getConexion().getPersona();
+            Persona objPersona = bean.getConexion().getUsuario().getPersona();
             Area objArea = bean.getConexion().getArea();
             Area objAreaCargo = bean.getConexion().getAreaCargo();
             //--------------------------------------
