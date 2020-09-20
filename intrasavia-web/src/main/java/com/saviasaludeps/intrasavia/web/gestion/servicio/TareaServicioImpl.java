@@ -461,10 +461,6 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
         try {
             Tarea tarea = getTareaRemoto().consultar(bean.getObjeto().getId());
             bean.setEstadoAnterior(tarea.getEstado());
-            //Prevenir que un estado retroceda en gestión
-            if (!Validacion.validarEstadoTareaGestion(tarea.getEstado(),bean.getObjeto().getEstado())) {
-                bean.addMensaje("No puedes regresar la tarea a un estado anterior desde la opción gestionar");
-            }
             //ACTIVIDADES
             List<Actividad> listaActividades = getActividadRemoto().consultarTodas(
                     bean.getConexion().getEmpresa().getId(),
@@ -492,12 +488,16 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
 
     private void modificarGestion(TareaBean bean) {
         try {
+            Tarea tarea = getTareaRemoto().consultar(bean.getObjeto().getId());
+            //Prevenir que un estado retroceda en gestión
+            if (!Validacion.validarEstadoTareaGestion(tarea.getEstado(),bean.getObjeto().getEstado())) {
+                bean.addMensaje("No puedes regresar la tarea a un estado anterior desde la opción gestionar");
+            }
             SimpleDateFormat sdf = new SimpleDateFormat("YYYY-MM-dd HH:mm:ss");
             bean.auditoriaModificar(bean.getObjeto());
             getTareaRemoto().actualizar(bean.getObjeto());
             bean.addMensaje("Se actualizó un registro de manera exitosa");
             //ACTUALIZAR AVANCE DEL PROYECTO
-            Tarea tarea = getTareaRemoto().consultar(bean.getObjeto().getId());
             getProyectoRemoto().actualizarAvance(bean.getObjeto().getProyecto().getId());
             //ACTIVIDADES
             List<Actividad> actividadesOriginales = bean.getObjeto().getListaActividades();
