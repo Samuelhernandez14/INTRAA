@@ -81,7 +81,7 @@
 
 .kanban_tarea .ui-panel-titlebar .ui-panel-title {
     display: inline-block;
-    max-width: 78%;
+    max-width: 82%;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -90,6 +90,12 @@
     font-size: 0.9em;
     letter-spacing: -0.2px;
 }
+
+.kanban_tarea .ui-panel-titlebar a {
+    position: absolute;
+    right: 7px;
+}
+
 .kanban_tarea .ui-panel-titlebar .ui-panel-titlebar-icon {
     margin-top:0px;
 }
@@ -100,7 +106,7 @@
 }
 
 .kanban_fecha_vencimiento {
-    font-size: 0.6rem;
+    font-size: 0.5rem;
     padding-left: 0px;
     font-style: italic;
 }
@@ -150,12 +156,25 @@
     text-align: center;
 }
 
+.ui-panel .ui-panel-content {
+    padding: .3em 0.5em;
+}
+
 @media only screen and (max-width:1400px) {
     .ui-dashboard-column {
         width: 19.4%;
     }
     .col-titulo {
         width: 18.7%;
+    }
+    .kanban_fecha_vencimiento {
+    font-size: 0.6rem;
+    }
+}
+
+@media only screen and (min-width:1333px) {
+    .kanban_fecha_vencimiento {
+        font-size: 0.6rem;
     }
 }
 
@@ -166,6 +185,7 @@
     .col-titulo {
         width: 18.45%;
     }
+
 }
 
 @media only screen and (max-width:1000px) {

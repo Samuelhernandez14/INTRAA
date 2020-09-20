@@ -324,7 +324,7 @@ public class KanbanBean extends Url {
                 //Fecha de vencimiento
                 HtmlOutputText fechaVencimiento = new HtmlOutputText();
                 if (tarea.getFechaFin() != null) {
-                    fechaVencimiento.setValue("Vence: " + tarea.getFechaFin());
+                    fechaVencimiento.setValue("Vence:" + tarea.getFechaFin());
                 } else {
                     fechaVencimiento.setValue("Vence sin definir");
                 }
