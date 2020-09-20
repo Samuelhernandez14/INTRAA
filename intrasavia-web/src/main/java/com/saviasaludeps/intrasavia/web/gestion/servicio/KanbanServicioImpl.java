@@ -557,7 +557,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             }
             //Regla sin asignación solo se permite al dueño del proyecto
             if (bean.getObjeto().getPersona() == null
-                    && bean.getObjeto().getProyecto().getPersona().getId() != bean.getConexion().getPersona().getId()) {
+                    && bean.getObjeto().getProyecto().getPersona().getId() != bean.getConexion().getUsuario().getPersona().getId()) {
                 bean.addError("Solamente el responsable del proyecto puede crear tareas sin un asignado (Las tareas sin asignados son tareas compartidas para todo el área)");
                 return bean;
             }

@@ -124,7 +124,7 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
     private void guardar(ActividadBean bean) {
         try {
             bean.auditoriaGuardar(bean.getObjeto());
-            bean.getObjeto().setPersona(bean.getConexion().getPersona());
+            bean.getObjeto().setPersona(bean.getConexion().getUsuario().getPersona());
             getActividadRemoto().insertar(bean.getObjeto());
             bean.addMensaje("Se creo un registro de manera exitosa");
         } catch (Exception e) {

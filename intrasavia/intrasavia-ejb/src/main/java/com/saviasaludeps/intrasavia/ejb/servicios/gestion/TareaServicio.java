@@ -165,6 +165,20 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                 }
                 strQuery += ") ";
             }
+            //ESTADOS DEL PROYECTO ASOCIADO A LA TAREA
+            if (paramConsulta.getParametroConsulta4() != null) {
+                Integer[] estados = (Integer[]) paramConsulta.getParametroConsulta4();
+                boolean primero = true;
+                for (int i = 0; i <= (estados.length-1); i++) {
+                    if (primero) {
+                        strQuery += "AND (t.gpAgrupadoresId.gpProyectosId.estado = " + estados[i] + " ";
+                        primero=false;
+                    } else {
+                        strQuery += "OR t.gpAgrupadoresId.gpProyectosId.estado = " + estados[i] + " ";
+                    }
+                }
+                strQuery += ") ";
+            }
             //RELACIONES (TAREAS, PROYECTOS, AREAS, LIDERES, ASIGNADOS, PERSONA CREA)
             if (paramConsulta.getParametroConsulta2() != null) {
                 if (paramConsulta.getParametroConsulta3() != null) {
@@ -181,20 +195,6 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                             + "OR t.gpAgrupadoresId.gpProyectosId.personasIdCrea.id = :persona_proyecto_id "
                             + "OR t.gpAgrupadoresId.gpProyectosId.personasId.id = :persona_proyecto_id) ";
                 }
-            }
-            //ESTADOS DEL PROYECTO ASOCIADO A LA TAREA
-            if (paramConsulta.getParametroConsulta4() != null) {
-                Integer[] estados = (Integer[]) paramConsulta.getParametroConsulta4();
-                boolean primero = true;
-                for (int i = 0; i <= (estados.length-1); i++) {
-                    if (primero) {
-                        strQuery += "AND (t.gpAgrupadoresId.gpProyectosId.estado = " + estados[i] + " ";
-                        primero=false;
-                    } else {
-                        strQuery += "OR t.gpAgrupadoresId.gpProyectosId.estado = " + estados[i] + " ";
-                    }
-                }
-                strQuery += ") ";
             }
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
