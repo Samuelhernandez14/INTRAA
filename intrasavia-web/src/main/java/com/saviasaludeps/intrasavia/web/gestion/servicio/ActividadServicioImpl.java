@@ -93,7 +93,7 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
 
     private void listar(ActividadBean bean) {
         try {
-            bean.getParamConsulta().setParametroConsulta3(Actividad.TIPO_TIEMPOS);
+            //bean.getParamConsulta().setParametroConsulta3(Actividad.TIPO_TIEMPOS);
             bean.getParamConsulta().setCantidadRegistros(getActividadRemoto().consultarCantidadLista(bean.getParamConsulta()));
             bean.setRegistros(getActividadRemoto().consultarLista(bean.getParamConsulta()));
         } catch (Exception e) {
