@@ -490,7 +490,7 @@ public class CargaMasivaHilo extends Thread {
 
         //guardamos el registro completo en el objeto
         obj.setRegistroArchivo(texto);
-        campos = texto.split(",");
+        campos = texto.split(",",50);
         //consecutivo
         i++;
         //existe_bdua
