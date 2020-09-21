@@ -24,6 +24,7 @@ import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmGlosaRes
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmRadicadoRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionDetalleRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionEncabezadoRemoto;
+import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionPaqueteRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionRemoto;
 import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.SincronizacionNotificacionFactura;
 import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.servicio.NotificacionFacturaServicio;
@@ -90,6 +91,10 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
     private CmSincronizacionRemoto getCmSincronizacionRemoto() throws Exception {
         return (CmSincronizacionRemoto) RemotoEJB.getEJBRemoto("CmSincronizacionServicio", CmSincronizacionRemoto.class.getName());
     }
+    
+    private CmSincronizacionPaqueteRemoto getCmSincronizacionPaqueteRemoto() throws Exception {
+        return (CmSincronizacionPaqueteRemoto) RemotoEJB.getEJBRemoto("CmSincronizacionPaqueteServicio", CmSincronizacionPaqueteRemoto.class.getName());
+    }
 
     @Override
     public void Accion(CmEnviosGlosaBean bean) {
@@ -108,7 +113,14 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
                     reintentar(bean);
                     break;
                 case Url.ACCION_ADICIONAL_2:
-                    verReintentos(bean);
+                    switch (bean.getDoAccion()) {
+                        case CmEnviosGlosaBean.ACCION_BUSCAR_REINTENTOS:
+                            verReintentos(bean);
+                            break;
+                        case CmEnviosGlosaBean.ACCION_BUSCAR_PAQUETES_REINTENTO:
+                            verPaquetesJson(bean);
+                            break;
+                    }
                     break;
 
             }
@@ -339,6 +351,15 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
             getCmConciliacionRemoto().actualizar(obj);
         } catch (Exception ex) {
             Logger.getLogger(CmEnviosGlosasServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+    
+    private void verPaquetesJson(CmEnviosGlosaBean bean) {
+        try {
+            bean.setListaSincronizacionPaquete(getCmSincronizacionPaqueteRemoto().consultarPorSincronizacion(bean.getParamConsultaUtilitario()));
+            bean.getParamConsultaUtilitario().setParametroConsulta1(null);
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
         }
     }
 }
