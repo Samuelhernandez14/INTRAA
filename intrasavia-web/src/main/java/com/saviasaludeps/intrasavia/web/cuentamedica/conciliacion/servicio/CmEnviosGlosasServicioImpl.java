@@ -201,7 +201,12 @@ public class CmEnviosGlosasServicioImpl extends AccionesBO implements CmEnviosGl
             CmSincronizacionEncabezado cmSincronizacionEncabezado = null;
             CmSincronizacionDetalle cmSincronizacionDetalle = null;
             List<CmSincronizacionDetalle> listSincronizacionDetalle = new ArrayList<>();
-           
+            if( TIPO_CONCILIACION_MASIVA == tipoOperacion ){
+               cmRadicado.setCmConciliacion(new CmConciliacion(valorOperacion));
+            }   
+            if( TIPO_CONCILIACION_INDIVIDUAL == tipoOperacion || TIPO_RESPUESTA_GLOSA == tipoOperacion ){
+               cmRadicado.setCmGlosaRespuesta(new CmGlosaRespuesta(valorOperacion));
+            }
             cmRadicado.setEstado_radicado(false);
             cmRadicado.setRadicado(0); //@Alert Verificar como generar el consecutivo que se guarda.
             setVariablesAuditoria(cmRadicado);
