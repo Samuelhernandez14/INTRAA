@@ -121,11 +121,6 @@ public class TareaBean extends Url {
 
     @PostConstruct
     public void postConstruct() {
-        if (getConexion().getUsuario().getPersona()==null){
-            addError("El usuario no tiene una persona asignada");
-            generarMensajes();
-            return;
-         }
         getTareaServicio().cargaInial(this);
         Calendar cal = Calendar.getInstance();
         cal.setTime(new Date());
@@ -163,10 +158,6 @@ public class TareaBean extends Url {
     }
 
     public void crear() {
-        if (getConexion().getUsuario().getPersona()==null){
-            addError("El usuario no tiene una persona asignada");
-            return;
-         }
         super.setAccion(ACCION_CREAR);
         getTareaServicio().Accion(this);
         this.setTareaSwitch(true);

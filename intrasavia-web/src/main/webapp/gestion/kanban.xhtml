@@ -308,11 +308,11 @@
                 </p:scrollPanel>
             </p:dialog>
 
-            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
-                <p:scrollPanel mode="native" style="height:500px">
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true"   width="90%" styleClass="modalTareas" dynamic="true">
                     <h:form id="frmCrear">
+                        <p:scrollPanel mode="native" style="height:500px">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:panelGrid id="panelProyecto" style="width:100%;margin:10px 0px;">
+                            <p:panelGrid id="panelProyecto" class="tblModal tblFixed" style="width:100%;margin:10px 0px;">
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Nombre" for="proyecto"/>
@@ -321,7 +321,7 @@
                                         <p:selectOneMenu id="proyecto" label="Proyecto" value="#{kanbanBean.objeto.proyecto}" converter="proyectoConverterKanban" effect="fold" editable="fase" required="true">  
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                             <f:selectItems value="#{kanbanBean.listaProyectos}" var="proyecto" itemValue="#{proyecto}" itemLabel="#{proyecto.nombre}" itemDescription="#{proyecto.descripcion}"/>
-                                            <p:ajax listener="#{kanbanBean.cargarAgrupadoresCrear}" 
+                                            <p:ajax listener="#{kanbanBean.cargarAgrupaciones}" 
                                                     update="proyectoAvance,proyectoAreaNombre,proyectoPersonaNombre,proyectoDescripcion,proyectoFechaInicio,proyectoFechaFin,agrupadorCreacion" />
                                         </p:selectOneMenu>
                                     </p:column>                                    
@@ -363,6 +363,7 @@
                                             <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                         </p:outputLabel>
                                     </p:column>
+
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Fecha Fin" />
                                     </p:column>
@@ -376,8 +377,10 @@
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Carpeta"/>
                                     </p:column>
-                                    <p:column colspan="3">
-                                        <p:selectOneMenu id="agrupadorCreacion" label="Carpeta" value="#{kanbanBean.objeto.agrupador}" converter="agrupadorConverterKanban"  effect="fold" editable="fase" required="true" rendered="true" requiredMessage="Carpeta : Este campo es obligatorio." >  
+                                    <p:column class="w50">
+                                        <p:selectOneMenu id="agrupadorCreacion" label="Agrupador" value="#{kanbanBean.objeto.agrupador}" 
+                                                         converter="agrupadorConverterKanban"  effect="fold" editable="fase" required="true" rendered="true"
+                                                         requiredMessage="Carpeta : Este campo es obligatorio." >  
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                             <f:selectItems value="#{kanbanBean.listaAgrupadores}" var="agrupador" itemValue="#{agrupador}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
                                         </p:selectOneMenu>
@@ -385,72 +388,110 @@
                                 </p:row>                                
                             </p:panelGrid>
                         </p:panel>
-                        <p:panel id="pTarea" header="Tarea" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:panelGrid id="panelTarea" style="width:100%;margin:10px 0px;">
+                       <p:panel id="pTarea" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                            <f:facet name="header">
+                                <p:inputSwitch value="#{kanbanBean.tareaSwitch}" onLabel="Tarea" offLabel="Programado">
+                                    <p:ajax listener="#{kanbanBean.switchTarea()}" />
+                                </p:inputSwitch>
+                            </f:facet>
+
+                            <p:panelGrid id="panelTarea" class="tblTareasModal" style="width:100%;margin:10px 0px;">
                                 <p:row>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Nombre" for="nombre" />
-                                    </p:column>
-                                    <p:column>
-                                        <p:inputText id="nombre" label="Nombre" value="#{kanbanBean.objeto.nombre}" size="64" maxlength="64" required="true">
-                                        </p:inputText>
-                                    </p:column>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Asignado" for="asignado"/>
-                                    </p:column>
-                                    <p:column>
-                                        <p:selectOneMenu id="asignado" label="Asignado" value="#{kanbanBean.objeto.persona}" converter="personaConverterKanban" effect="fold" editable="fase">  
-                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                            <f:selectItems value="#{kanbanBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
-                                        </p:selectOneMenu>
-                                    </p:column>                            
-                                </p:row>
-                                <p:row>                            
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Descripcion" for="descripcion"/>
+                                    <p:column styleClass="ui-widget-header" rendered="#{!kanbanBean.tareaSwitch}">
+                                        <p:outputLabel value="Programación"/>
                                     </p:column>
                                     <p:column colspan="3">
-                                        <p:inputTextarea id="descripcion" label="Descripción" value="#{kanbanBean.objeto.descripcion}" cols="100" maxlength="2048"/>
-                                    </p:column>
-                                </p:row>
-                                <p:row>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Estado" for="estado"/>
-                                    </p:column>
-                                    <p:column>
-                                        <p:selectOneRadio id="estado" label="Estado" value="#{kanbanBean.objeto.estado}" required="true">
-                                            <f:selectItem itemLabel="Por Iniciar" itemValue="0" />
+                                        <p:selectOneRadio label="Programación" class="radio-button-tareas" 
+                                                          value="#{kanbanBean.objeto.recurrencia}"
+                                                          rendered="#{!kanbanBean.tareaSwitch}">
+                                            <f:selectItem itemLabel="Única" itemValue="1"/>
+                                            <f:selectItem itemLabel="Diaria" itemValue="2" />
+                                            <f:selectItem itemLabel="Semanal" itemValue="3" />
+                                            <f:selectItem itemLabel="Quincenal" itemValue="4" />
+                                            <f:selectItem itemLabel="Mensual" itemValue="5" />
+                                            <f:selectItem itemLabel="Bimensual" itemValue="6" />
+                                            <f:selectItem itemLabel="Trimestral" itemValue="7" />
+                                            <f:selectItem itemLabel="Semestral" itemValue="8" />
+                                            <f:selectItem itemLabel="Anual" itemValue="9" />
+                                            <p:ajax update="fechaFin,lblFechaHasta" />
                                         </p:selectOneRadio>
                                     </p:column>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Avance" for="avance"/>
+                                </p:row>
+                                <p:row>
+                                    <p:column colspan="1" styleClass="ui-widget-header">
+                                        <p:outputLabel value="Nombre" for="nombre" />
                                     </p:column>
-                                    <p:column>
-                                        <p:inputNumber id="avance" label="Avance" value="#{kanbanBean.objeto.avance}" minValue="0" maxValue="100" decimalPlaces="0" symbol="%" symbolPosition="s" emptyValue="sign" required="true">  
-                                        </p:inputNumber>
+                                    <p:column colspan="4">
+                                        <p:inputText id="nombre" label="Nombre" value="#{kanbanBean.objeto.nombre}" size="64" maxlength="64"
+                                                     required="true" style="width:98%;padding-right:3px;">
+                                        </p:inputText>
+                                    </p:column>
+                                </p:row>
+                                <p:row> 
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Asignado(s)" />
+                                    </p:column>
+                                    <p:column colspan="3" id="colAsignado">
+                                        <p:commandButton style="margin-right:4px;"  title="Registrar asignado" 
+                                                         actionListener="#{kanbanBean.editarAsignado()}" value="Seleccionar" icon="ui-icon-clock" immediate="true"/>
+                                        <p:outputLabel value="#{kanbanBean.personasSeleccionadasLength} personas asignadas"
+                                                       rendered="#{kanbanBean.personasSeleccionadasLength gt 1}" />
+                                        <p:outputLabel value="#{kanbanBean.personasSeleccionadasLength} persona asignada"
+                                                       rendered="#{kanbanBean.personasSeleccionadasLength eq 1}" />
+                                        <p:outputLabel value="Indique la persona responsable de la tarea"
+                                                       rendered="#{kanbanBean.personasSeleccionadasLength eq 0}" />
+                                    </p:column>
+                                </p:row>
+                                <p:row>                            
+                                    <p:column colspan="1" styleClass="ui-widget-header">
+                                        <p:outputLabel value="Descripcion" for="descripcion"/>
+                                    </p:column>
+                                    <p:column colspan="4">
+                                        <p:inputTextarea id="descripcion" label="Descripción" 
+                                                         value="#{kanbanBean.objeto.descripcion}" 
+                                                         style="min-width:98%;" maxlength="2048"/>
                                     </p:column>
                                 </p:row>
                                 <p:row>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Fecha Inicio" for="fechaInicio"/>
+                                    <p:column colspan="1" styleClass="ui-widget-header">
+                                        <p:outputLabel rendered="#{kanbanBean.tareaSwitch}" value="Fecha Inicio" for="fechaInicio"/>
+                                        <p:outputLabel rendered="#{!kanbanBean.tareaSwitch}" value="Fecha Desde" for="fechaInicio"/>
                                     </p:column>
-                                    <p:column>
-                                        <p:calendar locale="es" id="fechaInicio" label="Fecha Inicio" navigator="true" pattern="yyyy-MM-dd"  value="#{kanbanBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
+                                    <p:column colspan="1">
+                                        <p:calendar locale="es" id="fechaInicio" binding="#{fechaDesdeCrear}" 
+                                                    class="txtCalendar" label="Fecha Inicio"  navigator="true" 
+                                                    pattern="yyyy-MM-dd" value="#{kanbanBean.objeto.fechaInicio}"
+                                                    size="7" maxlength="10" required="true">
                                         </p:calendar>
                                     </p:column>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Fecha Fin" for="fechaFin"/>
+                                    <p:column style="max-width:120px;" colspan="1" styleClass="ui-widget-header">
+                                        <p:outputLabel rendered="#{kanbanBean.tareaSwitch}" id="lblFechaFin" value="Fecha Fin" />
+                                        <p:outputLabel rendered="#{!kanbanBean.tareaSwitch}" 
+                                                       id ="lblFechaHasta" value="Fecha Hasta" />
                                     </p:column>
-                                    <p:column>
-                                        <p:calendar locale="es" id="fechaFin" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd"  value="#{kanbanBean.objeto.fechaFin}" size="7" maxlength="10">
+                                    <p:column colspan="1">
+                                        <p:calendar locale="es"
+                                                    id="fechaFin" class="txtCalendar" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd" 
+                                                    value="#{kanbanBean.objeto.fechaFin}" size="7" maxlength="10">
+                                            <f:validator validatorId="validarIntervaloFechas" />
+                                            <f:attribute name="fechaDesde" value="#{fechaDesdeCrear}" />
                                         </p:calendar>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column colspan="1" styleClass="ui-widget-header">
+                                        <p:outputLabel rendered="#{!kanbanBean.tareaSwitch}" value="Duración de la tarea (días)" />
+                                    </p:column>
+                                    <p:column colspan="1">
+                                        <p:inputNumber rendered="#{!kanbanBean.tareaSwitch}" minValue="1" maxValue="3650" decimalPlaces="0" 
+                                                       value="#{kanbanBean.objeto.recurrenciaDuracionTarea}" />
                                     </p:column>
                                 </p:row>
                             </p:panelGrid>
                         </p:panel>
-
                         <p:panel id="pAdjuntos" header="Adjuntos" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{kanbanBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros">
+                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{kanbanBean.listaAdjuntos}" widgetVar="tablaWidgetActividades"
+                                         scrollable="true" emptyMessage="No se encontraron registros">
                                 <p:column headerText="Nombre">
                                     <h:outputText value="#{adjunto.nombre}"/>
                                 </p:column>
@@ -481,7 +522,7 @@
                                           fileLimit="5" sizeLimit="5000000"
                                           allowTypes="/(\.|\/)(gif|jpe?g|png|pdf|doc|docx|xls|xlsx)$/" />
                         </p:panel>
-
+                        </p:scrollPanel>
                         <p:panelGrid  style="width:100%;margin:10px 0px">
                             <f:facet name="footer">
                                 <p:row>
@@ -494,10 +535,59 @@
                                 </p:row>
                             </f:facet>
                         </p:panelGrid>
-
                     </h:form>
-                </p:scrollPanel>
                 <p:ajax event="close" listener="#{kanbanBean.refrescar()}" oncomplete="remoteActualizarKanban()" />
+            </p:dialog>
+            
+            <p:dialog header="Asignar" widgetVar="dialogoAsignar" appendTo="@(body)" closable="false" modal="true" style="max-width:1080px;" width="40%" height="280px" dynamic="true">
+                <h:form id="frmAsignar">
+                    <p:scrollPanel mode="native" style="height:auto;">
+                        <p:panelGrid id="panelTarea" style="width:100%;margin:10px 0px;">
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Área" for="areas" />
+                                </p:column>
+                                <p:column>
+                                    <p:selectCheckboxMenu class="multi-select" id="areas" value="#{kanbanBean.areasSeleccionadas}"  label="Areas" multiple="true"
+                                                          onchange="remotePersonas();" filter="true" filterMatchMode="startsWith" panelStyle="width:350px;" >
+                                        <p:ajax event="toggleSelect" listener="#{kanbanBean.cargarPersonas()}" />
+                                        <f:selectItems value="#{kanbanBean.listaAreas}"
+                                                       var="area" itemLabel="#{area.nombre}" itemValue="#{area.id}"/>
+                                    </p:selectCheckboxMenu>
+                                    <p:remoteCommand name="remotePersonas" update="personasFiltro"
+                                                     actionListener="#{kanbanBean.cargarPersonas()}"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>  
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Asignado" for="personasFiltro"/>
+                                </p:column>
+                                <p:column>
+                                    <p:selectCheckboxMenu class="multi-select" id="personasFiltro" value="#{kanbanBean.personasSeleccionadas}"  label="Personas" multiple="true"
+                                                          filter="true" filterMatchMode="startsWith" panelStyle="width:350px" >
+                                        <f:selectItems value="#{kanbanBean.listaPersonas}"
+                                                       var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona.id}"/>
+                                    </p:selectCheckboxMenu>
+                                </p:column> 
+                            </p:row>
+                        </p:panelGrid>
+
+
+                    </p:scrollPanel>
+                    <p:panelGrid  style="width:100%;margin:10px 0px">
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column style="text-align: center">
+                                    <h:panelGroup style="display:block; text-align:center;">
+                                        <p:commandButton action="#{kanbanBean.modificarAsignado()}" value="Confirmar"/>
+                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoAsignar').hide()" 
+                                                         immediate="true" style="margin-left: 5px;"/>
+                                    </h:panelGroup>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
             </p:dialog>
 
             <p:dialog header="Gestionar" widgetVar="dialogoGestionar" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
