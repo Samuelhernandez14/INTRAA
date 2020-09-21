@@ -5,8 +5,12 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.cuentamedica.conciliacion;
 
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmConciliacion;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmRadicado;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmConciliaciones;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmGlosaRespuestas;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmRadicados;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmRadicadoRemoto;
@@ -113,6 +117,16 @@ public class CmRadicadoServicio extends GenericoServicio implements CmRadicadoLo
                             strQuery.append(e.getValue());
                             strQuery.append("%' ");
                             break;
+                        case "idConciliacionMasiva":
+                            strQuery.append("AND cr.cmConciliacionesId.id  = ");
+                            strQuery.append(e.getValue());
+                            strQuery.append(" ");
+                            break;
+                        case "idGlosaRespuesta":
+                            strQuery.append("AND cr.cmGlosaRespuestasId.id = ");
+                            strQuery.append(e.getValue());
+                            strQuery.append(" ");
+                            break;
                     }
                 }
             }
@@ -133,6 +147,12 @@ public class CmRadicadoServicio extends GenericoServicio implements CmRadicadoLo
         per.setId(obj.getId());
         per.setEstadoRadicado(obj.getEstado_radicado());
         per.setRadicado(obj.getRadicado());
+        if(obj.getCmConciliacion()!= null){
+            per.setCmConciliacionesId(new CmConciliaciones(obj.getCmConciliacion().getId()));
+        }
+        if(obj.getCmGlosaRespuesta() != null){
+           per.setCmGlosaRespuestasId(new CmGlosaRespuestas(obj.getCmGlosaRespuesta().getId()));
+        }
         per.setUsuarioCrea(obj.getUsuarioCrea());
         per.setTerminalCrea(obj.getTerminalCrea());
         per.setFechaHoraCrea(obj.getFechaHoraCrea());
@@ -144,6 +164,13 @@ public class CmRadicadoServicio extends GenericoServicio implements CmRadicadoLo
         per.setId(obj.getId());
         per.setEstado_radicado(obj.getEstadoRadicado());
         per.setRadicado(obj.getRadicado());
+        if(obj.getCmConciliacionesId() != null){
+             per.setCmConciliacion(new CmConciliacion(obj.getCmConciliacionesId().getId()));
+        }
+       
+        if(obj.getCmGlosaRespuestasId() != null){
+            per.setCmGlosaRespuesta(new CmGlosaRespuesta(obj.getCmGlosaRespuestasId().getId()));
+        }
         per.setUsuarioCrea(obj.getUsuarioCrea());
         per.setTerminalCrea(obj.getTerminalCrea());
         per.setFechaHoraCrea(obj.getFechaHoraCrea());
