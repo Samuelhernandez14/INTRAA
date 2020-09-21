@@ -36,6 +36,28 @@
                         <p:commandButton rendered="#{cmEnviosGlosaBean.accionAdicional1}" title="Reintento" actionListener="#{cmEnviosGlosaBean.reintentar(obj.id)}" icon="ui-icon-script"/>
                         <p:commandButton rendered="#{cmEnviosGlosaBean.accionAdicional2}" title="Ver Reintentos" actionListener="#{cmEnviosGlosaBean.verReintentos(obj.id)}" icon="ui-icon-calendar"/>
                     </p:column>
+                    
+                    <p:column headerText="Id Conciliación Masiva" sortBy="#{obj.idConciliacionMasiva}" filterBy="#{obj.idConciliacionMasiva}">                        
+                         <f:facet name="filter">
+                            <p:inputText maxlength="11" style="width: 95%;" onkeypress="
+                                    if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }" onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.idConciliacionMasiva}" title="#{obj.idConciliacionMasiva}"/>
+                    </p:column>
+                    
+                    <p:column headerText="Id Glosa Respuesta" sortBy="#{obj.idGlosaRespuesta}" filterBy="#{obj.idGlosaRespuesta}">                        
+                        <f:facet name="filter">
+                            <p:inputText maxlength="11" style="width: 95%;" onkeypress="
+                                    if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }" onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.idGlosaRespuesta}" title="#{obj.idGlosaRespuesta}"/>
+                    </p:column>
 
                     <p:column headerText="Número Radicado" sortBy="#{obj.radicado}" filterBy="#{obj.radicado}">
                         <f:facet name="filter">
@@ -150,6 +172,11 @@
                             <p:column headerText="Fecha Envío">
                                 <h:outputText value="#{sincronizacion.fechaHoraEnvio}" />
                             </p:column>
+                            <p:column headerText="Ver Paquetes Enviados" style="text-align: center;">
+                                <p:commandButton  title="Ver Paquetes Enviados"
+                                                  actionListener="#{cmEnviosGlosaBean.verPaquetesEnviados(sincronizacion.id)}" 
+                                                  icon="ui-icon-search"  async="false" />
+                            </p:column>
                         </p:dataTable>
                         <p:panelGrid style="width:100%;margin:10px 0px">
                             <f:facet name="footer">
@@ -197,7 +224,54 @@
                  </h:form>
             </p:dialog>    
 
-            
+            <p:dialog header="Ver Paquetes Enviados" widgetVar="dialogoVerPaquetes" appendTo="@(body)" modal="true" width="80%" height="90%">
+                <p:scrollPanel mode="native" style="height:600px">
+                    <h:form id="frmVerPaquetes">
+                        <p:dataTable id="paquetes" rowsPerPageTemplate="10,30,50,100" paginator="true" rows="10"  var="sincronizacionPaquete"  widgetVar="detalles" value="#{cmEnviosGlosaBean.listaSincronizacionPaquete}" scrollable="true"  style="margin-bottom:20px">
+                            <f:facet name="header">
+                                REINTENTOS
+                            </f:facet>
+                            <p:column headerText="Id Sincronizacion">
+                                <h:outputText value="#{sincronizacionPaquete.id}" />
+                            </p:column>
+                            <p:column headerText="Id Sincronizacion Padre ">
+                                <h:outputText value="#{sincronizacionPaquete.cmSincronizacion.id}" />
+                            </p:column>
+                            <p:column headerText="Estado Transaccion">
+                                <h:outputText value="#{sincronizacionPaquete.estadoTransacion}" />
+                            </p:column>
+                            <p:column headerText="Código Retorno">
+                                <h:outputText value="#{sincronizacionPaquete.codigoRetorno}" />
+                            </p:column>
+                            <p:column headerText="Código Respuesta">
+                                <h:outputText value="#{sincronizacionPaquete.codigoRespuesta}" />
+                            </p:column>
+                            <p:column headerText="Json Enviado" style="text-align: center;">
+                                <p:commandButton  title="Ver Json Enviado"
+                                                  actionListener="#{cmEnviosGlosaBean.verJson( 'Json Enviado ' ,sincronizacionPaquete.jsonEnvioStr, sincronizacionPaquete.fechaHoraEnvio)}" 
+                                                  icon="ui-icon-search" async="false" />
+                            </p:column>
+                            <p:column headerText="Json Recibido" style="text-align: center;">
+                                <p:commandButton  title="Ver Json Recibido"
+                                                  actionListener="#{cmEnviosGlosaBean.verJson( 'Json Recibido' , sincronizacionPaquete.jsonRespuestaStr, sincronizacionPaquete.fechaHoraEnvio)}" 
+                                                  icon="ui-icon-search"  async="false" />
+                            </p:column>
+                            <p:column headerText="Fecha Envío">
+                                <h:outputText value="#{sincronizacionPaquete.fechaHoraEnvio}" />
+                            </p:column>
+                        </p:dataTable>
+                        <p:panelGrid style="width:100%;margin:10px 0px">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column colspan="4" style="text-align: center">
+                                        <p:commandButton value="Salir" type="button" onclick="PF('dialogoVerPaquetes').hide()" immediate="true" />
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
             
         </center>
     </ui:define>
