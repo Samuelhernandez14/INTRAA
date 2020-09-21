@@ -7,7 +7,9 @@ package com.saviasaludeps.intrasavia.ejb.entidades;
 
 import java.io.Serializable;
 import java.util.Date;
+import java.util.List;
 import javax.persistence.Basic;
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -18,12 +20,14 @@ import javax.persistence.Lob;
 import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
@@ -39,7 +43,10 @@ import javax.xml.bind.annotation.XmlRootElement;
     , @NamedQuery(name = "CmSincronizaciones.findByCodigoRetorno", query = "SELECT c FROM CmSincronizaciones c WHERE c.codigoRetorno = :codigoRetorno")
     , @NamedQuery(name = "CmSincronizaciones.findByCodigoRespuesta", query = "SELECT c FROM CmSincronizaciones c WHERE c.codigoRespuesta = :codigoRespuesta")
     , @NamedQuery(name = "CmSincronizaciones.findByMensajeRespuesta", query = "SELECT c FROM CmSincronizaciones c WHERE c.mensajeRespuesta = :mensajeRespuesta")
-    , @NamedQuery(name = "CmSincronizaciones.findByFechaHoraRespuesta", query = "SELECT c FROM CmSincronizaciones c WHERE c.fechaHoraRespuesta = :fechaHoraRespuesta")})
+    , @NamedQuery(name = "CmSincronizaciones.findByFechaHoraRespuesta", query = "SELECT c FROM CmSincronizaciones c WHERE c.fechaHoraRespuesta = :fechaHoraRespuesta")
+    , @NamedQuery(name = "CmSincronizaciones.findByEstadoTransacion", query = "SELECT c FROM CmSincronizaciones c WHERE c.estadoTransacion = :estadoTransacion")
+    , @NamedQuery(name = "CmSincronizaciones.findByPaquetes", query = "SELECT c FROM CmSincronizaciones c WHERE c.paquetes = :paquetes")
+    , @NamedQuery(name = "CmSincronizaciones.findByPaquetesExitosos", query = "SELECT c FROM CmSincronizaciones c WHERE c.paquetesExitosos = :paquetesExitosos")})
 public class CmSincronizaciones implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -71,6 +78,20 @@ public class CmSincronizaciones implements Serializable {
     @Column(name = "fecha_hora_respuesta")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraRespuesta;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "estado_transacion")
+    private int estadoTransacion;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "paquetes")
+    private int paquetes;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "paquetes_exitosos")
+    private int paquetesExitosos;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmSincronizacionesId")
+    private List<CmSincronizacionPaquetes> cmSincronizacionPaquetesList;
     @JoinColumn(name = "cm_glosa_respuestas_id", referencedColumnName = "id")
     @ManyToOne
     private CmGlosaRespuestas cmGlosaRespuestasId;
@@ -88,10 +109,13 @@ public class CmSincronizaciones implements Serializable {
         this.id = id;
     }
 
-    public CmSincronizaciones(Integer id, byte[] jsonEnvio, Date fechaHoraEnvio) {
+    public CmSincronizaciones(Integer id, byte[] jsonEnvio, Date fechaHoraEnvio, int estadoTransacion, int paquetes, int paquetesExitosos) {
         this.id = id;
         this.jsonEnvio = jsonEnvio;
         this.fechaHoraEnvio = fechaHoraEnvio;
+        this.estadoTransacion = estadoTransacion;
+        this.paquetes = paquetes;
+        this.paquetesExitosos = paquetesExitosos;
     }
 
     public Integer getId() {
@@ -156,6 +180,39 @@ public class CmSincronizaciones implements Serializable {
 
     public void setFechaHoraRespuesta(Date fechaHoraRespuesta) {
         this.fechaHoraRespuesta = fechaHoraRespuesta;
+    }
+
+    public int getEstadoTransacion() {
+        return estadoTransacion;
+    }
+
+    public void setEstadoTransacion(int estadoTransacion) {
+        this.estadoTransacion = estadoTransacion;
+    }
+
+    public int getPaquetes() {
+        return paquetes;
+    }
+
+    public void setPaquetes(int paquetes) {
+        this.paquetes = paquetes;
+    }
+
+    public int getPaquetesExitosos() {
+        return paquetesExitosos;
+    }
+
+    public void setPaquetesExitosos(int paquetesExitosos) {
+        this.paquetesExitosos = paquetesExitosos;
+    }
+
+    @XmlTransient
+    public List<CmSincronizacionPaquetes> getCmSincronizacionPaquetesList() {
+        return cmSincronizacionPaquetesList;
+    }
+
+    public void setCmSincronizacionPaquetesList(List<CmSincronizacionPaquetes> cmSincronizacionPaquetesList) {
+        this.cmSincronizacionPaquetesList = cmSincronizacionPaquetesList;
     }
 
     public CmGlosaRespuestas getCmGlosaRespuestasId() {

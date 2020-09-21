@@ -115,6 +115,8 @@ public class CmConciliaciones implements Serializable {
     private CntPrestadores cntPrestadoresId;
     @OneToMany(mappedBy = "cmConciliacionesId")
     private List<CmSincronizaciones> cmSincronizacionesList;
+    @OneToMany(mappedBy = "cmConciliacionesId")
+    private List<CmRadicados> cmRadicadosList;
 
     public CmConciliaciones() {
     }
@@ -272,6 +274,15 @@ public class CmConciliaciones implements Serializable {
 
     public void setCmSincronizacionesList(List<CmSincronizaciones> cmSincronizacionesList) {
         this.cmSincronizacionesList = cmSincronizacionesList;
+    }
+
+    @XmlTransient
+    public List<CmRadicados> getCmRadicadosList() {
+        return cmRadicadosList;
+    }
+
+    public void setCmRadicadosList(List<CmRadicados> cmRadicadosList) {
+        this.cmRadicadosList = cmRadicadosList;
     }
 
     @Override

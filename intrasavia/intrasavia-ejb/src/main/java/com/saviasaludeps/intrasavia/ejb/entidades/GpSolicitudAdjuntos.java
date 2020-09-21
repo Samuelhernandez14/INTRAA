@@ -35,6 +35,7 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "GpSolicitudAdjuntos.findAll", query = "SELECT g FROM GpSolicitudAdjuntos g")
     , @NamedQuery(name = "GpSolicitudAdjuntos.findById", query = "SELECT g FROM GpSolicitudAdjuntos g WHERE g.id = :id")
     , @NamedQuery(name = "GpSolicitudAdjuntos.findByMaeTipoAdjunto", query = "SELECT g FROM GpSolicitudAdjuntos g WHERE g.maeTipoAdjunto = :maeTipoAdjunto")
+    , @NamedQuery(name = "GpSolicitudAdjuntos.findByNombre", query = "SELECT g FROM GpSolicitudAdjuntos g WHERE g.nombre = :nombre")
     , @NamedQuery(name = "GpSolicitudAdjuntos.findByArchivo", query = "SELECT g FROM GpSolicitudAdjuntos g WHERE g.archivo = :archivo")
     , @NamedQuery(name = "GpSolicitudAdjuntos.findByRuta", query = "SELECT g FROM GpSolicitudAdjuntos g WHERE g.ruta = :ruta")
     , @NamedQuery(name = "GpSolicitudAdjuntos.findByUsuarioCrea", query = "SELECT g FROM GpSolicitudAdjuntos g WHERE g.usuarioCrea = :usuarioCrea")
@@ -52,6 +53,11 @@ public class GpSolicitudAdjuntos implements Serializable {
     @NotNull
     @Column(name = "mae_tipo_adjunto")
     private int maeTipoAdjunto;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 256)
+    @Column(name = "nombre")
+    private String nombre;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 64)
@@ -91,9 +97,10 @@ public class GpSolicitudAdjuntos implements Serializable {
         this.id = id;
     }
 
-    public GpSolicitudAdjuntos(Integer id, int maeTipoAdjunto, String archivo, String ruta, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public GpSolicitudAdjuntos(Integer id, int maeTipoAdjunto, String nombre, String archivo, String ruta, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.maeTipoAdjunto = maeTipoAdjunto;
+        this.nombre = nombre;
         this.archivo = archivo;
         this.ruta = ruta;
         this.usuarioCrea = usuarioCrea;
@@ -115,6 +122,14 @@ public class GpSolicitudAdjuntos implements Serializable {
 
     public void setMaeTipoAdjunto(int maeTipoAdjunto) {
         this.maeTipoAdjunto = maeTipoAdjunto;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
     }
 
     public String getArchivo() {

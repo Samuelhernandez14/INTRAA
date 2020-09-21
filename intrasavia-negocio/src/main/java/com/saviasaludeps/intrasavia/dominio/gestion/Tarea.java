@@ -2,6 +2,7 @@
 package com.saviasaludeps.intrasavia.dominio.gestion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
+import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import java.util.Date;
 import java.util.List;
@@ -50,6 +51,8 @@ public class Tarea extends Auditoria {
     private Agrupador agrupador;
     private Agrupador agrupadorHijo;
     private Persona personaCrea;
+    private Area area;
+    private int recurrenciaDuracionTarea;
 
     public Tarea() {
     }
@@ -300,7 +303,21 @@ public class Tarea extends Auditoria {
     public void setPersonaCrea(Persona personaCrea) {
         this.personaCrea = personaCrea;
     }
-    
-    
 
+    public Area getArea() {
+        return area;
+    }
+
+    public void setArea(Area area) {
+        this.area = area;
+    }
+
+    public int getRecurrenciaDuracionTarea() {
+        return recurrenciaDuracionTarea;
+    }
+
+    public void setRecurrenciaDuracionTarea(int recurrenciaDuracionTarea) {
+        this.recurrenciaDuracionTarea = recurrenciaDuracionTarea;
+    }
+    
 }

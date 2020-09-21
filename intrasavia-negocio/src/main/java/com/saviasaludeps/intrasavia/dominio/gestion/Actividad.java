@@ -16,10 +16,13 @@ public class Actividad extends Auditoria {
     public static final int TIPO_COMENTARIO = 2;
     public static final int TIPO_ESTADO = 3;
     public static final int TIPO_REGISTRO = 4;
+    public static final int TIPO_INICIAL = 5;
+    public static final int TIPO_AVANCE = 6;
 
     private Integer id;
     private Integer idInsertar;
     private Proyecto proyecto;
+    private Agrupador agrupador;
     private Tarea tarea;
     private Persona persona;
     private Date fechaHora;
@@ -106,6 +109,8 @@ public class Actividad extends Auditoria {
                 return "Cambio de estado";
             case TIPO_REGISTRO:
                 return "Registro";
+            case TIPO_INICIAL:
+                return "Inicial";
             default:
                 return "N/A";
         }
@@ -123,6 +128,14 @@ public class Actividad extends Auditoria {
         this.descripcion = descripcion;
     }
 
+    public Agrupador getAgrupador() {
+        return agrupador;
+    }
+
+    public void setAgrupador(Agrupador agrupador) {
+        this.agrupador = agrupador;
+    }
+    
     @Override
     public String toString() {
         return "Actividad{" + "id=" + id + ", tarea=" + tarea + ", persona=" + persona + ", fechaHora=" + fechaHora + ", tiempo=" + tiempo + ", descripcion=" + descripcion + '}';

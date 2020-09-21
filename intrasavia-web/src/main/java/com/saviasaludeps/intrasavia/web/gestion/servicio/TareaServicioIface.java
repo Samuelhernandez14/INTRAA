@@ -5,6 +5,7 @@
 package com.saviasaludeps.intrasavia.web.gestion.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
+import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.web.gestion.bean.TareaBean;
 import java.util.List;
 
@@ -17,7 +18,7 @@ public interface TareaServicioIface {
     void Accion(TareaBean bean);
     
     /**
-     * Cargar lista de Tareas
+     * Cargar filtros
      * @param bean 
      */
     void cargaInial(TareaBean bean);
@@ -28,5 +29,7 @@ public interface TareaServicioIface {
      * @return 
      */
     List<Agrupador> consultarAgrupadoresPorProyecto(Integer proyectoId);  
-    
+
+    void consultarAsignadosPorArea(TareaBean bean);  
+
 }

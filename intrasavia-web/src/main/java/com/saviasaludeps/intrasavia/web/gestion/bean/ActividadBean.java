@@ -1,13 +1,9 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package com.saviasaludeps.intrasavia.web.gestion.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
 import com.saviasaludeps.intrasavia.dominio.gestion.Actividad;
+import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.web.gestion.servicio.ActividadServicioIface;
@@ -41,9 +37,9 @@ public class ActividadBean extends Url {
     private Actividad objeto;
     private List<Actividad> registros;
     private LazyDataModel<Actividad> lazyActividad;
-
     private List<Proyecto> listaProyectos;
     private List<Proyecto> listaProyectosFiltro;
+    private List<Agrupador> listaAgrupadoresFiltro;
     private HashMap<Integer, Proyecto> hashProyectos;
     private List<Tarea> listaTareas;
     private List<Tarea> listaTareasFiltro;
@@ -377,6 +373,16 @@ public class ActividadBean extends Url {
         generarMensajes();
         return this.listaTareas;
     }
+    
+    public void cargarAgrupacionesFiltro() {
+        try {
+            Proyecto proyecto = (Proyecto) getParamConsulta().getFiltros().get("proyecto.id");
+            listaAgrupadoresFiltro = getActividadServicio().consultarAgrupadoresPorProyecto((proyecto == null) ? null : proyecto.getId());
+        } catch (Exception ex)
+        {
+            addError("Error cargando las carpetas: " + ex.toString());
+        }
+    }
 
     public void postProcessXLS(Object document) {
         HSSFWorkbook wb = (HSSFWorkbook) document;
@@ -422,6 +428,14 @@ public class ActividadBean extends Url {
                 sheet.removeRow(removingRow);
             }
         }
+    }
+
+    public List<Agrupador> getListaAgrupadoresFiltro() {
+        return listaAgrupadoresFiltro;
+    }
+
+    public void setListaAgrupadoresFiltro(List<Agrupador> listaAgrupadoresFiltro) {
+        this.listaAgrupadoresFiltro = listaAgrupadoresFiltro;
     }
 
 }
