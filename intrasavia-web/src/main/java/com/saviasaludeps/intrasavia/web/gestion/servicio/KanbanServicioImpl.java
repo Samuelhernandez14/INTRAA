@@ -376,6 +376,32 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                 bean.addMensaje("No puedes regresar la tarea a un estado anterior");
                 return;
             }
+            //Prevenir fecha inicio real nula cuando ya se tenia una fecha establecida
+            if (tarea.getFechaInicioReal()!=null && bean.getObjeto().getFechaInicioReal()==null) {
+                bean.addMensaje("No puedes remover la fecha inicio real si la tarea ya tenia una fecha indicada.");
+                return;
+            }
+            //Agregar fecha inicio real si la tarea paso a finalizado y no se le asigno fecha inicio real
+            if (bean.getObjeto().getFechaInicioReal()==null && bean.getObjeto().getEstado()==Tarea.ESTADO_EN_PROCESO
+                && (tarea.getEstado()==Tarea.ESTADO_PENDIENTE))   {
+                    bean.getObjeto().setFechaInicioReal(new Date());
+            }
+            //Agregar fecha fin real si la tarea paso a finalizado y no se le asigno fecha fin real
+            if (bean.getObjeto().getFechaFinReal()==null && bean.getObjeto().getEstado()==Tarea.ESTADO_FINALIZADO) {
+                bean.getObjeto().setFechaFinReal(new Date());
+            }
+            //Agregar actividad cambio estado
+            if (tarea.getAvance()!=bean.getObjeto().getAvance()) {
+                Actividad actividad = new Actividad();
+                actividad.setDescripcion("Avance anterior: " + tarea.getAvance() + "% nuevo avance: " + bean.getObjeto().getAvance() + "%");
+                actividad.setTarea(new Tarea(bean.getObjeto().getId()));
+                actividad.setPersona(new Persona(bean.getConexion().getUsuario().getPersona().getId()));
+                actividad.setProyecto(new Proyecto(bean.getObjeto().getProyecto().getId()));
+                actividad.setFechaHora(new Date());
+                actividad.setTipo(Actividad.TIPO_AVANCE);
+                bean.auditoriaGuardar(actividad);
+                getActividadRemoto().insertar(actividad);
+            }
             SimpleDateFormat sdf = new SimpleDateFormat("YYYY-MM-dd HH:mm:ss");
             bean.auditoriaModificar(bean.getObjeto());
             getTareaRemoto().actualizar(bean.getObjeto());
