@@ -66,12 +66,6 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
         return (AreaRemoto) RemotoEJB.getEJBRemoto("AreaServicio", AreaRemoto.class.getName());
     }
     
-    private final static int PENDIENTE =0; 
-    private final static int EN_PROCESO =1; 
-    private final static int SUSPENDIDO =2; 
-    private final static int FINALIZADO =3; 
-    private final static int CANCELADA =4; 
-
     @Override
     public void Accion(KanbanBean bean) {
         if (super.ValidarSesion(bean)) {
@@ -148,10 +142,10 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             if (!bean.isAccionAdicional1()) {
                 bean.getParamConsulta().setParametroConsulta4(estados);
                 Persona objPersona = bean.getConexion().getUsuario().getPersona();
-                bean.getParamConsulta().setParametroConsulta2((objPersona == null) ? 0 : objPersona.getId());
+                bean.getParamConsulta().setParametroConsulta2((objPersona == null) ? null : objPersona.getId());
                 //Área a cargo
                 Area objAreaCargo = bean.getConexion().getAreaCargo();
-                bean.getParamConsulta().setParametroConsulta3((objAreaCargo == null) ? 0 : objAreaCargo.getId());
+                bean.getParamConsulta().setParametroConsulta3((objAreaCargo == null) ? null : objAreaCargo.getId());
             }
             bean.getParamConsulta().setFiltros(filtros);
             if (bean.getObjeto() != null) {
