@@ -65,6 +65,7 @@ public class KanbanBean extends Url {
     private DashboardModel model;
     private Dashboard dashboard;
     private List<Agrupador> listaAgrupadores;
+    private List<Agrupador> listaAgrupadoresFiltro;
     private HashMap<Integer, Agrupador> hashAgrupadores;
     private HashMap<Integer, Area> hashAreas;
     private List<Proyecto> listaProyectos;
@@ -436,6 +437,18 @@ public class KanbanBean extends Url {
     /*----------------------
     --------FILTROS--------
     ------------------------*/
+    public void cargarAgrupacionesFiltro() {
+        try {
+            if (proyectoFiltro!=null) {
+                Proyecto proyecto = new Proyecto(proyectoFiltro.getId());
+                listaAgrupadoresFiltro = getKanbanServicio().consultarAgrupadoresPorProyecto((proyecto == null) ? null : proyecto.getId());
+            }
+            refrescar();
+        } catch (Exception ex)
+        {
+            addError("Error cargando las carpetas: " + ex.toString());
+        }
+    }
     public void cargarPersonas() {
         try {
             if (areasSeleccionadas.length>0) {
@@ -915,6 +928,14 @@ public class KanbanBean extends Url {
 
     public void setListaPersonasFiltro(List<Persona> listaPersonasFiltro) {
         this.listaPersonasFiltro = listaPersonasFiltro;
+    }
+
+    public List<Agrupador> getListaAgrupadoresFiltro() {
+        return listaAgrupadoresFiltro;
+    }
+
+    public void setListaAgrupadoresFiltro(List<Agrupador> listaAgrupadoresFiltro) {
+        this.listaAgrupadoresFiltro = listaAgrupadoresFiltro;
     }
     
 }

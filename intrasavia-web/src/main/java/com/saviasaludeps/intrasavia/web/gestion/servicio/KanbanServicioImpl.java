@@ -157,7 +157,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             if (bean.getObjeto() != null) {
                 if (bean.getProyectoFiltro() != null) {
                     if (bean.getProyectoFiltro().getId() != null) {
-                        bean.getParamConsulta().getFiltros().put("proyecto.id", bean.getProyectoFiltro().getId());
+                        bean.getParamConsulta().getFiltros().put("proyecto.id", bean.getProyectoFiltro());
                     }
                 }
                 if (bean.getAgrupadorFiltro() != null) {
@@ -587,6 +587,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                 listaAgrupadores = getAgrupadorRemoto().consultarTodos(proyectoId, null);
             } catch (Exception ex) {
                 listaAgrupadores = new ArrayList();
+                
             }
         }
         return listaAgrupadores;
