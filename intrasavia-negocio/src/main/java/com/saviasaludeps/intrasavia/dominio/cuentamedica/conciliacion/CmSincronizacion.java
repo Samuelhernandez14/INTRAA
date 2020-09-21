@@ -27,6 +27,9 @@ public class CmSincronizacion extends Auditoria {
     private CmConciliacion cmConciliacion;
     private byte[] jsonEnvioByte;
     private byte[] jsonRespuestaByte;
+    private Integer paquetes;
+    private Integer paquetesExitosos;
+    private boolean poseePaquetes;
 
     public CmSincronizacion() {
     }
@@ -164,9 +167,33 @@ public class CmSincronizacion extends Auditoria {
         }
     }
 
-    @Override
-    public String toString() {
-        return "CmSincronizacion{" + "id=" + id + ", jsonEnvio=" + jsonEnvio + ", fechaHoraEnvio=" + fechaHoraEnvio + ", jsonRespuesta=" + jsonRespuesta + ", codigoRetorno=" + codigoRetorno + ", codigoRespuesta=" + codigoRespuesta + ", mensajeRespuesta=" + mensajeRespuesta + ", fechaHoraRespuesta=" + fechaHoraRespuesta + ", cmGlosaRespuesta=" + cmGlosaRespuesta + ", cmRadicado=" + cmRadicado + ", cmConciliacion=" + cmConciliacion + '}';
+    public Integer getPaquetes() {
+        return paquetes;
     }
 
+    public void setPaquetes(Integer paquetes) {
+        this.paquetes = paquetes;
+    }
+
+    public Integer getPaquetesExitosos() {
+        return paquetesExitosos;
+    }
+
+    public void setPaquetesExitosos(Integer paquetesExitosos) {
+        this.paquetesExitosos = paquetesExitosos;
+    }
+
+    public boolean isPoseePaquetes() {
+        return poseePaquetes;
+    }
+
+    public void setPoseePaquetes(boolean poseePaquetes) {
+        this.poseePaquetes = poseePaquetes;
+    }
+
+    @Override
+    public String toString() {
+        return "CmSincronizacion{" + "id=" + id + ", fechaHoraEnvio=" + fechaHoraEnvio + ", codigoRetorno=" + codigoRetorno + ", codigoRespuesta=" + codigoRespuesta + ", mensajeRespuesta=" + mensajeRespuesta + ", fechaHoraRespuesta=" + fechaHoraRespuesta + ", paquetes=" + paquetes + ", paquetesExitosos=" + paquetesExitosos + ", poseePaquetes=" + poseePaquetes + '}';
+    }
+      
 }
