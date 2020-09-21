@@ -444,22 +444,21 @@ public class NovedadAfiliadoServicio extends GenericoServicio implements Novedad
         try {
             //getEntityManager().merge(castNegocioEntidad(obj));
             Session session = getEntityManager().unwrap(Session.class);
-            String strQuery = "UPDATE AsegRegistroNovedades K " +
-                                " INNER JOIN AsegAfiliados A " +
-                                " ON K.idAfiliado = A.id " +
-                                " INNER JOIN AsegUbicaciones D " +
-                                " ON A.afiliacionUbicacionesId.id = D.id SET ";
+            String strQuery = "UPDATE AsegRegistroNovedades K SET ";
             strQuery += " K.fechaMarcacion = '" + sdf.format(novedad.getFechaMarcacion()) + "' ,";
             strQuery += " K.asegInformesIdMarcacion = " + novedad.getAsegInformesIdMarcacion() + " ,";
             strQuery += " K.usuarioModifica = '" + novedad.getUsuarioModifica()+ "' ,";
             strQuery += " K.fechaHoraModifica = '"+ sdf.format(novedad.getFechaHoraModifica()) + "' ,";
             strQuery += " K.terminalModifica = '" + novedad.getTerminalModifica() + "' ";
             strQuery += " WHERE K.fechaMarcacion IS NULL ";
-            strQuery += " AND A.maeEstadoAfiliacionId = 134 ";
-            strQuery += " AND A.fechaHoraCrea >= '" + sdfCorto.format(fechaDesde) + "' ";
-            strQuery += " AND A.fechaHoraCrea < '" + sdfCorto.format(fechaHasta) + "' ";
-            strQuery += " AND D.cobertura = TRUE ";
+            strQuery += " AND K.fechaHoraCrea >= '" + sdfCorto.format(fechaDesde) + "' ";
+            strQuery += " AND K.fechaHoraCrea < '" + sdfCorto.format(fechaHasta) + "' ";
             strQuery += " AND K.asegMaNovedadesId.id = 233 ";
+            strQuery += " AND K.idAfiliado IN (SELECT A.id FROM  AsegAfiliados A JOIN AsegUbicaciones U ON A.afiliacionUbicacionesId.id = U.id " +
+                        " WHERE A.fechaHoraCrea >= '" + sdfCorto.format(fechaDesde) +
+                        "' AND A.fechaHoraCrea < '"+ sdfCorto.format(fechaHasta) + "' " +
+                        " AND A.maeEstadoAfiliacionId = 134 " +
+                        " AND U.cobertura = TRUE) ";
             
             org.hibernate.Query query = session.createQuery(strQuery);
             
@@ -482,19 +481,22 @@ public class NovedadAfiliadoServicio extends GenericoServicio implements Novedad
         try {
             //getEntityManager().merge(castNegocioEntidad(obj));
             Session session = getEntityManager().unwrap(Session.class);
-            String strQuery = "UPDATE AsegRegistroNovedades E INNER JOIN AsegReporteNovedades A " +
-                                " ON E.asegReporteNovedadesId.id = A.id " +
-                                " INNER JOIN AsegAfiliados B " +
-                                " ON B.id = A.asegAfiliadosId.id SET ";
-            strQuery += " E.fechaMarcacion = '" + sdf.format(novedad.getFechaMarcacion()) + "' ,";
-            strQuery += " E.asegInformesIdMarcacion = " + novedad.getAsegInformesIdMarcacion() + " ,";
-            strQuery += " E.usuarioModifica = '" + novedad.getUsuarioModifica()+ "' ,";
-            strQuery += " E.fechaHoraModifica = '"+ sdf.format(novedad.getFechaHoraModifica()) + "' ,";
-            strQuery += " E.terminalModifica = '" + novedad.getTerminalModifica() + "' ";
-            strQuery += " WHERE E.fechaMarcacion IS NULL ";
-            strQuery += " AND E.fechaHoraCrea >= '" + sdfCorto.format(fechaDesde) + "' ";
-            strQuery += " AND E.fechaHoraCrea < '" + sdfCorto.format(fechaHasta) + "' ";
-            strQuery += " AND A.codigoEps = 'EPSS40' AND B.maeCausaNovedadId NOT IN (244,264,288,253)) ";
+            String strQuery = "UPDATE AsegRegistroNovedades K SET ";
+            strQuery += " K.fechaMarcacion = '" + sdf.format(novedad.getFechaMarcacion()) + "' ,";
+            strQuery += " K.asegInformesIdMarcacion = " + novedad.getAsegInformesIdMarcacion() + " ,";
+            strQuery += " K.usuarioModifica = '" + novedad.getUsuarioModifica()+ "' ,";
+            strQuery += " K.fechaHoraModifica = '"+ sdf.format(novedad.getFechaHoraModifica()) + "' ,";
+            strQuery += " K.terminalModifica = '" + novedad.getTerminalModifica() + "' ";
+            strQuery += " WHERE K.fechaMarcacion IS NULL ";
+            strQuery += " AND K.fechaHoraCrea >= '" + sdfCorto.format(fechaDesde) + "' ";
+            strQuery += " AND K.fechaHoraCrea < '" + sdfCorto.format(fechaHasta) + "' ";
+            strQuery += " AND K.asegReporteNovedadesId.id IN (SELECT R.id FROM AsegReporteNovedades R JOIN " +
+                        " AsegAfiliados A ON R.asegAfiliadosId.id = A.id " +
+                        " WHERE R.fechaHoraCrea >= '"+ sdfCorto.format(fechaDesde) + "' " +
+                        " AND R.fechaHoraCrea < '" + sdfCorto.format(fechaHasta) + "' " +
+                        " AND R.codigoEps = 'EPSS40' " +
+                        " AND A.maeCausaNovedadId NOT IN (244,264,288,253)) ";
+            
             org.hibernate.Query query = session.createQuery(strQuery);
             
             //query.setProperties(regn);
@@ -516,10 +518,7 @@ public class NovedadAfiliadoServicio extends GenericoServicio implements Novedad
         try {
             //getEntityManager().merge(castNegocioEntidad(obj));
             Session session = getEntityManager().unwrap(Session.class);
-            String strQuery = "UPDATE AsegRegistroNovedades K INNER JOIN AsegAfiliados A " +
-                            " ON K.idAfiliado  = A.id " +
-                            " INNER JOIN AsegTraslados T " +
-                            " ON A.id = T.asegAfiliadosId.id SET ";
+            String strQuery = "UPDATE AsegRegistroNovedades K SET ";
             strQuery += " K.fechaMarcacion = '" + sdf.format(novedad.getFechaMarcacion()) + "' ,";
             strQuery += " K.asegInformesIdMarcacion = " + novedad.getAsegInformesIdMarcacion() + " ,";
             strQuery += " K.usuarioModifica = '" + novedad.getUsuarioModifica()+ "' ,";
@@ -529,7 +528,11 @@ public class NovedadAfiliadoServicio extends GenericoServicio implements Novedad
             strQuery += " AND K.fechaHoraCrea >= '" + sdfCorto.format(fechaDesde) + "' ";
             strQuery += " AND K.fechaHoraCrea < '" + sdfCorto.format(fechaHasta) + "' ";
             strQuery += " AND K.asegMaNovedadesId.id IN (145,298) ";
-            strQuery += " AND A.maeEstadoAfiliacionId IN (134,135)";
+            strQuery += " AND K.idAfiliado IN (SELECT A.id FROM AsegTraslados T " +
+                        " JOIN AsegAfiliados A ON T.asegAfiliadosId.id = A.id " +
+                        " WHERE T.fechaHoraCrea >= '"+ sdfCorto.format(fechaDesde) +"' " +
+                        " AND T.fechaHoraCrea < '" + sdfCorto.format(fechaHasta) + "' " +
+                        " AND A.maeEstadoAfiliacionId IN (134,135))";
             
             org.hibernate.Query query = session.createQuery(strQuery);
             
