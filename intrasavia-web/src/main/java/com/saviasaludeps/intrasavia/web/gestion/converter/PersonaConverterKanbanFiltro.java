@@ -27,7 +27,7 @@ public class PersonaConverterKanbanFiltro implements Converter {
                 Map<String, Object> viewMap = FacesContext.getCurrentInstance().getViewRoot().getViewMap();
                 KanbanBean service = (KanbanBean) viewMap.get("kanbanBean");
                 if (service.getListaPersonasFiltro()!=null) {
-                    for (Persona objRec : service.getListaPersonas()) {
+                    for (Persona objRec : service.getListaPersonasFiltro()) {
                         if (Integer.parseInt(value) == objRec.getId()) {
                             obj = objRec;
                             break;
