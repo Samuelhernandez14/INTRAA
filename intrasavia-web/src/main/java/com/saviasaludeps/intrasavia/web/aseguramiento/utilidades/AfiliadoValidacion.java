@@ -131,6 +131,9 @@ public class AfiliadoValidacion {
             addError(validarTipoDocumentoEdad(objeto));
             //2020-08-21 jyperez INC 277 adicionar validacion EPS BDUA
             addError(validarRegistroBDUA(objeto, objeto.getAsegTraslado()));
+            //2020-07-21 jyperez adición validaciones INC 306
+            addError(validarCantidadDigitosTelefonoFijo(objeto));
+            addError(validarCantidadDigitosTelefonoMovil(objeto));
         }
         //2020-08-21 jyperez INC 277 adicionar validacion EPS BDUA
         if (tipoValidacion == TIPO_VALIDACION_CARGA_MASIVA) {
@@ -171,6 +174,9 @@ public class AfiliadoValidacion {
             addError(validarRegistroBDUA(objeto, objeto.getAsegTraslado()));
             //2020-08-24 jyperez INC 278 : validación de estados Retirado a Afiliado y fecha de afiliación de EPS en el mes actual
             addError(validarAfliadoRetiradoFechaAfiliacion(objeto,objetoAnterior));
+            //2020-07-21 jyperez adición validaciones INC 306
+            addError(validarCantidadDigitosTelefonoFijo(objeto));
+            addError(validarCantidadDigitosTelefonoMovil(objeto));
         }
         if (tipoValidacion == TIPO_VALIDACION_CARGA_MASIVA) {
             addError(consultarAfiliadoExistenteCargaMasiva(objeto,objetoAnterior));
@@ -1324,6 +1330,22 @@ public class AfiliadoValidacion {
         }
         return resultado;
         
+    }
+
+    private String validarCantidadDigitosTelefonoFijo(AsegAfiliado objeto) {
+        String mensaje = "";
+        if (objeto.getTelefonoFijo() != null && !objeto.getTelefonoFijo().trim().equals("") && objeto.getTelefonoFijo().length() != 7) {
+            mensaje = "El teléfono fijo debe tener 7 dígitos.";
+        }
+        return mensaje;
+    }
+
+    private String validarCantidadDigitosTelefonoMovil(AsegAfiliado objeto) {
+        String mensaje = "";
+        if (objeto.getTelefonoMovil() != null && !objeto.getTelefonoMovil().trim().equals("") && objeto.getTelefonoMovil().length() != 10) {
+            mensaje = "El teléfono móvil debe tener 10 dígitos.";
+        }
+        return mensaje;
     }
 
 }

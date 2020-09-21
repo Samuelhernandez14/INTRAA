@@ -901,7 +901,7 @@ public class CargaMasivaHilo extends Thread {
         int i = 0;
         String[] campos;
         String aux;
-        campos = texto.split(",");
+        campos = texto.split(",",59);
         //Consecutivo
         i++;
         //contrato_afiliado ( llega pero no debemos cambiarlo, con este consultamos el afiliado)
@@ -1884,12 +1884,13 @@ public class CargaMasivaHilo extends Thread {
 
     private String validarCampoNumerico(String numero, int tamanio) {
         String mensaje;
-        if (numero.matches("\\d*") && numero.length() <= tamanio) {
+        //2020-09-18 jyperez INC 306 - Modificar para que el tamaño sea igual al que se está validando.
+        if (numero.matches("\\d*") && numero.length() == tamanio) {
             mensaje = "";
         } else if (!numero.matches("\\d*")) {
             mensaje = "no cumple con el formato numérico.";
         } else {
-            mensaje = "no cumple con el formato numérico menor a " + tamanio + " dígitos.";
+            mensaje = "no cumple con el formato igual a " + tamanio + " dígitos.";
         }
 
         return mensaje;
