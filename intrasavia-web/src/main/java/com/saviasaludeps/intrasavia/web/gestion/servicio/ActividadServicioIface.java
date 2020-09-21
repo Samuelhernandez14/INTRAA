@@ -4,7 +4,9 @@
  */
 package com.saviasaludeps.intrasavia.web.gestion.servicio;
 
+import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
 import com.saviasaludeps.intrasavia.web.gestion.bean.ActividadBean;
+import java.util.List;
 
 /**
  *
@@ -19,13 +21,9 @@ public interface ActividadServicioIface {
      * @param bean 
      */
     void cargaInial(ActividadBean bean);
+    
     void consultarTodasPorNombre(ActividadBean bean);
     
-    
-//    /**
-//     * Cargar tareas por proyecto seleccionado
-//     * @param bean 
-//     */
-//    void cargaTareas(ActividadBean bean);
-    
+    List<Agrupador> consultarAgrupadoresPorProyecto(Integer proyectoId);  
+
 }

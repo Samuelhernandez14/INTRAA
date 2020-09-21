@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.web.gestion.servicio;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
 import com.saviasaludeps.intrasavia.dominio.gestion.Actividad;
+import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
@@ -15,6 +16,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.negocio.gestion.TareaRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.ActividadRemoto;
+import com.saviasaludeps.intrasavia.negocio.gestion.AgrupadorRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.ProyectoRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
@@ -43,6 +45,10 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
 
     private PersonaRemoto getPersonaRemoto() throws Exception {
         return (PersonaRemoto) RemotoEJB.getEJBRemoto("PersonaServicio", PersonaRemoto.class.getName());
+    }
+    
+    private AgrupadorRemoto getAgrupadorRemoto() throws Exception {
+        return (AgrupadorRemoto) RemotoEJB.getEJBRemoto("AgrupadorServicio", AgrupadorRemoto.class.getName());
     }
 
     @Override
@@ -211,25 +217,28 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
             for (Proyecto proveedor : listaProyectos) {
                 hashProyectos.put(proveedor.getId(), proveedor);
             }
+            bean.setListaProyectosFiltro(listaProyectos);
             bean.setListaProyectos(listaProyectos);
             bean.setHashProyectos(hashProyectos);
             //CARGAR TAREAS
             ParamConsulta paramConsulta = new ParamConsulta();
             if (!bean.isAccionAdicional1()) {
-                Persona persona = bean.getConexion().getUsuario().getPersona();
-                paramConsulta.setParametroConsulta2((persona == null) ? 0 : persona.getId());
+                paramConsulta.setParametroConsulta4(estados);
+                paramConsulta.setParametroConsulta2((objPersona == null) ? 0 : objPersona.getId());
                 //Área a cargo
                 paramConsulta.setParametroConsulta3((objAreaCargo == null) ? 0 : objAreaCargo.getId());
-                //if (objAreaCargo == null) {
-                //    paramConsulta.setParametroConsulta3(objArea.getId());
-                //}
             }
             paramConsulta.setPrimerRegistro(0);
             paramConsulta.setCantidadRegistros(10000);
             paramConsulta.setRegistrosPagina(10000);
+            List<Tarea> listaTareasFiltro = new ArrayList<Tarea>();
             List<Tarea> listaTareas = getTareaRemoto().consultarLista(paramConsulta);
-            bean.setListaTareasFiltro(listaTareas);
-            bean.setListaTareas(listaTareas);
+            for (Tarea tarea : listaTareas) {
+                if (!isSetTarea(listaTareasFiltro, tarea.getId()))
+                    listaTareasFiltro.add(tarea);
+            }
+            bean.setListaTareasFiltro(listaTareasFiltro);
+            bean.setListaTareas(listaTareasFiltro);
             //--------------------------------------
             //CARGAR PERSONAS (Depende del permiso adicional 1)
             //GENERAL --> Solo las personas de mi área
@@ -295,5 +304,22 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
         } catch (Exception ex) {
             //TODO: Catch exception
         }
+    }
+    
+    @Override
+    public List<Agrupador> consultarAgrupadoresPorProyecto(Integer proyectoId) {
+        List<Agrupador> listaAgrupadores = new ArrayList();
+        if (proyectoId != null) {
+            try {
+                listaAgrupadores = getAgrupadorRemoto().consultarTodos(proyectoId, null);
+            } catch (Exception ex) {
+                listaAgrupadores = new ArrayList();
+            }
+        }
+        return listaAgrupadores;
+    }
+        
+    public boolean isSetTarea(final List<Tarea> list, final int id) {
+        return list.stream().filter(o -> o.getId() == id).findFirst().isPresent();
     }
 }

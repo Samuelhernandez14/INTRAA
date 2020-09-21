@@ -22,6 +22,7 @@ public class Actividad extends Auditoria {
     private Integer id;
     private Integer idInsertar;
     private Proyecto proyecto;
+    private Agrupador agrupador;
     private Tarea tarea;
     private Persona persona;
     private Date fechaHora;
@@ -127,6 +128,14 @@ public class Actividad extends Auditoria {
         this.descripcion = descripcion;
     }
 
+    public Agrupador getAgrupador() {
+        return agrupador;
+    }
+
+    public void setAgrupador(Agrupador agrupador) {
+        this.agrupador = agrupador;
+    }
+    
     @Override
     public String toString() {
         return "Actividad{" + "id=" + id + ", tarea=" + tarea + ", persona=" + persona + ", fechaHora=" + fechaHora + ", tiempo=" + tiempo + ", descripcion=" + descripcion + '}';
