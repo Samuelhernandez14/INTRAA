@@ -6,7 +6,6 @@
 package com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
-import java.util.Date;
 
 /**
  *
@@ -17,9 +16,8 @@ public class CmRadicado extends Auditoria {
     private Integer id;
     private int radicado;
     private Boolean estado_radicado;
-    private String usuarioCrea;
-    private String terminalCrea;
-    private Date fechaHoraCrea;
+    private CmConciliacion cmConciliacion;
+    private CmGlosaRespuesta cmGlosaRespuesta;
 
     public CmRadicado() {
     }
@@ -52,27 +50,26 @@ public class CmRadicado extends Auditoria {
         this.radicado = radicado;
     }
 
-    public String getUsuarioCrea() {
-        return usuarioCrea;
+    public CmConciliacion getCmConciliacion() {
+        return cmConciliacion;
     }
 
-    public void setUsuarioCrea(String usuarioCrea) {
-        this.usuarioCrea = usuarioCrea;
+    public void setCmConciliacion(CmConciliacion cmConciliacion) {
+        this.cmConciliacion = cmConciliacion;
     }
 
-    public String getTerminalCrea() {
-        return terminalCrea;
+    public CmGlosaRespuesta getCmGlosaRespuesta() {
+        return cmGlosaRespuesta;
     }
 
-    public void setTerminalCrea(String terminalCrea) {
-        this.terminalCrea = terminalCrea;
+    public void setCmGlosaRespuesta(CmGlosaRespuesta cmGlosaRespuesta) {
+        this.cmGlosaRespuesta = cmGlosaRespuesta;
     }
 
-    public Date getFechaHoraCrea() {
-        return fechaHoraCrea;
+    
+    @Override
+    public String toString() {
+        return "CmRadicado{" + "id=" + id + ", radicado=" + radicado + ", estado_radicado=" + estado_radicado + '}';
     }
 
-    public void setFechaHoraCrea(Date fechaHoraCrea) {
-        this.fechaHoraCrea = fechaHoraCrea;
-    }
 }
