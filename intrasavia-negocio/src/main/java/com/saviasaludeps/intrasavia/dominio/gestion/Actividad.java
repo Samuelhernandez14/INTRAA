@@ -111,6 +111,8 @@ public class Actividad extends Auditoria {
                 return "Registro";
             case TIPO_INICIAL:
                 return "Inicial";
+            case TIPO_AVANCE:
+                return "Avance";
             default:
                 return "N/A";
         }
