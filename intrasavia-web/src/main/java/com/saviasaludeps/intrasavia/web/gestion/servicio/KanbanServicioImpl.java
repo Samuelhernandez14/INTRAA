@@ -234,7 +234,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             }
             bean.setListaAreas(listaAreas);
             bean.setHashAreas(hashAreas);
-            //listar(bean);
+            listar(bean);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -315,8 +315,14 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
     //Cambio de estado de columna solamente
     private void modificar(KanbanBean bean) {
         try {
+            Tarea tarea = getTareaRemoto().consultar(bean.getObjeto().getId());
+            //Prevenir que un estado retroceda en gestión
+            if (!Validacion.validarEstadoTareaGestion(tarea.getEstado(), bean.getObjeto().getEstado())) {
+                bean.addMensaje("No puedes regresar la tarea a un estado anterior");
+                return;
+            }
             int estado = bean.getObjeto().getEstado();
-            bean.setObjeto(getTareaRemoto().consultar(bean.getObjeto().getId()));
+            bean.setObjeto(tarea);
             bean.setEstadoAnterior(bean.getObjeto().getEstado());
             bean.getObjeto().setEstado(estado);
             if (estado == Tarea.ESTADO_FINALIZADO) {
@@ -347,7 +353,6 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             bean.setListaActividades(listaActividades);
             tarea.setListaActividades(listaActividades);
             //ADJUNTOS
-            //Adjuntos
             List<Adjunto> listaAdjuntos = getTareaRemoto().consultarAdjuntos(tarea.getId());
             List<Adjunto> adjuntosOriginales = new ArrayList();
             List<Adjunto> adjuntosNuevos = new ArrayList();
@@ -365,12 +370,17 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
 
     private void modificarGestion(KanbanBean bean) {
         try {
+            Tarea tarea = getTareaRemoto().consultar(bean.getObjeto().getId());
+            //Prevenir que un estado retroceda en gestión
+            if (!Validacion.validarEstadoTareaGestion(tarea.getEstado(), bean.getObjeto().getEstado())) {
+                bean.addMensaje("No puedes regresar la tarea a un estado anterior");
+                return;
+            }
             SimpleDateFormat sdf = new SimpleDateFormat("YYYY-MM-dd HH:mm:ss");
             bean.auditoriaModificar(bean.getObjeto());
             getTareaRemoto().actualizar(bean.getObjeto());
             bean.addMensaje("Se actualizó un registro de manera exitosa");
             //ACTUALIZAR AVANCE DEL PROYECTO
-            Tarea tarea = getTareaRemoto().consultar(bean.getObjeto().getId());
             getProyectoRemoto().actualizarAvance(bean.getObjeto().getProyecto().getId());
             //ACTIVIDADES
             List<Actividad> actividadesOriginales = bean.getObjeto().getListaActividades();
@@ -379,10 +389,9 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             for (Actividad actividadNuevo : actividadesNuevos) {
                 if (actividadNuevo.getIdInsertar() != null && actividadNuevo.getIdInsertar() != 0) {
                     //Insertar
-                    actividadNuevo.setProyecto(new Proyecto(bean.getObjeto().getId()));
                     actividadNuevo.setTarea(new Tarea(bean.getObjeto().getId()));
+                    actividadNuevo.setProyecto(new Proyecto(bean.getObjeto().getId()));
                     bean.auditoriaGuardar(actividadNuevo);
-                    actividadNuevo.setTarea(tarea);
                     if (actividadNuevo.getFechaHora() == null) {
                         actividadNuevo.setFechaHora(new Date());
                     }
@@ -404,6 +413,9 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                 }
                 if (borrar) {
                     try {
+//                        if (getTareaRemoto().consultar(actividadOriginal.getId()) != null) {
+//                            throw new Exception("No se borro la actividad '" + sdf.format(actividadOriginal.getFechaHora()) + "' dado que tiene actividades asignadas");
+//                        }
                         getAgrupadorRemoto().eliminar(actividadOriginal.getId());
                     } catch (Exception e) {
                         bean.addMensaje(e.getMessage());

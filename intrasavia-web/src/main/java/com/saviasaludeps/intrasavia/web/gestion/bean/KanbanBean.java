@@ -139,7 +139,6 @@ public class KanbanBean extends Url {
                     break;
             }
         }
-        generarMensajes();
     }
     
     private void procesoFinalMover() {
@@ -153,7 +152,6 @@ public class KanbanBean extends Url {
                     break;
             }
         }
-        generarMensajes();
     }
 
     //Acción cambio de columna estado en tarea
@@ -810,8 +808,8 @@ public class KanbanBean extends Url {
     }
 
     public void refrescarKanban() {
-        generarMensajes();
         RequestContext.getCurrentInstance().update("frmKanban:kanban:kanbanTareas");
+        generarMensajes();
     }
 
     public Persona getPersonaFiltro() {
