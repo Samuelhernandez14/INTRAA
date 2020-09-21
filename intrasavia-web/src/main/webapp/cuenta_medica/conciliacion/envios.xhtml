@@ -159,6 +159,12 @@
                             <p:column headerText="Código Respuesta">
                                 <h:outputText value="#{sincronizacion.codigoRespuesta}" />
                             </p:column>
+                             <p:column headerText="Cantidad Paquetes">
+                                 <h:outputText value="#{sincronizacion.paquetes}" />
+                            </p:column>
+                            <p:column headerText="Cantidad Paquetes exitosos">
+                                 <h:outputText value="#{sincronizacion.paquetesExitosos}" />
+                            </p:column>
                             <p:column headerText="Json Enviado" style="text-align: center;">
                                 <p:commandButton  title="Ver Json Enviado"
                                                   actionListener="#{cmEnviosGlosaBean.verJson( 'Json Enviado ' ,sincronizacion.jsonEnvioStr, sincronizacion.fechaHoraEnvio)}" 
@@ -173,7 +179,7 @@
                                 <h:outputText value="#{sincronizacion.fechaHoraEnvio}" />
                             </p:column>
                             <p:column headerText="Ver Paquetes Enviados" style="text-align: center;">
-                                <p:commandButton  title="Ver Paquetes Enviados"
+                                <p:commandButton  title="Ver Paquetes Enviados" rendered="#{sincronizacion.poseePaquetes}"
                                                   actionListener="#{cmEnviosGlosaBean.verPaquetesEnviados(sincronizacion.id)}" 
                                                   icon="ui-icon-search"  async="false" />
                             </p:column>
@@ -229,7 +235,7 @@
                     <h:form id="frmVerPaquetes">
                         <p:dataTable id="paquetes" rowsPerPageTemplate="10,30,50,100" paginator="true" rows="10"  var="sincronizacionPaquete"  widgetVar="detalles" value="#{cmEnviosGlosaBean.listaSincronizacionPaquete}" scrollable="true"  style="margin-bottom:20px">
                             <f:facet name="header">
-                                REINTENTOS
+                                Ver Paquetes Enviados
                             </f:facet>
                             <p:column headerText="Id Sincronizacion">
                                 <h:outputText value="#{sincronizacionPaquete.id}" />
@@ -258,6 +264,9 @@
                             </p:column>
                             <p:column headerText="Fecha Envío">
                                 <h:outputText value="#{sincronizacionPaquete.fechaHoraEnvio}" />
+                            </p:column>
+                              <p:column headerText="Fecha Respuesta">
+                                  <h:outputText value="#{sincronizacionPaquete.fechaHoraRespuesta}" />
                             </p:column>
                         </p:dataTable>
                         <p:panelGrid style="width:100%;margin:10px 0px">
