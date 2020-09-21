@@ -234,20 +234,23 @@ public class KanbanBean extends Url {
                 panel.setId("id" + tarea.getId().toString());
                 int longitudTitulo = (tarea.getNombre().length() < MAX_CHAR_TITULO) ? tarea.getNombre().length() : MAX_CHAR_TITULO;
                 UIOutput tituloAlerta = (UIOutput) application.createComponent(UIOutput.COMPONENT_TYPE);
+                HtmlOutputText tooltip = (HtmlOutputText) application.createComponent(HtmlOutputText.COMPONENT_TYPE);
+                tooltip.setStyleClass("tooltiptext");
+                tooltip.setValue(tarea.getNombre());
                 tituloAlerta.setValue(tarea.getNombre().substring(0, longitudTitulo));
                 //panel.setHeader(tarea.getNombre().substring(0, longitudTitulo));
                 iconoAlerta.getChildren().add(tituloAlerta);
+                iconoAlerta.getChildren().add(tooltip);
                 panel.getFacets().put("header", iconoAlerta);
-                
                 panel.setToggleable(true);
-                panel.setStyleClass("kanban_tarea");
+                panel.setStyleClass("kanban_tarea tooltip");
                 //Cambiar clase si tiene fecha fin y ya expiró
                 if (tarea.getFechaFin() != null && (tarea.getEstado() == 0 || tarea.getEstado() == 1)) {
                     if (tarea.getFechaFin().before(new Date())) {
-                        panel.setStyleClass("kanban_tarea kanban_rojo");
+                        panel.setStyleClass("kanban_tarea kanban_rojo tooltip");
                     }
                     if (DateUtils.isSameDay(tarea.getFechaFin(), new Date())) {
-                        panel.setStyleClass("kanban_tarea kanban_amarillo");
+                        panel.setStyleClass("kanban_tarea kanban_amarillo tooltip");
                     }
                 }
                 DashboardColumn columna;
@@ -331,13 +334,10 @@ public class KanbanBean extends Url {
                 btnVer.addActionListener(new MethodExpressionActionListener(methodExpressionVer));
                 //Botón editar (gestionar)
                 CommandButton btnEditar = new CommandButton();
-                btnEditar.setIcon("ui-icon-wrench");
+                btnEditar.setIcon("ui-icon-document");
                 btnEditar.setTitle("Gestionar");
-             
                 btnEditar.setRendered(isAccionAdicional2());
                 btnEditar.setStyleClass("kanban_boton_ver");
-                
-                
                 MethodExpression methodExpressionEditar = fc
                         .getApplication()
                         .getExpressionFactory()
