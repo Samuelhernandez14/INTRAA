@@ -315,6 +315,15 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                 bean.addMensaje("No puedes regresar la tarea a un estado anterior");
                 return;
             }
+            //Agregar fecha inicio real si la tarea paso a finalizado y no se le asigno fecha inicio real
+            if (tarea.getFechaInicioReal()==null && bean.getObjeto().getEstado()==Tarea.ESTADO_EN_PROCESO
+                && (tarea.getEstado()==Tarea.ESTADO_PENDIENTE))   {
+                    tarea.setFechaInicioReal(new Date());
+            }
+            //Agregar fecha fin real si la tarea paso a finalizado y no se le asigno fecha fin real
+            if (tarea.getFechaFinReal()==null && bean.getObjeto().getEstado()==Tarea.ESTADO_EN_PROCESO) {
+                tarea.setFechaFinReal(new Date());
+            }
             int estado = bean.getObjeto().getEstado();
             bean.setObjeto(tarea);
             bean.setEstadoAnterior(bean.getObjeto().getEstado());
