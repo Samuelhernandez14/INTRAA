@@ -331,7 +331,7 @@ public class KanbanBean extends Url {
                 btnVer.addActionListener(new MethodExpressionActionListener(methodExpressionVer));
                 //Botón editar (gestionar)
                 CommandButton btnEditar = new CommandButton();
-                btnEditar.setIcon("ui-icon-wrench");
+                btnEditar.setIcon("ui-icon-document");
                 btnEditar.setTitle("Gestionar");
              
                 btnEditar.setRendered(isAccionAdicional2());
