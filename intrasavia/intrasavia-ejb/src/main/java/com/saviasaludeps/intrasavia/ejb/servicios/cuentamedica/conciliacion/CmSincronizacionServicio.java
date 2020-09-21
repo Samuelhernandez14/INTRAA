@@ -180,7 +180,9 @@ public class CmSincronizacionServicio extends GenericoServicio implements CmSinc
                     + " fechaHoraRespuesta = :fechaHoraRespuesta,"
                     + " cmGlosaRespuestasId.id = :cmGlosaRespuestasId,"   
                     + " cmConciliacionesId.id = :cmConciliacionesId,"
-                    + " cmRadicadosId.id = :cmRadicadosId"
+                    + " cmRadicadosId.id = :cmRadicadosId,"
+                    + " paquetes = :paquetes,"
+                    + " paquetesExitosos = :paquetesExitosos"
                     + " WHERE id = :id";
             
             Query query = getEntityManager().createQuery(hql);
@@ -207,6 +209,9 @@ public class CmSincronizacionServicio extends GenericoServicio implements CmSinc
             query.setParameter("cmGlosaRespuestasId", idGlosaRespuesta);
             query.setParameter("cmConciliacionesId", idConciliaciones );
             query.setParameter("cmRadicadosId", idRadicado);
+            query.setParameter("paquetes", sincronizaciones.getPaquetes());
+            query.setParameter("paquetesExitosos", sincronizaciones.getPaquetesExitosos());
+            
             query.setParameter("id", sincronizaciones.getId());
             query.executeUpdate(); 
             
@@ -286,6 +291,7 @@ public class CmSincronizacionServicio extends GenericoServicio implements CmSinc
     }
 
     public static CmSincronizacion castEntidadNegocio(CmSincronizaciones neg) {
+        boolean existePaquetes = false;
         CmSincronizacion ent = new CmSincronizacion();
         ent.setId(neg.getId());
         if (neg.getCmGlosaRespuestasId() != null) {
@@ -307,6 +313,13 @@ public class CmSincronizacionServicio extends GenericoServicio implements CmSinc
         ent.setCodigoRespuesta(neg.getCodigoRespuesta());
         ent.setMensajeRespuesta(neg.getMensajeRespuesta());
         ent.setFechaHoraRespuesta(neg.getFechaHoraRespuesta());
+        ent.setPaquetes(neg.getPaquetes());
+        ent.setPaquetesExitosos(neg.getPaquetesExitosos());
+        if(neg.getCmSincronizacionPaquetesList() != null &&
+           neg.getCmSincronizacionPaquetesList().size()>0 ){
+           existePaquetes = true;
+        }
+        ent.setPoseePaquetes(existePaquetes);
         return ent;
     }
 
@@ -329,6 +342,8 @@ public class CmSincronizacionServicio extends GenericoServicio implements CmSinc
         neg.setCodigoRespuesta(ent.getCodigoRespuesta());
         neg.setMensajeRespuesta(ent.getMensajeRespuesta());
         neg.setFechaHoraRespuesta(ent.getFechaHoraRespuesta());
+        neg.setPaquetes(ent.getPaquetes());
+        neg.setPaquetesExitosos(ent.getPaquetesExitosos());
         return neg;
     }
 
