@@ -16,7 +16,7 @@ import javax.faces.context.FacesContext;
 import javax.faces.convert.Converter;
 import javax.faces.convert.FacesConverter;
 
-@FacesConverter("agrupadorConverterKanban")
+@FacesConverter("agrupadorConverterKanbanFiltro")
 public class AgrupadorConverterKanbanFiltro implements Converter {
 
     @Override

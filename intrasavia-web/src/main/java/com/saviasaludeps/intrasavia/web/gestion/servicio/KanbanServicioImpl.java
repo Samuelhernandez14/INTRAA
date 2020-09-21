@@ -241,32 +241,62 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
     }
 
     private void guardar(KanbanBean bean) {
+        if (bean.getPersonasSeleccionadas() == null) {
+            bean.addError("Debe seleccionar al menos una persona asignada, presione el botón seleccionar en el apartado Asignado");
+            return;
+        }
+        if (bean.getPersonasSeleccionadas().length == 0) {
+            bean.addError("Debe seleccionar al menos una persona asignada, presione el botón seleccionar en el apartado Asignado");
+            return;
+        }
+        if (bean.getConexion().getUsuario().getPersona() == null) {
+            bean.addError("Error valor nulo en persona");
+            return;
+        }
+        if (!isDiaHabil(bean.getObjeto().getFechaInicio())) {
+            bean.addError("Error la fecha inicio debe ser un día habil");
+            return;
+        }
         try {
-            bean = validar(bean);
-            if (!bean.getErrores().isEmpty()) {
-                return;
-            }
-            bean.auditoriaGuardar(bean.getObjeto());
-            bean.getObjeto().setPersonaCrea(bean.getConexion().getUsuario().getPersona());
-            bean.getObjeto().setId(getTareaRemoto().insertar(bean.getObjeto()));
-            registrarCambioEstado(bean);
-            getProyectoRemoto().actualizarAvance(bean.getObjeto().getProyecto().getId());
-            bean.addMensaje("Se creo un registro de manera exitosa");
-            //ADJUNTOS
-            List<Adjunto> adjuntosNuevos = bean.getListaAdjuntos();
-            //Insertar nuevos
-            for (Adjunto adjuntoNuevo : adjuntosNuevos) {
-                if (adjuntoNuevo.getIdInsertar() != null && adjuntoNuevo.getIdInsertar() != 0) {
-                    //Insertar
-                    adjuntoNuevo.setTarea(new Tarea(bean.getObjeto().getId()));
-                    adjuntoNuevo.getGenerarArchivo();
-                    crearArchivo(adjuntoNuevo);
-                    adjuntoNuevo.setInputStream(null);
-                    bean.auditoriaGuardar(adjuntoNuevo);
-                    getTareaRemoto().insertarAdjunto(adjuntoNuevo);
+            for (int x = 0; x <= (bean.getPersonasSeleccionadas().length - 1); x++) {
+                bean.getObjeto().setId(null);
+                bean.getObjeto().setPersona(new Persona(bean.getPersonasSeleccionadas()[x]));
+                bean.getObjeto().setEstado(Tarea.ESTADO_PENDIENTE);
+                bean.auditoriaGuardar(bean.getObjeto());
+                bean.getObjeto().setPersonaCrea(bean.getConexion().getUsuario().getPersona());
+                bean.getObjeto().setId(getTareaRemoto().insertar(bean.getObjeto()));
+                registrarCambioEstado(bean);
+                getProyectoRemoto().actualizarAvance(bean.getObjeto().getProyecto().getId());
+                //Insertar
+                Actividad actividad = new Actividad();
+                actividad.setProyecto(new Proyecto(bean.getObjeto().getId()));
+                actividad.setPersona(new Persona(bean.getConexion().getUsuario().getPersona().getId()));
+                actividad.setTarea(new Tarea(bean.getObjeto().getId()));
+                actividad.setTipo(Actividad.TIPO_INICIAL);
+                actividad.setDescripcion("Fecha de creación: " + new Date());
+                //ADJUNTOS
+                List<Adjunto> adjuntosNuevos = bean.getListaAdjuntos();
+                //Insertar nuevos
+                for (Adjunto adjuntoNuevo : adjuntosNuevos) {
+                    if (adjuntoNuevo.getIdInsertar() != null && adjuntoNuevo.getIdInsertar() != 0) {
+                        //Insertar
+                        adjuntoNuevo.setTarea(new Tarea(bean.getObjeto().getId()));
+                        adjuntoNuevo.getGenerarArchivo();
+                        crearArchivo(adjuntoNuevo);
+                        bean.auditoriaGuardar(adjuntoNuevo);
+                        getTareaRemoto().insertarAdjunto(adjuntoNuevo);
+                    }
                 }
             }
-            enviarCorreoAsignacion(bean.getObjeto());
+            bean.setListaAdjuntos(new ArrayList<Adjunto>());
+            if (bean.getObjeto().getRecurrencia() == Tarea.RECURRENCIA_NO_RECURRENTE) {
+                enviarCorreoAsignacion(bean.getObjeto());
+            }
+            if (bean.getPersonasSeleccionadas().length == 1) {
+                bean.addMensaje("Se creo la tarea satisfactoriamente");
+            } else {
+                bean.addMensaje("Se crearon " + bean.getPersonasSeleccionadas().length + " tareas");
+            }
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }

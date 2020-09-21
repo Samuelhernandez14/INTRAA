@@ -34,7 +34,7 @@
                                 <p:ajax listener="#{kanbanBean.cargarAgrupacionesFiltro}" update="agrupadorFiltro" />
                             </p:selectOneMenu>
                             <p:outputLabel value="Carpeta"  style="float:left;padding-top:5px;"></p:outputLabel>
-                            <p:selectOneMenu id="agrupadorFiltro" label="Carpeta" value="#{kanbanBean.agrupadorFiltro}" converter="agrupadorConverterKanban" effect="fold" editable="fase" style="width: 15%;float: left;margin-left: 12px;margin-right: 12px;">
+                            <p:selectOneMenu id="agrupadorFiltro" label="Carpeta" value="#{kanbanBean.agrupadorFiltro}" converter="agrupadorConverterKanbanFiltro" effect="fold" editable="fase" style="width: 15%;float: left;margin-left: 12px;margin-right: 12px;">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" />
                                 <f:selectItems value="#{kanbanBean.listaAgrupadoresFiltro}" var="agrupador" itemValue="#{agrupador}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
                                 <p:ajax listener="#{kanbanBean.refrescar}" oncomplete="remoteActualizarKanban()" />
@@ -329,7 +329,7 @@
                                         <p:selectOneMenu id="proyecto" label="Proyecto" value="#{kanbanBean.objeto.proyecto}" converter="proyectoConverterKanban" effect="fold" editable="fase" required="true">  
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                             <f:selectItems value="#{kanbanBean.listaProyectos}" var="proyecto" itemValue="#{proyecto}" itemLabel="#{proyecto.nombre}" itemDescription="#{proyecto.descripcion}"/>
-                                            <p:ajax listener="#{kanbanBean.cargarAgrupacionesFiltro}" 
+                                            <p:ajax listener="#{kanbanBean.cargarAgrupaciones}" 
                                                     update="proyectoAvance,proyectoAreaNombre,proyectoPersonaNombre,proyectoDescripcion,proyectoFechaInicio,proyectoFechaFin,agrupadorCreacion" />
                                         </p:selectOneMenu>
 
@@ -399,7 +399,7 @@
                         </p:panel>
                        <p:panel id="pTarea" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                             <f:facet name="header">
-                                <p:inputSwitch value="#{kanbanBean.tareaSwitch}" onLabel="Tarea" offLabel="Programado">
+                                <p:inputSwitch value="#{kanbanBean.tareaSwitch}" rendered="false" onLabel="Tarea" offLabel="Programado">
                                     <p:ajax listener="#{kanbanBean.switchTarea()}" />
                                 </p:inputSwitch>
                             </f:facet>
