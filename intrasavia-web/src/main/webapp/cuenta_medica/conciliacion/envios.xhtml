@@ -32,8 +32,8 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>
-                        <p:commandButton rendered="#{cmEnviosGlosaBean.accionVer}" title="Ver" actionListener="#{cmEnviosGlosaBean.ver(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{cmEnviosGlosaBean.accionAdicional1}" title="Reintento" actionListener="#{cmEnviosGlosaBean.reintentar(obj.id)}" icon="ui-icon-script"/>
+                        <p:commandButton rendered="#{cmEnviosGlosaBean.accionVer}" title="Ver Encabezado Factura" actionListener="#{cmEnviosGlosaBean.ver(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{cmEnviosGlosaBean.accionAdicional1}" title="Reintentar" actionListener="#{cmEnviosGlosaBean.reintentar(obj.id)}" icon="ui-icon-script"/>
                         <p:commandButton rendered="#{cmEnviosGlosaBean.accionAdicional2}" title="Ver Reintentos" actionListener="#{cmEnviosGlosaBean.verReintentos(obj.id)}" icon="ui-icon-calendar"/>
                     </p:column>
                     
@@ -97,12 +97,12 @@
                 </p:dataTable>
             </h:form>
             
-            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" width="80%" height="90%">
+            <p:dialog header="Ver Encabezado Factura" widgetVar="dialogoVer" appendTo="@(body)" modal="true" width="80%" height="90%">
                 <p:scrollPanel mode="native" style="height:600px">
                     <h:form id="frmVer">
                         <p:dataTable id="detalles" widgetVar="detalles" var="detalles" value="#{cmEnviosGlosaBean.listaDetalles}" scrollable="true"  style="margin-bottom:20px">
                             <f:facet name="header">
-                                DETALLES
+                                DETALLES ENCABEZADO FACTURA
                             </f:facet>
                             <p:column headerText="Nit proveedor">
                                 <h:outputText value="#{detalles.proveedorNit}" />
@@ -127,7 +127,7 @@
                             <f:facet name="footer">
                                 <p:row>
                                     <p:column colspan="4" style="text-align: center">
-                                        <p:commandButton rendered="#{cmEnviosGlosaBean.accionAdicional1}" title="Reintento" actionListener="#{cmEnviosGlosaBean.reintentar(obj.id)}" icon="ui-icon-script"/>
+                                        <p:commandButton rendered="#{cmEnviosGlosaBean.accionAdicional1}" title="Reintentar" actionListener="#{cmEnviosGlosaBean.reintentar(obj.id)}" icon="ui-icon-script"/>
                                         <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
                                     </p:column>
                                 </p:row>
@@ -197,7 +197,7 @@
                 </p:scrollPanel>
             </p:dialog>
             
-            <p:dialog header="Ver Json " id="dialogoVerJson" widgetVar="dialogoVerJson" appendTo="@(body)" modal="true">
+            <p:dialog header="Ver Json " id="dialogoVerJson" widgetVar="dialogoVerJson" appendTo="@(body)" modal="true" dynamic="true">
                 <h:form id="frmVerJson" style="height: 500px;">
                     <p:panelGrid id="panelVerJson" >
                         <p:row>
@@ -237,13 +237,13 @@
                             <f:facet name="header">
                                 Ver Paquetes Enviados
                             </f:facet>
-                            <p:column headerText="Id Sincronizacion">
-                                <h:outputText value="#{sincronizacionPaquete.id}" />
-                            </p:column>
-                            <p:column headerText="Id Sincronizacion Padre ">
+                            <p:column headerText="Id Sincronización">
                                 <h:outputText value="#{sincronizacionPaquete.cmSincronizacion.id}" />
                             </p:column>
-                            <p:column headerText="Estado Transaccion">
+                            <p:column headerText="Id Sincronización Paquete">
+                                <h:outputText value="#{sincronizacionPaquete.id}" />
+                            </p:column>                  
+                            <p:column headerText="Estado Transacción">
                                 <h:outputText value="#{sincronizacionPaquete.estadoTransacion}" />
                             </p:column>
                             <p:column headerText="Código Retorno">
