@@ -250,12 +250,10 @@ public class ModuloServicioImpl extends AccionesBO implements ModuloServicioIfac
 
     private void modificarManualActual(ModuloBean bean) {
         try {
-            if (bean.getObjetoModMan().isActual()) {
-                ModuloManual moduloManual = getModuloManualRemoto().consultar(bean.getObjetoModMan().getId());
-                getModuloManualRemoto().actualizarXModulo(moduloManual.getModulo().getId());
-                getModuloManualRemoto().actualizarActual(bean.getObjetoModMan().getId(), bean.getObjetoModMan().isActual());
-                bean.addMensaje("Se actualizó un registro de manera exitosa");
-            }
+            ModuloManual moduloManual = getModuloManualRemoto().consultar(bean.getObjetoModMan().getId());
+            getModuloManualRemoto().actualizarXModulo(moduloManual.getModulo().getId());
+            getModuloManualRemoto().actualizarActual(bean.getObjetoModMan().getId(), bean.getObjetoModMan().isActual());
+            bean.addMensaje("Se actualizó un registro de manera exitosa");
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
