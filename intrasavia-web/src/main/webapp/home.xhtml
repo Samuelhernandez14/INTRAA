@@ -58,6 +58,11 @@
             width: 206px!important;
         }
     </style>
+    <script type="text/javascript">
+        window.onload = function () {
+            document.getElementsByClassName('txtModulo').item(0).value = sessionStorage.getItem('Modulo');
+        }
+    </script>
     <div id="overlay">
         <div class="loader">Cargando...</div>
     </div>
@@ -65,9 +70,23 @@
         <f:view>
             <p:layout fullPage="true">
                 <p:layoutUnit position="north" size="40px" resizable="true" closable="true" collapsible="true">
-                    <div style="padding: 2px 0 0 5px;">
-                        <h:graphicImage value="/resources/images/logo_aplicacion.png" style="height: 50px;" title="Sistema IntraSavia" />
-                    </div>
+                    <table style="width: 100%;">
+                        <tr>
+                            <th style="width: 50%;text-align: left;">
+                                <h:graphicImage value="/resources/images/logo_aplicacion.png" style="height: 50px;" title="Sistema IntraSavia" />
+                            </th>
+                            <th style="text-align: right;">
+                                <h:form id="frmModulo">
+                                    
+                                    <p:inputText id="txtModulo" class="txtModulo" value="#{homeBean.moduloAbierto}" style="visibility: hidden"/>
+                                    <p:commandLink onclick="PrimeFaces.monitorDownload();" title="Ayuda" ajax="false" process="@form">
+                                        <h:graphicImage value="/resources/images/interrogante.png" style="height: 50px;"/>
+                                        <p:fileDownload value="#{homeBean.generarManual()}" />
+                                    </p:commandLink>
+                                </h:form>                                
+                            </th>
+                        </tr>
+                    </table>
                 </p:layoutUnit>
                 <p:layoutUnit position="west" header="#{sessionScope.conexion.empresa.nombreComercial}" collapsible="true" style="width: 192px; font-family: arial; font-size: 12px; ">
                     <h:form id="frmSelEmpBoton">
@@ -105,9 +124,9 @@
                                     <div style="float: right; padding: 48px 10px 0 0; ">
                                         <p:outputLabel title="Fecha compilación: #{loginBean.moduloVersion.fechaVersion}" style="color: #8c929a; font-family: sans-serif; font-size: medium;" 
                                                        value="#{loginBean.moduloVersion.modulo.nombre} Versión #{loginBean.moduloVersion.version}"/>
-<!--                                        <a title="Savia Salud EPS" href="http://www.saviasaludeps.com/" target="_blank">
-                                            <h:graphicImage value="/resources/images/logo_empresa.png"/>
-                                        </a>-->
+                                        <!--                                        <a title="Savia Salud EPS" href="http://www.saviasaludeps.com/" target="_blank">
+                                                                                    <h:graphicImage value="/resources/images/logo_empresa.png"/>
+                                                                                </a>-->
                                     </div>
                                 </div>
                             </h:form>

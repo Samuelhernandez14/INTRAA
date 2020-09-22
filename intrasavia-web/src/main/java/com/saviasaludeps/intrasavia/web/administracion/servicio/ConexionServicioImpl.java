@@ -8,10 +8,12 @@ package com.saviasaludeps.intrasavia.web.administracion.servicio;
 import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
 import com.saviasaludeps.intrasavia.dominio.administracion.Login;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
+import com.saviasaludeps.intrasavia.dominio.administracion.ModuloManual;
 import com.saviasaludeps.intrasavia.dominio.administracion.ModuloVersion;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.negocio.administracion.ConexionRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.EmpresaRemoto;
+import com.saviasaludeps.intrasavia.negocio.administracion.ModuloManualRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.ModuloRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.ModuloVersionRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.UsuarioRemoto;
@@ -49,6 +51,10 @@ public class ConexionServicioImpl implements ConexionServicioIface {
     
     private ModuloVersionRemoto getModuloVersionRemoto() throws Exception {
         return (ModuloVersionRemoto) RemotoEJB.getEJBRemoto("ModuloVersionServicio", ModuloVersionRemoto.class.getName());
+    }
+    
+    private ModuloManualRemoto getModuloManualRemoto() throws Exception {
+        return (ModuloManualRemoto) RemotoEJB.getEJBRemoto("ModuloManualServicio", ModuloManualRemoto.class.getName());
     }
 
     @Override
@@ -181,6 +187,13 @@ public class ConexionServicioImpl implements ConexionServicioIface {
         ModuloVersion moduloVersion = null;        
         moduloVersion = getModuloVersionRemoto().consultarActualByModulo(1);
         return moduloVersion;
+    }
+    
+    @Override
+    public ModuloManual consultarManual(int id) throws Exception {
+        ModuloManual moduloManual = null;
+        moduloManual = getModuloManualRemoto().consultarXModulo(id, true);
+        return moduloManual;
     }
 
 }

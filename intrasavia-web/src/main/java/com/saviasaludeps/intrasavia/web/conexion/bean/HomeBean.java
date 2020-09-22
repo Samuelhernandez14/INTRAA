@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.web.conexion.bean;
 import com.saviasaludeps.intrasavia.web.administracion.bean.EmpresaBean;
 import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
+import com.saviasaludeps.intrasavia.dominio.administracion.ModuloManual;
 import com.saviasaludeps.intrasavia.dominio.administracion.ModuloVersion;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.web.utilidades.Conexion;
@@ -24,8 +25,15 @@ import javax.faces.context.ExternalContext;
 import javax.faces.context.FacesContext;
 import javax.servlet.http.HttpSession;
 import com.saviasaludeps.intrasavia.web.administracion.servicio.ConexionServicioIface;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.InputStream;
 import java.util.Objects;
 import javax.annotation.PostConstruct;
+import javax.servlet.http.HttpServletRequest;
+import org.primefaces.context.RequestContext;
+import org.primefaces.model.DefaultStreamedContent;
+import org.primefaces.model.StreamedContent;
 
 /**
  *
@@ -40,6 +48,7 @@ public class HomeBean extends Url{
     private GregorianCalendar fechaHoraConexion = null;
     private List<EmpresaBean> empresas = new ArrayList();
     private List<Empresa> empresasConFiltro;
+    private int moduloAbierto;
     
     @PostConstruct
     public void init() {
@@ -105,6 +114,14 @@ public class HomeBean extends Url{
     }
     public void setEmpresas(List<EmpresaBean> empresas) {
         this.empresas = empresas;
+    }
+
+    public int getModuloAbierto() {
+        return moduloAbierto;
+    }
+
+    public void setModuloAbierto(int moduloAbierto) {
+        this.moduloAbierto = moduloAbierto;
     }
     
     public List<Empresa> getEmpresasConFiltro() {
@@ -187,6 +204,30 @@ public class HomeBean extends Url{
     public void addMessage(String summary, String detail) {
         FacesMessage message = new FacesMessage(FacesMessage.SEVERITY_INFO, summary, detail);
         FacesContext.getCurrentInstance().addMessage(null, message);
-    }   
+    }
+    
+    public StreamedContent generarManual() {
+        StreamedContent streamedContent = null;
+        try {
+            ModuloManual moduloManual = getConexionServicio().consultarManual(moduloAbierto == 0 ? 1 : moduloAbierto);
+            
+            if (moduloManual.getArchivo() != null) {
+                File manual = new File(moduloManual.getRuta().concat(moduloManual.getArchivo()));
+                InputStream stream = new FileInputStream(manual);
+                stream.mark(0); //remember to this position!
+                streamedContent = new DefaultStreamedContent(stream, "application/pdf", moduloManual.getArchivo());
+            } else {
+                this.addError("No se encontro manual para descargar");
+                generarMensajes();
+                return null;
+            }
+        } catch (Exception ex) {
+            streamedContent = null;
+            this.addError("Error al descargar el manual: " + ex.toString() + ex.getMessage());
+            System.out.println("Error al descargar el manual: " + ex.toString() + ex.getMessage());
+            generarMensajes();
+        }
+        return streamedContent;
+    }
     
 }
