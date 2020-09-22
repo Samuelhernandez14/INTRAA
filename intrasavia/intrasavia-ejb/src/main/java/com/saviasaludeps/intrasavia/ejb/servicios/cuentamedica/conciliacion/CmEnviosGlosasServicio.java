@@ -56,7 +56,7 @@ public class CmEnviosGlosasServicio extends GenericoServicio implements CmEnvios
                         strQuery.append(e.getValue());
                         strQuery.append(" ");
                         break;
-                    case "usuarioCrea":
+                    case "usuario":
                         strQuery.append("AND cr.usuarioCrea LIKE '%");
                         strQuery.append(e.getValue());
                         strQuery.append("%' ");
@@ -72,7 +72,7 @@ public class CmEnviosGlosasServicio extends GenericoServicio implements CmEnvios
                 strQuery.append(" cr.radicado ");
             } else if (paramConsulta.getOrden().equals("estado")) {
                 strQuery.append(" cr.estadoRadicado ");
-            } else if (paramConsulta.getOrden().equals("usuarioCrea")) {
+            } else if (paramConsulta.getOrden().equals("usuario")) {
                 strQuery.append(" cr.usuarioCrea ");
             } else if (paramConsulta.getOrden().equals("fechaCreacion")) {
                 strQuery.append(" cr.fechaHoraCrea ");
