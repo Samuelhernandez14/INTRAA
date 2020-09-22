@@ -100,20 +100,20 @@
             <p:dialog header="Ver Encabezado Factura" widgetVar="dialogoVer" appendTo="@(body)" modal="true" width="80%" height="90%">
                 <p:scrollPanel mode="native" style="height:600px">
                     <h:form id="frmVer">
-                        <p:dataTable id="detalles" widgetVar="detalles" var="detalles" value="#{cmEnviosGlosaBean.listaDetalles}" scrollable="true"  style="margin-bottom:20px">
+                        <p:dataTable id="detalles" widgetVar="detalles" var="detalles" value="#{cmEnviosGlosaBean.listaDetalles}" scrollable="true"  style="margin-bottom:20px" paginator="true" rowsPerPageTemplate="10,30,100,200" >
                             <f:facet name="header">
                                 DETALLES ENCABEZADO FACTURA
                             </f:facet>
-                            <p:column headerText="Nit proveedor">
+                            <p:column headerText="Nit Proveedor" sortBy="#{detalles.proveedorNit}" filterBy="#{detalles.proveedorNit}">
                                 <h:outputText value="#{detalles.proveedorNit}" />
                             </p:column>
-                            <p:column headerText="Número Facturado">
+                            <p:column headerText="Número Facturado" sortBy="#{detalles.numeroDocumento}" filterBy="#{detalles.numeroDocumento}">
                                 <h:outputText value="#{detalles.numeroDocumento}" />
                             </p:column>
-                            <p:column headerText="Número Radicado">
+                            <p:column headerText="Número Radicado" sortBy="#{detalles.numeroRadicado}" filterBy="#{detalles.numeroRadicado}">
                                 <h:outputText value="#{detalles.numeroRadicado}" />
                             </p:column>
-                            <p:column headerText="Régimen">
+                            <p:column headerText="Régimen" sortBy="#{detalles.regimen}" >
                                 <h:outputText value="#{detalles.regimen}" />
                             </p:column>
                             <p:column headerText="Valor Transacción">
@@ -153,16 +153,16 @@
                             <p:column headerText="Id Conciliación">
                                    <h:outputText value="#{sincronizacion.cmConciliacion.id}" />
                             </p:column>
-                            <p:column headerText="Código Retorno">
+                            <p:column headerText="Código Retorno" sortBy="#{sincronizacion.codigoRetorno}">
                                 <h:outputText value="#{sincronizacion.codigoRetorno}" />
                             </p:column>
-                            <p:column headerText="Código Respuesta">
+                            <p:column headerText="Código Respuesta" sortBy="#{sincronizacion.codigoRespuesta}">
                                 <h:outputText value="#{sincronizacion.codigoRespuesta}" />
                             </p:column>
-                             <p:column headerText="Cantidad Paquetes">
+                             <p:column headerText="Cantidad Paquetes" sortBy="#{sincronizacion.paquetes}">
                                  <h:outputText value="#{sincronizacion.paquetes}" />
                             </p:column>
-                            <p:column headerText="Cantidad Paquetes exitosos">
+                            <p:column headerText="Cantidad Paquetes Exitosos" sortBy="#{sincronizacion.paquetesExitosos}">
                                  <h:outputText value="#{sincronizacion.paquetesExitosos}" />
                             </p:column>
                             <p:column headerText="Json Enviado" style="text-align: center;">
@@ -240,16 +240,16 @@
                             <p:column headerText="Id Sincronización">
                                 <h:outputText value="#{sincronizacionPaquete.cmSincronizacion.id}" />
                             </p:column>
-                            <p:column headerText="Id Sincronización Paquete">
+                            <p:column headerText="Id Sincronización Paquete" sortBy="#{sincronizacionPaquete.id}">
                                 <h:outputText value="#{sincronizacionPaquete.id}" />
                             </p:column>                  
                             <p:column headerText="Estado Transacción">
                                 <h:outputText value="#{sincronizacionPaquete.estadoTransacion}" />
                             </p:column>
-                            <p:column headerText="Código Retorno">
+                            <p:column headerText="Código Retorno" sortBy="#{sincronizacionPaquete.codigoRetorno}">
                                 <h:outputText value="#{sincronizacionPaquete.codigoRetorno}" />
                             </p:column>
-                            <p:column headerText="Código Respuesta">
+                            <p:column headerText="Código Respuesta" sortBy="#{sincronizacionPaquete.codigoRespuesta}">
                                 <h:outputText value="#{sincronizacionPaquete.codigoRespuesta}" />
                             </p:column>
                             <p:column headerText="Json Enviado" style="text-align: center;">
