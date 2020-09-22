@@ -248,8 +248,6 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
 
     private void borrar(ProyectoBean bean) {
         try {
-            //Validar que el proyecto no tenga tareas
-
             bean.setObjeto(getProyectoRemoto().eliminar(bean.getObjeto().getId()));
             bean.addMensaje("Se eliminó un registro de manera exitosa");
         } catch (Exception e) {

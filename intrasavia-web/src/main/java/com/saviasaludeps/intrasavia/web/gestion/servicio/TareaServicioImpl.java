@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package com.saviasaludeps.intrasavia.web.gestion.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
@@ -26,15 +21,12 @@ import com.saviasaludeps.intrasavia.web.utilidades.Validacion;
 import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.web.gestion.bean.TareaBean;
 import com.saviasaludeps.intrasavia.web.utilidades.Correo;
-import java.io.ByteArrayInputStream;
-import java.io.DataInputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -45,7 +37,6 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.faces.context.FacesContext;
 import javax.servlet.http.HttpServletRequest;
-import org.apache.commons.io.input.CloseShieldInputStream;
 import org.apache.poi.util.IOUtils;
 
 /**
@@ -221,9 +212,8 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                 bean.addError("Error: no se encuentra quien es la persona creadora de esta tarea.");
                 return;
             }
-            if (tarea.getPersona().getId() != bean.getConexion().getUsuario().getPersona().getId()
-                    && tarea.getPersonaCrea().getId() != bean.getConexion().getUsuario().getPersona().getId()) {
-                bean.addError("No tienes esta tarea asignada");
+            if (tarea.getPersona().getId() != bean.getConexion().getUsuario().getPersona().getId()) {
+                bean.addError("Solamente " + tarea.getPersona().getNombreCompleto() + " puede editar la tarea");
                 return;
             }
             bean.setEstadoAnterior(tarea.getEstado());
@@ -339,8 +329,8 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                                 adjuntoNuevo.setRutaArchivoGuardado(rutaArchivoGuardado);
                             }
                         } else {
-                            if (copiarArchivo(adjuntoNuevo.getRutaArchivoGuardado(), adjuntoNuevo.getRuta() + adjuntoNuevo.getArchivo())) {
-                                bean.addMensaje("No se pudo crear el archivo " + adjuntoNuevo.getRuta());
+                            if (!copiarArchivo(adjuntoNuevo.getRutaArchivoGuardado(), adjuntoNuevo.getRuta() + adjuntoNuevo.getArchivo())) {
+                                //bean.addMensaje("No se pudo crear el archivo " + adjuntoNuevo.getRuta());
                             }
                         }
                         bean.auditoriaGuardar(adjuntoNuevo);

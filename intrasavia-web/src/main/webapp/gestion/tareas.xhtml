@@ -538,23 +538,23 @@
                                     </p:column>
                                 </p:row>
                                 <p:row>
-                                    <p:column colspan="1" styleClass="ui-widget-header">
+                                    <p:column style="width:120px;" colspan="1" styleClass="ui-widget-header">
                                         <p:outputLabel rendered="#{tareaBean.tareaSwitch}" value="Fecha Inicio" for="fechaInicio"/>
                                         <p:outputLabel rendered="#{!tareaBean.tareaSwitch}" value="Fecha Desde" for="fechaInicio"/>
                                     </p:column>
-                                    <p:column colspan="1">
+                                    <p:column colspan="1" style="width:120px;">
                                         <p:calendar locale="es" id="fechaInicio" binding="#{fechaDesdeCrear}" 
                                                     class="txtCalendar" label="Fecha Inicio"  navigator="true" 
                                                     pattern="yyyy-MM-dd" value="#{tareaBean.objeto.fechaInicio}"
                                                     size="7" maxlength="10" required="true">
                                         </p:calendar>
                                     </p:column>
-                                    <p:column style="max-width:120px;" colspan="1" styleClass="ui-widget-header">
+                                    <p:column style="width:120px;" colspan="1" styleClass="ui-widget-header">
                                         <p:outputLabel rendered="#{tareaBean.tareaSwitch}" id="lblFechaFin" value="Fecha Fin" />
                                         <p:outputLabel rendered="#{!tareaBean.tareaSwitch}" 
                                                        id ="lblFechaHasta" value="Fecha Hasta" />
                                     </p:column>
-                                    <p:column colspan="1">
+                                    <p:column style="width:120px;" colspan="1">
                                         <p:calendar locale="es"
                                                     id="fechaFin" class="txtCalendar" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd" 
                                                     value="#{tareaBean.objeto.fechaFin}" size="7" maxlength="10">
@@ -568,7 +568,7 @@
                                         <p:outputLabel rendered="#{!tareaBean.tareaSwitch}" value="Duración de la tarea (días)" />
                                     </p:column>
                                     <p:column colspan="1">
-                                        <p:inputNumber rendered="#{!tareaBean.tareaSwitch}" minValue="1" maxValue="3650" decimalPlaces="0" value="#{tareaBean.objeto.recurrenciaDuracionTarea}" />
+                                        <p:inputNumber rendered="#{!tareaBean.tareaSwitch}" minValue="0" maxValue="3650" decimalPlaces="0" value="#{tareaBean.objeto.recurrenciaDuracionTarea}" />
                                     </p:column>
                                 </p:row>
                             </p:panelGrid>
@@ -744,7 +744,9 @@
                                         <p:outputLabel value="Fecha Inicio" for="fechaInicio"/>
                                     </p:column>
                                     <p:column>
-                                        <p:calendar id="fechaInicio" label="Fecha Inicio" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
+                                        <p:calendar id="fechaInicio" label="Fecha Inicio"
+                                                    navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaInicio}" 
+                                                    size="7" maxlength="10" required="true" binding="#{fechaDesdeEditar}">
                                         </p:calendar>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
@@ -752,6 +754,8 @@
                                     </p:column>
                                     <p:column>
                                         <p:calendar id="fechaFin" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaFin}" size="7" maxlength="10">
+                                            <f:validator validatorId="validarIntervaloFechas" />
+                                            <f:attribute name="fechaDesde" value="#{fechaDesdeEditar}" />
                                         </p:calendar>
                                     </p:column>
                                 </p:row>
@@ -760,7 +764,7 @@
                                         <p:outputLabel value="Fecha Inicio Real" for="fechaInicioReal"/>
                                     </p:column>
                                     <p:column>
-                                        <p:calendar id="fechaInicioReal" label="Fecha Inicio Real" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaInicioReal}" size="7" maxlength="10">
+                                        <p:calendar id="fechaInicioReal" label="Fecha Inicio Real" binding="#{fechaDesdeReal}" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaInicioReal}" size="7" maxlength="10">
                                         </p:calendar>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header" >
@@ -768,6 +772,8 @@
                                     </p:column>
                                     <p:column>
                                         <p:calendar id="fechaFinReal" label="Fecha Fin Real" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaFinReal}" size="7" maxlength="10">
+                                            <f:validator validatorId="validarIntervaloFechas" />
+                                            <f:attribute name="fechaDesde" value="#{fechaDesdeReal}" />
                                         </p:calendar>
                                     </p:column>
                                 </p:row>
@@ -947,7 +953,7 @@
                                         <p:outputLabel value="Asignado" for="asignado"/>
                                     </p:column>
                                     <p:column>
-                                        <p:outputLabel value="#{tareaBean.objeto.persona.nombreCompleto}" />
+                                        <p:outputLabel id="asignado" value="#{tareaBean.objeto.persona.nombreCompleto}" />
                                     </p:column>                            
                                 </p:row>
                                 <p:row>                            
@@ -963,7 +969,7 @@
                                         <p:outputLabel value="Fecha Desde" for="fechaInicio"/>
                                     </p:column>
                                     <p:column>
-                                        <p:calendar id="fechaInicio" label="Fecha Desde" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
+                                        <p:calendar id="fechaInicio" label="Fecha Desde" binding="#{fechaDesdeEditarPlantilla}" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
                                         </p:calendar>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
@@ -971,6 +977,8 @@
                                     </p:column>
                                     <p:column>
                                         <p:calendar id="fechaFin" rendered="#{tareaBean.objeto.recurrencia gt 1}" label="Fecha Hasta" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaFin}" size="7" maxlength="10">
+                                            <f:validator validatorId="validarIntervaloFechas" />
+                                            <f:attribute name="fechaDesde" value="#{fechaDesdeEditarPlantilla}" />
                                         </p:calendar>
                                     </p:column>
                                 </p:row>
@@ -1190,7 +1198,8 @@
                                         <p:outputLabel value="Fecha Inicio Real" for="fechaInicioReal"/>
                                     </p:column>
                                     <p:column>
-                                        <p:calendar id="fechaInicioReal" label="Fecha Inicio Real" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaInicioReal}" size="7" maxlength="10">
+                                        <p:calendar id="fechaInicioReal" label="Fecha Inicio Real" binding="#{fechaDesdeGestionar}"
+                                                    navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaInicioReal}" size="7" maxlength="10">
                                         </p:calendar>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
@@ -1198,6 +1207,8 @@
                                     </p:column>
                                     <p:column>
                                         <p:calendar id="fechaFinReal" label="Fecha Fin Real" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaFinReal}" size="7" maxlength="10">
+                                            <f:validator validatorId="validarIntervaloFechas" />
+                                            <f:attribute name="fechaDesde" value="#{fechaDesdeGestionar}" />
                                         </p:calendar>
                                     </p:column>
                                 </p:row>
