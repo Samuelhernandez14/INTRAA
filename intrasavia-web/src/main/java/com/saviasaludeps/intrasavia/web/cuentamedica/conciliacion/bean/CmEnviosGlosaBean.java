@@ -302,6 +302,7 @@ public class CmEnviosGlosaBean extends Url {
         this.setTituloJsonMensaje(tituloJsonMensaje);
         this.setJsonContenido(mensajeJson);
         this.setFechaEnvio(fechaEnvio);
+        RequestContext.getCurrentInstance().reset("frmVerJson");
         RequestContext.getCurrentInstance().update("frmVerJson");
         RequestContext.getCurrentInstance().execute("PF('dialogoVerJson').show()");
     }
