@@ -142,8 +142,8 @@
                         <p:commandButton rendered="#{tareaBean.accionVer}" title="Ver" actionListener="#{tareaBean.ver(obj.id)}" icon="ui-icon-search"/>
                         <p:commandButton rendered="#{tareaBean.accionEditar and obj.recurrencia eq 0}" title="Editar" actionListener="#{tareaBean.editar(obj.id)}" icon="ui-icon-pencil"/>
                         <p:commandButton rendered="#{tareaBean.accionEditar and obj.recurrencia gt 0}" title="Editar Plantilla" actionListener="#{tareaBean.editarPlantilla(obj.id)}" icon="ui-icon-pencil"/>
-                        <p:commandButton rendered="#{tareaBean.accionAdicional2 and obj.recurrencia eq 0}" title="Gestionar" actionListener="#{tareaBean.gestionar(obj.id)}" icon="ui-icon-seek-next"/>
-                        <p:commandButton rendered="#{tareaBean.accionAdicional3 and obj.recurrencia eq 0}" title="Reasignar" actionListener="#{tareaBean.editarAsignadoLista(obj.id)}" icon="ui-icon-arrow-1-n"/>
+                        <p:commandButton rendered="#{tareaBean.accionAdicional2 and obj.recurrencia eq 0}" title="Gestionar" actionListener="#{tareaBean.gestionar(obj.id)}" icon="ui-icon-document"/>
+                        <p:commandButton rendered="#{tareaBean.accionAdicional3 and obj.recurrencia eq 0}" title="Reasignar" actionListener="#{tareaBean.editarAsignadoLista(obj.id)}" icon="ui-icon-transfer-e-w"/>
                         <p:commandButton rendered="#{tareaBean.accionBorrar}" title="Borrar" action="#{tareaBean.borrar(obj.id)}" icon="ui-icon-trash">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
@@ -947,10 +947,7 @@
                                         <p:outputLabel value="Asignado" for="asignado"/>
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu id="asignado" label="Asignado" value="#{tareaBean.objeto.persona}" converter="personaConverterTarea" effect="fold" editable="fase" required="true">  
-                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                            <f:selectItems value="#{tareaBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
-                                        </p:selectOneMenu>
+                                        <p:outputLabel value="#{tareaBean.objeto.persona.nombreCompleto}" />
                                     </p:column>                            
                                 </p:row>
                                 <p:row>                            
@@ -1421,8 +1418,8 @@
                 </h:form>
             </p:dialog>
 
-            <p:dialog header="Reasignar" widgetVar="dialogoReasignar" appendTo="@(body)" closable="false" modal="true" style="max-width:1080px;padding-bottom:0px;" 
-                      width="40%" height="250px" dynamic="true">
+            <p:dialog header="Reasignar" widgetVar="dialogoReasignar" appendTo="@(body)" closable="false" modal="true" style="max-width:780px;padding-bottom:0px;" 
+                      width="60%" height="250px" dynamic="true">
                 <h:form id="frmReasignar">
                     <p:scrollPanel mode="native" style="height:auto;">
                         <panel class="imgAsignado">

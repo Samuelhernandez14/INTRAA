@@ -206,6 +206,8 @@ public class AfiliadoValidacion {
         //2020-07-21 jyperez adición nuevas validaciones solicitadas en el mantis 253
         addError(validarTelefonosFijosNoPermitidos(objeto));
         addError(validarRangoTelefonoMovil(objeto));
+        //2020-09-21 jyperez INC 303 - Validar que sólo se permita el cambio de municipio si el usuario es de regimen contributivo
+        addError(validarCambioMunicipioAfiliacion(objeto));
     }
 
     /**
@@ -1344,6 +1346,21 @@ public class AfiliadoValidacion {
         String mensaje = "";
         if (objeto.getTelefonoMovil() != null && !objeto.getTelefonoMovil().trim().equals("") && objeto.getTelefonoMovil().length() != 10) {
             mensaje = "El teléfono móvil debe tener 10 dígitos.";
+        }
+        return mensaje;
+    }
+
+    private String validarCambioMunicipioAfiliacion(AsegAfiliado objeto) {
+        String mensaje = "";
+        try {
+            if (objeto.getRegimen().equals(AfiliadosBean.REGIMEN_CONTRIBUTIVO) 
+                    && objeto.getAfiliacionUbicacion().getId() != objeto.getResidenciaUbicacion().getId()) {
+                mensaje = "";
+            } else if (!objeto.getRegimen().equals(AfiliadosBean.REGIMEN_CONTRIBUTIVO) ) {
+                mensaje = "El municipio de afiliación y el municipio de residencia no puede ser diferentes si el régimen del afiliado es Subsidiado.";
+            }
+        }catch (Exception e) {
+            mensaje = "Ocurrió un error realizando la validación de Cambio de Municipio Afiliación. Validar los valores de Régimen, Municipio Afiliación y Municipio Residencia.";
         }
         return mensaje;
     }

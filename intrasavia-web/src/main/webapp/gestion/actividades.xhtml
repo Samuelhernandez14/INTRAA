@@ -113,7 +113,8 @@
                     </p:column>
 
                     <p:column headerText="Tiempo (min)" style="width: 60px; text-align: center;">                        
-                        <h:outputText value="#{obj.tiempo}"/>
+                        <h:outputText rendered="#{obj.tiempo gt 0}" value="#{obj.tiempo}"/>
+                        <h:outputText rendered="#{obj.tiempo eq 0}" value="N/A"/>
                     </p:column>
 
                     <p:column style="text-align: center;" exportable="false">
@@ -192,7 +193,6 @@
                     </p:panelGrid>
                 </h:form>
             </p:dialog>
-
             <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true">
                 <h:form id="frmCrear">
                     <p:panelGrid id="panelCrear">

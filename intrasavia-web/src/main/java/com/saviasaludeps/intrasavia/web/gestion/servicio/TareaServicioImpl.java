@@ -5,6 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.gestion.servicio;
 
+import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.gestion.Actividad;
 import com.saviasaludeps.intrasavia.dominio.gestion.Adjunto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
@@ -142,10 +143,10 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             if (!bean.isAccionAdicional1()) {
                 bean.getParamConsulta().setParametroConsulta4(estadosProyecto);
                 Persona objPersona = bean.getConexion().getUsuario().getPersona();
-                bean.getParamConsulta().setParametroConsulta2((objPersona == null) ? 0 : objPersona.getId());
+                bean.getParamConsulta().setParametroConsulta2((objPersona == null) ? null : objPersona.getId());
                 //Área a cargo
                 Area objAreaCargo = bean.getConexion().getAreaCargo();
-                bean.getParamConsulta().setParametroConsulta3((objAreaCargo == null) ? 0 : objAreaCargo.getId());
+                bean.getParamConsulta().setParametroConsulta3((objAreaCargo == null) ? null : objAreaCargo.getId());
             }
             bean.getParamConsulta().setCantidadRegistros(getTareaRemoto().consultarCantidadLista(bean.getParamConsulta()));
             //Añadir tareas asignadas al area
@@ -494,9 +495,35 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                 bean.addMensaje("No puedes regresar la tarea a un estado anterior desde la opción gestionar");
                 return;
             }
+            //Prevenir fecha inicio real nula cuando ya se tenia una fecha establecida
+            if (tarea.getFechaInicioReal()!=null && bean.getObjeto().getFechaInicioReal()==null) {
+                bean.addMensaje("No puedes remover la fecha inicio real si la tarea ya tenia una fecha indicada.");
+                return;
+            }
+            //Agregar fecha fin real si la tarea paso a finalizado y no se le asigno fecha fin real
+            if (bean.getObjeto().getFechaFinReal()==null && bean.getObjeto().getEstado()==Tarea.ESTADO_FINALIZADO) {
+                bean.getObjeto().setFechaFinReal(new Date());
+            }
+            //Agregar fecha inicio real si la tarea paso a finalizado y no se le asigno fecha inicio real
+            if (bean.getObjeto().getFechaInicioReal()==null && bean.getObjeto().getEstado()==Tarea.ESTADO_EN_PROCESO
+                && (tarea.getEstado()==Tarea.ESTADO_PENDIENTE))   {
+                    bean.getObjeto().setFechaInicioReal(new Date());
+            }
             SimpleDateFormat sdf = new SimpleDateFormat("YYYY-MM-dd HH:mm:ss");
             bean.auditoriaModificar(bean.getObjeto());
             getTareaRemoto().actualizar(bean.getObjeto());
+            //Agregar actividad cambio estado
+            if (tarea.getAvance()!=bean.getObjeto().getAvance()) {
+                Actividad actividad = new Actividad();
+                actividad.setDescripcion("Avance anterior: " + tarea.getAvance() + "% nuevo avance: " + bean.getObjeto().getAvance() + "%");
+                actividad.setTarea(new Tarea(bean.getObjeto().getId()));
+                actividad.setPersona(new Persona(bean.getConexion().getUsuario().getPersona().getId()));
+                actividad.setProyecto(new Proyecto(bean.getObjeto().getProyecto().getId()));
+                actividad.setFechaHora(new Date());
+                actividad.setTipo(Actividad.TIPO_AVANCE);
+                bean.auditoriaGuardar(actividad);
+                getActividadRemoto().insertar(actividad);
+            }
             bean.addMensaje("Se actualizó un registro de manera exitosa");
             //ACTUALIZAR AVANCE DEL PROYECTO
             getProyectoRemoto().actualizarAvance(bean.getObjeto().getProyecto().getId());

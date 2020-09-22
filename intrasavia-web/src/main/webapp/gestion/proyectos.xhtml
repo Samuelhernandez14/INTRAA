@@ -140,13 +140,6 @@
 
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Genérico " />
-                                        <p:commandButton immediate="true" action="#{proyectoBean.buttonAction}" title="¿Qué es?" icon="ui-icon-help"/>
-                                    </p:column>
-                                    <p:column>
-                                        <p:outputLabel value="#{proyectoBean.objeto.tipoGenericoStr}" />                                        
-                                    </p:column>
-                                    <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Avance" />
                                     </p:column>
                                     <p:column>
@@ -282,14 +275,7 @@
                                 </p:row>
                                 
                                 <p:row>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Genérico " for="tipoGenerico"/>
-                                        <p:commandButton immediate="true" action="#{proyectoBean.buttonAction}" title="¿Qué es?" icon="ui-icon-help"/>
-                                    </p:column>
-                                    <p:column>
-                                        <p:selectBooleanButton id="tipoGenerico" value="#{proyectoBean.objeto.tipoGenerico}" onLabel="SI" offLabel="NO" style="width:60px" />
-                                    </p:column>
-                                    <p:column styleClass="ui-widget-header">
+                                     <p:column styleClass="ui-widget-header">
                                     </p:column>
                                     <p:column>
                                         <p:outputLabel value="#{proyectoBean.objeto.avance}%" />
@@ -417,13 +403,6 @@
                                 </p:row>
                                 
                                 <p:row>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Genérico "/>
-                                        <p:commandButton immediate="true" action="#{proyectoBean.buttonAction}" title="¿Qué es?" icon="ui-icon-help"/>
-                                    </p:column>
-                                    <p:column>
-                                        <p:outputLabel value="#{proyectoBean.objeto.tipoGenericoStr}"/>
-                                    </p:column>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Avance" />
                                     </p:column>

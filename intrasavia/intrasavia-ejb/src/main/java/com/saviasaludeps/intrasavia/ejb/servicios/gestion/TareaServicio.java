@@ -85,7 +85,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                 } else {
                     strQuery += "AND (t.personasId.id = :persona_id "
                             + "OR t.personasIdCrea.id = :persona_id "
-                            + "OR t.gpAgrupadoresId.gpProyectosId.personasIdCrea.id = :persona_proyecto_id "
+                            + "OR t.gpAgrupadoresId.gpProyectosId.personasIdCrea.id = :persona_proyecto_id_crea "
                             + "OR t.gpAgrupadoresId.gpProyectosId.personasId.id = :persona_proyecto_id) ";
                 }
             }
@@ -124,12 +124,12 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                 }
             }
             Query query = getEntityManager().createQuery(strQuery);
-            if (paramConsulta.getParametroConsulta2() != null) {// Mis tareas (Persona)
+            if (paramConsulta.getParametroConsulta2() != null) {// Miiembro de un area (Persona)
                 query.setParameter("persona_id", (int) paramConsulta.getParametroConsulta2());
-                query.setParameter("persona_cargo_id", (int) paramConsulta.getParametroConsulta2());
                 query.setParameter("persona_proyecto_id", (int) paramConsulta.getParametroConsulta2());
                 query.setParameter("persona_proyecto_id_crea", (int) paramConsulta.getParametroConsulta2());
-                if (paramConsulta.getParametroConsulta3() != null) {//Mis proyectos (Persona)
+                if (paramConsulta.getParametroConsulta3() != null) {//Dueño de area (Persona)
+                    query.setParameter("persona_cargo_id", (int) paramConsulta.getParametroConsulta2());
                     query.setParameter("area_proyecto_id", (int) paramConsulta.getParametroConsulta3());
                     query.setParameter("area_cargo_id", (int) paramConsulta.getParametroConsulta3());
                 }
@@ -192,7 +192,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                 } else {
                     strQuery += "AND (t.personasId.id = :persona_id "
                             + "OR t.personasIdCrea.id = :persona_id "
-                            + "OR t.gpAgrupadoresId.gpProyectosId.personasIdCrea.id = :persona_proyecto_id "
+                            + "OR t.gpAgrupadoresId.gpProyectosId.personasIdCrea.id = :persona_proyecto_id_crea "
                             + "OR t.gpAgrupadoresId.gpProyectosId.personasId.id = :persona_proyecto_id) ";
                 }
             }
@@ -248,10 +248,10 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
             query.setMaxResults(paramConsulta.getRegistrosPagina());
             if (paramConsulta.getParametroConsulta2() != null) {
                 query.setParameter("persona_id", (int) paramConsulta.getParametroConsulta2());
-                query.setParameter("persona_cargo_id", (int) paramConsulta.getParametroConsulta2());
                 query.setParameter("persona_proyecto_id", (int) paramConsulta.getParametroConsulta2());
                 query.setParameter("persona_proyecto_id_crea", (int) paramConsulta.getParametroConsulta2());
                 if (paramConsulta.getParametroConsulta3() != null) {
+                    query.setParameter("persona_cargo_id", (int) paramConsulta.getParametroConsulta2());
                     query.setParameter("area_proyecto_id", (int) paramConsulta.getParametroConsulta3());
                     query.setParameter("area_cargo_id", (int) paramConsulta.getParametroConsulta3());
                 }

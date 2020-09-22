@@ -224,9 +224,9 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
             ParamConsulta paramConsulta = new ParamConsulta();
             if (!bean.isAccionAdicional1()) {
                 paramConsulta.setParametroConsulta4(estados);
-                paramConsulta.setParametroConsulta2((objPersona == null) ? 0 : objPersona.getId());
+                paramConsulta.setParametroConsulta2((objPersona == null) ? null : objPersona.getId());
                 //Área a cargo
-                paramConsulta.setParametroConsulta3((objAreaCargo == null) ? 0 : objAreaCargo.getId());
+                paramConsulta.setParametroConsulta3((objAreaCargo == null) ? null : objAreaCargo.getId());
             }
             paramConsulta.setPrimerRegistro(0);
             paramConsulta.setCantidadRegistros(10000);
