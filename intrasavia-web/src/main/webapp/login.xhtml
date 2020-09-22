@@ -21,7 +21,7 @@
 
                 <div style="bottom:10px; width:100%;" align="right">
                     <p:commandLink onclick="PrimeFaces.monitorDownload();" immediate="true" ajax="false" title="Ayuda" rendered="#{loginBean.mostrarIcono}">
-                        <p:graphicImage value="/resources/images/ayuda.png" style="height: 50px;"/>
+                        <p:graphicImage value="/resources/images/ayuda.png" />
                         <p:fileDownload value="#{loginBean.generarManual()}" />
                     </p:commandLink>
                 </div>
