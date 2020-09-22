@@ -217,7 +217,7 @@ public class HomeBean extends Url{
                 stream.mark(0); //remember to this position!
                 streamedContent = new DefaultStreamedContent(stream, "application/pdf", moduloManual.getArchivo());
             } else {
-                this.addError("No se encontro manual para descargar");
+                this.addError("No se encontró manual para descargar en esta opción");
                 generarMensajes();
                 return null;
             }

@@ -224,7 +224,7 @@ public class ModuloServicioImpl extends AccionesBO implements ModuloServicioIfac
                     .append("_")
                     .append(modulo.getNombre())
                     .append("_")
-                    .append(bean.getObjetoModMan().getVersion())
+                    .append(bean.getObjetoModMan().getVersion().replace(".", "-"))
                     .append("_")
                     .append(sdf.format(new Date()));
             nombreArchivo = new StringBuilder(Util.reemplazarCaracteresEspeciales(nombreArchivo.toString()));

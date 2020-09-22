@@ -25,7 +25,6 @@ import org.primefaces.model.menu.DefaultSubMenu;
 import org.primefaces.model.menu.MenuElement;
 import org.primefaces.model.menu.MenuModel;
 import com.saviasaludeps.intrasavia.web.administracion.servicio.ConexionServicioIface;
-import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.InputStream;
@@ -46,13 +45,19 @@ public class LoginBean extends Url {
     private Login objeto = new Login();
     private ModuloVersion moduloVersion;
     private List<Empresa> empresas = new ArrayList();
+    boolean mostrarIcono;
 
     private ConexionServicioIface conexionServicio;
     
     @PostConstruct
     public void init() {
         try {
+            mostrarIcono = true;
             moduloVersion = getConexionServicio().consultarVersion();
+            ModuloManual moduloManual = getConexionServicio().consultarManual(1);
+            if (moduloManual.getArchivo() == null) {
+                mostrarIcono = false;
+            }
         } catch (Exception e) {
             moduloVersion = null;
         }
@@ -80,6 +85,14 @@ public class LoginBean extends Url {
 
     public void setObjeto(Login objeto) {
         this.objeto = objeto;
+    }
+
+    public boolean isMostrarIcono() {
+        return mostrarIcono;
+    }
+
+    public void setMostrarIcono(boolean mostrarIcono) {
+        this.mostrarIcono = mostrarIcono;
     }
 
     public List<Empresa> getEmpresasActivas() {
