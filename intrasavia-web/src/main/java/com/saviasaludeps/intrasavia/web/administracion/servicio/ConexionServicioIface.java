@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.web.administracion.servicio;
 import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
 import com.saviasaludeps.intrasavia.dominio.administracion.Login;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
+import com.saviasaludeps.intrasavia.dominio.administracion.ModuloManual;
 import com.saviasaludeps.intrasavia.dominio.administracion.ModuloVersion;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.web.conexion.bean.ContrasenaBean;
@@ -75,5 +76,13 @@ public interface ConexionServicioIface {
      * @throws Exception 
      */
     ModuloVersion consultarVersion() throws Exception;
+    
+    /**
+     * Método para consultar el manual del sistema
+     * @param id
+     * @return
+     * @throws Exception 
+     */
+    ModuloManual consultarManual(int id) throws Exception;
     
 }

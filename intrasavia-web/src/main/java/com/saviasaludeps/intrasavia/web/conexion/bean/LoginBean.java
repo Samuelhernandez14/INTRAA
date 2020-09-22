@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.web.conexion.bean;
 import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
 import com.saviasaludeps.intrasavia.dominio.administracion.Login;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
+import com.saviasaludeps.intrasavia.dominio.administracion.ModuloManual;
 import com.saviasaludeps.intrasavia.dominio.administracion.ModuloVersion;
 import com.saviasaludeps.intrasavia.web.utilidades.Conexion;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -24,9 +25,15 @@ import org.primefaces.model.menu.DefaultSubMenu;
 import org.primefaces.model.menu.MenuElement;
 import org.primefaces.model.menu.MenuModel;
 import com.saviasaludeps.intrasavia.web.administracion.servicio.ConexionServicioIface;
+import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.InputStream;
 import javax.annotation.PostConstruct;
 import javax.servlet.http.HttpServletRequest;
 import org.primefaces.context.RequestContext;
+import org.primefaces.model.DefaultStreamedContent;
+import org.primefaces.model.StreamedContent;
 
 /**
  *
@@ -141,6 +148,24 @@ public class LoginBean extends Url {
             }
         }
     }
+    
+    public StreamedContent generarManual() {
+        StreamedContent streamedContent = null;
+        try {
+            ModuloManual moduloManual = getConexionServicio().consultarManual(1);
+            File manual = new File(moduloManual.getRuta().concat(moduloManual.getArchivo()));
+            InputStream stream = new FileInputStream(manual);
+            stream.mark(0); //remember to this position!
+            streamedContent = new DefaultStreamedContent(stream, "application/pdf", moduloManual.getArchivo());
+
+        } catch (Exception ex) {
+            streamedContent = null;
+            this.addError("Error al descargar el manual: " + ex.toString() + ex.getMessage());
+            System.out.println("Error al descargar el manual: " + ex.toString() + ex.getMessage());
+            generarMensajes();
+        }
+        return streamedContent;
+    }
 
     public void restaurarEditar() {
         RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
@@ -249,6 +274,7 @@ public class LoginBean extends Url {
         item.setId("item_" + String.valueOf(_mod.getId()));
         item.setValue(_mod.getNombre());
         item.setTitle(_mod.getDescripcion());
+        item.setOnclick("sessionStorage.setItem('Modulo','" + _mod.getId() + "');");
         if (_mod.getIcono() != null && !_mod.getIcono().equals("")) {
             item.setIcon(_mod.getIcono());
         }
