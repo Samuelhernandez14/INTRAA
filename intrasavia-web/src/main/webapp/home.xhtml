@@ -103,7 +103,7 @@
                                 <p:menuitem>
                                     <p:commandButton action="#{homeBean.refrescar}" title="Inicio" icon="ui-icon-home" />
                                     <p:commandButton action="#{homeBean.cambiarContrasena}" title="Cambio Contraseña" icon="ui-icon-key" />
-                                    <p:commandButton action="#{homeBean.salir}" title="Salir del Sistema" icon="ui-icon-power" />
+                                    <p:commandButton action="#{homeBean.salir}" title="Salir del Sistema" icon="ui-icon-power" oncomplete="sessionStorage.clear();"/>
                                 </p:menuitem>
                             </p:submenu>
                         </p:menu>
