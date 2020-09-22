@@ -112,7 +112,7 @@ public class CmRadicadoServicio extends GenericoServicio implements CmRadicadoLo
                             strQuery.append(e.getValue());
                             strQuery.append(" ");
                             break;
-                        case "usuarioCrea":
+                        case "usuario":
                             strQuery.append("AND cr.usuarioCrea LIKE '%");
                             strQuery.append(e.getValue());
                             strQuery.append("%' ");
