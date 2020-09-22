@@ -26,9 +26,13 @@ import com.saviasaludeps.intrasavia.web.utilidades.Validacion;
 import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.web.gestion.bean.TareaBean;
 import com.saviasaludeps.intrasavia.web.utilidades.Correo;
+import java.io.ByteArrayInputStream;
+import java.io.DataInputStream;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -41,6 +45,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.faces.context.FacesContext;
 import javax.servlet.http.HttpServletRequest;
+import org.apache.commons.io.input.CloseShieldInputStream;
 import org.apache.poi.util.IOUtils;
 
 /**
@@ -327,7 +332,17 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                         //Insertar
                         adjuntoNuevo.setTarea(new Tarea(bean.getObjeto().getId()));
                         adjuntoNuevo.getGenerarArchivo();
-                        crearArchivo(adjuntoNuevo);
+                        if (adjuntoNuevo.getGuardado()==null && (bean.getPersonasSeleccionadas().length) > 1){
+                            String rutaArchivoGuardado = crearArchivo(adjuntoNuevo);
+                            if (!rutaArchivoGuardado.equals("")){
+                                adjuntoNuevo.setGuardado(true);
+                                adjuntoNuevo.setRutaArchivoGuardado(rutaArchivoGuardado);
+                            }
+                        } else {
+                            if (copiarArchivo(adjuntoNuevo.getRutaArchivoGuardado(), adjuntoNuevo.getRuta() + adjuntoNuevo.getArchivo())) {
+                                bean.addMensaje("No se pudo crear el archivo " + adjuntoNuevo.getRuta());
+                            }
+                        }
                         bean.auditoriaGuardar(adjuntoNuevo);
                         getTareaRemoto().insertarAdjunto(adjuntoNuevo);
                     }
@@ -471,7 +486,6 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             bean.setListaActividades(listaActividades);
             tarea.setListaActividades(listaActividades);
             //ADJUNTOS
-            //Adjuntos
             List<Adjunto> listaAdjuntos = getTareaRemoto().consultarAdjuntos(tarea.getId());
             List<Adjunto> adjuntosOriginales = new ArrayList();
             List<Adjunto> adjuntosNuevos = new ArrayList();
@@ -782,7 +796,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
         return listaAgrupadores;
     }
 
-    private boolean crearArchivo(Adjunto adjunto) {
+    private String crearArchivo(Adjunto adjunto) {
         boolean guardado = false;
         OutputStream destino = null;
         try {
@@ -791,7 +805,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             IOUtils.copy(adjunto.getInputStream(), destino);
             IOUtils.closeQuietly(adjunto.getInputStream());
             IOUtils.closeQuietly(destino);
-            guardado = true;
+            return archivo.getPath();
         } catch (IOException e) {
             guardado = false;
         } finally {
@@ -799,6 +813,32 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                 try {
                     destino.close();
                 } catch (IOException e) {
+                }
+           }
+        }
+        return "";
+    }
+    
+    private Boolean copiarArchivo(String pathOrigen,String pathDestino) {
+        boolean guardado = false;
+        InputStream inputStream = null;
+        OutputStream destino = null;
+        try {
+            File archivo = new File(pathOrigen);
+            inputStream =  new FileInputStream(archivo);
+            byte[] buffer = new byte[inputStream.available()];
+            inputStream.read(buffer);
+            File targetFile = new File(pathDestino);
+            OutputStream outStream = new FileOutputStream(targetFile);
+            outStream.write(buffer);
+            guardado=true;
+        } catch (IOException e) {
+            guardado = false;
+        } finally {
+            if (destino != null) {
+                try {
+                    destino.close();
+                 } catch (IOException e) {
                 }
            }
         }

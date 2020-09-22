@@ -97,7 +97,13 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                             strQuery += "AND t.gpAgrupadoresId.gpProyectosId.id = " + proyecto.getId() + " ";
                             break;
                         case "persona.id":
-                            strQuery += "AND t.personasId.id = " + e.getValue() + " ";
+                            if (e.getValue() instanceof Persona)
+                            {
+                                Persona persona = (Persona) e.getValue();
+                                strQuery += "AND t.personasId.id = " + persona.getId() + " ";
+                            } else {
+                                strQuery += "AND t.personasId.id = " + e.getValue() + " ";
+                            }
                             break;
                         case "nombre":
                             strQuery += "AND t.nombre LIKE '" + (String) e.getValue() + "%' ";
@@ -207,7 +213,13 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                             strQuery += "AND t.personasId.areasId.id = " + e.getValue() + " ";
                             break;
                         case "persona.id":
-                            strQuery += "AND t.personasId.id = " + e.getValue() + " ";
+                            if (e.getValue() instanceof Persona)
+                            {
+                                Persona persona = (Persona) e.getValue();
+                                strQuery += "AND t.personasId.id = " + persona.getId() + " ";
+                            } else {
+                                strQuery += "AND t.personasId.id = " + e.getValue() + " ";
+                            }
                             break;
                         case "nombre":
                             strQuery += "AND t.nombre LIKE '" + (String) e.getValue() + "%' ";

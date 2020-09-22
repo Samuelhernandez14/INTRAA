@@ -36,6 +36,8 @@ public class Adjunto extends Auditoria{
     private String ruta;
     private String archivo;
     private transient InputStream inputStream;
+    private Boolean guardado;
+    private String rutaArchivoGuardado;
     
     public String getGenerarArchivo() {
        SimpleDateFormat df = new SimpleDateFormat("YYYYMMddHHmmss");
@@ -120,6 +122,22 @@ public class Adjunto extends Auditoria{
         this.inputStream = inputStream;
     }
 
+    public Boolean getGuardado() {
+        return guardado;
+    }
+
+    public void setGuardado(Boolean guardado) {
+        this.guardado = guardado;
+    }
+
+    public String getRutaArchivoGuardado() {
+        return rutaArchivoGuardado;
+    }
+
+    public void setRutaArchivoGuardado(String rutaArchivoGuardado) {
+        this.rutaArchivoGuardado = rutaArchivoGuardado;
+    }
+    
     @Override
     public String toString() {
         return "Adjunto{" + "id=" + id + ", tarea=" + tarea + ", tipo=" + tipo + ", nombre=" + nombre + ", ruta=" + ruta + ", archivo=" + archivo + '}';
