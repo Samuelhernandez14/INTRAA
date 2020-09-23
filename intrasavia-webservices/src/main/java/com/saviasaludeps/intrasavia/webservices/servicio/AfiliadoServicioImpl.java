@@ -70,6 +70,7 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
         gsonBuilderRespuesta.serializeNulls();
         Gson gson = gsonBuilderRespuesta.create();
         AsegPortabilidad portabilidad = null;
+        boolean crearPortabilidad = true;
         try {
             String tokenWs = PropApl.getInstance().get(PropApl.WS_SERVIDOR_TOKEN);
             if (bearerToken != null && bearerToken.equals(tokenWs)) {
@@ -94,6 +95,7 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
                                     respuesta.setMsg("Correo Electrónico es inválido");
                                     respuesta.setFechaTransaccion(dateFormat.format(new Date()));
                                     response = Response.status(400).entity(gson.toJson(respuesta)).build();
+                                    crearPortabilidad = false;
                                     return response;
                                 }
                             }
@@ -107,6 +109,7 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
                                         respuesta.setMsg("Teléfono o Celular invalido");
                                         respuesta.setFechaTransaccion(dateFormat.format(new Date()));
                                         response = Response.status(400).entity(gson.toJson(respuesta)).build();
+                                        crearPortabilidad = false;
                                         return response;
                                     }
                                 } else {
@@ -115,6 +118,7 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
                                     respuesta.setMsg("Teléfono o Celular invalido");
                                     respuesta.setFechaTransaccion(dateFormat.format(new Date()));
                                     response = Response.status(400).entity(gson.toJson(respuesta)).build();
+                                    crearPortabilidad = false;
                                     return response;
                                 }
 
@@ -129,6 +133,7 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
                                         respuesta.setMsg("Teléfono o Celular invalido");
                                         respuesta.setFechaTransaccion(dateFormat.format(new Date()));
                                         response = Response.status(400).entity(gson.toJson(respuesta)).build();
+                                        crearPortabilidad = false;
                                         return response;
                                     }
                                 } else {
@@ -137,6 +142,7 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
                                     respuesta.setMsg("Teléfono o Celular invalido");
                                     respuesta.setFechaTransaccion(dateFormat.format(new Date()));
                                     response = Response.status(400).entity(gson.toJson(respuesta)).build();
+                                    crearPortabilidad = false;
                                     return response;
                                 }
 
@@ -157,6 +163,7 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
                                                 + " tiene una portabilidad en estado " + portabilidadAfiliado.getEstadoPortabilidadString() + " ; si desea generar una nueva portabilidad deberá cancelar la actual.");
                                         respuesta.setFechaTransaccion(dateFormat.format(new Date()));
                                         response = Response.status(400).entity(gson.toJson(respuesta)).build();
+                                        crearPortabilidad = false;
                                         return response;
 
                                     }
@@ -164,7 +171,7 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
 
                             }
 
-                            if (portabilidades == null || portabilidades.isEmpty()) {
+                            if (portabilidades == null || portabilidades.isEmpty() || crearPortabilidad) {
                                 Date periodoInicial = new SimpleDateFormat("yyyy-MM-dd").parse(solicitud.getPeriodoInicial());
                                 Date periodoFinal = new SimpleDateFormat("yyyy-MM-dd").parse(solicitud.getPeriodoFinal());
                                 //construccion e insercion de objeto aseg portabilidad

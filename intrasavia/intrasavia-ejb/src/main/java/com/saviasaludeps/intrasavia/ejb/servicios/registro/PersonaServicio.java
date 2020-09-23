@@ -308,7 +308,8 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
     }
 
     @Override
-    public List<Persona> consultarLista(int empresaId, Integer areaId, Integer proyectoId, String nombre) throws Exception {
+    public List<Persona> consultarLista(int empresaId, Integer areaId, 
+            Integer areaCargoId, Integer personaId, Integer proyectoId, String nombre) throws Exception {
         List<Persona> listResult = new ArrayList();
         try {
             GpProyectos gp;
@@ -317,6 +318,7 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
                 strQuery = "SELECT p "
                         + "FROM Personas p "
                         + "WHERE p.empresasId.id = :empresaid ";
+
             } else {
                 strQuery = "SELECT p "
                         + "FROM GpProyectos gp "
@@ -325,8 +327,11 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
                         //                        + "AND gp.empresasId.id = :empresaid "
                         + "AND gp.id = :proyecto ";
             }
-            if (areaId != null) {
-                strQuery += "AND p.areasId.id = :area ";
+            if (areaCargoId != null) {
+                strQuery += "AND (p.areasId.id = :area or p.id = :personaId) ";
+            } 
+            if (areaId!=null && areaCargoId==null){
+                strQuery += "AND (p.id = :personaId) ";
             }
             if (nombre != null) {
                 strQuery += "AND p.nombreCompleto LIKE :nombre ";
@@ -334,8 +339,12 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
             strQuery += "ORDER BY p.nombreCompleto ASC";
             Query query = getEntityManager().createQuery(strQuery);
             query.setParameter("empresaid", empresaId);
-            if (areaId != null) {
-                query.setParameter("area", areaId);
+            if (areaCargoId != null && areaId !=null) {
+                query.setParameter("area", areaCargoId);
+                query.setParameter("personaId", personaId);
+            } 
+            if (areaId!=null && areaCargoId==null){
+              query.setParameter("personaId", personaId);
             }
             if (proyectoId != null) {
                 query.setParameter("proyecto", proyectoId);
@@ -358,19 +367,27 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
     }
 
     @Override
-    public List<Persona> consultarTodasPorArea(Integer areaId) throws Exception {
+    public List<Persona> consultarTodasPorArea(Integer[] areasId) throws Exception {
         List<Persona> listResult = new ArrayList();
         try {
             String strQuery = "FROM Personas p "
                     + "WHERE 1 = 1 ";
-            if (areaId != null) {
-                strQuery += "AND  p.areasId.id = :area_id ";
+            if (areasId != null) {
+                boolean primeravez = true;
+                if (areasId.length>0){
+                    for (int x=0;x<=(areasId.length-1);x++){
+                        if (primeravez){
+                            strQuery += "AND  (p.areasId.id = " + areasId[x] + " ";
+                            primeravez=false;
+                        } else {
+                            strQuery += "OR p.areasId.id = " + areasId[x] + " ";
+                        }
+                    }
+                    strQuery += ") ";
+                }
             }
             strQuery += "ORDER BY p.nombres ASC";
             Query query = getEntityManager().createQuery(strQuery);
-            if (areaId != null) {
-                query.setParameter("area_id", areaId);
-            }
             List<Personas> list = query
                     .getResultList();
             for (Personas per : list) {

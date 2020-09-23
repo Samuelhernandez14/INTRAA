@@ -94,7 +94,7 @@ public interface ProyectoRemoto {
      * @return
      * @throws Exception
      */
-    List<Proyecto> consultarTodos(int empresaId, Integer areaId, Integer personaId, String nombre, Integer[] estados) throws Exception;
+    List<Proyecto> consultarTodos(int empresaId, Integer areaId, Integer areaCargoId, Integer personaId, Integer[] estados) throws Exception;
 
     /**
      * Actualizar avances y fechas inicio y final de prosecto partiendo de sus tareas

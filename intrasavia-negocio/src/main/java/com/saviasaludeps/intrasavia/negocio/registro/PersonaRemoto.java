@@ -97,7 +97,9 @@ public interface PersonaRemoto {
      * variables ingresadas.
      *
      * @param empresaId (Obligatorio) Id de la empresa
-     * @param areaId (Opcional) Id del área para restringir la consulta a las
+     * @param areaId (Opcional) Id del área de la persona
+     * @param areaCargoId (Opcional) Id del área a cargo de la persona
+     * @param personaId (Opcional) Id de la persona
      * personas del área.
      * @param proyectoId (Opcional) Id del proyecto para restringir la consulta
      * @param nombre (Opcional) segmento del nombre y/o apellido para consulta
@@ -105,10 +107,10 @@ public interface PersonaRemoto {
      * @return Retirna lista de personas encontradas
      * @throws java.lang.Exception 
      */
-    List<Persona> consultarLista(int empresaId, Integer areaId, Integer proyectoId, String nombre) throws Exception;
+    List<Persona> consultarLista(int empresaId, Integer areaId, Integer areaCargoId, Integer personaID, Integer proyectoId, String nombre) throws Exception;
     
     Persona consultarPorUsuario(int usuarioId) throws Exception;
     
-    List<Persona> consultarTodasPorArea(Integer areaId) throws Exception;
+    List<Persona> consultarTodasPorArea(Integer[] areaId) throws Exception;
     
 }

@@ -59,6 +59,8 @@ public class PropApl {
     public static final int RUTA_SERVICIO_CONCILIACION_FACTURA = 33;
     
     public static final int RUTA_ADJUNTOS_GESTION = 35;
+    
+    public static final int RUTA_MANUALES_AYUDA = 36;
 
     public PropApl() {
         try {

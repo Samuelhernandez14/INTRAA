@@ -18,6 +18,7 @@ import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
 import javax.persistence.Query;
 import javax.persistence.TemporalType;
+import javax.persistence.TypedQuery;
 
 /**
  *
@@ -74,6 +75,26 @@ public class CalendarioServicio extends GenericoServicio implements CalendarioRe
             cerrarEntityManager();
         }
         return crear;
+    }
+    
+    @Override
+    public DiaHabil consultarDia(Date fecha) throws Exception {
+        DiaHabil diaHabil = null;
+        try {
+            TypedQuery<DiasHabiles> query = em.createNamedQuery("DiasHabiles.findByFecha", DiasHabiles.class);
+            query.setParameter("fecha",fecha);
+            DiasHabiles dias = query.getSingleResult();
+            if (dias!=null){
+                diaHabil= castEntidadNegocio(dias);
+            }
+        } catch (NoResultException e) {
+            diaHabil = null;
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return diaHabil;
     }
 
     public static DiaHabil castEntidadNegocio(DiasHabiles _per) {

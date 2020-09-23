@@ -7,10 +7,12 @@ package com.saviasaludeps.intrasavia.ejb.servicios.gestion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.gestion.Actividad;
+import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpActividades;
+import com.saviasaludeps.intrasavia.ejb.entidades.GpAgrupadores;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpProyectos;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpTareas;
 import com.saviasaludeps.intrasavia.ejb.entidades.Personas;
@@ -61,7 +63,11 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "proyecto.id":
-                            strQuery += "AND a.gpTareasId.gpAgrupadoresId.gpProyectosId.id = " + (String) e.getValue() + " ";
+                            Proyecto proyecto = (Proyecto) e.getValue();
+                            strQuery += "AND a.gpTareasId.gpAgrupadoresId.gpProyectosId.id = " + proyecto.getId() + " ";
+                            break;
+                        case "agrupador.id":
+                            strQuery += "AND a.gpTareasId.gpAgrupadoresId.id = " + (String) e.getValue() + " ";
                             break;
                         case "tarea.id":
                             strQuery += "AND a.gpTareasId.id = " + e.getValue() + " ";
@@ -128,7 +134,11 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "proyecto.id":
-                            strQuery += "AND a.gpTareasId.gpAgrupadoresId.gpProyectosId.id = " + (String) e.getValue() + " ";
+                            Proyecto proyecto = (Proyecto) e.getValue();
+                            strQuery += "AND a.gpTareasId.gpAgrupadoresId.gpProyectosId.id = " + proyecto.getId() + " ";
+                            break;
+                        case "agrupador.id":
+                            strQuery += "AND a.gpTareasId.gpAgrupadoresId.id = " + (String) e.getValue() + " ";
                             break;
                         case "tarea.id":
                             strQuery += "AND a.gpTareasId.id = " + e.getValue() + " ";
@@ -345,9 +355,8 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
         Actividad obj = new Actividad();
         obj.setId(per.getId());
         Proyecto proyecto = new Proyecto();
-        //Proyecto proyecto = new Proyecto(per.getGpTareasId().get .getProyectosId().getId(), per.getTareasId().getProyectosId().getNombre(), per.getTareasId().getProyectosId().getDescripcion());
+        Agrupador agrupador = new Agrupador();
         Tarea tarea = new Tarea(per.getGpTareasId().getId(), per.getGpTareasId().getNombre(), per.getGpTareasId().getDescripcion());
-
         if (per.getGpTareasId() != null
                 && per.getGpTareasId().getGpAgrupadoresId() != null
                 && per.getGpTareasId().getGpAgrupadoresId().getGpProyectosId() != null) {
@@ -355,9 +364,13 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
             proyecto.setId(gpProyecto.getId());
             proyecto.setNombre(gpProyecto.getNombre());
             proyecto.setDescripcion(gpProyecto.getDescripcion());
+            GpAgrupadores gpAgrupador = per.getGpTareasId().getGpAgrupadoresId();
+            agrupador.setId(gpAgrupador.getId());
+            agrupador.setNombre(gpAgrupador.getNombre());
+            agrupador.setDescripcion(gpAgrupador.getDescripcion());
         }
-
         obj.setProyecto(proyecto);
+        obj.setAgrupador(agrupador);
         obj.setTarea(tarea);
         obj.setPersona(new Persona(per.getPersonasId().getId(), per.getPersonasId().getNombreCompleto()));
         obj.setFechaHora(per.getFechaHora());

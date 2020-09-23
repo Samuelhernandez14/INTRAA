@@ -19,7 +19,7 @@ import com.saviasaludeps.intrasavia.negocio.registro.AreaRemoto;
 import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.web.gestion.bean.ProyectoBean;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.HashMap;   
 import java.util.List;
 import java.util.Objects;
 
@@ -98,10 +98,12 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
 
     private void listar(ProyectoBean bean) {
         try {
+            Persona objPersona = bean.getConexion().getUsuario().getPersona();
+            Area objAreaCargo = bean.getConexion().getAreaCargo();
+            if (objPersona ==null) {
+                bean.addError("No esta definida la persona para el usuario actual");
+            }
             if (!bean.isAccionAdicional1()) {
-                Persona objPersona = bean.getConexion().getUsuario().getPersona();
-                Area objAreaCargo = bean.getConexion().getAreaCargo();
-                Area objArea = bean.getConexion().getArea();
                 bean.getParamConsulta().setParametroConsulta1((objAreaCargo == null) ? 0 : objAreaCargo.getId());
                 bean.getParamConsulta().setParametroConsulta2((objPersona == null) ? 0 : objPersona.getId());
             }
@@ -162,7 +164,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
                 return;
             } else {
                 bean.auditoriaGuardar(bean.getObjeto());
-                bean.getObjeto().setPersonaCrea(bean.getConexion().getPersona());
+                bean.getObjeto().setPersonaCrea(bean.getConexion().getUsuario().getPersona());
                 bean.getObjeto().setId(getProyectoRemoto().insertar(bean.getObjeto()));
                 if (bean.getObjeto().getListaAgrupadores() != null) {
                     for (Agrupador agrupador : bean.getObjeto().getListaAgrupadores()) {
@@ -275,7 +277,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
     public void cargaInial(ProyectoBean bean) {
         try {
 //            Usuario objUsuario = bean.getConexion().getUsuario();
-            Persona objPersona = bean.getConexion().getPersona();
+            Persona objPersona = bean.getConexion().getUsuario().getPersona();
             Area objArea = bean.getConexion().getArea();
             Area objAreaCargo = bean.getConexion().getAreaCargo();
             //--------------------------------------
@@ -284,16 +286,33 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
             //ADICIONAL 1 --> Todas las personas
             HashMap<Integer, Persona> hashPersonas = new HashMap();
             List<Persona> listaPersonas;
+            listaPersonas = new ArrayList();
             if (bean.isAccionAdicional1()) {
-                listaPersonas = getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
+                listaPersonas.addAll(getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId()));
             } else {
-                listaPersonas = getPersonaRemoto().consultarLista(
+                if (objAreaCargo!=null) {
+                    listaPersonas.addAll(
+                        getPersonaRemoto().consultarLista(
                         bean.getConexion().getEmpresa().getId(),
-                        ((objAreaCargo == null) ? 0 : objAreaCargo.getId()),
+                        objArea.getId(),
+                        objAreaCargo.getId(),
+                        objPersona.getId(),
                         null,
                         null
-                );
-                listaPersonas.add(objPersona);
+                        )
+                    );
+                } else {
+                    listaPersonas.addAll(
+                            getPersonaRemoto().consultarLista(
+                            bean.getConexion().getEmpresa().getId(),
+                            objArea.getId(),
+                            null,
+                            objPersona.getId(),
+                            null,
+                            null
+                            )
+                    );
+                }
             }
             for (Persona persona : listaPersonas) {
                 hashPersonas.put(persona.getId(), persona);
@@ -347,7 +366,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
     public List<Persona> consultarPersonasPorNombre(int empresaId, Integer areaId, String nombre) {
         List<Persona> listaPersonas;
         try {
-            listaPersonas = getPersonaRemoto().consultarLista(empresaId, areaId, null, nombre);
+            listaPersonas = getPersonaRemoto().consultarLista(empresaId, areaId, null, null, null, nombre);
         } catch (Exception ex) {
             listaPersonas = new ArrayList();
         }

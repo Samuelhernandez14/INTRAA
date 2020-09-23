@@ -52,6 +52,7 @@ public class Tarea extends Auditoria {
     private Agrupador agrupadorHijo;
     private Persona personaCrea;
     private Area area;
+    private int recurrenciaDuracionTarea;
 
     public Tarea() {
     }
@@ -309,6 +310,14 @@ public class Tarea extends Auditoria {
 
     public void setArea(Area area) {
         this.area = area;
+    }
+
+    public int getRecurrenciaDuracionTarea() {
+        return recurrenciaDuracionTarea;
+    }
+
+    public void setRecurrenciaDuracionTarea(int recurrenciaDuracionTarea) {
+        this.recurrenciaDuracionTarea = recurrenciaDuracionTarea;
     }
     
 }

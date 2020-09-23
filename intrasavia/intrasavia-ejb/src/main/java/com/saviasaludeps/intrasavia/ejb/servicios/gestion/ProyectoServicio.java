@@ -54,6 +54,8 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                 if (paramConsulta.getParametroConsulta1() != null) {
                     where += "AND ( ";
                     where += "p.areasId.id = " + paramConsulta.getParametroConsulta1() + " ";
+                    where += "OR p.personasId.areasId.id = " + paramConsulta.getParametroConsulta1() + " ";
+                    where += "OR p.personasIdCrea.areasId.id = " + paramConsulta.getParametroConsulta1() + " ";
                 }
                 if (paramConsulta.getParametroConsulta2() != null) {
                     if (where.equals("")) {
@@ -62,6 +64,7 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                         where += "OR ";
                     }
                     where += "p.personasId.id = " + paramConsulta.getParametroConsulta2() + " ";
+                    where += "OR p.personasIdCrea.id = " + paramConsulta.getParametroConsulta2() + " ";
                 }
                 where += ") ";
                 strQuery += where;
@@ -115,6 +118,7 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                 if (paramConsulta.getParametroConsulta1() != null) {
                     where += "AND ( ";
                     where += "p.areasId.id = " + paramConsulta.getParametroConsulta1() + " ";
+                    where += "OR p.personasId.areasId.id = " + paramConsulta.getParametroConsulta1() + " ";
                 }
                 if (paramConsulta.getParametroConsulta2() != null) {
                     if (where.equals("")) {
@@ -123,6 +127,7 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                         where += "OR ";
                     }
                     where += "p.personasId.id = " + paramConsulta.getParametroConsulta2() + " ";
+                    where += "OR p.personasIdCrea.id = " + paramConsulta.getParametroConsulta2() + " ";
                 }
                 where += ") ";
                 strQuery += where;
@@ -390,7 +395,8 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
     }
 
     @Override
-    public List<Proyecto> consultarTodos(int empresaId, Integer areaId, Integer personaId, String nombre, Integer[] estados) throws Exception {
+    public List<Proyecto> consultarTodos(int empresaId, Integer areaId, Integer areaCargoId,
+            Integer personaId, Integer[] estados) throws Exception {
         List<Proyecto> listResult = new ArrayList();
         try {
             String strQuery = "SELECT p FROM GpProyectos p "
@@ -402,9 +408,6 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                     strQuery += "AND (p.areasId.id = :area_id ";
                     strQuery += "OR p.personasId.id = :persona_id) ";
                 }
-            }
-            if (nombre != null) {
-                strQuery += "AND p.nombre LIKE '%:nombre%' ";
             }
             if (estados != null) {
                 boolean primero = true;
@@ -427,9 +430,6 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                     query.setParameter("area_id", areaId);
                 }
             }
-            if (nombre != null) {
-                query.setParameter("nombre", nombre);
-            }
             List<GpProyectos> list = query.getResultList();
             for (GpProyectos per : list) {
                 Proyecto obj = castEntidadNegocio(per);
@@ -440,13 +440,20 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                 }
                 listResult.add(obj);
             }
+            //PROYECTOS QUE TIENEN TAREAS RELACIONADAS CON EL USUARIO - PERSONA
             if (personaId != null) {
-                //Agregar a la lista proyectos de tareas
                 strQuery = "SELECT DISTINCT p FROM GpTareas t "
                         + "LEFT JOIN t.gpAgrupadoresId a "
                         + "LEFT JOIN a.gpProyectosId p "
                         + "WHERE (p.personasId.id = :persona_tarea_id "
-                        + "OR t.personasId.id = :persona_tarea_id) ";
+                        + "OR t.personasId.id = :persona_tarea_id "
+                        + "OR t.personasIdCrea.id = :persona_tarea_id_crea) ";
+                 //SI TIENE AREA A CARGO INCLUIR LOS PROYECTOS QUE TIENEN TAREAS 
+                //CREADAS POR LOS MIEMBROS O ASIGNADAS A LOS MIEMBROS
+                if (areaCargoId!=null) {
+                    strQuery += "OR (t.personasId.areasId.id = :area_cargo_id "
+                             + "OR t.personasIdCrea.areasId.id = :area_cargo_id) ";
+                }
                 if (estados != null) {
                     boolean primero = true;
                     for (int i = 0; i <= (estados.length - 1); i++) {
@@ -461,8 +468,10 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                 }
                 strQuery += "ORDER BY p.nombre ASC";
                 query = getEntityManager().createQuery(strQuery);
-                if (personaId != null) {
-                    query.setParameter("persona_tarea_id", personaId);
+                query.setParameter("persona_tarea_id", personaId);
+                query.setParameter("persona_tarea_id_crea", personaId);
+                if (areaCargoId!=null) { 
+                    query.setParameter("area_cargo_id", areaCargoId);
                 }
                 list = query.getResultList();
                 for (GpProyectos per : list) {
@@ -472,6 +481,8 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                     } catch (Exception e) {
                         obj.setNombre("- " + per.getNombre());
                     }
+                    //Prevenir duplicados en lista debido a doble select
+                    //TODO Cambiar el query para evitar double select
                     if (!isSetProyecto(listResult, obj.getId())) {
                         listResult.add(obj);
                     }

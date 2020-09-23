@@ -30,13 +30,6 @@ public interface TareaServicioIface {
      */
     List<Agrupador> consultarAgrupadoresPorProyecto(Integer proyectoId);  
 
-    /**
-     * Consultar personas por area con tarea asignada o responsable del área
-     * @param areaId
-     * @return 
-     */
-    List<Persona> consultarAsignadosPorAreaFiltro(Integer areaId);  
-    
     void consultarAsignadosPorArea(TareaBean bean);  
 
 }
