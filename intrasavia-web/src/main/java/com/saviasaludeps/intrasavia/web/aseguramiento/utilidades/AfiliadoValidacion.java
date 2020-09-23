@@ -1354,7 +1354,7 @@ public class AfiliadoValidacion {
         String mensaje = "";
         try {
             if (objeto.getRegimen().equals(AfiliadosBean.REGIMEN_SUBSIDIADO) 
-                    && objeto.getAfiliacionUbicacion().getId() != objeto.getResidenciaUbicacion().getId()) {
+                    && objeto.getAfiliacionUbicacion().getId().compareTo(objeto.getResidenciaUbicacion().getId()) != 0) {
                 mensaje = "El municipio de afiliación y el municipio de residencia no puede ser diferentes si el régimen del afiliado es Subsidiado.";
             }
         }catch (Exception e) {
