@@ -321,7 +321,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                     tarea.setFechaInicioReal(new Date());
             }
             //Agregar fecha fin real si la tarea paso a finalizado y no se le asigno fecha fin real
-            if (tarea.getFechaFinReal()==null && bean.getObjeto().getEstado()==Tarea.ESTADO_EN_PROCESO) {
+            if (tarea.getFechaFinReal()==null && bean.getObjeto().getEstado()==Tarea.ESTADO_FINALIZADO) {
                 tarea.setFechaFinReal(new Date());
             }
             int estado = bean.getObjeto().getEstado();

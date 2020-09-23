@@ -30,7 +30,9 @@ public class ValidarIntervaloFechas implements Validator {
         }
         UIInput objetoFechaDesde = (UIInput) component.getAttributes().get("fechaDesde");
         if (objetoFechaDesde == null) {
-            return;
+            throw new ValidatorException(new FacesMessage(FacesMessage.SEVERITY_ERROR, "ERROR: ", "Por favor ingresa la fecha inicial"));
+        } else if (objetoFechaDesde.getValue()==null) {
+            throw new ValidatorException(new FacesMessage(FacesMessage.SEVERITY_ERROR, "ERROR: ", "Por favor ingresa la fecha inicial"));
         }
         Date fechaDesde = (Date) objetoFechaDesde.getValue();
         Date fechaHasta = (Date) value;

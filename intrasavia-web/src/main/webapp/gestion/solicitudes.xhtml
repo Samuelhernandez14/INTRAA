@@ -482,7 +482,7 @@
                                         <p:outputLabel value="Persona Asignada" for="asignadoSistemaCreacion"/>
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu disabled="#{!solicitudBean.accionAdicional1}" id="asignadoSistemaCreacion" label="Persona Asignada" value="#{solicitudBean.objeto.personaAsignada}" converter="personaConverterSolicitante" effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Persona Asignada: Este campo es obligatorio.">  
+                                        <p:selectOneMenu id="asignadoSistemaCreacion" label="Persona Asignada" value="#{solicitudBean.objeto.personaAsignada}" converter="personaConverterSolicitante" effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Persona Asignada: Este campo es obligatorio.">  
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                             <f:selectItems value="#{solicitudBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
                                         </p:selectOneMenu>

@@ -811,6 +811,26 @@ public class KanbanBean extends Url {
         RequestContext.getCurrentInstance().update("frmKanban:kanban:kanbanTareas");
         generarMensajes();
     }
+    
+    public String crearEnlaces(String content){
+        String[] linksPosibles = content.split(" ");
+        for (int i = 0; i < linksPosibles.length; i++){
+            if (linksPosibles[i].startsWith("www")) {
+                 linksPosibles[i] = "https://" + linksPosibles[i];
+            }
+            if (linksPosibles[i].startsWith("https://")||linksPosibles[i].startsWith("http://")) {
+                linksPosibles[i] = "<a href='"+linksPosibles[i]+"' target='_blank'>"+linksPosibles[i]+"</a>";
+            }
+        }
+        StringBuilder sbStr = new StringBuilder();
+        for (int i = 0; i <= (linksPosibles.length-1); i++) {
+            if (i > 0) {
+                sbStr.append(" ");
+            }
+            sbStr.append(linksPosibles[i]);
+        }
+        return sbStr.toString();
+    }
 
     public Persona getPersonaFiltro() {
         return personaFiltro;

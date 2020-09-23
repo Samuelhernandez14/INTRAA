@@ -19,6 +19,12 @@
             <h:form id="login">
                 <p:growl autoUpdate="true" showDetail="true" sticky="false"/>
 
+                <div style="bottom:10px; width:100%;" align="right">
+                    <p:commandLink onclick="PrimeFaces.monitorDownload();" immediate="true" ajax="false" title="Ayuda" rendered="#{loginBean.mostrarIcono}">
+                        <p:graphicImage value="/resources/images/ayuda.png" />
+                        <p:fileDownload value="#{loginBean.generarManual()}" />
+                    </p:commandLink>
+                </div>
                 <div class="cajaIngreso" style="position:relative; opacity: 0.95;">
                     <div align="center">
                         <div style="padding-top: 30px;">
@@ -51,7 +57,7 @@
                                 </div>
                             </div>
                             <div style="padding-top: 50px;">
-                                <p:commandButton value="Ingresar" action="#{loginBean.validarConexion}" icon="ui-icon-circle-check" />
+                                <p:commandButton value="Ingresar" action="#{loginBean.validarConexion}" icon="ui-icon-circle-check" oncomplete="sessionStorage.clear();"/>
                             </div>
                             <div style="padding-top: 25px;">                                
                                 <p:commandLink action="#{loginBean.restaurarEditar}" immediate="true" > Recordar Contraseña </p:commandLink>  
@@ -62,10 +68,10 @@
                 <div style="position:absolute; bottom:10px; width:100%; right: 10px;">
                     <div style="float: right; padding: 48px 10px 0 0; ">
                         <p:outputLabel title="Fecha compilación: #{loginBean.moduloVersion.fechaVersion}" style="color: #8c929a; font-family: sans-serif; font-size: medium;" 
-                                       value="#{loginBean.moduloVersion.modulo.nombre} Versión #{loginBean.moduloVersion.version}"/>
-<!--                        <a title="Savia Salud EPS" href="http://www.saviasaludeps.com/" target="_blank">
-                            <h:graphicImage value="/resources/images/logo_empresa.png"/>
-                        </a>-->
+                                       value="#{loginBean.moduloVersion.modulo.nombre} #{loginBean.moduloVersion.modulo.nombre == '' ? '' : 'Versión'}  #{loginBean.moduloVersion.version}"/>
+                        <!--                        <a title="Savia Salud EPS" href="http://www.saviasaludeps.com/" target="_blank">
+                                                    <h:graphicImage value="/resources/images/logo_empresa.png"/>
+                                                </a>-->
                     </div>
                 </div>
             </h:form>

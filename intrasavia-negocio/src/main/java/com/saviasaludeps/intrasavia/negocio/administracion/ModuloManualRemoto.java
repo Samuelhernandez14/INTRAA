@@ -1,0 +1,55 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.saviasaludeps.intrasavia.negocio.administracion;
+
+import com.saviasaludeps.intrasavia.dominio.administracion.ModuloManual;
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import java.util.List;
+
+/**
+ *
+ * @author Jaime Andres Olarte
+ */
+public interface ModuloManualRemoto {
+    
+    int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception;
+    
+    List<ModuloManual> consultarLista(ParamConsulta paramConsulta) throws Exception;
+    
+    /**
+     * Método para consultar por ID
+     * @param id
+     * @return 
+     * @throws java.lang.Exception 
+     */
+    ModuloManual consultar(int id) throws Exception;
+    
+    /**
+     * Método para consultar por Modulo
+     * @param id
+     * @param actual
+     * @return
+     * @throws Exception 
+     */
+    ModuloManual consultarXModulo(int id, boolean actual) throws Exception;
+    
+    int insertar(ModuloManual objeto) throws Exception;
+    
+    /**
+     * Permite actualizar todos los Modulos_Manual a false de un modulo.
+     * @param modulos_id
+     * @throws Exception 
+     */
+    void actualizarXModulo(int modulos_id) throws Exception;
+    
+    /**
+     * Método que permite actualizar el campo actual de la tabla Modulos_Manual.
+     * @param id
+     * @param actual
+     * @throws Exception 
+     */
+    void actualizarActual(int id, boolean actual) throws Exception;
+}

@@ -515,10 +515,10 @@ public class TareaBean extends Url {
     public String crearEnlaces(String content){
         String[] linksPosibles = content.split(" ");
         for (int i = 0; i < linksPosibles.length; i++){
-            String regex = "^(https?:\\/\\/)?(www\\.)?([\\w]+\\.)+[‌​\\w]{2,63}\\/?$"; 
-            if(Pattern.matches(regex, linksPosibles[i])){
-                if (linksPosibles[i].startsWith("www"))
-                    linksPosibles[i] = "https://" + linksPosibles[i];
+            if (linksPosibles[i].startsWith("www")) {
+                 linksPosibles[i] = "https://" + linksPosibles[i];
+            }
+            if (linksPosibles[i].startsWith("https://")||linksPosibles[i].startsWith("http://")) {
                 linksPosibles[i] = "<a href='"+linksPosibles[i]+"' target='_blank'>"+linksPosibles[i]+"</a>";
             }
         }

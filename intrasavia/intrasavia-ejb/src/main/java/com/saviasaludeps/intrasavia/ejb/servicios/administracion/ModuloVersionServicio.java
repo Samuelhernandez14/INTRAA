@@ -38,7 +38,22 @@ public class ModuloVersionServicio extends GenericoServicio implements ModuloVer
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "id":
-                            strQuery += "AND mv.modulosId.id = " + (String) e.getValue() + " ";
+                            strQuery += " AND mv.modulosId.id = " + (String) e.getValue() + " ";
+                            break;
+                        case "version":
+                            strQuery += " AND mv.version LIKE '%" + (String) e.getValue() + "%' ";
+                            break;
+                        case "fechaVersion":
+                            strQuery += " AND mv.fechaVersion = " + (String) e.getValue() + " ";
+                            break;
+                        case "usuarioCrea":
+                            strQuery += " AND mv.usuarioCrea LIKE '%" + (String) e.getValue() + "%' ";
+                            break;
+                        case "fechaHoraCrea":
+                            strQuery += " AND mv.fechaHoraCrea = " + (String) e.getValue() + " ";
+                            break;
+                        case "descripcion":
+                            strQuery += " AND mv.descripcion LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                     }
                 }
@@ -68,7 +83,22 @@ public class ModuloVersionServicio extends GenericoServicio implements ModuloVer
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "id":
-                            strQuery += "AND mv.modulosId.id = " + (String) e.getValue() + " ";
+                            strQuery += " AND mv.modulosId.id = " + (String) e.getValue() + " ";
+                            break;
+                        case "version":
+                            strQuery += " AND mv.version LIKE '%" + (String) e.getValue() + "%' ";
+                            break;
+                        case "fechaVersion":
+                            strQuery += " AND mv.fechaVersion = " + (String) e.getValue() + " ";
+                            break;
+                        case "usuarioCrea":
+                            strQuery += " AND mv.usuarioCrea LIKE '%" + (String) e.getValue() + "%' ";
+                            break;
+                        case "fechaHoraCrea":
+                            strQuery += " AND mv.fechaHoraCrea = " + (String) e.getValue() + " ";
+                            break;
+                        case "descripcion":
+                            strQuery += " AND mv.descripcion LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                     }
                 }
