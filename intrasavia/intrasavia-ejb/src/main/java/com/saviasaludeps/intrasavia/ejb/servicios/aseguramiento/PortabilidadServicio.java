@@ -60,15 +60,15 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
                             strQuery += "AND a.asegAfiliadosId.maeTipoDocumentoId = " + e.getValue() + " ";
                             break;
                         case "asegAfiliado.numeroDocumento":
-                            strQuery += "AND a.asegAfiliadosId.numeroDocumento LIKE '%" + e.getValue() + "%' ";
+                            strQuery += "AND a.asegAfiliadosId.numeroDocumento = '" + e.getValue() + "' ";
                             break;
                         case "asegAfiliado.nombres":
-                            strQuery += "AND (a.asegAfiliadosId.primerNombre LIKE '%" + e.getValue() + "%' "
-                                    + "OR a.asegAfiliadosId.segundoNombre LIKE '%" + e.getValue() + "%') ";
+                            strQuery += "AND (a.asegAfiliadosId.primerNombre = '" + e.getValue() + "' "
+                                    + "OR a.asegAfiliadosId.segundoNombre = '" + e.getValue() + "') ";
                             break;
                         case "asegAfiliado.apellidos":
-                            strQuery += "AND (a.asegAfiliadosId.primerApellido LIKE '%" + e.getValue() + "%' "
-                                    + "OR a.asegAfiliadosId.segundoApellido LIKE '%" + e.getValue() + "%') ";
+                            strQuery += "AND (a.asegAfiliadosId.primerApellido = '" + e.getValue() + "' "
+                                    + "OR a.asegAfiliadosId.segundoApellido = '" + e.getValue() + "') ";
                             break;
                         case "asegAfiliado.genero":
                             strQuery += "AND a.asegAfiliadosId.genero = " + e.getValue() + " ";
@@ -86,10 +86,10 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
                             strQuery += "AND a.origenSolicitud = " + e.getValue() + " ";
                             break;
                         case "ubicacion.nombre":
-                            strQuery += "AND a.ubicacionesId.nombre LIKE '%" + e.getValue() + "%' ";
+                            strQuery += "AND a.ubicacionesId.nombre = '" + e.getValue() + "' ";
                             break;
                         case "cntPrestadorSede.nombreSede":
-                            strQuery += "AND a.cntPrestadorSedesId.nombreSede LIKE '%" + e.getValue() + "%' ";
+                            strQuery += "AND a.cntPrestadorSedesId.nombreSede = '" + e.getValue() + "' ";
                         break;
                     }
                 }
@@ -115,48 +115,48 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
         if (paramConsulta.getFiltros() != null && !paramConsulta.getFiltros().isEmpty()) {
             for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                 switch ((String) e.getKey()) {
-                    case "id":
-                        strQuery += "AND a.id = " + e.getValue() + " ";
-                        break;
-                    case "estadoPortabilidad":
-                        strQuery += "AND a.estadoPortabilidad = " + e.getValue() + " ";
-                        break;
-                    case "asegAfiliado.maeTipoDocumento":
-                        strQuery += "AND a.asegAfiliadosId.maeTipoDocumentoId = " + e.getValue() + " ";
-                        break;
-                    case "asegAfiliado.numeroDocumento":
-                        strQuery += "AND a.asegAfiliadosId.numeroDocumento LIKE '%" + e.getValue() + "%' ";
-                        break;
-                    case "asegAfiliado.nombres":
-                        strQuery += "AND (a.asegAfiliadosId.primerNombre LIKE '%" + e.getValue() + "%' "
-                                + "OR a.asegAfiliadosId.segundoNombre LIKE '%" + e.getValue() + "%') ";
-                        break;
-                    case "asegAfiliado.apellidos":
-                        strQuery += "AND (a.asegAfiliadosId.primerApellido LIKE '%" + e.getValue() + "%' "
-                                + "OR a.asegAfiliadosId.segundoApellido LIKE '%" + e.getValue() + "%') ";
-                        break;
-                    case "asegAfiliado.genero":
-                        strQuery += "AND a.asegAfiliadosId.genero = " + e.getValue() + " ";
-                        break;
-                    case "periodoInicial":
-                        strQuery += "AND a.periodoInicial = " + e.getValue() + " ";
-                        break;
-                    case "periodoFinal":
-                        strQuery += "AND a.periodoFinal = " + e.getValue() + " ";
-                        break;
-                    case "tipoPortabilidad":
-                        strQuery += "AND a.tipoPortabilidad = " + e.getValue() + " ";
-                        break;
-                    case "origenSolicitud":
-                        strQuery += "AND a.origenSolicitud = " + e.getValue() + " ";
-                        break;
-                    case "ubicacion.nombre":
-                            strQuery += "AND a.ubicacionesId.nombre LIKE '%" + e.getValue() + "%' ";
+                        case "id":
+                            strQuery += "AND a.id = " + e.getValue() + " ";
                             break;
-                    case "cntPrestadorSede.nombreSede":
-                            strQuery += "AND a.cntPrestadorSedesId.nombreSede LIKE '%" + e.getValue() + "%' ";
+                        case "estadoPortabilidad":
+                            strQuery += "AND a.estadoPortabilidad = " + e.getValue() + " ";
+                            break;
+                        case "asegAfiliado.maeTipoDocumento":
+                            strQuery += "AND a.asegAfiliadosId.maeTipoDocumentoId = " + e.getValue() + " ";
+                            break;
+                        case "asegAfiliado.numeroDocumento":
+                            strQuery += "AND a.asegAfiliadosId.numeroDocumento = '" + e.getValue() + "' ";
+                            break;
+                        case "asegAfiliado.nombres":
+                            strQuery += "AND (a.asegAfiliadosId.primerNombre = '" + e.getValue() + "' "
+                                    + "OR a.asegAfiliadosId.segundoNombre = '" + e.getValue() + "') ";
+                            break;
+                        case "asegAfiliado.apellidos":
+                            strQuery += "AND (a.asegAfiliadosId.primerApellido = '" + e.getValue() + "' "
+                                    + "OR a.asegAfiliadosId.segundoApellido = '" + e.getValue() + "') ";
+                            break;
+                        case "asegAfiliado.genero":
+                            strQuery += "AND a.asegAfiliadosId.genero = " + e.getValue() + " ";
+                            break;
+                        case "periodoInicial":
+                            strQuery += "AND a.periodoInicial = " + e.getValue() + " ";
+                            break;
+                        case "periodoFinal":
+                            strQuery += "AND a.periodoFinal = " + e.getValue() + " ";
+                            break;
+                        case "tipoPortabilidad":
+                            strQuery += "AND a.tipoPortabilidad = " + e.getValue() + " ";
+                            break;
+                        case "origenSolicitud":
+                            strQuery += "AND a.origenSolicitud = " + e.getValue() + " ";
+                            break;
+                        case "ubicacion.nombre":
+                            strQuery += "AND a.ubicacionesId.nombre = '" + e.getValue() + "' ";
+                            break;
+                        case "cntPrestadorSede.nombreSede":
+                            strQuery += "AND a.cntPrestadorSedesId.nombreSede = '" + e.getValue() + "' ";
                         break;
-                }
+                    }
             }
         }
         strQuery += "ORDER BY ";

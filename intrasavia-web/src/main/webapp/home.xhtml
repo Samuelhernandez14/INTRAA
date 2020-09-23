@@ -80,7 +80,7 @@
                                     
                                     <p:inputText id="txtModulo" class="txtModulo" value="#{homeBean.moduloAbierto}" style="visibility: hidden"/>
                                     <p:commandLink onclick="PrimeFaces.monitorDownload();" title="Ayuda" ajax="false" process="@form">
-                                        <h:graphicImage value="/resources/images/interrogante.png" style="height: 50px;"/>
+                                        <h:graphicImage value="/resources/images/ayuda.png" />
                                         <p:fileDownload value="#{homeBean.generarManual()}" />
                                     </p:commandLink>
                                 </h:form>                                
@@ -101,7 +101,7 @@
                                     </h:selectOneMenu>
                                 </p:menuitem>
                                 <p:menuitem>
-                                    <p:commandButton action="#{homeBean.refrescar}" title="Inicio" icon="ui-icon-home" />
+                                    <p:commandButton action="#{homeBean.refrescar}" title="Inicio" icon="ui-icon-home" oncomplete="sessionStorage.clear();"/>
                                     <p:commandButton action="#{homeBean.cambiarContrasena}" title="Cambio Contraseña" icon="ui-icon-key" />
                                     <p:commandButton action="#{homeBean.salir}" title="Salir del Sistema" icon="ui-icon-power" oncomplete="sessionStorage.clear();"/>
                                 </p:menuitem>

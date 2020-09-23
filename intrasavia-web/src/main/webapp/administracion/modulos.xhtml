@@ -338,7 +338,7 @@
                                 <p:column headerText="Fecha" sortBy="#{objModMan.fechaVersion}">
                                     <h:outputText value="#{objModMan.fechaVersion}"/>
                                 </p:column>
-                                <p:column headerText="Ruta" sortBy="#{objModMan.ruta}" filterBy="#{objModMan.ruta}">
+                                <p:column headerText="Ruta" sortBy="#{objModMan.ruta}" filterBy="#{objModMan.ruta}" rendered="false">
                                     <f:facet name="filter">
                                         <p:inputText label="Ruta" style="width: 90%;" onchange="PF('objModMan').filter()"/>
                                     </f:facet>
@@ -357,7 +357,9 @@
                                     <h:outputText value="#{objModMan.usuarioCrea}"/>
                                 </p:column>
                                 <p:column headerText="Fecha Hora Creación" sortBy="#{objModMan.fechaHoraCrea}">
-                                    <h:outputText value="#{objModMan.fechaHoraCrea}"/>
+                                    <h:outputText value="#{objModMan.fechaHoraCrea}">
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                    </h:outputText>
                                 </p:column>
                                 <p:column headerText="Versión Actual">
                                     <p:selectBooleanCheckbox value="#{objModMan.actual}">

@@ -444,6 +444,10 @@ public class ModuloBean extends Url {
         super.setDoAccion(ACCION_MODIFICAR);
         setObjetoModMan(manual);
         getModuloServicio().Accion(this);
+        setObjetoModMan(new ModuloManual());
+        getObjetoModMan().setModulo(new Modulo(manual.getModulo().getId()));
+        getObjetoModMan().getModulo().setNombre(manual.getModulo().getNombre());
+        getObjetoModMan().setActual(true);
         RequestContext.getCurrentInstance().reset("frmManual");
         RequestContext.getCurrentInstance().update("frmManual");
         procesoFinal();
