@@ -448,6 +448,12 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                         + "WHERE (p.personasId.id = :persona_tarea_id "
                         + "OR t.personasId.id = :persona_tarea_id "
                         + "OR t.personasIdCrea.id = :persona_tarea_id_crea) ";
+                 //SI TIENE AREA A CARGO INCLUIR LOS PROYECTOS QUE TIENEN TAREAS 
+                //CREADAS POR LOS MIEMBROS O ASIGNADAS A LOS MIEMBROS
+                if (areaCargoId!=null) {
+                    strQuery += "OR (t.personasId.areasId.id = :area_cargo_id "
+                             + "OR t.personasIdCrea.areasId.id = :area_cargo_id) ";
+                }
                 if (estados != null) {
                     boolean primero = true;
                     for (int i = 0; i <= (estados.length - 1); i++) {
@@ -459,12 +465,6 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                         }
                     }
                     strQuery += ") ";
-                }
-                //SI TIENE AREA A CARGO INCLUIR LOS PROYECTOS QUE TIENEN TAREAS 
-                //CREADAS POR LOS MIEMBROS O ASIGNADAS A LOS MIEMBROS
-                if (areaCargoId!=null) {
-                    strQuery += "OR (t.personasId.areasId.id = :area_cargo_id "
-                             + "OR t.personasIdCrea.areasId.id = :area_cargo_id) ";
                 }
                 strQuery += "ORDER BY p.nombre ASC";
                 query = getEntityManager().createQuery(strQuery);
