@@ -89,6 +89,7 @@
     margin-left: 9px;
     font-size: 0.9em;
     letter-spacing: -0.2px;
+    word-break: break-word;
 }
 
 .kanban_tarea .ui-panel-titlebar a {
