@@ -59,7 +59,7 @@
                         <h:outputText value="#{obj.idGlosaRespuesta}" title="#{obj.idGlosaRespuesta}"/>
                     </p:column>
 
-                    <p:column headerText="Número Radicado" sortBy="#{obj.radicado}" filterBy="#{obj.radicado}">
+                    <p:column headerText="Id Radicado" sortBy="#{obj.id}" filterBy="#{obj.id}">
                         <f:facet name="filter">
                             <p:inputText maxlength="64" style="width: 95%;" onkeypress="
                                     if (event.keyCode === 13) {
@@ -67,7 +67,7 @@
                                         return false;
                                     }" onchange="PF('tablaWidget').filter()" />
                         </f:facet>
-                        <h:outputText value="#{obj.radicado}" title="#{obj.radicado}"/>
+                        <h:outputText value="#{obj.id}" title="#{obj.id}"/>
                     </p:column>
 
                     <p:column headerText="Estado Sincronización" sortBy="#{obj.estado}">                        
@@ -152,6 +152,9 @@
                             </p:column>
                             <p:column headerText="Id Conciliación">
                                    <h:outputText value="#{sincronizacion.cmConciliacion.id}" />
+                            </p:column>
+                            <p:column headerText="Estado Transacción" sortBy="#{sincronizacion.estadoTransacion}" >
+                                <h:outputText value="#{sincronizacion.estadoTransacionStr}" />
                             </p:column>
                             <p:column headerText="Código Retorno" sortBy="#{sincronizacion.codigoRetorno}">
                                 <h:outputText value="#{sincronizacion.codigoRetorno}" />
@@ -243,8 +246,8 @@
                             <p:column headerText="Id Sincronización Paquete" sortBy="#{sincronizacionPaquete.id}">
                                 <h:outputText value="#{sincronizacionPaquete.id}" />
                             </p:column>                  
-                            <p:column headerText="Estado Transacción">
-                                <h:outputText value="#{sincronizacionPaquete.estadoTransacion}" />
+                            <p:column headerText="Estado Transacción" sortBy="#{sincronizacionPaquete.estadoTransacion}" >
+                                <h:outputText value="#{sincronizacionPaquete.estadoTransacionStr}" />
                             </p:column>
                             <p:column headerText="Código Retorno" sortBy="#{sincronizacionPaquete.codigoRetorno}">
                                 <h:outputText value="#{sincronizacionPaquete.codigoRetorno}" />
