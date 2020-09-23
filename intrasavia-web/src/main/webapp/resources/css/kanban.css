@@ -291,3 +291,7 @@
   visibility: visible;
   opacity: 1;
 }
+
+.ui-panel .ui-panel-content {
+    word-break: break-word;
+}
