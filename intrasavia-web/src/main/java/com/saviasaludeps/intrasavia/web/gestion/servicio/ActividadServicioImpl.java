@@ -181,7 +181,7 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
             Persona objPersona = bean.getConexion().getUsuario().getPersona();
             Area objArea = bean.getConexion().getArea();
             Area objAreaCargo = bean.getConexion().getAreaCargo();
-            Integer[] estados = {Proyecto.ESTADO_EN_PROCESO, Proyecto.ESTADO_FINALIZADO};
+            Integer[] estados = {Proyecto.ESTADO_EN_PROCESO};
             //--------------------------------------
             //CARGAR PROYECTOS
             Integer[] estadosProyectos = {Proyecto.ESTADO_EN_PROCESO};
@@ -255,7 +255,7 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
                         bean.getConexion().getEmpresa().getId(),
                         objArea.getId(),
                         objAreaCargo.getId(),
-                        null,
+                        objPersona.getId(),
                         null,
                         null
                         )
@@ -266,7 +266,7 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
                             bean.getConexion().getEmpresa().getId(),
                             objArea.getId(),
                             null,
-                            null,
+                            objPersona.getId(),
                             null,
                             null
                             )
