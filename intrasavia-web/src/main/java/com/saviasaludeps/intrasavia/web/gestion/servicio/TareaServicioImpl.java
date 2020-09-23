@@ -213,7 +213,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                 return;
             }
             if (tarea.getPersona().getId() != bean.getConexion().getUsuario().getPersona().getId()) {
-                bean.addError("Solamente " + tarea.getPersona().getNombreCompleto() + " puede editar la tarea");
+                bean.addError("Solamente " + tarea.getPersonaCrea().getNombreCompleto() + " puede editar la tarea");
                 return;
             }
             bean.setEstadoAnterior(tarea.getEstado());
