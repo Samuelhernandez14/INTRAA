@@ -157,6 +157,7 @@ public class ReporteHilo extends Thread {
                 // Controlamos el estado de Registros, si es cero, se rechaza el Reporte
                 if (registros == 0) {
                     reporte.setEstado(ESTADO_RECHAZADO);
+                    reporte.setObservacion("No existen registros en el rango de fechas del reporte.");
                     //procedemos a desmarcar las novedades que fueron marcadas por el reporte
                     getNovedadAfiliadoRemoto().actualizarNovedadesPorIdReporte(reporte.getId());
                 } else {
@@ -175,6 +176,9 @@ public class ReporteHilo extends Thread {
                 getNovedadAfiliadoRemoto().actualizarNovedadesPorIdReporte(reporte.getId());
                 //3.2 ERR procedemos a la acualización del registro del Reporte (AsegInforme) como Rechazado con 0 registros
                 reporte.setRegistros(0);
+                if (listaAfiliadosNuevosMS != null) {
+                    reporte.setObservacion("No existen registros en el rango de fechas del reporte.");
+                }
                 reporte.setEstado(ESTADO_RECHAZADO);
                 reporte.setFechaHoraFin(new Date());
                 getReporteRemoto().actualizar(reporte);
@@ -224,6 +228,7 @@ public class ReporteHilo extends Thread {
                 // Controlamos el estado de Registros, si es cero, se rechaza el Reporte
                 if (registros == 0) {
                     reporte.setEstado(ESTADO_RECHAZADO);
+                    reporte.setObservacion("No existen registros en el rango de fechas del reporte.");
                     //procedemos a desmarcar las novedades que fueron marcadas por el reporte
                     getNovedadAfiliadoRemoto().actualizarNovedadesPorIdReporte(reporte.getId());
                 } else {
@@ -242,6 +247,9 @@ public class ReporteHilo extends Thread {
                 getNovedadAfiliadoRemoto().actualizarNovedadesPorIdReporte(reporte.getId());
                 //3.2 ERR procedemos a la acualización del registro del Reporte (AsegInforme) como Rechazado con 0 registros
                 reporte.setRegistros(0);
+                if (listaNovedadesAfiliadoNS != null) {
+                    reporte.setObservacion("No existen registros en el rango de fechas del reporte.");
+                }
                 reporte.setEstado(ESTADO_RECHAZADO);
                 reporte.setFechaHoraFin(new Date());
                 getReporteRemoto().actualizar(reporte);
@@ -291,6 +299,7 @@ public class ReporteHilo extends Thread {
                 // Controlamos el estado de Registros, si es cero, se rechaza el Reporte
                 if (registros == 0) {
                     reporte.setEstado(ESTADO_RECHAZADO);
+                    reporte.setObservacion("No existen registros en el rango de fechas del reporte.");
                     //procedemos a desmarcar las novedades que fueron marcadas por el reporte
                     getNovedadAfiliadoRemoto().actualizarNovedadesPorIdReporte(reporte.getId());
                 } else {
@@ -309,6 +318,9 @@ public class ReporteHilo extends Thread {
                 getNovedadAfiliadoRemoto().actualizarNovedadesPorIdReporte(reporte.getId());
                 //3.2 ERR procedemos a la acualización del registro del Reporte (AsegInforme) como Rechazado con 0 registros
                 reporte.setRegistros(0);
+                if (listaTrasladosAfiliadosS1 != null) {
+                    reporte.setObservacion("No existen registros en el rango de fechas del reporte.");
+                }
                 reporte.setEstado(ESTADO_RECHAZADO);
                 reporte.setFechaHoraFin(new Date());
                 getReporteRemoto().actualizar(reporte);

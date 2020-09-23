@@ -830,11 +830,11 @@ public class AfiliadoValidacion {
         String mensaje = "";
         if (objeto.getResidenciaUbicacion() != null
                 && objetoAnterior.getPrimariaPrestadorSede() != null
-                && objetoAnterior.getResidenciaUbicacion().getId() != objeto.getResidenciaUbicacion().getId()) {
+                && objetoAnterior.getResidenciaUbicacion().getId().compareTo(objeto.getResidenciaUbicacion().getId()) != 0 ) {
             mensaje = "";
         } else if (objeto.getResidenciaUbicacion() != null
                 && objetoAnterior.getResidenciaUbicacion() != null
-                && objetoAnterior.getResidenciaUbicacion().getId() != objeto.getResidenciaUbicacion().getId()) {
+                && objetoAnterior.getResidenciaUbicacion().getId().compareTo(objeto.getResidenciaUbicacion().getId()) != 0) {
             mensaje = "Si se realiza cambio de Municipio de Residencia, debe seleccionarse una nueva IPS Primaria";
         }
         return mensaje;
@@ -1353,10 +1353,8 @@ public class AfiliadoValidacion {
     private String validarCambioMunicipioAfiliacion(AsegAfiliado objeto) {
         String mensaje = "";
         try {
-            if (objeto.getRegimen().equals(AfiliadosBean.REGIMEN_CONTRIBUTIVO) 
+            if (objeto.getRegimen().equals(AfiliadosBean.REGIMEN_SUBSIDIADO) 
                     && objeto.getAfiliacionUbicacion().getId() != objeto.getResidenciaUbicacion().getId()) {
-                mensaje = "";
-            } else if (!objeto.getRegimen().equals(AfiliadosBean.REGIMEN_CONTRIBUTIVO) ) {
                 mensaje = "El municipio de afiliación y el municipio de residencia no puede ser diferentes si el régimen del afiliado es Subsidiado.";
             }
         }catch (Exception e) {
