@@ -28,8 +28,10 @@ public class CmSincronizacionPaquete  extends Auditoria {
     private CmSincronizacion cmSincronizacion;
     
     public final static int ESTADO_TRANSACCION_INICIADA  = 0;
-    public final static int ESTADO_TRANSACCION_TERMINADA = 1;
+    public final static int ESTADO_TRANSACCION_TERMINADA_INESPERADA = 1;
     public final static int ESTADO_TRANSACCION_FALLIDA   = 2;
+    public final static int ESTADO_TRANSACCION_TERMINADA_CON_ERRORES  = 3;
+    public final static int ESTADO_TRANSACCION_TERMINADA_EXITOSA      = 4;
 
     public CmSincronizacionPaquete() {
     }
@@ -145,13 +147,19 @@ public class CmSincronizacionPaquete  extends Auditoria {
         String str;
         switch (estadoTransacion) {
             case ESTADO_TRANSACCION_INICIADA:
-                str = "Transacción Iniciada";
+                str = "Iniciada";
                 break;
-            case ESTADO_TRANSACCION_TERMINADA:
-                str = "Transacción Terminada";
+            case ESTADO_TRANSACCION_TERMINADA_INESPERADA:
+                str = "Terminada Inesperada";
                 break;
             case ESTADO_TRANSACCION_FALLIDA:
-                str = "Transacción Fallida";
+                str = "Fallida";
+                break;
+            case ESTADO_TRANSACCION_TERMINADA_CON_ERRORES:
+                str = "Terminada Con Errores";
+                break;
+            case ESTADO_TRANSACCION_TERMINADA_EXITOSA:
+                str = "Terminada Exitosa";
                 break;
             default:
                 str = " -- ";
