@@ -11,12 +11,15 @@ import com.google.gson.JsonSyntaxException;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmRadicado;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacion;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionEncabezado;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionPaquete;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmRadicadoRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionEncabezadoRemoto;
+import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionPaqueteRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionRemoto;
 import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.RespuestaNotificacionFactura;
 import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.RespuestaSolicitudNotificacionFactura;
 import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.RespuestaTokenIntersavia;
+import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -45,8 +48,9 @@ public class NotificacionFacturaHilo extends Thread {
     String jsonEntrada;
     List<CmSincronizacion> listaSincronizacion = new ArrayList<>();
     public static StringBuilder buildErrores;
-    
+    PropApl propiedades = new PropApl();
     public final static int LONGITUD_MENSAJE_RESPUESTA = 512;
+    public CmSincronizacionPaquete sincronizacionPaqute;
 
     public static StringBuilder getBuildErrores() {
         if(buildErrores == null){
@@ -58,8 +62,9 @@ public class NotificacionFacturaHilo extends Thread {
     public static void setBuildErrores(StringBuilder buildErrores) {
         NotificacionFacturaHilo.buildErrores = buildErrores;
     }
-    public NotificacionFacturaHilo(String httpUrl, RespuestaTokenIntersavia token, String jsonEntrada,  List<CmSincronizacion> listaSincronizacion ) {
-       this.httpUrl = httpUrl;
+    public NotificacionFacturaHilo(CmSincronizacionPaquete sincroPaquete, RespuestaTokenIntersavia token, String jsonEntrada,  List<CmSincronizacion> listaSincronizacion ) {
+       this.sincronizacionPaqute = sincroPaquete;
+       this.httpUrl = propiedades.get(PropApl.RUTA_SERVICIO_CONCILIACION_FACTURA);
        this.token = token;
        this.jsonEntrada = jsonEntrada;
        this.listaSincronizacion = listaSincronizacion;
@@ -77,6 +82,10 @@ public class NotificacionFacturaHilo extends Thread {
         return (CmSincronizacionRemoto) RemotoEJB.getEJBRemoto("CmSincronizacionServicio", CmSincronizacionRemoto.class.getName());
     }
     
+    private CmSincronizacionPaqueteRemoto getCmSincronizacionPaqueteRemoto() throws Exception {
+        return (CmSincronizacionPaqueteRemoto) RemotoEJB.getEJBRemoto("CmSincronizacionPaqueteServicio", CmSincronizacionPaqueteRemoto.class.getName());
+    }
+    
     @Override
     public void run() {
         
@@ -86,13 +95,16 @@ public class NotificacionFacturaHilo extends Thread {
         Gson gson = gsonBuilderRespuesta.create();
         List<CmRadicado> listaRadicados = new ArrayList<>();
         setBuildErrores( new StringBuilder() );
+        int estadoTransaccionPaquete = 0 ;
         try {  
-             
+                       
             Response response = consumoPostGenerico(httpUrl, token, jsonEntrada);
             if (response != null && response.getStatus() == 200) {
                 RespuestaSolicitudNotificacionFactura respuesta = 
                    gson.fromJson(response.getEntity().toString(), RespuestaSolicitudNotificacionFactura.class);
                 if (respuesta != null && respuesta.getFacturas() != null && !respuesta.getFacturas().isEmpty()) {
+                   int facturasProcesadas = respuesta.getFacturas().size();
+                   int facturasProcesdasExitosas = 0;
                     for (RespuestaNotificacionFactura factura : respuesta.getFacturas()) {
                         if (factura.getCodigoResultado().equals("13")) {
                             CmSincronizacionEncabezado enca = getCmSincronizacionEncabezadoRemoto().consultarEnacabezadoNitNumeroDocumento(factura.getNITProveedor(), factura.getNumeroDocumento());
@@ -102,20 +114,61 @@ public class NotificacionFacturaHilo extends Thread {
                                 CmRadicado radicado = getCmRadicadoRemoto().consultar(enca.getCmRadicadosId().getId());
                                 listaRadicados.add(radicado);
                             }
+                            facturasProcesdasExitosas++;
                         }
+                    }
+                    if( facturasProcesadas == facturasProcesdasExitosas ){
+                       estadoTransaccionPaquete = CmSincronizacionPaquete.ESTADO_TRANSACCION_TERMINADA_EXITOSA;
+                    }else{
+                       estadoTransaccionPaquete = CmSincronizacionPaquete.ESTADO_TRANSACCION_TERMINADA_CON_ERRORES;
                     }
                 }
 
             }
             if (response != null) {
-
-                for (CmSincronizacion cmSincronizacion : listaSincronizacion) {
-                    cmSincronizacion.setJsonRespuesta(response.getEntity().toString());
+                
+                if( response.getStatus() != 200 ) {
+                  estadoTransaccionPaquete = CmSincronizacionPaquete.ESTADO_TRANSACCION_TERMINADA_INESPERADA;
+                }
+  
+                if( sincronizacionPaqute != null ){
+                  sincronizacionPaqute.setCodigoRespuesta(0);
+                  sincronizacionPaqute.setCodigoRetorno(response.getStatus());
+                  sincronizacionPaqute.setEstadoTransacion(estadoTransaccionPaquete);
+                  sincronizacionPaqute.setJsonRespuesta(response.getEntity().toString().getBytes());
+                  sincronizacionPaqute.setFechaHoraRespuesta(new Date());
+                  getCmSincronizacionPaqueteRemoto().actualizar(sincronizacionPaqute);
+                }
+                
+                for ( CmSincronizacion cmSincronizacion : listaSincronizacion ) {
+                    listaSincronizacion.get(0).setNumeroPaquetesProcesados(listaSincronizacion.get(0).getNumeroPaquetesProcesados() + 1);
+                    int paquetesProcesados = listaSincronizacion.get(0).getNumeroPaquetesProcesados();
+                    
+                    cmSincronizacion = getCmSincronizacionRemoto().consultar(cmSincronizacion.getId());
+                    int cantidadPaquetesEjecutadoExitosos = cmSincronizacion.getPaquetesExitosos() ;
+            
+                    if( CmSincronizacionPaquete.ESTADO_TRANSACCION_TERMINADA_EXITOSA == estadoTransaccionPaquete){
+                      cantidadPaquetesEjecutadoExitosos = cmSincronizacion.getPaquetesExitosos() + 1;
+                      cmSincronizacion.setPaquetesExitosos(cantidadPaquetesEjecutadoExitosos);
+                    }
+                    if ( paquetesProcesados == cmSincronizacion.getPaquetes() ) {
+                        cmSincronizacion.setEstadoTransacion(CmSincronizacion.ESTADO_TRANSACCION_TERMINADA);
+                        cmSincronizacion.setCodigoRespuesta(0);
+                        cmSincronizacion.setFechaHoraRespuesta(new Date());
+                    }
+                    if ( cantidadPaquetesEjecutadoExitosos == cmSincronizacion.getPaquetes() ) {
+                        cmSincronizacion.setEstadoTransacion(CmSincronizacion.ESTADO_TRANSACCION_TERMINADA_EXITOSA);
+                    }
+                    
+                    String nuevaRespuesta = " Paquete procesado de id " + sincronizacionPaqute.getId() 
+                                           +  " y estado "+ sincronizacionPaqute.getEstadoTransacionStr();
+                    if (paquetesProcesados > 1) {
+                        String respuestaAnterior = new String(cmSincronizacion.getJsonRespuesta());
+                        nuevaRespuesta += " - " + respuestaAnterior;
+                    }  
+                    cmSincronizacion.setJsonRespuesta(nuevaRespuesta.getBytes());                
                     cmSincronizacion.setCodigoRetorno(response.getStatus());
-                    cmSincronizacion.setCodigoRespuesta(0);
-                    cmSincronizacion.setFechaHoraRespuesta(new Date());
                     getCmSincronizacionRemoto().actualizar(cmSincronizacion);
-
                 }
             }
 
@@ -127,14 +180,31 @@ public class NotificacionFacturaHilo extends Thread {
                 }
             }
             
-            if (response == null) {
-                for (CmSincronizacion cmSincronizacion : listaSincronizacion) {
-                    String mensajeError = getBuildErrores().length() > 0 ? getBuildErrores().toString() : "";
-                    mensajeError = mensajeError.length() > LONGITUD_MENSAJE_RESPUESTA
-                            ? mensajeError.substring(0, LONGITUD_MENSAJE_RESPUESTA) : mensajeError;
+            if ( response == null ) {
+
+                String mensajeError = getBuildErrores().length() > 0 ? getBuildErrores().toString() : "";
+                              mensajeError = mensajeError.length() > LONGITUD_MENSAJE_RESPUESTA ? 
+                              mensajeError.substring(0, LONGITUD_MENSAJE_RESPUESTA) : mensajeError;
+                
+                for ( CmSincronizacion cmSincronizacion : listaSincronizacion ) {
+                    listaSincronizacion.get(0).setNumeroPaquetesProcesados(listaSincronizacion.get(0).getNumeroPaquetesProcesados() + 1);
+                    int paquetesProcesados = listaSincronizacion.get(0).getNumeroPaquetesProcesados();
+                    cmSincronizacion.setEstadoTransacion(CmSincronizacion.ESTADO_TRANSACCION_FALLIDA);
+                    if ( paquetesProcesados == cmSincronizacion.getPaquetes() ) {
+                        cmSincronizacion.setEstadoTransacion(CmSincronizacion.ESTADO_TRANSACCION_TERMINADA);
+                        cmSincronizacion.setCodigoRespuesta(0);
+                    }
                     cmSincronizacion.setMensajeRespuesta(mensajeError);
                     cmSincronizacion.setFechaHoraRespuesta(new Date());
                     getCmSincronizacionRemoto().actualizar(cmSincronizacion);
+                }
+
+                if ( sincronizacionPaqute != null ) {
+                    sincronizacionPaqute.setCodigoRespuesta(0);
+                    sincronizacionPaqute.setEstadoTransacion(CmSincronizacionPaquete.ESTADO_TRANSACCION_FALLIDA);
+                    sincronizacionPaqute.setMensajeRespuesta(mensajeError);
+                    sincronizacionPaqute.setFechaHoraRespuesta(new Date());
+                    getCmSincronizacionPaqueteRemoto().actualizar(sincronizacionPaqute);
                 }
             }
             
