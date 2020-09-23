@@ -135,7 +135,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
 
     private void listar(TareaBean bean) {
         try {
-            Integer[] estadosProyecto = {Proyecto.ESTADO_EN_PROCESO, Proyecto.ESTADO_FINALIZADO};
+            Integer[] estadosProyecto = {Proyecto.ESTADO_EN_PROCESO};
             if (!bean.isAccionAdicional1()) {
                 bean.getParamConsulta().setParametroConsulta4(estadosProyecto);
                 Persona objPersona = bean.getConexion().getUsuario().getPersona();

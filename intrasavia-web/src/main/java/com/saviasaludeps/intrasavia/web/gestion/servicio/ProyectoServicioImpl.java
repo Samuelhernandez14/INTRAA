@@ -286,18 +286,33 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
             //ADICIONAL 1 --> Todas las personas
             HashMap<Integer, Persona> hashPersonas = new HashMap();
             List<Persona> listaPersonas;
+            listaPersonas = new ArrayList();
             if (bean.isAccionAdicional1()) {
-                listaPersonas = getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
+                listaPersonas.addAll(getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId()));
             } else {
-                listaPersonas = getPersonaRemoto().consultarLista(
+                if (objAreaCargo!=null) {
+                    listaPersonas.addAll(
+                        getPersonaRemoto().consultarLista(
                         bean.getConexion().getEmpresa().getId(),
-                        ((objAreaCargo == null) ? 0 : objAreaCargo.getId()),
-                        null,
-                        null,
+                        objArea.getId(),
+                        objAreaCargo.getId(),
+                        objPersona.getId(),
                         null,
                         null
-                );
-                listaPersonas.add(objPersona);
+                        )
+                    );
+                } else {
+                    listaPersonas.addAll(
+                            getPersonaRemoto().consultarLista(
+                            bean.getConexion().getEmpresa().getId(),
+                            objArea.getId(),
+                            null,
+                            objPersona.getId(),
+                            null,
+                            null
+                            )
+                    );
+                }
             }
             for (Persona persona : listaPersonas) {
                 hashPersonas.put(persona.getId(), persona);
