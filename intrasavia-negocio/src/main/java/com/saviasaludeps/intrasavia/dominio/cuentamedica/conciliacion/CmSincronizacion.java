@@ -15,9 +15,9 @@ import java.util.Date;
 public class CmSincronizacion extends Auditoria {
 
     private Integer id;
-    private String jsonEnvio;
+    private byte[] jsonEnvio;
     private Date fechaHoraEnvio;
-    private String jsonRespuesta;
+    private byte[] jsonRespuesta;
     private int codigoRetorno;
     private int codigoRespuesta;
     private String mensajeRespuesta;
@@ -25,11 +25,20 @@ public class CmSincronizacion extends Auditoria {
     private CmGlosaRespuesta cmGlosaRespuesta;
     private CmRadicado cmRadicado;
     private CmConciliacion cmConciliacion;
-    private byte[] jsonEnvioByte;
-    private byte[] jsonRespuestaByte;
     private Integer paquetes;
     private Integer paquetesExitosos;
     private boolean poseePaquetes;
+    private int estadoTransacion;
+    private int numeroPaquetesProcesados;
+  
+    public final static int ESTADO_TRANSACCION_INICIADA  = 0;
+    public final static int ESTADO_TRANSACCION_TERMINADA = 1;
+    public final static int ESTADO_TRANSACCION_FALLIDA   = 2;
+    public final static int ESTADO_TRANSACCION_TERMINADA_CON_ERRORES  = 3;
+    public final static int ESTADO_TRANSACCION_TERMINADA_EXITOSA      = 4;
+    
+    public static final int CODIGO_RESPUESTA_ENVIO_SAP = 100;
+    public static final int CODIGO_RESPUESTA_ERROR_TOKEN = 101;
 
     public CmSincronizacion() {
     }
@@ -38,7 +47,7 @@ public class CmSincronizacion extends Auditoria {
         this.id = id;
     }
 
-    public CmSincronizacion(Integer id, String jsonEnvio, Date fechaHoraEnvio, int codigoRetorno, int codigoRespuesta, String mensajeRespuesta) {
+    public CmSincronizacion(Integer id, byte[] jsonEnvio, Date fechaHoraEnvio, int codigoRetorno, int codigoRespuesta, String mensajeRespuesta) {
         this.id = id;
         this.jsonEnvio = jsonEnvio;
         this.fechaHoraEnvio = fechaHoraEnvio;
@@ -55,11 +64,11 @@ public class CmSincronizacion extends Auditoria {
         this.id = id;
     }
 
-    public String getJsonEnvio() {
+    public byte[] getJsonEnvio() {
         return jsonEnvio;
     }
 
-    public void setJsonEnvio(String jsonEnvio) {
+    public void setJsonEnvio(byte[] jsonEnvio) {
         this.jsonEnvio = jsonEnvio;
     }
 
@@ -71,11 +80,11 @@ public class CmSincronizacion extends Auditoria {
         this.fechaHoraEnvio = fechaHoraEnvio;
     }
 
-    public String getJsonRespuesta() {
+    public byte[] getJsonRespuesta() {
         return jsonRespuesta;
     }
 
-    public void setJsonRespuesta(String jsonRespuesta) {
+    public void setJsonRespuesta(byte[] jsonRespuesta) {
         this.jsonRespuesta = jsonRespuesta;
     }
 
@@ -134,37 +143,70 @@ public class CmSincronizacion extends Auditoria {
     public void setCmConciliacion(CmConciliacion cmConciliacion) {
         this.cmConciliacion = cmConciliacion;
     }
-
-    public byte[] getJsonEnvioByte() {
-        return jsonEnvioByte;
-    }
-
-    public void setJsonEnvioByte(byte[] jsonEnvioByte) {
-        this.jsonEnvioByte = jsonEnvioByte;
-    }
-
-    public byte[] getJsonRespuestaByte() {
-        return jsonRespuestaByte;
-    }
-
-    public void setJsonRespuestaByte(byte[] jsonRespuestaByte) {
-        this.jsonRespuestaByte = jsonRespuestaByte;
-    }
     
     public String getJsonEnvioStr() {
-        if (jsonEnvioByte != null) {
-            return new String(jsonEnvioByte);
-        } else {
-            return "";
-        }
+        String cadena = "";
+        if (jsonEnvio != null) {
+            cadena =  new String(jsonEnvio);
+        } 
+       return cadena;
     }
      
     public String getJsonRespuestaStr() {
-        if (jsonRespuestaByte != null) {
-            return new String(jsonRespuestaByte);
-        } else {
-            return "";
+        String cadena = "";
+        if (jsonRespuesta != null) {
+            cadena =  new String(jsonRespuesta);
         }
+        return cadena;
+    }
+
+    public int getEstadoTransacion() {
+        return estadoTransacion;
+    }
+
+    public void setEstadoTransacion(int estadoTransacion) {
+        this.estadoTransacion = estadoTransacion;
+    }
+    
+    public String getEstadoTransacionStr() {
+        String str;
+        switch (estadoTransacion) {
+            case ESTADO_TRANSACCION_INICIADA:
+                str = "Iniciada";
+                break;
+            case ESTADO_TRANSACCION_TERMINADA:
+                str = "Terminada";
+                break;
+            case ESTADO_TRANSACCION_FALLIDA:
+                str = "Fallida";
+                break;
+            case ESTADO_TRANSACCION_TERMINADA_CON_ERRORES:
+                str = "Terminada Con Errores";
+                break;
+            case ESTADO_TRANSACCION_TERMINADA_EXITOSA:
+                str = "Terminada Exitosa";
+                break;
+            default:
+                str = " -- ";
+                break;
+        }
+        return str;
+    }
+    
+    public String getCodigoRespuestaStr() {
+        String str;
+        switch (codigoRespuesta) {
+            case CODIGO_RESPUESTA_ENVIO_SAP:
+                str = "Enviado SAP";
+                break;
+            case CODIGO_RESPUESTA_ERROR_TOKEN:
+                str = "Error Generar Token";
+                break;
+            default:
+                str = " -- ";
+                break;
+        }
+        return str;
     }
 
     public Integer getPaquetes() {
@@ -189,6 +231,14 @@ public class CmSincronizacion extends Auditoria {
 
     public void setPoseePaquetes(boolean poseePaquetes) {
         this.poseePaquetes = poseePaquetes;
+    }
+
+    public int getNumeroPaquetesProcesados() {
+        return numeroPaquetesProcesados;
+    }
+
+    public void setNumeroPaquetesProcesados(int numeroPaquetesProcesados) {
+        this.numeroPaquetesProcesados = numeroPaquetesProcesados;
     }
 
     @Override
