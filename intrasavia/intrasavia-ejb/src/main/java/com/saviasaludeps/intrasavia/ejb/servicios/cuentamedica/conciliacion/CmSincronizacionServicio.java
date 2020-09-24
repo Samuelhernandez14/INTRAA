@@ -17,7 +17,6 @@ import com.saviasaludeps.intrasavia.ejb.entidades.CmSincronizaciones;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionRemoto;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -180,7 +179,10 @@ public class CmSincronizacionServicio extends GenericoServicio implements CmSinc
                     + " fechaHoraRespuesta = :fechaHoraRespuesta,"
                     + " cmGlosaRespuestasId.id = :cmGlosaRespuestasId,"   
                     + " cmConciliacionesId.id = :cmConciliacionesId,"
-                    + " cmRadicadosId.id = :cmRadicadosId"
+                    + " cmRadicadosId.id = :cmRadicadosId,"
+                    + " estadoTransacion = :estadoTransacion,"
+                    + " paquetes = :paquetes,"
+                    + " paquetesExitosos = :paquetesExitosos"
                     + " WHERE id = :id";
             
             Query query = getEntityManager().createQuery(hql);
@@ -207,6 +209,10 @@ public class CmSincronizacionServicio extends GenericoServicio implements CmSinc
             query.setParameter("cmGlosaRespuestasId", idGlosaRespuesta);
             query.setParameter("cmConciliacionesId", idConciliaciones );
             query.setParameter("cmRadicadosId", idRadicado);
+            query.setParameter("estadoTransacion", sincronizaciones.getEstadoTransacion());
+            query.setParameter("paquetes", sincronizaciones.getPaquetes());
+            query.setParameter("paquetesExitosos", sincronizaciones.getPaquetesExitosos());
+            
             query.setParameter("id", sincronizaciones.getId());
             query.executeUpdate(); 
             
@@ -286,6 +292,7 @@ public class CmSincronizacionServicio extends GenericoServicio implements CmSinc
     }
 
     public static CmSincronizacion castEntidadNegocio(CmSincronizaciones neg) {
+        boolean existePaquetes = false;
         CmSincronizacion ent = new CmSincronizacion();
         ent.setId(neg.getId());
         if (neg.getCmGlosaRespuestasId() != null) {
@@ -298,15 +305,21 @@ public class CmSincronizacionServicio extends GenericoServicio implements CmSinc
         if (neg.getCmConciliacionesId() != null) {
             ent.setCmConciliacion(new CmConciliacion(neg.getCmConciliacionesId().getId()));
         }
-        ent.setJsonEnvio(Arrays.toString(neg.getJsonEnvio()));
-        ent.setJsonEnvioByte(neg.getJsonEnvio());
+        ent.setJsonEnvio(neg.getJsonEnvio());
         ent.setFechaHoraEnvio(neg.getFechaHoraEnvio());
-        ent.setJsonRespuesta(Arrays.toString(neg.getJsonRespuesta()));
-        ent.setJsonRespuestaByte(neg.getJsonRespuesta());
+        ent.setJsonRespuesta(neg.getJsonRespuesta());
         ent.setCodigoRetorno(neg.getCodigoRetorno());
         ent.setCodigoRespuesta(neg.getCodigoRespuesta());
         ent.setMensajeRespuesta(neg.getMensajeRespuesta());
         ent.setFechaHoraRespuesta(neg.getFechaHoraRespuesta());
+        ent.setPaquetes(neg.getPaquetes());
+        ent.setPaquetesExitosos(neg.getPaquetesExitosos());
+        if(neg.getCmSincronizacionPaquetesList() != null &&
+           neg.getCmSincronizacionPaquetesList().size()>0 ){
+           existePaquetes = true;
+        }
+        ent.setPoseePaquetes(existePaquetes);
+        ent.setEstadoTransacion(neg.getEstadoTransacion());
         return ent;
     }
 
@@ -322,13 +335,16 @@ public class CmSincronizacionServicio extends GenericoServicio implements CmSinc
         if (ent.getCmConciliacion() != null && ent.getCmConciliacion().getId() != null) {
             neg.setCmConciliacionesId(new CmConciliaciones(ent.getCmConciliacion().getId()));
         }
-        neg.setJsonEnvio(ent.getJsonEnvio().getBytes());
+        neg.setJsonEnvio(ent.getJsonEnvio());
         neg.setFechaHoraEnvio(ent.getFechaHoraEnvio());
-        neg.setJsonRespuesta(ent.getJsonRespuesta().getBytes());
+        neg.setJsonRespuesta(ent.getJsonRespuesta());
+        neg.setEstadoTransacion(ent.getEstadoTransacion());
         neg.setCodigoRetorno(ent.getCodigoRetorno());
         neg.setCodigoRespuesta(ent.getCodigoRespuesta());
         neg.setMensajeRespuesta(ent.getMensajeRespuesta());
         neg.setFechaHoraRespuesta(ent.getFechaHoraRespuesta());
+        neg.setPaquetes(ent.getPaquetes());
+        neg.setPaquetesExitosos(ent.getPaquetesExitosos());
         return neg;
     }
 

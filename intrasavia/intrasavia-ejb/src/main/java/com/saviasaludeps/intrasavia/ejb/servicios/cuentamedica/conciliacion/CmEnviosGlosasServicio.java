@@ -5,6 +5,8 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.cuentamedica.conciliacion;
 
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmConciliacion;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmReintento;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmRadicados;
@@ -26,7 +28,7 @@ public class CmEnviosGlosasServicio extends GenericoServicio implements CmEnvios
     @Override
     public List<CmReintento> consultarListaReintentos(ParamConsulta paramConsulta) throws Exception {
         List<CmReintento> listResult = new ArrayList();
-        CmReintento resultado = new CmReintento();
+      
 
         StringBuilder strQuery = new StringBuilder();
         strQuery.append("SELECT cr FROM CmRadicados cr WHERE cr.estadoRadicado = 0 ");
@@ -44,7 +46,17 @@ public class CmEnviosGlosasServicio extends GenericoServicio implements CmEnvios
                         strQuery.append(e.getValue());
                         strQuery.append(" ");
                         break;
-                    case "usuarioCrea":
+                    case "idConciliacionMasiva":
+                        strQuery.append("AND cr.cmConciliacionesId.id  = ");
+                        strQuery.append(e.getValue());
+                        strQuery.append(" ");
+                        break;
+                    case "idGlosaRespuesta":
+                        strQuery.append("AND cr.cmGlosaRespuestasId.id = ");
+                        strQuery.append(e.getValue());
+                        strQuery.append(" ");
+                        break;
+                    case "usuario":
                         strQuery.append("AND cr.usuarioCrea LIKE '%");
                         strQuery.append(e.getValue());
                         strQuery.append("%' ");
@@ -54,16 +66,20 @@ public class CmEnviosGlosasServicio extends GenericoServicio implements CmEnvios
         }
         strQuery.append(" ORDER BY ");
         if (paramConsulta.getOrden() != null) {
-            if (paramConsulta.getOrden().contains("id")) {
+            if (paramConsulta.getOrden().equals("id")) {
                 strQuery.append(" cr.id ");                
-            } else if (paramConsulta.getOrden().contains("radicado")) {
+            } else if (paramConsulta.getOrden().equals("radicado")) {
                 strQuery.append(" cr.radicado ");
-            } else if (paramConsulta.getOrden().contains("estado")) {
+            } else if (paramConsulta.getOrden().equals("estado")) {
                 strQuery.append(" cr.estadoRadicado ");
-            } else if (paramConsulta.getOrden().contains("usuarioCrea")) {
+            } else if (paramConsulta.getOrden().equals("usuario")) {
                 strQuery.append(" cr.usuarioCrea ");
-            } else if (paramConsulta.getOrden().contains("fechaCreacion")) {
+            } else if (paramConsulta.getOrden().equals("fechaCreacion")) {
                 strQuery.append(" cr.fechaHoraCrea ");
+            } else if (paramConsulta.getOrden().equals("idConciliacionMasiva")) {
+                strQuery.append(" cr.cmConciliacionesId.id ");
+            } else if (paramConsulta.getOrden().equals("idGlosaRespuesta")) {
+                strQuery.append(" cr.cmGlosaRespuestasId.id ");
             } 
             strQuery.append((paramConsulta.isAscendente() ? "ASC" : "DESC"));
         } else {
@@ -74,17 +90,31 @@ public class CmEnviosGlosasServicio extends GenericoServicio implements CmEnvios
                 .setFirstResult(paramConsulta.getPrimerRegistro())
                 .setMaxResults(paramConsulta.getRegistrosPagina())
                 .getResultList();
-        for (CmRadicados per : list) {          
+        for (CmRadicados per : list) {   
+            CmReintento resultado = new CmReintento();
             resultado.setId(per.getId());
             resultado.setRadicado(per.getRadicado());
             resultado.setEstado(per.getEstadoRadicado().toString());
             resultado.setUsuario(per.getUsuarioCrea());
             resultado.setFechaCreacion(per.getFechaHoraCrea());
+            CmConciliacion conciliacion = new CmConciliacion();
+            CmGlosaRespuesta glosaRespuesta = new CmGlosaRespuesta();
+            if( per.getCmConciliacionesId() != null ){
+              Integer idConciliacionMasiva =  per.getCmConciliacionesId().getId();
+              conciliacion.setId(idConciliacionMasiva);
+              resultado.setIdConciliacionMasiva(idConciliacionMasiva);
+            } 
+            if( per.getCmGlosaRespuestasId() != null ){
+             Integer idGlosaRespuesta =  per.getCmGlosaRespuestasId().getId();
+             glosaRespuesta.setId(idGlosaRespuesta);
+             resultado.setIdGlosaRespuesta(idGlosaRespuesta);
+            } 
+            resultado.setCmConciliacion(conciliacion);
+            resultado.setCmGlosaRespuesta(glosaRespuesta);
             if(per.getCmSincronizacionEncabezadosList().size() > 0){
                 resultado.setProveedor(per.getCmSincronizacionEncabezadosList().get(0).getProveedorNit());
                 listResult.add(resultado);
-            }
-            resultado = new CmReintento();
+            }      
 
         }
 

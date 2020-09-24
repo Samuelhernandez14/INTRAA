@@ -329,9 +329,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                                 adjuntoNuevo.setRutaArchivoGuardado(rutaArchivoGuardado);
                             }
                         } else {
-                            if (!copiarArchivo(adjuntoNuevo.getRutaArchivoGuardado(), adjuntoNuevo.getRuta() + adjuntoNuevo.getArchivo())) {
-                                //bean.addMensaje("No se pudo crear el archivo " + adjuntoNuevo.getRuta());
-                            }
+                            copiarArchivo(adjuntoNuevo.getRutaArchivoGuardado(), adjuntoNuevo.getRuta() + adjuntoNuevo.getArchivo());
                         }
                         bean.auditoriaGuardar(adjuntoNuevo);
                         getTareaRemoto().insertarAdjunto(adjuntoNuevo);
