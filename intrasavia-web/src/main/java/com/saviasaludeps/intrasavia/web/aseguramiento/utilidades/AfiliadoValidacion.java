@@ -119,7 +119,7 @@ public class AfiliadoValidacion {
     public void validarCreacion(AsegAfiliado objeto, int tipoValidacion) {
         errores = new ArrayList();
         // SE INCLUYE VALIDACION AFILIADO EXISTENTE - CARGA MASIVA
-        addError(consultarAfiliadoExistenteCrear(objeto));
+        
         // SE INCLUYE VALIDACIÓN AFILIADO CABEZA FAMILIA EXISTENTE
         //addError(consultarAfiliadoCabezaFamilia(objeto));
         addError(validarEnvioSMS(objeto));
@@ -134,13 +134,18 @@ public class AfiliadoValidacion {
             //2020-07-21 jyperez adición validaciones INC 306
             addError(validarCantidadDigitosTelefonoFijo(objeto));
             addError(validarCantidadDigitosTelefonoMovil(objeto));
+            //2020-09-24 jyperez INC 312
+            addError(validarAfiliadoExistenteDatosBasicos(objeto));
+            addError(consultarAfiliadoExistenteCrear(objeto));
         }
         //2020-08-21 jyperez INC 277 adicionar validacion EPS BDUA
         if (tipoValidacion == TIPO_VALIDACION_CARGA_MASIVA) {
             addError(validarRegistroBDUACargaMasiva(objeto, objeto.getAsegTraslado()));
+            //2020-09-24 jyperez INC 312
+            addError(validarAfiliadoExistenteDatosBasicosCrearCargaMasiva(objeto));
+            addError(consultarAfiliadoExistenteCrearCargaMasiva(objeto));
         }
         addError(validarNumeroDocumentoPermiteLetras(objeto));
-        addError(validarAfiliadoExistenteDatosBasicos(objeto));
         addError(validarDireccion(objeto));
         addError(validarEmailCorrecto(objeto));
         addError(validarMunicipioAfiliacion(objeto));
@@ -179,8 +184,8 @@ public class AfiliadoValidacion {
             addError(validarCantidadDigitosTelefonoMovil(objeto));
         }
         if (tipoValidacion == TIPO_VALIDACION_CARGA_MASIVA) {
-            addError(consultarAfiliadoExistenteCargaMasiva(objeto,objetoAnterior));
-            addError(validarAfiliadoExistenteDatosBasicosCargaMasiva(objeto, objetoAnterior));
+            addError(consultarAfiliadoExistenteEditarCargaMasiva(objeto,objetoAnterior));
+            addError(validarAfiliadoExistenteDatosBasicosEditarCargaMasiva(objeto, objetoAnterior));
             //2020-08-05 jyperez INC 263 No se debe permitir la reactivación de un usuario que tiene otro registro Activo.
             addError(validarAfiliadoActivoExistenteDatosBasicos(objeto,objetoAnterior));
         }
@@ -973,6 +978,24 @@ public class AfiliadoValidacion {
         return mensaje;
     }
     
+    private String validarAfiliadoExistenteDatosBasicosCrearCargaMasiva(AsegAfiliado objeto) {
+        String mensaje;
+        AsegAfiliado afiliadoConsulta;
+        try {
+            //2020-07-24 jyperez Se ajusta la consulta para adicionar los campos segundoApellido y SegundoNombre, solicitados en el inc 260
+            afiliadoConsulta = getAfiliadoRemoto().consultar(objeto.getPrimerApellido(),objeto.getSegundoApellido() , objeto.getPrimerNombre(), objeto.getSegundoNombre(), objeto.getFechaNacimiento());
+            if (afiliadoConsulta != null
+                    && afiliadoConsulta.getId() != null) {
+                mensaje = "Existe un afiliado registrado con los datos ingresados: Primer Apellido| Segundo Apellido| Primer Nombre| Segundo Nombre| Fecha de Nacimiento con Contrato " + afiliadoConsulta.getId();
+            } else {
+                mensaje = "";
+            }
+        } catch (Exception ex) {
+            mensaje = "Ocurrió un error consultando afliado Existente. Mensaje: " + ex.getMessage();
+        }
+        return mensaje;
+    }
+    
     public String consultarAfiliadoExistenteEditar(AsegAfiliado objeto, AsegAfiliado objetoAnterior) {
         String mensaje = "";
         AsegAfiliado afiliadoResultado = null;
@@ -1001,6 +1024,23 @@ public class AfiliadoValidacion {
                 if (afiliadoResultado != null
                         && afiliadoResultado.getId() != null && afiliadoResultado.getId() != 0) {
                     mensaje = "Existe un afiliado registrado con los datos Tipo Documento y Número Documento ingresados";
+                } else {
+                    mensaje = "";
+                }
+        } catch (Exception ex) {
+            mensaje = "Ocurrió un error consultando afliado Existente. Mensaje: " + ex.getMessage();
+        }
+        return mensaje;
+    }
+    
+    public String consultarAfiliadoExistenteCrearCargaMasiva(AsegAfiliado objeto) {
+        String mensaje;
+        AsegAfiliado afiliadoResultado;
+        try {
+                afiliadoResultado = getAfiliadoRemoto().consultar(objeto.getMaeTipoDocumento(), objeto.getNumeroDocumento());
+                if (afiliadoResultado != null
+                        && afiliadoResultado.getId() != null && afiliadoResultado.getId() != 0) {
+                    mensaje = "Existe un afiliado registrado con los datos Tipo Documento y Número Documento ingresados con Contrato " + afiliadoResultado.getId();
                 } else {
                     mensaje = "";
                 }
@@ -1155,7 +1195,7 @@ public class AfiliadoValidacion {
         }
     }
 
-    private String consultarAfiliadoExistenteCargaMasiva(AsegAfiliado objeto, AsegAfiliado objetoAnterior) {
+    private String consultarAfiliadoExistenteEditarCargaMasiva(AsegAfiliado objeto, AsegAfiliado objetoAnterior) {
         String mensaje = "";
         AsegAfiliado afiliadoResultado = null;
         try {
@@ -1179,7 +1219,7 @@ public class AfiliadoValidacion {
         return mensaje;
     }
 
-    private String validarAfiliadoExistenteDatosBasicosCargaMasiva(AsegAfiliado objeto, AsegAfiliado objetoAnterior) {
+    private String validarAfiliadoExistenteDatosBasicosEditarCargaMasiva(AsegAfiliado objeto, AsegAfiliado objetoAnterior) {
         String mensaje = "";
         AsegAfiliado afiliadoConsulta;
         String segundoApellido = "";
