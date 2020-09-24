@@ -69,6 +69,7 @@ public class TareaBean extends Url {
     private Integer[] areasSeleccionadas;
     private Integer[] personasSeleccionadas;
     private Boolean tareaSwitch;
+    private String motivoReasignacion;
 
     public TareaBean() {
         this.objeto = new Tarea();
@@ -774,4 +775,12 @@ public class TareaBean extends Url {
         this.hashAgrupadores = hashAgrupadores;
     }
 
+    public String getMotivoReasignacion() {
+        return motivoReasignacion;
+    }
+
+    public void setMotivoReasignacion(String motivoReasignacion) {
+        this.motivoReasignacion = motivoReasignacion;
+    }
+    
 }
