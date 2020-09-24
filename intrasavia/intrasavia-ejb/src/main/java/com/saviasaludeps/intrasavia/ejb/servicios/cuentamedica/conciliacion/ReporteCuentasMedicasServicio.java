@@ -43,10 +43,11 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
     
     public final static String ENCABEZADO_RESPUESTA_DETALLES= "Nit     | IPS | Numero Facturado | Numero Radicado |"
             + " Numero Respuesta Glosa  | Consecutivo Detalle |"
-            + " Valor Factura | Valor Facturado Servicio | Valor Pendiente Actual Servicio | Valor Pendiente Actual Factura |"
+            + " Valor Factura | Tipo Documento | Numero Documento | Afiliado | Valor Facturado Servicio | Valor Pendiente Actual Servicio | "
+            + " Observacion Servicio | Valor Pendiente Actual Factura |"
             + " Tipo Respuesta | Codigo Servicio | Nombre Servicio |"
             + " Valor Aceptado EPS Servicio | Valor Aceptado IPS Servicio | "
-            + " Observacion Glosa Servicio \n";
+            + " Observacion Glosa Respuesta Servicio | Respuesta Detalle Servicio \n";
     
     public final static String SEPARADOS_PUNTO = ".";
     public final static String SEPARADOS_COMA  = ",";
@@ -165,7 +166,8 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
         StringBuilder builderCadena = new StringBuilder();
         try {
             String strQuery = "SELECT cmf.nit, cmf.ips, cmf.numero_facturado, cmf.numero_radicado, "
-                    + " cmf.valor_factura, cmd.valor_facturado as valor_facturado_servicio,  "
+                    + " cmf.valor_factura, cmd.tipo_documento, cmd.documento, cmd.nombre_completo_afiliado,"
+                    + " cmd.valor_facturado as valor_facturado_servicio, cmd.observacion as observacion_servicio, "
                     + " cmf.valor_pendiente_actual as valor_pendiente_factura, "
                     + " cmr.tipo_respuesta, cmd.consecutivo_item, cmr.id as id_respuesta_glosa, "
                     + " cmd.codigo_servicio , cmd.nombre_servicio, "
@@ -227,7 +229,13 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     String valorFactura = resultSet.getString("valor_factura") == null ?
                                           "" : resultSet.getString("valor_factura") ;
                     valorFactura = valorFactura.replace(SEPARADOS_PUNTO, SEPARADOS_COMA);
-                    builderCadena.append(valorFactura);
+                    builderCadena.append(valorFactura);     
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("tipo_documento"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("documento"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("nombre_completo_afiliado")));
                     builderCadena.append(SEPARADOR);
                     String valorFacturadoServicio = resultSet.getString("valor_facturado_servicio") == null ?
                                           "" : resultSet.getString("valor_facturado_servicio") ;
@@ -238,6 +246,8 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                                               "" : resultSet.getString("valor_pendiente_actual_servicio");
                     valorPendienteActualServicio = valorPendienteActualServicio.replace(SEPARADOS_PUNTO, SEPARADOS_COMA);
                     builderCadena.append(valorPendienteActualServicio);
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("observacion_servicio")));
                     builderCadena.append(SEPARADOR);
                     String valorPendienteFactura = resultSet.getString("valor_pendiente_factura") == null ? 
                                                    "" : resultSet.getString("valor_pendiente_factura");
@@ -264,6 +274,8 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     builderCadena.append(valorAceptadoIps);
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("observacion_respuesta_servicio")));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append("Si");
                     builderCadena.append("\n");
                 }
             }
