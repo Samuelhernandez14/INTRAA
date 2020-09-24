@@ -11,10 +11,11 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
+import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
 
-public class Persona extends Auditoria {
+public class Persona extends Auditoria implements Serializable{
 
     public static final int TIPO_EMPLEADO = 0;
     public static final int TIPO_MISION = 1;

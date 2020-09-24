@@ -143,7 +143,42 @@ public class GsZonaServicio extends GenericoServicio implements GsZonaLocal, GsZ
     @Override
     public void actualizar(GsZona obj) throws Exception {
         try {
-            getEntityManager().merge(castNegocioEntidad(obj));
+//            getEntityManager().merge(castNegocioEntidad(obj));
+            String hql = "UPDATE GsZonas SET "
+                    + "nombre = :nombre, "
+                    + "descripcion = :descripcion, "
+                    + "porDefecto = :porDefecto, ";
+            if (obj.getUbicacion() != null
+                    && obj.getUbicacion().getId() > 0) {
+                hql += "ubicacionesId.id = :ubicacionesId, ";
+            }
+
+            hql += "usuarioCrea = :usuarioCrea, "
+                    + "terminalCrea = :terminalCrea, "
+                    + "fechaHoraCrea = :fechaHoraCrea, "
+                    + "usuarioModifica = :usuarioModifica, "
+                    + "terminalModifica = :terminalModifica, "
+                    + "fechaHoraModifica = :fechaHoraModifica ";
+            hql += "WHERE id = :id";
+
+            Query query = getEntityManager().createQuery(hql);
+            query.setParameter("nombre", obj.getNombre());
+            query.setParameter("descripcion", obj.getDescripcion());
+            query.setParameter("porDefecto", obj.getPorDefecto());
+            query.setParameter("usuarioCrea", obj.getUsuarioCrea());
+            query.setParameter("terminalCrea", obj.getTerminalCrea());
+            query.setParameter("fechaHoraCrea", obj.getFechaHoraCrea());
+            query.setParameter("usuarioModifica", obj.getUsuarioModifica());
+            query.setParameter("terminalModifica", obj.getTerminalModifica());
+            query.setParameter("fechaHoraModifica", obj.getFechaHoraModifica());
+
+            if (obj.getUbicacion() != null
+                    && obj.getUbicacion().getId() > 0) {
+                query.setParameter("ubicacionesId", obj.getUbicacion().getId());
+            }
+            query.setParameter("id", obj.getId());
+            query.executeUpdate();
+
         } catch (NoResultException e) {
 
         } catch (Exception e) {
@@ -336,7 +371,71 @@ public class GsZonaServicio extends GenericoServicio implements GsZonaLocal, GsZ
     @Override
     public void actualizarUsuario(GsZonaUsuario obj) throws Exception {
         try {
-            getEntityManager().merge(castNegocioEntidadUsuario(obj));
+//            getEntityManager().merge(castNegocioEntidadUsuario(obj));
+            String hql = "UPDATE GsZonaUsuarios SET "
+                    + "maeSala = :maeSala, "
+                    + "activo = :activo, "
+                    + "gestiones = :gestiones, "
+                    + "usuarioCrea = :usuarioCrea, "
+                    + "terminalCrea = :terminalCrea, "
+                    + "fechaHoraCrea = :fechaHoraCrea, "
+                    + "usuarioModifica = :usuarioModifica, "
+                    + "terminalModifica = :terminalModifica, "
+                    + "fechaHoraModifica = :fechaHoraModifica, ";
+            if (obj.getGsZona() != null
+                    && obj.getGsZona().getId() > 0) {
+                hql += "gsZonasId.id = :gsZonasId, ";
+            }
+
+            if (obj.getUsuario() != null
+                    && obj.getUsuario().getId() > 0) {
+                hql += "usuariosId.id = :usuariosId, ";
+            }
+            hql += "gestion01 = :gestion01, "
+                    + "gestion02 = :gestion02, "
+                    + "gestion03 = :gestion03, "
+                    + "gestion04 = :gestion04, "
+                    + "gestion05 = :gestion05, "
+                    + "gestion06 = :gestion06, "
+                    + "gestion07 = :gestion07, "
+                    + "gestion08 = :gestion08, "
+                    + "gestion09 = :gestion09, "
+                    + "gestion10 = :gestion10 ";
+            hql += "WHERE id = :id";
+
+            Query query = getEntityManager().createQuery(hql);
+            query.setParameter("maeSala", obj.getMaeSala());
+            query.setParameter("activo", obj.isActivo());
+            query.setParameter("gestiones", obj.getGestiones());
+            query.setParameter("usuarioCrea", obj.getUsuarioCrea());
+            query.setParameter("terminalCrea", obj.getTerminalCrea());
+            query.setParameter("fechaHoraCrea", obj.getFechaHoraCrea());
+            query.setParameter("usuarioModifica", obj.getUsuarioModifica());
+            query.setParameter("terminalModifica", obj.getTerminalModifica());
+            query.setParameter("fechaHoraModifica", obj.getFechaHoraModifica());            
+            query.setParameter("gestion01", obj.isGestion01());
+            query.setParameter("gestion02", obj.isGestion02());
+            query.setParameter("gestion03", obj.isGestion03());
+            query.setParameter("gestion04", obj.isGestion04());
+            query.setParameter("gestion05", obj.isGestion05());
+            query.setParameter("gestion06", obj.isGestion06());
+            query.setParameter("gestion07", obj.isGestion07());
+            query.setParameter("gestion08", obj.isGestion08());
+            query.setParameter("gestion09", obj.isGestion09());
+            query.setParameter("gestion10", obj.isGestion10());
+
+            if (obj.getGsZona() != null
+                    && obj.getGsZona().getId() > 0) {
+                 query.setParameter("gsZonasId", obj.getGsZona().getId());
+            }
+
+            if (obj.getUsuario() != null
+                    && obj.getUsuario().getId() > 0) {
+                 query.setParameter("usuariosId", obj.getUsuario().getId());
+            }
+            
+            query.setParameter("id", obj.getId());
+            query.executeUpdate();
         } catch (NoResultException e) {
 
         } catch (Exception e) {

@@ -92,6 +92,7 @@ public class ConfiguracionServicioImpl extends AccionesBO implements Configuraci
     private void modificar(ConfiguracionBean bean) {
         try {            
             bean.auditoriaModificar(bean.getObjeto());
+            bean.getObjeto().setNombreCompleto(bean.getObjeto().getNombres().trim().concat(" ").concat(bean.getObjeto().getApellidos().trim()));
             getPersonaRemoto().actualizar(bean.getObjeto());
             
             if (bean.getObjeto().getGpConfiguracion().getId() == null) {
@@ -105,8 +106,7 @@ public class ConfiguracionServicioImpl extends AccionesBO implements Configuraci
                 bean.getObjeto().getGpConfiguracion().setTerminalModifica(bean.getObjeto().getTerminalModifica());
                 bean.getObjeto().getGpConfiguracion().setFechaHoraModifica(new Date());
                 getGpConfiguracionRemoto().actualizar(bean.getObjeto().getGpConfiguracion());
-            }
-            
+            }            
             
             bean.addMensaje("Se actualizó un registro de manera exitosa");
         } catch (Exception e) {

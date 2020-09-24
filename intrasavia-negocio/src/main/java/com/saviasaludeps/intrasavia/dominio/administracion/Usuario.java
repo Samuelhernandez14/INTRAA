@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.dominio.administracion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
+import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
 
@@ -14,7 +15,7 @@ import java.util.List;
  *
  * @author rpalacic
  */
-public class Usuario extends Auditoria {
+public class Usuario extends Auditoria implements Serializable{
 
     public Usuario() {
         perfil = new Perfil();
