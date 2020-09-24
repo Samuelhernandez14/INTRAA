@@ -135,15 +135,15 @@ public class AfiliadoValidacion {
             addError(validarCantidadDigitosTelefonoFijo(objeto));
             addError(validarCantidadDigitosTelefonoMovil(objeto));
             //2020-09-24 jyperez INC 312
-            addError(validarAfiliadoExistenteDatosBasicos(objeto));
             addError(consultarAfiliadoExistenteCrear(objeto));
+            addError(validarAfiliadoExistenteDatosBasicos(objeto));
         }
         //2020-08-21 jyperez INC 277 adicionar validacion EPS BDUA
         if (tipoValidacion == TIPO_VALIDACION_CARGA_MASIVA) {
             addError(validarRegistroBDUACargaMasiva(objeto, objeto.getAsegTraslado()));
             //2020-09-24 jyperez INC 312
-            addError(validarAfiliadoExistenteDatosBasicosCrearCargaMasiva(objeto));
             addError(consultarAfiliadoExistenteCrearCargaMasiva(objeto));
+            addError(validarAfiliadoExistenteDatosBasicosCrearCargaMasiva(objeto));
         }
         addError(validarNumeroDocumentoPermiteLetras(objeto));
         addError(validarDireccion(objeto));
@@ -986,7 +986,7 @@ public class AfiliadoValidacion {
             afiliadoConsulta = getAfiliadoRemoto().consultar(objeto.getPrimerApellido(),objeto.getSegundoApellido() , objeto.getPrimerNombre(), objeto.getSegundoNombre(), objeto.getFechaNacimiento());
             if (afiliadoConsulta != null
                     && afiliadoConsulta.getId() != null) {
-                mensaje = "Existe un afiliado registrado con los datos ingresados: Primer Apellido| Segundo Apellido| Primer Nombre| Segundo Nombre| Fecha de Nacimiento con Contrato " + afiliadoConsulta.getId();
+                mensaje = "Existe un afiliado registrado con los datos ingresados: Primer Apellido| Segundo Apellido| Primer Nombre| Segundo Nombre| Fecha de Nacimiento con Contrato " + afiliadoConsulta.getIdAfiliado();
             } else {
                 mensaje = "";
             }
@@ -1040,7 +1040,7 @@ public class AfiliadoValidacion {
                 afiliadoResultado = getAfiliadoRemoto().consultar(objeto.getMaeTipoDocumento(), objeto.getNumeroDocumento());
                 if (afiliadoResultado != null
                         && afiliadoResultado.getId() != null && afiliadoResultado.getId() != 0) {
-                    mensaje = "Existe un afiliado registrado con los datos Tipo Documento y Número Documento ingresados con Contrato " + afiliadoResultado.getId();
+                    mensaje = "Existe un afiliado registrado con los datos Tipo Documento y Número Documento ingresados con Contrato " + afiliadoResultado.getIdAfiliado();
                 } else {
                     mensaje = "";
                 }
