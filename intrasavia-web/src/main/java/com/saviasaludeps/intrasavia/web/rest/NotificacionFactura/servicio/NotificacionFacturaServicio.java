@@ -61,7 +61,7 @@ public class NotificacionFacturaServicio {
     public static final String STRING_CERO = "0";
     public static final String TIPO_TRANSACCION = "3";
     PropApl propiedades = new PropApl();
-    public static final int TAMANO_PAQUETE_POR_FACTURAS = 1;
+    public static final int TAMANO_PAQUETE_POR_FACTURAS = 500;
     public static final String TEXTO_INICIO_ENVIO_SAP = "La operación se esta realizando pendiente por respuesta SAP";
 
     private CmSincronizacionEncabezadoRemoto getCmSincronizacionEncabezadoRemoto() throws Exception {
