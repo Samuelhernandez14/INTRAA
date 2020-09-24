@@ -20,6 +20,10 @@ public class CmReintento extends Auditoria{
     private String usuario;
     private Date fechaCreacion;
     private String proveedor;
+    private Integer idConciliacionMasiva;
+    private Integer idGlosaRespuesta;
+    private CmConciliacion cmConciliacion;
+    private CmGlosaRespuesta cmGlosaRespuesta;
 
     public int getId() {
         return id;
@@ -69,11 +73,48 @@ public class CmReintento extends Auditoria{
         this.proveedor = proveedor;
     }
 
+    public Integer getIdConciliacionMasiva() {
+        return idConciliacionMasiva;
+    }
+
+    public void setIdConciliacionMasiva(Integer idConciliacionMasiva) {
+        this.idConciliacionMasiva = idConciliacionMasiva;
+    }
+
+
+    public Integer getIdGlosaRespuesta() {
+        return idGlosaRespuesta;
+    }
+
+    public void setIdGlosaRespuesta(Integer idGlosaRespuesta) {
+        this.idGlosaRespuesta = idGlosaRespuesta;
+    }
+
+    public CmConciliacion getCmConciliacion() {
+        if(cmConciliacion == null){
+            cmConciliacion = new CmConciliacion();
+        }
+        return cmConciliacion;
+    }
+
+    public void setCmConciliacion(CmConciliacion cmConciliacion) {
+        this.cmConciliacion = cmConciliacion;
+    }
+
+    public CmGlosaRespuesta getCmGlosaRespuesta() {
+        if(cmGlosaRespuesta == null){
+            cmGlosaRespuesta = new CmGlosaRespuesta();
+        }
+        return cmGlosaRespuesta;
+    }
+
+    public void setCmGlosaRespuesta(CmGlosaRespuesta cmGlosaRespuesta) {
+        this.cmGlosaRespuesta = cmGlosaRespuesta;
+    }   
+
     @Override
     public String toString() {
-        return "CmReintento{" + "id=" + id + ", radicado=" + radicado + ", estado=" + estado + ", usuario=" + usuario + ", fechaCreacion=" + fechaCreacion + ", proveedor=" + proveedor + '}';
+        return "CmReintento{" + "id=" + id + ", radicado=" + radicado + ", estado=" + estado + ", usuario=" + usuario + ", fechaCreacion=" + fechaCreacion + ", proveedor=" + proveedor + ", idConciliacionMasiva=" + idConciliacionMasiva + ", idGlosaRespuesta=" + idGlosaRespuesta + '}';
     }
-    
-    
     
 }

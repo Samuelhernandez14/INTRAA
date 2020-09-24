@@ -9,6 +9,7 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmReintento;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacion;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionEncabezado;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionPaquete;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.LinkedHashMap;
@@ -21,7 +22,6 @@ import org.primefaces.context.RequestContext;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmEnviosGlosasServicioIface;
-import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.servicio.NotificacionFacturaServicio;
 import java.util.ArrayList;
 import java.util.Date;
 
@@ -36,6 +36,10 @@ public class CmEnviosGlosaBean extends Url {
     private List<CmSincronizacionEncabezado> listaDetalles;
     private LinkedHashMap<Integer, String> hashEstadoSincronizacion;
     private List<CmSincronizacion> listaSincronizaciones;
+    private List<CmSincronizacionPaquete> listaSincronizacionPaquete;
+    
+    public static final char ACCION_BUSCAR_REINTENTOS = 'O';
+    public static final char ACCION_BUSCAR_PAQUETES_REINTENTO = 'P';
 
     private ParamConsulta paramConsultaUtilitario;
     
@@ -112,6 +116,19 @@ public class CmEnviosGlosaBean extends Url {
     public void setListaSincronizaciones(List<CmSincronizacion> listaSincronizaciones) {
         this.listaSincronizaciones = listaSincronizaciones;
     }
+
+    public List<CmSincronizacionPaquete> getListaSincronizacionPaquete() {
+        if(listaSincronizacionPaquete == null){
+          listaSincronizacionPaquete = new ArrayList<>();
+        }
+        return listaSincronizacionPaquete;
+    }
+
+    public void setListaSincronizacionPaquete(List<CmSincronizacionPaquete> listaSincronizacionPaquete) {
+        this.listaSincronizacionPaquete = listaSincronizacionPaquete;
+    }
+    
+    
     
     public ParamConsulta getParamConsultaUtilitario() {
         if (paramConsultaUtilitario == null) {
@@ -272,6 +289,7 @@ public class CmEnviosGlosaBean extends Url {
         getParamConsultaUtilitario().setParametroConsulta1(idCmRadicado);
         getParamConsultaUtilitario().setRegistrosPagina(30);
         super.setAccion(ACCION_ADICIONAL_2);
+        super.setDoAccion(ACCION_BUSCAR_REINTENTOS);
         getCmReintentosGlosasServicio().Accion(this);
         if (!this.isError()) {
             RequestContext.getCurrentInstance().update("frmVerReintento");
@@ -284,7 +302,21 @@ public class CmEnviosGlosaBean extends Url {
         this.setTituloJsonMensaje(tituloJsonMensaje);
         this.setJsonContenido(mensajeJson);
         this.setFechaEnvio(fechaEnvio);
+        RequestContext.getCurrentInstance().reset("frmVerJson");
         RequestContext.getCurrentInstance().update("frmVerJson");
         RequestContext.getCurrentInstance().execute("PF('dialogoVerJson').show()");
+    }
+    
+    public void verPaquetesEnviados(Integer idSincronizacion){
+        getParamConsultaUtilitario().setParametroConsulta1(idSincronizacion);
+        getParamConsultaUtilitario().setRegistrosPagina(30);
+        super.setAccion(ACCION_ADICIONAL_2);
+        super.setDoAccion(ACCION_BUSCAR_PAQUETES_REINTENTO);
+        getCmReintentosGlosasServicio().Accion(this);
+        if (!this.isError()) {
+            RequestContext.getCurrentInstance().update("frmVerPaquetes");
+            RequestContext.getCurrentInstance().execute("PF('dialogoVerPaquetes').show()");
+        }
+        procesoFinal();
     }
 }

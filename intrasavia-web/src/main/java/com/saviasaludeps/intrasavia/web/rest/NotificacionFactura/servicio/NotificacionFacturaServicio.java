@@ -15,9 +15,11 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmRadicado
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacion;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionEncabezado;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionPaquete;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmRadicadoRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionDetalleRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionEncabezadoRemoto;
+import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionPaqueteRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionRemoto;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.utilidades.NotificacionFacturaHilo;
 import com.saviasaludeps.intrasavia.web.rest.NotificacionFactura.DTO.RespuestaTokenIntersavia;
@@ -59,8 +61,8 @@ public class NotificacionFacturaServicio {
     public static final String STRING_CERO = "0";
     public static final String TIPO_TRANSACCION = "3";
     PropApl propiedades = new PropApl();
-    public static final int CODIGO_RESPUESTA_ENVIO_SAP = 100;
-    public static final int CODIGO_RESPUESTA_ERROR_TOKEN = 101;
+    public static final int TAMANO_PAQUETE_POR_FACTURAS = 500;
+    public static final String TEXTO_INICIO_ENVIO_SAP = "La operación se esta realizando pendiente por respuesta SAP";
 
     private CmSincronizacionEncabezadoRemoto getCmSincronizacionEncabezadoRemoto() throws Exception {
         return (CmSincronizacionEncabezadoRemoto) RemotoEJB.getEJBRemoto("CmSincronizacionEncabezadoServicio", CmSincronizacionEncabezadoRemoto.class.getName());
@@ -77,6 +79,10 @@ public class NotificacionFacturaServicio {
     private CmRadicadoRemoto getCmRadicadoRemoto() throws Exception {
         return (CmRadicadoRemoto) RemotoEJB.getEJBRemoto("CmRadicadoServicio", CmRadicadoRemoto.class.getName());
     }
+    
+    private CmSincronizacionPaqueteRemoto getCmSincronizacionPaqueteRemoto() throws Exception {
+        return (CmSincronizacionPaqueteRemoto) RemotoEJB.getEJBRemoto("CmSincronizacionPaqueteServicio", CmSincronizacionPaqueteRemoto.class.getName());
+    }
 
     public void consumoServicioNotificacionFactura(List<SincronizacionNotificacionFactura> listSincronizacionNotificacionFactura) {
 
@@ -91,14 +97,18 @@ public class NotificacionFacturaServicio {
             List<CmSincronizacionEncabezado> listaEncabezados = new ArrayList<>();
             List<CmSincronizacion> listaSincronizacion = new ArrayList<>();
             List<CmRadicado> listaRadicados = new ArrayList<>();
-            List<NotificacionFactura> listaNotificacion = null;
+            List<NotificacionFactura> listaNotificacion =  new ArrayList<>();
             SolicitudNotificacionFactura solicitud = null;
             DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd hh:mm:ss");
+            List<NotificacionFactura> listaNotificacionPorPaquete =  new ArrayList<>();
+            List<String> listaJsonPaquete =  new ArrayList<>();
+            int cantidadFacturasProcesar = 0;
 
             if (!listSincronizacionNotificacionFactura.isEmpty()) {
                 solicitud = new SolicitudNotificacionFactura();
                 solicitud.setNUT("1");
-                solicitud.setFechaTransaccion(dateFormat.format(new Date()));
+                String horaInicioProceso = dateFormat.format(new Date());
+                solicitud.setFechaTransaccion(horaInicioProceso);
 
                 for (SincronizacionNotificacionFactura sincronizacionNotificacionFactura : listSincronizacionNotificacionFactura) {
                     try {
@@ -106,6 +116,9 @@ public class NotificacionFacturaServicio {
                         if (!encabezado.isEmpty()) {
                             listaEncabezados.addAll(encabezado);
                             List<CmSincronizacionDetalle> detalles = null;
+                            int acumuladorFacturasPorPaquete = 0;
+                            int acumuladorFacturaTotal = 0;
+                            cantidadFacturasProcesar = encabezado.size();
                             for (CmSincronizacionEncabezado cmSincronizacionEncabezado : encabezado) {
                                 detalles = new ArrayList<>();
                                 detalles.addAll(getCmSincronizacionDetalleRemoto().consultarDetallesEncabezado(cmSincronizacionEncabezado.getId()));
@@ -113,15 +126,26 @@ public class NotificacionFacturaServicio {
                                     NotificacionFactura notificacion = castCmSincronizacionEncabezadoToNotificacionFactura(cmSincronizacionEncabezado, detalles.get(0));
                                     List<DetalleServicio> detalleServicio = new ArrayList<>();
                                     for (CmSincronizacionDetalle detalle : detalles) {
-                                        detalleServicio.add(castCmSincronizacionDetalleToDetalleServicio(detalle));
+                                        detalleServicio.add(castCmSincronizacionDetalleToDetalleServicio(detalle));                                       
                                     }
                                     notificacion.setDetalleServicio(detalleServicio);
-                                    if (listaNotificacion == null) {
-                                        listaNotificacion = new ArrayList<>();
-                                    }
                                     listaNotificacion.add(notificacion);
+                                    listaNotificacionPorPaquete.add(notificacion);
+                                }
+                                acumuladorFacturasPorPaquete++;
+                                acumuladorFacturaTotal++;
+                                //verificar maximo y convertir y almacenar string
+                               
+                                if( TAMANO_PAQUETE_POR_FACTURAS == acumuladorFacturasPorPaquete || 
+                                       cantidadFacturasProcesar == acumuladorFacturaTotal ){
+                                    solicitud.setFacturas(listaNotificacionPorPaquete);
+                                    solicitud.setFechaTransaccion(dateFormat.format(new Date()));
+                                    listaJsonPaquete.add(gson.toJson(solicitud));
+                                    listaNotificacionPorPaquete.clear();
+                                    acumuladorFacturasPorPaquete = 0;
                                 }
                             }
+                            solicitud.setFechaTransaccion(horaInicioProceso);
                             solicitud.setFacturas(listaNotificacion);
 
                         }
@@ -137,16 +161,18 @@ public class NotificacionFacturaServicio {
                   hayFacturasEnviar = false;
                 }
                 
-                
                 String jsonEntrada = gson.toJson(solicitud);
                 for (SincronizacionNotificacionFactura sincronizacionNotificacionFactura : listSincronizacionNotificacionFactura) {
                     CmSincronizacion sincronizacion = new CmSincronizacion();
                     sincronizacion.setCmGlosaRespuesta(new CmGlosaRespuesta(sincronizacionNotificacionFactura.getGlosaRespuestaId()));
                     sincronizacion.setCmConciliacion(new CmConciliacion(sincronizacionNotificacionFactura.getConciliacionId()));
                     sincronizacion.setCmRadicado(new CmRadicado(sincronizacionNotificacionFactura.getRadicadoId()));
-                    sincronizacion.setJsonEnvio(jsonEntrada);
-                    sincronizacion.setJsonRespuesta(mensajeSincronizacion);
+                    sincronizacion.setJsonEnvio(jsonEntrada.getBytes());
+                    sincronizacion.setJsonRespuesta(mensajeSincronizacion.getBytes());
                     sincronizacion.setFechaHoraEnvio(new Date());
+                    sincronizacion.setPaquetes(listaJsonPaquete.size());
+                    sincronizacion.setPaquetesExitosos(0);
+                    sincronizacion.setEstadoTransacion(CmSincronizacion.ESTADO_TRANSACCION_INICIADA);
                     sincronizacion.setId(getCmSincronizacionRemoto().insertar(sincronizacion));
                     listaSincronizacion.add(sincronizacion);
                     
@@ -157,25 +183,45 @@ public class NotificacionFacturaServicio {
                     }
                 }
                 
-                RespuestaTokenIntersavia token = generarTokenExterno();
-                String rutaServicio = propiedades.get(PropApl.RUTA_SERVICIO_CONCILIACION_FACTURA);
-                 
+                RespuestaTokenIntersavia token = generarTokenExterno();                               
                 /**
                  * inicio nuevo proceso sincronizacion
                  */
+                String jsonRecibidoTemp;
+                int codigo = 0;
+                int estadoTransaccion  = CmSincronizacion.ESTADO_TRANSACCION_INICIADA;
                 if (hayFacturasEnviar) {
-                    for (CmSincronizacion cmSincronizacion : listaSincronizacion) {
-                        String mensajeError = token == null ? "Se ha producido un error en el servicio :"
-                                + propiedades.get(PropApl.RUTA_SERVICIO_TOKEN_CONCILIACION_FACTURA)
-                                : "La operación se esta realizando pendiente por respuesta SAP";
-                        int codigo = token == null ? CODIGO_RESPUESTA_ERROR_TOKEN : CODIGO_RESPUESTA_ENVIO_SAP;
-                        cmSincronizacion.setJsonRespuesta(mensajeError);
-                        cmSincronizacion.setCodigoRespuesta(codigo);
-                        getCmSincronizacionRemoto().actualizar(cmSincronizacion);
+                    jsonRecibidoTemp = (token == null) ? "Se ha producido un error en el servicio :"
+                            + propiedades.get(PropApl.RUTA_SERVICIO_TOKEN_CONCILIACION_FACTURA)
+                            : TEXTO_INICIO_ENVIO_SAP;
+                    codigo = (token == null) ? CmSincronizacion.CODIGO_RESPUESTA_ERROR_TOKEN : CmSincronizacion.CODIGO_RESPUESTA_ENVIO_SAP;
+                } else {
+                    jsonRecibidoTemp = mensajeSincronizacion;
+                    estadoTransaccion  = CmSincronizacion.ESTADO_TRANSACCION_TERMINADA;
+                }
+           
+                int idSincronizacion = 0;    
+                for (CmSincronizacion cmSincronizacion : listaSincronizacion) {             
+                    cmSincronizacion.setJsonRespuesta(jsonRecibidoTemp.getBytes());
+                    cmSincronizacion.setCodigoRespuesta(codigo);
+                    cmSincronizacion.setEstadoTransacion(estadoTransaccion);
+                    getCmSincronizacionRemoto().actualizar(cmSincronizacion);
+                    idSincronizacion = cmSincronizacion.getId();
+                }
+                    
+                if (hayFacturasEnviar && CmSincronizacion.CODIGO_RESPUESTA_ENVIO_SAP == codigo) {
+                    for (String jsonEnvioPaquete : listaJsonPaquete) {
+                        CmSincronizacionPaquete sincronizacionPaquete  = new CmSincronizacionPaquete();
+                        sincronizacionPaquete.setCmSincronizacion(new CmSincronizacion(idSincronizacion));
+                        sincronizacionPaquete.setEstadoTransacion(CmSincronizacionPaquete.ESTADO_TRANSACCION_INICIADA);
+                        sincronizacionPaquete.setCodigoRespuesta(codigo);
+                        sincronizacionPaquete.setJsonEnvio(jsonEnvioPaquete.getBytes());
+                        sincronizacionPaquete.setFechaHoraEnvio(new Date());
+                        sincronizacionPaquete.setJsonRespuesta(TEXTO_INICIO_ENVIO_SAP.getBytes());
+                        sincronizacionPaquete.setId( getCmSincronizacionPaqueteRemoto().insertar(sincronizacionPaquete) );
+                        NotificacionFacturaHilo notificacionHilos = new NotificacionFacturaHilo(sincronizacionPaquete, token, jsonEnvioPaquete, listaSincronizacion);
+                        notificacionHilos.start();
                     }
-
-                    NotificacionFacturaHilo notificacionHilos = new NotificacionFacturaHilo(rutaServicio, token, jsonEntrada, listaSincronizacion);
-                    notificacionHilos.start();
                 }
                 /**
                  * fin nuevo proceso sincronizacion
