@@ -19,6 +19,7 @@ import javax.ejb.Local;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
+import javax.persistence.Query;
 
 /**
  *
@@ -64,7 +65,38 @@ public class CmRadicadoServicio extends GenericoServicio implements CmRadicadoLo
     @Override
     public void actualizar(CmRadicado obj) throws Exception {
         try {
-            obj.setId((int) getEntityManager().merge(castNegocioEntidad(obj)).getId());
+            //obj.setId((int) getEntityManager().merge(castNegocioEntidad(obj)).getId()); 
+            CmRadicados  cmRadicados =  castNegocioEntidad(obj);       
+            String hql = "UPDATE CmRadicados SET"
+                    + " radicado = :radicado,"
+                    + " estadoRadicado = :estadoRadicado,"
+                    + " usuarioCrea = :usuarioCrea,"
+                    + " terminalCrea  = :terminalCrea,"
+                    + " fechaHoraCrea = :fechaHoraCrea,"
+                    + " cmConciliacionesId.id = :cmConciliacionesId,"
+                    + " cmGlosaRespuestasId.id = :cmGlosaRespuestasId"
+                    + " WHERE id = :id";
+            
+            Query query = getEntityManager().createQuery(hql);
+            query.setParameter("radicado", cmRadicados.getRadicado());
+            query.setParameter("estadoRadicado", cmRadicados.getEstadoRadicado());
+            query.setParameter("usuarioCrea", cmRadicados.getUsuarioCrea());
+            query.setParameter("terminalCrea", cmRadicados.getTerminalCrea());
+            query.setParameter("fechaHoraCrea", cmRadicados.getFechaHoraCrea());
+            
+            Integer idConciliacionMasiva = cmRadicados.getCmConciliacionesId() != null && 
+                                    cmRadicados.getCmConciliacionesId().getId() != null ?  
+                                    cmRadicados.getCmConciliacionesId().getId() : null;
+               
+            Integer idGlosaRespuesta = cmRadicados.getCmGlosaRespuestasId() != null && 
+                                     cmRadicados.getCmGlosaRespuestasId().getId() != null ?  
+                                     cmRadicados.getCmGlosaRespuestasId().getId() : null;
+            
+            query.setParameter("cmConciliacionesId", idConciliacionMasiva);
+            query.setParameter("cmGlosaRespuestasId", idGlosaRespuesta);
+            query.setParameter("id", cmRadicados.getId());
+            query.executeUpdate();
+            
         } catch (NoResultException e) {
 
         } catch (Exception e) {
