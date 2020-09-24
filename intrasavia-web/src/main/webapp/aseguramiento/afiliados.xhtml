@@ -2146,6 +2146,9 @@
                                     <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                 </h:outputText>
                             </p:column>
+                            <p:column headerText="Id Reporte" >
+                                <h:outputText value="#{objHistorial.asegInformesIdMarcacion}" title="#{objHistorial.asegInformesIdMarcacion}"/>
+                            </p:column>
                         </p:dataTable>
                         <panelGrid id="panelHistorial" style="width:98%;height:auto; border:1px">
                             <f:facet name="footer">
