@@ -161,7 +161,7 @@ public class NotificacionFacturaHilo extends Thread {
                     }
                     
                     String nuevaRespuesta = " Paquete procesado de id " + sincronizacionPaqute.getId() 
-                                           +  " y estado "+ sincronizacionPaqute.getEstadoTransacionStr();
+                                           +  " con estado : "+ sincronizacionPaqute.getEstadoTransacionStr();
                     if (paquetesProcesados > 1) {
                         String respuestaAnterior = new String(cmSincronizacion.getJsonRespuesta());
                         nuevaRespuesta += " - " + respuestaAnterior;
