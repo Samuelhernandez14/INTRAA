@@ -10,6 +10,7 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRes
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.Reporte;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
+import com.saviasaludeps.intrasavia.ejb.utilidades.Util;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.ReporteCuentasMedicasRemoto;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -93,9 +94,9 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                 resultSet = preparedStatement.executeQuery();
 
                 while (resultSet.next()) {
-                    builderCadena.append(resultSet.getString("nit"));
+                    builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("nit")));
                     builderCadena.append(SEPARADOR);
-                    builderCadena.append(resultSet.getString("ips"));
+                    builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("ips")));
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(resultSet.getString("numero_facturado"));
                     builderCadena.append(SEPARADOR);
@@ -115,17 +116,17 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     valorPendienteServicio = valorPendienteServicio.replace(SEPARADOS_PUNTO, SEPARADOS_COMA);
                     builderCadena.append(valorPendienteServicio);
                     builderCadena.append(SEPARADOR);
-                    builderCadena.append(resultSet.getString("motivo_glosa"));
+                    builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("motivo_glosa")));
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(resultSet.getString("codigo_servicio"));
                     builderCadena.append(SEPARADOR);
-                    builderCadena.append(resultSet.getString("nombre_servicio"));
+                    builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("nombre_servicio")));
                     builderCadena.append(SEPARADOR);
-                    builderCadena.append(resultSet.getString("observacion_servicio"));
+                    builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("observacion_servicio")));
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(resultSet.getString("documento"));
                     builderCadena.append(SEPARADOR);
-                    builderCadena.append(resultSet.getString("nombre_completo_afiliado"));
+                    builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("nombre_completo_afiliado")));
                     builderCadena.append(SEPARADOR);
                     String valorPendienteFactura = resultSet.getString("valor_pendiente_factura") == null ? 
                                                    "" : resultSet.getString("valor_pendiente_factura");
@@ -211,9 +212,9 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                 estados.put(String.valueOf(objRat.getTipoRespuesta())  ,objRat.getTipoRespuestaStr());
                 
                 while (resultSet.next()) {
-                    builderCadena.append(resultSet.getString("nit"));
+                    builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("nit")));
                     builderCadena.append(SEPARADOR);
-                    builderCadena.append(resultSet.getString("ips"));
+                    builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("ips")));
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(resultSet.getString("numero_facturado"));
                     builderCadena.append(SEPARADOR);
@@ -248,9 +249,9 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     tipoRespuesta = estados.get(tipoRespuesta) != null ? estados.get(tipoRespuesta): ""; 
                     builderCadena.append(tipoRespuesta);
                     builderCadena.append(SEPARADOR);
-                    builderCadena.append(resultSet.getString("codigo_servicio"));
+                    builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("codigo_servicio")));
                     builderCadena.append(SEPARADOR);
-                    builderCadena.append(resultSet.getString("nombre_servicio"));
+                    builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("nombre_servicio")));
                     builderCadena.append(SEPARADOR);
                     String valorAceptadoEps = resultSet.getString("valor_aceptado_eps_servicio") == null ? 
                                               "" : resultSet.getString("valor_aceptado_eps_servicio");
@@ -262,7 +263,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     valorAceptadoIps = valorAceptadoIps.replace(SEPARADOS_PUNTO, SEPARADOS_COMA);
                     builderCadena.append(valorAceptadoIps);
                     builderCadena.append(SEPARADOR);
-                    builderCadena.append(resultSet.getString("observacion_respuesta_servicio"));
+                    builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("observacion_respuesta_servicio")));
                     builderCadena.append("\n");
                 }
             }
@@ -305,6 +306,6 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
           
       return dbConnection;
    }
-   
-     
+    
+    
 }
