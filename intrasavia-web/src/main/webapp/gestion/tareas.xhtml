@@ -1455,8 +1455,12 @@
                             <p:outputLabel value="#{tareaBean.objeto.persona.nombreCompleto}" class="lblDatos" />
                             <p:outputLabel value="Área:" style="font-weight:bold;" class="lblDatos fwb" />
                             <p:outputLabel value="#{tareaBean.objeto.persona.area.nombre}" class="lblDatos" />
-                            <p:outputLabel value="Área Cargo:" style="font-weight:bold;" class="lblDatos fwb" />
-                            <p:outputLabel value="#{tareaBean.objeto.persona.areaCargo.nombre}" class="lblDatos" />
+                         </p:panel>
+                        <p:panel>
+                            <p:outputLabel style="display:inline-block;text-align:center;font-size:14px;" />
+                             <p:inputTextarea id="descripcion" label="Motivo de reasignación" 
+                                                         value="#{tareaBean.objeto.motivoReasignación}" 
+                                                         style="min-width:98%;" maxlength="512"/>
                         </p:panel>
                         <p:panelGrid id="panelTarea" style="width:100%;margin:10px 0px;">
                             <p:row>

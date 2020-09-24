@@ -89,7 +89,7 @@ public class PersonaServicioImpl extends AccionesBO implements PersonaServicioIf
                     borrar(bean);
                     break;
                 case Url.ACCION_ADICIONAL_1:
-                    switch(bean.getDoAccion()) {
+                    switch (bean.getDoAccion()) {
                         case Url.ACCION_LISTAR:
                             listarUsuario(bean);
                             break;
@@ -97,7 +97,7 @@ public class PersonaServicioImpl extends AccionesBO implements PersonaServicioIf
                             seleccionarUsuario(bean);
                             break;
                     }
-                    
+
                     break;
                 case Url.ACCION_ADICIONAL_2:
                     switch (bean.getDoAccion()) {
@@ -187,6 +187,8 @@ public class PersonaServicioImpl extends AccionesBO implements PersonaServicioIf
             } else {
                 bean.getObjeto().setUsuarioAsignado(false);
             }
+            bean.getObjeto().setNombreCompleto(bean.getObjeto().getNombres().trim().concat(" ").concat(bean.getObjeto().getApellidos().trim()));
+
             getPersonaRemoto().actualizar(bean.getObjeto());
             bean.addMensaje("Se actualizó un registro de manera exitosa");
         } catch (Exception e) {
@@ -262,7 +264,7 @@ public class PersonaServicioImpl extends AccionesBO implements PersonaServicioIf
             }
             bean.setListaUsuarios(listaUsuarios);
             bean.setHashUsuarios(hashUsuarios);
-            
+
             bean.setPerfilesList(getPerfilRemoto().consultarTodos());
             bean.setRolesList(getRolRemoto().consultarTodos());
         } catch (Exception ex) {
@@ -286,7 +288,7 @@ public class PersonaServicioImpl extends AccionesBO implements PersonaServicioIf
         //Se arranca el hilo, para que comiencen su ejecución
         new Thread(new Correo(correo, encabezado, mensaje)).start();
     }
-    
+
     private void listarUsuario(PersonaBean bean) {
         try {
             bean.getParamConsultaUsuarios().setCantidadRegistros(getUsuarioRemoto().consultarCantidadLista(bean.getParamConsultaUsuarios()));
@@ -295,65 +297,64 @@ public class PersonaServicioImpl extends AccionesBO implements PersonaServicioIf
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void seleccionarUsuario(PersonaBean bean) {
         try {
             Persona persona = getPersonaRemoto().consultarPorUsuario(bean.getObjeto().getUsuario().getId());
-            
+
             if (persona != null) {
                 bean.getObjeto().setUsuario(null);
                 throw new Exception("El usuario ya se encuentra asignado.");
             }
             bean.getObjeto().setUsuario(getUsuarioRemoto().consultar(bean.getObjeto().getUsuario().getId()));
-            
+
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void crearUsuario(PersonaBean bean) {
         try {
             bean.getObjeto().setUsuario(new Usuario());
             bean.getObjeto().getUsuario().setPerfil(new Perfil());
             bean.getObjeto().getUsuario().setRol(new Rol());
+            bean.setSeleccionRoles(new ArrayList<>());
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void guardarUsuario(PersonaBean bean) {
         try {
-            if (bean.getObjeto().isUsuarioAsignado()) {
-                Usuario usuario = getUsuarioRemoto().consultarPorUsuario(bean.getObjeto().getUsuario().getUsuario());
-                if (usuario != null) {
-                    throw new Exception("El usuario que intente crear ya existe");
-                }
-                Usuario usu = new Usuario();
-                usu.setEmpresa(new Empresa(bean.getObjeto().getEmpresa().getId()));
-                usu.setPerfil(bean.getObjeto().getUsuario().getPerfil());
-                usu.setNombre(bean.getObjeto().getUsuario().getNombre());
-                usu.setUsuario(bean.getObjeto().getUsuario().getUsuario());
-                usu.setContrasena(GeneradorContrasena.getPassword());
-                usu.setCorreoElectronico(bean.getObjeto().getUsuario().getCorreoElectronico());
-                usu.setTelefono(bean.getObjeto().getUsuario().getTelefono());
-                usu.setCelular(bean.getObjeto().getUsuario().getCelular());
-                usu.setActivo(true);
-                usu.setFechaInicio(new Date());
-                bean.auditoriaGuardar(usu);
-                //Leer Roles
-                List<UsuarioRol> usuarioRoles = new ArrayList<>();
-                for (Integer rolSel : bean.getSeleccionRoles()) {
-                    UsuarioRol perfil = new UsuarioRol(new Rol(rolSel));
-                    usuarioRoles.add(perfil);
-                }
-                usu.setListaRoles(usuarioRoles);
-                usu.setId(getUsuarioRemoto().insertar(usu));
-                bean.getObjeto().setUsuario(usu);
-                bean.addMensaje("Se creo un usuario de manera exitosa. "
-                        + "En los póximos minutos el usuario recibirá un correo "
-                        + "con los datos de acceso al sistema");
-                enviarCorreoInsert(usu);
+            Usuario usuario = getUsuarioRemoto().consultarPorUsuario(bean.getObjeto().getUsuario().getUsuario());
+            if (usuario != null) {
+                throw new Exception("El usuario que intente crear ya existe");
             }
+            Usuario usu = new Usuario();
+            usu.setEmpresa(new Empresa(bean.getObjeto().getEmpresa().getId()));
+            usu.setPerfil(bean.getObjeto().getUsuario().getPerfil());
+            usu.setNombre(bean.getObjeto().getUsuario().getNombre());
+            usu.setUsuario(bean.getObjeto().getUsuario().getUsuario());
+            usu.setContrasena(GeneradorContrasena.getPassword());
+            usu.setCorreoElectronico(bean.getObjeto().getUsuario().getCorreoElectronico());
+            usu.setTelefono(bean.getObjeto().getUsuario().getTelefono());
+            usu.setCelular(bean.getObjeto().getUsuario().getCelular());
+            usu.setActivo(true);
+            usu.setFechaInicio(new Date());
+            bean.auditoriaGuardar(usu);
+            //Leer Roles
+            List<UsuarioRol> usuarioRoles = new ArrayList<>();
+            for (Integer rolSel : bean.getSeleccionRoles()) {
+                UsuarioRol perfil = new UsuarioRol(new Rol(rolSel));
+                usuarioRoles.add(perfil);
+            }
+            usu.setListaRoles(usuarioRoles);
+            usu.setId(getUsuarioRemoto().insertar(usu));
+            bean.getObjeto().setUsuario(usu);
+            bean.addMensaje("Se creo un usuario de manera exitosa. "
+                    + "En los próximos minutos el usuario recibirá un correo "
+                    + "con los datos de acceso al sistema");
+            enviarCorreoInsert(usu);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
