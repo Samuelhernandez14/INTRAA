@@ -77,4 +77,13 @@ public class Util {
         String fechaComoCadena = sdf.format(fecha);
         return fechaComoCadena;
     }
+    
+    public static String filtroSupresionSaltoLinea(String cadenaIn) {
+        String cadenaOut = "";
+        if (cadenaIn != null) {
+            cadenaOut = cadenaIn.replaceAll("\\n", "");
+            cadenaOut = cadenaOut.replaceAll("\\r", "");
+        }
+        return cadenaOut;
+    }
 }
