@@ -359,7 +359,8 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
                         + "FROM GpTareas t "
                         + "INNER JOIN t.personasId p "
                         + "WHERE p.empresasId.id = :empresaid "
-                        + "AND t.personasIdCrea.id = :persona_id_crea ";
+                        + "AND t.personasIdCrea.id = :persona_id_crea "
+                        + "AND t.gpAgrupadoresId.gpProyectosId.estado = 1";
                 query = getEntityManager().createQuery(strQuery);
                 query.setParameter("persona_id_crea", personaId);
                 query.setParameter("empresaid", empresaId);
