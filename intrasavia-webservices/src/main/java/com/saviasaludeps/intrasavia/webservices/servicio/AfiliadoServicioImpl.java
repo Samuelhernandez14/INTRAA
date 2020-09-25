@@ -331,17 +331,36 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
                             && (!solicitud.getDocumento().equals("") && !solicitud.getTipoDocumento().equals(""))
                             && (solicitud.getSolicitudPortabilidad() != null && !solicitud.getSolicitudPortabilidad().equals(""))) {
 
-                        AsegPortabilidad portabilidad = getPortabilidadRemoto().consultar(Integer.parseInt(solicitud.getSolicitudPortabilidad()));
-                        if (portabilidad != null) {
-                            List<DetalleRespuestaSolicitudPortabilidad> respPortabilidades = new ArrayList<>();
-                            Maestro mae = getMaestroRemoto().consultar(portabilidad.getAsegAfiliado().getMaeTipoDocumento());
-                            respPortabilidades.add(castDetalleRespuestaSolicitudPortabilidad(portabilidad, portabilidad.getAsegAfiliado(), mae.getValor()));
-                            RespuestaSolicitudPortabilidad respuesta = new RespuestaSolicitudPortabilidad();
-                            respuesta.setRc("0");
-                            respuesta.setMsg("SUCCESS!!!");
-                            respuesta.setFechaTransaccion(dateFormat.format(new Date()));
-                            respuesta.setRespuesta(respPortabilidades);
-                            response = Response.status(200).entity(gson.toJson(respuesta)).build();
+                        Maestro mae = getMaestroRemoto().consultarPorValorTipo(solicitud.getTipoDocumento(), Maestro.ASEG_TIPO_DOCUMENTO);
+                        if (mae != null) {
+                            AsegAfiliado afiliado = getAfiliadoRemoto().consultar(mae.getId(), solicitud.getDocumento());
+                            if (afiliado != null) {
+
+                                AsegPortabilidad portabilidad = getPortabilidadRemoto().consultarPorAfiliadoIdPortabilidad(afiliado.getId(), Integer.parseInt(solicitud.getSolicitudPortabilidad()));
+                                if (portabilidad != null) {
+                                    List<DetalleRespuestaSolicitudPortabilidad> respPortabilidades = new ArrayList<>();
+                                    Maestro maestro = getMaestroRemoto().consultar(portabilidad.getAsegAfiliado().getMaeTipoDocumento());
+                                    respPortabilidades.add(castDetalleRespuestaSolicitudPortabilidad(portabilidad, portabilidad.getAsegAfiliado(), maestro.getValor()));
+                                    RespuestaSolicitudPortabilidad respuesta = new RespuestaSolicitudPortabilidad();
+                                    respuesta.setRc("0");
+                                    respuesta.setMsg("SUCCESS!!!");
+                                    respuesta.setFechaTransaccion(dateFormat.format(new Date()));
+                                    respuesta.setRespuesta(respPortabilidades);
+                                    response = Response.status(200).entity(gson.toJson(respuesta)).build();
+                                } else {
+                                    RespuestaSolicitudPortabilidad respuesta = new RespuestaSolicitudPortabilidad();
+                                    respuesta.setRc("-1000");
+                                    respuesta.setMsg("No se encontraron resultados con la información recibida");
+                                    respuesta.setFechaTransaccion(dateFormat.format(new Date()));
+                                    response = Response.status(200).entity(gson.toJson(respuesta)).build();
+                                }
+                            } else {
+                                RespuestaSolicitudPortabilidad respuesta = new RespuestaSolicitudPortabilidad();
+                                respuesta.setRc("-1000");
+                                respuesta.setMsg("No se encontraron resultados con la información recibida");
+                                respuesta.setFechaTransaccion(dateFormat.format(new Date()));
+                                response = Response.status(200).entity(gson.toJson(respuesta)).build();
+                            }
                         } else {
                             RespuestaSolicitudPortabilidad respuesta = new RespuestaSolicitudPortabilidad();
                             respuesta.setRc("-1000");
@@ -349,7 +368,6 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
                             respuesta.setFechaTransaccion(dateFormat.format(new Date()));
                             response = Response.status(200).entity(gson.toJson(respuesta)).build();
                         }
-
                     }
 
                 }
