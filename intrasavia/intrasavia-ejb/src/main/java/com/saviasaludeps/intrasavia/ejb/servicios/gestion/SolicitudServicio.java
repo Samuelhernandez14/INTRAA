@@ -8,8 +8,10 @@ package com.saviasaludeps.intrasavia.ejb.servicios.gestion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.gestion.Solicitud;
+import com.saviasaludeps.intrasavia.dominio.gestion.SolicitudAdjunto;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Sistema;
+import com.saviasaludeps.intrasavia.ejb.entidades.GpSolicitudAdjuntos;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpSolicitudes;
 import com.saviasaludeps.intrasavia.ejb.entidades.Personas;
 import com.saviasaludeps.intrasavia.ejb.entidades.Sistemas;
@@ -496,6 +498,111 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
         }
         
         solicitud.setHabilitarAutorizacion(habilitarAutorizacion);
+    }
+    
+    /* ADJUNTOS */
+    @Override
+    public List<SolicitudAdjunto> consultarAdjuntos(Integer tareaId) throws java.lang.Exception {
+        List<SolicitudAdjunto> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM GpAdjuntos a "
+                    + "WHERE a.gpTareasId.id = :tarea_id ";
+            strQuery += "ORDER BY a.fechaHoraCrea DESC";
+            Query query = getEntityManager().createQuery(strQuery);
+            query.setParameter("tarea_id", tareaId);
+            List<GpSolicitudAdjuntos> list = query.getResultList();
+            for (GpSolicitudAdjuntos per : list) {
+                SolicitudAdjunto obj = castEntidadNegocio(per);
+                listResult.add(obj);
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+
+    @Override
+    public int insertarAdjunto(SolicitudAdjunto obj) throws java.lang.Exception {
+        int _id = 0;
+        try {
+            _id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
+            obj.setId(_id);
+        } catch (NoResultException e) {
+            _id = 0;
+        } catch (Exception e) {
+            Exception(INSERTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return _id;
+    }
+
+    @Override
+    public SolicitudAdjunto eliminarAdjunto(int id) throws java.lang.Exception {
+        SolicitudAdjunto obj = null;
+        try {
+            GpSolicitudAdjuntos ent = getEntityManager().find(GpSolicitudAdjuntos.class, id);
+            if (ent != null) {
+                obj = castEntidadNegocio(ent);
+                getEntityManager().remove(ent);
+            }
+        } catch (NoResultException e) {
+            obj = null;
+        } catch (Exception e) {
+            Exception(ELIMINAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return obj;
+    }
+    
+    public static GpSolicitudAdjuntos castNegocioEntidad(SolicitudAdjunto obj) {
+        GpSolicitudAdjuntos per = new GpSolicitudAdjuntos();
+        per.setId(obj.getId());
+        per.setGpSolicitudesId(new GpSolicitudes(obj.getSolicitud().getId()));
+        per.setNombre(obj.getNombre());
+        per.setRuta(obj.getRuta());
+        per.setArchivo(obj.getArchivo());
+        //Auditoría
+        per.setUsuarioCrea(obj.getUsuarioCrea());
+        per.setTerminalCrea(obj.getTerminalCrea());
+        per.setFechaHoraCrea(obj.getFechaHoraCrea());
+        return per;
+    }
+    
+    public static GpSolicitudAdjuntos castNegocioEntidad(GpSolicitudAdjuntos obj) {
+        GpSolicitudAdjuntos per = new GpSolicitudAdjuntos();
+        per.setId(obj.getId());
+        per.setGpSolicitudesId(new GpSolicitudes(obj.getGpSolicitudesId().getId()));
+        //TODO : Pendiente validar el uso de tipo
+        //per.setTipo(0);
+        per.setNombre(obj.getNombre());
+        per.setRuta(obj.getRuta());
+        per.setArchivo(obj.getArchivo());
+        //Auditoría
+        per.setUsuarioCrea(obj.getUsuarioCrea());
+        per.setTerminalCrea(obj.getTerminalCrea());
+        per.setFechaHoraCrea(obj.getFechaHoraCrea());
+        return per;
+    }
+    
+        public static SolicitudAdjunto castEntidadNegocio(GpSolicitudAdjuntos per) {
+        SolicitudAdjunto obj = new SolicitudAdjunto();
+        obj.setId(per.getId());
+        obj.setSolicitud(new Solicitud(per.getGpSolicitudesId().getId()));
+        //obj.setTipo(per.get());
+        obj.setNombre(per.getNombre());
+        obj.setRuta(per.getRuta());
+        obj.setArchivo(per.getArchivo());
+        //Auditoría
+        obj.setUsuarioCrea(per.getUsuarioCrea());
+        obj.setTerminalCrea(per.getTerminalCrea());
+        obj.setFechaHoraCrea(per.getFechaHoraCrea());
+        return obj;
     }
     
 }

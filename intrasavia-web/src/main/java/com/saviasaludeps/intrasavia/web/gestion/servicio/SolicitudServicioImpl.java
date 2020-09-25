@@ -2,7 +2,8 @@ package com.saviasaludeps.intrasavia.web.gestion.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.MaestroAccion;
-import com.saviasaludeps.intrasavia.dominio.gestion.SolicitudAdjuntos;
+import com.saviasaludeps.intrasavia.dominio.gestion.Adjunto;
+import com.saviasaludeps.intrasavia.dominio.gestion.SolicitudAdjunto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Solicitud;
 import com.saviasaludeps.intrasavia.dominio.gestion.SolicitudHistorico;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
@@ -19,12 +20,15 @@ import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.negocio.registro.SistemaRemoto;
 import com.saviasaludeps.intrasavia.web.gestion.bean.SolicitudBean;
 import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import org.apache.poi.util.IOUtils;
 
 /**
  *
@@ -160,12 +164,17 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
 
     private void ver(SolicitudBean bean) {
         try {
-            bean.setObjeto(getSolicitudRemoto().consultar(bean.getObjeto().getId()));
+            Solicitud solicitud = getSolicitudRemoto().consultar(bean.getObjeto().getId());
             Integer idPersona = bean.getConexion().getUsuario().getPersona() != null
                     ? bean.getConexion().getUsuario().getPersona().getId() : 0;
 
             asignacionGrupoEstadosPermitidos(bean.getObjeto(), idPersona);
             asignarListaEstadosPorPerfil(bean);
+                        //Adjuntos
+            List<SolicitudAdjunto> listaAdjuntos = getSolicitudRemoto().consultarAdjuntos(solicitud.getId());
+            bean.setListaAdjuntos(listaAdjuntos);
+            solicitud.setListaSolicitudAdjuntos(listaAdjuntos);
+            bean.setObjeto(solicitud);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -229,6 +238,7 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
                 hashJefes.put(persona.getId(), persona);
                 bean.getObjeto().setPersonaDirectivo(persona);
             }
+            bean.setListaAdjuntos(new ArrayList());
             bean.setHashPersonasJefes(hashJefes);
             bean.setListaPersonasJefes(listaPersonasJefes);
 
@@ -243,7 +253,7 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
 
     private void editar(SolicitudBean bean) {
         try {
-            bean.setObjeto(getSolicitudRemoto().consultar(bean.getObjeto().getId()));
+            Solicitud solicitud = getSolicitudRemoto().consultar(bean.getObjeto().getId());
             //CARGAR JEFE(S)
             HashMap<Integer, Persona> hashJefes = new HashMap();
             List<Persona> listaPersonasJefes;
@@ -257,8 +267,17 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
                         bean.getConexion().getEmpresa().getId(),
                         null, null);
             }
-            
-            
+            //Adjuntos
+            List<SolicitudAdjunto> listaAdjuntos = getSolicitudRemoto().consultarAdjuntos(solicitud.getId());
+            List<SolicitudAdjunto> adjuntosOriginales = new ArrayList();
+            List<SolicitudAdjunto> adjuntosNuevos = new ArrayList();
+            for (SolicitudAdjunto adjunto : listaAdjuntos) {
+                adjuntosOriginales.add(adjunto);
+                adjuntosNuevos.add(adjunto);
+            }
+            solicitud.setListaSolicitudAdjuntos(adjuntosOriginales);
+            bean.setListaAdjuntos(adjuntosNuevos);
+            bean.setObjeto(solicitud);
             for (Persona persona : listaPersonasJefes) {
                 hashJefes.put(persona.getId(), persona);
                 bean.getObjeto().setPersonaDirectivo(persona);
@@ -314,20 +333,19 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
             bean.getObjeto().getSolicitudHistorico().setTipo(SolicitudHistorico.TIPO_HISTORICO_CREACION);
             getSolicitudHistoricoRemoto().insertar(bean.getObjeto().getSolicitudHistorico());
             //ADJUNTOS
-            List<SolicitudAdjuntos> adjuntosNuevos = bean.getListaAdjuntos();
+            List<SolicitudAdjunto> adjuntosNuevos = bean.getListaAdjuntos();
             //Insertar nuevos
-            for (SolicitudAdjuntos adjuntoNuevo : adjuntosNuevos) {
-//                if (adjuntoNuevo.getIdInsertar() != null && adjuntoNuevo.getIdInsertar() != 0) {
-//                    //Insertar
-//                    adjuntoNuevo.setTarea(new Solicitud(bean.getObjeto().getId()));
-//                    adjuntoNuevo.getGenerarArchivo();
-//                    crearArchivo(adjuntoNuevo);
-//                    adjuntoNuevo.setInputStream(null);
-//                    bean.auditoriaGuardar(adjuntoNuevo);
-//                    getSolicitudRemoto().insertarAdjunto(adjuntoNuevo);
-//                }
+            for (SolicitudAdjunto adjuntoNuevo : adjuntosNuevos) {
+                if (adjuntoNuevo.getIdInsertar() != null && adjuntoNuevo.getIdInsertar() != 0) {
+                    //Insertar
+                    adjuntoNuevo.setSolicitud(new Solicitud(bean.getObjeto().getId()));
+                    adjuntoNuevo.getGenerarArchivo();
+                    crearArchivo(adjuntoNuevo);
+                    adjuntoNuevo.setInputStream(null);
+                    bean.auditoriaGuardar(adjuntoNuevo);
+                    getSolicitudRemoto().insertarAdjunto(adjuntoNuevo);
+                }
             }
-            
             bean.addMensaje("Se creo un registro de manera exitosa");
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -546,6 +564,29 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
+    }
+    
+    private String crearArchivo(SolicitudAdjunto adjunto) {
+        boolean guardado = false;
+        OutputStream destino = null;
+        try {
+            File archivo = new File(adjunto.getRuta(), adjunto.getArchivo());
+            destino = new FileOutputStream(archivo);
+            IOUtils.copy(adjunto.getInputStream(), destino);
+            IOUtils.closeQuietly(adjunto.getInputStream());
+            IOUtils.closeQuietly(destino);
+            return archivo.getPath();
+        } catch (IOException e) {
+            guardado = false;
+        } finally {
+            if (destino != null) {
+                try {
+                    destino.close();
+                } catch (IOException e) {
+                }
+           }
+        }
+        return "";
     }
 
 }

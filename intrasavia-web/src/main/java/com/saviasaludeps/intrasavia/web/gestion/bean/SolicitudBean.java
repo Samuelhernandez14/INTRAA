@@ -7,11 +7,12 @@ package com.saviasaludeps.intrasavia.web.gestion.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
-import com.saviasaludeps.intrasavia.dominio.gestion.SolicitudAdjuntos;
+import com.saviasaludeps.intrasavia.dominio.gestion.SolicitudAdjunto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Solicitud;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Sistema;
 import com.saviasaludeps.intrasavia.web.gestion.servicio.SolicitudServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.io.File;
 import java.io.FileInputStream;
@@ -60,8 +61,8 @@ public class SolicitudBean extends Url {
     private HashMap<Integer, Persona> hashPersonas;
     private HashMap<Integer, Persona> hashPersonasJefes;
     private HashMap<Integer, Persona> hashPersonasSistema;
-    private SolicitudAdjuntos adjunto;
-    private List<SolicitudAdjuntos> listaAdjuntos;
+    private SolicitudAdjunto adjunto;
+    private List<SolicitudAdjunto> listaAdjuntos;
     private final static int AUTORIZADO=128;
     private final static int CANCELADO=418; 
     static {
@@ -547,19 +548,19 @@ public class SolicitudBean extends Url {
         this.listaPersonasSistema = listaPersonasSistema;
     }
 
-    public SolicitudAdjuntos getAdjunto() {
+    public SolicitudAdjunto getAdjunto() {
         return adjunto;
     }
 
-    public void setAdjunto(SolicitudAdjuntos adjunto) {
+    public void setAdjunto(SolicitudAdjunto adjunto) {
         this.adjunto = adjunto;
     }
 
-    public List<SolicitudAdjuntos> getListaAdjuntos() {
+    public List<SolicitudAdjunto> getListaAdjuntos() {
         return listaAdjuntos;
     }
 
-    public void setListaAdjuntos(List<SolicitudAdjuntos> listaAdjuntos) {
+    public void setListaAdjuntos(List<SolicitudAdjunto> listaAdjuntos) {
         this.listaAdjuntos = listaAdjuntos;
     }
 
@@ -567,31 +568,31 @@ public class SolicitudBean extends Url {
     --------ADJUNTOS--------
     ------------------------*/
     public void adicionarAdjunto(FileUploadEvent event) throws IOException {
-//        String ruta = PropApl.getInstance().get(PropApl.RUTA_ADJUNTOS_GESTION);
-//        UploadedFile archivoCarga = event.getFile();
-//        String nombre = archivoCarga.getFileName();
-//        InputStream inputStream = archivoCarga.getInputstream();
-//        int idInsertar = 1;
-//        for (SolicitudAdjuntos adj : listaAdjuntos) {
-//            if (adj.getIdInsertar() != null && adj.getIdInsertar() >= idInsertar) {
-//                idInsertar = adj.getIdInsertar() + 1;
-//            }
-//        }
-//        SolicitudAdjuntos adj = new SolicitudAdjuntos(Adjunto.TIPO_CREACION, nombre, ruta, inputStream);
-//        auditoriaGuardar(adj);
-//        adj.setIdInsertar(idInsertar);
-//        listaAdjuntos.add(adj);
+        String ruta = PropApl.getInstance().get(PropApl.RUTA_ADJUNTOS_GESTION);
+        UploadedFile archivoCarga = event.getFile();
+        String nombre = archivoCarga.getFileName();
+        InputStream inputStream = archivoCarga.getInputstream();
+        int idInsertar = 1;
+        for (SolicitudAdjunto adj : listaAdjuntos) {
+            if (adj.getIdInsertar() != null && adj.getIdInsertar() >= idInsertar) {
+               idInsertar = adj.getIdInsertar() + 1;
+            }
+        }
+        SolicitudAdjunto adj = new SolicitudAdjunto(nombre, ruta, inputStream);
+        auditoriaGuardar(adj);
+        adj.setIdInsertar(idInsertar);
+        listaAdjuntos.add(adj);
     }
 
     public void retirarAdjunto(int id) {
         if (id != 0) {
-//            for (int i = 0; i < listaAdjuntos.size(); i++) {
-//                SolicitudAdjuntos adj = listaAdjuntos.get(i);
-//                if (adj.getIdInsertar() != null && adj.getIdInsertar() == id) {
-//                    listaAdjuntos.remove(i);
-//                    break;
-//                }
-//            }
+            for (int i = 0; i < listaAdjuntos.size(); i++) {
+                SolicitudAdjunto adj = listaAdjuntos.get(i);
+                if (adj.getIdInsertar() != null && adj.getIdInsertar() == id) {
+                   listaAdjuntos.remove(i);
+                    break;
+                }
+            }
         }
         RequestContext.getCurrentInstance().update("frmCrear:tablaAdjuntos");
         RequestContext.getCurrentInstance().update("frmEditar:tablaAdjuntos");
@@ -599,7 +600,7 @@ public class SolicitudBean extends Url {
 
     public void borrarAdjunto(int id) {
         for (int i = 0; i < listaAdjuntos.size(); i++) {
-            SolicitudAdjuntos adj = listaAdjuntos.get(i);
+            SolicitudAdjunto adj = listaAdjuntos.get(i);
             if (adj.getId() != null && adj.getId() == id) {
                 listaAdjuntos.remove(i);
                 break;
@@ -609,7 +610,7 @@ public class SolicitudBean extends Url {
         RequestContext.getCurrentInstance().update("frmEditar:tablaAdjuntos");
     }
 
-    public void descargarAdjunto(SolicitudAdjuntos adj) {
+    public void descargarAdjunto(SolicitudAdjunto adj) {
         String rutaCompleta = adj.getRuta() + adj.getArchivo();
         try {
             File file = new File(rutaCompleta);

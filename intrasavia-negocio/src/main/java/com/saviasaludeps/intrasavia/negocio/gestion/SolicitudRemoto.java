@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.negocio.gestion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.gestion.Solicitud;
+import com.saviasaludeps.intrasavia.dominio.gestion.SolicitudAdjunto;
 import java.util.List;
 
 /**
@@ -87,5 +88,11 @@ public interface SolicitudRemoto {
      * @throws Exception 
      */
     void actualizarOrden(Solicitud obj) throws Exception;
+    
+    List<SolicitudAdjunto> consultarAdjuntos(Integer tareaId) throws Exception;
+    
+    int insertarAdjunto(SolicitudAdjunto obj) throws Exception;
+
+    SolicitudAdjunto eliminarAdjunto(int id) throws Exception;
     
 }

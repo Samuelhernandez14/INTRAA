@@ -32,7 +32,7 @@ public class Solicitud extends Auditoria implements Serializable  {
     private Persona personaDirectivo;
     private Sistema sistemas;
     private String criteriosAceptacion;
-    private List<SolicitudAdjuntos> listaSolicitudAdjuntos;
+    private List<SolicitudAdjunto> listaSolicitudAdjuntos;
     private List<SolicitudHistorico> listaSolicitudHistoricos;
     private boolean habilitarAutorizacion;
     private String datosCreacion;
@@ -270,11 +270,11 @@ public class Solicitud extends Auditoria implements Serializable  {
         this.sistemas = sistemas;
     }
 
-    public List<SolicitudAdjuntos> getListaSolicitudAdjuntos() {
+    public List<SolicitudAdjunto> getListaSolicitudAdjuntos() {
         return listaSolicitudAdjuntos;
     }
 
-    public void setListaSolicitudAdjuntos(List<SolicitudAdjuntos> listaSolicitudAdjuntos) {
+    public void setListaSolicitudAdjuntos(List<SolicitudAdjunto> listaSolicitudAdjuntos) {
         this.listaSolicitudAdjuntos = listaSolicitudAdjuntos;
     }
 
