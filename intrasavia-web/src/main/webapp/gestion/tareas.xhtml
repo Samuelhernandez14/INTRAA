@@ -772,7 +772,7 @@
                                     </p:column>
                                     <p:column>
                                         <p:calendar id="fechaFinReal" label="Fecha Fin Real" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaFinReal}" size="7" maxlength="10">
-                                            <f:validator validatorId="validarIntervaloFechas" />
+                                            <f:validator validatorId="validarIntervaloFechasModificar" />
                                             <f:attribute name="fechaDesde" value="#{fechaDesdeReal}" />
                                         </p:calendar>
                                     </p:column>
@@ -1207,7 +1207,7 @@
                                     </p:column>
                                     <p:column>
                                         <p:calendar id="fechaFinReal" label="Fecha Fin Real" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaFinReal}" size="7" maxlength="10">
-                                            <f:validator validatorId="validarIntervaloFechas" />
+                                            <f:validator validatorId="validarIntervaloFechasModificar" />
                                             <f:attribute name="fechaDesde" value="#{fechaDesdeGestionar}" />
                                         </p:calendar>
                                     </p:column>

@@ -808,8 +808,9 @@ public class KanbanBean extends Url {
     }
 
     public void refrescarKanban() {
-        RequestContext.getCurrentInstance().update("frmKanban:kanban:kanbanTareas");
-        generarMensajes();
+        if (!super.isError()){
+            RequestContext.getCurrentInstance().update("frmKanban:kanban:kanbanTareas");
+        }
     }
     
     public String crearEnlaces(String content){
