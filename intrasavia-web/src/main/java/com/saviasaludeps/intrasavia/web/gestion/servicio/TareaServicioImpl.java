@@ -450,7 +450,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             actividad.setTarea(new Tarea(bean.getObjeto().getId()));
             actividad.setTipo(Actividad.TIPO_REASIGNACION);
             actividad.setDescripcion("De: " + tarea.getPersona().getNombreCompleto() + " a "
-                    + bean.getObjeto().getPersona().getNombreCompleto());
+                    + bean.getObjeto().getPersona().getNombreCompleto() + " Motivo: " + bean.getMotivoReasignacion());
             bean.auditoriaGuardar(actividad);
             if (actividad.getFechaHora() == null) {
                 actividad.setFechaHora(new Date());

@@ -1430,7 +1430,7 @@
             </p:dialog>
 
             <p:dialog header="Reasignar" widgetVar="dialogoReasignar" appendTo="@(body)" closable="false" modal="true" style="max-width:780px;padding-bottom:0px;" 
-                      width="60%" height="250px" dynamic="true">
+                      width="60%" height="382px" dynamic="true">
                 <h:form id="frmReasignar">
                     <p:scrollPanel mode="native" style="height:auto;">
                         <panel class="imgAsignado">
@@ -1441,8 +1441,6 @@
                             <p:outputLabel value="#{tareaBean.objeto.persona.nombreCompleto}" class="lblDatos" />
                             <p:outputLabel value="Área:" style="font-weight:bold;" class="lblDatos fwb" />
                             <p:outputLabel value="#{tareaBean.objeto.persona.area.nombre}" class="lblDatos" />
-                            <p:outputLabel value="Área Cargo:" style="font-weight:bold;" class="lblDatos fwb" />
-                            <p:outputLabel value="#{tareaBean.objeto.persona.areaCargo.nombre}" class="lblDatos" />
                         </panel>
                         <panel class="flechader">
                             <h:graphicImage url="/resources/images/gp-flechader.png" />
@@ -1456,12 +1454,6 @@
                             <p:outputLabel value="Área:" style="font-weight:bold;" class="lblDatos fwb" />
                             <p:outputLabel value="#{tareaBean.objeto.persona.area.nombre}" class="lblDatos" />
                          </p:panel>
-                        <p:panel>
-                            <p:outputLabel style="display:inline-block;text-align:center;font-size:14px;" />
-                             <p:inputTextarea id="descripcion" label="Motivo de reasignación" 
-                                                         value="#{tareaBean.objeto.motivoReasignación}" 
-                                                         style="min-width:98%;" maxlength="512"/>
-                        </p:panel>
                         <p:panelGrid id="panelTarea" style="width:100%;margin:10px 0px;">
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
@@ -1489,7 +1481,7 @@
                                     <p:outputLabel value="Asignado" for="personasFiltro"/>
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="personasFiltro" value="#{tareaBean.objeto.persona}" converter="personaConverterTarea"
+                                    <p:selectOneMenu id="personasFiltro" value="#{tareaBean.objeto.persona}" converter="personaConverterTarea" required="true"
                                                      effect="fade" var="per" style="width:99%;min-width:100px;" filter="true" filterMatchMode="startsWith">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{tareaBean.listaPersonas}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona}" />
@@ -1504,7 +1496,12 @@
                                 </p:column> 
                             </p:row>
                         </p:panelGrid>
-
+                        <p:panel>
+                            <p:outputLabel style="font-weight:bold;display:inline-block;text-align:center;font-size:14px;" value="Motivo de reasignación" for="descripcion"/>
+                             <p:inputTextarea id="descripcion" label="Motivo de reasignación" 
+                                                         value="#{tareaBean.motivoReasignacion}" 
+                                                         style="min-width:98%;" maxlength="512" required="true"/>
+                        </p:panel>
 
                     </p:scrollPanel>
                     <p:panelGrid  style="width:100%;margin:10px 0px">
