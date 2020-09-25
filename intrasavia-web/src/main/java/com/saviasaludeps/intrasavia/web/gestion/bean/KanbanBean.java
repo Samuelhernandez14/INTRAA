@@ -442,6 +442,8 @@ public class KanbanBean extends Url {
             if (proyectoFiltro!=null) {
                 Proyecto proyecto = new Proyecto(proyectoFiltro.getId());
                 listaAgrupadoresFiltro = getKanbanServicio().consultarAgrupadoresPorProyecto((proyecto == null) ? null : proyecto.getId());
+            } else {
+                listaAgrupadoresFiltro = new ArrayList<Agrupador>();
             }
             refrescar();
         } catch (Exception ex)
