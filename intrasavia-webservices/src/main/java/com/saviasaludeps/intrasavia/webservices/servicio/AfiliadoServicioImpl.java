@@ -264,6 +264,17 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
             if (bearerToken != null && bearerToken.equals(tokenWs)) {
                 if (solicitud != null) {
 
+                    if (solicitud.getSolicitudPortabilidad() != null && !solicitud.getSolicitudPortabilidad().equals("")) {
+                        if (!solicitud.getSolicitudPortabilidad().matches("[0-9]*")) {
+                            RespuestaSolicitudPortabilidad respuesta = new RespuestaSolicitudPortabilidad();
+                            respuesta.setRc("-1000");
+                            respuesta.setMsg("solicitud Portabilidad invalido");
+                            respuesta.setFechaTransaccion(dateFormat.format(new Date()));
+                            response = Response.status(400).entity(gson.toJson(respuesta)).build();
+                            return response;
+                        }
+                    }
+
                     if ((solicitud.getDocumento() != null && solicitud.getTipoDocumento() != null)
                             && (!solicitud.getDocumento().equals("") && !solicitud.getTipoDocumento().equals(""))
                             && solicitud.getSolicitudPortabilidad() == null || solicitud.getSolicitudPortabilidad().equals("")) {
@@ -299,6 +310,12 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
                                 respuesta.setFechaTransaccion(dateFormat.format(new Date()));
                                 response = Response.status(200).entity(gson.toJson(respuesta)).build();
                             }
+                        } else {
+                            RespuestaSolicitudPortabilidad respuesta = new RespuestaSolicitudPortabilidad();
+                            respuesta.setRc("-1000");
+                            respuesta.setMsg("No se encontraron resultados con la información recibida");
+                            respuesta.setFechaTransaccion(dateFormat.format(new Date()));
+                            response = Response.status(200).entity(gson.toJson(respuesta)).build();
                         }
                     }
 
