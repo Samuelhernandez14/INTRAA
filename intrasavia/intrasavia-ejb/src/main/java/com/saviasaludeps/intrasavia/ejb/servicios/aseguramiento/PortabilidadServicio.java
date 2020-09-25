@@ -90,7 +90,7 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
                             break;
                         case "cntPrestadorSede.nombreSede":
                             strQuery += "AND a.cntPrestadorSedesId.nombreSede = '" + e.getValue() + "' ";
-                        break;
+                            break;
                     }
                 }
             }
@@ -115,48 +115,48 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
         if (paramConsulta.getFiltros() != null && !paramConsulta.getFiltros().isEmpty()) {
             for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                 switch ((String) e.getKey()) {
-                        case "id":
-                            strQuery += "AND a.id = " + e.getValue() + " ";
-                            break;
-                        case "estadoPortabilidad":
-                            strQuery += "AND a.estadoPortabilidad = " + e.getValue() + " ";
-                            break;
-                        case "asegAfiliado.maeTipoDocumento":
-                            strQuery += "AND a.asegAfiliadosId.maeTipoDocumentoId = " + e.getValue() + " ";
-                            break;
-                        case "asegAfiliado.numeroDocumento":
-                            strQuery += "AND a.asegAfiliadosId.numeroDocumento = '" + e.getValue() + "' ";
-                            break;
-                        case "asegAfiliado.nombres":
-                            strQuery += "AND (a.asegAfiliadosId.primerNombre = '" + e.getValue() + "' "
-                                    + "OR a.asegAfiliadosId.segundoNombre = '" + e.getValue() + "') ";
-                            break;
-                        case "asegAfiliado.apellidos":
-                            strQuery += "AND (a.asegAfiliadosId.primerApellido = '" + e.getValue() + "' "
-                                    + "OR a.asegAfiliadosId.segundoApellido = '" + e.getValue() + "') ";
-                            break;
-                        case "asegAfiliado.genero":
-                            strQuery += "AND a.asegAfiliadosId.genero = " + e.getValue() + " ";
-                            break;
-                        case "periodoInicial":
-                            strQuery += "AND a.periodoInicial = " + e.getValue() + " ";
-                            break;
-                        case "periodoFinal":
-                            strQuery += "AND a.periodoFinal = " + e.getValue() + " ";
-                            break;
-                        case "tipoPortabilidad":
-                            strQuery += "AND a.tipoPortabilidad = " + e.getValue() + " ";
-                            break;
-                        case "origenSolicitud":
-                            strQuery += "AND a.origenSolicitud = " + e.getValue() + " ";
-                            break;
-                        case "ubicacion.nombre":
-                            strQuery += "AND a.ubicacionesId.nombre = '" + e.getValue() + "' ";
-                            break;
-                        case "cntPrestadorSede.nombreSede":
-                            strQuery += "AND a.cntPrestadorSedesId.nombreSede = '" + e.getValue() + "' ";
+                    case "id":
+                        strQuery += "AND a.id = " + e.getValue() + " ";
                         break;
-                    }
+                    case "estadoPortabilidad":
+                        strQuery += "AND a.estadoPortabilidad = " + e.getValue() + " ";
+                        break;
+                    case "asegAfiliado.maeTipoDocumento":
+                        strQuery += "AND a.asegAfiliadosId.maeTipoDocumentoId = " + e.getValue() + " ";
+                        break;
+                    case "asegAfiliado.numeroDocumento":
+                        strQuery += "AND a.asegAfiliadosId.numeroDocumento = '" + e.getValue() + "' ";
+                        break;
+                    case "asegAfiliado.nombres":
+                        strQuery += "AND (a.asegAfiliadosId.primerNombre = '" + e.getValue() + "' "
+                                + "OR a.asegAfiliadosId.segundoNombre = '" + e.getValue() + "') ";
+                        break;
+                    case "asegAfiliado.apellidos":
+                        strQuery += "AND (a.asegAfiliadosId.primerApellido = '" + e.getValue() + "' "
+                                + "OR a.asegAfiliadosId.segundoApellido = '" + e.getValue() + "') ";
+                        break;
+                    case "asegAfiliado.genero":
+                        strQuery += "AND a.asegAfiliadosId.genero = " + e.getValue() + " ";
+                        break;
+                    case "periodoInicial":
+                        strQuery += "AND a.periodoInicial = " + e.getValue() + " ";
+                        break;
+                    case "periodoFinal":
+                        strQuery += "AND a.periodoFinal = " + e.getValue() + " ";
+                        break;
+                    case "tipoPortabilidad":
+                        strQuery += "AND a.tipoPortabilidad = " + e.getValue() + " ";
+                        break;
+                    case "origenSolicitud":
+                        strQuery += "AND a.origenSolicitud = " + e.getValue() + " ";
+                        break;
+                    case "ubicacion.nombre":
+                        strQuery += "AND a.ubicacionesId.nombre = '" + e.getValue() + "' ";
+                        break;
+                    case "cntPrestadorSede.nombreSede":
+                        strQuery += "AND a.cntPrestadorSedesId.nombreSede = '" + e.getValue() + "' ";
+                        break;
+                }
             }
         }
         strQuery += "ORDER BY ";
@@ -248,16 +248,16 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
                 strQuery += ", a.usuarioCancela = '" + obj.getUsuarioCancela() + "'";
                 strQuery += ", a.observacionCancelacion = '" + obj.getObservacionCancelacion() + "'";
             }
-            
-             if (obj.getEstadoPortabilidad() == AsegPortabilidad.ESTADO_PRORROGA) {
+
+            if (obj.getEstadoPortabilidad() == AsegPortabilidad.ESTADO_PRORROGA) {
                 strQuery += ", a.periodoFinal = '" + Util.fechaDateAString(obj.getPeriodoFinal()) + "' ";
-                strQuery += ", a.tipoPortabilidad = '" + obj.getTipoPortabilidad()  + "' ";
-                strQuery += ", a.numeroProrroga = '" + obj.getNumeroProrroga()  + "' ";
+                strQuery += ", a.tipoPortabilidad = '" + obj.getTipoPortabilidad() + "' ";
+                strQuery += ", a.numeroProrroga = '" + obj.getNumeroProrroga() + "' ";
                 strQuery += ", a.mesesProrroga = '" + obj.getMesesProrroga() + "' ";
-                strQuery += ", a.fechaProrroga = '" +  sdf.format(obj.getFechaSolicitudProrroga()) + "' ";
-                strQuery += ", a.observacionAseguramiento = '" + obj.getObservacionProrroga() + "' ";  
+                strQuery += ", a.fechaProrroga = '" + sdf.format(obj.getFechaSolicitudProrroga()) + "' ";
+                strQuery += ", a.observacionAseguramiento = '" + obj.getObservacionProrroga() + "' ";
             }
-             
+
             strQuery += " WHERE a.id = " + obj.getId();
             org.hibernate.Query query = session.createQuery(strQuery);
             query.executeUpdate();
@@ -311,6 +311,32 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
     }
 
     @Override
+    @TransactionAttribute(TransactionAttributeType.NOT_SUPPORTED)
+    public AsegPortabilidad consultarPorAfiliadoIdPortabilidad(int idAfiliado, int idPortabilidad) throws Exception {
+        AsegPortabilidad objRes = null;
+        try {
+            String strQuery = "FROM AsegPortabilidades a "
+                    + " WHERE a.asegAfiliadosId.id = " + idAfiliado
+                    + " AND a.id = " + idPortabilidad
+                    + " ORDER BY a.fechaHoraCrea DESC";
+            List<AsegPortabilidades> list = getEntityManager().createQuery(strQuery)
+                    .getResultList();
+            if (!list.isEmpty()) {
+                objRes = castEntidadNegocio(list.get(0));
+            } else {
+                objRes = null;
+            }
+        } catch (NoResultException e) {
+            objRes = null;
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return objRes;
+    }
+
+    @Override
     public AsegAfiliado consultarAfiliado(Integer tipodocumento, String numeroDocumento) throws Exception {
         AsegAfiliado afiliadoResult = null;
         try {
@@ -321,7 +347,7 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
             List<AsegAfiliados> list = getEntityManager().createQuery(strQuery).getResultList();
             if (!list.isEmpty()) {
                 afiliadoResult = castEntidadNegocioLargo(list.get(0));
-            }else{
+            } else {
                 afiliadoResult = null;
             }
 //            AsegAfiliados obj = (AsegAfiliados) getEntityManager().createQuery(strQuery).getSingleResult();

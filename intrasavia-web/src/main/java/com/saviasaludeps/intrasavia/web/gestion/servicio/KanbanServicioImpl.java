@@ -695,8 +695,9 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                 listaAgrupadores = getAgrupadorRemoto().consultarTodos(proyectoId, null);
             } catch (Exception ex) {
                 listaAgrupadores = new ArrayList();
-                
             }
+        } else {
+            listaAgrupadores = new ArrayList();
         }
         return listaAgrupadores;
     }

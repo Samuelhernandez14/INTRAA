@@ -354,7 +354,9 @@ public class KanbanBean extends Url {
                 panel.getChildren().add(iconoAvance);
                 panel.getChildren().add(fechaVencimiento);
                 panel.getChildren().add(btnVer);
-                panel.getChildren().add(btnEditar);
+                if (tarea.getEstado()!=Tarea.ESTADO_FINALIZADO) {
+                    panel.getChildren().add(btnEditar);
+                }
             }
         }
     }
@@ -808,8 +810,9 @@ public class KanbanBean extends Url {
     }
 
     public void refrescarKanban() {
-        RequestContext.getCurrentInstance().update("frmKanban:kanban:kanbanTareas");
-        generarMensajes();
+        if (!super.isError()){
+            RequestContext.getCurrentInstance().update("frmKanban:kanban:kanbanTareas");
+        }
     }
     
     public String crearEnlaces(String content){
