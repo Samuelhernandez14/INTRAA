@@ -25,6 +25,7 @@ import com.saviasaludeps.intrasavia.webservices.rest.portabilidad.SolicitudPorta
 import com.saviasaludeps.intrasavia.webservices.utilidades.PropApl;
 import com.saviasaludeps.intrasavia.webservices.utilidades.RemotoEJB;
 import java.text.DateFormat;
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.Duration;
 import java.time.LocalDate;
@@ -80,6 +81,55 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
 
                         AsegAfiliado afiliado = getAfiliadoRemoto().consultar(mae.getId(), solicitud.getDocumento());
                         if (afiliado != null && afiliado.getMaeEstadoAfiliacion() == AsegAfiliado.MAE_ESTADO_AFILIACION__ID_ACTIVO) {
+
+                            //validar fechas
+                            if ((solicitud.getPeriodoInicial() == null && solicitud.getPeriodoFinal() == null)
+                                    || (solicitud.getPeriodoInicial().equals("") && solicitud.getPeriodoFinal().equals(""))) {
+                                RespuestaPortabilidad respuesta = new RespuestaPortabilidad();
+                                respuesta.setRc("2");
+                                respuesta.setMsg("periodo inicial y periodo final son invalidos");
+                                respuesta.setFechaTransaccion(dateFormat.format(new Date()));
+                                response = Response.status(400).entity(gson.toJson(respuesta)).build();
+                                crearPortabilidad = false;
+                                return response;
+                            } else {
+                                try {
+                                    Date periodoInicial = new SimpleDateFormat("yyyy-MM-dd").parse(solicitud.getPeriodoInicial());
+                                    Date periodoFinal = new SimpleDateFormat("yyyy-MM-dd").parse(solicitud.getPeriodoFinal());
+                                    long fechaInicialMs = periodoInicial.getTime();
+                                    long fechaFinalMs = new Date().getTime();
+                                    long diferencia = fechaFinalMs - fechaInicialMs;
+                                    double dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+                                    if (dias > 15) {
+                                        RespuestaPortabilidad respuesta = new RespuestaPortabilidad();
+                                        respuesta.setRc("2");
+                                        respuesta.setMsg("periodo inicial debe ser maximo 15 dias antes de la fecha actual");
+                                        respuesta.setFechaTransaccion(dateFormat.format(new Date()));
+                                        response = Response.status(400).entity(gson.toJson(respuesta)).build();
+                                        crearPortabilidad = false;
+                                        return response;
+                                    }
+
+                                    if (!periodoInicial.before(periodoFinal)) {
+                                        RespuestaPortabilidad respuesta = new RespuestaPortabilidad();
+                                        respuesta.setRc("2");
+                                        respuesta.setMsg("periodo inicial debe ser ser inferior al periodo final");
+                                        respuesta.setFechaTransaccion(dateFormat.format(new Date()));
+                                        response = Response.status(400).entity(gson.toJson(respuesta)).build();
+                                        crearPortabilidad = false;
+                                        return response;
+                                    }
+
+                                } catch (ParseException e) {
+                                    RespuestaPortabilidad respuesta = new RespuestaPortabilidad();
+                                    respuesta.setRc("2");
+                                    respuesta.setMsg("periodo inicial y periodo final son invalidos");
+                                    respuesta.setFechaTransaccion(dateFormat.format(new Date()));
+                                    response = Response.status(400).entity(gson.toJson(respuesta)).build();
+                                    crearPortabilidad = false;
+                                    return response;
+                                }
+                            }
 
                             //valdar email
                             if (!solicitud.getCorreoContacto().equals("")) {
