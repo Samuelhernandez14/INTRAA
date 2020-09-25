@@ -353,7 +353,9 @@ public class KanbanBean extends Url {
                 panel.getChildren().add(avance);
                 panel.getChildren().add(iconoAvance);
                 panel.getChildren().add(fechaVencimiento);
-                panel.getChildren().add(btnVer);
+                if (tarea.getEstado()!=Tarea.ESTADO_FINALIZADO) {
+                    panel.getChildren().add(btnVer);
+                }
                 panel.getChildren().add(btnEditar);
             }
         }
