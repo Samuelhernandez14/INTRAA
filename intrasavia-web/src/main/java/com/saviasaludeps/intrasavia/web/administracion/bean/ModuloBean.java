@@ -410,7 +410,8 @@ public class ModuloBean extends Url {
             mostrarBorrarDocumento = true;
 
         } catch (IOException ex) {
-            Logger.getLogger(ModuloBean.class.getName()).log(Level.SEVERE, null, ex);
+            this.addError(ex.toString());
+            generarMensajes();
         }
     }
 
