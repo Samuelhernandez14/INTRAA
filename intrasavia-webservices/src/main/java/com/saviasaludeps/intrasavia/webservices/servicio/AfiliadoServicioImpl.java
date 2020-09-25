@@ -222,15 +222,36 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
                             }
 
                             if (portabilidades == null || portabilidades.isEmpty() || crearPortabilidad) {
+
+                                //validacion municipio de portabilidad
                                 Date periodoInicial = new SimpleDateFormat("yyyy-MM-dd").parse(solicitud.getPeriodoInicial());
                                 Date periodoFinal = new SimpleDateFormat("yyyy-MM-dd").parse(solicitud.getPeriodoFinal());
-                                //construccion e insercion de objeto aseg portabilidad
-                                portabilidad = new AsegPortabilidad();
-                                CntPrestadorSede prestador = new CntPrestadorSede();
-                                prestador.setId(1);
                                 String departamentoPrefijo = solicitud.getMunicipioPortabilidad().substring(0, 2);
                                 String municipioPrefijo = solicitud.getMunicipioPortabilidad().substring(2, solicitud.getMunicipioPortabilidad().length());
                                 Ubicacion ubicacion = getUbicacionRemoto().consultarMunicipiosPorPrefijo(departamentoPrefijo, municipioPrefijo);
+                                //construccion e insercion de objeto aseg portabilidad
+                                if (ubicacion != null) {
+                                    if (afiliado.getAfiliacionUbicacion() == ubicacion) {
+                                        RespuestaPortabilidad respuesta = new RespuestaPortabilidad();
+                                        respuesta.setRc("2");
+                                        respuesta.setMsg("Municipio de portabilidad no puede ser el mismo al municipio de afiliacion.");
+                                        respuesta.setFechaTransaccion(dateFormat.format(new Date()));
+                                        response = Response.status(400).entity(gson.toJson(respuesta)).build();
+                                        crearPortabilidad = false;
+                                        return response;
+                                    }
+                                } else {
+                                    RespuestaPortabilidad respuesta = new RespuestaPortabilidad();
+                                    respuesta.setRc("2");
+                                    respuesta.setMsg("Municipio de portabilidad invalido.");
+                                    respuesta.setFechaTransaccion(dateFormat.format(new Date()));
+                                    response = Response.status(400).entity(gson.toJson(respuesta)).build();
+                                    crearPortabilidad = false;
+                                    return response;
+                                }
+                                portabilidad = new AsegPortabilidad();
+                                CntPrestadorSede prestador = new CntPrestadorSede();
+                                prestador.setId(1);
                                 portabilidad.setCntPrestadorSede(prestador);
                                 portabilidad.setAsegAfiliado(afiliado);
                                 portabilidad.setUbicacion(ubicacion);
