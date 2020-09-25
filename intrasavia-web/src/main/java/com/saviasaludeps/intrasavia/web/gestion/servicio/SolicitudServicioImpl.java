@@ -168,7 +168,7 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
             Integer idPersona = bean.getConexion().getUsuario().getPersona() != null
                     ? bean.getConexion().getUsuario().getPersona().getId() : 0;
 
-            asignacionGrupoEstadosPermitidos(bean.getObjeto(), idPersona);
+            asignacionGrupoEstadosPermitidos(solicitud, idPersona);
             asignarListaEstadosPorPerfil(bean);
                         //Adjuntos
             List<SolicitudAdjunto> listaAdjuntos = getSolicitudRemoto().consultarAdjuntos(solicitud.getId());
@@ -376,6 +376,38 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
             bean.auditoriaGuardar(bean.getObjeto().getSolicitudHistorico());
             bean.getObjeto().getSolicitudHistorico().setTipo(SolicitudHistorico.TIPO_HISTORICO_ACTUALIZACION);
             getSolicitudHistoricoRemoto().actualizar(bean.getObjeto().getSolicitudHistorico());
+            //ADJUNTOS
+            List<SolicitudAdjunto> adjuntosOriginales = getSolicitudRemoto().consultarAdjuntos(bean.getObjeto().getId());
+            List<SolicitudAdjunto> adjuntosNuevos = bean.getListaAdjuntos();
+            //Insertar nuevos
+            for (SolicitudAdjunto adjuntoNuevo : adjuntosNuevos) {
+                if (adjuntoNuevo.getIdInsertar() != null && adjuntoNuevo.getIdInsertar() != 0) {
+                    //Insertar
+                    adjuntoNuevo.setSolicitud(new Solicitud(bean.getObjeto().getId()));
+                    adjuntoNuevo.getGenerarArchivo();
+                    crearArchivo(adjuntoNuevo);
+                    adjuntoNuevo.setInputStream(null);
+                    bean.auditoriaGuardar(adjuntoNuevo);
+                    getSolicitudRemoto().insertarAdjunto(adjuntoNuevo);
+                }
+            }
+            //Borrar retirados
+            for (SolicitudAdjunto adjuntoOriginal : adjuntosOriginales) {
+                boolean borrar = true;
+                for (SolicitudAdjunto adjuntoNuevo : adjuntosNuevos) {
+                    if (Objects.equals(adjuntoOriginal.getId(), adjuntoNuevo.getId())) {
+                        borrar = false;
+                        break;
+                    }
+                }
+                if (borrar) {
+                    try {
+                        getSolicitudRemoto().eliminarAdjunto(adjuntoOriginal.getId());
+                    } catch (Exception e) {
+                        bean.addMensaje(e.getMessage());
+                    }
+                }
+            }
             bean.addMensaje("Se actualizó un registro de manera exitosa");
         } catch (Exception e) {
             bean.addError(e.getMessage());

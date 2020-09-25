@@ -246,6 +246,7 @@ public class SolicitudBean extends Url {
         super.setAccion(ACCION_VER);
         getSolicitudServicio().Accion(this);
         RequestContext.getCurrentInstance().update("frmVer:panelVer");
+        RequestContext.getCurrentInstance().update("frmVer:pAdjuntos");
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
         procesoFinal();
     }
@@ -275,21 +276,18 @@ public class SolicitudBean extends Url {
         super.setAccion(ACCION_EDITAR);
         super.setDoAccion(ACCION_EDITAR);
         getSolicitudServicio().Accion(this);
-
         if (getObjeto().getPersonaSolicitante() != null) {
             getObjeto().setPersonaSolicitante(getHashPersonas().get(getObjeto().getPersonaSolicitante().getId()));
         }
-
         if (getObjeto().getPersonaDirectivo() != null) {
             getObjeto().setPersonaDirectivo(getHashPersonasJefes().get(getObjeto().getPersonaDirectivo().getId()));
         }
-
         if (getObjeto().getSistemas() != null) {
             getObjeto().setSistemas(getHashSistemas().get(getObjeto().getSistemas().getId()));
         }
-
         RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
         RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
+        RequestContext.getCurrentInstance().update("frmEditar:pAdjuntos");
         RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
         procesoFinal();
     }
@@ -369,6 +367,7 @@ public class SolicitudBean extends Url {
             crearLog(getObjeto().toString());
             switch (getAccion()) {
                 case Url.ACCION_GUARDAR:
+                    RequestContext.getCurrentInstance().update("frmSolicitudes");
                 case Url.ACCION_MODIFICAR:
                 case Url.ACCION_BORRAR:
                     RequestContext.getCurrentInstance().update("frmSolicitudes");
@@ -623,8 +622,7 @@ public class SolicitudBean extends Url {
             ExternalContext ec = fc.getExternalContext();
             ec.responseReset();
             ec.setResponseContentLength(exportContent.length);
-            //String attachmentName = "attachment; filename=\"" + adj.get getNombre() + "\"";
-            String attachmentName = "attachment; filename=tester.xls";
+            String attachmentName = "attachment; filename=\"" + adj.getNombre() + "\"";
             ec.setResponseHeader("Content-Disposition", attachmentName);
             if (ext.equalsIgnoreCase(".doc")) {
                 ec.setResponseContentType("application/doc");

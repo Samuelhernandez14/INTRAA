@@ -502,14 +502,14 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
     
     /* ADJUNTOS */
     @Override
-    public List<SolicitudAdjunto> consultarAdjuntos(Integer tareaId) throws java.lang.Exception {
+    public List<SolicitudAdjunto> consultarAdjuntos(Integer solicitudId) throws java.lang.Exception {
         List<SolicitudAdjunto> listResult = new ArrayList();
         try {
-            String strQuery = "FROM GpAdjuntos a "
-                    + "WHERE a.gpTareasId.id = :tarea_id ";
+            String strQuery = "FROM GpSolicitudAdjuntos a "
+                    + "WHERE a.gpSolicitudesId.id = :solicitud_id ";
             strQuery += "ORDER BY a.fechaHoraCrea DESC";
             Query query = getEntityManager().createQuery(strQuery);
-            query.setParameter("tarea_id", tareaId);
+            query.setParameter("solicitud_id", solicitudId);
             List<GpSolicitudAdjuntos> list = query.getResultList();
             for (GpSolicitudAdjuntos per : list) {
                 SolicitudAdjunto obj = castEntidadNegocio(per);
