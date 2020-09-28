@@ -316,7 +316,12 @@ public class TareaBean extends Url {
         try {
             if (areasSeleccionadas.length>0) {
                 getTareaServicio().consultarAsignadosPorArea(this);
-            } 
+            }
+            if (areasSeleccionadas!=null) {
+                if (areasSeleccionadas.length==0){
+                    this.listaPersonas=null;
+                }
+            }
         } catch (Exception ex)
         {
             addError("Error cargando los asignados: " + ex.toString());

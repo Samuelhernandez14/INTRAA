@@ -331,13 +331,20 @@
                                         <p:outputLabel value="Nombre" for="proyecto"/>
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu id="proyecto" label="Proyecto" value="#{kanbanBean.objeto.proyecto}" converter="proyectoConverterKanban" effect="fold" editable="fase" required="true">  
-                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                            <f:selectItems value="#{kanbanBean.listaProyectos}" var="proyecto" itemValue="#{proyecto}" itemLabel="#{proyecto.nombre}" itemDescription="#{proyecto.descripcion}"/>
-                                            <p:ajax listener="#{kanbanBean.cargarAgrupaciones}" 
-                                                    update="proyectoAvance,proyectoAreaNombre,proyectoPersonaNombre,proyectoDescripcion,proyectoFechaInicio,proyectoFechaFin,agrupadorCreacion" />
+                                        <p:selectOneMenu value="#{kanbanBean.proyectoFiltro}"
+                                             converter="proyectoConverterKanban"
+                                             effect="fade" var="p" style="float:left;padding-top:5px;margin-left: 6px;margin-right: 10px;" filter="true" filterMatchMode="startsWith">
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItems value="#{kanbanBean.listaProyectos}" var="proyecto" itemLabel="#{proyecto.nombre}" itemValue="#{proyecto}" />
+                                            <p:ajax event="change" listener="#{kanbanBean.cargarAgrupacionesFiltro}" update="agrupadorFiltro" oncomplete="remoteActualizarKanban()" />
+                                            <p:column>
+                                            <f:facet name="header">
+                                                <h:outputText value="Nombre del proyecto"/>
+                                            </f:facet>
+                                                <h:outputText value="#{p.nombre}" />
+                                            </p:column>
+                                            <p:ajax listener="#{kanbanBean.cargarAgrupaciones}" update="proyectoAvance,proyectoAreaNombre,proyectoPersonaNombre,proyectoDescripcion,proyectoFechaInicio,proyectoFechaFin,agrupadorCreacion" />
                                         </p:selectOneMenu>
-
                                     </p:column>                                    
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Avance" />

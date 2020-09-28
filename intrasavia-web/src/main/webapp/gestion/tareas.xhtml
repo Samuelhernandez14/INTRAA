@@ -1389,7 +1389,7 @@
                                 <p:column>
                                     <p:selectCheckboxMenu class="multi-select" id="areas" value="#{tareaBean.areasSeleccionadas}"  label="Areas" multiple="true"
                                                           onchange="remotePersonas();" filter="true" filterMatchMode="startsWith" panelStyle="width:350px;" >
-                                        <p:ajax event="toggleSelect" listener="#{tareaBean.cargarPersonas()}" />
+                                        <p:ajax event="toggleSelect" listener="#{tareaBean.cargarPersonas()}" update="personasFiltro" />
                                         <f:selectItems value="#{tareaBean.listaAreas}"
                                                        var="area" itemLabel="#{area.nombre}" itemValue="#{area.id}"/>
                                     </p:selectCheckboxMenu>
