@@ -28,6 +28,7 @@ public final class ReporteCuentasMedicasBean extends Url {
     private ReporteCuentasMedicasServicioIface reporteCuentasMedicasServicio;
     private Reporte objeto;
     public static final int PERIODO_MAXIMO_BUSQUEDA_RADICACION = 6;
+    public static final int PERIODO_MAXIMO_BUSQUEDA_CUENTAS_MEDICAS = 12;
 
     public Reporte getObjeto() {
         return objeto;
@@ -167,10 +168,20 @@ public final class ReporteCuentasMedicasBean extends Url {
         int diferenciaAnios = fechaFinCalendar.get(Calendar.YEAR) - fechaInicioCalendar.get(Calendar.YEAR);
         int diferenciaMeses = diferenciaAnios * 12
                 + fechaFinCalendar.get(Calendar.MONTH) - fechaInicioCalendar.get(Calendar.MONTH);
+       
+        if (diferenciaMeses > PERIODO_MAXIMO_BUSQUEDA_RADICACION
+                && PERIODO_MAXIMO_BUSQUEDA_CUENTAS_MEDICAS >= diferenciaMeses) {
+            if (this.getObjeto().getNit().equals("") && this.getObjeto().getIps().equals("") ) {
+                isValido = false;
+                this.addError(" Para la búsqueda en períodos entre "
+                        + PERIODO_MAXIMO_BUSQUEDA_RADICACION + " meses y " + PERIODO_MAXIMO_BUSQUEDA_CUENTAS_MEDICAS + " meses,"
+                        + " se debe utilizar filtro de Nit o Ips.");
+            }
+        }
         
-        if (PERIODO_MAXIMO_BUSQUEDA_RADICACION < diferenciaMeses) {
+        if (isValido && PERIODO_MAXIMO_BUSQUEDA_CUENTAS_MEDICAS < diferenciaMeses) {
             isValido = false;
-            this.addError(" El período de búsqueda no debe superar los " + PERIODO_MAXIMO_BUSQUEDA_RADICACION + " meses. ");
+            this.addError(" El período de búsqueda no debe superar los " + PERIODO_MAXIMO_BUSQUEDA_CUENTAS_MEDICAS + " meses. ");
         }
         
         return isValido;
