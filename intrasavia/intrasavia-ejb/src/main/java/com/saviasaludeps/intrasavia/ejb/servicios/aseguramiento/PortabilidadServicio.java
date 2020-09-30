@@ -201,7 +201,11 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
     public AsegPortabilidad consultar(int id) throws Exception {
         AsegPortabilidad objRes = null;
         try {
-            objRes = castEntidadNegocio((AsegPortabilidades) getEntityManager().find(AsegPortabilidades.class, id));
+            AsegPortabilidades obj = (AsegPortabilidades) getEntityManager().find(AsegPortabilidades.class, id);
+            if (obj != null) {
+                objRes = castEntidadNegocio(obj);
+            }
+
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
