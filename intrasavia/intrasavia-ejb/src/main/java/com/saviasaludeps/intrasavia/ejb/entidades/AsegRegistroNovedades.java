@@ -37,6 +37,10 @@ import javax.xml.bind.annotation.XmlRootElement;
     , @NamedQuery(name = "AsegRegistroNovedades.findById", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.id = :id")
     , @NamedQuery(name = "AsegRegistroNovedades.findByIdAfiliado", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.idAfiliado = :idAfiliado")
     , @NamedQuery(name = "AsegRegistroNovedades.findByFechaNovedad", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.fechaNovedad = :fechaNovedad")
+    , @NamedQuery(name = "AsegRegistroNovedades.findByValorAnterior", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.valorAnterior = :valorAnterior")
+    , @NamedQuery(name = "AsegRegistroNovedades.findByDescripcionValorAnterior", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.descripcionValorAnterior = :descripcionValorAnterior")
+    , @NamedQuery(name = "AsegRegistroNovedades.findByValorNuevo", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.valorNuevo = :valorNuevo")
+    , @NamedQuery(name = "AsegRegistroNovedades.findByDescripcionValorNuevo", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.descripcionValorNuevo = :descripcionValorNuevo")
     , @NamedQuery(name = "AsegRegistroNovedades.findByFechaMarcacion", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.fechaMarcacion = :fechaMarcacion")
     , @NamedQuery(name = "AsegRegistroNovedades.findByAsegInformesIdMarcacion", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.asegInformesIdMarcacion = :asegInformesIdMarcacion")
     , @NamedQuery(name = "AsegRegistroNovedades.findByMaeEstadoNovedad", query = "SELECT a FROM AsegRegistroNovedades a WHERE a.maeEstadoNovedad = :maeEstadoNovedad")
@@ -64,14 +68,18 @@ public class AsegRegistroNovedades implements Serializable {
     @Column(name = "fecha_novedad")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaNovedad;
-    @Lob
-    @Size(max = 65535)
+    @Size(max = 512)
     @Column(name = "valor_anterior")
     private String valorAnterior;
-    @Lob
-    @Size(max = 65535)
+    @Size(max = 512)
+    @Column(name = "descripcion_valor_anterior")
+    private String descripcionValorAnterior;
+    @Size(max = 512)
     @Column(name = "valor_nuevo")
     private String valorNuevo;
+    @Size(max = 512)
+    @Column(name = "descripcion_valor_nuevo")
+    private String descripcionValorNuevo;
     @Column(name = "fecha_marcacion")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaMarcacion;
@@ -165,12 +173,28 @@ public class AsegRegistroNovedades implements Serializable {
         this.valorAnterior = valorAnterior;
     }
 
+    public String getDescripcionValorAnterior() {
+        return descripcionValorAnterior;
+    }
+
+    public void setDescripcionValorAnterior(String descripcionValorAnterior) {
+        this.descripcionValorAnterior = descripcionValorAnterior;
+    }
+
     public String getValorNuevo() {
         return valorNuevo;
     }
 
     public void setValorNuevo(String valorNuevo) {
         this.valorNuevo = valorNuevo;
+    }
+
+    public String getDescripcionValorNuevo() {
+        return descripcionValorNuevo;
+    }
+
+    public void setDescripcionValorNuevo(String descripcionValorNuevo) {
+        this.descripcionValorNuevo = descripcionValorNuevo;
     }
 
     public Date getFechaMarcacion() {

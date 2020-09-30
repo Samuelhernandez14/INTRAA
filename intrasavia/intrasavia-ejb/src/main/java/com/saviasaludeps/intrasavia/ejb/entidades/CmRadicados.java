@@ -79,9 +79,9 @@ public class CmRadicados implements Serializable {
     @JoinColumn(name = "cm_conciliaciones_id", referencedColumnName = "id")
     @ManyToOne
     private CmConciliaciones cmConciliacionesId;
-    @JoinColumn(name = "cm_sincronizaciones_id", referencedColumnName = "id")
+    @JoinColumn(name = "cm_glosa_respuestas_id", referencedColumnName = "id")
     @ManyToOne
-    private CmSincronizaciones cmSincronizacionesId;
+    private CmGlosaRespuestas cmGlosaRespuestasId;
 
     public CmRadicados() {
     }
@@ -172,12 +172,12 @@ public class CmRadicados implements Serializable {
         this.cmConciliacionesId = cmConciliacionesId;
     }
 
-    public CmSincronizaciones getCmSincronizacionesId() {
-        return cmSincronizacionesId;
+    public CmGlosaRespuestas getCmGlosaRespuestasId() {
+        return cmGlosaRespuestasId;
     }
 
-    public void setCmSincronizacionesId(CmSincronizaciones cmSincronizacionesId) {
-        this.cmSincronizacionesId = cmSincronizacionesId;
+    public void setCmGlosaRespuestasId(CmGlosaRespuestas cmGlosaRespuestasId) {
+        this.cmGlosaRespuestasId = cmGlosaRespuestasId;
     }
 
     @Override
