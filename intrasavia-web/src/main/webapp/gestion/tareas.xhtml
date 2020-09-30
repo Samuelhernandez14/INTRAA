@@ -498,7 +498,7 @@
                                             <f:selectItem itemLabel="Trimestral" itemValue="7" />
                                             <f:selectItem itemLabel="Semestral" itemValue="8" />
                                             <f:selectItem itemLabel="Anual" itemValue="9" />
-                                            <p:ajax update="fechaFin,lblFechaHasta" />
+                                            <p:ajax update="fechaFin,lblFechaHasta,contenedorFechaFin,contenedorLabelFechaFin" />
                                         </p:selectOneRadio>
                                     </p:column>
                                 </p:row>
@@ -551,16 +551,20 @@
                                     </p:column>
                                     <p:column style="width:120px;" colspan="1" styleClass="ui-widget-header">
                                         <p:outputLabel rendered="#{tareaBean.tareaSwitch}" id="lblFechaFin" value="Fecha Fin" />
-                                        <p:outputLabel rendered="#{!tareaBean.tareaSwitch}" 
+                                        <h:panelGrid id="contenedorLabelFechaFin" >
+                                            <p:outputLabel rendered="#{tareaBean.getRecurrencia() and !tareaBean.tareaSwitch}" 
                                                        id ="lblFechaHasta" value="Fecha Hasta" />
+                                        </h:panelGrid>
                                     </p:column>
                                     <p:column style="width:120px;" colspan="1">
+                                        <h:panelGrid id="contenedorFechaFin" >
                                         <p:calendar locale="es"
                                                     id="fechaFin" class="txtCalendar" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd" 
-                                                    value="#{tareaBean.objeto.fechaFin}" size="7" maxlength="10">
+                                                    value="#{tareaBean.objeto.fechaFin}" size="7" maxlength="10" rendered="#{tareaBean.getRecurrencia()}" >
                                             <f:validator validatorId="validarIntervaloFechas" />
                                             <f:attribute name="fechaDesde" value="#{fechaDesdeCrear}" />
                                         </p:calendar>
+                                        </h:panelGrid>
                                     </p:column>
                                 </p:row>
                                 <p:row>

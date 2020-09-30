@@ -788,4 +788,11 @@ public class TareaBean extends Url {
         this.motivoReasignacion = motivoReasignacion;
     }
     
+    public boolean getRecurrencia() {
+        if (getObjeto().getRecurrencia()> Tarea.RECURRENCIA_UNICO || getObjeto().getRecurrencia() == Tarea.RECURRENCIA_NO_RECURRENTE) {
+            return true;
+        } 
+        return false;
+    }
+    
 }

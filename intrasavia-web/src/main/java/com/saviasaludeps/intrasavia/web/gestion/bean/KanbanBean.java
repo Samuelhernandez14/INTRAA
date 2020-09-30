@@ -961,4 +961,11 @@ public class KanbanBean extends Url {
         this.listaAgrupadoresFiltro = listaAgrupadoresFiltro;
     }
     
+    public boolean getRecurrencia() {
+        if (getObjeto().getRecurrencia()> Tarea.RECURRENCIA_UNICO || getObjeto().getRecurrencia() == Tarea.RECURRENCIA_NO_RECURRENTE) {
+            return true;
+        } 
+        return false;
+    }
+    
 }
