@@ -29,12 +29,14 @@
                                      <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />  
                                          <f:selectItem itemLabel="Informe Motivos" itemValue="1" />
                                          <f:selectItem itemLabel="Informe Respuesta Detalles" itemValue="2" />
+                                         <f:selectItem itemLabel="Informe Detalles Sin Respuesta" itemValue="3" />
+                                         <f:selectItem itemLabel="Informe Respuesta Por Detalles" itemValue="4" />
                                      <p:ajax event="change" update="frmReportes:panelBuscarReportes" listener="#{reporteCuentasMedicasBean.mostrarFormularioSegunTipoReporte()}" />
                                 </p:selectOneMenu>
                             </p:column>
                     </p:row>
                     
-                    <p:row rendered="#{reporteCuentasMedicasBean.objeto.reporteMotivos}">
+                    <p:row rendered="#{reporteCuentasMedicasBean.objeto.mostrarfiltrosBusqueda}">
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Fecha Radicación Inicial" for="fechaInicialRadicado"/>
                             </p:column>
@@ -49,7 +51,7 @@
                             </p:column>
                     </p:row>
                     
-                    <p:row rendered="#{reporteCuentasMedicasBean.objeto.reporteMotivos}">
+                    <p:row rendered="#{reporteCuentasMedicasBean.objeto.mostrarfiltrosBusqueda}">
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Nit" for="nitMotivo"/>
                             </p:column>
@@ -68,43 +70,8 @@
                                 </p:inputText>                             
                             </p:column>
                     </p:row>
-                    
-                    <p:row rendered="#{reporteCuentasMedicasBean.objeto.reporteEps}">
-                           <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Fecha Radicación Inicial" for="fechaInicial"/>
-                            </p:column>
-                            <p:column>
-                                <p:calendar id="fechaInicial" yearRange="c-100:c" label="Fecha Inicial" navigator="true" pattern="yyyy-MM-dd"  value="#{reporteCuentasMedicasBean.objeto.fechaInicioRadicacion}" size="7" maxlength="10" required="true" requiredMessage="Fecha Radicación Inicial : Este campo es obligatorio."></p:calendar>     
-                            </p:column>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Fecha Radicación Final" for="fechaFinal"/>
-                            </p:column>
-                            <p:column>
-                                <p:calendar id="fechaFinal" yearRange="c-100:c" label="Fecha Final" navigator="true" pattern="yyyy-MM-dd"  value="#{reporteCuentasMedicasBean.objeto.fechaFinRadicacion}" size="7" maxlength="10" required="true" requiredMessage="Fecha Radicación Final : Este campo es obligatorio."></p:calendar>     
-                            </p:column>
-                    </p:row>
-                    
-                    <p:row rendered="#{reporteCuentasMedicasBean.objeto.reporteEps}">
-                           <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Nit" for="nitEps"/>
-                            </p:column>
-                            <p:column>
-                                <p:inputText id="nitEps" label="Nit" value="#{reporteCuentasMedicasBean.objeto.nit}"
-                                                maxlength="13"  >
-                                 </p:inputText> 
-                            </p:column>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="IPS" for="ipsEps"/>
-                            </p:column>
-                            <p:column>
-                                <p:inputText id="ipsEps" label="IPS" value="#{reporteCuentasMedicasBean.objeto.ips}"
-                                        maxlength="200" >
-                                    <p:keyFilter regEx="/[A-ZÀ-ÿ\s]/i" />
-                                </p:inputText>                              
-                            </p:column>
-                    </p:row>
-                    
-                     <f:facet name="footer">
+                                     
+                    <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
                                     <p:commandButton action="#{reporteCuentasMedicasBean.buscarReporte() }"
