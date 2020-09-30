@@ -27,7 +27,7 @@ import javax.sql.DataSource;
 
 /**
  *
- * @author raul-palacios
+ * @author admin
  */
 @Stateless
 @Remote(ReporteCuentasMedicasRemoto.class)
@@ -48,6 +48,21 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
             + " Tipo Respuesta | Codigo Servicio | Nombre Servicio |"
             + " Valor Aceptado EPS Servicio | Valor Aceptado IPS Servicio | "
             + " Observacion Glosa Respuesta Servicio | Respuesta Detalle Servicio \n";
+    
+    public final static String ENCABEZADO_DETALLES_SIN_RESPUESTA = "Nit     | IPS | Numero Facturado | Numero Radicado |"
+            + " Consecutivo Detalle | Tipo Documento | Numero Documento | Afiliado | "
+            + " Codigo Servicio | Nombre Servicio | Observacion Servicio | Motivo Glosa | "
+            + " Valor Pendiente Servicio "
+            + "  \n";
+    
+    public final static String ENCABEZADO_REPUESTAS_POR_DETALLE = "Nit  | IPS  | Numero Facturado | "
+            + " Numero Radicado | Tipo Documento | Documento | Afiliado | Codigo Servicio | "
+            + " Nombre Servicio | Observacion Servicio | Motivo Glosa Servicio | Valor Pendiente Actual Servicio | Fecha Primera Respuesta | "
+            + " Valor EPS Primera Respuesta | Porcentaje EPS Primera Respuesta | Valor IPS Primera Respuesta | "
+            + " Porcentaje IPS Primera Respuesta | Observacion Primera Respuesta | Fecha Segunda Respuesta | "
+            + " Valor EPS Segunda Respuesta | Porcentaje EPS Segunda Respuesta | Valor IPS Segunda Respuesta | "
+            + " Porcentaje IPS Segunda Respuesta | Observacion Segunda Respuesta "
+            + "  \n";
     
     public final static String SEPARADOS_PUNTO = ".";
     public final static String SEPARADOS_COMA  = ",";
@@ -296,6 +311,234 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
             }
         }
         return reporte;
+    }
+    
+    @Override
+    public Reporte generarReporteDetallesSinRespuestas(ParamConsulta paramConsulta) throws Exception {
+        Reporte reporte = new Reporte();
+        Connection dbConnection = null;
+        PreparedStatement preparedStatement;
+        ResultSet resultSet;
+        StringBuilder builderCadena = new StringBuilder();
+        try {
+            
+            String strQuery = "SELECT cmf.nit, cmf.ips, cmf.numero_facturado, cmf.numero_radicado, "
+                    + " cmf.valor_factura, cmd.tipo_documento, cmd.documento, cmd.nombre_completo_afiliado,"
+                    + " cmd.valor_facturado as valor_facturado_servicio, cmd.observacion as observacion_servicio, "
+                    + " cmd.consecutivo_item , cmd.codigo_servicio , cmd.nombre_servicio, "
+                    + " cmd.observacion as observacion_servicio, cmd.motivo_glosa, cmd.valor_pendiente_actual "
+                    + " FROM intra_savia.cm_facturas cmf  INNER JOIN intra_savia.cm_detalles cmd ON "
+                    + " cmd.cm_facturas_id = cmf.id LEFT JOIN intra_savia.cm_glosa_respuestas cmr ON "
+                    + " cmr.cm_facturas_id = cmf.id  "
+                    + " where 1 = 1 AND cmr.cm_facturas_id is null and cmd.valor_pendiente_actual > 0 ";           
+            dbConnection = this.getConnection();
+            
+            if (paramConsulta.getParametroConsulta1() != null
+                    && paramConsulta.getParametroConsulta2() != null) {
+
+                String fechaInicial = sdf.format(paramConsulta.getParametroConsulta1());
+                String fechaFinal = sdf.format(paramConsulta.getParametroConsulta2());
+                strQuery += " AND (cmf.fecha_radicacion >= '" + fechaInicial + "') AND ( cmf.fecha_radicacion < '" + fechaFinal + "') ";
+
+                if(paramConsulta.getParametroConsulta3() != null){
+                    strQuery += " AND cmf.nit like '%" + paramConsulta.getParametroConsulta3() +"%' ";
+                }
+                
+                if(paramConsulta.getParametroConsulta4() != null){
+                    strQuery += " AND cmf.ips like '%"+ paramConsulta.getParametroConsulta4() +"%' ";
+                }
+                
+                strQuery += " order by cmf.numero_radicado asc";
+                
+                preparedStatement = dbConnection.prepareStatement(strQuery);
+                resultSet = preparedStatement.executeQuery();
+  
+                while (resultSet.next()) {
+                    builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("nit")));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("ips")));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("numero_facturado"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("numero_radicado"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("consecutivo_item"));     
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("tipo_documento"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("documento"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("nombre_completo_afiliado")));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("codigo_servicio")));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("nombre_servicio")));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("observacion_servicio")));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("motivo_glosa")));
+                    builderCadena.append(SEPARADOR);
+                    String valorPendinteActual = resultSet.getString("valor_pendiente_actual") == null ?
+                                                "" : resultSet.getString("valor_pendiente_actual") ;
+                    valorPendinteActual = valorPendinteActual.replace(SEPARADOS_PUNTO, SEPARADOS_COMA);
+                    builderCadena.append(valorPendinteActual);
+                    builderCadena.append("\n");
+                }
+            }
+                
+            if(builderCadena.length()> 0){
+              StringBuilder builderFinal = new StringBuilder(); 
+              builderFinal.append(ENCABEZADO_DETALLES_SIN_RESPUESTA);
+              builderFinal.append(builderCadena);
+              reporte.setContenidoEnBytes(builderFinal.toString().getBytes());
+            }
+        } catch (NoResultException e) {
+            reporte = new Reporte();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            if (dbConnection != null) {
+                dbConnection.close();
+            }
+        }
+        return reporte;
+    }
+    
+    @Override
+    public Reporte generarReporteRespuestasPorDetalle(ParamConsulta paramConsulta) throws Exception {
+     Reporte reporte = new Reporte();
+        Connection dbConnection = null;
+        PreparedStatement preparedStatement;
+        ResultSet resultSet;
+        StringBuilder builderCadena = new StringBuilder();
+        try {
+            String strQuery = " SELECT cmf.nit, cmf.ips , cmf.numero_facturado, cmf.numero_radicado,"
+                    + " cmd.tipo_documento , cmd.documento , cmd.nombre_completo_afiliado, "
+                    + " cmd.valor_pendiente_actual as valor_pendiente_actual_servicio, "
+                    + " cmd.codigo_servicio, cmd.nombre_servicio, cmd.observacion as observacion_servicio, "
+                    + " cmd.motivo_glosa, cmrd.cm_detalles_id, "
+                    + " group_concat(concat('','',cmrd.valor_pagado_eps ,'') separator '|') as valores_EPS ,"
+                    + " group_concat(concat('','',cmrd.valor_aceptado_ips ,'') separator '|') as valores_IPS,"
+                    + " group_concat(concat('','',cmrd.fecha_hora_crea ,'') separator '|') as fechas_creacion_respuesta,"
+                    + " group_concat(concat('','',COALESCE(cmrd.porcentaje_pagado_eps, '0') ,'') separator '|') as porcenaje_EPS,"
+                    + " group_concat(concat('','',COALESCE(cmrd.porcentaje_aceptado_ips, '0') ,'') separator '|') as porcenaje_IPS, "
+                    + " group_concat(concat('','',cmrd.observacion ,'') separator '|') as observaciones_respuesta "
+                    + " FROM intra_savia.cm_facturas cmf  INNER JOIN intra_savia.cm_detalles cmd ON "
+                    + " cmd.cm_facturas_id = cmf.id INNER JOIN intra_savia.cm_glosa_respuesta_detalles cmrd  ON "
+                    + " cmrd.cm_detalles_id = cmd.id  "
+                    + " where 1 = 1 ";           
+            dbConnection = this.getConnection();
+            
+            if (paramConsulta.getParametroConsulta1() != null
+                    && paramConsulta.getParametroConsulta2() != null) {
+
+                String fechaInicial = sdf.format(paramConsulta.getParametroConsulta1());
+                String fechaFinal = sdf.format(paramConsulta.getParametroConsulta2());
+                strQuery += " AND (cmf.fecha_radicacion >= '" + fechaInicial + "') AND ( cmf.fecha_radicacion < '" + fechaFinal + "') ";
+
+                if(paramConsulta.getParametroConsulta3() != null){
+                    strQuery += " AND cmf.nit like '%" + paramConsulta.getParametroConsulta3() +"%' ";
+                }
+                
+                if(paramConsulta.getParametroConsulta4() != null){
+                    strQuery += " AND cmf.ips like '%"+ paramConsulta.getParametroConsulta4() +"%' ";
+                }
+                
+                strQuery += " group by cmrd.cm_detalles_id order by cmf.numero_facturado ";
+                
+                preparedStatement = dbConnection.prepareStatement(strQuery);
+                resultSet = preparedStatement.executeQuery();
+
+
+                while (resultSet.next()) {
+                    
+                    String[] fechasRepuestas = filtroValoresRetorno(resultSet.getString("fechas_creacion_respuesta"));                     
+                    String[] valoresEps = filtroValoresRetorno(resultSet.getString("valores_EPS"));
+                    String[] valoresIps = filtroValoresRetorno(resultSet.getString("valores_IPS"));                   
+                    String[] porcentajesEps = filtroValoresRetorno(resultSet.getString("porcenaje_EPS"));           
+                    String[] porcentajesIps = filtroValoresRetorno(resultSet.getString("porcenaje_IPS"));
+                    String[] observacionesRespueta = filtroValoresRetorno(resultSet.getString("observaciones_respuesta"));
+                    
+                    builderCadena.append(resultSet.getString("nit"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("ips")));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("numero_facturado"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("numero_radicado"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("tipo_documento"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("documento"));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("nombre_completo_afiliado")));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("codigo_servicio")));  
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("nombre_servicio")));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("observacion_servicio")));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("motivo_glosa")));
+                    builderCadena.append(SEPARADOR);
+                    String valorPendinteActual = resultSet.getString("valor_pendiente_actual_servicio") == null ?
+                                                "" : resultSet.getString("valor_pendiente_actual_servicio") ;
+                    valorPendinteActual = valorPendinteActual.replace(SEPARADOS_PUNTO, SEPARADOS_COMA);
+                    builderCadena.append(valorPendinteActual);
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(fechasRepuestas[0]);
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(valoresEps[0].replace(SEPARADOS_PUNTO, SEPARADOS_COMA));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(porcentajesEps[0]);
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(valoresIps[0].replace(SEPARADOS_PUNTO, SEPARADOS_COMA));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(porcentajesIps[0]);
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(observacionesRespueta[0]);
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(fechasRepuestas[1]);
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(valoresEps[1].replace(SEPARADOS_PUNTO, SEPARADOS_COMA));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(porcentajesEps[1]);
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(valoresIps[1].replace(SEPARADOS_PUNTO, SEPARADOS_COMA));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(porcentajesIps[1]);
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(observacionesRespueta[1]);            
+                    builderCadena.append("\n");
+                }
+            }
+                
+            if(builderCadena.length()> 0){
+              StringBuilder builderFinal = new StringBuilder(); 
+              builderFinal.append(ENCABEZADO_REPUESTAS_POR_DETALLE);
+              builderFinal.append(builderCadena);
+              reporte.setContenidoEnBytes(builderFinal.toString().getBytes());
+            }
+        } catch (NoResultException e) {
+            reporte = new Reporte();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            if (dbConnection != null) {
+                dbConnection.close();
+            }
+        }
+        return reporte;
+    }
+    
+    private String[] filtroValoresRetorno(String cadenaProcesar){
+          String[] valoresRetornados = { "", ""};
+          cadenaProcesar = cadenaProcesar == null ? "" : cadenaProcesar ;
+          String[] valoresObtenidos = cadenaProcesar.split("\\|");
+          for (int i = 0; i < valoresObtenidos.length && valoresObtenidos.length <= 2 ; i++) {
+            valoresRetornados[i] = valoresObtenidos[i];
+        }
+          return valoresRetornados;
     }
 
     public Connection getConnection() throws java.lang.Exception{
