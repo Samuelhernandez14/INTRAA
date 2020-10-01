@@ -2106,23 +2106,23 @@
                                     <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                 </h:outputText>
                             </p:column>
-                            <p:column headerText="Valor Anterior" sortBy="#{objHistorial.valorAnterior}" filterBy="#{objHistorial.valorAnterior}">
+                            <p:column headerText="Valor Anterior" sortBy="#{objHistorial.descripcionValorAnterior}" filterBy="#{objHistorial.descripcionValorAnterior}">
                                 <f:facet name="filter">
                                     <p:inputText label="Valor Anterior" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                                 onchange();
                                                 return false;
                                             }"  onchange="PF('tablaHistorialWidget').filter()" />
                                 </f:facet>
-                                <h:outputText value="#{objHistorial.valorAnterior}" title="#{objHistorial.valorAnterior}"/>
+                                <h:outputText value="#{objHistorial.descripcionValorAnterior}" title="#{objHistorial.descripcionValorAnterior}"/>
                             </p:column>
-                            <p:column headerText="Valor Nuevo" sortBy="#{objHistorial.valorNuevo}" filterBy="#{objHistorial.valorNuevo}">
+                            <p:column headerText="Valor Nuevo" sortBy="#{objHistorial.descripcionValorNuevo}" filterBy="#{objHistorial.descripcionValorNuevo}">
                                 <f:facet name="filter">
                                     <p:inputText label="Valor Nuevo" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
                                                 onchange();
                                                 return false;
                                             }"  onchange="PF('tablaHistorialWidget').filter()" />
                                 </f:facet>
-                                <h:outputText value="#{objHistorial.valorNuevo}" title="#{objHistorial.valorNuevo}"/>
+                                <h:outputText value="#{objHistorial.descripcionValorNuevo}" title="#{objHistorial.descripcionValorNuevo}"/>
                             </p:column>
                             <p:column headerText="Observación" >
                                 <h:outputText value="#{objHistorial.observacion}" title="#{objHistorial.observacion}"/>

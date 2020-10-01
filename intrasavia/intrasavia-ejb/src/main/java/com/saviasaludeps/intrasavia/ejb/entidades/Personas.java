@@ -173,6 +173,9 @@ public class Personas implements Serializable {
     @JoinColumn(name = "empresas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Empresas empresasId;
+    @JoinColumn(name = "int_cargos_id", referencedColumnName = "id")
+    @ManyToOne
+    private IntCargos intCargosId;
     @JoinColumn(name = "usuarios_id", referencedColumnName = "id")
     @ManyToOne
     private Usuarios usuariosId;
@@ -495,6 +498,14 @@ public class Personas implements Serializable {
 
     public void setEmpresasId(Empresas empresasId) {
         this.empresasId = empresasId;
+    }
+
+    public IntCargos getIntCargosId() {
+        return intCargosId;
+    }
+
+    public void setIntCargosId(IntCargos intCargosId) {
+        this.intCargosId = intCargosId;
     }
 
     public Usuarios getUsuariosId() {
