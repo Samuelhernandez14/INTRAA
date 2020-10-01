@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.ejb.servicios.registro;
 
 import com.saviasaludeps.intrasavia.dominio.registro.GpConfiguracion;
+import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.ejb.entidades.Personas;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.registro.GpConfiguracionRemoto;
@@ -14,6 +15,7 @@ import javax.ejb.Remote;
 import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
 import javax.persistence.Query;
+import javax.persistence.TypedQuery;
 /**
  *
  * @author Jaime Andres Olarte
@@ -77,6 +79,25 @@ public class GpConfiguracionServicio  extends GenericoServicio implements GpConf
             cerrarEntityManager();
         }
     }
+    
+    @Override
+    public GpConfiguracion consultar(int personaId) throws java.lang.Exception {
+        GpConfiguracion objRes = null;
+        try {
+            TypedQuery<com.saviasaludeps.intrasavia.ejb.entidades.GpConfiguracion> consultaGpConfiguracionPersona= 
+                    em.createNamedQuery("GpConfiguracion.findByPersonasId", com.saviasaludeps.intrasavia.ejb.entidades.GpConfiguracion.class);
+            consultaGpConfiguracionPersona.setParameter("personaId", personaId);
+            objRes = castEntidadNegocio((com.saviasaludeps.intrasavia.ejb.entidades.GpConfiguracion) 
+                    consultaGpConfiguracionPersona.getSingleResult());
+        } catch (NoResultException e) {
+            objRes = null;
+        } catch (Exception e) {
+            Exception(CONSULTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return objRes;
+    }
 
     private com.saviasaludeps.intrasavia.ejb.entidades.GpConfiguracion castNegocioEntidad(GpConfiguracion obj) {
         com.saviasaludeps.intrasavia.ejb.entidades.GpConfiguracion per = new com.saviasaludeps.intrasavia.ejb.entidades.GpConfiguracion();
@@ -98,5 +119,25 @@ public class GpConfiguracionServicio  extends GenericoServicio implements GpConf
         per.setUsuarioModifica(obj.getUsuarioModifica());
 
         return per;
+    }
+
+    private GpConfiguracion castEntidadNegocio(com.saviasaludeps.intrasavia.ejb.entidades.GpConfiguracion gpConfiguraciones) {
+        GpConfiguracion gpConfiguracion = new GpConfiguracion();
+        gpConfiguracion.setFechaHoraCrea(gpConfiguraciones.getFechaHoraCrea());
+        gpConfiguracion.setFechaHoraModifica(gpConfiguraciones.getFechaHoraModifica());
+        gpConfiguracion.setId(gpConfiguraciones.getId());
+        gpConfiguracion.setPersona(new Persona(gpConfiguraciones.getPersonasId().getId(),gpConfiguraciones.getPersonasId().getNombreCompleto()));
+        gpConfiguracion.setProyectoAsignacion(gpConfiguraciones.getProyectoAsignacion());
+        gpConfiguracion.setProyectoGestion(gpConfiguraciones.getProyectoGestion());
+        gpConfiguracion.setReporteDiario(gpConfiguraciones.getReporteDiario());
+        gpConfiguracion.setTareaAsignacion(gpConfiguraciones.getTareaAsignacion());
+        gpConfiguracion.setTareaGestion(gpConfiguraciones.getTareaGestion());
+        gpConfiguracion.setTareaVence(gpConfiguraciones.getTareaVence());
+        gpConfiguracion.setTareaVencida(gpConfiguraciones.getTareaVencida());
+        gpConfiguracion.setTerminalCrea(gpConfiguraciones.getTerminalCrea());
+        gpConfiguracion.setTerminalModifica(gpConfiguraciones.getTerminalModifica());
+        gpConfiguracion.setUsuarioCrea(gpConfiguraciones.getUsuarioCrea());
+        gpConfiguracion.setUsuarioModifica(gpConfiguraciones.getUsuarioModifica());
+        return gpConfiguracion;
     }
 }

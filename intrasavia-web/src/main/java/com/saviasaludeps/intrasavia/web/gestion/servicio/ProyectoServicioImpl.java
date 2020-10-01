@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.web.gestion.servicio;
 import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
+import com.saviasaludeps.intrasavia.dominio.registro.GpConfiguracion;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.negocio.gestion.AgrupadorRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.ProyectoRemoto;
@@ -18,6 +19,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.negocio.registro.AreaRemoto;
 import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.web.gestion.bean.ProyectoBean;
+import com.saviasaludeps.intrasavia.web.utilidades.NotificacionesGP;
 import java.util.ArrayList;
 import java.util.HashMap;   
 import java.util.List;
@@ -173,6 +175,9 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
                         getAgrupadorRemoto().insertar(agrupador);
                     }
                 }
+                NotificacionesGP notificaciones = new NotificacionesGP();
+                notificaciones.procesarNotificacion(bean.getObjeto(), null, null, 
+                        GpConfiguracion.TIPO_NOTIFICACION_PROYECTO_ASIGNACION, bean.getConexion().getPersona().getNombreCompleto());
                 bean.addMensaje("Se creo un registro de manera exitosa");
             }
         } catch (Exception e) {
@@ -188,11 +193,14 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
                     throw new Exception("No puede finalizar este proyecto debido a que aun tiene " + tareasPendientes + " tareas pendientes");
                 }
                 bean.getObjeto().setAvance(100);
-            } else {
+            } 
+            /* Se remueve debido a que es necesario modificar su estado para poder asignarle nuevamente tareas
+            else {
                 if (bean.getObjeto().getAvance() == 100) {
                     throw new Exception("No puede reactivar un proyecto con un avance del 100%");
                 }
             }
+            */
             bean.auditoriaModificar(bean.getObjeto());
             getProyectoRemoto().actualizar(bean.getObjeto());
             bean.addMensaje("Se actualizó un registro de manera exitosa");

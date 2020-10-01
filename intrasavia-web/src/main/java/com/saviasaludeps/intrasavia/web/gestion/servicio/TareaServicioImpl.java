@@ -7,6 +7,7 @@ import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
+import com.saviasaludeps.intrasavia.dominio.registro.GpConfiguracion;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.negocio.administracion.CalendarioRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.ActividadRemoto;
@@ -21,6 +22,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.Validacion;
 import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.web.gestion.bean.TareaBean;
 import com.saviasaludeps.intrasavia.web.utilidades.Correo;
+import com.saviasaludeps.intrasavia.web.utilidades.NotificacionesGP;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -337,9 +339,12 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                 }
             }
             bean.setListaAdjuntos(new ArrayList<Adjunto>());
-            if (bean.getObjeto().getRecurrencia() == Tarea.RECURRENCIA_NO_RECURRENTE) {
+            /*if (bean.getObjeto().getRecurrencia() == Tarea.RECURRENCIA_NO_RECURRENTE) {
                 enviarCorreoAsignacion(bean.getObjeto());
-            }
+            }*/
+            NotificacionesGP notificaciones = new NotificacionesGP();
+            notificaciones.procesarNotificacion(null, bean.getObjeto(), null, 
+                        GpConfiguracion.TIPO_NOTIFICACION_TAREA_ASIGNACION, bean.getConexion().getPersona().getNombreCompleto());
             if (bean.getPersonasSeleccionadas().length == 1) {
                 bean.addMensaje("Se creo la tarea satisfactoriamente");
             } else {

@@ -509,7 +509,18 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
             obj.setContrato(new Contrato(per.getPcContratosId().getId(), per.getPcContratosId().getNumero(), per.getPcContratosId().getTipoContrato()));
         }
         obj.setArea(new Area(per.getAreasId().getId(), per.getAreasId().getNombre(), per.getAreasId().getDescripcion()));
-        obj.setPersona(new Persona(per.getPersonasId().getId(), per.getPersonasId().getNombreCompleto()));
+        if (per.getPersonasIdCrea()!=null) {
+            Persona personaCrea = new Persona(per.getPersonasId().getId(), per.getPersonasId().getNombreCompleto());
+            if (per.getPersonasIdCrea().getCorreoElectronico()!=null){
+                personaCrea.setCorreoElectronico(per.getPersonasIdCrea().getCorreoElectronico());
+            }
+            obj.setPersonaCrea(personaCrea);
+        }
+        Persona persona = new Persona(per.getPersonasId().getId(), per.getPersonasId().getNombreCompleto());
+        obj.setPersona(persona);
+        if (per.getPersonasId().getCorreoElectronico()!=null){
+            persona.setCorreoElectronico(per.getPersonasId().getCorreoElectronico());
+        }
         obj.setNombre(per.getNombre());
         obj.setDescripcion(per.getDescripcion());
         obj.setTipoGenerico(per.getTipoGenerico());
@@ -527,9 +538,6 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
         obj.setUsuarioModifica(per.getUsuarioModifica());
         obj.setTerminalModifica(per.getTerminalModifica());
         obj.setFechaHoraModifica(per.getFechaHoraModifica());
-        if (per.getPersonasIdCrea() != null) {
-            obj.setPersonaCrea(new Persona(per.getPersonasIdCrea().getId()));
-        }
         return obj;
     }
 
@@ -611,9 +619,12 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                 avance = (int) Math.round(avanceAcumulado / registros);
             }
             String estado = "";
+            /*
+            Se remueve para permitir ingresar más tareas 
             if (avance == 100) {
                 estado = " estado = " + Proyecto.ESTADO_FINALIZADO + ",";
             }
+            */
             //Actualizar proyecto            
             String hql = "UPDATE GpProyectos SET "
                     + " fechaInicioReal = :fechaInicioReal, "

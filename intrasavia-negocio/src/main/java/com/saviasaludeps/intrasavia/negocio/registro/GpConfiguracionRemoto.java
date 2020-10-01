@@ -28,4 +28,12 @@ public interface GpConfiguracionRemoto {
      * @throws java.lang.Exception
      */
     void actualizar(GpConfiguracion obj) throws Exception;
+    
+    /**
+     * Consultar configuración por id
+     * @param obj
+     * @throws Exception 
+     */
+    GpConfiguracion consultar(int id) throws Exception;
+    
 }

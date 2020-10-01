@@ -304,6 +304,15 @@
                                         </p:outputLabel>
                                     </p:column>
                                 </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Tarea creada por"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{tareaBean.objeto.personaCrea.nombreCompleto}" >
+                                        </p:outputLabel>
+                                    </p:column>
+                                </p:row>
                             </p:panelGrid>
                         </p:panel>
 
@@ -1216,7 +1225,15 @@
                                         </p:calendar>
                                     </p:column>
                                 </p:row>
-
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Tarea creada por"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{tareaBean.objeto.personaCrea.nombreCompleto}" >
+                                        </p:outputLabel>
+                                    </p:column>
+                                </p:row>
                             </p:panelGrid>
                         </p:panel>
 
