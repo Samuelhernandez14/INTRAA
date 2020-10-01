@@ -38,7 +38,7 @@
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItems value="#{proyectoBean.listaAreas}" var="area" itemValue="#{area.id}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
+                                <f:selectItems value="#{proyectoBean.listaAreasFiltro}" var="area" itemValue="#{area.id}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
                             </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{obj.area.nombre}" title="#{obj.area.descripcion}"/>
@@ -48,7 +48,7 @@
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItems value="#{proyectoBean.listaPersonas}" var="persona" itemValue="#{persona.id}" itemLabel="#{persona.nombreCompleto}"/>
+                                <f:selectItems value="#{proyectoBean.listaPersonasFiltro}" var="persona" itemValue="#{persona.id}" itemLabel="#{persona.nombreCompleto}"/>
                             </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{obj.persona.nombreCompleto}" title="#{obj.persona.documento}"/>
@@ -241,26 +241,42 @@
                     <h:form id="frmCrear">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;">
                             <p:panelGrid id="panelProyecto" style="width:100%;margin:10px 0px;">
-
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Area" for="area"/>
                                     </p:column>
-                                    <p:column>
-                                        <p:selectOneMenu id="area" label="Area" value="#{proyectoBean.objeto.area}" converter="areaConverterProyecto" effect="fold" editable="fase" style="width:400px;" required="true">  
-                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                            <f:selectItems value="#{proyectoBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
+                                     <p:column>
+                                        <p:selectOneMenu id="area" onchange="PF('tablaWidget').filter()" value="#{proyectoBean.objeto.area}"
+                                                             converter="areaConverterProyecto"
+                                                             effect="fade" var="a" style="width:95%" filter="true" filterMatchMode="startsWith">
+                                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                <f:selectItems value="#{proyectoBean.listaAreas}" var="area" itemLabel="#{area.nombre}" itemValue="#{area}" />
+                                                <p:column>
+                                                    <f:facet name="header">
+                                                        <h:outputText value="Nombre del área"/>
+                                                    </f:facet>
+                                                    <h:outputText value="#{a.nombre}" />
+                                                </p:column>
+                                                <p:ajax listener="#{proyectoBean.cargarPersonas}" update="responsable" />
                                         </p:selectOneMenu>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Responsable" for="responsable"/>
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu id="responsable" label="Responsable" value="#{proyectoBean.objeto.persona}" converter="personaConverterProyecto" effect="fold" editable="fase" style="width:400px;" required="true">  
-                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                            <f:selectItems value="#{proyectoBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
+                                        <p:selectOneMenu id="responsable" onchange="PF('tablaWidget').filter()" value="#{proyectoBean.objeto.persona}"
+                                                             converter="personaConverterProyecto"
+                                                             effect="fade" var="p" style="width:95%" filter="true" filterMatchMode="startsWith">
+                                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                <f:selectItems value="#{proyectoBean.listaPersonas}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona}" />
+                                                <p:column>
+                                                    <f:facet name="header">
+                                                        <h:outputText value="Nombre de la persona"/>
+                                                    </f:facet>
+                                                    <h:outputText value="#{p.nombreCompleto}" />
+                                                </p:column>
                                         </p:selectOneMenu>
-                                    </p:column>                            
+                                    </p:column>
                                 </p:row>
 
                                 <p:row>
@@ -400,7 +416,7 @@
                                         </p:selectOneRadio>
                                     </p:column>
                                 </p:row>
-                                
+
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Avance" />
@@ -456,7 +472,7 @@
                                         </p:outputLabel>
                                     </p:column>
                                 </p:row>
-                                
+
                             </p:panelGrid>
                         </p:panel>
 
@@ -542,7 +558,7 @@
                     </h:form>
                 </p:scrollPanel> 
             </p:dialog>
-            
+
             <p:dialog header="Editar Carpeta"  widgetVar="dialogoEditarAgrupador" appendTo="@(body)" modal="true" width="60%" dynamic="true">
                 <p:scrollPanel mode="native" style="height:205px">
                     <h:form id="frmEditarAgrupador">
@@ -581,7 +597,7 @@
                     </h:form>
                 </p:scrollPanel> 
             </p:dialog>
-            
+
         </center>
     </ui:define>
 </ui:composition>

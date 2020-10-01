@@ -14,6 +14,7 @@ import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
 import com.saviasaludeps.intrasavia.web.gestion.servicio.ProyectoServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -42,11 +43,15 @@ public class ProyectoBean extends Url {
     private List<Contrato> listaContratos;
     private HashMap<Integer, Contrato> hashContratos;
     private List<Area> listaAreas;
+    private List<Area> listaAreasFiltro;
     private HashMap<Integer, Area> hashAreas;
+    private HashMap<Integer, Area> hashAreasFiltro;
     private List<Proveedor> listaProveedores;
     private HashMap<Integer, Proveedor> hashProveedores;
     private List<Persona> listaPersonas;
+    private List<Persona> listaPersonasFiltro;
     private HashMap<Integer, Persona> hashPersonas;
+    private HashMap<Integer, Persona> hashPersonasFiltro;
 
     public ProyectoBean() {
         this.objeto = new Proyecto();
@@ -388,6 +393,19 @@ public class ProyectoBean extends Url {
         }
         generarMensajes();
     }
+    
+    public void cargarPersonas() {
+        try {
+            if (getObjeto().getArea()!=null) {
+                getProyectoServicio().consultarPersonasPorArea(this);
+            } else {
+                setListaPersonas(new ArrayList<Persona>());
+            }
+        } catch (Exception ex)
+        {
+            addError("Error cargando las personas del área seleccionada: " + ex.toString());
+        }
+    }
 
     public List<Persona> autoCompletarPersona(String nombre) {
         Integer areaId = null;
@@ -402,6 +420,38 @@ public class ProyectoBean extends Url {
                 + "al área a la que se asignó dicho proyecto, puedan crear sus tareas "
                 + "y gestionarlas de manera independiente");
         generarMensajes();
+    }
+
+    public List<Area> getListaAreasFiltro() {
+        return listaAreasFiltro;
+    }
+
+    public void setListaAreasFiltro(List<Area> listaAreasFiltro) {
+        this.listaAreasFiltro = listaAreasFiltro;
+    }
+
+    public HashMap<Integer, Area> getHashAreasFiltro() {
+        return hashAreasFiltro;
+    }
+
+    public void setHashAreasFiltro(HashMap<Integer, Area> hashAreasFiltro) {
+        this.hashAreasFiltro = hashAreasFiltro;
+    }
+
+    public List<Persona> getListaPersonasFiltro() {
+        return listaPersonasFiltro;
+    }
+
+    public void setListaPersonasFiltro(List<Persona> listaPersonasFiltro) {
+        this.listaPersonasFiltro = listaPersonasFiltro;
+    }
+
+    public HashMap<Integer, Persona> getHashPersonasFiltro() {
+        return hashPersonasFiltro;
+    }
+
+    public void setHashPersonasFiltro(HashMap<Integer, Persona> hashPersonasFiltro) {
+        this.hashPersonasFiltro = hashPersonasFiltro;
     }
 
 }

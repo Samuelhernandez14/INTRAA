@@ -133,6 +133,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
             bean.setObjeto(new Proyecto());
             bean.setListaAgrupadores(new ArrayList());
             bean.setListaAgrupadores(new ArrayList());
+            bean.setListaPersonas(new ArrayList());
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -325,8 +326,8 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
             for (Persona persona : listaPersonas) {
                 hashPersonas.put(persona.getId(), persona);
             }
-            bean.setListaPersonas(listaPersonas);
-            bean.setHashPersonas(hashPersonas);
+            bean.setListaPersonasFiltro(listaPersonas);
+            bean.setHashPersonasFiltro(hashPersonas);
             //--------------------------------------
             //CARGAR AREAS
             //General --> Solo el árera que está a mi cargo
@@ -346,6 +347,8 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
             for (Area area : listaAreas) {
                 hashAreas.put(area.getId(), area);
             }
+            bean.setListaAreasFiltro(listaAreas);
+            bean.setHashAreasFiltro(hashAreas);
             bean.setListaAreas(listaAreas);
             bean.setHashAreas(hashAreas);
             //--------------------------------------
@@ -379,6 +382,23 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
             listaPersonas = new ArrayList();
         }
         return listaPersonas;
+    }
+    
+    @Override
+    public void consultarPersonasPorArea(ProyectoBean bean) {
+        List<Persona> listaPersonas = new ArrayList();
+        HashMap<Integer, Persona> hashPersonas = new HashMap();
+        try {
+            Integer[] areas = {bean.getObjeto().getArea().getId()};
+            listaPersonas = getPersonaRemoto().
+                    consultarTodasPorArea(areas);
+            for (Persona persona : listaPersonas) {
+                hashPersonas.put(persona.getId(), persona);
+            }
+            bean.setHashPersonas(hashPersonas);
+            bean.setListaPersonas(listaPersonas);
+        } catch (Exception ex) {
+        }
     }
 
 }

@@ -78,7 +78,6 @@ public class NotificacionesGP {
                 new Thread(new CorreoHtml(correo, encabezado, mensaje)).start();
             }
         } catch (Exception ex) {
-
         }
     }
 
@@ -95,7 +94,7 @@ public class NotificacionesGP {
                     return gpConfiguracion.isProyectoGestion();
                 case GpConfiguracion.TIPO_NOTIFICACION_TAREA_ASIGNACION:
                     return gpConfiguracion.isProyectoAsignacion();
-                case GpConfiguracion.TIPO_NOTIFICACION_TAREA_VENCE:
+                case GpConfiguracion.TIPO_NOTIFICACION_TAREA_GESTION:
                     return gpConfiguracion.isTareaVence();
             }
         } catch (Exception ex) {
