@@ -274,10 +274,12 @@ public class ProyectoBean extends Url {
 //        }
         if (getObjeto().getArea() != null) {
             getObjeto().setArea(getHashAreas().get(getObjeto().getArea().getId()));
+            cargarPersonas();
+            if (getObjeto().getPersona() != null) {
+                getObjeto().setPersona(getHashPersonas().get(getObjeto().getPersona().getId()));
+            }
         }
-        if (getObjeto().getPersona() != null) {
-            getObjeto().setPersona(getHashPersonas().get(getObjeto().getPersona().getId()));
-        }
+        
         RequestContext.getCurrentInstance().reset("frmEditar");
         RequestContext.getCurrentInstance().update("frmEditar");
         RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
