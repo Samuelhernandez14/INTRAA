@@ -58,10 +58,12 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
     public final static String ENCABEZADO_REPUESTAS_POR_DETALLE = "Nit  | IPS  | Numero Facturado | "
             + " Numero Radicado | Tipo Documento | Documento | Afiliado | Codigo Servicio | "
             + " Nombre Servicio | Observacion Servicio | Motivo Glosa Servicio | Valor Pendiente Actual Servicio | Fecha Primera Respuesta | "
-            + " Valor EPS Primera Respuesta | Porcentaje EPS Primera Respuesta | Valor IPS Primera Respuesta | "
-            + " Porcentaje IPS Primera Respuesta | Observacion Primera Respuesta | Fecha Segunda Respuesta | "
+            + " Tipo Respuesta Primera Respuesta | Valor EPS Primera Respuesta | Porcentaje EPS Primera Respuesta | Valor IPS Primera Respuesta | "
+            + " Porcentaje IPS Primera Respuesta | Observacion Primera Respuesta | Fecha Segunda Respuesta | Tipo Respuesta Segunda Respuesta | "
             + " Valor EPS Segunda Respuesta | Porcentaje EPS Segunda Respuesta | Valor IPS Segunda Respuesta | "
-            + " Porcentaje IPS Segunda Respuesta | Observacion Segunda Respuesta "
+            + " Porcentaje IPS Segunda Respuesta | Observacion Segunda Respuesta | Fecha Tercera Respuesta | Tipo Respuesta Tercera Respuesta | "
+            + " Valor EPS Tercera Respuesta | Porcentaje EPS Tercera Respuesta | Valor IPS Tercera Respuesta | "
+            + " Porcentaje IPS Tercera Respuesta | Observacion Tercera Respuesta "
             + "  \n";
     
     public final static String SEPARADOS_PUNTO = ".";
@@ -218,16 +220,10 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                 resultSet = preparedStatement.executeQuery();
                 
                 HashMap<String,String> estados = new HashMap<>();
-                CmGlosaRespuesta objRest = new CmGlosaRespuesta();
-                objRest.setTipoRespuesta(CmGlosaRespuesta.TIPO_RESPUESTA_RESPUESTA);
-                CmGlosaRespuesta objCon = new CmGlosaRespuesta();
-                objCon.setTipoRespuesta(CmGlosaRespuesta.TIPO_RESPUESTA_CONCILIACION);
-                CmGlosaRespuesta objRat = new CmGlosaRespuesta();
-                objRat.setTipoRespuesta(CmGlosaRespuesta.TIPO_RESPUESTA_RATIFICACION);
-                estados.put(String.valueOf(objRest.getTipoRespuesta()) ,objRest.getTipoRespuestaStr());
-                estados.put(String.valueOf(objCon.getTipoRespuesta())  ,objCon.getTipoRespuestaStr());
-                estados.put(String.valueOf(objRat.getTipoRespuesta())  ,objRat.getTipoRespuestaStr());
-                
+                estados.put(String.valueOf(CmGlosaRespuesta.TIPO_RESPUESTA_RESPUESTA), CmGlosaRespuesta.getTipoRespuestaStr(CmGlosaRespuesta.TIPO_RESPUESTA_RESPUESTA));
+                estados.put(String.valueOf(CmGlosaRespuesta.TIPO_RESPUESTA_CONCILIACION),CmGlosaRespuesta.getTipoRespuestaStr(CmGlosaRespuesta.TIPO_RESPUESTA_CONCILIACION));
+                estados.put(String.valueOf(CmGlosaRespuesta.TIPO_RESPUESTA_RATIFICACION) ,CmGlosaRespuesta.getTipoRespuestaStr(CmGlosaRespuesta.TIPO_RESPUESTA_RATIFICACION)); 
+               
                 while (resultSet.next()) {
                     builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("nit")));
                     builderCadena.append(SEPARADOR);
@@ -417,6 +413,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     + " cmd.valor_pendiente_actual as valor_pendiente_actual_servicio, "
                     + " cmd.codigo_servicio, cmd.nombre_servicio, cmd.observacion as observacion_servicio, "
                     + " cmd.motivo_glosa, cmrd.cm_detalles_id, "
+                    + " group_concat(concat('', '',cmr.tipo_respuesta, '') separator '|') AS tipo_respuesta, "
                     + " group_concat(concat('','',cmrd.valor_pagado_eps ,'') separator '|') as valores_EPS ,"
                     + " group_concat(concat('','',cmrd.valor_aceptado_ips ,'') separator '|') as valores_IPS,"
                     + " group_concat(concat('','',cmrd.fecha_hora_crea ,'') separator '|') as fechas_creacion_respuesta,"
@@ -425,7 +422,8 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     + " group_concat(concat('','',cmrd.observacion ,'') separator '|') as observaciones_respuesta "
                     + " FROM intra_savia.cm_facturas cmf  INNER JOIN intra_savia.cm_detalles cmd ON "
                     + " cmd.cm_facturas_id = cmf.id INNER JOIN intra_savia.cm_glosa_respuesta_detalles cmrd  ON "
-                    + " cmrd.cm_detalles_id = cmd.id  "
+                    + " cmrd.cm_detalles_id = cmd.id  INNER JOIN intra_savia.cm_glosa_respuestas cmr "
+                    + " on cmr.id = cmrd.cm_glosa_respuestas_id "
                     + " where 1 = 1 ";           
             dbConnection = this.getConnection();
             
@@ -449,6 +447,10 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                 preparedStatement = dbConnection.prepareStatement(strQuery);
                 resultSet = preparedStatement.executeQuery();
 
+                HashMap<String,String> estados = new HashMap<>();
+                estados.put(String.valueOf(CmGlosaRespuesta.TIPO_RESPUESTA_RESPUESTA), CmGlosaRespuesta.getTipoRespuestaStr(CmGlosaRespuesta.TIPO_RESPUESTA_RESPUESTA));
+                estados.put(String.valueOf(CmGlosaRespuesta.TIPO_RESPUESTA_CONCILIACION),CmGlosaRespuesta.getTipoRespuestaStr(CmGlosaRespuesta.TIPO_RESPUESTA_CONCILIACION));
+                estados.put(String.valueOf(CmGlosaRespuesta.TIPO_RESPUESTA_RATIFICACION) ,CmGlosaRespuesta.getTipoRespuestaStr(CmGlosaRespuesta.TIPO_RESPUESTA_RATIFICACION)); 
 
                 while (resultSet.next()) {
                     
@@ -458,6 +460,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     String[] porcentajesEps = filtroValoresRetorno(resultSet.getString("porcenaje_EPS"));           
                     String[] porcentajesIps = filtroValoresRetorno(resultSet.getString("porcenaje_IPS"));
                     String[] observacionesRespueta = filtroValoresRetorno(resultSet.getString("observaciones_respuesta"));
+                    String[] tipoRespuestas = filtroValoresRetorno(resultSet.getString("tipo_respuesta"));
                     
                     builderCadena.append(resultSet.getString("nit"));
                     builderCadena.append(SEPARADOR);
@@ -488,6 +491,8 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(fechasRepuestas[0]);
                     builderCadena.append(SEPARADOR);
+                    builderCadena.append(estados.get(tipoRespuestas[0]));
+                    builderCadena.append(SEPARADOR);
                     builderCadena.append(valoresEps[0].replace(SEPARADOS_PUNTO, SEPARADOS_COMA));
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(porcentajesEps[0]);
@@ -500,6 +505,8 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(fechasRepuestas[1]);
                     builderCadena.append(SEPARADOR);
+                    builderCadena.append(estados.get(tipoRespuestas[1]));
+                    builderCadena.append(SEPARADOR);
                     builderCadena.append(valoresEps[1].replace(SEPARADOS_PUNTO, SEPARADOS_COMA));
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(porcentajesEps[1]);
@@ -508,7 +515,21 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(porcentajesIps[1]);
                     builderCadena.append(SEPARADOR);
-                    builderCadena.append(observacionesRespueta[1]);            
+                    builderCadena.append(observacionesRespueta[1]);    
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(fechasRepuestas[2]);
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(estados.get(tipoRespuestas[2]));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(valoresEps[2].replace(SEPARADOS_PUNTO, SEPARADOS_COMA));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(porcentajesEps[2]);
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(valoresIps[2].replace(SEPARADOS_PUNTO, SEPARADOS_COMA));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(porcentajesIps[2]);
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(observacionesRespueta[2]);  
                     builderCadena.append("\n");
                 }
             }
@@ -532,10 +553,10 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
     }
     
     private String[] filtroValoresRetorno(String cadenaProcesar){
-          String[] valoresRetornados = { "", ""};
+          String[] valoresRetornados = { "", "", "", "" };
           cadenaProcesar = cadenaProcesar == null ? "" : cadenaProcesar ;
           String[] valoresObtenidos = cadenaProcesar.split("\\|");
-          for (int i = 0; i < valoresObtenidos.length && valoresObtenidos.length <= 2 ; i++) {
+          for (int i = 0; i < valoresObtenidos.length && valoresObtenidos.length <= 3 ; i++) {
             valoresRetornados[i] = valoresObtenidos[i];
         }
           return valoresRetornados;
