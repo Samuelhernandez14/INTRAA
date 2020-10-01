@@ -79,7 +79,13 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                             strQuery += "AND p.areasId.id = " + e.getValue() + " ";
                             break;
                         case "persona.id":
-                            strQuery += "AND p.personasId.id = " + e.getValue() + " ";
+                            if (e.getValue() instanceof Persona)
+                            {
+                                Persona persona = (Persona) e.getValue();
+                                strQuery += "AND p.personasId.id = " + persona.getId() + " ";
+                            } else {
+                                strQuery += "AND p.personasId.id = " + e.getValue() + " ";
+                            }
                             break;
                         case "proveedor.id":
                             strQuery += "AND p.proveedoresId.id = " + e.getValue() + " ";
@@ -142,7 +148,13 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                             strQuery += "AND p.areasId.id = " + e.getValue() + " ";
                             break;
                         case "persona.id":
-                            strQuery += "AND p.personasId.id = " + e.getValue() + " ";
+                            if (e.getValue() instanceof Persona)
+                            {
+                                Persona persona = (Persona) e.getValue();
+                                strQuery += "AND p.personasId.id = " + persona.getId() + " ";
+                            } else {
+                                strQuery += "AND p.personasId.id = " + e.getValue() + " ";
+                            }
                             break;
                         case "proveedor.id":
                             strQuery += "AND p.proveedoresId.id = " + e.getValue() + " ";
