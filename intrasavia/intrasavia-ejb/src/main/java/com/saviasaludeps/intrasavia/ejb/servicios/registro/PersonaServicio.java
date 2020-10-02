@@ -354,6 +354,7 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
             for (Personas per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
+            //Personas relacionadas en tareas
             if (personaId!=null){
                 strQuery = "SELECT p "
                         + "FROM GpTareas t "
@@ -364,6 +365,45 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
                 query = getEntityManager().createQuery(strQuery);
                 query.setParameter("persona_id_crea", personaId);
                 query.setParameter("empresaid", empresaId);
+                list = query.getResultList();
+                for (Personas per : list) {
+                    if (!isSetPersona(listResult, per.getId())) {
+                        listResult.add(castEntidadNegocio(per));
+                    }
+                }
+            }
+            //Personas relacionadas en proyectos que estan a cargo del usuario 
+            if (personaId!=null && areaCargoId !=null){
+                strQuery = "SELECT p "
+                        + "FROM GpProyectos gp "
+                        + "INNER JOIN gp.personasId p "
+                        + "INNER JOIN gp.personasIdCrea pc "
+                        + "WHERE p.empresasId.id = :empresaid "
+                        + "AND (gp.personasIdCrea.areasId.id = :area_cargo_id "
+                        + "OR gp.personasId.areasId.id = :area_cargo_id "
+                        + "OR pc.id = :personas_id )";
+                query = getEntityManager().createQuery(strQuery);
+                query.setParameter("area_cargo_id", areaCargoId);
+                query.setParameter("empresaid", empresaId);
+                query.setParameter("personas_id", personaId);
+                list = query.getResultList();
+                for (Personas per : list) {
+                    if (!isSetPersona(listResult, per.getId())) {
+                        listResult.add(castEntidadNegocio(per));
+                    }
+                }
+            }
+            //Personas de proyectos que el usuario creo
+            if (personaId!=null && areaCargoId ==null){
+                strQuery = "SELECT p "
+                        + "FROM GpProyectos gp "
+                        + "INNER JOIN gp.personasId p "
+                        + "INNER JOIN gp.personasIdCrea pc "
+                        + "WHERE p.empresasId.id = :empresaid "
+                        + "AND (pc.id = :personas_id )";
+                query = getEntityManager().createQuery(strQuery);
+                query.setParameter("empresaid", empresaId);
+                query.setParameter("personas_id", personaId);
                 list = query.getResultList();
                 for (Personas per : list) {
                     if (!isSetPersona(listResult, per.getId())) {

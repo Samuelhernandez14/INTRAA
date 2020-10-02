@@ -295,3 +295,10 @@
 .ui-panel .ui-panel-content {
     word-break: break-word;
 }
+
+.ui-selectonemenu-panel .ui-selectonemenu-filter-container {
+    width: 97%;
+}
+.ui-selectonemenu-panel .ui-selectonemenu-filter-container .ui-icon {
+    right: 4px;
+}

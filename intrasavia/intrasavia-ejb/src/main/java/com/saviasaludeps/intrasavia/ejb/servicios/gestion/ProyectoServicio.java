@@ -87,6 +87,15 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                                 strQuery += "AND p.personasId.id = " + e.getValue() + " ";
                             }
                             break;
+                        case "personaCrea.id":
+                            if (e.getValue() instanceof Persona)
+                            {
+                                Persona persona = (Persona) e.getValue();
+                                strQuery += "AND p.personasIdCrea.id = " + persona.getId() + " ";
+                            } else {
+                                strQuery += "AND p.personasIdCrea.id = " + e.getValue() + " ";
+                            }
+                            break;
                         case "proveedor.id":
                             strQuery += "AND p.proveedoresId.id = " + e.getValue() + " ";
                             break;
@@ -154,6 +163,15 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                                 strQuery += "AND p.personasId.id = " + persona.getId() + " ";
                             } else {
                                 strQuery += "AND p.personasId.id = " + e.getValue() + " ";
+                            }
+                            break;
+                        case "personaCrea.id":
+                            if (e.getValue() instanceof Persona)
+                            {
+                                Persona persona = (Persona) e.getValue();
+                                strQuery += "AND p.personasIdCrea.id = " + persona.getId() + " ";
+                            } else {
+                                strQuery += "AND p.personasIdCrea.id = " + e.getValue() + " ";
                             }
                             break;
                         case "proveedor.id":
@@ -522,7 +540,7 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
         }
         obj.setArea(new Area(per.getAreasId().getId(), per.getAreasId().getNombre(), per.getAreasId().getDescripcion()));
         if (per.getPersonasIdCrea()!=null) {
-            Persona personaCrea = new Persona(per.getPersonasId().getId(), per.getPersonasId().getNombreCompleto());
+            Persona personaCrea = new Persona(per.getPersonasId().getId(), per.getPersonasIdCrea().getNombreCompleto());
             if (per.getPersonasIdCrea().getCorreoElectronico()!=null){
                 personaCrea.setCorreoElectronico(per.getPersonasIdCrea().getCorreoElectronico());
             }

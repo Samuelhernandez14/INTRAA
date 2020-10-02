@@ -106,8 +106,8 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
                 bean.addError("No esta definida la persona para el usuario actual");
             }
             if (!bean.isAccionAdicional1()) {
-                bean.getParamConsulta().setParametroConsulta1((objAreaCargo == null) ? 0 : objAreaCargo.getId());
-                bean.getParamConsulta().setParametroConsulta2((objPersona == null) ? 0 : objPersona.getId());
+                bean.getParamConsulta().setParametroConsulta1((objAreaCargo == null) ? null : objAreaCargo.getId());
+                bean.getParamConsulta().setParametroConsulta2((objPersona == null) ? null : objPersona.getId());
             }
             bean.getParamConsulta().setCantidadRegistros(getProyectoRemoto().consultarCantidadLista(bean.getParamConsulta()));
             bean.setRegistros(getProyectoRemoto().consultarLista(bean.getParamConsulta()));
