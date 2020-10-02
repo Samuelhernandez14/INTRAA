@@ -732,5 +732,15 @@
             <value>#{configuracionServicio}</value>
         </managed-property>
     </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>gnConfiguracionBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.administracion.bean.GnConfiguracionBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>gnConfiguracionServicio</property-name>
+            <value>#{gnConfiguracionServicio}</value>
+        </managed-property>
+    </managed-bean>
 
 </faces-config>
