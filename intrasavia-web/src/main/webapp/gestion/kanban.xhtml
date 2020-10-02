@@ -236,6 +236,15 @@
                                         </p:outputLabel>
                                     </p:column>
                                 </p:row>
+                                 <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Tarea creada por"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{kanbanBean.objeto.personaCrea.nombreCompleto}" >
+                                        </p:outputLabel>
+                                    </p:column>
+                                </p:row>
                             </p:panelGrid>
                         </p:panel>
 
@@ -331,11 +340,18 @@
                                         <p:outputLabel value="Nombre" for="proyecto"/>
                                     </p:column>
                                     <p:column>
-                                    <p:selectOneMenu id="proyecto" label="Proyecto" value="#{kanbanBean.objeto.proyecto}" converter="proyectoConverterKanban" effect="fold" editable="fase" required="true">  
-                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                            <f:selectItems value="#{kanbanBean.listaProyectos}" var="proyecto" itemValue="#{proyecto}" itemLabel="#{proyecto.nombre}" itemDescription="#{proyecto.descripcion}"/>
-                                            <p:ajax listener="#{kanbanBean.cargarAgrupaciones}" 
-                                                    update="proyectoAvance,proyectoAreaNombre,proyectoPersonaNombre,proyectoDescripcion,proyectoFechaInicio,proyectoFechaFin,agrupadorCreacion" />
+                                        <p:selectOneMenu id="proyecto" value="#{kanbanBean.objeto.proyecto}"
+                                                         converter="proyectoConverterKanban"
+                                                         effect="fade" var="p" style="width:95%" filter="true" filterMatchMode="startsWith">
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItems value="#{kanbanBean.listaProyectos}" var="proyecto" itemLabel="#{proyecto.nombre}" itemValue="#{proyecto}" />
+                                            <p:column>
+                                                <f:facet name="header">
+                                                    <h:outputText value="Nombre del proyecto"/>
+                                                </f:facet>
+                                                <h:outputText value="#{p.nombre}" />
+                                            </p:column>
+                                            <p:ajax listener="#{kanbanBean.cargarAgrupaciones}" update="proyectoAvance,proyectoAreaNombre,proyectoPersonaNombre,proyectoDescripcion,proyectoFechaInicio,proyectoFechaFin,agrupadorCreacion" />
                                         </p:selectOneMenu>
                                     </p:column>                                    
                                     <p:column styleClass="ui-widget-header">
@@ -477,22 +493,22 @@
                                                     size="7" maxlength="10" required="true">
                                         </p:calendar>
                                     </p:column>
-                                    
+
                                     <p:column style="max-width:120px;" colspan="1" styleClass="ui-widget-header">
                                         <p:outputLabel rendered="#{kanbanBean.tareaSwitch}" id="lblFechaFin" value="Fecha Fin" />
                                         <h:panelGrid id="contenedorLabelFechaFin" >
                                             <p:outputLabel rendered="#{kanbanBean.getRecurrencia() and !kanbanBean.tareaSwitch}"  
-                                                       id ="lblFechaHasta" value="Fecha Hasta" />
+                                                           id ="lblFechaHasta" value="Fecha Hasta" />
                                         </h:panelGrid>
                                     </p:column>
                                     <p:column colspan="1">
                                         <h:panelGrid id="contenedorFechaFin" >
                                             <p:calendar locale="es"
-                                                    id="fechaFin" class="txtCalendar" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd" 
-                                                    value="#{kanbanBean.objeto.fechaFin}" size="7" maxlength="10" rendered="#{kanbanBean.getRecurrencia()}" >
-                                            <f:validator validatorId="validarIntervaloFechas" />
-                                            <f:attribute name="fechaDesde" value="#{fechaDesdeCrear}" />
-                                        </p:calendar>
+                                                        id="fechaFin" class="txtCalendar" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd" 
+                                                        value="#{kanbanBean.objeto.fechaFin}" size="7" maxlength="10" rendered="#{kanbanBean.getRecurrencia()}" >
+                                                <f:validator validatorId="validarIntervaloFechas" />
+                                                <f:attribute name="fechaDesde" value="#{fechaDesdeCrear}" />
+                                            </p:calendar>
                                         </h:panelGrid>
                                     </p:column>
                                 </p:row>

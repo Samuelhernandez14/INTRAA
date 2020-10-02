@@ -412,11 +412,18 @@
                                         <p:outputLabel value="Nombre" for="proyecto"/>
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu id="proyecto" label="Proyecto" value="#{tareaBean.objeto.proyecto}" converter="proyectoConverterTarea" effect="fold" editable="fase" required="true">  
-                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                            <f:selectItems value="#{tareaBean.listaProyectos}" var="proyecto" itemValue="#{proyecto}" itemLabel="#{proyecto.nombre}" itemDescription="#{proyecto.descripcion}"/>
-                                            <p:ajax listener="#{tareaBean.cargarAgrupaciones}" 
-                                                    update="proyectoAvance,proyectoAreaNombre,proyectoPersonaNombre,proyectoDescripcion,proyectoFechaInicio,proyectoFechaFin,agrupadorCreacion" />
+                                        <p:selectOneMenu id="proyecto" value="#{tareaBean.objeto.proyecto}"
+                                                             converter="proyectoConverterTarea"
+                                                             effect="fade" var="p" style="width:95%" filter="true" filterMatchMode="startsWith">
+                                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                <f:selectItems value="#{tareaBean.listaProyectos}" var="proyecto" itemLabel="#{proyecto.nombre}" itemValue="#{proyecto}" />
+                                                <p:column>
+                                                    <f:facet name="header">
+                                                        <h:outputText value="Nombre del proyecto"/>
+                                                    </f:facet>
+                                                    <h:outputText value="#{p.nombre}" />
+                                                </p:column>
+                                                <p:ajax listener="#{tareaBean.cargarAgrupaciones}" update="proyectoAvance,proyectoAreaNombre,proyectoPersonaNombre,proyectoDescripcion,proyectoFechaInicio,proyectoFechaFin,agrupadorCreacion" />
                                         </p:selectOneMenu>
                                     </p:column>                                    
                                     <p:column styleClass="ui-widget-header">

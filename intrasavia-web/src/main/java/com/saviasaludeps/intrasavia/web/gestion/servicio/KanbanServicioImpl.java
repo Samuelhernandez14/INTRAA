@@ -273,20 +273,24 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                 //ADJUNTOS
                 List<Adjunto> adjuntosNuevos = bean.getListaAdjuntos();
                 //Insertar nuevos
-                //Insertar nuevos
                 for (Adjunto adjuntoNuevo : adjuntosNuevos) {
                     if (adjuntoNuevo.getIdInsertar() != null && adjuntoNuevo.getIdInsertar() != 0) {
                         //Insertar
                         adjuntoNuevo.setTarea(new Tarea(bean.getObjeto().getId()));
                         adjuntoNuevo.getGenerarArchivo();
-                        if (adjuntoNuevo.getGuardado()==null && (bean.getPersonasSeleccionadas().length) > 1){
-                            String rutaArchivoGuardado = crearArchivo(adjuntoNuevo);
-                            if (!rutaArchivoGuardado.equals("")){
-                                adjuntoNuevo.setGuardado(true);
-                                adjuntoNuevo.setRutaArchivoGuardado(rutaArchivoGuardado);
-                            }
-                        } else {
+
+                        if ((bean.getPersonasSeleccionadas().length) > 1) {
+                            if (adjuntoNuevo.getGuardado()==null){
+                                String rutaArchivoGuardado = crearArchivo(adjuntoNuevo);
+                                if (!rutaArchivoGuardado.equals("")){
+                                    adjuntoNuevo.setGuardado(true);
+                                    adjuntoNuevo.setRutaArchivoGuardado(rutaArchivoGuardado);
+                                }
+                            } else {
                             copiarArchivo(adjuntoNuevo.getRutaArchivoGuardado(), adjuntoNuevo.getRuta() + adjuntoNuevo.getArchivo());
+                            }
+                        } else if (bean.getPersonasSeleccionadas().length==1) {
+                            crearArchivo(adjuntoNuevo);
                         }
                         bean.auditoriaGuardar(adjuntoNuevo);
                         getTareaRemoto().insertarAdjunto(adjuntoNuevo);
