@@ -41,7 +41,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
             + " Observacion Servicio | Numero Documento Usuario | Nombre Usuario | Valor Pendiente Actual Factura |"
             + " Fecha Radicacion \n";
     
-    public final static String ENCABEZADO_RESPUESTA_DETALLES= "Nit     | IPS | Numero Facturado | Numero Radicado |"
+    public final static String ENCABEZADO_RESPUESTA_DETALLES= "Nit     | IPS | Fecha Radicacion  | Numero Facturado | Numero Radicado |"
             + " Numero Respuesta Glosa  | Consecutivo Detalle |"
             + " Valor Factura | Tipo Documento | Numero Documento | Afiliado | Valor Facturado Servicio | Valor Pendiente Actual Servicio | "
             + " Observacion Servicio | Valor Pendiente Actual Factura |"
@@ -49,13 +49,13 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
             + " Valor Aceptado EPS Servicio | Valor Aceptado IPS Servicio | "
             + " Observacion Glosa Respuesta Servicio | Respuesta Detalle Servicio \n";
     
-    public final static String ENCABEZADO_DETALLES_SIN_RESPUESTA = "Nit     | IPS | Numero Facturado | Numero Radicado |"
+    public final static String ENCABEZADO_DETALLES_SIN_RESPUESTA = "Nit     | IPS | Fecha Radicacion | Numero Facturado | Numero Radicado |"
             + " Consecutivo Detalle | Tipo Documento | Numero Documento | Afiliado | "
             + " Codigo Servicio | Nombre Servicio | Observacion Servicio | Motivo Glosa | "
             + " Valor Pendiente Servicio "
             + "  \n";
     
-    public final static String ENCABEZADO_REPUESTAS_POR_DETALLE = "Nit  | IPS  | Numero Facturado | "
+    public final static String ENCABEZADO_REPUESTAS_POR_DETALLE = "Nit  | IPS  | Fecha Radicacion | Numero Facturado | "
             + " Numero Radicado | Tipo Documento | Documento | Afiliado | Codigo Servicio | "
             + " Nombre Servicio | Observacion Servicio | Motivo Glosa Servicio | Valor Pendiente Actual Servicio | Fecha Primera Respuesta | "
             + " Tipo Respuesta Primera Respuesta | Valor EPS Primera Respuesta | Porcentaje EPS Primera Respuesta | Valor IPS Primera Respuesta | "
@@ -182,7 +182,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
         ResultSet resultSet;
         StringBuilder builderCadena = new StringBuilder();
         try {
-            String strQuery = "SELECT cmf.nit, cmf.ips, cmf.numero_facturado, cmf.numero_radicado, "
+            String strQuery = "SELECT cmf.nit, cmf.ips, cmf.fecha_radicacion, cmf.numero_facturado, cmf.numero_radicado, "
                     + " cmf.valor_factura, cmd.tipo_documento, cmd.documento, cmd.nombre_completo_afiliado,"
                     + " cmd.valor_facturado as valor_facturado_servicio, cmd.observacion as observacion_servicio, "
                     + " cmf.valor_pendiente_actual as valor_pendiente_factura, "
@@ -228,6 +228,8 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("nit")));
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("ips")));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("fecha_radicacion"));
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(resultSet.getString("numero_facturado"));
                     builderCadena.append(SEPARADOR);
@@ -318,7 +320,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
         StringBuilder builderCadena = new StringBuilder();
         try {
             
-            String strQuery = "SELECT cmf.nit, cmf.ips, cmf.numero_facturado, cmf.numero_radicado, "
+            String strQuery = "SELECT cmf.nit, cmf.ips, cmf.fecha_radicacion, cmf.numero_facturado, cmf.numero_radicado, "
                     + " cmf.valor_factura, cmd.tipo_documento, cmd.documento, cmd.nombre_completo_afiliado,"
                     + " cmd.valor_facturado as valor_facturado_servicio, cmd.observacion as observacion_servicio, "
                     + " cmd.consecutivo_item , cmd.codigo_servicio , cmd.nombre_servicio, "
@@ -353,6 +355,8 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("nit")));
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("ips")));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("fecha_radicacion"));
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(resultSet.getString("numero_facturado"));
                     builderCadena.append(SEPARADOR);
@@ -408,7 +412,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
         ResultSet resultSet;
         StringBuilder builderCadena = new StringBuilder();
         try {
-            String strQuery = " SELECT cmf.nit, cmf.ips , cmf.numero_facturado, cmf.numero_radicado,"
+            String strQuery = " SELECT cmf.nit, cmf.ips , cmf.fecha_radicacion, cmf.numero_facturado, cmf.numero_radicado,"
                     + " cmd.tipo_documento , cmd.documento , cmd.nombre_completo_afiliado, "
                     + " cmd.valor_pendiente_actual as valor_pendiente_actual_servicio, "
                     + " cmd.codigo_servicio, cmd.nombre_servicio, cmd.observacion as observacion_servicio, "
@@ -465,6 +469,8 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     builderCadena.append(resultSet.getString("nit"));
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("ips")));
+                    builderCadena.append(SEPARADOR);
+                    builderCadena.append(resultSet.getString("fecha_radicacion"));
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(resultSet.getString("numero_facturado"));
                     builderCadena.append(SEPARADOR);
