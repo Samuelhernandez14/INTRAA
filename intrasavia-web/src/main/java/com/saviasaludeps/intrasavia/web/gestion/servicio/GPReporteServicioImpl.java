@@ -5,6 +5,7 @@ import com.saviasaludeps.intrasavia.negocio.gestion.ActividadRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.AgrupadorRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.ProyectoRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.TareaRemoto;
+import com.saviasaludeps.intrasavia.negocio.gestion.GpReporteRemoto;
 import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.web.gestion.bean.GPReporteBean;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
@@ -12,26 +13,11 @@ import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 
 public class GPReporteServicioImpl extends AccionesBO implements GPReporteServicioIface { 
-    private TareaRemoto getTareaRemoto() throws Exception {
-        return (TareaRemoto) RemotoEJB.getEJBRemoto("TareaServicio", TareaRemoto.class.getName());
-    }
-
-    private ProyectoRemoto getProyectoRemoto() throws Exception {
-        return (ProyectoRemoto) RemotoEJB.getEJBRemoto("ProyectoServicio", ProyectoRemoto.class.getName());
-    }
-
-    private PersonaRemoto getPersonaRemoto() throws Exception {
-        return (PersonaRemoto) RemotoEJB.getEJBRemoto("PersonaServicio", PersonaRemoto.class.getName());
-    }
-
-    private AgrupadorRemoto getAgrupadorRemoto() throws Exception {
-        return (AgrupadorRemoto) RemotoEJB.getEJBRemoto("AgrupadorServicio", AgrupadorRemoto.class.getName());
-    }
-
-    private ActividadRemoto getActividadRemoto() throws Exception {
-        return (ActividadRemoto) RemotoEJB.getEJBRemoto("ActividadServicio", ActividadRemoto.class.getName());
-    }
     
+    private GpReporteRemoto getReporteRemoto() throws Exception {
+        return (GpReporteRemoto) RemotoEJB.getEJBRemoto("GPReporteServicio", GpReporteRemoto.class.getName());
+    }
+
     @Override
     public void Accion(GPReporteBean bean) {
         if (super.ValidarSesion(bean)) {
@@ -74,7 +60,8 @@ public class GPReporteServicioImpl extends AccionesBO implements GPReporteServic
         try {
            
             //Consultar por registros
-            //bean.setGpReportesPorEstado(getTareaRemoto().consultarLista(bean.getParamConsulta()));
+            ParamConsulta paramConsulta = new ParamConsulta();
+            bean.setListaTareasVencidaSinTerminar(getReporteRemoto().consultarTareasVencidasSinTerminar(paramConsulta));
             
         } catch (Exception e) {
             bean.addError(e.getMessage());
