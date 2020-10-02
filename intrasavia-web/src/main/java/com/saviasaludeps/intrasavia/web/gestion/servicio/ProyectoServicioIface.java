@@ -24,4 +24,6 @@ public interface ProyectoServicioIface {
     
     List<Persona> consultarPersonasPorNombre(int empresaId, Integer areaId, String nombre);
     
+    void consultarPersonasPorArea(ProyectoBean bean);
+    
 }

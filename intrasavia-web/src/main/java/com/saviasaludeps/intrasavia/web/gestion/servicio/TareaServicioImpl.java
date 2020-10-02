@@ -7,6 +7,7 @@ import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
+import com.saviasaludeps.intrasavia.dominio.registro.GpConfiguracion;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.negocio.administracion.CalendarioRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.ActividadRemoto;
@@ -21,6 +22,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.Validacion;
 import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.web.gestion.bean.TareaBean;
 import com.saviasaludeps.intrasavia.web.utilidades.Correo;
+import com.saviasaludeps.intrasavia.web.utilidades.NotificacionesGP;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -322,14 +324,18 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                         //Insertar
                         adjuntoNuevo.setTarea(new Tarea(bean.getObjeto().getId()));
                         adjuntoNuevo.getGenerarArchivo();
-                        if (adjuntoNuevo.getGuardado()==null && (bean.getPersonasSeleccionadas().length) > 1){
-                            String rutaArchivoGuardado = crearArchivo(adjuntoNuevo);
-                            if (!rutaArchivoGuardado.equals("")){
-                                adjuntoNuevo.setGuardado(true);
-                                adjuntoNuevo.setRutaArchivoGuardado(rutaArchivoGuardado);
+                        if ((bean.getPersonasSeleccionadas().length) > 1) {
+                            if (adjuntoNuevo.getGuardado() == null) {
+                                String rutaArchivoGuardado = crearArchivo(adjuntoNuevo);
+                                if (!rutaArchivoGuardado.equals("")) {
+                                    adjuntoNuevo.setGuardado(true);
+                                    adjuntoNuevo.setRutaArchivoGuardado(rutaArchivoGuardado);
+                                }
+                            } else {
+                                copiarArchivo(adjuntoNuevo.getRutaArchivoGuardado(), adjuntoNuevo.getRuta() + adjuntoNuevo.getArchivo());
                             }
-                        } else {
-                            copiarArchivo(adjuntoNuevo.getRutaArchivoGuardado(), adjuntoNuevo.getRuta() + adjuntoNuevo.getArchivo());
+                        } else if (bean.getPersonasSeleccionadas().length == 1) {
+                            crearArchivo(adjuntoNuevo);
                         }
                         bean.auditoriaGuardar(adjuntoNuevo);
                         getTareaRemoto().insertarAdjunto(adjuntoNuevo);
@@ -337,9 +343,12 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                 }
             }
             bean.setListaAdjuntos(new ArrayList<Adjunto>());
-            if (bean.getObjeto().getRecurrencia() == Tarea.RECURRENCIA_NO_RECURRENTE) {
+            /*if (bean.getObjeto().getRecurrencia() == Tarea.RECURRENCIA_NO_RECURRENTE) {
                 enviarCorreoAsignacion(bean.getObjeto());
-            }
+            }*/
+            NotificacionesGP notificaciones = new NotificacionesGP();
+            notificaciones.procesarNotificacion(null, bean.getObjeto(), null,
+                    GpConfiguracion.TIPO_NOTIFICACION_TAREA_ASIGNACION, bean.getConexion().getPersona().getNombreCompleto());
             if (bean.getPersonasSeleccionadas().length == 1) {
                 bean.addMensaje("Se creo la tarea satisfactoriamente");
             } else {
@@ -498,24 +507,24 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                 return;
             }
             //Prevenir fecha inicio real nula cuando ya se tenia una fecha establecida
-            if (tarea.getFechaInicioReal()!=null && bean.getObjeto().getFechaInicioReal()==null) {
+            if (tarea.getFechaInicioReal() != null && bean.getObjeto().getFechaInicioReal() == null) {
                 bean.addMensaje("No puedes remover la fecha inicio real si la tarea ya tenia una fecha indicada.");
                 return;
             }
             //Agregar fecha fin real si la tarea paso a finalizado y no se le asigno fecha fin real
-            if (bean.getObjeto().getFechaFinReal()==null && bean.getObjeto().getEstado()==Tarea.ESTADO_FINALIZADO) {
+            if (bean.getObjeto().getFechaFinReal() == null && bean.getObjeto().getEstado() == Tarea.ESTADO_FINALIZADO) {
                 bean.getObjeto().setFechaFinReal(new Date());
             }
             //Agregar fecha inicio real si la tarea paso a finalizado y no se le asigno fecha inicio real
-            if (bean.getObjeto().getFechaInicioReal()==null && bean.getObjeto().getEstado()==Tarea.ESTADO_EN_PROCESO
-                && (tarea.getEstado()==Tarea.ESTADO_PENDIENTE))   {
-                    bean.getObjeto().setFechaInicioReal(new Date());
+            if (bean.getObjeto().getFechaInicioReal() == null && bean.getObjeto().getEstado() == Tarea.ESTADO_EN_PROCESO
+                    && (tarea.getEstado() == Tarea.ESTADO_PENDIENTE)) {
+                bean.getObjeto().setFechaInicioReal(new Date());
             }
             SimpleDateFormat sdf = new SimpleDateFormat("YYYY-MM-dd HH:mm:ss");
             bean.auditoriaModificar(bean.getObjeto());
             getTareaRemoto().actualizar(bean.getObjeto());
             //Agregar actividad cambio estado
-            if (tarea.getAvance()!=bean.getObjeto().getAvance()) {
+            if (tarea.getAvance() != bean.getObjeto().getAvance()) {
                 Actividad actividad = new Actividad();
                 actividad.setDescripcion("Avance anterior: " + tarea.getAvance() + "% nuevo avance: " + bean.getObjeto().getAvance() + "%");
                 actividad.setTarea(new Tarea(bean.getObjeto().getId()));
@@ -737,26 +746,26 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             if (bean.isAccionAdicional1()) {
                 listaPersonas.addAll(getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId()));
             } else {
-                if (objAreaCargo!=null) {
+                if (objAreaCargo != null) {
                     listaPersonas.addAll(
-                        getPersonaRemoto().consultarLista(
-                        bean.getConexion().getEmpresa().getId(),
-                        objArea.getId(),
-                        objAreaCargo.getId(),
-                        objPersona.getId(),
-                        null,
-                        null
-                        )
+                            getPersonaRemoto().consultarLista(
+                                    bean.getConexion().getEmpresa().getId(),
+                                    objArea.getId(),
+                                    objAreaCargo.getId(),
+                                    objPersona.getId(),
+                                    null,
+                                    null
+                            )
                     );
                 } else {
                     listaPersonas.addAll(
                             getPersonaRemoto().consultarLista(
-                            bean.getConexion().getEmpresa().getId(),
-                            objArea.getId(),
-                            null,
-                            objPersona.getId(),
-                            null,
-                            null
+                                    bean.getConexion().getEmpresa().getId(),
+                                    objArea.getId(),
+                                    null,
+                                    objPersona.getId(),
+                                    null,
+                                    null
                             )
                     );
                 }
@@ -802,33 +811,33 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                     destino.close();
                 } catch (IOException e) {
                 }
-           }
+            }
         }
         return "";
     }
-    
-    private Boolean copiarArchivo(String pathOrigen,String pathDestino) {
+
+    private Boolean copiarArchivo(String pathOrigen, String pathDestino) {
         boolean guardado = false;
         InputStream inputStream = null;
         OutputStream destino = null;
         try {
             File archivo = new File(pathOrigen);
-            inputStream =  new FileInputStream(archivo);
+            inputStream = new FileInputStream(archivo);
             byte[] buffer = new byte[inputStream.available()];
             inputStream.read(buffer);
             File targetFile = new File(pathDestino);
             OutputStream outStream = new FileOutputStream(targetFile);
             outStream.write(buffer);
-            guardado=true;
+            guardado = true;
         } catch (IOException e) {
             guardado = false;
         } finally {
             if (destino != null) {
                 try {
                     destino.close();
-                 } catch (IOException e) {
+                } catch (IOException e) {
                 }
-           }
+            }
         }
         return guardado;
     }
@@ -906,5 +915,5 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
         }
         return true;
     }
-    
+
 }

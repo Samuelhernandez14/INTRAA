@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.web.gestion.servicio;
 import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
+import com.saviasaludeps.intrasavia.dominio.registro.GpConfiguracion;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.negocio.gestion.AgrupadorRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.ProyectoRemoto;
@@ -18,6 +19,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.negocio.registro.AreaRemoto;
 import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.web.gestion.bean.ProyectoBean;
+import com.saviasaludeps.intrasavia.web.utilidades.NotificacionesGP;
 import java.util.ArrayList;
 import java.util.HashMap;   
 import java.util.List;
@@ -104,8 +106,8 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
                 bean.addError("No esta definida la persona para el usuario actual");
             }
             if (!bean.isAccionAdicional1()) {
-                bean.getParamConsulta().setParametroConsulta1((objAreaCargo == null) ? 0 : objAreaCargo.getId());
-                bean.getParamConsulta().setParametroConsulta2((objPersona == null) ? 0 : objPersona.getId());
+                bean.getParamConsulta().setParametroConsulta1((objAreaCargo == null) ? null : objAreaCargo.getId());
+                bean.getParamConsulta().setParametroConsulta2((objPersona == null) ? null : objPersona.getId());
             }
             bean.getParamConsulta().setCantidadRegistros(getProyectoRemoto().consultarCantidadLista(bean.getParamConsulta()));
             bean.setRegistros(getProyectoRemoto().consultarLista(bean.getParamConsulta()));
@@ -131,6 +133,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
             bean.setObjeto(new Proyecto());
             bean.setListaAgrupadores(new ArrayList());
             bean.setListaAgrupadores(new ArrayList());
+            bean.setListaPersonas(new ArrayList());
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -173,6 +176,9 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
                         getAgrupadorRemoto().insertar(agrupador);
                     }
                 }
+                NotificacionesGP notificaciones = new NotificacionesGP();
+                notificaciones.procesarNotificacion(bean.getObjeto(), null, null, 
+                        GpConfiguracion.TIPO_NOTIFICACION_PROYECTO_ASIGNACION, bean.getConexion().getPersona().getNombreCompleto());
                 bean.addMensaje("Se creo un registro de manera exitosa");
             }
         } catch (Exception e) {
@@ -188,11 +194,14 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
                     throw new Exception("No puede finalizar este proyecto debido a que aun tiene " + tareasPendientes + " tareas pendientes");
                 }
                 bean.getObjeto().setAvance(100);
-            } else {
+            } 
+            /* Se remueve debido a que es necesario modificar su estado para poder asignarle nuevamente tareas
+            else {
                 if (bean.getObjeto().getAvance() == 100) {
                     throw new Exception("No puede reactivar un proyecto con un avance del 100%");
                 }
             }
+            */
             bean.auditoriaModificar(bean.getObjeto());
             getProyectoRemoto().actualizar(bean.getObjeto());
             bean.addMensaje("Se actualizó un registro de manera exitosa");
@@ -317,8 +326,8 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
             for (Persona persona : listaPersonas) {
                 hashPersonas.put(persona.getId(), persona);
             }
-            bean.setListaPersonas(listaPersonas);
-            bean.setHashPersonas(hashPersonas);
+            bean.setListaPersonasFiltro(listaPersonas);
+            bean.setHashPersonasFiltro(hashPersonas);
             //--------------------------------------
             //CARGAR AREAS
             //General --> Solo el árera que está a mi cargo
@@ -338,6 +347,8 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
             for (Area area : listaAreas) {
                 hashAreas.put(area.getId(), area);
             }
+            bean.setListaAreasFiltro(listaAreas);
+            bean.setHashAreasFiltro(hashAreas);
             bean.setListaAreas(listaAreas);
             bean.setHashAreas(hashAreas);
             //--------------------------------------
@@ -371,6 +382,23 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
             listaPersonas = new ArrayList();
         }
         return listaPersonas;
+    }
+    
+    @Override
+    public void consultarPersonasPorArea(ProyectoBean bean) {
+        List<Persona> listaPersonas = new ArrayList();
+        HashMap<Integer, Persona> hashPersonas = new HashMap();
+        try {
+            Integer[] areas = {bean.getObjeto().getArea().getId()};
+            listaPersonas = getPersonaRemoto().
+                    consultarTodasPorArea(areas);
+            for (Persona persona : listaPersonas) {
+                hashPersonas.put(persona.getId(), persona);
+            }
+            bean.setHashPersonas(hashPersonas);
+            bean.setListaPersonas(listaPersonas);
+        } catch (Exception ex) {
+        }
     }
 
 }

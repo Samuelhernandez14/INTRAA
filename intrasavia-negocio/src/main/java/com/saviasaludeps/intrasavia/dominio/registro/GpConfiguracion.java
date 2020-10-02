@@ -30,6 +30,13 @@ public class GpConfiguracion implements Serializable {
     private String terminalModifica;
     private Date fechaHoraModifica;
     private Persona persona;
+    
+    public static final int TIPO_NOTIFICACION_PROYECTO_ASIGNACION=0;
+    public static final int TIPO_NOTIFICACION_PROYECTO_GESTION=1;
+    public static final int TIPO_NOTIFICACION_TAREA_ASIGNACION=2;
+    public static final int TIPO_NOTIFICACION_TAREA_VENCE=3;
+    public static final int TIPO_NOTIFICACION_TAREA_GESTION=4;
+    public static final int TIPO_NOTIFICACION_REPORTE_DIARIO=5;
 
     public GpConfiguracion() {
     }
@@ -172,7 +179,5 @@ public class GpConfiguracion implements Serializable {
     public void setPersona(Persona persona) {
         this.persona = persona;
     }
-    
-    
     
 }

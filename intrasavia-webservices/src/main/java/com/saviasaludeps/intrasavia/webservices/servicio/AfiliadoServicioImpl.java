@@ -198,6 +198,37 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
 
                             }
 
+                            if (!solicitud.getMunicipioPortabilidad().equals("")) {
+                                if (solicitud.getMunicipioPortabilidad().matches("[0-9]*")) {
+                                    if (solicitud.getMunicipioPortabilidad().length() < 4) {
+                                        RespuestaPortabilidad respuesta = new RespuestaPortabilidad();
+                                        respuesta.setRc("2");
+                                        respuesta.setMsg("Municipio portabilidad invalido");
+                                        respuesta.setFechaTransaccion(dateFormat.format(new Date()));
+                                        response = Response.status(400).entity(gson.toJson(respuesta)).build();
+                                        crearPortabilidad = false;
+                                        return response;
+                                    }
+                                } else {
+                                    RespuestaPortabilidad respuesta = new RespuestaPortabilidad();
+                                    respuesta.setRc("2");
+                                    respuesta.setMsg("Municipio portabilidad invalido");
+                                    respuesta.setFechaTransaccion(dateFormat.format(new Date()));
+                                    response = Response.status(400).entity(gson.toJson(respuesta)).build();
+                                    crearPortabilidad = false;
+                                    return response;
+                                }
+
+                            } else {
+                                RespuestaPortabilidad respuesta = new RespuestaPortabilidad();
+                                respuesta.setRc("2");
+                                respuesta.setMsg("Municipio portabilidad invalido");
+                                respuesta.setFechaTransaccion(dateFormat.format(new Date()));
+                                response = Response.status(400).entity(gson.toJson(respuesta)).build();
+                                crearPortabilidad = false;
+                                return response;
+                            }
+
                             //validar si el afiliado tiene portabilidad en estado aprobada, en tramite u o aprobada con prorroga
                             List<AsegPortabilidad> portabilidades = new ArrayList();
                             portabilidades = getPortabilidadRemoto().consultarPorAfiliado(afiliado.getId());
