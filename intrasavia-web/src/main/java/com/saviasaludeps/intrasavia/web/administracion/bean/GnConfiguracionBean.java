@@ -10,14 +10,12 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.web.administracion.servicio.GnConfiguracionServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
-import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_ADICIONAL_1;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import javax.faces.context.FacesContext;
 import org.primefaces.context.RequestContext;
 import org.primefaces.event.RowEditEvent;
 import org.primefaces.model.LazyDataModel;
@@ -129,7 +127,8 @@ public class GnConfiguracionBean extends Url {
             addMensaje("Se actualizo la configuración del sistema correctamente.");
             generarMensajes();
         } catch (Exception ex) {
-            Logger.getLogger(GnConfiguracionBean.class.getName()).log(Level.SEVERE, null, ex);
+            addError(ex.toString());
+            generarMensajes();
         } 
     }
     
