@@ -16,21 +16,21 @@ import java.util.List;
  */
 public interface ConfiguracionRemoto {
     
-//    /**
-//     * 
-//     * @param paramConsulta
-//     * @return
-//     * @throws Exception 
-//     */
-//    int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception;
-//    
-//    /**
-//     * 
-//     * @param paramConsulta
-//     * @return
-//     * @throws Exception 
-//     */
-//    List<GnConfiguracionObj> consultarLista(ParamConsulta paramConsulta) throws Exception;
+    /**
+     * 
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
+    int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception;
+    
+    /**
+     * 
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
+    List<GnConfiguracionObj> consultarLista(ParamConsulta paramConsulta) throws Exception;
     
     /**
      * Método para consultar un maestro por ID
@@ -40,20 +40,27 @@ public interface ConfiguracionRemoto {
      */
     GnConfiguracionObj consultar(int id) throws Exception;
     
-//    /**
-//     * Método para crear un nuev maestro
-//     * @param obj (GnConfiguracionObjs)
-//     * @return (int) id del registro generado
-//     * @throws java.lang.Exception
-//     */
-//    int insertar(GnConfiguracionObj obj) throws Exception;
-//    
-//    /**
-//     * Método para actualizar la información de un maestro
-//     * @param obj (GnConfiguracionObjs)
-//     * @throws java.lang.Exception
-//     */
-//    void actualizar(GnConfiguracionObj obj) throws Exception;
+    /**
+     * Método para crear un nuev maestro
+     * @param obj (GnConfiguracionObjs)
+     * @return (int) id del registro generado
+     * @throws java.lang.Exception
+     */
+    int insertar(GnConfiguracionObj obj) throws Exception;
+    
+    /**
+     * Método para actualizar la información de un maestro
+     * @param obj (GnConfiguracionObjs)
+     * @throws java.lang.Exception
+     */
+    void actualizar(GnConfiguracionObj obj) throws Exception;
+    
+    /**
+     * Metodo para consultar un nuevo Id para guardar
+     * @return (int) id más alto de la tabla
+     * @throws Exception 
+     */
+    int consultarIdNuevo() throws Exception;
 //    
 //    /**
 //     * Método para eliminar un maestro
