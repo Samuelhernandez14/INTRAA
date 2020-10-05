@@ -31,6 +31,9 @@ public class NotificacionesGP {
             if (getConfiguracion(GpConfiguracion.TIPO_NOTIFICACION_REPORTE_DIARIO, tarea.getPersona().getId()))
                 return;
         }
+        if (tarea.getRecurrencia()!=Tarea.RECURRENCIA_NO_RECURRENTE){
+            return;
+        }
         try {
             switch (tipoNotificacion) {
                 case (GpConfiguracion.TIPO_NOTIFICACION_PROYECTO_ASIGNACION):
