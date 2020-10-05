@@ -269,7 +269,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     builderCadena.append(SEPARADOR);
                     String tipoRespuesta = resultSet.getString("tipo_respuesta") == null ? 
                                                    "" : resultSet.getString("tipo_respuesta");
-                    tipoRespuesta = estados.get(tipoRespuesta) != null ? estados.get(tipoRespuesta): ""; 
+                    tipoRespuesta = estados.get(tipoRespuesta) != null ? estados.get(tipoRespuesta): " "; 
                     builderCadena.append(tipoRespuesta);
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("codigo_servicio")));
@@ -497,7 +497,8 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(fechasRepuestas[0]);
                     builderCadena.append(SEPARADOR);
-                    builderCadena.append(estados.get(tipoRespuestas[0]));
+                    String tipoRespuesta = estados.get(tipoRespuestas[0]) != null ? estados.get(tipoRespuestas[0]): " "; 
+                    builderCadena.append(tipoRespuesta);
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(valoresEps[0].replace(SEPARADOS_PUNTO, SEPARADOS_COMA));
                     builderCadena.append(SEPARADOR);
@@ -511,7 +512,8 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(fechasRepuestas[1]);
                     builderCadena.append(SEPARADOR);
-                    builderCadena.append(estados.get(tipoRespuestas[1]));
+                    tipoRespuesta = estados.get(tipoRespuestas[1]) != null ? estados.get(tipoRespuestas[1]): " "; 
+                    builderCadena.append(tipoRespuesta);
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(valoresEps[1].replace(SEPARADOS_PUNTO, SEPARADOS_COMA));
                     builderCadena.append(SEPARADOR);
@@ -525,7 +527,8 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(fechasRepuestas[2]);
                     builderCadena.append(SEPARADOR);
-                    builderCadena.append(estados.get(tipoRespuestas[2]));
+                    tipoRespuesta = estados.get(tipoRespuestas[2]) != null ? estados.get(tipoRespuestas[2]): " "; 
+                    builderCadena.append(tipoRespuesta);
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(valoresEps[2].replace(SEPARADOS_PUNTO, SEPARADOS_COMA));
                     builderCadena.append(SEPARADOR);
@@ -562,9 +565,9 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
           String[] valoresRetornados = { "", "", "", "" };
           cadenaProcesar = cadenaProcesar == null ? "" : cadenaProcesar ;
           String[] valoresObtenidos = cadenaProcesar.split("\\|");
-          for (int i = 0; i < valoresObtenidos.length && valoresObtenidos.length <= 3 ; i++) {
+          for (int i = 0; i < valoresObtenidos.length && valoresObtenidos.length <= 4 ; i++) {
             valoresRetornados[i] = valoresObtenidos[i];
-        }
+          }
           return valoresRetornados;
     }
 
