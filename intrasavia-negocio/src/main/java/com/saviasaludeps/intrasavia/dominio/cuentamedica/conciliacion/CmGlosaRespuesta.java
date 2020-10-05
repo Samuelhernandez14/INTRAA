@@ -233,6 +233,19 @@ public class CmGlosaRespuesta extends Auditoria {
                 return "";
         }
     }
+      
+    public static String getTipoRespuestaStr(int idTipo) {
+        switch (idTipo) {
+            case TIPO_RESPUESTA_RESPUESTA:
+                return "Respuesta";
+            case TIPO_RESPUESTA_CONCILIACION:
+                return "Conciliación";
+            case TIPO_RESPUESTA_RATIFICACION:
+                return "Ratificación";
+            default:
+                return "";
+        }
+    }
 
     @Override
     public int hashCode() {

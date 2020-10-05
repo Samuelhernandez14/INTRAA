@@ -250,6 +250,9 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
                     }
                 }
             }
+            NotificacionesGP notificaciones = new NotificacionesGP();
+            notificaciones.procesarNotificacion(bean.getObjeto(), null, null,
+                    GpConfiguracion.TIPO_NOTIFICACION_PROYECTO_GESTION, bean.getConexion().getPersona().getNombreCompleto());
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }

@@ -56,6 +56,9 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
                         case "estadoProceso":
                             strQuery += " AND cmd.estadoProceso = '" + e.getValue() + "' ";
                             break;
+                        case "id":
+                            strQuery += " AND cmd.id = '" + e.getValue() + "' ";
+                            break;
                     }
                 }
             }
@@ -96,6 +99,9 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
                             strQuery += " AND cmd.nit LIKE '%" + e.getValue() + "%' ";
                         case "estadoProceso":
                             strQuery += " AND cmd.estadoProceso = '" + e.getValue() + "' ";
+                            break;
+                        case "id":
+                            strQuery += " AND cmd.id = '" + e.getValue() + "' ";
                             break;
                     }
                 }

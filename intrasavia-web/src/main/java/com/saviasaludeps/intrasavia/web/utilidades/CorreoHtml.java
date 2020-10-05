@@ -62,7 +62,7 @@ public class CorreoHtml implements Runnable {
                     // mailSession.setDebug(true);
                     transport = mailSession.getTransport();
                     MimeMessage message = new MimeMessage(mailSession);
-                    message.setSubject(asunto);
+                    message.setSubject(asunto, "utf-8");
                     message.setContent(mensaje, "text/html; charset=utf-8");
                     if (destinos != null || !destinos.equals("")) {
                         String[] destino = destinos.split(SEPARADOR_CORREOS);
@@ -101,8 +101,8 @@ public class CorreoHtml implements Runnable {
                             message.addRecipient(Message.RecipientType.TO, new InternetAddress(dest));
                         }
                     }
-                    message.setSubject(asunto);
-                    message.setText(mensaje);
+                    message.setSubject(asunto, "utf-8");
+                    message.setContent(mensaje, "text/html; charset=utf-8");
                     Transport t = session.getTransport("smtp");
                     t.connect((String) properties.get("mail.smtp.user"), SMTP_AUTH_PWD);
                     t.sendMessage(message, message.getAllRecipients());

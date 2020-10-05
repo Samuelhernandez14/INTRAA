@@ -465,6 +465,9 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                 actividad.setFechaHora(new Date());
             }
             getActividadRemoto().insertar(actividad);
+            NotificacionesGP notificaciones = new NotificacionesGP();
+            notificaciones.procesarNotificacion(null, bean.getObjeto(), null,
+                    GpConfiguracion.TIPO_NOTIFICACION_TAREA_ASIGNACION, bean.getConexion().getPersona().getNombreCompleto());
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -622,6 +625,9 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                     }
                 }
             }
+            NotificacionesGP notificaciones = new NotificacionesGP();
+            notificaciones.procesarNotificacion(null, bean.getObjeto(), null,
+                    GpConfiguracion.TIPO_NOTIFICACION_TAREA_GESTION, bean.getConexion().getPersona().getNombreCompleto());
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
