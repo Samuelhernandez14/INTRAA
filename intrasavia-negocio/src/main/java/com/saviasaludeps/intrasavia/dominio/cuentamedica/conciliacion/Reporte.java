@@ -16,15 +16,19 @@ public class Reporte implements Serializable{
     
     public static final int REPORTE_MOTIVOS = 1;
     public static final int REPORTE_RESPUESTA_DETALLES = 2;
+    public static final int REPORTE_DETALLES_SIN_RESPUESTA = 3;
+    public static final int REPORTE_RESPUESTAS_POR_DETALLE = 4;
     private Integer tipoReporte;
     private byte[] contenidoEnBytes;
     private String nombreReporte;
     private boolean reporteMotivos;
     private boolean reporteEps;
+    private boolean reporteDetalleSinRespuesta;
     private Date fechaInicioRadicacion;
     private Date fechaFinRadicacion;
     private String nit;
     private String ips;
+    private boolean mostrarfiltrosBusqueda = true;
     
     public Integer getTipoReporte() {
         return tipoReporte;
@@ -69,7 +73,30 @@ public class Reporte implements Serializable{
         }
         return reporteEps;
     }
+    
+    public boolean isReporteDetalleSinRespuesta() {
+        reporteDetalleSinRespuesta = false;
+        if(getTipoReporte()!= null && getTipoReporte() == REPORTE_DETALLES_SIN_RESPUESTA){
+          reporteDetalleSinRespuesta = true;
+        }
+        return reporteDetalleSinRespuesta;
+    }
 
+
+    public void setReporteDetalleSinRespuesta(boolean reporteDetalleSinRespuesta) {
+        this.reporteDetalleSinRespuesta = reporteDetalleSinRespuesta;
+    }
+
+    public boolean isMostrarfiltrosBusqueda() {
+        return mostrarfiltrosBusqueda;
+    }
+
+    public void setMostrarfiltrosBusqueda(boolean mostrarfiltrosBusqueda) {
+        this.mostrarfiltrosBusqueda = mostrarfiltrosBusqueda;
+    }
+    
+    
+    
     public void setReporteEps(boolean reporteEps) {
         this.reporteEps = reporteEps;
     }   
