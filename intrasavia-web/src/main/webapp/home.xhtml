@@ -122,8 +122,8 @@
                                 </div>
                                 <div style="position:absolute; bottom:10px; width:100%; right: 10px;">
                                     <div style="float: right; padding: 48px 10px 0 0; ">
-                                        <p:outputLabel title="Fecha compilación: #{loginBean.moduloVersion.fechaVersion}" style="color: #8c929a; font-family: sans-serif; font-size: medium;" 
-                                                       value="#{loginBean.moduloVersion.modulo.nombre} Versión #{loginBean.moduloVersion.version}"/>
+                                        <p:outputLabel title="Fecha compilación: #{homeBean.moduloVersion.fechaVersion}" style="font-family: sans-serif; font-size: medium;" 
+                                                       value="#{homeBean.moduloVersion.modulo.nombre} Versión #{homeBean.moduloVersion.version}"/>
                                         <!--                                        <a title="Savia Salud EPS" href="http://www.saviasaludeps.com/" target="_blank">
                                                                                     <h:graphicImage value="/resources/images/logo_empresa.png"/>
                                                                                 </a>-->
@@ -135,6 +135,7 @@
                 </p:layoutUnit>
             </p:layout>
             <script>
+                <!--TODO: add event, xhr, options> -->
                 $(document).on("ajaxStart pfAjaxSend", function () {
                     $("html").addClass("progress");
                     $("#overlay").css("display", "block");

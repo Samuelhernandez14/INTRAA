@@ -20,8 +20,6 @@ import org.primefaces.model.TreeNode;
 import com.saviasaludeps.intrasavia.web.administracion.servicio.ModuloServicioIface;
 import java.io.IOException;
 import java.util.Map;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import org.apache.commons.io.FilenameUtils;
 import org.primefaces.event.FileUploadEvent;
 import org.primefaces.model.LazyDataModel;
@@ -410,7 +408,8 @@ public class ModuloBean extends Url {
             mostrarBorrarDocumento = true;
 
         } catch (IOException ex) {
-            Logger.getLogger(ModuloBean.class.getName()).log(Level.SEVERE, null, ex);
+            this.addError(ex.toString());
+            generarMensajes();
         }
     }
 
@@ -433,6 +432,7 @@ public class ModuloBean extends Url {
         Modulo modulo = getObjetoModMan().getModulo();
         setObjetoModMan(new ModuloManual());
         getObjetoModMan().setModulo(modulo);
+        getObjetoModMan().setActual(true);
         borrarArchivo();
         RequestContext.getCurrentInstance().reset("frmManual");
         RequestContext.getCurrentInstance().update("frmManual");

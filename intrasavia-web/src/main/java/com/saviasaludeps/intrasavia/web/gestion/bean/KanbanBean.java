@@ -354,7 +354,9 @@ public class KanbanBean extends Url {
                 panel.getChildren().add(iconoAvance);
                 panel.getChildren().add(fechaVencimiento);
                 panel.getChildren().add(btnVer);
-                panel.getChildren().add(btnEditar);
+                if (tarea.getEstado()!=Tarea.ESTADO_FINALIZADO) {
+                    panel.getChildren().add(btnEditar);
+                }
             }
         }
     }
@@ -440,6 +442,8 @@ public class KanbanBean extends Url {
             if (proyectoFiltro!=null) {
                 Proyecto proyecto = new Proyecto(proyectoFiltro.getId());
                 listaAgrupadoresFiltro = getKanbanServicio().consultarAgrupadoresPorProyecto((proyecto == null) ? null : proyecto.getId());
+            } else {
+                listaAgrupadoresFiltro = new ArrayList<Agrupador>();
             }
             refrescar();
         } catch (Exception ex)
@@ -808,8 +812,9 @@ public class KanbanBean extends Url {
     }
 
     public void refrescarKanban() {
-        RequestContext.getCurrentInstance().update("frmKanban:kanban:kanbanTareas");
-        generarMensajes();
+        if (!super.isError()){
+            RequestContext.getCurrentInstance().update("frmKanban:kanban:kanbanTareas");
+        }
     }
     
     public String crearEnlaces(String content){
@@ -954,6 +959,13 @@ public class KanbanBean extends Url {
 
     public void setListaAgrupadoresFiltro(List<Agrupador> listaAgrupadoresFiltro) {
         this.listaAgrupadoresFiltro = listaAgrupadoresFiltro;
+    }
+    
+    public boolean getRecurrencia() {
+        if (getObjeto().getRecurrencia()> Tarea.RECURRENCIA_UNICO || getObjeto().getRecurrencia() == Tarea.RECURRENCIA_NO_RECURRENTE) {
+            return true;
+        } 
+        return false;
     }
     
 }

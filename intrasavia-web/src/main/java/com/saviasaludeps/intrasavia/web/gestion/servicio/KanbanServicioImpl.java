@@ -6,6 +6,7 @@ import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
+import com.saviasaludeps.intrasavia.dominio.registro.GpConfiguracion;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.negocio.administracion.CalendarioRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.ActividadRemoto;
@@ -19,6 +20,7 @@ import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.gestion.bean.KanbanBean;
 import com.saviasaludeps.intrasavia.web.utilidades.Correo;
+import com.saviasaludeps.intrasavia.web.utilidades.NotificacionesGP;
 import com.saviasaludeps.intrasavia.web.utilidades.Validacion;
 import java.io.File;
 import java.io.FileInputStream;
@@ -273,20 +275,24 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                 //ADJUNTOS
                 List<Adjunto> adjuntosNuevos = bean.getListaAdjuntos();
                 //Insertar nuevos
-                //Insertar nuevos
                 for (Adjunto adjuntoNuevo : adjuntosNuevos) {
                     if (adjuntoNuevo.getIdInsertar() != null && adjuntoNuevo.getIdInsertar() != 0) {
                         //Insertar
                         adjuntoNuevo.setTarea(new Tarea(bean.getObjeto().getId()));
                         adjuntoNuevo.getGenerarArchivo();
-                        if (adjuntoNuevo.getGuardado()==null && (bean.getPersonasSeleccionadas().length) > 1){
-                            String rutaArchivoGuardado = crearArchivo(adjuntoNuevo);
-                            if (!rutaArchivoGuardado.equals("")){
-                                adjuntoNuevo.setGuardado(true);
-                                adjuntoNuevo.setRutaArchivoGuardado(rutaArchivoGuardado);
-                            }
-                        } else {
+
+                        if ((bean.getPersonasSeleccionadas().length) > 1) {
+                            if (adjuntoNuevo.getGuardado()==null){
+                                String rutaArchivoGuardado = crearArchivo(adjuntoNuevo);
+                                if (!rutaArchivoGuardado.equals("")){
+                                    adjuntoNuevo.setGuardado(true);
+                                    adjuntoNuevo.setRutaArchivoGuardado(rutaArchivoGuardado);
+                                }
+                            } else {
                             copiarArchivo(adjuntoNuevo.getRutaArchivoGuardado(), adjuntoNuevo.getRuta() + adjuntoNuevo.getArchivo());
+                            }
+                        } else if (bean.getPersonasSeleccionadas().length==1) {
+                            crearArchivo(adjuntoNuevo);
                         }
                         bean.auditoriaGuardar(adjuntoNuevo);
                         getTareaRemoto().insertarAdjunto(adjuntoNuevo);
@@ -302,6 +308,9 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             } else {
                 bean.addMensaje("Se crearon " + bean.getPersonasSeleccionadas().length + " tareas");
             }
+            NotificacionesGP notificaciones = new NotificacionesGP();
+            notificaciones.procesarNotificacion(null, bean.getObjeto(), null,
+                    GpConfiguracion.TIPO_NOTIFICACION_TAREA_ASIGNACION, bean.getConexion().getPersona().getNombreCompleto());
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -348,6 +357,9 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             registrarCambioEstado(bean);
             getProyectoRemoto().actualizarAvance(bean.getObjeto().getProyecto().getId());
             bean.addMensaje("Se actualizó el estado de la tarea");
+            NotificacionesGP notificaciones = new NotificacionesGP();
+            notificaciones.procesarNotificacion(null, bean.getObjeto(), null,
+                    GpConfiguracion.TIPO_NOTIFICACION_TAREA_GESTION, bean.getConexion().getPersona().getNombreCompleto());
             this.listar(bean);
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -507,6 +519,9 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                 }
             }
             listar(bean);
+            NotificacionesGP notificaciones = new NotificacionesGP();
+            notificaciones.procesarNotificacion(null, bean.getObjeto(), null,
+                    GpConfiguracion.TIPO_NOTIFICACION_TAREA_GESTION, bean.getConexion().getPersona().getNombreCompleto());
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -695,8 +710,9 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                 listaAgrupadores = getAgrupadorRemoto().consultarTodos(proyectoId, null);
             } catch (Exception ex) {
                 listaAgrupadores = new ArrayList();
-                
             }
+        } else {
+            listaAgrupadores = new ArrayList();
         }
         return listaAgrupadores;
     }

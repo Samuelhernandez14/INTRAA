@@ -1344,6 +1344,7 @@ public class AfiliadoValidacion {
     
     private String validarAfliadoRetiradoFechaAfiliacion(AsegAfiliado objeto, AsegAfiliado objetoAnterior) {
         String mensaje = "";
+        //2020-09-28 INC 313 validamos que no corresponda el cambio de estado a un afiliado con Novedad "Movilidad Ingreso Subsidiado Decreto 3047"
         if (objeto.getMaeEstadoAfiliacion() != objetoAnterior.getMaeEstadoAfiliacion()
             && hashEstadosAfiliacion.get(objeto.getMaeEstadoAfiliacion()).getValor().equals(AfiliadosBean.ESTADO_AFILIACION_PENDIENTE_SOPORTE) 
             && hashEstadosAfiliacion.get(objetoAnterior.getMaeEstadoAfiliacion()).getValor().equals(AfiliadosBean.ESTADO_AFILIACION_RETIRADO)
@@ -1352,7 +1353,9 @@ public class AfiliadoValidacion {
             
         }else if (objeto.getMaeEstadoAfiliacion() != objetoAnterior.getMaeEstadoAfiliacion()
             && hashEstadosAfiliacion.get(objeto.getMaeEstadoAfiliacion()).getValor().equals(AfiliadosBean.ESTADO_AFILIACION_PENDIENTE_SOPORTE) 
-            && hashEstadosAfiliacion.get(objetoAnterior.getMaeEstadoAfiliacion()).getValor().equals(AfiliadosBean.ESTADO_AFILIACION_RETIRADO)) {
+            && hashEstadosAfiliacion.get(objetoAnterior.getMaeEstadoAfiliacion()).getValor().equals(AfiliadosBean.ESTADO_AFILIACION_RETIRADO)
+                && objeto.getMaeCausaNovedad() != 0
+                && !hashCausaNovedad.get(objeto.getMaeCausaNovedad()).getValor().equals(AfiliadosBean.CAUSA_NOVEDAD_MOVILIDAD_INGRESO_SUBSIDIADO) ) {
             mensaje = "Es necesario que la fecha de afiliación EPS se encuentre en el mes actual para realizar la actualización de estado.";
         }
         

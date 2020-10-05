@@ -60,11 +60,11 @@ public class NovedadAfiliadoServicio extends GenericoServicio implements Novedad
                         case "fechaMarcacion":
                             strQuery += "AND p.fechaMarcacion = '" + (String) e.getValue() + "' ";
                             break;
-                        case "valorAnterior":
-                            strQuery += "AND p.valorAnterior LIKE '%" + (String) e.getValue() + "%' ";
+                        case "descripcionValorAnterior":
+                            strQuery += "AND p.descripcionValorAnterior LIKE '%" + (String) e.getValue() + "%' ";
                             break;
-                        case "valorNuevo":
-                            strQuery += "AND p.valorNuevo LIKE '%" + (String) e.getValue() + "%' ";
+                        case "descripcionValorNuevo":
+                            strQuery += "AND p.descripcionValorNuevo LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "usuarioCrea":
                             strQuery += "AND p.usuarioCrea LIKE '%" + (String) e.getValue() + "%' ";
@@ -115,11 +115,11 @@ public class NovedadAfiliadoServicio extends GenericoServicio implements Novedad
                         case "fechaMarcacion":
                             strQuery += "AND p.fechaMarcacion = '" + (String) e.getValue() + "' ";
                             break;
-                        case "valorAnterior":
-                            strQuery += "AND p.valorAnterior LIKE '%" + (String) e.getValue() + "%' ";
+                        case "descripcionValorAnterior":
+                            strQuery += "AND p.descripcionValorAnterior LIKE '%" + (String) e.getValue() + "%' ";
                             break;
-                        case "valorNuevo":
-                            strQuery += "AND p.valorNuevo LIKE '%" + (String) e.getValue() + "%' ";
+                        case "descripcionValorNuevo":
+                            strQuery += "AND p.descripcionValorNuevo LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "usuarioCrea":
                             strQuery += "AND p.usuarioCrea LIKE '%" + (String) e.getValue() + "%' ";
@@ -269,7 +269,9 @@ public class NovedadAfiliadoServicio extends GenericoServicio implements Novedad
         obj.setIdAfiliado(per.getIdAfiliado());
         obj.setFechaNovedad(per.getFechaNovedad());
         obj.setValorAnterior(per.getValorAnterior());
+        obj.setDescripcionValorAnterior(per.getDescripcionValorAnterior());
         obj.setValorNuevo(per.getValorNuevo());
+        obj.setDescripcionValorNuevo(per.getDescripcionValorNuevo());
         obj.setFechaMarcacion(per.getFechaMarcacion());
         obj.setAsegInformesIdMarcacion(per.getAsegInformesIdMarcacion());
         obj.setMaeEstadoNovedad(per.getMaeEstadoNovedad());// validar porqué esta este campo si tenemos una relación con la tabla maestra
@@ -327,7 +329,9 @@ public class NovedadAfiliadoServicio extends GenericoServicio implements Novedad
         per.setIdAfiliado(obj.getIdAfiliado());
         per.setFechaNovedad(obj.getFechaNovedad());
         per.setValorAnterior(obj.getValorAnterior());
+        per.setDescripcionValorAnterior(obj.getDescripcionValorAnterior());
         per.setValorNuevo(obj.getValorNuevo());
+        per.setDescripcionValorNuevo(obj.getDescripcionValorNuevo());
         per.setFechaMarcacion(obj.getFechaMarcacion());
         per.setAsegInformesIdMarcacion(obj.getAsegInformesIdMarcacion());
         per.setMaeEstadoNovedad(obj.getMaeEstadoNovedad());// validar porqué esta este campo si tenemos una relación con la tabla maestra

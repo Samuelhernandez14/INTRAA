@@ -14,7 +14,6 @@ import java.util.List;
 import java.util.Map;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
-import javax.persistence.EntityManager;
 import javax.persistence.NoResultException;
 import javax.persistence.Query;
 import com.saviasaludeps.intrasavia.negocio.administracion.ConfiguracionRemoto;
@@ -26,54 +25,85 @@ import com.saviasaludeps.intrasavia.negocio.administracion.ConfiguracionRemoto;
 @Stateless
 @Remote(ConfiguracionRemoto.class)
 public class ConfiguracionServicio extends GenericoServicio implements ConfiguracionRemoto {
-    
-//    @Override
-//    public List<GnConfiguracionObj> consultarLista(ParamConsulta paramConsulta) throws Exception {
-//        List<GnConfiguracionObj> listResult = new ArrayList();
-//        try {
-//            String strQuery = "FROM GnConfiguracion m "
-//                    + "WHERE 1 = 1 ";
-//            if (paramConsulta.getFiltros() != null) {
-//                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
-//                    switch ((String) e.getKey()) {
-//                        case "tipo":
-//                            strQuery += "AND m.tipo = '" + (String) e.getValue() + "' ";
-//                            break;
-//                        case "nombre":
-//                            strQuery += "AND m.nombre LIKE '" + (String) e.getValue() + "%' ";
-//                            break;
-//                        case "valor":
-//                            strQuery += "AND m.valor LIKE '" + (String) e.getValue() + "%' ";
-//                            break;
-//                        case "activo":
-//                            strQuery += "AND m.activo = " + (String) e.getValue() + " ";
-//                            break;
-//                    }
-//                }
-//            }
-//            strQuery += "ORDER BY ";
-//            if (paramConsulta.getOrden() != null) {
-//                strQuery += "m." + paramConsulta.getOrden() + " "
-//                        + (paramConsulta.isAscendente() ? "ASC" : "DESC");
-//            } else {
-//                strQuery += "m.nombre ASC ";
-//            }
-//            List<GnConfiguracion> list = getEntityManager().createQuery(strQuery)
-//                    .setFirstResult(paramConsulta.getPrimerRegistro())
-//                    .setMaxResults(paramConsulta.getRegistrosPagina())
-//                    .getResultList();
-//            for (GnConfiguracion per : list) {
-//                listResult.add(castEntidadNegocio(per));
-//            }
-//        } catch (NoResultException e) {
-//            listResult = new ArrayList();
-//        } catch (Exception e) {
-//            Exception(CONSULTAR_TODOS, e);
-//        } finally {
-//            cerrarEntityManager();
-//        }
-//        return listResult;
-//    }
+
+    @Override
+    public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
+        int cant = 0;
+        try {
+            String strQuery = "SELECT COUNT(m) FROM GnConfiguracion m "
+                    + "WHERE 1 = 1 ";
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "id":
+                            strQuery += "AND m.id = '" + (String) e.getValue() + "' ";
+                            break;
+                        case "nombre":
+                            strQuery += "AND m.nombre = '" + (String) e.getValue() + "' ";
+                            break;
+                        case "valor":
+                            strQuery += "AND m.valor = '" + (String) e.getValue() + "' ";
+                            break;
+                    }
+                }
+            }
+
+            cant = (int) (long) getEntityManager().createQuery(strQuery)
+                    .getSingleResult();
+        } catch (NoResultException e) {
+            cant = 0;
+        } catch (NumberFormatException e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return cant;
+    }
+
+    @Override
+    public List<GnConfiguracionObj> consultarLista(ParamConsulta paramConsulta) throws Exception {
+        List<GnConfiguracionObj> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM GnConfiguracion m "
+                    + "WHERE 1 = 1 ";
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "id":
+                            strQuery += "AND m.id = '" + (String) e.getValue() + "' ";
+                            break;
+                        case "nombre":
+                            strQuery += "AND m.nombre = '" + (String) e.getValue() + "' ";
+                            break;
+                        case "valor":
+                            strQuery += "AND m.valor = '" + (String) e.getValue() + "' ";
+                            break;
+                    }
+                }
+            }
+            strQuery += "ORDER BY ";
+            if (paramConsulta.getOrden() != null) {
+                strQuery += "m." + paramConsulta.getOrden() + " "
+                        + (paramConsulta.isAscendente() ? "ASC" : "DESC");
+            } else {
+                strQuery += "m.id ASC ";
+            }
+            List<GnConfiguracion> list = getEntityManager().createQuery(strQuery)
+                    .setFirstResult(paramConsulta.getPrimerRegistro())
+                    .setMaxResults(paramConsulta.getRegistrosPagina())
+                    .getResultList();
+            for (GnConfiguracion per : list) {
+                listResult.add(castEntidadNegocio(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
 
     @Override
     public GnConfiguracionObj consultar(int id) throws Exception {
@@ -90,35 +120,58 @@ public class ConfiguracionServicio extends GenericoServicio implements Configura
         return objRes;
     }
 
-//    @Override
-//    public int insertar(GnConfiguracionObj obj) throws Exception {
-//        int _id = 0;
-//        try {
-//            _id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
-//            obj.setId(_id);
-//        } catch (NoResultException e) {
-//            _id = 0;
-//        } catch (Exception e) {
-//            Exception(INSERTAR, e, "La combinación nombre, tipo, valor ya existe.");
-//        } finally {
-//            cerrarEntityManager();
-//        }
-//        return _id;
-//    }
-//
-//    @Override
-//    public void actualizar(GnConfiguracionObj obj) throws Exception {
-//        try {
-//            getEntityManager().merge(castNegocioEntidad(obj));
-//        } catch (NoResultException e) {
-//
-//        } catch (Exception e) {
-//            Exception(ACTUALIZAR, e);
-//        } finally {
-//            cerrarEntityManager();
-//        }
-//    }
-//
+    @Override
+    public int insertar(GnConfiguracionObj obj) throws Exception {
+        int _id = 0;
+        try {
+            _id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
+            obj.setId(_id);
+        } catch (NoResultException e) {
+            _id = 0;
+        } catch (Exception e) {
+            Exception(INSERTAR, e, "La combinación nombre, tipo, valor ya existe.");
+        } finally {
+            cerrarEntityManager();
+        }
+        return _id;
+    }
+
+    @Override
+    public void actualizar(GnConfiguracionObj obj) throws Exception {
+        try {
+            String sql = "UPDATE GnConfiguracion SET nombre = :nombre, valor = :valor WHERE id = :id ";
+            Query query = getEntityManager().createQuery(sql);
+            query.setParameter("nombre", obj.getNombre());
+            query.setParameter("valor", obj.getValor());
+            query.setParameter("id", obj.getId());
+            query.executeUpdate();
+        } catch (NoResultException e) {
+
+        } catch (Exception e) {
+            Exception(ACTUALIZAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+    }
+    
+    @Override
+    public int consultarIdNuevo() throws Exception {
+        int cant = 0;
+        try {
+            String strQuery = "SELECT MAX(m.id) + 1 FROM GnConfiguracion m ";
+
+            cant = (int) getEntityManager().createQuery(strQuery)
+                    .getSingleResult();
+        } catch (NoResultException e) {
+            cant = 0;
+        } catch (NumberFormatException e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return cant;
+    }
+
 //    @Override
 //    public GnConfiguracionObj eliminar(int id) throws Exception {
 //        GnConfiguracionObj obj = null;
@@ -159,7 +212,6 @@ public class ConfiguracionServicio extends GenericoServicio implements Configura
 //        }
 //        return listResult;
 //    }
-
     @Override
     public HashMap<Integer, String> consultarHash() {
         HashMap<Integer, String> hashResult = new HashMap();
@@ -285,9 +337,6 @@ public class ConfiguracionServicio extends GenericoServicio implements Configura
 //        }
 //        return listResult;
 //    }
-
-
-
     public static GnConfiguracionObj castEntidadNegocio(GnConfiguracion ent) {
         GnConfiguracionObj obj = new GnConfiguracionObj();
         obj.setId(ent.getId());
@@ -296,12 +345,11 @@ public class ConfiguracionServicio extends GenericoServicio implements Configura
         return obj;
     }
 
-//    public static GnConfiguracion castNegocioEntidad(GnConfiguracionObj obj) {
-//        GnConfiguracion ent = new GnConfiguracion();
-//        ent.setId(obj.getId());
-//        ent.setNombre(obj.getNombre());
-//        ent.setValor(obj.getValor());
-//        return ent;
-//    }
-
+    public static GnConfiguracion castNegocioEntidad(GnConfiguracionObj obj) {
+        GnConfiguracion ent = new GnConfiguracion();
+        ent.setId(obj.getId());
+        ent.setNombre(obj.getNombre());
+        ent.setValor(obj.getValor());
+        return ent;
+    }
 }

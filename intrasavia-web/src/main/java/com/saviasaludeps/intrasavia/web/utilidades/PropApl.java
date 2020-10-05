@@ -77,6 +77,11 @@ public class PropApl {
         return propAplInstance;
     }
     
+    public static PropApl getInstanceLimpiar() {
+        propAplInstance = new PropApl();
+        return propAplInstance;
+    }
+    
     public String get(int id){
         return hashConfiguraciones.get(id);
     }

@@ -318,13 +318,11 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
                 strQuery = "SELECT p "
                         + "FROM Personas p "
                         + "WHERE p.empresasId.id = :empresaid ";
-
             } else {
                 strQuery = "SELECT p "
                         + "FROM GpProyectos gp "
                         + "INNER JOIN gp.personasId p "
                         + "WHERE p.empresasId.id = :empresaid "
-                        //                        + "AND gp.empresasId.id = :empresaid "
                         + "AND gp.id = :proyecto ";
             }
             if (areaCargoId != null) {
@@ -355,6 +353,63 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
             List<Personas> list = query.getResultList();
             for (Personas per : list) {
                 listResult.add(castEntidadNegocio(per));
+            }
+            //Personas relacionadas en tareas
+            if (personaId!=null){
+                strQuery = "SELECT p "
+                        + "FROM GpTareas t "
+                        + "INNER JOIN t.personasId p "
+                        + "WHERE p.empresasId.id = :empresaid "
+                        + "AND t.personasIdCrea.id = :persona_id_crea "
+                        + "AND t.gpAgrupadoresId.gpProyectosId.estado = 1";
+                query = getEntityManager().createQuery(strQuery);
+                query.setParameter("persona_id_crea", personaId);
+                query.setParameter("empresaid", empresaId);
+                list = query.getResultList();
+                for (Personas per : list) {
+                    if (!isSetPersona(listResult, per.getId())) {
+                        listResult.add(castEntidadNegocio(per));
+                    }
+                }
+            }
+            //Personas relacionadas en proyectos que estan a cargo del usuario 
+            if (personaId!=null && areaCargoId !=null){
+                strQuery = "SELECT p "
+                        + "FROM GpProyectos gp "
+                        + "INNER JOIN gp.personasId p "
+                        + "INNER JOIN gp.personasIdCrea pc "
+                        + "WHERE p.empresasId.id = :empresaid "
+                        + "AND (gp.personasIdCrea.areasId.id = :area_cargo_id "
+                        + "OR gp.personasId.areasId.id = :area_cargo_id "
+                        + "OR pc.id = :personas_id )";
+                query = getEntityManager().createQuery(strQuery);
+                query.setParameter("area_cargo_id", areaCargoId);
+                query.setParameter("empresaid", empresaId);
+                query.setParameter("personas_id", personaId);
+                list = query.getResultList();
+                for (Personas per : list) {
+                    if (!isSetPersona(listResult, per.getId())) {
+                        listResult.add(castEntidadNegocio(per));
+                    }
+                }
+            }
+            //Personas de proyectos que el usuario creo
+            if (personaId!=null && areaCargoId ==null){
+                strQuery = "SELECT p "
+                        + "FROM GpProyectos gp "
+                        + "INNER JOIN gp.personasId p "
+                        + "INNER JOIN gp.personasIdCrea pc "
+                        + "WHERE p.empresasId.id = :empresaid "
+                        + "AND (pc.id = :personas_id )";
+                query = getEntityManager().createQuery(strQuery);
+                query.setParameter("empresaid", empresaId);
+                query.setParameter("personas_id", personaId);
+                list = query.getResultList();
+                for (Personas per : list) {
+                    if (!isSetPersona(listResult, per.getId())) {
+                        listResult.add(castEntidadNegocio(per));
+                    }
+                }
             }
         } catch (NoResultException e) {
             listResult = new ArrayList();
@@ -583,7 +638,7 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
             }
             List<Personas> list = query.getResultList();
             for (Personas per : list) {
-                if (!isSetSolicitud(listResult, per.getId())) {
+                if (!isSetPersona(listResult, per.getId())) {
                     listResult.add(castEntidadNegocio(per));
                 }
             }
@@ -597,7 +652,8 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
         return listResult;
     }
 
-    public boolean isSetSolicitud(final List<Persona> list, final int id) {
+    public boolean isSetPersona(final List<Persona> list, final int id) {
         return list.stream().filter(o -> o.getId() == id).findFirst().isPresent();
     }
+    
 }

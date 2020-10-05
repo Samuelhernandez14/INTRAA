@@ -142,7 +142,7 @@
                         <p:commandButton rendered="#{tareaBean.accionVer}" title="Ver" actionListener="#{tareaBean.ver(obj.id)}" icon="ui-icon-search"/>
                         <p:commandButton rendered="#{tareaBean.accionEditar and obj.recurrencia eq 0}" title="Editar" actionListener="#{tareaBean.editar(obj.id)}" icon="ui-icon-pencil"/>
                         <p:commandButton rendered="#{tareaBean.accionEditar and obj.recurrencia gt 0}" title="Editar Plantilla" actionListener="#{tareaBean.editarPlantilla(obj.id)}" icon="ui-icon-pencil"/>
-                        <p:commandButton rendered="#{tareaBean.accionAdicional2 and obj.recurrencia eq 0}" title="Gestionar" actionListener="#{tareaBean.gestionar(obj.id)}" icon="ui-icon-document"/>
+                        <p:commandButton rendered="#{tareaBean.accionAdicional2 and obj.recurrencia eq 0 and obj.estado != 3}" title="Gestionar" actionListener="#{tareaBean.gestionar(obj.id)}" icon="ui-icon-document"/>
                         <p:commandButton rendered="#{tareaBean.accionAdicional3 and obj.recurrencia eq 0}" title="Reasignar" actionListener="#{tareaBean.editarAsignadoLista(obj.id)}" icon="ui-icon-transfer-e-w"/>
                         <p:commandButton rendered="#{tareaBean.accionBorrar}" title="Borrar" action="#{tareaBean.borrar(obj.id)}" icon="ui-icon-trash">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
@@ -304,6 +304,15 @@
                                         </p:outputLabel>
                                     </p:column>
                                 </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Tarea creada por"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{tareaBean.objeto.personaCrea.nombreCompleto}" >
+                                        </p:outputLabel>
+                                    </p:column>
+                                </p:row>
                             </p:panelGrid>
                         </p:panel>
 
@@ -403,11 +412,18 @@
                                         <p:outputLabel value="Nombre" for="proyecto"/>
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu id="proyecto" label="Proyecto" value="#{tareaBean.objeto.proyecto}" converter="proyectoConverterTarea" effect="fold" editable="fase" required="true">  
-                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                            <f:selectItems value="#{tareaBean.listaProyectos}" var="proyecto" itemValue="#{proyecto}" itemLabel="#{proyecto.nombre}" itemDescription="#{proyecto.descripcion}"/>
-                                            <p:ajax listener="#{tareaBean.cargarAgrupaciones}" 
-                                                    update="proyectoAvance,proyectoAreaNombre,proyectoPersonaNombre,proyectoDescripcion,proyectoFechaInicio,proyectoFechaFin,agrupadorCreacion" />
+                                        <p:selectOneMenu id="proyecto" value="#{tareaBean.objeto.proyecto}"
+                                                             converter="proyectoConverterTarea"
+                                                             effect="fade" var="p" style="width:95%" filter="true" filterMatchMode="startsWith">
+                                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                <f:selectItems value="#{tareaBean.listaProyectos}" var="proyecto" itemLabel="#{proyecto.nombre}" itemValue="#{proyecto}" />
+                                                <p:column>
+                                                    <f:facet name="header">
+                                                        <h:outputText value="Nombre del proyecto"/>
+                                                    </f:facet>
+                                                    <h:outputText value="#{p.nombre}" />
+                                                </p:column>
+                                                <p:ajax listener="#{tareaBean.cargarAgrupaciones}" update="proyectoAvance,proyectoAreaNombre,proyectoPersonaNombre,proyectoDescripcion,proyectoFechaInicio,proyectoFechaFin,agrupadorCreacion" />
                                         </p:selectOneMenu>
                                     </p:column>                                    
                                     <p:column styleClass="ui-widget-header">
@@ -498,7 +514,7 @@
                                             <f:selectItem itemLabel="Trimestral" itemValue="7" />
                                             <f:selectItem itemLabel="Semestral" itemValue="8" />
                                             <f:selectItem itemLabel="Anual" itemValue="9" />
-                                            <p:ajax update="fechaFin,lblFechaHasta" />
+                                            <p:ajax update="fechaFin,lblFechaHasta,contenedorFechaFin,contenedorLabelFechaFin" />
                                         </p:selectOneRadio>
                                     </p:column>
                                 </p:row>
@@ -551,16 +567,20 @@
                                     </p:column>
                                     <p:column style="width:120px;" colspan="1" styleClass="ui-widget-header">
                                         <p:outputLabel rendered="#{tareaBean.tareaSwitch}" id="lblFechaFin" value="Fecha Fin" />
-                                        <p:outputLabel rendered="#{!tareaBean.tareaSwitch}" 
+                                        <h:panelGrid id="contenedorLabelFechaFin" >
+                                            <p:outputLabel rendered="#{tareaBean.getRecurrencia() and !tareaBean.tareaSwitch}" 
                                                        id ="lblFechaHasta" value="Fecha Hasta" />
+                                        </h:panelGrid>
                                     </p:column>
                                     <p:column style="width:120px;" colspan="1">
+                                        <h:panelGrid id="contenedorFechaFin" >
                                         <p:calendar locale="es"
                                                     id="fechaFin" class="txtCalendar" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd" 
-                                                    value="#{tareaBean.objeto.fechaFin}" size="7" maxlength="10">
+                                                    value="#{tareaBean.objeto.fechaFin}" size="7" maxlength="10" rendered="#{tareaBean.getRecurrencia()}" >
                                             <f:validator validatorId="validarIntervaloFechas" />
                                             <f:attribute name="fechaDesde" value="#{fechaDesdeCrear}" />
                                         </p:calendar>
+                                        </h:panelGrid>
                                     </p:column>
                                 </p:row>
                                 <p:row>
@@ -772,7 +792,7 @@
                                     </p:column>
                                     <p:column>
                                         <p:calendar id="fechaFinReal" label="Fecha Fin Real" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaFinReal}" size="7" maxlength="10">
-                                            <f:validator validatorId="validarIntervaloFechas" />
+                                            <f:validator validatorId="validarIntervaloFechasModificar" />
                                             <f:attribute name="fechaDesde" value="#{fechaDesdeReal}" />
                                         </p:calendar>
                                     </p:column>
@@ -1207,12 +1227,20 @@
                                     </p:column>
                                     <p:column>
                                         <p:calendar id="fechaFinReal" label="Fecha Fin Real" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaFinReal}" size="7" maxlength="10">
-                                            <f:validator validatorId="validarIntervaloFechas" />
+                                            <f:validator validatorId="validarIntervaloFechasModificar" />
                                             <f:attribute name="fechaDesde" value="#{fechaDesdeGestionar}" />
                                         </p:calendar>
                                     </p:column>
                                 </p:row>
-
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Tarea creada por"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{tareaBean.objeto.personaCrea.nombreCompleto}" >
+                                        </p:outputLabel>
+                                    </p:column>
+                                </p:row>
                             </p:panelGrid>
                         </p:panel>
 
@@ -1389,7 +1417,7 @@
                                 <p:column>
                                     <p:selectCheckboxMenu class="multi-select" id="areas" value="#{tareaBean.areasSeleccionadas}"  label="Areas" multiple="true"
                                                           onchange="remotePersonas();" filter="true" filterMatchMode="startsWith" panelStyle="width:350px;" >
-                                        <p:ajax event="toggleSelect" listener="#{tareaBean.cargarPersonas()}" />
+                                        <p:ajax event="toggleSelect" listener="#{tareaBean.cargarPersonas()}" update="personasFiltro" />
                                         <f:selectItems value="#{tareaBean.listaAreas}"
                                                        var="area" itemLabel="#{area.nombre}" itemValue="#{area.id}"/>
                                     </p:selectCheckboxMenu>

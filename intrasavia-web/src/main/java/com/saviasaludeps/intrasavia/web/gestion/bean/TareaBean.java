@@ -316,7 +316,12 @@ public class TareaBean extends Url {
         try {
             if (areasSeleccionadas.length>0) {
                 getTareaServicio().consultarAsignadosPorArea(this);
-            } 
+            }
+            if (areasSeleccionadas!=null) {
+                if (areasSeleccionadas.length==0){
+                    this.listaPersonas=null;
+                }
+            }
         } catch (Exception ex)
         {
             addError("Error cargando los asignados: " + ex.toString());
@@ -781,6 +786,13 @@ public class TareaBean extends Url {
 
     public void setMotivoReasignacion(String motivoReasignacion) {
         this.motivoReasignacion = motivoReasignacion;
+    }
+    
+    public boolean getRecurrencia() {
+        if (getObjeto().getRecurrencia()> Tarea.RECURRENCIA_UNICO || getObjeto().getRecurrencia() == Tarea.RECURRENCIA_NO_RECURRENTE) {
+            return true;
+        } 
+        return false;
     }
     
 }

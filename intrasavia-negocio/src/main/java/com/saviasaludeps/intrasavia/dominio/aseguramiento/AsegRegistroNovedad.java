@@ -18,7 +18,9 @@ public class AsegRegistroNovedad extends Auditoria {
     private int idAfiliado;
     private Date fechaNovedad;
     private String valorAnterior;
+    private String descripcionValorAnterior;
     private String valorNuevo;
+    private String descripcionValorNuevo;
     private Date fechaMarcacion;
     private Integer asegInformesIdMarcacion;
     private String maeEstadoNovedad;
@@ -156,6 +158,34 @@ public class AsegRegistroNovedad extends Auditoria {
      */
     public void setAsegInformesIdMarcacion(Integer asegInformesIdMarcacion) {
         this.asegInformesIdMarcacion = asegInformesIdMarcacion;
+    }
+
+    /**
+     * @return the descripcionValorAnterior
+     */
+    public String getDescripcionValorAnterior() {
+        return descripcionValorAnterior;
+    }
+
+    /**
+     * @param descripcionValorAnterior the descripcionValorAnterior to set
+     */
+    public void setDescripcionValorAnterior(String descripcionValorAnterior) {
+        this.descripcionValorAnterior = descripcionValorAnterior;
+    }
+
+    /**
+     * @return the descripcionValorNuevo
+     */
+    public String getDescripcionValorNuevo() {
+        return descripcionValorNuevo;
+    }
+
+    /**
+     * @param descripcionValorNuevo the descripcionValorNuevo to set
+     */
+    public void setDescripcionValorNuevo(String descripcionValorNuevo) {
+        this.descripcionValorNuevo = descripcionValorNuevo;
     }
     
 }

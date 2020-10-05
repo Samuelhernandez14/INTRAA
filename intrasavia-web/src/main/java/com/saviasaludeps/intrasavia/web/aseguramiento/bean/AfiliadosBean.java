@@ -119,6 +119,7 @@ public class AfiliadosBean extends Url {
     public final static String GRUPO_POBLACIONAL_POBLACION_SISBENIZADA = "5";
     public final static String GRUPO_POBLACIONAL_POBLACION_31 = "31";
     public final static String CONDICION_DISCAPACIDAD_TEMPORAL = "2";
+    public final static String CAUSA_NOVEDAD_MOVILIDAD_INGRESO_SUBSIDIADO = "IS-36";
     
     public final static int TIPO_ARCHIVO_NOVEDADES = 50;
 
