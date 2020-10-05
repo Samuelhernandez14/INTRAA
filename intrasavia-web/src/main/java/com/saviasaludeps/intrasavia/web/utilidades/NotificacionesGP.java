@@ -28,11 +28,10 @@ public class NotificacionesGP {
                 return;
         }
         if (tarea != null) {
+            if (tarea.getRecurrencia()!=Tarea.RECURRENCIA_NO_RECURRENTE)
+                return;
             if (getConfiguracion(GpConfiguracion.TIPO_NOTIFICACION_REPORTE_DIARIO, tarea.getPersona().getId()))
                 return;
-        }
-        if (tarea.getRecurrencia()!=Tarea.RECURRENCIA_NO_RECURRENTE){
-            return;
         }
         try {
             switch (tipoNotificacion) {
