@@ -1,6 +1,8 @@
 package com.saviasaludeps.intrasavia.web.gestion.servicio;
 
+import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.ActividadRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.AgrupadorRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.ProyectoRemoto;
@@ -11,11 +13,18 @@ import com.saviasaludeps.intrasavia.web.gestion.bean.GPReporteBean;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class GPReporteServicioImpl extends AccionesBO implements GPReporteServicioIface { 
     
     private GpReporteRemoto getReporteRemoto() throws Exception {
         return (GpReporteRemoto) RemotoEJB.getEJBRemoto("GPReporteServicio", GpReporteRemoto.class.getName());
+    }
+    
+    private MaestroRemoto getMaestroRemoto() throws Exception {
+        return (MaestroRemoto) RemotoEJB.getEJBRemoto("MaestroServicio", MaestroRemoto.class.getName());
     }
 
     @Override
@@ -70,6 +79,19 @@ public class GPReporteServicioImpl extends AccionesBO implements GPReporteServic
 
     @Override
     public void cargaInial(GPReporteBean bean) {
+        try {
+            if (bean.getConexion().getUsuario().getPersona() == null) {
+                bean.addError("Su usuario no cuenta con una persona asignada");
+                return;
+            }
+            //CARGAR SEDES
+            bean.setListaSedes(getMaestroRemoto().consultarPorTipo(Maestro.REG_SEDES));
+            //CARGAR PERSONAS
+            //CARGAR PROYECTOS
+            
+        } catch (Exception ex) {
+            bean.addError(ex.toString());
+        }
         
     }
 

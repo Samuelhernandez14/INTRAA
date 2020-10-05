@@ -65,6 +65,17 @@
                                 </p:column>
                             </p:selectOneMenu>
                             <p:outputLabel value="Sede" style="float:left;padding-top:5px;"></p:outputLabel>
+                           <p:selectOneMenu id="sedesFiltro" value="#{gpReporteBean.sedeFiltro}" converter="gpReporteConverterSede"
+                                             effect="fade" var="s" style="float:left;padding-top:5px;margin-left: 6px;margin-right: 10px;" filter="true" filterMatchMode="startsWith">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{gpReporteBean.listaSedes}" var="sede" itemLabel="#{sede.nombre}" itemValue="#{sede}" />
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="Asignado"/>
+                                    </f:facet>
+                                    <h:outputText value="#{s.nombre}" />
+                                </p:column>
+                            </p:selectOneMenu>
                         </div>
                     </f:facet>
                 </p:toolbar>
