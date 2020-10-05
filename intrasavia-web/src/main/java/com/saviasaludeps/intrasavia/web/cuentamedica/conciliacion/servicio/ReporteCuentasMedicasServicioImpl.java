@@ -93,7 +93,12 @@ public class ReporteCuentasMedicasServicioImpl extends AccionesBO implements Rep
             bean.setParamConsulta(new ParamConsulta());
             bean.addMensaje(mensajeProceso);
         } catch (Exception e) {
-            bean.addError(e.getMessage());
+            if(e.getCause() != null && e.getCause().getMessage().equals("Java heap space")){
+              bean.addError("Ha ocurrido un error por la cantidad de información a procesar,"
+                      + " por favor intente segmentación de búsqueda más especifica.");  
+            }else{
+              bean.addError(e.getMessage());
+            }        
         }
     }
 
