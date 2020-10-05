@@ -8,8 +8,6 @@ import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.negocio.registro.GpConfiguracionRemoto;
 import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import java.text.SimpleDateFormat;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.faces.context.FacesContext;
 import javax.servlet.http.HttpServletRequest;
 
@@ -25,41 +23,48 @@ public class NotificacionesGP {
 
     //Notificar de acuerdo a las configuraciones
     public void procesarNotificacion(Proyecto proyecto, Tarea tarea, Actividad actividad, int tipoNotificacion, String nombreUsuarioRealiza) {
-        if (!getConfiguracion(GpConfiguracion.TIPO_NOTIFICACION_REPORTE_DIARIO, proyecto.getPersona().getId())) {
-            try {
-                switch (tipoNotificacion) {
-                    case (GpConfiguracion.TIPO_NOTIFICACION_PROYECTO_ASIGNACION):
-                        if (proyecto.getPersona() != null) {
-                            if (getConfiguracion(tipoNotificacion, proyecto.getPersona().getId())) {
-                                notificarProyectoAsignacion(proyecto, nombreUsuarioRealiza);
-                            }
-                        }
-                        break;
-                    case (GpConfiguracion.TIPO_NOTIFICACION_PROYECTO_GESTION):
-                        if (proyecto.getPersona() != null) {
-                            if (getConfiguracion(tipoNotificacion, proyecto.getPersona().getId())) {
-                                notificarProyectoGestion(proyecto, nombreUsuarioRealiza);
-                            }
-                        }
-                        break;
-                    case (GpConfiguracion.TIPO_NOTIFICACION_TAREA_ASIGNACION):
-                        if (tarea.getPersona() != null) {
-                            if (getConfiguracion(tipoNotificacion, tarea.getPersona().getId())) {
-                                notificarTareaAsignacion(tarea, nombreUsuarioRealiza, tarea.getProyecto().getNombre());
-                            }
-                        }
-                        break;
-                    case (GpConfiguracion.TIPO_NOTIFICACION_TAREA_GESTION):
-                        if (tarea.getPersona() != null) {
-                            if (getConfiguracion(tipoNotificacion, tarea.getPersona().getId())) {
-                                notificarTareaGestion(tarea, nombreUsuarioRealiza, tarea.getProyecto().getNombre());
-                            }
-                        }
-                        break;
-                }
-            } catch (Exception ex) {
-            }
+        if (proyecto != null) {
+            if (getConfiguracion(GpConfiguracion.TIPO_NOTIFICACION_REPORTE_DIARIO, proyecto.getPersona().getId()))
+                return;
         }
+        if (tarea != null) {
+            if (getConfiguracion(GpConfiguracion.TIPO_NOTIFICACION_REPORTE_DIARIO, tarea.getPersona().getId()))
+                return;
+        }
+        try {
+            switch (tipoNotificacion) {
+                case (GpConfiguracion.TIPO_NOTIFICACION_PROYECTO_ASIGNACION):
+                    if (proyecto.getPersona() != null) {
+                        if (getConfiguracion(tipoNotificacion, proyecto.getPersona().getId())) {
+                            notificarProyectoAsignacion(proyecto, nombreUsuarioRealiza);
+                        }
+                    }
+                    break;
+                case (GpConfiguracion.TIPO_NOTIFICACION_PROYECTO_GESTION):
+                    if (proyecto.getPersona() != null) {
+                        if (getConfiguracion(tipoNotificacion, proyecto.getPersona().getId())) {
+                            notificarProyectoGestion(proyecto, nombreUsuarioRealiza);
+                        }
+                    }
+                    break;
+                case (GpConfiguracion.TIPO_NOTIFICACION_TAREA_ASIGNACION):
+                    if (tarea.getPersona() != null) {
+                        if (getConfiguracion(tipoNotificacion, tarea.getPersona().getId())) {
+                            notificarTareaAsignacion(tarea, nombreUsuarioRealiza, tarea.getProyecto().getNombre());
+                        }
+                    }
+                    break;
+                case (GpConfiguracion.TIPO_NOTIFICACION_TAREA_GESTION):
+                    if (tarea.getPersona() != null) {
+                        if (getConfiguracion(tipoNotificacion, tarea.getPersona().getId())) {
+                            notificarTareaGestion(tarea, nombreUsuarioRealiza, tarea.getProyecto().getNombre());
+                        }
+                    }
+                    break;
+            }
+        } catch (Exception ex) {
+        }
+
     }
 
     //Notifica a la persona actual del proyecto sobre su asignación
@@ -124,7 +129,7 @@ public class NotificacionesGP {
                 String ContextPath = request.getContextPath();
                 String url = requiestURL.replace(RequestURI, "") + ContextPath + "/";
                 String correo = persona.getCorreoElectronico();
-                String encabezado = "IntraSavia: Asignación de tarea " + tarea.getNombre();
+                String encabezado = "IntraSavia: Gestión de tarea " + tarea.getNombre();
                 String mensaje = getPlantillaTareaGestion(tarea.getNombre(), nombreAsignadoPor, persona.getNombreCompleto(), url, nombreProyecto);
                 new Thread(new CorreoHtml(correo, encabezado, mensaje)).start();
             }
@@ -144,9 +149,9 @@ public class NotificacionesGP {
                 case GpConfiguracion.TIPO_NOTIFICACION_PROYECTO_GESTION:
                     return gpConfiguracion.isProyectoGestion();
                 case GpConfiguracion.TIPO_NOTIFICACION_TAREA_ASIGNACION:
-                    return gpConfiguracion.isProyectoAsignacion();
+                    return gpConfiguracion.isTareaAsignacion();
                 case GpConfiguracion.TIPO_NOTIFICACION_TAREA_GESTION:
-                    return gpConfiguracion.isTareaVence();
+                    return gpConfiguracion.isTareaGestion();
                 case GpConfiguracion.TIPO_NOTIFICACION_REPORTE_DIARIO:
                     return gpConfiguracion.isReporteDiario();
             }
