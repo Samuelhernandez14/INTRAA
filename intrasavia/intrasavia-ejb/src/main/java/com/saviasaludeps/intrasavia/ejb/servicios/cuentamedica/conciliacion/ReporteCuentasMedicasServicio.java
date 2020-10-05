@@ -565,7 +565,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
           String[] valoresRetornados = { "", "", "", "" };
           cadenaProcesar = cadenaProcesar == null ? "" : cadenaProcesar ;
           String[] valoresObtenidos = cadenaProcesar.split("\\|");
-          for (int i = 0; i < valoresObtenidos.length && valoresObtenidos.length <= 4 ; i++) {
+          for (int i = 0; i < valoresObtenidos.length && valoresObtenidos.length <= valoresRetornados.length ; i++) {
             valoresRetornados[i] = valoresObtenidos[i];
           }
           return valoresRetornados;
