@@ -194,18 +194,14 @@ public class GPReporteBean extends Url{
         
         ChartSeries pendientes = new ChartSeries();
         
+        //VENCIDAS SIN TERMINAR
+        pendientes.setLabel("Vencidas sin finalizar");
         for (GpReporteTareaVencidasSinTerminar tarea : getListaTareasVencidaSinTerminar()) {
-            
+            pendientes.set(tarea.getFechaInicio(), tarea.getCantidad());
         }
-        
-        pendientes.setLabel("Pendientes");
-        pendientes.set("2020/10/01", 4);
-        pendientes.set("2020/10/02", 3);
-        pendientes.set("2020/10/03", 1);
-        pendientes.set("2020/10/04", 2);
  
         ChartSeries finalizados = new ChartSeries();
-        finalizados.setLabel("Finalizado");
+        finalizados.setLabel("Vencidas finalizadas");
         finalizados.set("2020/10/01", 5);
         finalizados.set("2020/10/02", 8);
         finalizados.set("2020/10/03", 1);
