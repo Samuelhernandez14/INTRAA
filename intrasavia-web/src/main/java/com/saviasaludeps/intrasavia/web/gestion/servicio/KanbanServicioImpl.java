@@ -676,7 +676,8 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                         objAreaCargo.getId(),
                         objPersona.getId(),
                         null,
-                        null
+                        null,
+                        Persona.MODULO_PROYECTOS
                         )
                     );
                 } else {
@@ -687,7 +688,8 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                             null,
                             objPersona.getId(),
                             null,
-                            null
+                            null,
+                            Persona.MODULO_PROYECTOS
                             )
                     );
                 }

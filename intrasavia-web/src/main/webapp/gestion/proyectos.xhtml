@@ -43,24 +43,6 @@
                         </f:facet>
                         <h:outputText value="#{obj.area.nombre}" title="#{obj.area.descripcion}"/>
                     </p:column>
-                    
-                    <p:column headerText="Creado Por" filterBy="#{obj.personaCrea.id}">
-                        <f:facet name="filter">
-                            <p:selectOneMenu id="creado" onchange="PF('tablaWidget').filter()" value="#{proyectoBean.objeto.personaCrea}"
-                                converter="personaConverterProyectoFiltro"
-                                effect="fade" var="p" style="width:95%" filter="true" filterMatchMode="startsWith">
-                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItems value="#{proyectoBean.listaPersonasFiltro}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona}" />
-                                <p:column>
-                                    <f:facet name="header">
-                                        <h:outputText value="Nombre de la persona"/>
-                                    </f:facet>
-                                    <h:outputText value="#{p.nombreCompleto}" />
-                                </p:column>
-                            </p:selectOneMenu>
-                        </f:facet>
-                        <h:outputText value="#{obj.personaCrea.nombreCompleto}" title="#{obj.personaCrea.documento}"/>
-                    </p:column>
 
                     <p:column headerText="Responsable" filterBy="#{obj.persona.id}">
                         <f:facet name="filter">

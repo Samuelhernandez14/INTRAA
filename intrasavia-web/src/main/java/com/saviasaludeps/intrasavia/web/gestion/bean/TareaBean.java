@@ -32,7 +32,6 @@ import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import org.primefaces.model.UploadedFile;
 import java.util.Calendar;
-import java.util.regex.Pattern;
 import org.primefaces.event.UnselectEvent;
 
 /**
@@ -43,7 +42,7 @@ import org.primefaces.event.UnselectEvent;
 @ViewScoped
 public class TareaBean extends Url {
 
-    private TareaServicioIface vendedorServicio;
+    private TareaServicioIface controlador;
     private Tarea objeto;
     private List<Tarea> registros;
     private LazyDataModel<Tarea> lazyTarea;
@@ -74,7 +73,7 @@ public class TareaBean extends Url {
     public TareaBean() {
         this.objeto = new Tarea();
         Modulo mod = super.validarModulo(Modulo.ID_TAREAS);
-        if (mod == null || getConexion().getUsuario().getPersona()==null) {
+        if (mod == null || getConexion().getUsuario().getPersona()==null || (!getConexion().getUsuario().getPersona().getModProyectos())) {
             super.redireccionar("/intrasavia/home.faces"); 
         } else {
             super.setModulo(mod);
@@ -672,12 +671,12 @@ public class TareaBean extends Url {
         this.lazyTarea = lazyTarea;
     }
 
-    public TareaServicioIface getVendedorServicio() {
-        return vendedorServicio;
+    public TareaServicioIface getControlador() {
+        return controlador;
     }
 
-    public void setVendedorServicio(TareaServicioIface vendedorServicio) {
-        this.vendedorServicio = vendedorServicio;
+    public void setControlador(TareaServicioIface controlador) {
+        this.controlador = controlador;
     }
 
     public List<Proyecto> getListaProyectos() {
@@ -713,11 +712,11 @@ public class TareaBean extends Url {
     }
 
     public TareaServicioIface getTareaServicio() {
-        return vendedorServicio;
+        return controlador;
     }
 
-    public void setTareaServicio(TareaServicioIface vendedorServicio) {
-        this.vendedorServicio = vendedorServicio;
+    public void setTareaServicio(TareaServicioIface controlador) {
+        this.controlador = controlador;
     }
 
     public List<Agrupador> getListaAgrupadores() {

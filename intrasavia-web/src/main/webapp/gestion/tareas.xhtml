@@ -61,7 +61,7 @@
 
                     <p:column headerText="Nombre" class="mw100" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}" >
                         <f:facet name="filter">
-                            <p:inputText label="Nombre" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                            <p:inputText label="Nombre" maxlength="64" style="width: 84%;" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
                         <h:outputText value="#{obj.nombre}" title="#{obj.descripcion}"/>
                     </p:column>
@@ -79,10 +79,10 @@
                                     <h:outputText value="#{per.nombreCompleto}" />
                                 </p:column>
                             </p:selectOneMenu>
+                           
                         </f:facet>
                         <h:outputText value="#{obj.persona.nombreCompleto}" title="#{obj.persona.documento}"/>
                     </p:column>
-
                     <p:column headerText="Recurrencia" filterBy="#{obj.recurrencia}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;">
@@ -150,6 +150,7 @@
                     </p:column>
 
                 </p:dataTable>
+
                 <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
                     <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
                     <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>

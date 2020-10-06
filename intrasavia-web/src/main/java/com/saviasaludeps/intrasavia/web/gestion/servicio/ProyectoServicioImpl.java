@@ -300,7 +300,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
             List<Persona> listaPersonas;
             listaPersonas = new ArrayList();
             if (bean.isAccionAdicional1()) {
-                listaPersonas.addAll(getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId()));
+                listaPersonas.addAll(getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId(), Persona.MODULO_PROYECTOS));
             } else {
                 if (objAreaCargo!=null) {
                     listaPersonas.addAll(
@@ -310,7 +310,8 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
                         objAreaCargo.getId(),
                         objPersona.getId(),
                         null,
-                        null
+                        null,
+                        Persona.MODULO_PROYECTOS
                         )
                     );
                 } else {
@@ -321,7 +322,8 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
                             null,
                             objPersona.getId(),
                             null,
-                            null
+                            null,
+                            Persona.MODULO_PROYECTOS
                             )
                     );
                 }
@@ -380,7 +382,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
     public List<Persona> consultarPersonasPorNombre(int empresaId, Integer areaId, String nombre) {
         List<Persona> listaPersonas;
         try {
-            listaPersonas = getPersonaRemoto().consultarLista(empresaId, areaId, null, null, null, nombre);
+            listaPersonas = getPersonaRemoto().consultarLista(empresaId, areaId, null, null, null, nombre, Persona.MODULO_PROYECTOS);
         } catch (Exception ex) {
             listaPersonas = new ArrayList();
         }

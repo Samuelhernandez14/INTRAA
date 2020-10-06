@@ -350,15 +350,33 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
 
     @Override
     public List<Persona> consultarLista(int empresaId, Integer areaId,
-            Integer areaCargoId, Integer personaId, Integer proyectoId, String nombre) throws Exception {
+            Integer areaCargoId, Integer personaId, Integer proyectoId, String nombre, Integer modulo) throws Exception {
         List<Persona> listResult = new ArrayList();
         try {
-            GpProyectos gp;
             String strQuery;
             if (proyectoId == null) {
                 strQuery = "SELECT p "
                         + "FROM Personas p "
                         + "WHERE p.empresasId.id = :empresaid ";
+                if (modulo != null) {
+                    switch (modulo) {
+                        case Persona.MODULO_PROYECTOS:
+                            strQuery += "AND modProyectos = TRUE ";
+                            break;
+                        case Persona.MODULO_SOLICITUDES_DESARROLLO:
+                            strQuery += "AND modSolicitudesDesarrollo = TRUE ";
+                            break;
+                        case Persona.MODULO_CONTRATOS:
+                            strQuery += "AND modContratos = TRUE ";
+                            break;
+                        case Persona.MODULO_SISTEMAS:
+                            strQuery += "AND modSistemas = TRUE ";
+                            break;
+                        case Persona.MODULO_EVALUACION_DESEMPENO:
+                            strQuery += "AND modEvaluacionDesempeno = TRUE ";
+                            break;
+                    }
+                }
             } else {
                 strQuery = "SELECT p "
                         + "FROM GpProyectos gp "

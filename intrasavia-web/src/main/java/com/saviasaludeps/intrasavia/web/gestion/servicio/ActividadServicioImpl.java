@@ -257,7 +257,8 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
                         objAreaCargo.getId(),
                         objPersona.getId(),
                         null,
-                        null
+                        null,
+                        Persona.MODULO_PROYECTOS
                         )
                     );
                 } else {
@@ -268,7 +269,8 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
                             null,
                             objPersona.getId(),
                             null,
-                            null
+                            null,
+                            Persona.MODULO_PROYECTOS
                             )
                     );
                 }
