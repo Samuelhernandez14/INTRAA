@@ -390,6 +390,23 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
     }
     
     @Override
+    public void consultarPersonasPorArea(ProyectoBean bean, Integer modulo) {
+        List<Persona> listaPersonas = new ArrayList();
+        HashMap<Integer, Persona> hashPersonas = new HashMap();
+        try {
+            Integer[] areas = {bean.getObjeto().getArea().getId()};
+            listaPersonas = getPersonaRemoto().
+                    consultarTodasPorArea(areas, modulo);
+            for (Persona persona : listaPersonas) {
+                hashPersonas.put(persona.getId(), persona);
+            }
+            bean.setHashPersonas(hashPersonas);
+            bean.setListaPersonas(listaPersonas);
+        } catch (Exception ex) {
+        }
+    }
+    
+    @Override
     public void consultarPersonasPorArea(ProyectoBean bean) {
         List<Persona> listaPersonas = new ArrayList();
         HashMap<Integer, Persona> hashPersonas = new HashMap();

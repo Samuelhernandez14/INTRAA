@@ -741,43 +741,43 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             bean.setListaAreasFiltro(listaAreas);
             bean.setHashAreas(hashAreas);
             //CARGAR PERSONAS
-//            HashMap<Integer, Persona> hashPersonas = new HashMap();
-//            List<Persona> listaPersonas;
-//            listaPersonas = new ArrayList();
-//            if (bean.isAccionAdicional1()) {
-//                listaPersonas.addAll(getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId()));
-//            } else {
-//                if (objAreaCargo != null) {
-//                    listaPersonas.addAll(
-//                            getPersonaRemoto().consultarLista(
-//                                    bean.getConexion().getEmpresa().getId(),
-//                                    objArea.getId(),
-//                                    objAreaCargo.getId(),
-//                                    objPersona.getId(),
-//                                    null,
-//                                    null,
-//                                    Persona.MODULO_PROYECTOS
-//                            )
-//                    );
-//                } else {
-//                    listaPersonas.addAll(
-//                            getPersonaRemoto().consultarLista(
-//                                    bean.getConexion().getEmpresa().getId(),
-//                                    objArea.getId(),
-//                                    null,
-//                                    objPersona.getId(),
-//                                    null,
-//                                    null,
-//                                    Persona.MODULO_PROYECTOS
-//                            )
-//                    );
-//                }
-//            }
-//            for (Persona persona : listaPersonas) {
-//                hashPersonas.put(persona.getId(), persona);
-//            }
-//            bean.setListaPersonasFiltro(listaPersonas);
-//            bean.setHashPersonas(hashPersonas);
+            HashMap<Integer, Persona> hashPersonas = new HashMap();
+            List<Persona> listaPersonas;
+            listaPersonas = new ArrayList();
+            if (bean.isAccionAdicional1()) {
+                listaPersonas.addAll(getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId(),Persona.MODULO_PROYECTOS));
+            } else {
+                if (objAreaCargo != null) {
+                    listaPersonas.addAll(
+                            getPersonaRemoto().consultarLista(
+                                    bean.getConexion().getEmpresa().getId(),
+                                    objArea.getId(),
+                                    objAreaCargo.getId(),
+                                    objPersona.getId(),
+                                    null,
+                                    null,
+                                    Persona.MODULO_PROYECTOS
+                            )
+                    );
+                } else {
+                    listaPersonas.addAll(
+                            getPersonaRemoto().consultarLista(
+                                    bean.getConexion().getEmpresa().getId(),
+                                    objArea.getId(),
+                                    null,
+                                    objPersona.getId(),
+                                    null,
+                                    null,
+                                    Persona.MODULO_PROYECTOS
+                            )
+                    );
+                }
+            }
+            for (Persona persona : listaPersonas) {
+                hashPersonas.put(persona.getId(), persona);
+            }
+            bean.setListaPersonasFiltro(listaPersonas);
+            bean.setHashPersonas(hashPersonas);
         } catch (Exception ex) {
             bean.addError(ex.getMessage());
         }
@@ -898,6 +898,22 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
         try {
             listaPersonas = getPersonaRemoto().
                     consultarTodasPorArea(bean.getAreasSeleccionadas());
+            for (Persona persona : listaPersonas) {
+                hashPersonas.put(persona.getId(), persona);
+            }
+            bean.setHashPersonas(hashPersonas);
+            bean.setListaPersonas(listaPersonas);
+        } catch (Exception ex) {
+        }
+    }
+    
+        @Override
+    public void consultarAsignadosPorArea(TareaBean bean, Integer modulo) {
+        List<Persona> listaPersonas = new ArrayList();
+        HashMap<Integer, Persona> hashPersonas = new HashMap();
+        try {
+            listaPersonas = getPersonaRemoto().
+                    consultarTodasPorArea(bean.getAreasSeleccionadas(), modulo);
             for (Persona persona : listaPersonas) {
                 hashPersonas.put(persona.getId(), persona);
             }

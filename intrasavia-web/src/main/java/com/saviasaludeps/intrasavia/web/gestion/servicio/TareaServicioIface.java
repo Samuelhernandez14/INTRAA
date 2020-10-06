@@ -32,6 +32,8 @@ public interface TareaServicioIface {
 
     void consultarAsignadosPorArea(TareaBean bean);
     
+    void consultarAsignadosPorArea(TareaBean bean, Integer modulo);
+    
     void consultarAsignadosPorNombre(TareaBean bean);  
 
 }
