@@ -195,3 +195,16 @@ td {
 .ui-selectonemenu-panel .ui-selectonemenu-filter-container .ui-icon {
     right: 4px;
 }
+
+.ui-autocomplete {
+    width: 100%;
+    padding: 0px;
+}
+
+.ui-autocomplete-input.ui-autocomplete-dd-input {
+    padding-right: 0px;
+    max-width: 100px;
+}
+.ui-inputfield {
+    width: 100%;
+}
