@@ -122,4 +122,6 @@ public interface PersonaRemoto {
     
     List<Persona> consultarTodasPorArea(Integer[] areaId) throws Exception;
     
+    List<Persona> consultarTodasPorNombre(int empresasId, String nombre) throws Exception;
+    
 }

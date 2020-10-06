@@ -906,6 +906,21 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
         } catch (Exception ex) {
         }
     }
+    
+    @Override
+    public void consultarAsignadosPorNombre(TareaBean bean) {
+        List<Persona> listaPersonas = new ArrayList();
+        HashMap<Integer, Persona> hashPersonas = new HashMap();
+        try {
+            listaPersonas = getPersonaRemoto().consultarTodasPorNombre(bean.getConexion().getEmpresa().getId(), bean.getTxtPersona());
+            for (Persona persona : listaPersonas) {
+                hashPersonas.put(persona.getId(), persona);
+            }
+            bean.setHashPersonas(hashPersonas);
+            bean.setListaPersonas(listaPersonas);
+        } catch (Exception ex) {
+        }
+    }
 
     public boolean isDiaHabil(Date fecha) {
         try {

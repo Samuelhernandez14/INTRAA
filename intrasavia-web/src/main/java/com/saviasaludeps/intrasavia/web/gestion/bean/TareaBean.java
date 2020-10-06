@@ -69,11 +69,12 @@ public class TareaBean extends Url {
     private Integer[] personasSeleccionadas;
     private Boolean tareaSwitch;
     private String motivoReasignacion;
+    private String txtPersona;
 
     public TareaBean() {
         this.objeto = new Tarea();
         Modulo mod = super.validarModulo(Modulo.ID_TAREAS);
-        if (mod == null || getConexion().getUsuario().getPersona()==null || (!getConexion().getUsuario().getPersona().getModProyectos())) {
+        if (mod == null || getConexion().getUsuario().getPersona()==null || (getConexion().getUsuario().getPersona().getModProyectos()==false)) {
             super.redireccionar("/intrasavia/home.faces"); 
         } else {
             super.setModulo(mod);
@@ -792,6 +793,28 @@ public class TareaBean extends Url {
             return true;
         } 
         return false;
+    }
+
+    public String getTxtPersona() {
+        return txtPersona;
+    }
+
+    public void setTxtPersona(String txtPersona) {
+        this.txtPersona = txtPersona;
+    }
+    
+    //Carga con sugerencia
+    public List<String> completarPersona(String nombre) {
+        List<String> results = new ArrayList<>();
+        if (nombre!=""){
+           getControlador().consultarAsignadosPorNombre(this);
+        }
+
+        for(int i = 0; i < 10; i++) {
+            results.add(nombre + i);
+        }
+         
+        return results;
     }
     
 }

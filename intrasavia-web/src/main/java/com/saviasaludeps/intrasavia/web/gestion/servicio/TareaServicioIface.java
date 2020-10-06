@@ -30,6 +30,8 @@ public interface TareaServicioIface {
      */
     List<Agrupador> consultarAgrupadoresPorProyecto(Integer proyectoId);  
 
-    void consultarAsignadosPorArea(TareaBean bean);  
+    void consultarAsignadosPorArea(TareaBean bean);
+    
+    void consultarAsignadosPorNombre(TareaBean bean);  
 
 }
