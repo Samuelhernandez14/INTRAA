@@ -178,7 +178,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
                 }
                 NotificacionesGP notificaciones = new NotificacionesGP();
                 notificaciones.procesarNotificacion(bean.getObjeto(), null, null,
-                        GpConfiguracion.TIPO_NOTIFICACION_PROYECTO_ASIGNACION, bean.getConexion().getPersona().getNombreCompleto());
+                        GpConfiguracion.TIPO_NOTIFICACION_PROYECTO_ASIGNACION, bean.getConexion().getPersona());
                 bean.addMensaje("Se creo un registro de manera exitosa");
             }
         } catch (Exception e) {
