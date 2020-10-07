@@ -352,6 +352,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
             for (Area area : listaAreas) {
                 hashAreas.put(area.getId(), area);
             }
+            List <Area> areas = getAreaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
             bean.setListaAreasFiltro(listaAreas);
             bean.setHashAreasFiltro(hashAreas);
             bean.setListaAreas(listaAreas);
