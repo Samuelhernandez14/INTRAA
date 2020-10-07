@@ -22,7 +22,12 @@ public class NotificacionesGP {
     }
 
     //Notificar de acuerdo a las configuraciones
-    public void procesarNotificacion(Proyecto proyecto, Tarea tarea, Actividad actividad, int tipoNotificacion, String nombreUsuarioRealiza) {
+    public void procesarNotificacion(Proyecto proyecto, Tarea tarea, Actividad actividad, int tipoNotificacion, Persona personaRealiza) {
+        if (personaRealiza != null) {
+            if (personaRealiza.getId() == tarea.getPersona().getId()) {
+                return;
+            }
+        }
         if (proyecto != null) {
             if (getConfiguracion(GpConfiguracion.TIPO_NOTIFICACION_REPORTE_DIARIO, proyecto.getPersona().getId()))
                 return;
@@ -38,28 +43,28 @@ public class NotificacionesGP {
                 case (GpConfiguracion.TIPO_NOTIFICACION_PROYECTO_ASIGNACION):
                     if (proyecto.getPersona() != null) {
                         if (getConfiguracion(tipoNotificacion, proyecto.getPersona().getId())) {
-                            notificarProyectoAsignacion(proyecto, nombreUsuarioRealiza);
+                            notificarProyectoAsignacion(proyecto, personaRealiza.getNombreCompleto());
                         }
                     }
                     break;
                 case (GpConfiguracion.TIPO_NOTIFICACION_PROYECTO_GESTION):
                     if (proyecto.getPersona() != null) {
                         if (getConfiguracion(tipoNotificacion, proyecto.getPersona().getId())) {
-                            notificarProyectoGestion(proyecto, nombreUsuarioRealiza);
+                            notificarProyectoGestion(proyecto, personaRealiza.getNombreCompleto());
                         }
                     }
                     break;
                 case (GpConfiguracion.TIPO_NOTIFICACION_TAREA_ASIGNACION):
                     if (tarea.getPersona() != null) {
                         if (getConfiguracion(tipoNotificacion, tarea.getPersona().getId())) {
-                            notificarTareaAsignacion(tarea, nombreUsuarioRealiza, tarea.getProyecto().getNombre());
+                            notificarTareaAsignacion(tarea, personaRealiza.getNombreCompleto(), tarea.getProyecto().getNombre());
                         }
                     }
                     break;
                 case (GpConfiguracion.TIPO_NOTIFICACION_TAREA_GESTION):
                     if (tarea.getPersona() != null) {
                         if (getConfiguracion(tipoNotificacion, tarea.getPersona().getId())) {
-                            notificarTareaGestion(tarea, nombreUsuarioRealiza, tarea.getProyecto().getNombre());
+                            notificarTareaGestion(tarea, personaRealiza.getNombreCompleto(), tarea.getProyecto().getNombre());
                         }
                     }
                     break;

@@ -428,13 +428,22 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
             String strQuery = "SELECT p FROM GpProyectos p "
                     + "WHERE p.empresasId.id = :empresa_id ";
             if (personaId != null) {
-                if (areaId == null) {
-                    strQuery += "AND p.personasId.id = :persona_id ";
-                } else {
+                if (areaId == null && areaCargoId==null) {
+                    strQuery += "AND (p.personasId.id = :persona_id ";
+                    strQuery += "OR p.personasIdCrea.id = :persona_id) ";
+                } else if (areaId!=null && areaCargoId==null) {
                     strQuery += "AND (p.areasId.id = :area_id ";
+                    strQuery += "OR p.personasIdCrea.id = :persona_id ";
+                    strQuery += "OR p.personasId.id = :persona_id) ";
+                } else if (areaId!=null && areaCargoId!=null) {
+                    strQuery += "AND (p.areasId.id = :area_cargo_id ";
+                    strQuery += "OR p.personasIdCrea.areasId.id = :area_id ";
+                    strQuery += "OR p.personasIdCrea.areasId.id = :area_cargo_id ";
+                    strQuery += "OR p.personasId.areasId.id = :area_cargo_id ";
                     strQuery += "OR p.personasId.id = :persona_id) ";
                 }
             }
+            
             if (estados != null) {
                 boolean primero = true;
                 for (int i = 0; i <= (estados.length - 1); i++) {
@@ -452,8 +461,13 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
             query.setParameter("empresa_id", empresaId);
             if (personaId != null) {
                 query.setParameter("persona_id", personaId);
-                if (areaId != null) {
+                if (areaId == null && areaCargoId==null) {
                     query.setParameter("area_id", areaId);
+                } else if (areaId!=null && areaCargoId==null) {
+                    query.setParameter("area_id", areaId);
+                } else if (areaId!=null && areaCargoId!=null) {
+                    query.setParameter("area_id", areaId);
+                    query.setParameter("area_cargo_id", areaCargoId);
                 }
             }
             List<GpProyectos> list = query.getResultList();
