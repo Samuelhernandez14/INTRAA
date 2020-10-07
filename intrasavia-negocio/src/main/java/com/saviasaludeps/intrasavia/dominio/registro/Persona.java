@@ -22,6 +22,12 @@ public class Persona extends Auditoria implements Serializable{
     public static final int TIPO_PROVEEDOR = 2;
     public static final int TIPO_CLIENTE = 3;
     public static final int TIPO_OTROS = 4;
+    
+    public static final int MODULO_PROYECTOS = 1;
+    public static final int MODULO_SOLICITUDES_DESARROLLO = 2;
+    public static final int MODULO_CONTRATOS = 3;
+    public static final int MODULO_SISTEMAS = 4;
+    public static final int MODULO_EVALUACION_DESEMPENO = 5;
 
     private Integer id;
     private Empresa empresa;
