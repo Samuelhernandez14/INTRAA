@@ -662,6 +662,13 @@
                                 </p:column>
                             </p:row>
                         </p:panelGrid>
+                        <p:panelGrid id="panelCantidadRespuesta" style="width:100%;margin:10px" rendered="#{cmFacturaGlosaBean.objeto.maximoProcesosRegistrados}">
+                            <p:row>
+                                <p:column style="color: #149bdf;">
+                                    Observación : La factura ya tiene registrados más de 2 procesos.
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
                         <p:panel id="pDetalles" header="Servicios" style="margin-bottom:10px; font-size:11px;">   
                             <p:remoteCommand id="rcom" name="loadFilterTablaDetalles" process="@this" update="frmGestionarGlosas:tablaDetalles"  actionListener="#{cmFacturaGlosaBean.actualizarSumaValorePorFiltro}"/>                                
                             <p:dataTable var="obj" value="#{cmFacturaGlosaBean.registrosDetalles}" 
