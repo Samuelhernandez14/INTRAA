@@ -274,9 +274,20 @@ public class ProyectoBean extends Url {
 //        }
         if (getObjeto().getArea() != null) {
             getObjeto().setArea(getHashAreas().get(getObjeto().getArea().getId()));
+            if (getObjeto().getArea()==null) {
+                addError("Este proyecto pertenece a un área diferente a la tuya o no pertenece al área que tienes a cargo");       
+            }
             cargarPersonas();
             if (getObjeto().getPersona() != null) {
-                getObjeto().setPersona(getHashPersonas().get(getObjeto().getPersona().getId()));
+                if (getObjeto().getPersona()==null) {
+                    addError("Este proyecto pertenece a un área diferente a la tuya o no pertenece al área que tienes a cargo");       
+                }
+                try {
+                    getObjeto().setPersona(getHashPersonas().get(getObjeto().getPersona().getId()));
+                }
+                catch (Exception ex) {
+                    addError("La persona asignada para este proyecto ya no se encuentra activa, para modificar el registro debera reasignar el proyecto");       
+                }
             }
         }
         RequestContext.getCurrentInstance().reset("frmEditar");
