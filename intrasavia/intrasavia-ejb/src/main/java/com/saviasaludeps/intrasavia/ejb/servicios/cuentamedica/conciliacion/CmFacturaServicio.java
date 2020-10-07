@@ -360,6 +360,9 @@ public class CmFacturaServicio extends GenericoServicio implements CmFacturaLoca
          ent.setUsuarioModifica(neg.getUsuarioModifica());
          ent.setTerminalModifica(neg.getTerminalModifica());
          ent.setFechaHoraModifica(neg.getFechaHoraModifica());
+         int cantidaProcesosEjecutdos = neg.getCmGlosaRespuestasList() != null ?
+                                        neg.getCmGlosaRespuestasList().size() : 0;
+         ent.setCantidadProcesosEjecutados(cantidaProcesosEjecutdos);
          return ent;
      }
      
