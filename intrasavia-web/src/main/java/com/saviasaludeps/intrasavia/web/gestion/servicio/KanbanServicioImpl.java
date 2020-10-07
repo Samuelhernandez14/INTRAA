@@ -310,7 +310,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             }
             NotificacionesGP notificaciones = new NotificacionesGP();
             notificaciones.procesarNotificacion(null, bean.getObjeto(), null,
-                    GpConfiguracion.TIPO_NOTIFICACION_TAREA_ASIGNACION, bean.getConexion().getPersona().getNombreCompleto());
+                    GpConfiguracion.TIPO_NOTIFICACION_TAREA_ASIGNACION, bean.getConexion().getPersona());
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -359,7 +359,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             bean.addMensaje("Se actualizó el estado de la tarea");
             NotificacionesGP notificaciones = new NotificacionesGP();
             notificaciones.procesarNotificacion(null, bean.getObjeto(), null,
-                    GpConfiguracion.TIPO_NOTIFICACION_TAREA_GESTION, bean.getConexion().getPersona().getNombreCompleto());
+                    GpConfiguracion.TIPO_NOTIFICACION_TAREA_GESTION, bean.getConexion().getPersona());
             this.listar(bean);
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -521,7 +521,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             listar(bean);
             NotificacionesGP notificaciones = new NotificacionesGP();
             notificaciones.procesarNotificacion(null, bean.getObjeto(), null,
-                    GpConfiguracion.TIPO_NOTIFICACION_TAREA_GESTION, bean.getConexion().getPersona().getNombreCompleto());
+                    GpConfiguracion.TIPO_NOTIFICACION_TAREA_GESTION, bean.getConexion().getPersona());
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }

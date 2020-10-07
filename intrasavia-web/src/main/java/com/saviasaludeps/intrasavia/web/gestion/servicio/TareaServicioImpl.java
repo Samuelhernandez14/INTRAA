@@ -348,7 +348,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             }*/
             NotificacionesGP notificaciones = new NotificacionesGP();
             notificaciones.procesarNotificacion(null, bean.getObjeto(), null,
-                    GpConfiguracion.TIPO_NOTIFICACION_TAREA_ASIGNACION, bean.getConexion().getPersona().getNombreCompleto());
+                    GpConfiguracion.TIPO_NOTIFICACION_TAREA_ASIGNACION, bean.getConexion().getPersona());
             if (bean.getPersonasSeleccionadas().length == 1) {
                 bean.addMensaje("Se creo la tarea satisfactoriamente");
             } else {
@@ -467,7 +467,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             getActividadRemoto().insertar(actividad);
             NotificacionesGP notificaciones = new NotificacionesGP();
             notificaciones.procesarNotificacion(null, bean.getObjeto(), null,
-                    GpConfiguracion.TIPO_NOTIFICACION_TAREA_ASIGNACION, bean.getConexion().getPersona().getNombreCompleto());
+                    GpConfiguracion.TIPO_NOTIFICACION_TAREA_ASIGNACION, bean.getConexion().getPersona());
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -627,13 +627,13 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             }
             NotificacionesGP notificaciones = new NotificacionesGP();
             notificaciones.procesarNotificacion(null, bean.getObjeto(), null,
-                    GpConfiguracion.TIPO_NOTIFICACION_TAREA_GESTION, bean.getConexion().getPersona().getNombreCompleto());
+                    GpConfiguracion.TIPO_NOTIFICACION_TAREA_GESTION, bean.getConexion().getPersona());
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
     }
-
-    private void borrar(TareaBean bean) {
+ 
+   private void borrar(TareaBean bean) {
         try {
             bean.setObjeto(getTareaRemoto().eliminar(bean.getObjeto().getId()));
             getProyectoRemoto().actualizarAvance(bean.getObjeto().getProyecto().getId());
