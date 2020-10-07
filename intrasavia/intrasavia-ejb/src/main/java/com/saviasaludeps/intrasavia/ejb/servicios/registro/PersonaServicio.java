@@ -307,6 +307,7 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
         return listResult;
     }
 
+    @Override
     public List<Persona> consultarTodas(int empresaId, Integer modulo) throws Exception {
         List<Persona> listResult = new ArrayList();
         try {
