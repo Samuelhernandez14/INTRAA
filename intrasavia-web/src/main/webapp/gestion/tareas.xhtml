@@ -61,7 +61,7 @@
 
                     <p:column headerText="Nombre" class="mw100" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}" >
                         <f:facet name="filter">
-                            <p:inputText label="Nombre" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                            <p:inputText label="Nombre" maxlength="64" style="width: 84%;" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
                         <h:outputText value="#{obj.nombre}" title="#{obj.descripcion}"/>
                     </p:column>
@@ -82,7 +82,6 @@
                         </f:facet>
                         <h:outputText value="#{obj.persona.nombreCompleto}" title="#{obj.persona.documento}"/>
                     </p:column>
-
                     <p:column headerText="Recurrencia" filterBy="#{obj.recurrencia}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;">
@@ -150,6 +149,8 @@
                     </p:column>
 
                 </p:dataTable>
+
+                <p:remoteCommand name="remoteLimpiar" action="#{tareaBean.limpiar}"  />
                 <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
                     <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
                     <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
@@ -383,7 +384,7 @@
                                     </h:outputText>
                                 </p:column>
                             </p:dataTable>
-                         </p:panel>
+                        </p:panel>
 
                         <p:panelGrid  style="width:100%;margin:10px 0px">
                             <f:facet name="footer">
@@ -413,17 +414,17 @@
                                     </p:column>
                                     <p:column>
                                         <p:selectOneMenu id="proyecto" value="#{tareaBean.objeto.proyecto}"
-                                                             converter="proyectoConverterTarea"
-                                                             effect="fade" var="p" style="width:95%" filter="true" filterMatchMode="startsWith">
-                                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                                <f:selectItems value="#{tareaBean.listaProyectos}" var="proyecto" itemLabel="#{proyecto.nombre}" itemValue="#{proyecto}" />
-                                                <p:column>
-                                                    <f:facet name="header">
-                                                        <h:outputText value="Nombre del proyecto"/>
-                                                    </f:facet>
-                                                    <h:outputText value="#{p.nombre}" />
-                                                </p:column>
-                                                <p:ajax listener="#{tareaBean.cargarAgrupaciones}" update="proyectoAvance,proyectoAreaNombre,proyectoPersonaNombre,proyectoDescripcion,proyectoFechaInicio,proyectoFechaFin,agrupadorCreacion" />
+                                                         converter="proyectoConverterTarea"
+                                                         effect="fade" var="p" style="width:95%" filter="true" filterMatchMode="startsWith">
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItems value="#{tareaBean.listaProyectos}" var="proyecto" itemLabel="#{proyecto.nombre}" itemValue="#{proyecto}" />
+                                            <p:column>
+                                                <f:facet name="header">
+                                                    <h:outputText value="Nombre del proyecto"/>
+                                                </f:facet>
+                                                <h:outputText value="#{p.nombre}" />
+                                            </p:column>
+                                            <p:ajax listener="#{tareaBean.cargarAgrupaciones}" update="proyectoAvance,proyectoAreaNombre,proyectoPersonaNombre,proyectoDescripcion,proyectoFechaInicio,proyectoFechaFin,agrupadorCreacion" />
                                         </p:selectOneMenu>
                                     </p:column>                                    
                                     <p:column styleClass="ui-widget-header">
@@ -569,17 +570,17 @@
                                         <p:outputLabel rendered="#{tareaBean.tareaSwitch}" id="lblFechaFin" value="Fecha Fin" />
                                         <h:panelGrid id="contenedorLabelFechaFin" >
                                             <p:outputLabel rendered="#{tareaBean.getRecurrencia() and !tareaBean.tareaSwitch}" 
-                                                       id ="lblFechaHasta" value="Fecha Hasta" />
+                                                           id ="lblFechaHasta" value="Fecha Hasta" />
                                         </h:panelGrid>
                                     </p:column>
                                     <p:column style="width:120px;" colspan="1">
                                         <h:panelGrid id="contenedorFechaFin" >
-                                        <p:calendar locale="es"
-                                                    id="fechaFin" class="txtCalendar" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd" 
-                                                    value="#{tareaBean.objeto.fechaFin}" size="7" maxlength="10" rendered="#{tareaBean.getRecurrencia()}" >
-                                            <f:validator validatorId="validarIntervaloFechas" />
-                                            <f:attribute name="fechaDesde" value="#{fechaDesdeCrear}" />
-                                        </p:calendar>
+                                            <p:calendar locale="es"
+                                                        id="fechaFin" class="txtCalendar" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd" 
+                                                        value="#{tareaBean.objeto.fechaFin}" size="7" maxlength="10" rendered="#{tareaBean.getRecurrencia()}" >
+                                                <f:validator validatorId="validarIntervaloFechas" />
+                                                <f:attribute name="fechaDesde" value="#{fechaDesdeCrear}" />
+                                            </p:calendar>
                                         </h:panelGrid>
                                     </p:column>
                                 </p:row>
@@ -1481,7 +1482,7 @@
                             <p:outputLabel value="#{tareaBean.objeto.persona.nombreCompleto}" class="lblDatos" />
                             <p:outputLabel value="Área:" style="font-weight:bold;" class="lblDatos fwb" />
                             <p:outputLabel value="#{tareaBean.objeto.persona.area.nombre}" class="lblDatos" />
-                         </p:panel>
+                        </p:panel>
                         <p:panelGrid id="panelTarea" style="width:100%;margin:10px 0px;">
                             <p:row>
                                 <p:column styleClass="ui-widget-header">
@@ -1526,9 +1527,9 @@
                         </p:panelGrid>
                         <p:panel>
                             <p:outputLabel style="font-weight:bold;display:inline-block;text-align:center;font-size:14px;" value="Motivo de reasignación" for="descripcion"/>
-                             <p:inputTextarea id="descripcion" label="Motivo de reasignación" 
-                                                         value="#{tareaBean.motivoReasignacion}" 
-                                                         style="min-width:98%;" maxlength="512" required="true"/>
+                            <p:inputTextarea id="descripcion" label="Motivo de reasignación" 
+                                             value="#{tareaBean.motivoReasignacion}" 
+                                             style="min-width:98%;" maxlength="512" required="true"/>
                         </p:panel>
 
                     </p:scrollPanel>
@@ -1549,5 +1550,6 @@
             </p:dialog>
 
         </center>
+
     </ui:define>
 </ui:composition>

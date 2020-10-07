@@ -300,28 +300,30 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
             List<Persona> listaPersonas;
             listaPersonas = new ArrayList();
             if (bean.isAccionAdicional1()) {
-                listaPersonas.addAll(getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId()));
+                listaPersonas.addAll(getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId(), Persona.MODULO_PROYECTOS));
             } else {
                 if (objAreaCargo != null) {
                     listaPersonas.addAll(
-                            getPersonaRemoto().consultarLista(
-                                    bean.getConexion().getEmpresa().getId(),
-                                    objArea.getId(),
-                                    objAreaCargo.getId(),
-                                    objPersona.getId(),
-                                    null,
-                                    null
-                            )
+                        getPersonaRemoto().consultarLista(
+                        bean.getConexion().getEmpresa().getId(),
+                        objArea.getId(),
+                        objAreaCargo.getId(),
+                        objPersona.getId(),
+                        null,
+                        null,
+                        Persona.MODULO_PROYECTOS
+                        )
                     );
                 } else {
                     listaPersonas.addAll(
                             getPersonaRemoto().consultarLista(
-                                    bean.getConexion().getEmpresa().getId(),
-                                    objArea.getId(),
-                                    null,
-                                    objPersona.getId(),
-                                    null,
-                                    null
+                            bean.getConexion().getEmpresa().getId(),
+                            objArea.getId(),
+                            null,
+                            objPersona.getId(),
+                            null,
+                            null,
+                            Persona.MODULO_PROYECTOS
                             )
                     );
                 }
@@ -380,13 +382,30 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
     public List<Persona> consultarPersonasPorNombre(int empresaId, Integer areaId, String nombre) {
         List<Persona> listaPersonas;
         try {
-            listaPersonas = getPersonaRemoto().consultarLista(empresaId, areaId, null, null, null, nombre);
+            listaPersonas = getPersonaRemoto().consultarLista(empresaId, areaId, null, null, null, nombre, Persona.MODULO_PROYECTOS);
         } catch (Exception ex) {
             listaPersonas = new ArrayList();
         }
         return listaPersonas;
     }
 
+    @Override
+    public void consultarPersonasPorArea(ProyectoBean bean, Integer modulo) {
+        List<Persona> listaPersonas = new ArrayList();
+        HashMap<Integer, Persona> hashPersonas = new HashMap();
+        try {
+            Integer[] areas = {bean.getObjeto().getArea().getId()};
+            listaPersonas = getPersonaRemoto().
+                    consultarTodasPorArea(areas, modulo);
+            for (Persona persona : listaPersonas) {
+                hashPersonas.put(persona.getId(), persona);
+            }
+            bean.setHashPersonas(hashPersonas);
+            bean.setListaPersonas(listaPersonas);
+        } catch (Exception ex) {
+        }
+    }
+    
     @Override
     public void consultarPersonasPorArea(ProyectoBean bean) {
         List<Persona> listaPersonas = new ArrayList();

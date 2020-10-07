@@ -657,17 +657,12 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                     break;
             }
         } catch (Exception ex) {
-
         }
     }
 
     @Override
     public void cargaInial(TareaBean bean) {
         try {
-            if (bean.getConexion().getUsuario().getPersona() == null) {
-                bean.addError("Su usuario no cuenta con una persona asignada");
-                return;
-            }
             bean.setListaPersonas(new ArrayList<Persona>());
             Persona objPersona = bean.getConexion().getUsuario().getPersona();
             Area objArea = bean.getConexion().getArea();
@@ -750,7 +745,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             List<Persona> listaPersonas;
             listaPersonas = new ArrayList();
             if (bean.isAccionAdicional1()) {
-                listaPersonas.addAll(getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId()));
+                listaPersonas.addAll(getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId(),Persona.MODULO_PROYECTOS));
             } else {
                 if (objAreaCargo != null) {
                     listaPersonas.addAll(
@@ -760,7 +755,8 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                                     objAreaCargo.getId(),
                                     objPersona.getId(),
                                     null,
-                                    null
+                                    null,
+                                    Persona.MODULO_PROYECTOS
                             )
                     );
                 } else {
@@ -771,7 +767,8 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                                     null,
                                     objPersona.getId(),
                                     null,
-                                    null
+                                    null,
+                                    Persona.MODULO_PROYECTOS
                             )
                     );
                 }
@@ -906,6 +903,36 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             }
             bean.setHashPersonas(hashPersonas);
             bean.setListaPersonas(listaPersonas);
+        } catch (Exception ex) {
+        }
+    }
+    
+        @Override
+    public void consultarAsignadosPorArea(TareaBean bean, Integer modulo) {
+        List<Persona> listaPersonas = new ArrayList();
+        HashMap<Integer, Persona> hashPersonas = new HashMap();
+        try {
+            listaPersonas = getPersonaRemoto().
+                    consultarTodasPorArea(bean.getAreasSeleccionadas(), modulo);
+            for (Persona persona : listaPersonas) {
+                hashPersonas.put(persona.getId(), persona);
+            }
+            bean.setHashPersonas(hashPersonas);
+            bean.setListaPersonas(listaPersonas);
+        } catch (Exception ex) {
+        }
+    }
+    
+    @Override
+    public void consultarAsignadosPorNombre(TareaBean bean) {
+        List<Persona> listaPersonas = new ArrayList();
+        HashMap<Integer, Persona> hashPersonas = new HashMap();
+        try {
+            listaPersonas = getPersonaRemoto().consultarTodasPorNombre(bean.getConexion().getEmpresa().getId(), bean.getTxtPersona());
+            for (Persona persona : listaPersonas) {
+                hashPersonas.put(persona.getId(), persona);
+            }
+            bean.setListaPersonasFiltro(listaPersonas);
         } catch (Exception ex) {
         }
     }

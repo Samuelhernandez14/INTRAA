@@ -56,7 +56,7 @@ public class ProyectoBean extends Url {
     public ProyectoBean() {
         this.objeto = new Proyecto();
         Modulo mod = super.validarModulo(Modulo.ID_PROYECTOS);
-        if (mod == null) {
+        if (mod == null || getConexion().getUsuario().getPersona() == null || (getConexion().getUsuario().getPersona().getModProyectos() == false)) {
             super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(mod);
@@ -398,7 +398,7 @@ public class ProyectoBean extends Url {
     public void cargarPersonas() {
         try {
             if (getObjeto().getArea()!=null) {
-                getProyectoServicio().consultarPersonasPorArea(this);
+                getProyectoServicio().consultarPersonasPorArea(this, Persona.MODULO_PROYECTOS);
             } else {
                 setListaPersonas(new ArrayList<Persona>());
             }
