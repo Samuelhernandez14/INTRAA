@@ -262,7 +262,7 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
                                 Ubicacion ubicacion = getUbicacionRemoto().consultarMunicipiosPorPrefijo(departamentoPrefijo, municipioPrefijo);
                                 //construccion e insercion de objeto aseg portabilidad
                                 if (ubicacion != null) {
-                                    if (afiliado.getAfiliacionUbicacion() == ubicacion) {
+                                    if (afiliado.getAfiliacionUbicacion().getId() == ubicacion.getId()) {
                                         RespuestaPortabilidad respuesta = new RespuestaPortabilidad();
                                         respuesta.setRc("2");
                                         respuesta.setMsg("Municipio de portabilidad no puede ser el mismo al municipio de afiliacion.");
