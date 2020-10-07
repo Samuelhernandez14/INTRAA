@@ -21,7 +21,7 @@ import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.web.gestion.bean.ProyectoBean;
 import com.saviasaludeps.intrasavia.web.utilidades.NotificacionesGP;
 import java.util.ArrayList;
-import java.util.HashMap;   
+import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 
@@ -102,7 +102,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
         try {
             Persona objPersona = bean.getConexion().getUsuario().getPersona();
             Area objAreaCargo = bean.getConexion().getAreaCargo();
-            if (objPersona ==null) {
+            if (objPersona == null) {
                 bean.addError("No esta definida la persona para el usuario actual");
             }
             if (!bean.isAccionAdicional1()) {
@@ -177,7 +177,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
                     }
                 }
                 NotificacionesGP notificaciones = new NotificacionesGP();
-                notificaciones.procesarNotificacion(bean.getObjeto(), null, null, 
+                notificaciones.procesarNotificacion(bean.getObjeto(), null, null,
                         GpConfiguracion.TIPO_NOTIFICACION_PROYECTO_ASIGNACION, bean.getConexion().getPersona().getNombreCompleto());
                 bean.addMensaje("Se creo un registro de manera exitosa");
             }
@@ -194,14 +194,14 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
                     throw new Exception("No puede finalizar este proyecto debido a que aun tiene " + tareasPendientes + " tareas pendientes");
                 }
                 bean.getObjeto().setAvance(100);
-            } 
+            }
             /* Se remueve debido a que es necesario modificar su estado para poder asignarle nuevamente tareas
             else {
                 if (bean.getObjeto().getAvance() == 100) {
                     throw new Exception("No puede reactivar un proyecto con un avance del 100%");
                 }
             }
-            */
+             */
             bean.auditoriaModificar(bean.getObjeto());
             getProyectoRemoto().actualizar(bean.getObjeto());
             bean.addMensaje("Se actualizó un registro de manera exitosa");
@@ -302,26 +302,26 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
             if (bean.isAccionAdicional1()) {
                 listaPersonas.addAll(getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId()));
             } else {
-                if (objAreaCargo!=null) {
+                if (objAreaCargo != null) {
                     listaPersonas.addAll(
-                        getPersonaRemoto().consultarLista(
-                        bean.getConexion().getEmpresa().getId(),
-                        objArea.getId(),
-                        objAreaCargo.getId(),
-                        objPersona.getId(),
-                        null,
-                        null
-                        )
+                            getPersonaRemoto().consultarLista(
+                                    bean.getConexion().getEmpresa().getId(),
+                                    objArea.getId(),
+                                    objAreaCargo.getId(),
+                                    objPersona.getId(),
+                                    null,
+                                    null
+                            )
                     );
                 } else {
                     listaPersonas.addAll(
                             getPersonaRemoto().consultarLista(
-                            bean.getConexion().getEmpresa().getId(),
-                            objArea.getId(),
-                            null,
-                            objPersona.getId(),
-                            null,
-                            null
+                                    bean.getConexion().getEmpresa().getId(),
+                                    objArea.getId(),
+                                    null,
+                                    objPersona.getId(),
+                                    null,
+                                    null
                             )
                     );
                 }
@@ -386,7 +386,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
         }
         return listaPersonas;
     }
-    
+
     @Override
     public void consultarPersonasPorArea(ProyectoBean bean) {
         List<Persona> listaPersonas = new ArrayList();
