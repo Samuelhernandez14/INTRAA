@@ -8,6 +8,8 @@
                 xmlns:p="http://primefaces.org/ui">
 
     <ui:define name="bodyJR">
+        <h:outputStylesheet name="css/gp-reportes.css"/>
+        <h:outputScript name="js/calendar-localization.js"/>
         <style type="text/css">
             .responsivefix {overflow-y: scroll;max-height:100vh;max-width: 95%!important;margin-left: -2.5%!important;left: 5%!important;}
             @media only screen and (max-width: 960px) { 
@@ -27,12 +29,54 @@
             <h:form id="frmImpresionAutorizacion">
                 <p:toolbar>
                     <f:facet name="left" >
-                        <span title="#{gpReporteBean.modulo.descripcion}">#{gpReporteBean.modulo.nombre}</span>
-                    </f:facet>
-                    <f:facet name="right">
-                        <p:commandButton rendered="#{tareaBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{tareaBean.refrescar()}" icon="ui-icon-refresh"/>
-                        <p:commandButton rendered="#{tareaBean.accionCrear}" title="Crear" actionListener="#{tareaBean.crear(0)}" icon="ui-icon-document"/>
-                        <p:commandButton rendered="#{tareaBean.accionCrear}" title="Crear Plantilla" actionListener="#{tareaBean.crear(1)}" icon="ui-icon-folder-open"/>
+                    <div id="titulo_modulo">
+                        <span style="text-align:center" title="#{gpReporteBean.modulo.descripcion}">#{gpReporteBean.modulo.nombre}</span>
+                    </div>
+                        <div id="filtros_gp_reportes">
+                            <p:outputLabel value="Proyecto" style="float:left;padding-top:5px;"></p:outputLabel>
+                            <p:selectOneMenu value="#{gpReporteBean.proyectoFiltro}"
+                                             converter="proyectoConverterReporte"
+                                             effect="fade" var="p" style="float:left;padding-top:5px;margin-left: 6px;margin-right: 10px;" filter="true" filterMatchMode="startsWith">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{gpReporteBean.listaProyectos}" var="proyecto" itemLabel="#{proyecto.nombre}" itemValue="#{proyecto}" />
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="Nombre del proyecto"/>
+                                    </f:facet>
+                                    <h:outputText value="#{p.nombre}" />
+                                </p:column>
+                                <p:ajax listener="#{gpReporteBean.cargarAgrupacionesFiltro}" update="agrupadorFiltro" />
+                            </p:selectOneMenu>
+                            <p:outputLabel value="Carpeta"  style="float:left;padding-top:5px;"></p:outputLabel>
+                            <p:selectOneMenu id="agrupadorFiltro" label="Carpeta" value="#{gpReporteBean.agrupadorFiltro}" converter="agrupadorConverterReporte" effect="fold" editable="fase" style="width: 15%;float: left;margin-left: 12px;margin-right: 12px;">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" />
+                                <f:selectItems value="#{gpReporteBean.listaAgrupadores}" var="agrupador" itemValue="#{agrupador}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
+                            </p:selectOneMenu>
+                            <p:outputLabel value="Asignado" style="float:left;padding-top:5px;"></p:outputLabel>
+                            <p:selectOneMenu id="personasFiltro" value="#{gpReporteBean.personaFiltro}" converter="personaConverterReporte"
+                                             effect="fade" var="per" style="float:left;padding-top:5px;margin-left: 6px;margin-right: 10px;" filter="true" filterMatchMode="startsWith">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{gpReporteBean.listaPersonasFiltro}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona}" />
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="Asignado"/>
+                                    </f:facet>
+                                    <h:outputText value="#{per.nombreCompleto}" />
+                                </p:column>
+                            </p:selectOneMenu>
+                            <p:outputLabel value="Sede" style="float:left;padding-top:5px;"></p:outputLabel>
+                           <p:selectOneMenu id="sedesFiltro" value="#{gpReporteBean.sedeFiltro}" converter="gpReporteConverterSede"
+                                             effect="fade" var="s" style="float:left;padding-top:5px;margin-left: 6px;margin-right: 10px;" filter="true" filterMatchMode="startsWith">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{gpReporteBean.listaSedes}" var="sede" itemLabel="#{sede.nombre}" itemValue="#{sede}" />
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="Asignado"/>
+                                    </f:facet>
+                                    <h:outputText value="#{s.nombre}" />
+                                </p:column>
+                            </p:selectOneMenu>
+                        </div>
                     </f:facet>
                 </p:toolbar>
                 <div class="p-grid" style="padding:2px;">

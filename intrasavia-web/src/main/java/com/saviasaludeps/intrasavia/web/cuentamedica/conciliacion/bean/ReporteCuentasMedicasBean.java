@@ -28,6 +28,7 @@ public final class ReporteCuentasMedicasBean extends Url {
     private ReporteCuentasMedicasServicioIface reporteCuentasMedicasServicio;
     private Reporte objeto;
     public static final int PERIODO_MAXIMO_BUSQUEDA_RADICACION = 6;
+    public static final int PERIODO_MAXIMO_BUSQUEDA_CUENTAS_MEDICAS = 12;
 
     public Reporte getObjeto() {
         return objeto;
@@ -120,21 +121,19 @@ public final class ReporteCuentasMedicasBean extends Url {
     public boolean validar(){
         boolean esValida = true;
         
-      if( this.getObjeto().getFechaFinRadicacion() != null && this.getObjeto().getFechaInicioRadicacion() != null ){
-          if (this.getObjeto().getFechaInicioRadicacion().after(this.getObjeto().getFechaFinRadicacion())) {
-               this.addError("La fecha inicial de radicación debe ser menor que fecha final de radicación");
-               esValida = false;
-          } else {
-              esValida = validarAnios();
-              if (esValida) {
-                  this.getParamConsulta().setParametroConsulta1(this.getObjeto().getFechaInicioRadicacion());
-                  this.getParamConsulta().setParametroConsulta2(this.getObjeto().getFechaFinRadicacion());
-              }
-          }
-      }else{
-         esValida = false;
-         this.addError("Por favor ingrese las fechas de radicación.");
-      } 
+        if (this.getObjeto().getFechaFinRadicacion() != null && this.getObjeto().getFechaInicioRadicacion() != null) {
+            if (validarExisenciaNitIps() && validarFechaInicioMenor() && validarAnios()) {
+                if (esValida) {
+                    this.getParamConsulta().setParametroConsulta1(this.getObjeto().getFechaInicioRadicacion());
+                    this.getParamConsulta().setParametroConsulta2(this.getObjeto().getFechaFinRadicacion());
+                }
+            } else {
+                esValida = false;
+            }
+        } else {
+            esValida = false;
+            this.addError("Por favor ingrese las fechas de radicación.");
+        }
       
       if( this.getObjeto().getNit() != null && !this.getObjeto().getNit().equals("")){
           if(this.getObjeto().getNit().trim().length()>4){
@@ -157,6 +156,24 @@ public final class ReporteCuentasMedicasBean extends Url {
       return esValida;
     }
     
+   public boolean validarFechaInicioMenor(){
+     boolean isValido = true;
+     if (this.getObjeto().getFechaInicioRadicacion().after(this.getObjeto().getFechaFinRadicacion())) {
+               this.addError("La fecha inicial de radicación debe ser menor que fecha final de radicación");
+               isValido = false;
+     }
+     return isValido;
+   }
+   
+    public boolean validarExisenciaNitIps() {
+        boolean isValido = true;
+        if (this.getObjeto().getNit().equals("") && this.getObjeto().getIps().equals("")) {
+            this.addError(" Para realizar la búsqueda debe incluir el Nit o Ips. ");
+            isValido = false;
+        }
+        return isValido;
+    }
+    
     public boolean validarAnios() {
         boolean isValido = true;
         Calendar fechaInicioCalendar = new GregorianCalendar();
@@ -167,10 +184,11 @@ public final class ReporteCuentasMedicasBean extends Url {
         int diferenciaAnios = fechaFinCalendar.get(Calendar.YEAR) - fechaInicioCalendar.get(Calendar.YEAR);
         int diferenciaMeses = diferenciaAnios * 12
                 + fechaFinCalendar.get(Calendar.MONTH) - fechaInicioCalendar.get(Calendar.MONTH);
+               
         
-        if (PERIODO_MAXIMO_BUSQUEDA_RADICACION < diferenciaMeses) {
+        if (isValido && PERIODO_MAXIMO_BUSQUEDA_CUENTAS_MEDICAS < diferenciaMeses) {
             isValido = false;
-            this.addError(" El período de búsqueda no debe superar los " + PERIODO_MAXIMO_BUSQUEDA_RADICACION + " meses. ");
+            this.addError(" El período de búsqueda no debe superar los " + PERIODO_MAXIMO_BUSQUEDA_CUENTAS_MEDICAS + " meses. ");
         }
         
         return isValido;

@@ -32,7 +32,7 @@ import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import org.primefaces.model.UploadedFile;
 import java.util.Calendar;
-import java.util.regex.Pattern;
+import org.primefaces.event.SelectEvent;
 import org.primefaces.event.UnselectEvent;
 
 /**
@@ -43,7 +43,7 @@ import org.primefaces.event.UnselectEvent;
 @ViewScoped
 public class TareaBean extends Url {
 
-    private TareaServicioIface vendedorServicio;
+    private TareaServicioIface controlador;
     private Tarea objeto;
     private List<Tarea> registros;
     private LazyDataModel<Tarea> lazyTarea;
@@ -70,12 +70,14 @@ public class TareaBean extends Url {
     private Integer[] personasSeleccionadas;
     private Boolean tareaSwitch;
     private String motivoReasignacion;
+    private String txtPersona;
+    private String focusInput;
 
     public TareaBean() {
         this.objeto = new Tarea();
         Modulo mod = super.validarModulo(Modulo.ID_TAREAS);
-        if (mod == null || getConexion().getUsuario().getPersona()==null) {
-            super.redireccionar("/intrasavia/home.faces"); 
+        if (mod == null || getConexion().getUsuario().getPersona() == null || (getConexion().getUsuario().getPersona().getModProyectos() == false)) {
+            super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(mod);
             super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
@@ -129,7 +131,7 @@ public class TareaBean extends Url {
         cal.set(Calendar.MINUTE, 0);
         cal.set(Calendar.SECOND, 0);
         cal.set(Calendar.MILLISECOND, 0);
-        this.fechaActual= cal.getTime();
+        this.fechaActual = cal.getTime();
         listar();
     }
 
@@ -185,14 +187,14 @@ public class TareaBean extends Url {
         if (getObjeto().getProyecto() != null) {
             getObjeto().setProyecto(getHashProyectos().get(getObjeto().getProyecto().getId()));
         }
-        if (!super.isError()) { 
+        if (!super.isError()) {
             RequestContext.getCurrentInstance().reset("frmEditar");
             RequestContext.getCurrentInstance().update("frmEditar");
             RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
         }
         procesoFinal();
     }
-    
+
     public void editarPlantilla(int id) {
         getObjeto().setId(id);
         super.setAccion(ACCION_EDITAR);
@@ -281,6 +283,7 @@ public class TareaBean extends Url {
         }
         generarMensajes();
     }
+
     /*----------------------
     --------FILTROS--------
     ------------------------*/
@@ -288,18 +291,16 @@ public class TareaBean extends Url {
         try {
             Proyecto proyecto = (Proyecto) getParamConsulta().getFiltros().get("proyecto.id");
             listaAgrupadoresFiltro = getTareaServicio().consultarAgrupadoresPorProyecto((proyecto == null) ? null : proyecto.getId());
-        } catch (Exception ex)
-        {
+        } catch (Exception ex) {
             addError("Error cargando las carpetas: " + ex.toString());
         }
     }
-    
+
     public void cargarPersonasFiltro() {
         try {
             Area area = (Area) getParamConsulta().getFiltros().get("persona.area.id");
             //listaPersonasFiltro = getTareaServicio().consultarAsignadosPorAreaFiltro((area == null) ? null : area.getId());
-        } catch (Exception ex)
-        {
+        } catch (Exception ex) {
             addError("Error cargando los asignados: " + ex.toString());
         }
     }
@@ -314,60 +315,59 @@ public class TareaBean extends Url {
 
     public void cargarPersonas() {
         try {
-            if (areasSeleccionadas.length>0) {
-                getTareaServicio().consultarAsignadosPorArea(this);
+            if (areasSeleccionadas.length > 0) {
+                getTareaServicio().consultarAsignadosPorArea(this, Persona.MODULO_PROYECTOS);
             }
-            if (areasSeleccionadas!=null) {
-                if (areasSeleccionadas.length==0){
-                    this.listaPersonas=null;
+            if (areasSeleccionadas != null) {
+                if (areasSeleccionadas.length == 0) {
+                    this.listaPersonas = null;
                 }
             }
-        } catch (Exception ex)
-        {
+        } catch (Exception ex) {
             addError("Error cargando los asignados: " + ex.toString());
         }
     }
-    
+
     public void cargarPersonasFiltro(int id) {
         try {
-            Integer[] areaId={id};
-            areasSeleccionadas=areaId;
+            Integer[] areaId = {id};
+            areasSeleccionadas = areaId;
             getTareaServicio().consultarAsignadosPorArea(this);
-        } catch (Exception ex)
-        {
+        } catch (Exception ex) {
             addError("Error cargando los asignados: " + ex.toString());
         }
     }
+
     /*----------------------
     --------ASIGNACIONES---
-    ------------------------*/  
+    ------------------------*/
     public void editarAsignado() {
         listaPersonas = new ArrayList<Persona>();
-        areasSeleccionadas= null;
-        personasSeleccionadas=null;
+        areasSeleccionadas = null;
+        personasSeleccionadas = null;
         RequestContext.getCurrentInstance().reset("frmAsignar");
         RequestContext.getCurrentInstance().update("frmAsignar");
         RequestContext.getCurrentInstance().execute("PF('dialogoAsignar').show()");
     }
-    
+
     public void modificarAsignado() {
         RequestContext.getCurrentInstance().update("frmCrear:colAsignado");
         RequestContext.getCurrentInstance().execute("PF('dialogoAsignar').hide()");
     }
-    
+
     public void editarAsignadoLista(int id) {
         getObjeto().setId(id);
         super.setAccion(ACCION_ADICIONAL_3);
         super.setDoAccion(ACCION_EDITAR);
         getTareaServicio().Accion(this);
         listaPersonas = new ArrayList<Persona>();
-        areasSeleccionadas= null;
-        personasSeleccionadas=null;
+        areasSeleccionadas = null;
+        personasSeleccionadas = null;
         RequestContext.getCurrentInstance().reset("frmReasignar");
         RequestContext.getCurrentInstance().update("frmReasignar");
         RequestContext.getCurrentInstance().execute("PF('dialogoReasignar').show()");
     }
-    
+
     public void modificarAsignadoLista() {
         super.setAccion(ACCION_ADICIONAL_3);
         super.setDoAccion(ACCION_MODIFICAR);
@@ -377,6 +377,7 @@ public class TareaBean extends Url {
         }
         procesoFinal();
     }
+
     /*----------------------
     --------ADJUNTOS--------
     ------------------------*/
@@ -465,6 +466,7 @@ public class TareaBean extends Url {
         }
         procesoFinal();
     }
+
     /*----------------------
     ------ACTIVIDADES-------
     ------------------------*/
@@ -517,19 +519,19 @@ public class TareaBean extends Url {
         }
         RequestContext.getCurrentInstance().update("frmEditar:tablaActividades");
     }
-    
-    public String crearEnlaces(String content){
+
+    public String crearEnlaces(String content) {
         String[] linksPosibles = content.split(" ");
-        for (int i = 0; i < linksPosibles.length; i++){
+        for (int i = 0; i < linksPosibles.length; i++) {
             if (linksPosibles[i].startsWith("www")) {
-                 linksPosibles[i] = "https://" + linksPosibles[i];
+                linksPosibles[i] = "https://" + linksPosibles[i];
             }
-            if (linksPosibles[i].startsWith("https://")||linksPosibles[i].startsWith("http://")) {
-                linksPosibles[i] = "<a href='"+linksPosibles[i]+"' target='_blank'>"+linksPosibles[i]+"</a>";
+            if (linksPosibles[i].startsWith("https://") || linksPosibles[i].startsWith("http://")) {
+                linksPosibles[i] = "<a href='" + linksPosibles[i] + "' target='_blank'>" + linksPosibles[i] + "</a>";
             }
         }
         StringBuilder sbStr = new StringBuilder();
-        for (int i = 0; i <= (linksPosibles.length-1); i++) {
+        for (int i = 0; i <= (linksPosibles.length - 1); i++) {
             if (i > 0) {
                 sbStr.append(" ");
             }
@@ -601,9 +603,9 @@ public class TareaBean extends Url {
     public void setListaAreasFiltro(List<Area> listaAreasFiltro) {
         this.listaAreasFiltro = listaAreasFiltro;
     }
-    
+
     public void onItemUnselect(UnselectEvent event) {
-       //msg.setSummary("Item unselected: " + event.getObject().toString());
+        //msg.setSummary("Item unselected: " + event.getObject().toString());
 
     }
 
@@ -622,12 +624,12 @@ public class TareaBean extends Url {
     public void setPersonasSeleccionadas(Integer[] personasSeleccionadas) {
         this.personasSeleccionadas = personasSeleccionadas;
     }
-    
-    public int getPersonasSeleccionadasLength() { 
-        if (this.personasSeleccionadas==null){
+
+    public int getPersonasSeleccionadasLength() {
+        if (this.personasSeleccionadas == null) {
             return 0;
         } else {
-            return this.personasSeleccionadas.length; 
+            return this.personasSeleccionadas.length;
         }
     }
 
@@ -638,13 +640,14 @@ public class TareaBean extends Url {
     public void setTareaSwitch(Boolean tarea) {
         this.tareaSwitch = tarea;
     }
-    
+
     public void switchTarea() {
         if (tareaSwitch) {
             getObjeto().setRecurrencia(0);
         }
         RequestContext.getCurrentInstance().update("frmCrear:panelTarea");
     }
+
     /*----------------------
     -------GETTERS SETTERS--
     ------------------------*/
@@ -672,12 +675,12 @@ public class TareaBean extends Url {
         this.lazyTarea = lazyTarea;
     }
 
-    public TareaServicioIface getVendedorServicio() {
-        return vendedorServicio;
+    public TareaServicioIface getControlador() {
+        return controlador;
     }
 
-    public void setVendedorServicio(TareaServicioIface vendedorServicio) {
-        this.vendedorServicio = vendedorServicio;
+    public void setControlador(TareaServicioIface controlador) {
+        this.controlador = controlador;
     }
 
     public List<Proyecto> getListaProyectos() {
@@ -713,11 +716,11 @@ public class TareaBean extends Url {
     }
 
     public TareaServicioIface getTareaServicio() {
-        return vendedorServicio;
+        return controlador;
     }
 
-    public void setTareaServicio(TareaServicioIface vendedorServicio) {
-        this.vendedorServicio = vendedorServicio;
+    public void setTareaServicio(TareaServicioIface controlador) {
+        this.controlador = controlador;
     }
 
     public List<Agrupador> getListaAgrupadores() {
@@ -787,12 +790,47 @@ public class TareaBean extends Url {
     public void setMotivoReasignacion(String motivoReasignacion) {
         this.motivoReasignacion = motivoReasignacion;
     }
-    
+
     public boolean getRecurrencia() {
-        if (getObjeto().getRecurrencia()> Tarea.RECURRENCIA_UNICO || getObjeto().getRecurrencia() == Tarea.RECURRENCIA_NO_RECURRENTE) {
+        if (getObjeto().getRecurrencia() > Tarea.RECURRENCIA_UNICO || getObjeto().getRecurrencia() == Tarea.RECURRENCIA_NO_RECURRENTE) {
             return true;
-        } 
+        }
         return false;
     }
-    
+
+    public String getTxtPersona() {
+        return txtPersona;
+    }
+
+    public void setTxtPersona(String txtPersona) {
+        this.txtPersona = txtPersona;
+    }
+
+    //Carga con sugerencia
+    public List<Persona> completarPersona(String nombre) {
+        if (nombre != "") {
+            this.txtPersona = nombre;
+            getControlador().consultarAsignadosPorNombre(this);
+        }
+        return this.listaPersonasFiltro;
+    }
+
+    public void limpiar() {
+        if (getObjeto().getPersona() != null) {
+            getObjeto().setPersona(null);
+            RequestContext.getCurrentInstance().update("frmTareas:tablaRegistros:txtPersona");
+            RequestContext rc = RequestContext.getCurrentInstance();
+            rc.execute("$('#frmTareas\\\\:tablaRegistros\\\\:txtPersona_input').val('')");
+            RequestContext.getCurrentInstance().execute("'frmTareas:txtPersona.focus()'");
+        }
+    }
+
+    public String getFocusInput() {
+        return focusInput;
+    }
+
+    public void setFocusInput(String focusInput) {
+        this.focusInput = focusInput;
+    }
+
 }

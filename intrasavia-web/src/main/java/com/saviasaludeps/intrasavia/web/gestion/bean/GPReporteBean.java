@@ -1,9 +1,14 @@
 package com.saviasaludeps.intrasavia.web.gestion.bean;
 
+import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
+import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.dominio.gestion.GPReporteTareaEstado;
+import com.saviasaludeps.intrasavia.dominio.gestion.GpReporteTareaVencidasSinTerminar;
+import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
+import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import java.util.List;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
@@ -13,6 +18,7 @@ import org.primefaces.model.chart.BarChartModel;
 import org.primefaces.model.chart.ChartSeries;
 import com.saviasaludeps.intrasavia.web.gestion.servicio.GPReporteServicioIface;
 import java.util.ArrayList;
+import java.util.HashMap;
 import javax.annotation.PostConstruct;
 import org.primefaces.context.RequestContext;
 import org.primefaces.model.chart.CategoryAxis;
@@ -27,12 +33,25 @@ public class GPReporteBean extends Url{
     
     private GPReporteServicioIface gpReporteServicio;
     private List<GPReporteTareaEstado> gpReportesPorEstado;
+    private List<GpReporteTareaVencidasSinTerminar> listaTareasVencidaSinTerminar;
     private BarChartModel modeloBarras;
     private MeterGaugeChartModel modeloAcelerador;
     private LineChartModel modeloLinear;
     private LineChartModel modeloLinear2;
     private PieChartModel modeloTorta;
     private Tarea objeto;
+    private List<Proyecto> listaProyectos;
+    private HashMap<Integer, Proyecto> hashProyectos;
+    private List<Agrupador> listaAgrupadores;
+    private HashMap<Integer, Agrupador> hashAgrupadores;
+    private List<Persona> listaPersonas;
+    private HashMap<Integer, Persona> hashPersonas;
+    private Proyecto proyectoFiltro;
+    private Persona personaFiltro;
+    private Agrupador agrupadorFiltro;
+    private List<Persona> listaPersonasFiltro;
+    private List<Maestro> listaSedes;
+    private Maestro sedeFiltro;
     public GPReporteBean (){
         Modulo mod = super.validarModulo(Modulo.ID_GP_REPORTES);
         if (mod == null) {
@@ -56,13 +75,10 @@ public class GPReporteBean extends Url{
     
     private void crearModeloDeBarras() {
         modeloBarras = initBarModel();
- 
-        modeloBarras.setTitle("Tareas por Estado");
+        modeloBarras.setTitle("Tareas vencidas");
         modeloBarras.setLegendPosition("ne");
- 
         Axis xAxis = modeloBarras.getAxis(AxisType.X);
         xAxis.setLabel("Días");
- 
         Axis yAxis = modeloBarras.getAxis(AxisType.Y);
         yAxis.setLabel("Cantidad de tareas");
         yAxis.setMin(0);
@@ -180,14 +196,15 @@ public class GPReporteBean extends Url{
         model.setShowPointLabels(true);
         
         ChartSeries pendientes = new ChartSeries();
-        pendientes.setLabel("Pendientes");
-        pendientes.set("2020/10/01", 4);
-        pendientes.set("2020/10/02", 3);
-        pendientes.set("2020/10/03", 1);
-        pendientes.set("2020/10/04", 2);
+        
+        //VENCIDAS SIN TERMINAR
+        pendientes.setLabel("Vencidas sin finalizar");
+        for (GpReporteTareaVencidasSinTerminar tarea : getListaTareasVencidaSinTerminar()) {
+            pendientes.set(tarea.getFechaInicio(), tarea.getCantidad());
+        }
  
         ChartSeries finalizados = new ChartSeries();
-        finalizados.setLabel("Finalizado");
+        finalizados.setLabel("Vencidas finalizadas");
         finalizados.set("2020/10/01", 5);
         finalizados.set("2020/10/02", 8);
         finalizados.set("2020/10/03", 1);
@@ -197,6 +214,15 @@ public class GPReporteBean extends Url{
         model.addSeries(finalizados);
  
         return model;
+    }
+    
+    public void refrescar() {
+        try {
+            super.setAccion(Url.ACCION_LISTAR);
+            getGpReporteServicio().Accion(this);
+        } catch (Exception ex) {
+            return;
+        }
     }
     
     private MeterGaugeChartModel initMeterGaugeModel() {
@@ -292,5 +318,109 @@ public class GPReporteBean extends Url{
     public void setModeloTorta(PieChartModel modeloTorta) {
         this.modeloTorta = modeloTorta;
     }
-    
+
+    public List<Proyecto> getListaProyectos() {
+        return listaProyectos;
+    }
+
+    public void setListaProyectos(List<Proyecto> listaProyectos) {
+        this.listaProyectos = listaProyectos;
+    }
+
+    public HashMap<Integer, Proyecto> getHashProyectos() {
+        return hashProyectos;
+    }
+
+    public void setHashProyectos(HashMap<Integer, Proyecto> hashProyectos) {
+        this.hashProyectos = hashProyectos;
+    }
+
+    public List<Agrupador> getListaAgrupadores() {
+        return listaAgrupadores;
+    }
+
+    public void setListaAgrupadores(List<Agrupador> listaAgrupadores) {
+        this.listaAgrupadores = listaAgrupadores;
+    }
+
+    public HashMap<Integer, Agrupador> getHashAgrupadores() {
+        return hashAgrupadores;
+    }
+
+    public void setHashAgrupadores(HashMap<Integer, Agrupador> hashAgrupadores) {
+        this.hashAgrupadores = hashAgrupadores;
+    }
+
+    public List<Persona> getListaPersonas() {
+        return listaPersonas;
+    }
+
+    public void setListaPersonas(List<Persona> listaPersonas) {
+        this.listaPersonas = listaPersonas;
+    }
+
+    public HashMap<Integer, Persona> getHashPersonas() {
+        return hashPersonas;
+    }
+
+    public void setHashPersonas(HashMap<Integer, Persona> hashPersonas) {
+        this.hashPersonas = hashPersonas;
+    }
+
+    public Proyecto getProyectoFiltro() {
+        return proyectoFiltro;
+    }
+
+    public void setProyectoFiltro(Proyecto proyectoFiltro) {
+        this.proyectoFiltro = proyectoFiltro;
+    }
+
+    public Agrupador getAgrupadorFiltro() {
+        return agrupadorFiltro;
+    }
+
+    public void setAgrupadorFiltro(Agrupador agrupadorFiltro) {
+        this.agrupadorFiltro = agrupadorFiltro;
+    }
+
+    public List<Persona> getListaPersonasFiltro() {
+        return listaPersonasFiltro;
+    }
+
+    public void setListaPersonasFiltro(List<Persona> listaPersonasFiltro) {
+        this.listaPersonasFiltro = listaPersonasFiltro;
+    }
+
+    public Persona getPersonaFiltro() {
+        return personaFiltro;
+    }
+
+    public void setPersonaFiltro(Persona personaFiltro) {
+        this.personaFiltro = personaFiltro;
+    }
+
+    public List<GpReporteTareaVencidasSinTerminar> getListaTareasVencidaSinTerminar() {
+        return listaTareasVencidaSinTerminar;
+    }
+
+    public void setListaTareasVencidaSinTerminar(List<GpReporteTareaVencidasSinTerminar> listaTareasVencidaSinTerminar) {
+        this.listaTareasVencidaSinTerminar = listaTareasVencidaSinTerminar;
+    }
+
+    public List<Maestro> getListaSedes() {
+        return listaSedes;
+    }
+
+    public void setListaSedes(List<Maestro> listaSedes) {
+        this.listaSedes = listaSedes;
+    }
+
+    public Maestro getSedeFiltro() {
+        return sedeFiltro;
+    }
+
+    public void setSedeFiltro(Maestro sedeFiltro) {
+        this.sedeFiltro = sedeFiltro;
+    }
+        
 }

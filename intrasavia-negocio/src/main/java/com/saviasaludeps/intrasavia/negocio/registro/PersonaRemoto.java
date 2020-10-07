@@ -84,6 +84,15 @@ public interface PersonaRemoto {
     List<Persona> consultarTodas(int empresaId) throws Exception;
     
     /**
+     * Consultar todas las Personas
+     *
+     * @param empresaId
+     * @return
+     * @throws Exception 
+     */
+    List<Persona> consultarTodas(int empresaId, Integer modulo) throws Exception;
+    
+    /**
      * Método para consultar personas a cargo
      * @param empresaId
      * @param personaId
@@ -107,10 +116,14 @@ public interface PersonaRemoto {
      * @return Retirna lista de personas encontradas
      * @throws java.lang.Exception 
      */
-    List<Persona> consultarLista(int empresaId, Integer areaId, Integer areaCargoId, Integer personaID, Integer proyectoId, String nombre) throws Exception;
+    List<Persona> consultarLista(int empresaId, Integer areaId, Integer areaCargoId, Integer personaID, Integer proyectoId, String nombre, Integer modulo) throws Exception;
     
     Persona consultarPorUsuario(int usuarioId) throws Exception;
     
     List<Persona> consultarTodasPorArea(Integer[] areaId) throws Exception;
+    
+    List<Persona> consultarTodasPorArea(Integer[] areaId, Integer modulo) throws Exception;
+    
+    List<Persona> consultarTodasPorNombre(int empresasId, String nombre) throws Exception;
     
 }

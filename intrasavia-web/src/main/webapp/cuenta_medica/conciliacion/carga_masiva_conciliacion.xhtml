@@ -140,7 +140,13 @@
                         </p:commandButton>
                     </p:column>
                         
-                    <p:column headerText="Id Conciliacion" sortBy="#{obj.id}">                        
+                    <p:column headerText="Id Conciliación" sortBy="#{obj.id}" filterBy="#{obj.id}">   
+                        <f:facet name="filter">
+                            <p:inputText label="Id Conciliación" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
                         <h:outputText value="#{obj.id}" title="#{obj.id}"/>
                     </p:column>
                         

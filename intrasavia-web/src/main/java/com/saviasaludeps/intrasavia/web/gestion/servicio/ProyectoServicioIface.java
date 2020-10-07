@@ -26,4 +26,6 @@ public interface ProyectoServicioIface {
     
     void consultarPersonasPorArea(ProyectoBean bean);
     
+    void consultarPersonasPorArea(ProyectoBean bean, Integer modulo);
+    
 }

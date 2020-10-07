@@ -68,6 +68,14 @@ public class ReporteCuentasMedicasServicioImpl extends AccionesBO implements Rep
                     reporte = getReporteCuentasMedicasRemoto().generarReporteRespuestaDetalles(bean.getParamConsulta());
                     reporte.setNombreReporte("reporteRespuestaDetalles_"+postname+".txt");
                     break;
+                case Reporte.REPORTE_DETALLES_SIN_RESPUESTA:
+                    reporte = getReporteCuentasMedicasRemoto().generarReporteDetallesSinRespuestas(bean.getParamConsulta());
+                    reporte.setNombreReporte("reporteDetallesSinRespuesta_"+postname+".txt");
+                    break;
+                     case Reporte.REPORTE_RESPUESTAS_POR_DETALLE:
+                    reporte = getReporteCuentasMedicasRemoto().generarReporteRespuestasPorDetalle(bean.getParamConsulta());
+                    reporte.setNombreReporte("reporteRespuetaPorDetalle_"+postname+".txt");
+                    break;
                 default:
                     break;
             }
@@ -85,7 +93,12 @@ public class ReporteCuentasMedicasServicioImpl extends AccionesBO implements Rep
             bean.setParamConsulta(new ParamConsulta());
             bean.addMensaje(mensajeProceso);
         } catch (Exception e) {
-            bean.addError(e.getMessage());
+            if(e.getCause() != null && e.getCause().getMessage().equals("Java heap space")){
+              bean.addError("Ha ocurrido un error por la cantidad de información a procesar,"
+                      + " por favor intente segmentación de búsqueda más especifica.");  
+            }else{
+              bean.addError(e.getMessage());
+            }        
         }
     }
 

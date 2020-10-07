@@ -29,6 +29,21 @@ public interface ReporteCuentasMedicasRemoto {
      * @throws Exception 
      */
     Reporte generarReporteRespuestaDetalles(ParamConsulta paramConsulta) throws Exception;
+  
+    /**
+    * Metodo que permite consultar detalles que no tengan respuesta asociada
+    * @param paramConsulta
+    * @return
+    * @throws Exception 
+    */ 
+    Reporte generarReporteDetallesSinRespuestas(ParamConsulta paramConsulta) throws Exception;
+    /**
+     * Metodo que permite consultar todas las 2 respuestas de una factura
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
+    Reporte generarReporteRespuestasPorDetalle(ParamConsulta paramConsulta) throws Exception;
     
     
 }

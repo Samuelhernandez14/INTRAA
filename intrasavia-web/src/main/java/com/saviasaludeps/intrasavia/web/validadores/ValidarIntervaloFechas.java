@@ -43,9 +43,9 @@ public class ValidarIntervaloFechas implements Validator {
         c.set(Calendar.SECOND, 0);
         c.set(Calendar.MILLISECOND, 0);
         Date fechaActual = c.getTime();
-        if (fechaDesde.before(fechaActual)) {
-            throw new ValidatorException(new FacesMessage(FacesMessage.SEVERITY_ERROR, "ERROR: ", "La fecha inicial debe ser superor al día de hoy"));
-        }
+//        if (fechaDesde.before(fechaActual)) {
+//            throw new ValidatorException(new FacesMessage(FacesMessage.SEVERITY_ERROR, "ERROR: ", "La fecha inicial debe ser superor al día de hoy"));
+//        }
         if (fechaHasta.before(fechaDesde)) {
             throw new ValidatorException(new FacesMessage(FacesMessage.SEVERITY_ERROR, "ERROR: ", "La fecha inicial debe ser menor o igual a la fecha final"));
         }

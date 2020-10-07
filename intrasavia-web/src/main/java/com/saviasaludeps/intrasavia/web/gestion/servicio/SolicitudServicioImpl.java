@@ -566,7 +566,9 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
                             areaCargo.getId(),
                             bean.getConexion().getUsuario().getPersona().getId(),
                             null,
-                            null)
+                            null,
+                            Persona.MODULO_PROYECTOS
+                            )
                     );
                 }
                 listaPersonasAsignadas.addAll(getPersonaRemoto().consultarLista(
@@ -575,7 +577,8 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
                             null,
                             bean.getObjeto().getPersonaSistema().getId(),
                             null,
-                            null)
+                            null,
+                            Persona.MODULO_PROYECTOS)
                 );
                 for (Persona persona : listaPersonasAsignadas) {
                     hashPersonas.put(persona.getId(), persona);

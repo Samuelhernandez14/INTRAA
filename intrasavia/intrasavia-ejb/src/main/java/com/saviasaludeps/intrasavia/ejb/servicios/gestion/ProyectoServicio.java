@@ -79,8 +79,7 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                             strQuery += "AND p.areasId.id = " + e.getValue() + " ";
                             break;
                         case "persona.id":
-                            if (e.getValue() instanceof Persona)
-                            {
+                            if (e.getValue() instanceof Persona) {
                                 Persona persona = (Persona) e.getValue();
                                 strQuery += "AND p.personasId.id = " + persona.getId() + " ";
                             } else {
@@ -88,8 +87,7 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                             }
                             break;
                         case "personaCrea.id":
-                            if (e.getValue() instanceof Persona)
-                            {
+                            if (e.getValue() instanceof Persona) {
                                 Persona persona = (Persona) e.getValue();
                                 strQuery += "AND p.personasIdCrea.id = " + persona.getId() + " ";
                             } else {
@@ -157,8 +155,7 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                             strQuery += "AND p.areasId.id = " + e.getValue() + " ";
                             break;
                         case "persona.id":
-                            if (e.getValue() instanceof Persona)
-                            {
+                            if (e.getValue() instanceof Persona) {
                                 Persona persona = (Persona) e.getValue();
                                 strQuery += "AND p.personasId.id = " + persona.getId() + " ";
                             } else {
@@ -166,8 +163,7 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                             }
                             break;
                         case "personaCrea.id":
-                            if (e.getValue() instanceof Persona)
-                            {
+                            if (e.getValue() instanceof Persona) {
                                 Persona persona = (Persona) e.getValue();
                                 strQuery += "AND p.personasIdCrea.id = " + persona.getId() + " ";
                             } else {
@@ -432,13 +428,22 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
             String strQuery = "SELECT p FROM GpProyectos p "
                     + "WHERE p.empresasId.id = :empresa_id ";
             if (personaId != null) {
-                if (areaId == null) {
-                    strQuery += "AND p.personasId.id = :persona_id ";
-                } else {
+                if (areaId == null && areaCargoId==null) {
+                    strQuery += "AND (p.personasId.id = :persona_id ";
+                    strQuery += "OR p.personasIdCrea.id = :persona_id) ";
+                } else if (areaId!=null && areaCargoId==null) {
                     strQuery += "AND (p.areasId.id = :area_id ";
+                    strQuery += "OR p.personasIdCrea.id = :persona_id ";
+                    strQuery += "OR p.personasId.id = :persona_id) ";
+                } else if (areaId!=null && areaCargoId!=null) {
+                    strQuery += "AND (p.areasId.id = :area_cargo_id ";
+                    strQuery += "OR p.personasIdCrea.areasId.id = :area_id ";
+                    strQuery += "OR p.personasIdCrea.areasId.id = :area_cargo_id ";
+                    strQuery += "OR p.personasId.areasId.id = :area_cargo_id ";
                     strQuery += "OR p.personasId.id = :persona_id) ";
                 }
             }
+            
             if (estados != null) {
                 boolean primero = true;
                 for (int i = 0; i <= (estados.length - 1); i++) {
@@ -456,8 +461,13 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
             query.setParameter("empresa_id", empresaId);
             if (personaId != null) {
                 query.setParameter("persona_id", personaId);
-                if (areaId != null) {
+                if (areaId == null && areaCargoId==null) {
                     query.setParameter("area_id", areaId);
+                } else if (areaId!=null && areaCargoId==null) {
+                    query.setParameter("area_id", areaId);
+                } else if (areaId!=null && areaCargoId!=null) {
+                    query.setParameter("area_id", areaId);
+                    query.setParameter("area_cargo_id", areaCargoId);
                 }
             }
             List<GpProyectos> list = query.getResultList();
@@ -478,11 +488,11 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                         + "WHERE (p.personasId.id = :persona_tarea_id "
                         + "OR t.personasId.id = :persona_tarea_id "
                         + "OR t.personasIdCrea.id = :persona_tarea_id_crea) ";
-                 //SI TIENE AREA A CARGO INCLUIR LOS PROYECTOS QUE TIENEN TAREAS 
+                //SI TIENE AREA A CARGO INCLUIR LOS PROYECTOS QUE TIENEN TAREAS 
                 //CREADAS POR LOS MIEMBROS O ASIGNADAS A LOS MIEMBROS
-                if (areaCargoId!=null) {
+                if (areaCargoId != null) {
                     strQuery += "OR (t.personasId.areasId.id = :area_cargo_id "
-                             + "OR t.personasIdCrea.areasId.id = :area_cargo_id) ";
+                            + "OR t.personasIdCrea.areasId.id = :area_cargo_id) ";
                 }
                 if (estados != null) {
                     boolean primero = true;
@@ -500,21 +510,23 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                 query = getEntityManager().createQuery(strQuery);
                 query.setParameter("persona_tarea_id", personaId);
                 query.setParameter("persona_tarea_id_crea", personaId);
-                if (areaCargoId!=null) { 
+                if (areaCargoId != null) {
                     query.setParameter("area_cargo_id", areaCargoId);
                 }
                 list = query.getResultList();
                 for (GpProyectos per : list) {
-                    Proyecto obj = castEntidadNegocio(per);
-                    try {
-                        obj.setNombre(per.getNombre());
-                    } catch (Exception e) {
-                        obj.setNombre("- " + per.getNombre());
-                    }
-                    //Prevenir duplicados en lista debido a doble select
-                    //TODO Cambiar el query para evitar double select
-                    if (!isSetProyecto(listResult, obj.getId())) {
-                        listResult.add(obj);
+                    if (per != null) {
+                        Proyecto obj = castEntidadNegocio(per);
+                        try {
+                            obj.setNombre(per.getNombre());
+                        } catch (Exception e) {
+                            obj.setNombre("- " + per.getNombre());
+                        }
+                        //Prevenir duplicados en lista debido a doble select
+                        //TODO Cambiar el query para evitar double select
+                        if (!isSetProyecto(listResult, obj.getId())) {
+                            listResult.add(obj);
+                        }
                     }
                 }
             }
@@ -539,16 +551,16 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
             obj.setContrato(new Contrato(per.getPcContratosId().getId(), per.getPcContratosId().getNumero(), per.getPcContratosId().getTipoContrato()));
         }
         obj.setArea(new Area(per.getAreasId().getId(), per.getAreasId().getNombre(), per.getAreasId().getDescripcion()));
-        if (per.getPersonasIdCrea()!=null) {
+        if (per.getPersonasIdCrea() != null) {
             Persona personaCrea = new Persona(per.getPersonasId().getId(), per.getPersonasIdCrea().getNombreCompleto());
-            if (per.getPersonasIdCrea().getCorreoElectronico()!=null){
+            if (per.getPersonasIdCrea().getCorreoElectronico() != null) {
                 personaCrea.setCorreoElectronico(per.getPersonasIdCrea().getCorreoElectronico());
             }
             obj.setPersonaCrea(personaCrea);
         }
         Persona persona = new Persona(per.getPersonasId().getId(), per.getPersonasId().getNombreCompleto());
         obj.setPersona(persona);
-        if (per.getPersonasId().getCorreoElectronico()!=null){
+        if (per.getPersonasId().getCorreoElectronico() != null) {
             persona.setCorreoElectronico(per.getPersonasId().getCorreoElectronico());
         }
         obj.setNombre(per.getNombre());
@@ -654,7 +666,7 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
             if (avance == 100) {
                 estado = " estado = " + Proyecto.ESTADO_FINALIZADO + ",";
             }
-            */
+             */
             //Actualizar proyecto            
             String hql = "UPDATE GpProyectos SET "
                     + " fechaInicioReal = :fechaInicioReal, "
