@@ -264,7 +264,6 @@ public class PersonaServicioImpl extends AccionesBO implements PersonaServicioIf
             }
             bean.setListaUsuarios(listaUsuarios);
             bean.setHashUsuarios(hashUsuarios);
-
             bean.setPerfilesList(getPerfilRemoto().consultarTodos());
             bean.setRolesList(getRolRemoto().consultarTodos());
         } catch (Exception ex) {

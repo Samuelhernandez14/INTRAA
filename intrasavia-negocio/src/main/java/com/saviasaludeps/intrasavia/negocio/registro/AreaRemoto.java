@@ -41,6 +41,14 @@ public interface AreaRemoto {
     Area consultar(int id) throws Exception;
     
     /**
+     * Método para consultar areas donde la persona tiene proyectos
+     * @param id
+     * @return (Areas) cargado
+     * @throws java.lang.Exception
+     */
+    List<Area> consultarListaPersonaProyecto(int empresaId, int personaId) throws Exception;
+    
+    /**
      * Método para crear una nuevo registro
      * @param obj (Areas)
      * @return (int) id del registro generado

@@ -189,9 +189,6 @@ td {
     padding-bottom: 0px;
 }
 
-.ui-selectonemenu-panel .ui-selectonemenu-filter-container {
-    width: 97%;
-}
 .ui-selectonemenu-panel .ui-selectonemenu-filter-container .ui-icon {
     right: 4px;
 }
@@ -207,4 +204,13 @@ td {
 }
 .ui-inputfield {
     width: 100%;
+}
+
+.ui-selectonemenu-panel .ui-selectonemenu-filter {
+    width: 96%;
+    padding-right: 0px;
+}
+
+.ui-selectonemenu-panel .ui-selectonemenu-filter-container .ui-icon {
+    right: 5%;
 }
