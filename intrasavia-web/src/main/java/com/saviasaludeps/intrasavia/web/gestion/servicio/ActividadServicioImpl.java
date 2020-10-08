@@ -46,7 +46,7 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
     private PersonaRemoto getPersonaRemoto() throws Exception {
         return (PersonaRemoto) RemotoEJB.getEJBRemoto("PersonaServicio", PersonaRemoto.class.getName());
     }
-    
+
     private AgrupadorRemoto getAgrupadorRemoto() throws Exception {
         return (AgrupadorRemoto) RemotoEJB.getEJBRemoto("AgrupadorServicio", AgrupadorRemoto.class.getName());
     }
@@ -129,10 +129,14 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
 
     private void guardar(ActividadBean bean) {
         try {
-            bean.auditoriaGuardar(bean.getObjeto());
-            bean.getObjeto().setPersona(bean.getConexion().getUsuario().getPersona());
-            getActividadRemoto().insertar(bean.getObjeto());
-            bean.addMensaje("Se creo un registro de manera exitosa");
+            if (bean.getObjeto().getTiempo() < Actividad.TIEMPO_MINIMO) {
+                bean.addError("El tiempo debe ser minimo de 30 minutos");
+            } else {
+                bean.auditoriaGuardar(bean.getObjeto());
+                bean.getObjeto().setPersona(bean.getConexion().getUsuario().getPersona());
+                getActividadRemoto().insertar(bean.getObjeto());
+                bean.addMensaje("Se creo un registro de manera exitosa");
+            }
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -140,9 +144,13 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
 
     private void modificar(ActividadBean bean) {
         try {
-            bean.auditoriaModificar(bean.getObjeto());
-            getActividadRemoto().actualizar(bean.getObjeto());
-            bean.addMensaje("Se actualizó un registro de manera exitosa");
+            if (bean.getObjeto().getTiempo() < Actividad.TIEMPO_MINIMO) {
+                bean.addError("El tiempo debe ser minimo de 30 minutos");
+            } else {
+                bean.auditoriaModificar(bean.getObjeto());
+                getActividadRemoto().actualizar(bean.getObjeto());
+                bean.addMensaje("Se actualizó un registro de manera exitosa");
+            }
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -193,24 +201,24 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
                             bean.getConexion().getEmpresa().getId(),
                             objArea.getId(),
                             null,
-                            objPersona.getId(), 
+                            objPersona.getId(),
                             estadosProyectos
                     );
                 } else {
                     listaProyectos = getProyectoRemoto().consultarTodos(
                             bean.getConexion().getEmpresa().getId(),
-                            objArea.getId(), 
-                            objAreaCargo.getId(), 
+                            objArea.getId(),
+                            objAreaCargo.getId(),
                             objPersona.getId(),
                             estadosProyectos);
                 }
-            //CARGAR TODOS LOS PROYECTOS
+                //CARGAR TODOS LOS PROYECTOS
             } else {
                 listaProyectos = getProyectoRemoto().consultarTodos(
                         bean.getConexion().getEmpresa().getId(),
-                        null, 
-                        null, 
-                        null, 
+                        null,
+                        null,
+                        null,
                         null
                 );
             }
@@ -234,8 +242,9 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
             List<Tarea> listaTareasFiltro = new ArrayList<Tarea>();
             List<Tarea> listaTareas = getTareaRemoto().consultarLista(paramConsulta);
             for (Tarea tarea : listaTareas) {
-                if (!isSetTarea(listaTareasFiltro, tarea.getId()))
+                if (!isSetTarea(listaTareasFiltro, tarea.getId())) {
                     listaTareasFiltro.add(tarea);
+                }
             }
             bean.setListaTareasFiltro(listaTareasFiltro);
             bean.setListaTareas(listaTareasFiltro);
@@ -249,28 +258,28 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
             if (bean.isAccionAdicional1()) {
                 listaPersonas.addAll(getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId(), Persona.MODULO_PROYECTOS));
             } else {
-                if (objAreaCargo!=null) {
+                if (objAreaCargo != null) {
                     listaPersonas.addAll(
-                        getPersonaRemoto().consultarLista(
-                        bean.getConexion().getEmpresa().getId(),
-                        objArea.getId(),
-                        objAreaCargo.getId(),
-                        objPersona.getId(),
-                        null,
-                        null,
-                        Persona.MODULO_PROYECTOS
-                        )
+                            getPersonaRemoto().consultarLista(
+                                    bean.getConexion().getEmpresa().getId(),
+                                    objArea.getId(),
+                                    objAreaCargo.getId(),
+                                    objPersona.getId(),
+                                    null,
+                                    null,
+                                    Persona.MODULO_PROYECTOS
+                            )
                     );
                 } else {
                     listaPersonas.addAll(
                             getPersonaRemoto().consultarLista(
-                            bean.getConexion().getEmpresa().getId(),
-                            objArea.getId(),
-                            null,
-                            objPersona.getId(),
-                            null,
-                            null,
-                            Persona.MODULO_PROYECTOS
+                                    bean.getConexion().getEmpresa().getId(),
+                                    objArea.getId(),
+                                    null,
+                                    objPersona.getId(),
+                                    null,
+                                    null,
+                                    Persona.MODULO_PROYECTOS
                             )
                     );
                 }
@@ -307,7 +316,7 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
             //TODO: Catch exception
         }
     }
-    
+
     @Override
     public List<Agrupador> consultarAgrupadoresPorProyecto(Integer proyectoId) {
         List<Agrupador> listaAgrupadores = new ArrayList();
@@ -320,7 +329,7 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
         }
         return listaAgrupadores;
     }
-        
+
     public boolean isSetTarea(final List<Tarea> list, final int id) {
         return list.stream().filter(o -> o.getId() == id).findFirst().isPresent();
     }

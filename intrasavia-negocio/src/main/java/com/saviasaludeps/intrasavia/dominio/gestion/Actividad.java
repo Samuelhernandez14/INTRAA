@@ -18,6 +18,7 @@ public class Actividad extends Auditoria {
     public static final int TIPO_REGISTRO = 4;
     public static final int TIPO_INICIAL = 5;
     public static final int TIPO_AVANCE = 6;
+    public static final int TIEMPO_MINIMO = 30;
 
     private Integer id;
     private Integer idInsertar;
