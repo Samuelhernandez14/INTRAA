@@ -52,6 +52,7 @@ public class CmFactura extends Auditoria implements Cloneable{
     private Date fechaVencimiento;
     private Date fechaMarcacion;
     private int marcacion;
+    private int cantidadProcesosEjecutados;
     
     public static final int ID_PRESTADOR_DEFECTO = 1;
     public static final int TAMANIO_OBSERVACION = 20;  
@@ -63,6 +64,7 @@ public class CmFactura extends Auditoria implements Cloneable{
     public static final int TIPO_AUDITORIA_MEDICA     = 2;
     public static final int TIPO_AUDITORIA_PARA_PAGO  = 3;
     public static final int TIPO_BLOQUEO_GLOSA  = 1;
+    public static final int MAXIMO_PROCESOS_EJECUTADOS  = 2;
      
     private int tipoCalculoConciliacion;
     private boolean bloqueda;
@@ -474,6 +476,19 @@ public class CmFactura extends Auditoria implements Cloneable{
     public void setHistorialProceso(String historialProceso) {
         this.historialProceso = historialProceso;
     }
+
+    public int getCantidadProcesosEjecutados() {
+        return cantidadProcesosEjecutados;
+    }
+
+    public void setCantidadProcesosEjecutados(int cantidadProcesosEjecutados) {
+        this.cantidadProcesosEjecutados = cantidadProcesosEjecutados;
+    }
+    
+    public boolean getMaximoProcesosRegistrados(){
+       return this.getCantidadProcesosEjecutados() > MAXIMO_PROCESOS_EJECUTADOS;
+    }
+    
     
     @Override
     public int hashCode() {
