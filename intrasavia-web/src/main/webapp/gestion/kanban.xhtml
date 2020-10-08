@@ -919,6 +919,7 @@
                                 <p:column>
                                     <p:inputNumber rendered="#{kanbanBean.actividad.tipo == 0}" id="tiempo" value="#{kanbanBean.actividad.tiempo}" minValue="1" maxValue="1440" decimalPlaces="0" maxlength="4"
                                                    symbol="min" symbolPosition="s" emptyValue="sign" required="true" >
+                                        <f:validator validatorId="validarTiempoActividad" />
                                     </p:inputNumber>
                                 </p:column>
                             </p:row>

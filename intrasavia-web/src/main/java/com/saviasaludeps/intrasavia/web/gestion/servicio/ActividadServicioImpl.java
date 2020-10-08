@@ -129,14 +129,10 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
 
     private void guardar(ActividadBean bean) {
         try {
-            if (bean.getObjeto().getTiempo() < Actividad.TIEMPO_MINIMO) {
-                bean.addError("El tiempo debe ser minimo de 30 minutos");
-            } else {
-                bean.auditoriaGuardar(bean.getObjeto());
-                bean.getObjeto().setPersona(bean.getConexion().getUsuario().getPersona());
-                getActividadRemoto().insertar(bean.getObjeto());
-                bean.addMensaje("Se creo un registro de manera exitosa");
-            }
+            bean.auditoriaGuardar(bean.getObjeto());
+            bean.getObjeto().setPersona(bean.getConexion().getUsuario().getPersona());
+            getActividadRemoto().insertar(bean.getObjeto());
+            bean.addMensaje("Se creo un registro de manera exitosa");
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
