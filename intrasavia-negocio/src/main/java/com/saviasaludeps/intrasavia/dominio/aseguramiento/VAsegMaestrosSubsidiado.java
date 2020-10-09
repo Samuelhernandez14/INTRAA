@@ -244,9 +244,9 @@ public class VAsegMaestrosSubsidiado extends Auditoria {
                 tipoDocumento + "," +
                 numeroDocumento+ "," +
                 primerApellido+ "," +
-                segundoApellido+ "," +
+                transformarNuloEnVacio(segundoApellido)+ "," +
                 primerNombre+ "," +
-                segundoNombre+ "," +
+                transformarNuloEnVacio(segundoNombre)+ "," +
                 fechaNacimiento+ "," +
                 sexo+ "," +
                 codigoDepartamento+ "," +
@@ -258,8 +258,8 @@ public class VAsegMaestrosSubsidiado extends Auditoria {
                 codigoHabilitacionSede+ "," +
                 contratoAfiliado+ "," +
                 estadoAfiliacion+ "," +
-                tipoDocumentoBdua+ "," +
-                numeroDocumentoBdua+ "," +
+                transformarNuloEnVacio(tipoDocumentoBdua)+ "," +
+                transformarNuloEnVacio(numeroDocumentoBdua)+ "," +
                 origenAfiliado + "," +
                 fechaHoraCrea+ "," +
                 usuarioCrea+ "\n";
@@ -311,5 +311,18 @@ public class VAsegMaestrosSubsidiado extends Auditoria {
      */
     public void setFechaMarcacion(String fechaMarcacion) {
         this.fechaMarcacion = fechaMarcacion;
+    }
+    
+    /**
+     * Función para transformar un valor null de Texto en un valor de cadena vacia ""
+     * @param texto
+     * @return 
+     */
+    public String transformarNuloEnVacio(String texto) {
+        if (texto == null) {
+            return "";
+        } else {
+            return texto;
+        }
     }
 }
