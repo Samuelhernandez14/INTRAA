@@ -349,6 +349,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
             List<Area> listaAreasFiltro = new ArrayList();
             if (bean.isAccionAdicional1()) {//Todas las áreas
                 listaAreas = getAreaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
+                listaAreasFiltro = listaAreas;
             } else {
                 if (objArea != null) {
                     listaAreas.add(getAreaRemoto().consultar(objArea.getId()));

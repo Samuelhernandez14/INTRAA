@@ -12,7 +12,6 @@ import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.web.gestion.servicio.KanbanServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
-import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_ADICIONAL_2;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
