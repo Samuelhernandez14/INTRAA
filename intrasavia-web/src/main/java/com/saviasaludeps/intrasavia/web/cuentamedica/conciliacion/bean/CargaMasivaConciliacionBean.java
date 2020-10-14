@@ -858,5 +858,13 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
         }
         procesoFinal();
     }
+    
+    public String asignarColorFila(CmConciliacion cmConciliacion){
+           String color = "";
+           if( cmConciliacion.isFacturasPendientes() ){
+             color = "red";
+           }
+           return color;
+    }
         
 }
