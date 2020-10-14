@@ -16,14 +16,14 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteRes
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmConceptosContables;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmConciliaciones;
-import com.saviasaludeps.intrasavia.ejb.entidades.CmDetalles;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmFacturas;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmGlosaRespuestaDetalles;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmGlosaRespuestas;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmRadicados;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmSincronizacionEncabezados;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmGlosaRespuestaRemoto;
 import java.math.BigDecimal;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -499,6 +499,43 @@ public class CmGlosaRespuestaServicio extends GenericoServicio implements CmGlos
         }
         
         return listaReportes;
+    }
+     @Override
+    public int verificacionEnvioSapExitoso(int idGlosa) {
+        int estadoProceso = -1;
+        try {
+            String strQuery = "FROM CmGlosaRespuestas cgr WHERE cgr.id = "+ idGlosa;
+            List<CmGlosaRespuestas> respuesta = getEntityManager().createQuery(strQuery).getResultList();
+            for(CmGlosaRespuestas glosa : respuesta){
+                CmRadicados radicadoConciliacion = glosa.getCmRadicadosList() != null && !glosa.getCmRadicadosList().isEmpty() ?
+                                                   glosa.getCmRadicadosList().get(0) : new CmRadicados();
+                
+                CmFacturas factura = glosa.getCmFacturasId() != null ? glosa.getCmFacturasId() : null;
+                
+                 List<CmSincronizacionEncabezados> encabezados = radicadoConciliacion.getCmSincronizacionEncabezadosList() != null ? 
+                                                   radicadoConciliacion.getCmSincronizacionEncabezadosList() : new ArrayList<>();
+                 
+                if(factura != null && radicadoConciliacion.getId() == null ){
+                  String numeroFacturado = factura.getNumeroFacturado();
+                  int numeroRadicado  = factura.getNumeroRadicado();
+                  String strQuery2 = "FROM CmSincronizacionEncabezados cse WHERE cse.numeroDocumento = '"+ numeroFacturado+"' AND cse.numeroRadicado = "+numeroRadicado;
+                  encabezados = getEntityManager().createQuery(strQuery2).getResultList();
+                }
+                
+                for (CmSincronizacionEncabezados encabezado : encabezados) {
+                    estadoProceso = encabezado.getEstado();
+                }
+      
+            }
+        }catch (NoResultException e) {
+            estadoProceso = -1;
+        } catch (Exception e) {
+            estadoProceso = -1;
+        }finally {
+            cerrarEntityManager();
+        }
+        
+        return estadoProceso;
     }
     
     @Override

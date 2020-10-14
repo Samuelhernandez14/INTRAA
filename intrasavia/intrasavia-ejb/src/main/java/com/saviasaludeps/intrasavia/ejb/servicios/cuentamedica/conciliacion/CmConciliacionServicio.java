@@ -7,18 +7,23 @@ package com.saviasaludeps.intrasavia.ejb.servicios.cuentamedica.conciliacion;
 
 
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmConciliacion;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionEncabezado;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CntPrestador;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteConciliacion;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmConciliaciones;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmFacturas;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmGlosaRespuestas;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmRadicados;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmSincronizacionEncabezados;
+import com.saviasaludeps.intrasavia.ejb.entidades.CmSincronizaciones;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadores;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmConciliacionRemoto;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.ejb.Local;
@@ -131,7 +136,15 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     .getResultList();
             for (CmConciliaciones neg : list) {
-                listResult.add(castEntidadNegocio(neg));
+                CmConciliacion conciliacion  =  castEntidadNegocio(neg);   
+                if(paramConsulta.getParametroConsulta3() != null){
+                    conciliacion.setDescripcionFacturasSincronizadas( getDescripcioSincronizacionFacturas(neg) );
+                    if (conciliacion.getDescripcionFacturasSincronizadas().
+                          contains(CmSincronizacionEncabezado.getEstadoStr(CmSincronizacionEncabezado.ESTADO_PROCESO))) {
+                        conciliacion.setFacturasPendientes(true);
+                    }
+                }
+                listResult.add(conciliacion);
             }
         } catch (NoResultException e) {
             listResult = new ArrayList();
@@ -299,50 +312,49 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
             List<CmConciliaciones> listaResultado = getEntityManager().createQuery(strQuery).getResultList();
             if(listaResultado.size()>0){
                 for(CmConciliaciones conciliacion : listaResultado){
-                    if(conciliacion.getCmGlosaRespuestasList().size() > 0){
+                    if( !conciliacion.getCmGlosaRespuestasList().isEmpty() ){
                         List<CmGlosaRespuestas> listaRespuestaGlosa = conciliacion.getCmGlosaRespuestasList();
                         for(CmGlosaRespuestas glosaRespuesta : listaRespuestaGlosa){
-                            CmFacturas factura = new CmFacturas();
-                            factura = glosaRespuesta.getCmFacturasId();
-                            int idFactura = factura.getId();
-                            String institucion = factura.getIps() != null ? factura.getIps() : "";
-                            Date fecha = conciliacion.getFechaHoraCrea();
-                            String representanteIps = glosaRespuesta.getRepresentanteIps();
-                            String representanteEps = glosaRespuesta.getRepresentanteEps();
-                            int radicado = factura.getNumeroRadicado();
-                            String numeroFactura = factura.getNumeroFacturado();
-                            String documento = glosaRespuesta.getCmGlosaRespuestaDetallesList().size()>0 ? glosaRespuesta.getCmGlosaRespuestaDetallesList().get(0).getCmDetallesId().getDocumento() : "";
-                            BigDecimal valorFactura = factura.getValorFactura();
-                            BigDecimal valorGlosa = factura.getValorInicialGlosa();
-                            String observacion = glosaRespuesta.getObservacion();
-                            BigDecimal valorConciliado = glosaRespuesta.getValorPagado();
-                            BigDecimal valorEps = glosaRespuesta.getVaorPagadoEps();
-                            BigDecimal valorIps = glosaRespuesta.getValorAceptadoIps();
-                            String rangoFechas = "";
-                            String nit = factura.getNit();
-                            
-                            ReporteConciliacion reporte = new ReporteConciliacion();
-                            reporte.setId(idFactura);
-                            reporte.setIntIdFactura(idFactura);
-                            reporte.setStrInstitucion(institucion);
-                            reporte.setDtmFecha(fecha);
-                            reporte.setStrRepresentanteIPS(representanteIps);
-                            reporte.setStrRepresentanteSAVIA(representanteEps);
-                            reporte.setIntRadicacion(radicado);
-                            reporte.setStrFactura(numeroFactura);
-                            reporte.setStrDocumentoPaciente(documento);
-                            reporte.setDblValorFactura(valorFactura);
-                            reporte.setDblValorGlosa(valorGlosa);
-                            reporte.setStrObservacion(observacion);
-                            reporte.setDblValorConsolidado(valorConciliado);
-                            reporte.setDblValorAceptadoEPS(valorEps);
-                            reporte.setDblValorAceptadoIPS(valorIps);
-                            reporte.setStrRangoConciliacion(rangoFechas);
-                            reporte.setIntNumeroActa(id);
-                            reporte.setStrNit(nit);
-                            reporte.setStrObservacionGlosa(observacion);
-                            listaReporteConciliacion.add(reporte);
-                            
+                                CmFacturas factura = glosaRespuesta.getCmFacturasId();
+                                int idFactura = factura.getId();
+                                String institucion = factura.getIps() != null ? factura.getIps() : "";
+                                Date fecha = conciliacion.getFechaHoraCrea();
+                                String representanteIps = glosaRespuesta.getRepresentanteIps();
+                                String representanteEps = glosaRespuesta.getRepresentanteEps();
+                                int radicado = factura.getNumeroRadicado();
+                                String numeroFactura = factura.getNumeroFacturado();
+                                String documento = glosaRespuesta.getCmGlosaRespuestaDetallesList().size() > 0 ? glosaRespuesta.getCmGlosaRespuestaDetallesList().get(0).getCmDetallesId().getDocumento() : "";
+                                BigDecimal valorFactura = factura.getValorFactura();
+                                BigDecimal valorGlosa = factura.getValorInicialGlosa();
+                                String observacion = glosaRespuesta.getObservacion();
+                                BigDecimal valorConciliado = glosaRespuesta.getValorPagado();
+                                BigDecimal valorEps = glosaRespuesta.getVaorPagadoEps();
+                                BigDecimal valorIps = glosaRespuesta.getValorAceptadoIps();
+                                String rangoFechas = "";
+                                String nit = factura.getNit();
+
+                                ReporteConciliacion reporte = new ReporteConciliacion();
+                                reporte.setId(idFactura);
+                                reporte.setIntIdFactura(idFactura);
+                                reporte.setStrInstitucion(institucion);
+                                reporte.setDtmFecha(fecha);
+                                reporte.setStrRepresentanteIPS(representanteIps);
+                                reporte.setStrRepresentanteSAVIA(representanteEps);
+                                reporte.setIntRadicacion(radicado);
+                                reporte.setStrFactura(numeroFactura);
+                                reporte.setStrDocumentoPaciente(documento);
+                                reporte.setDblValorFactura(valorFactura);
+                                reporte.setDblValorGlosa(valorGlosa);
+                                reporte.setStrObservacion(observacion);
+                                reporte.setDblValorConsolidado(valorConciliado);
+                                reporte.setDblValorAceptadoEPS(valorEps);
+                                reporte.setDblValorAceptadoIPS(valorIps);
+                                reporte.setStrRangoConciliacion(rangoFechas);
+                                reporte.setIntNumeroActa(id);
+                                reporte.setStrNit(nit);
+                                reporte.setStrObservacionGlosa(observacion);
+                                listaReporteConciliacion.add(reporte);
+
                         }
                     }
                 }
@@ -358,6 +370,139 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
         }
         
         return listaReporteConciliacion;
+    }
+    
+    @Override
+    public List<ReporteConciliacion> reporteConciliacionEnvioSapExitoso(int id) throws java.lang.Exception {
+        List<ReporteConciliacion> listaReporteConciliacion = new ArrayList();
+        Map<String, Integer> facturasEnviadasExitosas = new HashMap<>();   
+        
+        try {
+            String strQuery = "FROM CmConciliaciones cmd WHERE cmd.id = "+id;        
+            
+            List<CmConciliaciones> listaResultado = getEntityManager().createQuery(strQuery).getResultList();
+            if(listaResultado.size()>0){
+                for(CmConciliaciones conciliacion : listaResultado){
+                    if( ! conciliacion.getCmGlosaRespuestasList().isEmpty() ){
+                        
+                        CmRadicados radicadoConciliacion =  conciliacion.getCmRadicadosList() != null && 
+                            ! conciliacion.getCmRadicadosList().isEmpty() ? 
+                             conciliacion.getCmRadicadosList().get(0) : new CmRadicados();
+                        List<CmSincronizacionEncabezados> encabezados = radicadoConciliacion.getCmSincronizacionEncabezadosList() != null ? 
+                             radicadoConciliacion.getCmSincronizacionEncabezadosList() : new ArrayList<>();
+
+                        if (encabezados.isEmpty()) {
+                          CmSincronizaciones sincronizaciones = conciliacion.getCmSincronizacionesList() != null &&
+                                                                conciliacion.getCmSincronizacionesList().size()>0 ? 
+                                                                conciliacion.getCmSincronizacionesList().get(0) : 
+                                                                new CmSincronizaciones() ; 
+                          encabezados = sincronizaciones.getCmRadicadosId() != null ? 
+                                        sincronizaciones.getCmRadicadosId().getCmSincronizacionEncabezadosList(): new ArrayList<>();
+                        }
+                        
+                        
+                        for ( CmSincronizacionEncabezados encabezado : encabezados ){                         
+                            if( CmSincronizacionEncabezado.ESTADO_FINALIZADO == encabezado.getEstado() || 
+                                CmSincronizacionEncabezado.ESTADO_SIN_VALORES_EPS == encabezado.getEstado() ){
+                              String llave = encabezado.getNumeroDocumento()+"-"+encabezado.getNumeroRadicado();
+                              if( facturasEnviadasExitosas.get(llave) == null ){
+                                 facturasEnviadasExitosas.put(llave, encabezado.getEstado());
+                              }
+                            }
+                        }
+     
+                        
+                        List<CmGlosaRespuestas> listaRespuestaGlosa = conciliacion.getCmGlosaRespuestasList();
+                        for (CmGlosaRespuestas glosaRespuesta : listaRespuestaGlosa) {
+                            CmFacturas factura = glosaRespuesta.getCmFacturasId();
+                            String llave = factura.getNumeroFacturado() + "-" + factura.getNumeroRadicado();
+                            if (facturasEnviadasExitosas.get(llave) != null) {
+                                int idFactura = factura.getId();
+                                String institucion = factura.getIps() != null ? factura.getIps() : "";
+                                Date fecha = conciliacion.getFechaHoraCrea();
+                                String representanteIps = glosaRespuesta.getRepresentanteIps();
+                                String representanteEps = glosaRespuesta.getRepresentanteEps();
+                                int radicado = factura.getNumeroRadicado();
+                                String numeroFactura = factura.getNumeroFacturado();
+                                String documento = glosaRespuesta.getCmGlosaRespuestaDetallesList().size() > 0 ? glosaRespuesta.getCmGlosaRespuestaDetallesList().get(0).getCmDetallesId().getDocumento() : "";
+                                BigDecimal valorFactura = factura.getValorFactura();
+                                BigDecimal valorGlosa = factura.getValorInicialGlosa();
+                                String observacion = glosaRespuesta.getObservacion();
+                                BigDecimal valorConciliado = glosaRespuesta.getValorPagado();
+                                BigDecimal valorEps = glosaRespuesta.getVaorPagadoEps();
+                                BigDecimal valorIps = glosaRespuesta.getValorAceptadoIps();
+                                String rangoFechas = "";
+                                String nit = factura.getNit();
+
+                                ReporteConciliacion reporte = new ReporteConciliacion();
+                                reporte.setId(idFactura);
+                                reporte.setIntIdFactura(idFactura);
+                                reporte.setStrInstitucion(institucion);
+                                reporte.setDtmFecha(fecha);
+                                reporte.setStrRepresentanteIPS(representanteIps);
+                                reporte.setStrRepresentanteSAVIA(representanteEps);
+                                reporte.setIntRadicacion(radicado);
+                                reporte.setStrFactura(numeroFactura);
+                                reporte.setStrDocumentoPaciente(documento);
+                                reporte.setDblValorFactura(valorFactura);
+                                reporte.setDblValorGlosa(valorGlosa);
+                                reporte.setStrObservacion(observacion);
+                                reporte.setDblValorConsolidado(valorConciliado);
+                                reporte.setDblValorAceptadoEPS(valorEps);
+                                reporte.setDblValorAceptadoIPS(valorIps);
+                                reporte.setStrRangoConciliacion(rangoFechas);
+                                reporte.setIntNumeroActa(id);
+                                reporte.setStrNit(nit);
+                                reporte.setStrObservacionGlosa(observacion);
+                                listaReporteConciliacion.add(reporte);
+                            }
+                        }
+                    }
+                }
+            }
+            
+            
+        } catch (NoResultException e) {
+            listaReporteConciliacion = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        
+        return listaReporteConciliacion;
+    }
+    
+    private String getDescripcioSincronizacionFacturas(CmConciliaciones conciliacion){
+        Map<Integer, Integer> tipoEstados = new HashMap<>();
+        Map<String, Integer> estadosProcesados = new HashMap<>();
+        try {
+            CmRadicados radicadoConciliacion = conciliacion.getCmRadicadosList() != null
+                    && !conciliacion.getCmRadicadosList().isEmpty()
+                    ? conciliacion.getCmRadicadosList().get(0) : new CmRadicados();
+            List<CmSincronizacionEncabezados> encabezados = radicadoConciliacion.getCmSincronizacionEncabezadosList() != null
+                    ? radicadoConciliacion.getCmSincronizacionEncabezadosList() : new ArrayList<>();
+
+            if (encabezados.isEmpty()) {
+                CmSincronizaciones sincronizaciones = conciliacion.getCmSincronizacionesList() != null
+                        && conciliacion.getCmSincronizacionesList().size() > 0
+                        ? conciliacion.getCmSincronizacionesList().get(0)
+                        : new CmSincronizaciones();
+                encabezados = sincronizaciones.getCmRadicadosId() != null
+                        ? sincronizaciones.getCmRadicadosId().getCmSincronizacionEncabezadosList() : new ArrayList<>();
+            }
+
+            for (CmSincronizacionEncabezados encabezado : encabezados) {
+                tipoEstados.compute(encabezado.getEstado(), (key, val) -> (val == null) ? 1 : val + 1);
+            }
+
+            for (Map.Entry<Integer, Integer> entry : tipoEstados.entrySet()) {
+                String llave = CmSincronizacionEncabezado.getEstadoStr(entry.getKey());
+                Integer value = entry.getValue();
+                estadosProcesados.put(llave, value);
+            }
+        } catch (Exception e) { }
+        return estadosProcesados.toString();
     }
      
      
