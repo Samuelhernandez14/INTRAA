@@ -10,17 +10,18 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuestaDetalle;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionEncabezado;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CntPrestador;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteConciliacion;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteRespuestaGlosa;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmConciliacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmDetalleRemoto;
-import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmEnviosGlosaRemoto;
+//import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmEnviosGlosaRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaConciliacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmGlosaRespuestaDetalleRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmGlosaRespuestaRemoto;
-import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean.CargaMasivaConciliacionBean;
+//import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean.CargaMasivaConciliacionBean;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -614,8 +615,21 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
     }
     
     private void reporteRespuestaGlosa(CmFacturaConciliacionBean bean){
+        List<ReporteRespuestaGlosa> lista = new ArrayList<>();
         try {
-            List<ReporteRespuestaGlosa> lista = getCmGlosaRespuestaRemoto().reporteRespuestaGlosa(bean.getReporteRespuestaGlosa().getId());
+            int idGlosaRespuesta = bean.getReporteRespuestaGlosa().getId();
+            int repuesta =  getCmGlosaRespuestaRemoto().verificacionEnvioSapExitoso(idGlosaRespuesta);
+            if( CmSincronizacionEncabezado.ESTADO_FINALIZADO == repuesta ||
+                CmSincronizacionEncabezado.ESTADO_SIN_VALORES_EPS == repuesta ){
+               lista = getCmGlosaRespuestaRemoto().reporteRespuestaGlosa(idGlosaRespuesta);
+            }else{
+                String mensaje = "La respuesta de id "+ idGlosaRespuesta +" no ha sido enviada a Sap.";
+              if( repuesta  != -1 ){
+                    mensaje = "La respuesta de id "+ idGlosaRespuesta +" tiene el estado "+CmSincronizacionEncabezado.getEstadoStr(repuesta);
+                }
+               bean.addError(mensaje);
+            }  
+        
             bean.setListaReporteRespuestaGlosa(lista);
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -624,7 +638,8 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
     
     private void reporteConciliacionMasiva(CmFacturaConciliacionBean bean){
         try {
-            List<ReporteConciliacion> lista = getCmConciliacionRemoto().reporteConciliacion(bean.getReporteConciliacionMasiva().getId());
+            //List<ReporteConciliacion> lista = getCmConciliacionRemoto().reporteConciliacion(bean.getReporteConciliacionMasiva().getId());
+            List<ReporteConciliacion> lista = getCmConciliacionRemoto().reporteConciliacionEnvioSapExitoso(bean.getReporteConciliacionMasiva().getId());
             bean.setListaReporteConsiliacionMasiva(lista);
         } catch (Exception e) {
             bean.addError(e.getMessage());
