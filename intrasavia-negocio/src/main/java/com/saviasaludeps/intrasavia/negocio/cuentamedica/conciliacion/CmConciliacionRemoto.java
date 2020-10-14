@@ -71,4 +71,12 @@ public interface CmConciliacionRemoto {
      */
     List<ReporteConciliacion> reporteConciliacion(int id) throws Exception;
     
+    /**
+     * Metodo que permite obtener datos de conciliaciones con envio a sap exitoso
+     * @param id
+     * @return
+     * @throws Exception 
+     */
+    List<ReporteConciliacion> reporteConciliacionEnvioSapExitoso(int id) throws Exception;
+    
 }
