@@ -21,6 +21,7 @@ import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.web.gestion.bean.ProyectoBean;
 import com.saviasaludeps.intrasavia.web.utilidades.NotificacionesGP;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
@@ -166,6 +167,9 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
                 bean.addError("Se requiere crear al menos una carpeta por proyecto");
                 return;
             } else {
+                if (bean.getObjeto().getEstado() == Proyecto.ESTADO_EN_PROCESO && bean.getObjeto().getFechaInicioReal()==null){
+                    bean.getObjeto().setFechaInicioReal(new Date());
+                }
                 bean.auditoriaGuardar(bean.getObjeto());
                 bean.getObjeto().setPersonaCrea(bean.getConexion().getUsuario().getPersona());
                 bean.getObjeto().setId(getProyectoRemoto().insertar(bean.getObjeto()));
@@ -194,6 +198,9 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
                     throw new Exception("No puede finalizar este proyecto debido a que aun tiene " + tareasPendientes + " tareas pendientes");
                 }
                 bean.getObjeto().setAvance(100);
+            }
+            if (bean.getObjeto().getEstado() == Proyecto.ESTADO_EN_PROCESO && bean.getObjeto().getFechaInicioReal()==null){
+                bean.getObjeto().setFechaInicioReal(new Date());
             }
             /* Se remueve debido a que es necesario modificar su estado para poder asignarle nuevamente tareas
             else {
@@ -339,21 +346,39 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
             //ADICIONAL 1 --> Todas las áreas
             HashMap<Integer, Area> hashAreas = new HashMap();
             List<Area> listaAreas = new ArrayList();
+            List<Area> listaAreasFiltro = new ArrayList();
             if (bean.isAccionAdicional1()) {//Todas las áreas
                 listaAreas = getAreaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
+                listaAreasFiltro = listaAreas;
             } else {
                 if (objArea != null) {
                     listaAreas.add(getAreaRemoto().consultar(objArea.getId()));
                 }
                 if (objAreaCargo != null) {
                     listaAreas.add(getAreaRemoto().consultar(objAreaCargo.getId()));
+                    if (objAreaCargo.getId() != objArea.getId()) {
+                        listaAreas.add(getAreaRemoto().consultar(objArea.getId()));
+                    }
+                }
+                //AREAS --> DONDE ES RESPONSABLE O CREO UN PROYECTO
+                listaAreasFiltro= getAreaRemoto().consultarListaPersonaProyecto(bean.getConexion().getEmpresa().getId(), objPersona.getId());
+                if (listaAreasFiltro!=null) {
+                    for (Area areaProyecto : listaAreasFiltro) {
+                        if (!isSetArea(listaAreas, areaProyecto.getId())) {
+                            listaAreas.add(areaProyecto);
+                        }
+                    }
+                    if (listaAreasFiltro.size()==0) {
+                        listaAreasFiltro = listaAreas;
+                    }
+                } else {
+                    listaAreasFiltro = listaAreas;
                 }
             }
             for (Area area : listaAreas) {
                 hashAreas.put(area.getId(), area);
             }
-            List <Area> areas = getAreaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
-            bean.setListaAreasFiltro(listaAreas);
+            bean.setListaAreasFiltro(listaAreasFiltro);
             bean.setHashAreasFiltro(hashAreas);
             bean.setListaAreas(listaAreas);
             bean.setHashAreas(hashAreas);
@@ -422,6 +447,10 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
             bean.setListaPersonas(listaPersonas);
         } catch (Exception ex) {
         }
+    }
+    
+   public boolean isSetArea(final List<Area> list, final int id) {
+        return list.stream().filter(o -> o.getId() == id).findFirst().isPresent();
     }
 
 }

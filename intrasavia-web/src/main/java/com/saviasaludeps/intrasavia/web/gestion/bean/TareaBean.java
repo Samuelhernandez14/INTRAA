@@ -32,7 +32,6 @@ import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import org.primefaces.model.UploadedFile;
 import java.util.Calendar;
-import org.primefaces.event.SelectEvent;
 import org.primefaces.event.UnselectEvent;
 
 /**
@@ -70,8 +69,6 @@ public class TareaBean extends Url {
     private Integer[] personasSeleccionadas;
     private Boolean tareaSwitch;
     private String motivoReasignacion;
-    private String txtPersona;
-    private String focusInput;
 
     public TareaBean() {
         this.objeto = new Tarea();
@@ -796,41 +793,6 @@ public class TareaBean extends Url {
             return true;
         }
         return false;
-    }
-
-    public String getTxtPersona() {
-        return txtPersona;
-    }
-
-    public void setTxtPersona(String txtPersona) {
-        this.txtPersona = txtPersona;
-    }
-
-    //Carga con sugerencia
-    public List<Persona> completarPersona(String nombre) {
-        if (nombre != "") {
-            this.txtPersona = nombre;
-            getControlador().consultarAsignadosPorNombre(this);
-        }
-        return this.listaPersonasFiltro;
-    }
-
-    public void limpiar() {
-        if (getObjeto().getPersona() != null) {
-            getObjeto().setPersona(null);
-            RequestContext.getCurrentInstance().update("frmTareas:tablaRegistros:txtPersona");
-            RequestContext rc = RequestContext.getCurrentInstance();
-            rc.execute("$('#frmTareas\\\\:tablaRegistros\\\\:txtPersona_input').val('')");
-            RequestContext.getCurrentInstance().execute("'frmTareas:txtPersona.focus()'");
-        }
-    }
-
-    public String getFocusInput() {
-        return focusInput;
-    }
-
-    public void setFocusInput(String focusInput) {
-        this.focusInput = focusInput;
     }
 
 }

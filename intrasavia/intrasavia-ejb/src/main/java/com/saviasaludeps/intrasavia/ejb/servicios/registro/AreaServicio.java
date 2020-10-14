@@ -127,6 +127,34 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
         }
         return objRes;
     }
+    
+    @Override
+    public List<Area> consultarListaPersonaProyecto(int empresaId, int personaId) throws Exception {
+        List<Area> listResult = new ArrayList();
+        try {
+            String strQuery = "SELECT DISTINCT a FROM GpProyectos p "
+                    + "INNER JOIN p.personasId per " 
+                    + "INNER JOIN per.areasId a " 
+                    + "WHERE (a.empresasId.id = :empresa_id) "
+                    + "AND (p.personasId.id = :persona_id "
+                    + "OR p.personasIdCrea.id = :persona_id_crea) ";
+            List<Areas> list = getEntityManager().createQuery(strQuery)
+                .setParameter("persona_id_crea", personaId)
+                .setParameter("persona_id", personaId)
+                .setParameter("empresa_id", empresaId)
+                .getResultList();
+            for (Areas per : list) {
+                listResult.add(castEntidadNegocio(per));
+            }
+        } catch (NoResultException e) {
+            listResult = null;
+        } catch (Exception e) {
+            Exception(CONSULTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
 
     @Override
     public int insertar(Area obj) throws Exception {

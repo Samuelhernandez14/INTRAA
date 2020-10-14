@@ -8,6 +8,7 @@
                 xmlns:p="http://primefaces.org/ui">
     <ui:define name="bodyJR">
         <h:outputScript name="js/calendar-localization.js"/>
+        <h:outputStylesheet name="css/gp.css"/>
         <center>
             <h:form id="frmProyectos">
                 <p:toolbar>
@@ -253,7 +254,7 @@
                                      <p:column>
                                         <p:selectOneMenu id="area" onchange="PF('tablaWidget').filter()" value="#{proyectoBean.objeto.area}"
                                                              converter="areaConverterProyecto"
-                                                             effect="fade" var="a" style="width:95%" filter="true" filterMatchMode="startsWith">
+                                                             effect="fade" var="a" style="width:95%" filter="true" filterMatchMode="startsWith" required="true">
                                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                                 <f:selectItems value="#{proyectoBean.listaAreas}" var="area" itemLabel="#{area.nombre}" itemValue="#{area}" />
                                                 <p:column>
@@ -270,9 +271,9 @@
                                     </p:column>
                                     <p:column>
                                         <p:selectOneMenu id="responsable" onchange="PF('tablaWidget').filter()" value="#{proyectoBean.objeto.persona}"
-                                                             converter="personaConverterProyecto"
+                                                             converter="personaConverterProyecto" required="true"
                                                              effect="fade" var="p" style="width:95%" filter="true" filterMatchMode="startsWith">
-                                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                                 <f:selectItems value="#{proyectoBean.listaPersonas}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona}" />
                                                 <p:column>
                                                     <f:facet name="header">
@@ -434,7 +435,7 @@
                                             <f:selectItem itemLabel="En Proceso" itemValue="1" />
                                             <f:selectItem itemLabel="Suspendido" itemValue="2" />
                                             <f:selectItem itemLabel="Finalizado" itemValue="3" />
-                                            <f:selectItem itemLabel="Anulado" itemValue="4" />
+                                            <f:selectItem itemLabel="Cancelado" itemValue="4" />
                                         </p:selectOneRadio>
                                     </p:column>
                                 </p:row>

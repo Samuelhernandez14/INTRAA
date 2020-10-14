@@ -214,7 +214,7 @@
                                 <p:outputLabel value="Tarea" for="agrupadorTarea"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:selectOneMenu id="agrupadorTarea" style="width: 50%;" value="#{actividadBean.objeto.tarea}" converter="tareaConverterActividad">
+                                <p:selectOneMenu id="agrupadorTarea" required="true" style="width: 50%;" value="#{actividadBean.objeto.tarea}" converter="tareaConverterActividad">
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                     <f:selectItems value="#{actividadBean.listaTareasCrear}" var="tarea" itemValue="#{tarea}" itemLabel="#{tarea.nombre}" itemDescription="#{tarea.descripcion}"/>
                                 </p:selectOneMenu>
@@ -234,8 +234,9 @@
                                 <p:outputLabel value="Tiempo" for="tiempo"/>
                             </p:column>
                             <p:column>
-                                <p:inputNumber id="tiempo" value="#{actividadBean.objeto.tiempo}" minValue="1" maxValue="1440" decimalPlaces="0" maxlength="4"
+                                <p:inputNumber id="tiempo" value="#{actividadBean.objeto.tiempo}" minValue="0" maxValue="1440" decimalPlaces="0" maxlength="4"
                                                symbol="min" symbolPosition="s" emptyValue="sign" required="true">
+                                <f:validator validatorId="validarTiempoActividad" />
                                 </p:inputNumber>
                             </p:column>
                         </p:row>

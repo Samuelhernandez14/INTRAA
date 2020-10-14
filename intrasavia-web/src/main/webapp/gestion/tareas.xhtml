@@ -82,6 +82,7 @@
                         </f:facet>
                         <h:outputText value="#{obj.persona.nombreCompleto}" title="#{obj.persona.documento}"/>
                     </p:column>
+
                     <p:column headerText="Recurrencia" filterBy="#{obj.recurrencia}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;">
@@ -150,7 +151,6 @@
 
                 </p:dataTable>
 
-                <p:remoteCommand name="remoteLimpiar" action="#{tareaBean.limpiar}"  />
                 <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
                     <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
                     <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
@@ -1376,6 +1376,7 @@
                                 <p:column>
                                     <p:inputNumber rendered="#{tareaBean.actividad.tipo eq 0}" id="tiempo" value="#{tareaBean.actividad.tiempo}" minValue="1" maxValue="1440" decimalPlaces="0" maxlength="4"
                                                    symbol="min" symbolPosition="s" emptyValue="sign" required="true">
+                                        <f:validator validatorId="validarTiempoActividad" />
                                     </p:inputNumber>
                                 </p:column>
                             </p:row>

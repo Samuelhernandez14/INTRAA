@@ -6,13 +6,19 @@
 package com.saviasaludeps.intrasavia.dominio.aseguramiento;
 
 import java.io.Serializable;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Locale;
 
 /**
  *
  * @author Stiven Giraldo
  */
 public class ReportePortabilidad implements Serializable{
+    
+    private static final SimpleDateFormat formato1 = new SimpleDateFormat("dd-MM-yyyy");
+    private static final SimpleDateFormat formato2 = new SimpleDateFormat("EEEE dd 'de' MMMM 'del año' yyyy", new Locale("es","CO"));
     
     private String id;
     private String strAfiliado;
@@ -140,7 +146,11 @@ public class ReportePortabilidad implements Serializable{
         return strFechaInicial;
     }
 
-    public void setStrFechaInicial(String strFechaInicial) {
+    public void setStrFechaInicial(String strFechaInicial) throws ParseException {
+        if(strFechaInicial != null && !strFechaInicial.equals("")){
+            Date fecha = formato1.parse(strFechaInicial);
+            strFechaInicial = formato2.format(fecha);
+        }        
         this.strFechaInicial = strFechaInicial;
     }
 
@@ -148,7 +158,11 @@ public class ReportePortabilidad implements Serializable{
         return strFechaFinal;
     }
 
-    public void setStrFechaFinal(String strFechaFinal) {
+    public void setStrFechaFinal(String strFechaFinal) throws ParseException {
+        if(strFechaFinal != null && !strFechaFinal.equals("")){
+            Date fecha = formato1.parse(strFechaFinal);
+            strFechaFinal = formato2.format(fecha);
+        }        
         this.strFechaFinal = strFechaFinal;
     }
 

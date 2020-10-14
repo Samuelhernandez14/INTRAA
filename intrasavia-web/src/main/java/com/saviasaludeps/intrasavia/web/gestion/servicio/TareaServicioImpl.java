@@ -148,7 +148,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             }
             bean.getParamConsulta().setCantidadRegistros(getTareaRemoto().consultarCantidadLista(bean.getParamConsulta()));
             //Añadir tareas asignadas al area
-            bean.setRegistros(getTareaRemoto().consultarLista(bean.getParamConsulta()));
+                bean.setRegistros(getTareaRemoto().consultarLista(bean.getParamConsulta()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -214,7 +214,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                 bean.addError("Error: no se encuentra quien es la persona creadora de esta tarea.");
                 return;
             }
-            if (tarea.getPersonaCrea().getId() != bean.getConexion().getUsuario().getPersona().getId()) {
+            if (!tarea.getPersonaCrea().getId().equals(bean.getConexion().getUsuario().getPersona().getId())) {
                 bean.addError("Solamente " + tarea.getPersonaCrea().getNombreCompleto() + " puede editar la tarea");
                 return;
             }
@@ -925,16 +925,16 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
     
     @Override
     public void consultarAsignadosPorNombre(TareaBean bean) {
-        List<Persona> listaPersonas = new ArrayList();
-        HashMap<Integer, Persona> hashPersonas = new HashMap();
-        try {
-            listaPersonas = getPersonaRemoto().consultarTodasPorNombre(bean.getConexion().getEmpresa().getId(), bean.getTxtPersona());
-            for (Persona persona : listaPersonas) {
-                hashPersonas.put(persona.getId(), persona);
-            }
-            bean.setListaPersonasFiltro(listaPersonas);
-        } catch (Exception ex) {
-        }
+//        List<Persona> listaPersonas = new ArrayList();
+//        HashMap<Integer, Persona> hashPersonas = new HashMap();
+//        try {
+//            listaPersonas = getPersonaRemoto().consultarTodasPorNombre(bean.getConexion().getEmpresa().getId(), bean.getTxtPersona());
+//            for (Persona persona : listaPersonas) {
+//                hashPersonas.put(persona.getId(), persona);
+//            }
+//            bean.setListaPersonasFiltro(listaPersonas);
+//        } catch (Exception ex) {
+//        }
     }
 
     public boolean isDiaHabil(Date fecha) {

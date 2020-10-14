@@ -320,25 +320,25 @@ public class VAsegNovedadSubsidiado extends Auditoria {
         tipoDocumento + "," +
         numeroDocumento + "," +
         primerApellido + "," +
-        segundoApellido + "," +
+        transformarNuloEnVacio(segundoApellido) + "," +
         primerNombre + "," +
-        segundoNombre + "," +
+        transformarNuloEnVacio(segundoNombre) + "," +
         fechaNacimiento + "," +
         codigoDepartamento + "," +
         codigoMunicipio + "," +
         codigoNovedad + "," +
         fechaNovedad + "," +
-        valor1 + "," +
-        valor2 + "," +
-        valor3 + "," +
-        valor4 + "," +
-        valor5 + "," +
-        valor6 + "," +
-        valor7 + "," +
+        transformarNuloEnVacio(valor1) + "," +
+        transformarNuloEnVacio(valor2) + "," +
+        transformarNuloEnVacio(valor3) + "," +
+        transformarNuloEnVacio(valor4) + "," +
+        transformarNuloEnVacio(valor5) + "," +
+        transformarNuloEnVacio(valor6) + "," +
+        transformarNuloEnVacio(valor7) + "," +
         contratoAfiliado + "," +
         estadoAfiliacion + "," +
-        causaNovedad + "," +
-        codigoCausaNovedad + "," +
+        transformarNuloEnVacio(causaNovedad) + "," +
+        transformarNuloEnVacio(codigoCausaNovedad) + "," +
         fechaHoraCrea + "," +
         usuarioCrea + "\n";
     }
@@ -347,5 +347,31 @@ public class VAsegNovedadSubsidiado extends Auditoria {
         return "id,codigo_eps,tipo_documento,numero_documento,primer_apellido,segundo_apellido,primer_nombre,segundo_nombre,fecha_nacimiento,"
                             + "codigo_departamento,codigo_municipio,codigo_novedad,fecha_novedad,valor_1,valor_2,valor_3,valor_4,valor_5,valor_6,valor_7,contrato_afiliado,"
                             + "estado_afiliacion,causa_novedad,codigo_causa_novedad,fecha_hora_crea,usuario_crea\n";
+    }
+    
+    /**
+     * Función para transformar un valor null de Texto en un valor de cadena vacia ""
+     * @param texto
+     * @return 
+     */
+    public String transformarNuloEnVacio(String texto) {
+        if (texto == null) {
+            return "";
+        } else {
+            return texto;
+        }
+    }
+    
+    /**
+     * Función para transformar un valor Integer null de Texto en un valor de cadena vacia ""
+     * @param texto
+     * @return 
+     */
+    public String transformarNuloEnVacio(Integer numero) {
+        if (numero == null) {
+            return "";
+        } else {
+            return numero.toString();
+        }
     }
 }
