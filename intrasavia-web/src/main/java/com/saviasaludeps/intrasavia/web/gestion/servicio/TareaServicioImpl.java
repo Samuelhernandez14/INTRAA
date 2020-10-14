@@ -1,6 +1,5 @@
 package com.saviasaludeps.intrasavia.web.gestion.servicio;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.gestion.Actividad;
 import com.saviasaludeps.intrasavia.dominio.gestion.Adjunto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
@@ -137,7 +136,8 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
 
     private void listar(TareaBean bean) {
         try {
-            Integer[] estadosProyecto = {Proyecto.ESTADO_EN_PROCESO};
+            Integer[] estadosProyecto = {Proyecto.ESTADO_EN_PROCESO, Proyecto.ESTADO_CANCELADO, Proyecto.ESTADO_FINALIZADO,
+            Proyecto.ESTADO_PENDIENTE, Proyecto.ESTADO_SUSPENDIDO};
             if (!bean.isAccionAdicional1()) {
                 bean.getParamConsulta().setParametroConsulta4(estadosProyecto);
                 Persona objPersona = bean.getConexion().getUsuario().getPersona();
@@ -303,7 +303,11 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             for (int x = 0; x <= (bean.getPersonasSeleccionadas().length - 1); x++) {
                 bean.getObjeto().setId(null);
                 bean.getObjeto().setPersona(new Persona(bean.getPersonasSeleccionadas()[x]));
-                bean.getObjeto().setEstado(Tarea.ESTADO_PENDIENTE);
+                if (bean.getObjeto().getRecurrencia() != Tarea.RECURRENCIA_NO_RECURRENTE) {
+                    bean.getObjeto().setEstado(Tarea.ESTADO_EN_PROCESO);
+                } else {
+                    bean.getObjeto().setEstado(Tarea.ESTADO_PENDIENTE);
+                }
                 bean.auditoriaGuardar(bean.getObjeto());
                 bean.getObjeto().setPersonaCrea(bean.getConexion().getUsuario().getPersona());
                 bean.getObjeto().setId(getTareaRemoto().insertar(bean.getObjeto()));
