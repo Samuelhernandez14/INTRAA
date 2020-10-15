@@ -82,4 +82,11 @@ public interface CmGlosaRespuestaRemoto {
      * @throws Exception 
      */
     int consultarCantidadPorConciliacion(int cm_conciliaciones_id) throws Exception;
+
+    /**
+     * Metodo que permite generar un reporte con los items enviados a sap
+     * @param idGlosa
+     * @return 
+     */
+    int verificacionEnvioSapExitoso(int idGlosa);
 }

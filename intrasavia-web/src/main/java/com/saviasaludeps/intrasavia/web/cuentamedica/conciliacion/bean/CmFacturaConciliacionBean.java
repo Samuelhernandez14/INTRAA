@@ -1944,7 +1944,9 @@ public final class CmFacturaConciliacionBean extends Url {
                 streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", "Reporte.pdf");
                 
             }else{
-                this.addError("Error no hay datos para generar el formulario");
+                if(!this.isError()){
+                  this.addError("Error no hay datos para generar el formulario");
+                }
                 generarMensajes();
             }
             

@@ -43,6 +43,9 @@ public class CmConciliacion extends Auditoria implements Cloneable{
     
     public static final int ESTADO_EN_PROCESO = 0;
     public static final int ESTADO_REGISTRADA = 1;
+    public String descripcionFacturasSincronizadas;
+    
+    public boolean facturasPendientes;
     
     public CmConciliacion() {
     }
@@ -245,6 +248,22 @@ public class CmConciliacion extends Auditoria implements Cloneable{
 
     public void setHoraFinalizacionRegistro(Date horaFinalizacionRegistro) {
         this.horaFinalizacionRegistro = horaFinalizacionRegistro;
+    }
+
+    public String getDescripcionFacturasSincronizadas() {
+        return descripcionFacturasSincronizadas;
+    }
+
+    public void setDescripcionFacturasSincronizadas(String descripcionFacturasSincronizadas) {
+        this.descripcionFacturasSincronizadas = descripcionFacturasSincronizadas;
+    }
+
+    public boolean isFacturasPendientes() {
+        return facturasPendientes;
+    }
+
+    public void setFacturasPendientes(boolean facturasPendientes) {
+        this.facturasPendientes = facturasPendientes;
     }
 
      public String getEstadoProcesoStr() {

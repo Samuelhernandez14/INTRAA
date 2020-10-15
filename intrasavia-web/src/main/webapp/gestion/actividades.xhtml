@@ -236,6 +236,7 @@
                             <p:column>
                                 <p:inputNumber id="tiempo" value="#{actividadBean.objeto.tiempo}" minValue="0" maxValue="1440" decimalPlaces="0" maxlength="4"
                                                symbol="min" symbolPosition="s" emptyValue="sign" required="true">
+                                <f:validator validatorId="validarTiempoActividad" />
                                 </p:inputNumber>
                             </p:column>
                         </p:row>

@@ -128,6 +128,7 @@
                              widgetVar="tablaWidget"
                              style="font-size:11px;"
                              scrollable="true"
+                             rowStyleClass="#{cargaMasivaConciliacionBean.asignarColorFila(obj)}"
                              scrollWidth="100%"
                              rowKey="#{obj.id}" reflow="true">
 
@@ -167,6 +168,10 @@
                      
                      <p:column headerText="Facturas Registradas Exitosamente">
                         <h:outputText value="#{obj.cantidadFacturasRegistradas}" title="#{obj.cantidadFacturasRegistradas}"/>
+                    </p:column>
+                     
+                    <p:column headerText="Estado Facturas">
+                        <h:outputText value="#{obj.descripcionFacturasSincronizadas}" title="#{obj.descripcionFacturasSincronizadas}"/>
                     </p:column>
 
                     <p:column headerText="Usuario Crea" sortBy="#{obj.usuarioCrea}">

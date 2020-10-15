@@ -10,6 +10,7 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuestaDetalle;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionEncabezado;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteRespuestaGlosa;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmDetalleRemoto;
@@ -501,7 +502,18 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
     public void reporteRespuestaGlosa(CmFacturaGlosaBean bean) {
         List<ReporteRespuestaGlosa> listaReportes = new ArrayList();
         try {
-            listaReportes = getCmGlosaRespuestaRemoto().reporteRespuestaGlosa(bean.getReporteRespuestaGlosa().getId());
+            int idGlosaRespuesta = bean.getReporteRespuestaGlosa().getId();
+            int repuesta =  getCmGlosaRespuestaRemoto().verificacionEnvioSapExitoso(idGlosaRespuesta);
+            if( CmSincronizacionEncabezado.ESTADO_FINALIZADO == repuesta ||
+                CmSincronizacionEncabezado.ESTADO_SIN_VALORES_EPS == repuesta ){
+                listaReportes = getCmGlosaRespuestaRemoto().reporteRespuestaGlosa(idGlosaRespuesta);
+            }else{
+                String mensaje = "La respuesta de id "+idGlosaRespuesta+" no ha sido enviada a Sap.";
+              if( repuesta  != -1 ){
+                    mensaje = "La respuesta de id "+idGlosaRespuesta+" tiene el estado "+CmSincronizacionEncabezado.getEstadoStr(repuesta);
+                }
+               bean.addError(mensaje);
+            }        
             bean.setListaReporteRespuestaGlosa(listaReportes);
         } catch (Exception e) {
             bean.addError(e.getMessage());

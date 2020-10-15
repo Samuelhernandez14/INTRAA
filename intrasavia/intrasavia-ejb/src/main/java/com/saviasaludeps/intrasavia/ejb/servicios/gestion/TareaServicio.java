@@ -21,6 +21,7 @@ import com.saviasaludeps.intrasavia.ejb.entidades.Personas;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.gestion.TareaRemoto;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -29,6 +30,7 @@ import javax.ejb.Remote;
 import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
 import javax.persistence.Query;
+import javax.persistence.TemporalType;
 
 /**
  *
@@ -49,10 +51,10 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
             if (paramConsulta.getParametroConsulta1() != null) {
                 Integer[] estados = (Integer[]) paramConsulta.getParametroConsulta1();
                 boolean primero = true;
-                for (int i = 0; i <= (estados.length-1); i++) {
+                for (int i = 0; i <= (estados.length - 1); i++) {
                     if (primero) {
                         strQuery += "AND (estado = " + estados[i] + " ";
-                        primero=false;
+                        primero = false;
                     } else {
                         strQuery += "OR estado = " + estados[i] + " ";
                     }
@@ -63,10 +65,10 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
             if (paramConsulta.getParametroConsulta4() != null) {
                 Integer[] estados = (Integer[]) paramConsulta.getParametroConsulta4();
                 boolean primero = true;
-                for (int i = 0; i <= (estados.length-1); i++) {
+                for (int i = 0; i <= (estados.length - 1); i++) {
                     if (primero) {
                         strQuery += "AND (t.gpAgrupadoresId.gpProyectosId.estado = " + estados[i] + " ";
-                        primero=false;
+                        primero = false;
                     } else {
                         strQuery += "OR t.gpAgrupadoresId.gpProyectosId.estado = " + estados[i] + " ";
                     }
@@ -97,8 +99,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                             strQuery += "AND t.gpAgrupadoresId.gpProyectosId.id = " + proyecto.getId() + " ";
                             break;
                         case "persona.id":
-                            if (e.getValue() instanceof Persona)
-                            {
+                            if (e.getValue() instanceof Persona) {
                                 Persona persona = (Persona) e.getValue();
                                 strQuery += "AND t.personasId.id = " + persona.getId() + " ";
                             } else {
@@ -126,9 +127,22 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                                 strQuery += " AND t.gpAgrupadoresId.id = " + e.getValue() + " ";
                             }
                             break;
+                        case "proyecto.estado":
+                            strQuery += "AND t.gpAgrupadoresId.gpProyectosId.estado = " + e.getValue() + " ";
+                            break;
                     }
                 }
             }
+            //Fecha
+            if (paramConsulta.getParametroConsulta5() != null
+                    && paramConsulta.getParametroConsulta6() != null) {
+                strQuery += "AND t.fechaInicio BETWEEN :fh_inicio AND :fh_fin ";
+            } else if (paramConsulta.getParametroConsulta5() != null) {
+                strQuery += "AND t.fechaInicio >= :fh_inicio ";
+            } else if (paramConsulta.getParametroConsulta6() != null) {
+                strQuery += "AND t.fechaInicio <= :fh_fin ";
+            }
+
             Query query = getEntityManager().createQuery(strQuery);
             if (paramConsulta.getParametroConsulta2() != null) {// Miiembro de un area (Persona)
                 query.setParameter("persona_id", (int) paramConsulta.getParametroConsulta2());
@@ -139,6 +153,15 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                     query.setParameter("area_proyecto_id", (int) paramConsulta.getParametroConsulta3());
                     query.setParameter("area_cargo_id", (int) paramConsulta.getParametroConsulta3());
                 }
+            }
+            if (paramConsulta.getParametroConsulta5() != null
+                    && paramConsulta.getParametroConsulta6() != null) {
+                query.setParameter("fh_inicio", ((Date) paramConsulta.getParametroConsulta5()), TemporalType.TIMESTAMP);
+                query.setParameter("fh_fin", ((Date) paramConsulta.getParametroConsulta6()), TemporalType.TIMESTAMP);
+            } else if (paramConsulta.getParametroConsulta5() != null) {
+                query.setParameter("fh_inicio", ((Date) paramConsulta.getParametroConsulta5()), TemporalType.TIMESTAMP);
+            } else if (paramConsulta.getParametroConsulta6() != null) {
+                query.setParameter("fh_fin", ((Date) paramConsulta.getParametroConsulta6()), TemporalType.TIMESTAMP);
             }
             cant = (int) (long) query.getSingleResult();
         } catch (NoResultException e) {
@@ -161,10 +184,10 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
             if (paramConsulta.getParametroConsulta1() != null) {
                 Integer[] estados = (Integer[]) paramConsulta.getParametroConsulta1();
                 boolean primero = true;
-                for (int i = 0; i <= (estados.length-1); i++) {
+                for (int i = 0; i <= (estados.length - 1); i++) {
                     if (primero) {
                         strQuery += "AND (estado = " + estados[i] + " ";
-                        primero=false;
+                        primero = false;
                     } else {
                         strQuery += "OR estado = " + estados[i] + " ";
                     }
@@ -175,10 +198,10 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
             if (paramConsulta.getParametroConsulta4() != null) {
                 Integer[] estados = (Integer[]) paramConsulta.getParametroConsulta4();
                 boolean primero = true;
-                for (int i = 0; i <= (estados.length-1); i++) {
+                for (int i = 0; i <= (estados.length - 1); i++) {
                     if (primero) {
                         strQuery += "AND (t.gpAgrupadoresId.gpProyectosId.estado = " + estados[i] + " ";
-                        primero=false;
+                        primero = false;
                     } else {
                         strQuery += "OR t.gpAgrupadoresId.gpProyectosId.estado = " + estados[i] + " ";
                     }
@@ -213,8 +236,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                             strQuery += "AND t.personasId.areasId.id = " + e.getValue() + " ";
                             break;
                         case "persona.id":
-                            if (e.getValue() instanceof Persona)
-                            {
+                            if (e.getValue() instanceof Persona) {
                                 Persona persona = (Persona) e.getValue();
                                 strQuery += "AND t.personasId.id = " + persona.getId() + " ";
                             } else {
@@ -245,8 +267,20 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                         case "agrupadorHijo.id":
                             strQuery += " AND t.gpAgrupadoresId.id = " + e.getValue() + " ";
                             break;
+                        case "proyecto.estado":
+                            strQuery += "AND t.gpAgrupadoresId.gpProyectosId.estado = " + e.getValue() + " ";
+                            break;
                     }
                 }
+            }
+            //Fecha
+            if (paramConsulta.getParametroConsulta5() != null
+                    && paramConsulta.getParametroConsulta6() != null) {
+                strQuery += "AND t.fechaInicio BETWEEN :fh_inicio AND :fh_fin ";
+            } else if (paramConsulta.getParametroConsulta5() != null) {
+                strQuery += "AND t.fechaInicio >= :fh_inicio ";
+            } else if (paramConsulta.getParametroConsulta6() != null) {
+                strQuery += "AND t.fechaInicio <= :fh_fin ";
             }
             strQuery += "ORDER BY ";
             if (paramConsulta.getOrden() != null) {
@@ -267,6 +301,15 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                     query.setParameter("area_proyecto_id", (int) paramConsulta.getParametroConsulta3());
                     query.setParameter("area_cargo_id", (int) paramConsulta.getParametroConsulta3());
                 }
+            }
+            if (paramConsulta.getParametroConsulta5() != null
+                    && paramConsulta.getParametroConsulta6() != null) {
+                query.setParameter("fh_inicio", ((Date) paramConsulta.getParametroConsulta5()), TemporalType.TIMESTAMP);
+                query.setParameter("fh_fin", ((Date) paramConsulta.getParametroConsulta6()), TemporalType.TIMESTAMP);
+            } else if (paramConsulta.getParametroConsulta5() != null) {
+                query.setParameter("fh_inicio", ((Date) paramConsulta.getParametroConsulta5()), TemporalType.TIMESTAMP);
+            } else if (paramConsulta.getParametroConsulta6() != null) {
+                query.setParameter("fh_fin", ((Date) paramConsulta.getParametroConsulta6()), TemporalType.TIMESTAMP);
             }
             List<GpTareas> list = query.getResultList();
             for (GpTareas per : list) {
@@ -512,19 +555,19 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
             if (per.getPersonasId().getUsuariosId() != null) {
                 Usuario usuario = new Usuario(per.getPersonasId().getUsuariosId().getId());
                 persona.setUsuario(usuario);
-                if (per.getPersonasId().getAreasId()!=null) {
+                if (per.getPersonasId().getAreasId() != null) {
                     Area area = new Area(per.getPersonasId().getAreasId().getId());
                     area.setNombre(per.getPersonasId().getAreasId().getNombre());
                     persona.setArea(area);
                 }
-                if (per.getPersonasId().getCorreoElectronico()!=null) {
+                if (per.getPersonasId().getCorreoElectronico() != null) {
                     persona.setCorreoElectronico(per.getPersonasId().getCorreoElectronico());
                 }
             }
             obj.setPersona(persona);
-            if (per.getPersonasIdCrea()!=null) {
+            if (per.getPersonasIdCrea() != null) {
                 Persona personaCrea = new Persona(per.getPersonasIdCrea().getId(), per.getPersonasIdCrea().getNombreCompleto());
-                if (per.getPersonasIdCrea().getCorreoElectronico()!=null) {
+                if (per.getPersonasIdCrea().getCorreoElectronico() != null) {
                     personaCrea.setCorreoElectronico(per.getPersonasIdCrea().getCorreoElectronico());
                 }
                 obj.setPersonaCrea(personaCrea);
@@ -538,6 +581,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                         per.getGpAgrupadoresId().getGpProyectosId().getNombre(),
                         per.getGpAgrupadoresId().getGpProyectosId().getDescripcion()
                 );
+                proyecto.setEstado(per.getGpAgrupadoresId().getGpProyectosId().getEstado());
             }
             Agrupador agrupador = new Agrupador(
                     per.getGpAgrupadoresId().getId(),
@@ -604,6 +648,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                 gpProyecto.getNombre(),
                 gpProyecto.getDescripcion()
         );
+        proyecto.setEstado(gpProyecto.getEstado());
         return proyecto;
     }
 

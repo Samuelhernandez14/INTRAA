@@ -11,10 +11,10 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuestaDetalle;
-import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacion;
+//import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacion;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CntPrestador;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteConciliacion;
-import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+//import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmConciliacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmDetalleRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
@@ -176,6 +176,8 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
     
       private void listar(CargaMasivaConciliacionBean bean) {
         try {
+            int PARAMETRO_CONSULTA_ESTADOS_FACTURA = 1;
+            bean.getParamConsultaListaConciliaciones().setParametroConsulta3(PARAMETRO_CONSULTA_ESTADOS_FACTURA);
             bean.getParamConsultaListaConciliaciones().setCantidadRegistros(getCmConciliacionRemoto().consultarCantidadLista(bean.getParamConsultaListaConciliaciones()));
             bean.setRegistros(getCmConciliacionRemoto().consultarLista(bean.getParamConsultaListaConciliaciones()));
         } catch (Exception e) {
@@ -969,7 +971,8 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
     
     private void ReporteConciliacion(CargaMasivaConciliacionBean bean){
         try {
-            List<ReporteConciliacion> lista = getCmConciliacionRemoto().reporteConciliacion(bean.getReporteConciliacion().getId());
+            //List<ReporteConciliacion> lista = getCmConciliacionRemoto().reporteConciliacion(bean.getReporteConciliacion().getId());
+            List<ReporteConciliacion> lista = getCmConciliacionRemoto().reporteConciliacionEnvioSapExitoso(bean.getReporteConciliacion().getId());
             bean.setListaReporteConciliacion(lista);
         } catch (Exception e) {
             bean.addError(e.getMessage());

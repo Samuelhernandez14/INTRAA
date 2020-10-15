@@ -170,5 +170,20 @@ public class CmSincronizacionEncabezado extends Auditoria {
                 return "";
         }
     }
+      
+    public static String getEstadoStr(int estado) {
+        switch (estado) {
+            case ESTADO_PROCESO:
+                return "En proceso";
+            case ESTADO_FINALIZADO:
+                return "Finalizado";
+            case ESTADO_SIN_CONCEPTOS_CANTABLES:
+                return "Sin conceptos contables";
+            case ESTADO_SIN_VALORES_EPS:
+                return "Sin valores EPS";
+            default:
+                return "";
+        }
+    }
 
 }
