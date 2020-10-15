@@ -39,6 +39,7 @@ import java.util.Objects;
 import javax.faces.context.FacesContext;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.poi.util.IOUtils;
+import org.primefaces.context.RequestContext;
 
 public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIface {
 
@@ -694,10 +695,15 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                     );
                 }
             }
+            bean.setListaPersonasFiltro(listaPersonas);
+            int x=0;
             for (Persona persona : listaPersonas) {
                 hashPersonas.put(persona.getId(), persona);
+                if (persona.getId() == objPersona.getId()) {
+                    bean.setPersonaFiltro(listaPersonas.get(x));
+                }
+                x++;
             }
-            bean.setListaPersonasFiltro(listaPersonas);
             bean.setHashPersonas(hashPersonas);
         } catch (Exception ex) {
             bean.addError(ex.getMessage());
