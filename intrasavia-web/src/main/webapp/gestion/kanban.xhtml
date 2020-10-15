@@ -342,7 +342,7 @@
                                     <p:column>
                                         <p:selectOneMenu id="proyecto" value="#{kanbanBean.objeto.proyecto}"
                                                          converter="proyectoConverterKanban"
-                                                         effect="fade" var="p" style="width:95%" filter="true" filterMatchMode="startsWith">
+                                                         effect="fade" var="p" style="width:90%" filter="true" filterMatchMode="startsWith">
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                             <f:selectItems value="#{kanbanBean.listaProyectos}" var="proyecto" itemLabel="#{proyecto.nombre}" itemValue="#{proyecto}" />
                                             <p:column>

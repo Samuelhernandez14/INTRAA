@@ -39,7 +39,6 @@ import java.util.Objects;
 import javax.faces.context.FacesContext;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.poi.util.IOUtils;
-import org.primefaces.context.RequestContext;
 
 public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIface {
 
