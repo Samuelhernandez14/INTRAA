@@ -883,9 +883,11 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
                               objeto.getUltimaSincronizacion().getId() != null ? 
                               objeto.getUltimaSincronizacion().getId() : 0 ;
         this.getParamConsultaUtilitario().setParametroConsulta1(idSincronizacion);
+        this.getObjeto().setIdConciliacionMasiva(objeto.getId());
         super.setAccion(ACCION_VER);
         super.setDoAccion(ACCION_GENERAR_REPORTE_ERRORES);
         getCargaMasivaConciliacionServicio().Accion(this);
+        this.getObjeto().setIdConciliacionMasiva(null);
         getMensajes();
     }
         
