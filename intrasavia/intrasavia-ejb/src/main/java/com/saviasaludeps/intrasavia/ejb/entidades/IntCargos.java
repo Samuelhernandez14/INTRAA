@@ -6,7 +6,6 @@
 package com.saviasaludeps.intrasavia.ejb.entidades;
 
 import java.io.Serializable;
-import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -15,11 +14,9 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
-import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.validation.constraints.NotNull;
 import javax.xml.bind.annotation.XmlRootElement;
-import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
@@ -44,8 +41,6 @@ public class IntCargos implements Serializable {
     @NotNull
     @Column(name = "mae_cargo")
     private int maeCargo;
-    @OneToMany(mappedBy = "intCargosId")
-    private List<Personas> personasList;
 
     public IntCargos() {
     }
@@ -73,15 +68,6 @@ public class IntCargos implements Serializable {
 
     public void setMaeCargo(int maeCargo) {
         this.maeCargo = maeCargo;
-    }
-
-    @XmlTransient
-    public List<Personas> getPersonasList() {
-        return personasList;
-    }
-
-    public void setPersonasList(List<Personas> personasList) {
-        this.personasList = personasList;
     }
 
     @Override

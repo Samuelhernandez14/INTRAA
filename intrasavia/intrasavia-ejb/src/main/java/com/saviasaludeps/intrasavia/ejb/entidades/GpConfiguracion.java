@@ -34,7 +34,6 @@ import javax.xml.bind.annotation.XmlRootElement;
 @NamedQueries({
     @NamedQuery(name = "GpConfiguracion.findAll", query = "SELECT g FROM GpConfiguracion g")
     , @NamedQuery(name = "GpConfiguracion.findById", query = "SELECT g FROM GpConfiguracion g WHERE g.id = :id")
-    , @NamedQuery(name = "GpConfiguracion.findByPersonasId", query = "SELECT g FROM GpConfiguracion g WHERE g.personasId.id = :personaId")
     , @NamedQuery(name = "GpConfiguracion.findByProyectoAsignacion", query = "SELECT g FROM GpConfiguracion g WHERE g.proyectoAsignacion = :proyectoAsignacion")
     , @NamedQuery(name = "GpConfiguracion.findByProyectoGestion", query = "SELECT g FROM GpConfiguracion g WHERE g.proyectoGestion = :proyectoGestion")
     , @NamedQuery(name = "GpConfiguracion.findByTareaAsignacion", query = "SELECT g FROM GpConfiguracion g WHERE g.tareaAsignacion = :tareaAsignacion")
