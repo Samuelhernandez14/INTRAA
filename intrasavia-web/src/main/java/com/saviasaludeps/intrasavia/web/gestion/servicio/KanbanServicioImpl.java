@@ -694,10 +694,15 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                     );
                 }
             }
+            bean.setListaPersonasFiltro(listaPersonas);
+            int x=0;
             for (Persona persona : listaPersonas) {
                 hashPersonas.put(persona.getId(), persona);
+                if (persona.getId() == objPersona.getId()) {
+                    bean.setPersonaFiltro(listaPersonas.get(x));
+                }
+                x++;
             }
-            bean.setListaPersonasFiltro(listaPersonas);
             bean.setHashPersonas(hashPersonas);
         } catch (Exception ex) {
             bean.addError(ex.getMessage());

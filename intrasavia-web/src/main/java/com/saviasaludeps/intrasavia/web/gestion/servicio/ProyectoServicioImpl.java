@@ -167,7 +167,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
                 bean.addError("Se requiere crear al menos una carpeta por proyecto");
                 return;
             } else {
-                if (bean.getObjeto().getEstado() == Proyecto.ESTADO_EN_PROCESO && bean.getObjeto().getFechaInicioReal()==null){
+                if (bean.getObjeto().getEstado() == Proyecto.ESTADO_EN_PROCESO && bean.getObjeto().getFechaInicioReal() == null) {
                     bean.getObjeto().setFechaInicioReal(new Date());
                 }
                 bean.auditoriaGuardar(bean.getObjeto());
@@ -199,7 +199,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
                 }
                 bean.getObjeto().setAvance(100);
             }
-            if (bean.getObjeto().getEstado() == Proyecto.ESTADO_EN_PROCESO && bean.getObjeto().getFechaInicioReal()==null){
+            if (bean.getObjeto().getEstado() == Proyecto.ESTADO_EN_PROCESO && bean.getObjeto().getFechaInicioReal() == null) {
                 bean.getObjeto().setFechaInicioReal(new Date());
             }
             /* Se remueve debido a que es necesario modificar su estado para poder asignarle nuevamente tareas
@@ -311,26 +311,26 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
             } else {
                 if (objAreaCargo != null) {
                     listaPersonas.addAll(
-                        getPersonaRemoto().consultarLista(
-                        bean.getConexion().getEmpresa().getId(),
-                        objArea.getId(),
-                        objAreaCargo.getId(),
-                        objPersona.getId(),
-                        null,
-                        null,
-                        Persona.MODULO_PROYECTOS
-                        )
+                            getPersonaRemoto().consultarLista(
+                                    bean.getConexion().getEmpresa().getId(),
+                                    objArea.getId(),
+                                    objAreaCargo.getId(),
+                                    objPersona.getId(),
+                                    null,
+                                    null,
+                                    Persona.MODULO_PROYECTOS
+                            )
                     );
                 } else {
                     listaPersonas.addAll(
                             getPersonaRemoto().consultarLista(
-                            bean.getConexion().getEmpresa().getId(),
-                            objArea.getId(),
-                            null,
-                            objPersona.getId(),
-                            null,
-                            null,
-                            Persona.MODULO_PROYECTOS
+                                    bean.getConexion().getEmpresa().getId(),
+                                    objArea.getId(),
+                                    null,
+                                    objPersona.getId(),
+                                    null,
+                                    null,
+                                    Persona.MODULO_PROYECTOS
                             )
                     );
                 }
@@ -349,29 +349,36 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
             List<Area> listaAreasFiltro = new ArrayList();
             if (bean.isAccionAdicional1()) {//Todas las áreas
                 listaAreas = getAreaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
+                listaAreasFiltro = listaAreas;
             } else {
-                if (objArea != null) {
+                if (objArea != null && objAreaCargo == null) {
                     listaAreas.add(getAreaRemoto().consultar(objArea.getId()));
                 }
                 if (objAreaCargo != null) {
                     listaAreas.add(getAreaRemoto().consultar(objAreaCargo.getId()));
-                    if (objAreaCargo.getId() != objArea.getId()) {
-                        listaAreas.add(getAreaRemoto().consultar(objArea.getId()));
-                    }
-                }
-                //AREAS --> DONDE ES RESPONSABLE O CREO UN PROYECTO
-                listaAreasFiltro= getAreaRemoto().consultarListaPersonaProyecto(bean.getConexion().getEmpresa().getId(), objPersona.getId());
-                if (listaAreasFiltro!=null) {
-                    for (Area areaProyecto : listaAreasFiltro) {
-                        if (!isSetArea(listaAreas, areaProyecto.getId())) {
-                            listaAreas.add(areaProyecto);
+                    if (objArea != null) {
+                        if (objAreaCargo.getId() != objArea.getId()) {
+                            listaAreas.add(getAreaRemoto().consultar(objArea.getId()));
                         }
                     }
-                    if (listaAreasFiltro.size()==0) {
-                        listaAreasFiltro = listaAreas;
+                }
+                //AGREGAR AREAS EN EL FILTRO
+                //AREAS --> DONDE ES RESPONSABLE O CREO UN PROYECTO
+                List<Area> listaAreaPersonaProyecto = getAreaRemoto().consultarListaPersonaProyecto(bean.getConexion().getEmpresa().getId(), objPersona.getId());
+                if (listaAreaPersonaProyecto != null) {
+                    for (Area area : listaAreaPersonaProyecto) {
+                        if (!isSetArea(listaAreasFiltro, area.getId())) {
+                            listaAreasFiltro.add(area);
+                        }
                     }
-                } else {
-                    listaAreasFiltro = listaAreas;
+                }
+                //AGREGAR AREA PROPIA Y A CARGO
+                if (listaAreas != null) {
+                    for (Area area : listaAreas) {
+                        if (!isSetArea(listaAreasFiltro, area.getId())) {
+                            listaAreasFiltro.add(area);
+                        }
+                    }
                 }
             }
             for (Area area : listaAreas) {
@@ -430,7 +437,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
         } catch (Exception ex) {
         }
     }
-    
+
     @Override
     public void consultarPersonasPorArea(ProyectoBean bean) {
         List<Persona> listaPersonas = new ArrayList();
@@ -447,8 +454,8 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
         } catch (Exception ex) {
         }
     }
-    
-   public boolean isSetArea(final List<Area> list, final int id) {
+
+    public boolean isSetArea(final List<Area> list, final int id) {
         return list.stream().filter(o -> o.getId() == id).findFirst().isPresent();
     }
 

@@ -342,7 +342,7 @@
                                     <p:column>
                                         <p:selectOneMenu id="proyecto" value="#{kanbanBean.objeto.proyecto}"
                                                          converter="proyectoConverterKanban"
-                                                         effect="fade" var="p" style="width:95%" filter="true" filterMatchMode="startsWith">
+                                                         effect="fade" var="p" style="width:90%" filter="true" filterMatchMode="startsWith">
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                             <f:selectItems value="#{kanbanBean.listaProyectos}" var="proyecto" itemLabel="#{proyecto.nombre}" itemValue="#{proyecto}" />
                                             <p:column>
@@ -351,7 +351,7 @@
                                                 </f:facet>
                                                 <h:outputText value="#{p.nombre}" />
                                             </p:column>
-                                            <p:ajax listener="#{kanbanBean.cargarAgrupaciones}" update="proyectoAvance,proyectoAreaNombre,proyectoPersonaNombre,proyectoDescripcion,proyectoFechaInicio,proyectoFechaFin,agrupadorCreacion" />
+                                            <p:ajax listener="#{kanbanBean.cargarAgrupaciones}" update="proyectoAvance,proyectoAreaNombre,proyectoPersonaNombre,proyectoDescripcion,proyectoFechaInicio,proyectoFechaFin,agrupadorCreacion,proyectoPersonaCreaNombre" />
                                         </p:selectOneMenu>
                                     </p:column>                                    
                                     <p:column styleClass="ui-widget-header">
@@ -413,7 +413,13 @@
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                             <f:selectItems value="#{kanbanBean.listaAgrupadores}" var="agrupador" itemValue="#{agrupador}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
                                         </p:selectOneMenu>
-                                    </p:column>                           
+                                    </p:column> 
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Creado por"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel id="proyectoPersonaCreaNombre" value="#{kanbanBean.objeto.proyecto.personaCrea.nombreCompleto}" />
+                                    </p:column>
                                 </p:row>                                
                             </p:panelGrid>
                         </p:panel>
