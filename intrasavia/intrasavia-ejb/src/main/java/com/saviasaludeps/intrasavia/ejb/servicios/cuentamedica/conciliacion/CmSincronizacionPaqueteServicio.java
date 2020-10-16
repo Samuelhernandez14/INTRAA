@@ -122,7 +122,7 @@ public class CmSincronizacionPaqueteServicio extends GenericoServicio implements
                 strQuery += " cmsp." + order + " "
                         + (paramConsulta.isAscendente() ? "ASC" : "DESC");
             } else {
-                strQuery += " cmsp.fecha_hora_envio DESC";
+                strQuery += " cmsp.fechaHoraRespuesta DESC";
             }      
             Query query = getEntityManager().createQuery(strQuery);
             List<CmSincronizacionPaquetes> list = query
