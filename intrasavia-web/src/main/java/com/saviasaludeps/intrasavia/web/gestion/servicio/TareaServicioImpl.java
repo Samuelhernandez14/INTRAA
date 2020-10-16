@@ -148,7 +148,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             }
             bean.getParamConsulta().setCantidadRegistros(getTareaRemoto().consultarCantidadLista(bean.getParamConsulta()));
             //Añadir tareas asignadas al area
-                bean.setRegistros(getTareaRemoto().consultarLista(bean.getParamConsulta()));
+            bean.setRegistros(getTareaRemoto().consultarLista(bean.getParamConsulta()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }

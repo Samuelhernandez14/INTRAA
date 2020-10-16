@@ -5,9 +5,10 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.dominio.gestion.GPReporteTareaEstado;
-import com.saviasaludeps.intrasavia.dominio.gestion.GpReporteTareaVencidasSinTerminar;
+import com.saviasaludeps.intrasavia.dominio.gestion.GpReporteTarea;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
+import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import java.util.List;
 import javax.faces.bean.ManagedBean;
@@ -17,6 +18,7 @@ import org.primefaces.model.chart.AxisType;
 import org.primefaces.model.chart.BarChartModel;
 import org.primefaces.model.chart.ChartSeries;
 import com.saviasaludeps.intrasavia.web.gestion.servicio.GPReporteServicioIface;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
 import javax.annotation.PostConstruct;
@@ -29,11 +31,13 @@ import org.primefaces.model.chart.PieChartModel;
 
 @ManagedBean
 @ViewScoped
-public class GPReporteBean extends Url{
-    
+public class GPReporteBean extends Url {
+
     private GPReporteServicioIface gpReporteServicio;
     private List<GPReporteTareaEstado> gpReportesPorEstado;
-    private List<GpReporteTareaVencidasSinTerminar> listaTareasVencidaSinTerminar;
+    private List<GpReporteTarea> listaTareasVencidaSinTerminar;
+    private List<GpReporteTarea> listaTareasFinalizadas;
+    private List<GpReporteTarea> listaTareasPendientes;
     private BarChartModel modeloBarras;
     private MeterGaugeChartModel modeloAcelerador;
     private LineChartModel modeloLinear;
@@ -43,6 +47,7 @@ public class GPReporteBean extends Url{
     private List<Proyecto> listaProyectos;
     private HashMap<Integer, Proyecto> hashProyectos;
     private List<Agrupador> listaAgrupadores;
+    private List<Area> listaAreas;
     private HashMap<Integer, Agrupador> hashAgrupadores;
     private List<Persona> listaPersonas;
     private HashMap<Integer, Persona> hashPersonas;
@@ -52,7 +57,8 @@ public class GPReporteBean extends Url{
     private List<Persona> listaPersonasFiltro;
     private List<Maestro> listaSedes;
     private Maestro sedeFiltro;
-    public GPReporteBean (){
+
+    public GPReporteBean() {
         Modulo mod = super.validarModulo(Modulo.ID_GP_REPORTES);
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
@@ -66,25 +72,25 @@ public class GPReporteBean extends Url{
             }
         }
     }
-    
+
     @PostConstruct
     public void postConstruct() {
         getGpReporteServicio().cargaInial(this);
         listar();
-    } 
-    
+    }
+
     private void crearModeloDeBarras() {
         modeloBarras = initBarModel();
-        modeloBarras.setTitle("Tareas vencidas");
+        modeloBarras.setTitle("Tareas");
         modeloBarras.setLegendPosition("ne");
         Axis xAxis = modeloBarras.getAxis(AxisType.X);
         xAxis.setLabel("Días");
         Axis yAxis = modeloBarras.getAxis(AxisType.Y);
-        yAxis.setLabel("Cantidad de tareas");
+        yAxis.setLabel("Cantidad");
         yAxis.setMin(0);
         yAxis.setMax(30);
     }
-    
+
     private void crearModeloAcelerador() {
         modeloAcelerador = initMeterGaugeModel();
         modeloAcelerador.setTitle("Tareas Completadas");
@@ -92,50 +98,40 @@ public class GPReporteBean extends Url{
         modeloAcelerador.setGaugeLabelPosition("bottom");
         modeloAcelerador.setShadow(true);
     }
-    
+
     private LineChartModel initModeloLinear() {
         LineChartModel model = new LineChartModel();
- 
         LineChartSeries series1 = new LineChartSeries();
         series1.setLabel("Gestión kanban");
- 
         series1.set(1, 2);
         series1.set(2, 1);
         series1.set(3, 3);
         series1.set(4, 6);
         series1.set(5, 8);
- 
         LineChartSeries series2 = new LineChartSeries();
         series2.setLabel("Notificación factura");
- 
         series2.set(1, 6);
         series2.set(2, 3);
         series2.set(3, 2);
         series2.set(4, 7);
         series2.set(5, 9);
- 
         model.addSeries(series1);
         model.addSeries(series2);
- 
         return model;
     }
-    
-      private void crearModeloTorta() {
+
+    private void crearModeloTorta() {
         modeloTorta = new PieChartModel();
- 
-        modeloTorta .set("Pendientes", 4);
-        modeloTorta .set("En ejecución", 2);
-        modeloTorta .set("Suspendida", 5);
-        modeloTorta .set("Finalizada", 16);
-        modeloTorta .set("Cancelada", 15);
- 
+        modeloTorta.set("Pendientes", 4);
+        modeloTorta.set("En ejecución", 2);
+        modeloTorta.set("Suspendida", 5);
+        modeloTorta.set("Finalizada", 16);
+        modeloTorta.set("Cancelada", 15);
         modeloTorta.setTitle("Tareas por estado");
         modeloTorta.setLegendPosition("w");
         modeloTorta.setShadow(true);
     }
- 
- 
-    
+
     private void crearModeloLinear() {
         modeloLinear = initModeloLinear();
         modeloLinear.setTitle("Tareas por Proyecto");
@@ -143,7 +139,6 @@ public class GPReporteBean extends Url{
         Axis yAxis = modeloLinear.getAxis(AxisType.Y);
         yAxis.setMin(0);
         yAxis.setMax(10);
- 
         modeloLinear2 = initModeloCategoria();
         modeloLinear2.setTitle("Tareas por proyecto");
         modeloLinear2.setLegendPosition("e");
@@ -153,12 +148,10 @@ public class GPReporteBean extends Url{
         yAxis.setLabel("Births");
         yAxis.setMin(0);
         yAxis.setMax(200);
-
     }
-    
+
     private LineChartModel initModeloCategoria() {
         LineChartModel model = new LineChartModel();
- 
         ChartSeries boys = new ChartSeries();
         boys.setLabel("Boys");
         boys.set("2004", 120);
@@ -166,7 +159,6 @@ public class GPReporteBean extends Url{
         boys.set("2006", 44);
         boys.set("2007", 150);
         boys.set("2008", 25);
- 
         ChartSeries girls = new ChartSeries();
         girls.setLabel("Girls");
         girls.set("2004", 52);
@@ -174,13 +166,11 @@ public class GPReporteBean extends Url{
         girls.set("2006", 110);
         girls.set("2007", 90);
         girls.set("2008", 120);
- 
         model.addSeries(boys);
         model.addSeries(girls);
- 
         return model;
     }
-    
+
     public void listar() {
         super.setAccion(Url.ACCION_LISTAR);
         getGpReporteServicio().Accion(this);
@@ -190,32 +180,35 @@ public class GPReporteBean extends Url{
         crearModeloTorta();
         procesoFinal();
     }
-    
+
     private BarChartModel initBarModel() {
+        SimpleDateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
         BarChartModel model = new BarChartModel();
         model.setShowPointLabels(true);
-        
-        ChartSeries pendientes = new ChartSeries();
-        
         //VENCIDAS SIN TERMINAR
-        pendientes.setLabel("Vencidas sin finalizar");
-        for (GpReporteTareaVencidasSinTerminar tarea : getListaTareasVencidaSinTerminar()) {
-            pendientes.set(tarea.getFechaInicio(), tarea.getCantidad());
+        ChartSeries vencidas = new ChartSeries();
+        vencidas.setLabel("Pendientes Vencidas");
+        for (GpReporteTarea tarea : getListaTareasVencidaSinTerminar()) {
+            vencidas.set(formatter.format(tarea.getFechaInicio()), tarea.getCantidad());
         }
- 
+        //TERMINADAS
         ChartSeries finalizados = new ChartSeries();
-        finalizados.setLabel("Vencidas finalizadas");
-        finalizados.set("2020/10/01", 5);
-        finalizados.set("2020/10/02", 8);
-        finalizados.set("2020/10/03", 1);
-        finalizados.set("2020/10/04", 3);
-        
+        finalizados.setLabel("Finalizadas");
+        for (GpReporteTarea tarea : getListaTareasFinalizadas()) {
+            finalizados.set(formatter.format(tarea.getFechaInicio()), tarea.getCantidad());
+        }
+        //PENDIENTES
+        ChartSeries pendientes = new ChartSeries();
+        pendientes.setLabel("Pendientes");
+        for (GpReporteTarea tarea : getListaTareasPendientes()) {
+            pendientes.set(formatter.format(tarea.getFechaInicio()), tarea.getCantidad());
+        }
         model.addSeries(pendientes);
+        model.addSeries(vencidas);
         model.addSeries(finalizados);
- 
         return model;
     }
-    
+
     public void refrescar() {
         try {
             super.setAccion(Url.ACCION_LISTAR);
@@ -224,7 +217,7 @@ public class GPReporteBean extends Url{
             return;
         }
     }
-    
+
     private MeterGaugeChartModel initMeterGaugeModel() {
         List<Number> intervals = new ArrayList<Number>() {
             {
@@ -238,7 +231,7 @@ public class GPReporteBean extends Url{
         modelo.setShadow(true);
         return modelo;
     }
-    
+
     private void procesoFinal() {
         if (!super.isError()) {
             switch (getAccion()) {
@@ -247,12 +240,26 @@ public class GPReporteBean extends Url{
                 case Url.ACCION_BORRAR:
                     break;
                 case Url.ACCION_LISTAR:
-                    
+
                     break;
             }
-
         }
         generarMensajes();
+    }
+
+   public void cargarAgrupacionesFiltro() {
+        try {
+            if (proyectoFiltro!=null) {
+                Proyecto proyecto = new Proyecto(proyectoFiltro.getId());
+                listaAgrupadores = getGpReporteServicio().consultarAgrupadoresPorProyecto((proyecto == null) ? null : proyecto.getId());
+            } else {
+                listaAgrupadores = new ArrayList<Agrupador>();
+            }
+            refrescar();
+        } catch (Exception ex)
+        {
+            addError("Error cargando las carpetas: " + ex.toString());
+        }
     }
 
     public List<GPReporteTareaEstado> getGpReportesPorEstado() {
@@ -399,11 +406,11 @@ public class GPReporteBean extends Url{
         this.personaFiltro = personaFiltro;
     }
 
-    public List<GpReporteTareaVencidasSinTerminar> getListaTareasVencidaSinTerminar() {
+    public List<GpReporteTarea> getListaTareasVencidaSinTerminar() {
         return listaTareasVencidaSinTerminar;
     }
 
-    public void setListaTareasVencidaSinTerminar(List<GpReporteTareaVencidasSinTerminar> listaTareasVencidaSinTerminar) {
+    public void setListaTareasVencidaSinTerminar(List<GpReporteTarea> listaTareasVencidaSinTerminar) {
         this.listaTareasVencidaSinTerminar = listaTareasVencidaSinTerminar;
     }
 
@@ -422,5 +429,29 @@ public class GPReporteBean extends Url{
     public void setSedeFiltro(Maestro sedeFiltro) {
         this.sedeFiltro = sedeFiltro;
     }
-        
+
+    public List<Area> getListaAreas() {
+        return listaAreas;
+    }
+
+    public void setListaAreas(List<Area> listaAreas) {
+        this.listaAreas = listaAreas;
+    }
+
+    public List<GpReporteTarea> getListaTareasFinalizadas() {
+        return listaTareasFinalizadas;
+    }
+
+    public void setListaTareasFinalizadas(List<GpReporteTarea> listaTareasFinalizadas) {
+        this.listaTareasFinalizadas = listaTareasFinalizadas;
+    }
+
+    public List<GpReporteTarea> getListaTareasPendientes() {
+        return listaTareasPendientes;
+    }
+
+    public void setListaTareasPendientes(List<GpReporteTarea> listaTareasPendientes) {
+        this.listaTareasPendientes = listaTareasPendientes;
+    }
+    
 }

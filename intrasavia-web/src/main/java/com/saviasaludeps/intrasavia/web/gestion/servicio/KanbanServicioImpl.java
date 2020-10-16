@@ -615,7 +615,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                             objPersona.getId(),
                             estadosProyectos);
                 }
-                //CARGAR TODOS LOS PROYECTOS
+            //CARGAR TODOS LOS PROYECTOS
             } else {
                 listaProyectos = getProyectoRemoto().consultarTodos(
                         bean.getConexion().getEmpresa().getId(),

@@ -21,7 +21,7 @@
                             <p:outputLabel value="Proyecto" style="float:left;padding-top:5px;"></p:outputLabel>
                             <p:selectOneMenu value="#{kanbanBean.proyectoFiltro}"
                                              converter="proyectoConverterKanban"
-                                             effect="fade" var="p" style="float:left;padding-top:5px;margin-left: 6px;margin-right: 10px;" filter="true" filterMatchMode="startsWith">
+                                             effect="fade" var="p" style="float:left;padding-top:5px;margin-left: 6px;margin-right: 10px;" filter="true" filterMatchMode="contains">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                 <f:selectItems value="#{kanbanBean.listaProyectos}" var="proyecto" itemLabel="#{proyecto.nombre}" itemValue="#{proyecto}" />
                                 <p:ajax event="change" listener="#{kanbanBean.cargarAgrupacionesFiltro}" update="agrupadorFiltro" oncomplete="remoteActualizarKanban()" />
@@ -41,7 +41,7 @@
                             </p:selectOneMenu>
                             <p:outputLabel value="Asignado" style="float:left;padding-top:5px;"></p:outputLabel>
                             <p:selectOneMenu id="personasFiltro" value="#{kanbanBean.personaFiltro}" converter="personaConverterKanbanFiltro"
-                                             effect="fade" var="per" style="float:left;padding-top:5px;margin-left: 6px;margin-right: 10px;" filter="true" filterMatchMode="startsWith">
+                                             effect="fade" var="per" style="float:left;padding-top:5px;margin-left: 6px;margin-right: 10px;" filter="true" filterMatchMode="contains">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                 <f:selectItems value="#{kanbanBean.listaPersonasFiltro}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona}" />
                                 <p:ajax listener="#{kanbanBean.refrescar}" oncomplete="remoteActualizarKanban()" />
@@ -342,7 +342,7 @@
                                     <p:column>
                                         <p:selectOneMenu id="proyecto" value="#{kanbanBean.objeto.proyecto}"
                                                          converter="proyectoConverterKanban"
-                                                         effect="fade" var="p" style="width:90%" filter="true" filterMatchMode="startsWith">
+                                                         effect="fade" var="p" style="width:90%" filter="true" filterMatchMode="contains">
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                             <f:selectItems value="#{kanbanBean.listaProyectos}" var="proyecto" itemLabel="#{proyecto.nombre}" itemValue="#{proyecto}" />
                                             <p:column>
@@ -589,7 +589,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:selectCheckboxMenu class="multi-select" id="areas" value="#{kanbanBean.areasSeleccionadas}"  label="Areas" multiple="true"
-                                                          onchange="remotePersonas();" filter="true" filterMatchMode="startsWith" panelStyle="width:350px;" >
+                                                          onchange="remotePersonas();" filter="true" filterMatchMode="contains" panelStyle="width:350px;" >
                                         <p:ajax event="toggleSelect" listener="#{kanbanBean.cargarPersonas()}" />
                                         <f:selectItems value="#{kanbanBean.listaAreas}"
                                                        var="area" itemLabel="#{area.nombre}" itemValue="#{area.id}"/>
@@ -604,7 +604,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:selectCheckboxMenu class="multi-select" id="personasFiltro" value="#{kanbanBean.personasSeleccionadas}"  label="Personas" multiple="true"
-                                                          filter="true" filterMatchMode="startsWith" panelStyle="width:350px" >
+                                                          filter="true" filterMatchMode="contains" panelStyle="width:350px" >
                                         <f:selectItems value="#{kanbanBean.listaPersonas}"
                                                        var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona.id}"/>
                                     </p:selectCheckboxMenu>

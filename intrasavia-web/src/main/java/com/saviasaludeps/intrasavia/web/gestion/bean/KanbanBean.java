@@ -86,6 +86,7 @@ public class KanbanBean extends Url {
     private Boolean tareaSwitch;
     private List<Area> listaAreas;
     private List<Area> listaAreasFiltro;
+    private Boolean collapseAll;
 
     public KanbanBean() {
         this.objeto = new Tarea();
@@ -105,6 +106,7 @@ public class KanbanBean extends Url {
 
     @PostConstruct
     public void postConstruct() {
+        collapseAll=false;
         getKanbanServicio().cargaInicial(this);
         Calendar cal = Calendar.getInstance();
         cal.setTime(new Date());
@@ -256,24 +258,27 @@ public class KanbanBean extends Url {
                 switch (tarea.getEstado()) {
                     case Tarea.ESTADO_PENDIENTE:
                         columna = model.getColumn(Tarea.ESTADO_PENDIENTE);
+                        panel.setCollapsed(collapseAll);
                         break;
                     case Tarea.ESTADO_EN_PROCESO:
                         columna = model.getColumn(Tarea.ESTADO_EN_PROCESO);
+                        panel.setCollapsed(collapseAll);
                         break;
                     case Tarea.ESTADO_SUSPENDIDO:
                         columna = model.getColumn(Tarea.ESTADO_SUSPENDIDO);
-                        panel.setCollapsed(false);
+                        panel.setCollapsed(collapseAll);
                         break;
                     case Tarea.ESTADO_FINALIZADO:
                         columna = model.getColumn(Tarea.ESTADO_FINALIZADO);
-                        panel.setCollapsed(false);
+                        panel.setCollapsed(collapseAll);
                         break;
                     case Tarea.ESTADO_CANCELADO:
                         columna = model.getColumn(Tarea.ESTADO_CANCELADO);
-                        panel.setCollapsed(false);
+                        panel.setCollapsed(collapseAll);
                         break;
                     default:
                         columna = model.getColumn(Tarea.ESTADO_PENDIENTE);
+                        panel.setCollapsed(collapseAll);
                         break;
                 }
                 //Agregar panel del dashboard
@@ -965,6 +970,19 @@ public class KanbanBean extends Url {
             return true;
         } 
         return false;
+    }
+    
+    public void minimizar() {
+        this.collapseAll=!collapseAll;
+        refrescar();
+    }
+
+    public Boolean getCollapseAll() {
+        return collapseAll;
+    }
+
+    public void setCollapseAll(Boolean collapseAll) {
+        this.collapseAll = collapseAll;
     }
     
 }
