@@ -1067,7 +1067,7 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
              } finally {
                  try {
                      bos.close();
-                     libro.close();
+                     //libro.close();
                  } catch (IOException ex) {
                       bean.addError(ex.getMessage());
                  }
