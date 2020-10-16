@@ -1074,7 +1074,9 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
              }
 
              reporte.setContenidoEnBytes(bos.toByteArray());
-             reporte.setNombreReporte("ErroresConciliacion_" + bean.getParamConsultaUtilitario().getParametroConsulta1() + "_" + postname + ".xls");
+             int idConciliacionMasivo = bean.getObjeto().getIdConciliacionMasiva() == null ? 
+                                        0 : bean.getObjeto().getIdConciliacionMasiva();
+             reporte.setNombreReporte("ErroresConciliacion_" + idConciliacionMasivo + "_" + postname + ".xls");
              generarSalidaInforme(bean, reporte);
            }else{
                bean.addMensaje("No se han encontrado respuestas relacionadas.");
