@@ -11,8 +11,10 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuesta;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRespuestaDetalle;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionPaquete;
 //import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacion;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CntPrestador;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.Reporte;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteConciliacion;
 //import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmConciliacionRemoto;
@@ -23,21 +25,33 @@ import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmGlosaRespuestaDetalleRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmGlosaRespuestaRemoto;
+import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionPaqueteRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionRemoto;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean.CargaMasivaConciliacionBean;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.utilidades.CargaMasivaConciliacionHilo;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.utilidades.EjecucionRegistroTablasSincronizacionHilo;
 import java.io.BufferedReader;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.io.OutputStream;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.math.RoundingMode;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
+import java.util.Map;;
+import javax.faces.context.ExternalContext;
+import javax.faces.context.FacesContext;
+import org.apache.poi.hssf.usermodel.HSSFWorkbook;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.primefaces.json.JSONArray;
+import org.primefaces.json.JSONObject;
 
 /**
  *
@@ -112,6 +126,10 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
      private CmSincronizacionRemoto getCmSincronizacionRemoto() throws Exception {
         return (CmSincronizacionRemoto) RemotoEJB.getEJBRemoto("CmSincronizacionServicio", CmSincronizacionRemoto.class.getName());
     }
+         
+    private CmSincronizacionPaqueteRemoto getCmSincronizacionPaqueteRemoto() throws Exception {
+        return (CmSincronizacionPaqueteRemoto) RemotoEJB.getEJBRemoto("CmSincronizacionPaqueteServicio", CmSincronizacionPaqueteRemoto.class.getName());
+    }
 
     @Override
     public void Accion(CargaMasivaConciliacionBean bean) {
@@ -131,6 +149,9 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
                           case CargaMasivaConciliacionBean.ACCION_BLOQUEAR_FACTURA:
                             actualizarBloqueoFacturas(bean);
                             break;
+                          case CargaMasivaConciliacionBean.ACCION_GENERAR_REPORTE_ERRORES:
+                            reporteErroresConciliacion(bean);
+                            break;
                     }
                     break;
                 case Url.ACCION_CREAR:
@@ -149,7 +170,7 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
                     borrar(bean);
                     break;
                 case Url.ACCION_ADICIONAL_1:
-                    ReporteConciliacion(bean);
+                    reporteConciliacion(bean);
                     break;
                 case Url.ACCION_ADICIONAL_2:
                     registrarEjecucionSincronizacion(bean);
@@ -969,9 +990,8 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
         }
     }
     
-    private void ReporteConciliacion(CargaMasivaConciliacionBean bean){
+    private void reporteConciliacion(CargaMasivaConciliacionBean bean){
         try {
-            //List<ReporteConciliacion> lista = getCmConciliacionRemoto().reporteConciliacion(bean.getReporteConciliacion().getId());
             List<ReporteConciliacion> lista = getCmConciliacionRemoto().reporteConciliacionEnvioSapExitoso(bean.getReporteConciliacion().getId());
             bean.setListaReporteConciliacion(lista);
         } catch (Exception e) {
@@ -979,7 +999,93 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
         }
     }
     
-     private boolean verificarBloqueoFacturas(CargaMasivaConciliacionBean bean) {
+     private void reporteErroresConciliacion(CargaMasivaConciliacionBean bean){
+         try {
+             Map<String, Object> filtro = new HashMap<>();
+             filtro.put("cmSincronizacionesId", bean.getParamConsultaUtilitario().getParametroConsulta1());
+             bean.getParamConsultaUtilitario().setFiltros(filtro);
+             bean.getParamConsultaUtilitario().setRegistrosPagina(getCmSincronizacionPaqueteRemoto().consultarCantidadLista(bean.getParamConsultaUtilitario()));
+             List<CmSincronizacionPaquete> paquetes = getCmSincronizacionPaqueteRemoto().consultarLista(bean.getParamConsultaUtilitario());
+
+             if( ! paquetes.isEmpty() ){
+           
+             Reporte reporte = new Reporte();
+             SimpleDateFormat sdf = new SimpleDateFormat("YYYYMMddHHmmss");
+             String postname = sdf.format(new Date());
+             HSSFWorkbook libro = new HSSFWorkbook();
+             Sheet hoja = libro.createSheet("Pagina " + 1);
+             Row fila = hoja.createRow(0);
+
+             String[] columns = {
+                 "Consecutivo", "NITProveedor",  "Tipo Documento", "Numero Documento","Numero Radicado",
+                 "Resultado", "Codigo Resultado"
+             };
+
+             int tam = columns.length;
+             for (int i = 0; i < tam; i++) {
+                 fila.createCell(i).setCellValue(columns[i]);
+             }
+
+             int filaExcel = 1;
+             for (CmSincronizacionPaquete paquete : paquetes) {
+                     if (paquete.getEstadoTransacion() != CmSincronizacionPaquete.ESTADO_TRANSACCION_TERMINADA_EXITOSA) {
+                         String respuestaSap = new String(paquete.getJsonRespuesta());
+                         boolean estructuraCorrecta = respuestaSap.contains("{");
+                         
+                         if ( estructuraCorrecta ) {
+                             JSONObject json = new JSONObject(respuestaSap);
+                             if (json.has("facturas")) {
+                                 JSONArray arrayAfiliado = (JSONArray) json.get("facturas");
+                                 for (int fi = 0; fi < arrayAfiliado.length(); fi++) {
+                                     JSONObject afiliado = arrayAfiliado.getJSONObject(fi);
+                                     if (afiliado.has("codigoResultado") && !afiliado.getString("codigoResultado").equals("13")) {
+                                         Row dataRow = hoja.createRow(filaExcel);
+                                         dataRow.createCell(0).setCellValue(afiliado.getString("consecutivo"));
+                                         dataRow.createCell(1).setCellValue(afiliado.getString("NITProveedor"));
+                                         dataRow.createCell(2).setCellValue(afiliado.getString("tipodocumento"));
+                                         dataRow.createCell(3).setCellValue(afiliado.getString("numeroDocumento"));
+                                         dataRow.createCell(4).setCellValue(afiliado.getString("numeroRadicado"));
+                                         dataRow.createCell(5).setCellValue(afiliado.getString("resultado"));
+                                         dataRow.createCell(6).setCellValue(afiliado.getString("codigoResultado"));
+                                         filaExcel++;
+                                     }
+                                 }
+                             }
+                         } else {
+                             Row dataRow = hoja.createRow(filaExcel);
+                             dataRow.createCell(0).setCellValue("El paquete "+paquete.getId()+" posee un error en su estructura :"+paquete.getJsonRespuestaStr());
+                             filaExcel++;
+                         }
+                     }
+                 }
+             ByteArrayOutputStream bos;
+             bos = new ByteArrayOutputStream();
+             try {
+                 libro.write(bos);
+             } catch (IOException ex) {
+                bean.addError(ex.getMessage());
+             } finally {
+                 try {
+                     bos.close();
+                     libro.close();
+                 } catch (IOException ex) {
+                      bean.addError(ex.getMessage());
+                 }
+             }
+
+             reporte.setContenidoEnBytes(bos.toByteArray());
+             reporte.setNombreReporte("ErroresConciliacion_" + bean.getParamConsultaUtilitario().getParametroConsulta1() + "_" + postname + ".xls");
+             generarSalidaInforme(bean, reporte);
+           }else{
+               bean.addMensaje("No se han encontrado respuestas relacionadas.");
+           }
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    
+    }
+    
+    private boolean verificarBloqueoFacturas(CargaMasivaConciliacionBean bean) {
         boolean facturaPermitida = true;
         try {
             String usuarioGestiona = bean.getConexion().getUsuario().getUsuario() +
@@ -1051,5 +1157,36 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
             bean.addError(e.getMessage());
         }
     }
-
+    
+    private void generarSalidaInforme(CargaMasivaConciliacionBean bean, Reporte reporte) {
+        try {
+            byte[] exportContent = reporte.getContenidoEnBytes();
+            FacesContext fc = FacesContext.getCurrentInstance();
+            ExternalContext ec = fc.getExternalContext();
+            ec.responseReset();
+            ec.setResponseContentLength(exportContent.length);
+            String attachmentName = "attachment; filename=\"" + reporte.getNombreReporte() + "\"";
+            ec.setResponseHeader("Content-Disposition", attachmentName);
+            int i = reporte.getNombreReporte().lastIndexOf(".");
+            String ext = reporte.getNombreReporte().substring(i, reporte.getNombreReporte().length());
+            if (ext.equalsIgnoreCase(".doc")) {
+                ec.setResponseContentType("application/doc");
+            } else if (ext.equalsIgnoreCase(".docx")) {
+                ec.setResponseContentType("application/docx");
+            } else if (ext.equalsIgnoreCase(".xls")) {
+                ec.setResponseContentType("application/xls");
+            } else if (ext.equalsIgnoreCase(".xlsx")) {
+                ec.setResponseContentType("application/xlsx");
+            }else if (ext.equalsIgnoreCase(".txt")) {
+                ec.setResponseContentType("application/txt");
+            }
+            
+            try (OutputStream output = ec.getResponseOutputStream()) {
+                output.write(exportContent);
+            }
+            fc.responseComplete();
+        } catch (IOException e) {
+            bean.addError("No es posible descargar este archivo, por favor contacte con el administrador : " + e.getMessage());
+        }
+    }
 }
