@@ -277,9 +277,16 @@ public class ReportesServicioImpl extends AccionesBO implements ReportesServicio
         if( bean.getObjeto().getFechaDesde().compareTo(bean.getObjeto().getFechaHasta()) > 0) {
             mensaje = "La Fecha Inicial no debe ser mayor que la Fecha Final.";
         } else  {
-		dias =(int) ((bean.getObjeto().getFechaHasta().getTime()- bean.getObjeto().getFechaDesde().getTime())/86400000);
-            if ( dias > 30) {
-                mensaje = "El rango entre la Fecha Inicial y la Fecha Final no debe ser mayor a 30 días.";
+            dias =(int) ((bean.getObjeto().getFechaHasta().getTime()- bean.getObjeto().getFechaDesde().getTime())/86400000);
+            //2020-10-16 jyperez INC 316 para el reporte de portabilidad, se permitirá 3 años (1095 dias)
+            if (bean.getObjeto().getTipo()== ReportesBean.TIPO_ARCHIVO_PORTABILIDAD) {
+                if ( dias > 1095) {
+                    mensaje = "El rango entre la Fecha Inicial y la Fecha Final no debe ser mayor a 3 años.";
+                }
+            } else {
+                if ( dias > 30) {
+                    mensaje = "El rango entre la Fecha Inicial y la Fecha Final no debe ser mayor a 30 días.";
+                }
             }
         }
         return mensaje;
