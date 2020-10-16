@@ -428,14 +428,14 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
             String strQuery = "SELECT p FROM GpProyectos p "
                     + "WHERE p.empresasId.id = :empresa_id ";
             if (personaId != null) {
-                if (areaId == null && areaCargoId==null) {
+                if (areaId == null && areaCargoId == null) {
                     strQuery += "AND (p.personasId.id = :persona_id ";
                     strQuery += "OR p.personasIdCrea.id = :persona_id) ";
-                } else if (areaId!=null && areaCargoId==null) {
+                } else if (areaId != null && areaCargoId == null) {
                     strQuery += "AND (p.areasId.id = :area_id ";
                     strQuery += "OR p.personasIdCrea.id = :persona_id ";
                     strQuery += "OR p.personasId.id = :persona_id) ";
-                } else if (areaId!=null && areaCargoId!=null) {
+                } else if (areaId != null && areaCargoId != null) {
                     strQuery += "AND (p.areasId.id = :area_cargo_id ";
                     strQuery += "OR p.personasIdCrea.areasId.id = :area_id ";
                     strQuery += "OR p.personasIdCrea.areasId.id = :area_cargo_id ";
@@ -443,7 +443,7 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                     strQuery += "OR p.personasId.id = :persona_id) ";
                 }
             }
-            
+
             if (estados != null) {
                 boolean primero = true;
                 for (int i = 0; i <= (estados.length - 1); i++) {
@@ -461,11 +461,11 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
             query.setParameter("empresa_id", empresaId);
             if (personaId != null) {
                 query.setParameter("persona_id", personaId);
-                if (areaId == null && areaCargoId==null) {
+                if (areaId == null && areaCargoId == null) {
                     query.setParameter("area_id", areaId);
-                } else if (areaId!=null && areaCargoId==null) {
+                } else if (areaId != null && areaCargoId == null) {
                     query.setParameter("area_id", areaId);
-                } else if (areaId!=null && areaCargoId!=null) {
+                } else if (areaId != null && areaCargoId != null) {
                     query.setParameter("area_id", areaId);
                     query.setParameter("area_cargo_id", areaCargoId);
                 }
@@ -667,16 +667,24 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
                 estado = " estado = " + Proyecto.ESTADO_FINALIZADO + ",";
             }
              */
-            //Actualizar proyecto            
-            String hql = "UPDATE GpProyectos SET "
-                    + " fechaInicioReal = :fechaInicioReal, "
-                    + " fechaFinReal = :fechaFinReal,"
-                    + estado
-                    + " avance = :avance"
-                    + " WHERE id = :id";
+            //ACTUALIZACION DE PROYECTO
+            Proyecto proyecto = castEntidadNegocio((GpProyectos) getEntityManager().find(GpProyectos.class, idProyecto));
+            String hql = "UPDATE GpProyectos SET ";
+            if (proyecto.getFechaInicioReal()==null && avance >= 1) {
+            hql += "fechaInicioReal = :fechaInicioReal, ";
+            } 
+            if (proyecto.getFechaFinReal()==null && avance ==100) {
+                hql += "fechaFinReal = : fechaFinReal, ";
+            }
+            hql += "avance = :avance ";
+            hql += "WHERE id = :id";
             Query query = getEntityManager().createQuery(hql);
-            query.setParameter("fechaInicioReal", fechaInicio);
-            query.setParameter("fechaFinReal", fechaFin);
+            if (proyecto.getFechaInicioReal()==null && avance >= 1) {
+                query.setParameter("fechaInicioReal", new Date());
+            }
+            if (proyecto.getFechaFinReal()==null && avance ==100) {
+                query.setParameter("fechaFinReal", new Date());
+            }
             query.setParameter("avance", avance);
             query.setParameter("id", idProyecto);
             query.executeUpdate();
