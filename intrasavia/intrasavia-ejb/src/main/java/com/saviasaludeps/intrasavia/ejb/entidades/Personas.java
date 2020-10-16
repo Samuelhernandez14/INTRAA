@@ -47,14 +47,18 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "Personas.findByNombreCompleto", query = "SELECT p FROM Personas p WHERE p.nombreCompleto = :nombreCompleto")
     , @NamedQuery(name = "Personas.findByMaeEstado", query = "SELECT p FROM Personas p WHERE p.maeEstado = :maeEstado")
     , @NamedQuery(name = "Personas.findByMaeCargo", query = "SELECT p FROM Personas p WHERE p.maeCargo = :maeCargo")
+    , @NamedQuery(name = "Personas.findByIntCargosId", query = "SELECT p FROM Personas p WHERE p.intCargosId = :intCargosId")
     , @NamedQuery(name = "Personas.findByMaeSede", query = "SELECT p FROM Personas p WHERE p.maeSede = :maeSede")
     , @NamedQuery(name = "Personas.findByCorreoElectronico", query = "SELECT p FROM Personas p WHERE p.correoElectronico = :correoElectronico")
     , @NamedQuery(name = "Personas.findByTelefono", query = "SELECT p FROM Personas p WHERE p.telefono = :telefono")
     , @NamedQuery(name = "Personas.findByCelular", query = "SELECT p FROM Personas p WHERE p.celular = :celular")
     , @NamedQuery(name = "Personas.findByFechaNacimiento", query = "SELECT p FROM Personas p WHERE p.fechaNacimiento = :fechaNacimiento")
+    , @NamedQuery(name = "Personas.findByFechaIngreso", query = "SELECT p FROM Personas p WHERE p.fechaIngreso = :fechaIngreso")
     , @NamedQuery(name = "Personas.findByModProyectos", query = "SELECT p FROM Personas p WHERE p.modProyectos = :modProyectos")
+    , @NamedQuery(name = "Personas.findByModSolicitudesDesarrollo", query = "SELECT p FROM Personas p WHERE p.modSolicitudesDesarrollo = :modSolicitudesDesarrollo")
     , @NamedQuery(name = "Personas.findByModContratos", query = "SELECT p FROM Personas p WHERE p.modContratos = :modContratos")
     , @NamedQuery(name = "Personas.findByModSistemas", query = "SELECT p FROM Personas p WHERE p.modSistemas = :modSistemas")
+    , @NamedQuery(name = "Personas.findByModEvaluacionDesempeno", query = "SELECT p FROM Personas p WHERE p.modEvaluacionDesempeno = :modEvaluacionDesempeno")
     , @NamedQuery(name = "Personas.findByUsuarioCrea", query = "SELECT p FROM Personas p WHERE p.usuarioCrea = :usuarioCrea")
     , @NamedQuery(name = "Personas.findByTerminalCrea", query = "SELECT p FROM Personas p WHERE p.terminalCrea = :terminalCrea")
     , @NamedQuery(name = "Personas.findByFechaHoraCrea", query = "SELECT p FROM Personas p WHERE p.fechaHoraCrea = :fechaHoraCrea")
@@ -107,6 +111,8 @@ public class Personas implements Serializable {
     @NotNull
     @Column(name = "mae_cargo")
     private int maeCargo;
+    @Column(name = "int_cargos_id")
+    private Integer intCargosId;
     @Column(name = "mae_sede")
     private Integer maeSede;
     @Size(max = 128)
@@ -121,10 +127,17 @@ public class Personas implements Serializable {
     @Column(name = "fecha_nacimiento")
     @Temporal(TemporalType.DATE)
     private Date fechaNacimiento;
+    @Column(name = "fecha_ingreso")
+    @Temporal(TemporalType.DATE)
+    private Date fechaIngreso;
     @Basic(optional = false)
     @NotNull
     @Column(name = "mod_proyectos")
     private boolean modProyectos;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "mod_solicitudes_desarrollo")
+    private boolean modSolicitudesDesarrollo;
     @Basic(optional = false)
     @NotNull
     @Column(name = "mod_contratos")
@@ -133,6 +146,10 @@ public class Personas implements Serializable {
     @NotNull
     @Column(name = "mod_sistemas")
     private boolean modSistemas;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "mod_evaluacion_desempeno")
+    private boolean modEvaluacionDesempeno;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
@@ -173,9 +190,6 @@ public class Personas implements Serializable {
     @JoinColumn(name = "empresas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Empresas empresasId;
-    @JoinColumn(name = "int_cargos_id", referencedColumnName = "id")
-    @ManyToOne
-    private IntCargos intCargosId;
     @JoinColumn(name = "usuarios_id", referencedColumnName = "id")
     @ManyToOne
     private Usuarios usuariosId;
@@ -229,7 +243,7 @@ public class Personas implements Serializable {
         this.id = id;
     }
 
-    public Personas(Integer id, boolean usuarioAsignado, int maeTipo, int maeTipoDocumento, String documento, String nombres, String apellidos, String nombreCompleto, int maeCargo, boolean modProyectos, boolean modContratos, boolean modSistemas, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public Personas(Integer id, boolean usuarioAsignado, int maeTipo, int maeTipoDocumento, String documento, String nombres, String apellidos, String nombreCompleto, int maeCargo, boolean modProyectos, boolean modSolicitudesDesarrollo, boolean modContratos, boolean modSistemas, boolean modEvaluacionDesempeno, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.usuarioAsignado = usuarioAsignado;
         this.maeTipo = maeTipo;
@@ -240,8 +254,10 @@ public class Personas implements Serializable {
         this.nombreCompleto = nombreCompleto;
         this.maeCargo = maeCargo;
         this.modProyectos = modProyectos;
+        this.modSolicitudesDesarrollo = modSolicitudesDesarrollo;
         this.modContratos = modContratos;
         this.modSistemas = modSistemas;
+        this.modEvaluacionDesempeno = modEvaluacionDesempeno;
         this.usuarioCrea = usuarioCrea;
         this.terminalCrea = terminalCrea;
         this.fechaHoraCrea = fechaHoraCrea;
@@ -327,6 +343,14 @@ public class Personas implements Serializable {
         this.maeCargo = maeCargo;
     }
 
+    public Integer getIntCargosId() {
+        return intCargosId;
+    }
+
+    public void setIntCargosId(Integer intCargosId) {
+        this.intCargosId = intCargosId;
+    }
+
     public Integer getMaeSede() {
         return maeSede;
     }
@@ -367,12 +391,28 @@ public class Personas implements Serializable {
         this.fechaNacimiento = fechaNacimiento;
     }
 
+    public Date getFechaIngreso() {
+        return fechaIngreso;
+    }
+
+    public void setFechaIngreso(Date fechaIngreso) {
+        this.fechaIngreso = fechaIngreso;
+    }
+
     public boolean getModProyectos() {
         return modProyectos;
     }
 
     public void setModProyectos(boolean modProyectos) {
         this.modProyectos = modProyectos;
+    }
+
+    public boolean getModSolicitudesDesarrollo() {
+        return modSolicitudesDesarrollo;
+    }
+
+    public void setModSolicitudesDesarrollo(boolean modSolicitudesDesarrollo) {
+        this.modSolicitudesDesarrollo = modSolicitudesDesarrollo;
     }
 
     public boolean getModContratos() {
@@ -389,6 +429,14 @@ public class Personas implements Serializable {
 
     public void setModSistemas(boolean modSistemas) {
         this.modSistemas = modSistemas;
+    }
+
+    public boolean getModEvaluacionDesempeno() {
+        return modEvaluacionDesempeno;
+    }
+
+    public void setModEvaluacionDesempeno(boolean modEvaluacionDesempeno) {
+        this.modEvaluacionDesempeno = modEvaluacionDesempeno;
     }
 
     public String getUsuarioCrea() {
@@ -498,14 +546,6 @@ public class Personas implements Serializable {
 
     public void setEmpresasId(Empresas empresasId) {
         this.empresasId = empresasId;
-    }
-
-    public IntCargos getIntCargosId() {
-        return intCargosId;
-    }
-
-    public void setIntCargosId(IntCargos intCargosId) {
-        this.intCargosId = intCargosId;
     }
 
     public Usuarios getUsuariosId() {
