@@ -46,6 +46,7 @@ public class CmConciliacion extends Auditoria implements Cloneable{
     public String descripcionFacturasSincronizadas;
     
     public boolean facturasPendientes;
+    public CmSincronizacion ultimaSincronizacion;
     
     public CmConciliacion() {
     }
@@ -264,6 +265,17 @@ public class CmConciliacion extends Auditoria implements Cloneable{
 
     public void setFacturasPendientes(boolean facturasPendientes) {
         this.facturasPendientes = facturasPendientes;
+    }
+
+    public CmSincronizacion getUltimaSincronizacion() {
+        if(ultimaSincronizacion == null){
+            ultimaSincronizacion = new CmSincronizacion();
+        }
+        return ultimaSincronizacion;
+    }
+
+    public void setUltimaSincronizacion(CmSincronizacion ultimaSincronizacion) {
+        this.ultimaSincronizacion = ultimaSincronizacion;
     }
 
      public String getEstadoProcesoStr() {
