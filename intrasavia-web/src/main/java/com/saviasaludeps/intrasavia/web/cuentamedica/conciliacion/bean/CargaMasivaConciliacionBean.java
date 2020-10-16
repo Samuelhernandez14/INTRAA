@@ -52,6 +52,7 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
     public static final char ACCION_CARGAR_CONCILIACIONES = 'S';
     public static final char ACCION_BUSCAR_IPS = 'T';
     public static final char ACCION_BLOQUEAR_FACTURA = 'U';
+    public static final char ACCION_GENERAR_REPORTE_ERRORES = 'W';
     public static int NUMERO_CAMPOS_POR_FILA_CONCILIACION = 6;
     public static int TIPO_CAMPO_VALOR_PAGADO_EPS = 1;
     public static int TIPO_CAMPO_VALOR_ACEPTADO_IPS = 2;
@@ -865,6 +866,29 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
              color = "red";
            }
            return color;
+    }
+    
+    public boolean habilitarDescargaReporteErrores(CmConciliacion cmConciliacion){
+        boolean habilitarGeneracion = false;
+        if( cmConciliacion.isFacturasPendientes() ){
+            habilitarGeneracion = true;
+        }
+        return habilitarGeneracion;
+    }
+    
+    public void generarReporteErrores(CmConciliacion objeto){
+        ParamConsulta param = new ParamConsulta();
+        this.setParamConsultaUtilitario(param);
+        int idSincronizacion =  objeto.getUltimaSincronizacion() != null && 
+                              objeto.getUltimaSincronizacion().getId() != null ? 
+                              objeto.getUltimaSincronizacion().getId() : 0 ;
+        this.getParamConsultaUtilitario().setParametroConsulta1(idSincronizacion);
+        this.getObjeto().setIdConciliacionMasiva(objeto.getId());
+        super.setAccion(ACCION_VER);
+        super.setDoAccion(ACCION_GENERAR_REPORTE_ERRORES);
+        getCargaMasivaConciliacionServicio().Accion(this);
+        this.getObjeto().setIdConciliacionMasiva(null);
+        getMensajes();
     }
         
 }

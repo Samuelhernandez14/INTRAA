@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.ejb.servicios.cuentamedica.conciliacion;
 
 
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmConciliacion;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacion;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionEncabezado;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CntPrestador;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteConciliacion;
@@ -142,6 +143,7 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
                     if (conciliacion.getDescripcionFacturasSincronizadas().
                           contains(CmSincronizacionEncabezado.getEstadoStr(CmSincronizacionEncabezado.ESTADO_PROCESO))) {
                         conciliacion.setFacturasPendientes(true);
+                        conciliacion.setUltimaSincronizacion(getUltimaSincronizacion(neg));
                     }
                 }
                 listResult.add(conciliacion);
@@ -503,6 +505,34 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
             }
         } catch (Exception e) { }
         return estadosProcesados.toString();
+    }
+    
+    private CmSincronizacion getUltimaSincronizacion(CmConciliaciones neg) {
+ 
+        CmSincronizacion sincronizacionOut = new CmSincronizacion();
+        try {
+            CmRadicados radicado = neg.getCmRadicadosList() != null
+                    && neg.getCmRadicadosList().size() > 0
+                    ? neg.getCmRadicadosList().get(0) : new CmRadicados();
+
+            if ( radicado.getId() == null ) {
+                radicado = neg.getCmSincronizacionesList() != null
+                        && neg.getCmSincronizacionesList().size() > 0
+                        ? neg.getCmSincronizacionesList().get(0).getCmRadicadosId() : new CmRadicados();
+            }
+
+            CmSincronizaciones sincronizacionIn = radicado.getCmSincronizacionesList() != null
+                    && radicado.getCmSincronizacionesList().size() > 0
+                    ? radicado.getCmSincronizacionesList().
+                            get(radicado.getCmSincronizacionesList().size() - 1)
+                    : new CmSincronizaciones();
+
+            if (sincronizacionIn.getId() != null) {
+                sincronizacionOut = CmSincronizacionServicio.castEntidadNegocio(sincronizacionIn);
+            }
+        } catch (Exception e) { }
+        
+        return sincronizacionOut;
     }
      
      

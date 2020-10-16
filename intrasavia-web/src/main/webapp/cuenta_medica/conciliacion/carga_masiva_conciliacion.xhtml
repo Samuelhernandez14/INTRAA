@@ -139,6 +139,11 @@
                         <p:commandButton rendered="#{cargaMasivaConciliacionBean.accionAdicional1 and cargaMasivaConciliacionBean.habilitarDescargaReporteConciliacion(obj)}"  title="Generar Reporte" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-document">
                             <p:fileDownload value="#{cargaMasivaConciliacionBean.generarReportePorConciliacion(obj.id)}" />
                         </p:commandButton>
+                        
+                        <p:commandButton rendered="#{cargaMasivaConciliacionBean.habilitarDescargaReporteErrores(obj)}"  title="Generar Reporte Erroes" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-calculator">
+                            <p:fileDownload value="#{cargaMasivaConciliacionBean.generarReporteErrores(obj)}" />
+                        </p:commandButton>    
+
                     </p:column>
                         
                     <p:column headerText="Id Conciliación" sortBy="#{obj.id}" filterBy="#{obj.id}">   
