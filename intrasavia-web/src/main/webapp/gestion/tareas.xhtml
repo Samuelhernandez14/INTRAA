@@ -15,7 +15,44 @@
             <h:form id="frmTareas">
                 <p:toolbar>
                     <f:facet name="left" >
-                        <span title="#{tareaBean.modulo.descripcion}">#{tareaBean.modulo.nombre}</span>
+                        <p:panelGrid>
+                        <p:row>
+                            <span title="#{tareaBean.modulo.descripcion}" style="text-align: left;display: inherit;padding-left: 2px;margin-bottom: 3px;margin-top: 3px;">#{tareaBean.modulo.nombre}</span>
+                        </p:row>
+                        <p:row style="background:transparent!important;">
+                        <p:column colspan="1">
+                            <p:outputLabel value="Desde" for="fechaFin" />
+                        </p:column>
+                            <p:column colspan="1" style="padding-right:17px;">
+                                <p:calendar id="fechaInicio"
+                                            locale="es"
+                                            autocomplete="off"
+                                            navigator="true"
+                                            pattern="yyyy-MM-dd"
+                                            size="30"
+                                            maxlength="10"
+                                            style="width: 90px;padding-right:17px;"
+                                            value="#{tareaBean.paramConsulta.parametroConsulta5}">
+                                <p:ajax event="dateSelect" update="tablaRegistros"/>
+                                </p:calendar>
+                            </p:column>
+                            <p:column colspan="1">
+                                <p:outputLabel value="Hasta" for="fechaFin" />
+                            </p:column>
+                            <p:column colspan="1" style="padding-right:17px;">
+                                <p:calendar id="fechaFin" autocomplete="off"
+                                            locale="es"
+                                            navigator="true"
+                                            pattern="yyyy-MM-dd"
+                                            size="30"
+                                            maxlength="10"
+                                            style="width: 90px;"
+                                            value="#{tareaBean.paramConsulta.parametroConsulta6}">
+                                <p:ajax event="dateSelect" update="tablaRegistros"/>
+                                </p:calendar>
+                            </p:column>
+                        </p:row>
+                        </p:panelGrid>
                     </f:facet>
                     <f:facet name="right">
                         <p:commandButton rendered="#{tareaBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{tareaBean.refrescar()}" icon="ui-icon-refresh"/>
@@ -29,90 +66,130 @@
                              rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
                              widgetVar="tablaWidget" 
                              rowKey="#{obj.id}" reflow="true">                    
+                    <p:columnGroup type="header">
+                        <p:row>
+                            <p:column colspan="3" headerText="Proyecto" />
+                            <p:column colspan="7" headerText="Tarea" />
+                            <p:column colspan="1" rowspan="2" headerText="Acciones" />
+                        </p:row>
+                        <p:row>
+                            <p:column headerText="Nombre" colspan="1" filterBy="#{obj.proyecto.id}" class="mw100" >
+                                <f:facet name="filter">
+                                    <p:selectOneMenu onchange="PF('tablaWidget').filter()" value="#{tareaBean.objeto.proyecto}"
+                                                     converter="proyectoConverterTarea"
+                                                     effect="fade" var="p" style="width:95%" filter="true" filterMatchMode="startsWith">
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItems value="#{tareaBean.listaProyectos}" var="proyecto" itemLabel="#{proyecto.nombre}" itemValue="#{proyecto}" />
+                                        <p:column>
+                                            <f:facet name="header">
+                                                <h:outputText value="Nombre del proyecto"/>
+                                            </f:facet>
+                                            <h:outputText value="#{p.nombre}" />
+                                        </p:column>
+                                        <p:ajax listener="#{tareaBean.cargarAgrupacionesFiltro}" update="agrupadorFiltro" />
+                                    </p:selectOneMenu>
+                                </f:facet>
+                            </p:column>
+                            <p:column colspan="1" headerText="Carpeta" filterBy="#{obj.agrupador.id}">
+                                <f:facet name="filter">
+                                    <p:selectOneMenu id="agrupadorFiltro" onchange="PF('tablaWidget').filter()" style="width: 85%;">
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItems value="#{tareaBean.listaAgrupadoresFiltro}" var="agrupador" itemValue="#{agrupador.id}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
+                                    </p:selectOneMenu>
+                                </f:facet>
+                            </p:column>
+                            <p:column colspan="1" headerText="Estado" filterBy="#{obj.proyecto.estado}">
+                                <f:facet name="filter">
+                                    <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
+                                        <f:selectItem itemLabel=" --" itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItem itemLabel="Pendiente" itemValue="0" />
+                                        <f:selectItem itemLabel="En proceso" itemValue="1"/>
+                                        <f:selectItem itemLabel="Suspendido" itemValue="2"/>
+                                        <f:selectItem itemLabel="Finalizado" itemValue="3"/>
+                                        <f:selectItem itemLabel="Cancelado" itemValue="4"/>
+                                    </p:selectOneMenu>
+                                </f:facet>
+                            </p:column>
+                            <p:column colspan="1" headerText="Nombre" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}">
+                                <f:facet name="filter">
+                                    <p:inputText label="Nombre" maxlength="64" style="width: 84%;" onchange="PF('tablaWidget').filter()"/>
+                                </f:facet>
+                            </p:column>
+                            <p:column colspan="1" headerText="Asignado" class="leftAlign mw100" filterBy="#{obj.persona.id}">
+                                <f:facet name="filter" >
+                                    <p:selectOneMenu id="personasFiltro" onchange="PF('tablaWidget').filter()" value="#{tareaBean.objeto.persona}" converter="personaConverterTareaFiltro"
+                                                     effect="fade" var="per" style="width:95%" filter="true" filterMatchMode="startsWith">
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItems value="#{tareaBean.listaPersonasFiltro}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona}" />
+                                        <p:column>
+                                            <f:facet name="header">
+                                                <h:outputText value="Asignado"/>
+                                            </f:facet>
+                                            <h:outputText value="#{per.nombreCompleto}" />
+                                        </p:column>
+                                    </p:selectOneMenu>
+                                </f:facet>
+                            </p:column>
+                            <p:column colspan="1" headerText="Recurrencia" filterBy="#{obj.recurrencia}">
+                                <f:facet name="filter">
+                                    <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;">
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItem itemLabel="No Recurrente" itemValue="0" />
+                                        <f:selectItem itemLabel="Única" itemValue="1" />
+                                        <f:selectItem itemLabel="Diaria" itemValue="2" />
+                                        <f:selectItem itemLabel="Semanal" itemValue="3" />
+                                        <f:selectItem itemLabel="Quincenal" itemValue="4" />
+                                        <f:selectItem itemLabel="Mensual" itemValue="5" />
+                                        <f:selectItem itemLabel="Bimensual" itemValue="6" />
+                                        <f:selectItem itemLabel="Trimestral" itemValue="7" />
+                                        <f:selectItem itemLabel="Semestral" itemValue="8" />
+                                        <f:selectItem itemLabel="Anual" itemValue="9" />
+                                    </p:selectOneMenu>
+                                </f:facet>
+                            </p:column>
+                            <p:column colspan="1" headerText="Estado" filterBy="#{obj.estado}">
+                                <f:facet name="filter">
+                                    <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;">
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItem itemLabel="Pendiente" itemValue="0" />
+                                        <f:selectItem itemLabel="En Proceso" itemValue="1" />
+                                        <f:selectItem itemLabel="Suspendido" itemValue="2" />
+                                        <f:selectItem itemLabel="Finalizado" itemValue="3" />
+                                        <f:selectItem itemLabel="Cancelado" itemValue="4" />
+                                    </p:selectOneMenu>
+                                </f:facet>
+                            </p:column>
+                            <p:column colspan="1" rowspan="2" headerText="Avance" />
+                            <p:column colspan="1" rowspan="2" sortBy="#{obj.fechaInicio}"  headerText="Inicio" />
+                            <p:column colspan="1" rowspan="2" sortBy="#{obj.fechaFin}" headerText="Fin" />
 
-                    <p:column headerText="Proyecto" class="mw100" filterBy="#{obj.proyecto.id}" >
-                        <f:facet name="filter" >
-                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" value="#{tareaBean.objeto.proyecto}"
-                                             converter="proyectoConverterTarea"
-                                             effect="fade" var="p" style="width:95%" filter="true" filterMatchMode="startsWith">
-                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItems value="#{tareaBean.listaProyectos}" var="proyecto" itemLabel="#{proyecto.nombre}" itemValue="#{proyecto}" />
-                                <p:column>
-                                    <f:facet name="header">
-                                        <h:outputText value="Nombre del proyecto"/>
-                                    </f:facet>
-                                    <h:outputText value="#{p.nombre}" />
-                                </p:column>
-                                <p:ajax listener="#{tareaBean.cargarAgrupacionesFiltro}" update="agrupadorFiltro" />
-                            </p:selectOneMenu>
-                        </f:facet>
+                        </p:row>
+                    </p:columnGroup> 
+                    <p:column>
                         <h:outputText value="#{obj.proyecto.nombre}" title="#{obj.proyecto.descripcion}"/>
                     </p:column>
 
-                    <p:column headerText="Carpeta" class="mw100" filterBy="#{obj.agrupador.id}" >
-                        <f:facet name="filter">
-                            <p:selectOneMenu id="agrupadorFiltro" onchange="PF('tablaWidget').filter()" style="width: 85%;">
-                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItems value="#{tareaBean.listaAgrupadoresFiltro}" var="agrupador" itemValue="#{agrupador.id}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
-                            </p:selectOneMenu>
-                        </f:facet>
+                    <p:column>
                         <h:outputText value="#{obj.agrupador.nombre}" title="#{obj.agrupador.nombre}"/>
                     </p:column>
 
-                    <p:column headerText="Nombre" class="mw100" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}" >
-                        <f:facet name="filter">
-                            <p:inputText label="Nombre" maxlength="64" style="width: 84%;" onchange="PF('tablaWidget').filter()"/>
-                        </f:facet>
+                    <p:column>
+                        <h:outputText value="#{obj.proyecto.estadoStr}" title="#{obj.proyecto.estadoStr}"/>
+                    </p:column>
+
+                    <p:column>
                         <h:outputText value="#{obj.nombre}" title="#{obj.descripcion}"/>
                     </p:column>
 
-                    <p:column headerText="Asignado" class="leftAlign mw100" filterBy="#{obj.persona.id}">
-                        <f:facet name="filter" >
-                            <p:selectOneMenu id="personasFiltro" onchange="PF('tablaWidget').filter()" value="#{tareaBean.objeto.persona}" converter="personaConverterTareaFiltro"
-                                             effect="fade" var="per" style="width:95%" filter="true" filterMatchMode="startsWith">
-                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItems value="#{tareaBean.listaPersonasFiltro}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona}" />
-                                <p:column>
-                                    <f:facet name="header">
-                                        <h:outputText value="Asignado"/>
-                                    </f:facet>
-                                    <h:outputText value="#{per.nombreCompleto}" />
-                                </p:column>
-                            </p:selectOneMenu>
-                        </f:facet>
+                    <p:column>
                         <h:outputText value="#{obj.persona.nombreCompleto}" title="#{obj.persona.documento}"/>
                     </p:column>
 
-                    <p:column headerText="Recurrencia" filterBy="#{obj.recurrencia}">
-                        <f:facet name="filter">
-                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;">
-                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItem itemLabel="No Recurrente" itemValue="0" />
-                                <f:selectItem itemLabel="Única" itemValue="1" />
-                                <f:selectItem itemLabel="Diaria" itemValue="2" />
-                                <f:selectItem itemLabel="Semanal" itemValue="3" />
-                                <f:selectItem itemLabel="Quincenal" itemValue="4" />
-                                <f:selectItem itemLabel="Mensual" itemValue="5" />
-                                <f:selectItem itemLabel="Bimensual" itemValue="6" />
-                                <f:selectItem itemLabel="Trimestral" itemValue="7" />
-                                <f:selectItem itemLabel="Semestral" itemValue="8" />
-                                <f:selectItem itemLabel="Anual" itemValue="9" />
-                            </p:selectOneMenu>
-                        </f:facet>
+                    <p:column>
                         <h:outputText value="#{obj.recurrenciaStr}"/>
                     </p:column>
 
-                    <p:column headerText="Estado" filterBy="#{obj.estado}">
-                        <f:facet name="filter">
-                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;">
-                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItem itemLabel="Pendiente" itemValue="0" />
-                                <f:selectItem itemLabel="En Proceso" itemValue="1" />
-                                <f:selectItem itemLabel="Suspendido" itemValue="2" />
-                                <f:selectItem itemLabel="Finalizado" itemValue="3" />
-                                <f:selectItem itemLabel="Cancelado" itemValue="4" />
-                            </p:selectOneMenu>
-                        </f:facet>
+                    <p:column>
                         <h:outputText value="#{obj.estadoStr}"/>
                     </p:column>
 
@@ -120,13 +197,13 @@
                         <h:outputText rendered="#{obj.recurrencia == 0}" title="#{obj.avance}%" value="#{obj.avance}%"/>
                     </p:column>
 
-                    <p:column class="centered-align" headerText="Inicio" sortBy="#{obj.fechaInicio}" >
+                    <p:column class="centered-align">
                         <h:outputText value="#{obj.fechaInicio}" title="#{obj.fechaInicio} - #{obj.fechaInicioReal}">
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                         </h:outputText>
                     </p:column>
 
-                    <p:column class="centered-align"  headerText="Fin" sortBy="#{obj.fechaFin}" >
+                    <p:column class="centered-align">
                         <h:graphicImage rendered="#{obj.fechaFin lt tareaBean.fechaActual and (obj.estado eq 0 or obj.estado eq 1) and obj.recurrencia eq 0}" class="alerta-tarea" url="/resources/images/gp-vencida.png" />
                         <h:graphicImage rendered="#{obj.fechaFin eq tareaBean.fechaActual and (obj.estado eq 0 or obj.estado eq 1) and obj.recurrencia eq 0}" class="alerta-tarea" url="/resources/images/gp-today.png" />
                         <h:graphicImage rendered="#{obj.fechaFin gt tareaBean.fechaActual and (obj.estado eq 0 or obj.estado eq 1) and obj.recurrencia eq 0}" class="alerta-tarea" url="/resources/images/gp-ok.png" />
@@ -136,9 +213,6 @@
                     </p:column>
 
                     <p:column style="text-align: center;">
-                        <f:facet name="header">
-                            <h:outputText value="Acciones"/>
-                        </f:facet>    
                         <p:commandButton rendered="#{tareaBean.accionVer}" title="Ver" actionListener="#{tareaBean.ver(obj.id)}" icon="ui-icon-search"/>
                         <p:commandButton rendered="#{tareaBean.accionEditar and obj.recurrencia eq 0}" title="Editar" actionListener="#{tareaBean.editar(obj.id)}" icon="ui-icon-pencil"/>
                         <p:commandButton rendered="#{tareaBean.accionEditar and obj.recurrencia gt 0}" title="Editar Plantilla" actionListener="#{tareaBean.editarPlantilla(obj.id)}" icon="ui-icon-pencil"/>
@@ -424,7 +498,7 @@
                                                 </f:facet>
                                                 <h:outputText value="#{p.nombre}" />
                                             </p:column>
-                                            <p:ajax listener="#{tareaBean.cargarAgrupaciones}" update="proyectoAvance,proyectoAreaNombre,proyectoPersonaNombre,proyectoDescripcion,proyectoFechaInicio,proyectoFechaFin,agrupadorCreacion" />
+                                            <p:ajax listener="#{tareaBean.cargarAgrupaciones}" update="proyectoAvance,proyectoAreaNombre,proyectoPersonaNombre,proyectoDescripcion,proyectoFechaInicio,proyectoFechaFin,agrupadorCreacion, proyectoPersonaCreaNombre" />
                                         </p:selectOneMenu>
                                     </p:column>                                    
                                     <p:column styleClass="ui-widget-header">
@@ -486,7 +560,13 @@
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                             <f:selectItems value="#{tareaBean.listaAgrupadores}" var="agrupador" itemValue="#{agrupador}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
                                         </p:selectOneMenu>
-                                    </p:column>                           
+                                    </p:column>      
+                                     <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Creado por"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel id="proyectoPersonaCreaNombre" value="#{tareaBean.objeto.proyecto.personaCrea.nombreCompleto}" />
+                                    </p:column>
                                 </p:row>                                
                             </p:panelGrid>
                         </p:panel>
