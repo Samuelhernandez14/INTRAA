@@ -44,7 +44,7 @@
                                                 pattern="yyyy-MM-dd" class="calendario"
                                                 maxlength="10" showOn="both"
                                                 value="#{gpReporteBean.paramConsulta.parametroConsulta2}">
-                                        <p:ajax event="dateSelect" listener="#{gpReporteBean.refrescar()}" />
+                                        <p:ajax event="dateSelect" listener="#{gpReporteBean.refrescar()}" update="barrasTarea" />
                                     </p:calendar>
                                 </div>
                                 <div class="col-sm-4">
@@ -55,7 +55,7 @@
                                                 pattern="yyyy-MM-dd"
                                                 maxlength="10" showOn="both"
                                                 value="#{gpReporteBean.paramConsulta.parametroConsulta3}">
-                                        <p:ajax event="dateSelect" listener="#{gpReporteBean.refrescar()}" />
+                                        <p:ajax event="dateSelect" listener="#{gpReporteBean.refrescar()}" update="barrasTarea" />
                                     </p:calendar>
                                 </div>
                                 <div class="col-sm-4">
@@ -133,7 +133,7 @@
                 </p:toolbar>
                 <div id="reportes" class="p-grid" style="padding:2px;">
                     <div style="width:75%;float:left;background: #e8e8e8; height:330px;padding-top:10px;">
-                        <p:chart type="bar" model="#{gpReporteBean.modeloBarras}" style="height:300px;width:100%;"/>
+                        <p:chart id="barrasTarea" type="bar" model="#{gpReporteBean.modeloBarras}" style="height:300px;width:100%;"/>
                     </div>
                     <div style="width:25%;float:left;background: #e8e8e8; height:330px;">
                         <div class="box" style="max-width:250px;"><p:chart type="metergauge" model="#{gpReporteBean.modeloAcelerador}" style="width:100%;height:250px" /></div>

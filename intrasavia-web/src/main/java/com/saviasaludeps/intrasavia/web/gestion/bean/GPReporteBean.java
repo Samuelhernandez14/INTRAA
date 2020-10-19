@@ -81,14 +81,16 @@ public class GPReporteBean extends Url {
 
     private void crearModeloDeBarras() {
         modeloBarras = initBarModel();
-        modeloBarras.setTitle("Tareas");
-        modeloBarras.setLegendPosition("ne");
-        Axis xAxis = modeloBarras.getAxis(AxisType.X);
-        xAxis.setLabel("Días");
-        Axis yAxis = modeloBarras.getAxis(AxisType.Y);
-        yAxis.setLabel("Cantidad");
-        yAxis.setMin(0);
-        yAxis.setMax(30);
+        if (modeloBarras != null) {
+            modeloBarras.setTitle("Tareas");
+            modeloBarras.setLegendPosition("ne");
+            Axis xAxis = modeloBarras.getAxis(AxisType.X);
+            xAxis.setLabel("Días");
+            Axis yAxis = modeloBarras.getAxis(AxisType.Y);
+            yAxis.setLabel("Cantidad");
+            yAxis.setMin(0);
+            yAxis.setMax(30);
+        }
     }
 
     private void crearModeloAcelerador() {
@@ -203,16 +205,35 @@ public class GPReporteBean extends Url {
         for (GpReporteTarea tarea : getListaTareasPendientes()) {
             pendientes.set(formatter.format(tarea.getFechaInicio()), tarea.getCantidad());
         }
-        model.addSeries(pendientes);
-        model.addSeries(vencidas);
-        model.addSeries(finalizados);
-        return model;
+        if (pendientes.getData().size() > 0) {
+            model.addSeries(pendientes);
+        }
+        if (vencidas.getData().size() > 0) {
+            model.addSeries(vencidas);
+        }
+        if (finalizados.getData().size() > 0) {
+            model.addSeries(finalizados);
+        }
+        if (model.getSeries().size() > 0) {
+            return model;
+        } else {
+            return null;
+        }
     }
 
     public void refrescar() {
         try {
             super.setAccion(Url.ACCION_LISTAR);
             getGpReporteServicio().Accion(this);
+            if (!listaTareasFinalizadas.isEmpty() || !listaTareasPendientes.isEmpty() || !listaTareasVencidaSinTerminar.isEmpty()) {
+                crearModeloDeBarras();
+                crearModeloAcelerador();
+                crearModeloLinear();
+                crearModeloTorta();
+             } else {
+                addError("Sin resultados");
+            }
+        procesoFinal();
         } catch (Exception ex) {
             return;
         }
@@ -247,17 +268,16 @@ public class GPReporteBean extends Url {
         generarMensajes();
     }
 
-   public void cargarAgrupacionesFiltro() {
+    public void cargarAgrupacionesFiltro() {
         try {
-            if (proyectoFiltro!=null) {
+            if (proyectoFiltro != null) {
                 Proyecto proyecto = new Proyecto(proyectoFiltro.getId());
                 listaAgrupadores = getGpReporteServicio().consultarAgrupadoresPorProyecto((proyecto == null) ? null : proyecto.getId());
             } else {
                 listaAgrupadores = new ArrayList<Agrupador>();
             }
             refrescar();
-        } catch (Exception ex)
-        {
+        } catch (Exception ex) {
             addError("Error cargando las carpetas: " + ex.toString());
         }
     }
@@ -453,5 +473,5 @@ public class GPReporteBean extends Url {
     public void setListaTareasPendientes(List<GpReporteTarea> listaTareasPendientes) {
         this.listaTareasPendientes = listaTareasPendientes;
     }
-    
+
 }
