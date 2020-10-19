@@ -3,6 +3,7 @@ package com.saviasaludeps.intrasavia.web.gestion.servicio;
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
+import com.saviasaludeps.intrasavia.dominio.gestion.GpReporteTarea;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
@@ -92,12 +93,19 @@ public class GPReporteServicioImpl extends AccionesBO implements GPReporteServic
 
     private void listar(GPReporteBean bean) {
         try {
-
-            //Consultar por registros
-            ParamConsulta paramConsulta = new ParamConsulta();
-            bean.setListaTareasVencidaSinTerminar(getReporteRemoto().consultarTareasVencidasSinTerminar(paramConsulta));
-            bean.setListaTareasFinalizadas(getReporteRemoto().consultarTareasFinalizadas(paramConsulta));
-            bean.setListaTareasPendientes(getReporteRemoto().consultarTareasPendientes(paramConsulta));
+            ParamConsulta paramConsulta = bean.getParamConsulta();
+            bean.setListaTareasVencidaSinTerminar(getReporteRemoto().consultarTareasVencidasSinTerminar(
+                    bean.getConexion().getEmpresa().getId(),
+                    GpReporteTarea.TIPO_DIARIO, 
+                    paramConsulta));
+            bean.setListaTareasFinalizadas(getReporteRemoto().consultarTareasFinalizadas(
+                    bean.getConexion().getEmpresa().getId(),
+                    GpReporteTarea.TIPO_DIARIO,
+                    paramConsulta));
+            bean.setListaTareasPendientes(getReporteRemoto().consultarTareasPendientes(
+                    bean.getConexion().getEmpresa().getId(),
+                    GpReporteTarea.TIPO_DIARIO,
+                    paramConsulta));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }

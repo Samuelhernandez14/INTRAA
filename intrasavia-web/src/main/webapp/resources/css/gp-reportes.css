@@ -58,6 +58,7 @@
     .col-sm-4 {
         width:24%;
         float:left;
+        position:relative;
     } 
 }
 
@@ -65,5 +66,10 @@
     .col-sm-4 {
         width:100%;
         float:left;
+        position:relative;
     } 
+}
+
+.calendario input {
+    width: 84%;
 }

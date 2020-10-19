@@ -19,7 +19,7 @@ import javax.persistence.Query;
 public class GPReporteServicio extends GenericoServicio implements GPReporteLocal, GpReporteRemoto {
 
     @Override
-    public List<GpReporteTarea> consultarTareasVencidasSinTerminar(ParamConsulta paramConsulta) throws Exception {
+    public List<GpReporteTarea> consultarTareasVencidasSinTerminar(int empresaId, int tipo, ParamConsulta paramConsulta) throws Exception {
        List<GpReporteTarea> listResult = new ArrayList();
         try {
             String nativeQuery = "SELECT COUNT(*), t.fecha_inicio, "
@@ -45,10 +45,16 @@ public class GPReporteServicio extends GenericoServicio implements GPReporteLoca
                     + "LEFT JOIN maestros m ON m.id = pr.mae_sede "
                     + "WHERE t.estado IN (0,1)  AND (t.fecha_fin_real IS NULL ) "
                     + "AND t.recurrencia = 0 ";
-            String s ="AND t.fecha_inicio > '2020-01-02' ";
+            //FILTROS DE FECHA
+            if (paramConsulta.getParametroConsulta2()!=null) {
+                nativeQuery += "AND t.fecha_inicio > :fhIni ";
+            }
+            if (paramConsulta.getParametroConsulta3()!=null) {
+                nativeQuery += "AND t.fecha_inicio < :fhFin ";
+            }
             //ESTADOS DE TAREA INTEGER[]
-            if (paramConsulta.getParametroConsulta1() != null) {
-                Integer[] estados = (Integer[]) paramConsulta.getParametroConsulta1();
+            if (paramConsulta.getParametroConsulta4() != null) {
+                Integer[] estados = (Integer[]) paramConsulta.getParametroConsulta4();
                 boolean primero = true;
                 for (int i = 0; i <= (estados.length - 1); i++) {
                     if (primero) {
@@ -126,7 +132,7 @@ public class GPReporteServicio extends GenericoServicio implements GPReporteLoca
     }
     
     @Override
-    public List<GpReporteTarea> consultarTareasFinalizadas(ParamConsulta paramConsulta) throws java.lang.Exception {
+    public List<GpReporteTarea> consultarTareasFinalizadas(int empresaId, int tipo, ParamConsulta paramConsulta) throws java.lang.Exception {
         List<GpReporteTarea> listResult = new ArrayList();
         try {
             String nativeQuery = "SELECT COUNT(*), t.fecha_inicio, "
@@ -233,7 +239,7 @@ public class GPReporteServicio extends GenericoServicio implements GPReporteLoca
     }
     
     @Override
-    public List<GpReporteTarea> consultarTareasPendientes(ParamConsulta paramConsulta) throws java.lang.Exception {
+    public List<GpReporteTarea> consultarTareasPendientes(int empresaId, int tipo, ParamConsulta paramConsulta) throws java.lang.Exception {
         List<GpReporteTarea> listResult = new ArrayList();
         try {
             String nativeQuery = "SELECT COUNT(*), t.fecha_inicio, "
@@ -338,7 +344,6 @@ public class GPReporteServicio extends GenericoServicio implements GPReporteLoca
         }
         return listResult;
     }
-
     
     private GpReporteTarea castContadoresToContador(Object[] contadores) throws Exception {
         GpReporteTarea contador = new GpReporteTarea();

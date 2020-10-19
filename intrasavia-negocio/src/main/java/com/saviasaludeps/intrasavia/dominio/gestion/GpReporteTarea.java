@@ -18,6 +18,11 @@ public class GpReporteTarea implements Serializable{
     private int idAreaCreadora;
     private String nombreAreaCreadora;
     private int cantidad;
+    
+    public static final int TIPO_DIARIO = 0;
+    public static final int TIPO_SEMANAL = 0;
+    public static final int TIPO_MENSUAL = 0;
+    public static final int TIPO_ANUAL = 0;
 
     public Date getFechaInicio() {
         return fechaInicio;
