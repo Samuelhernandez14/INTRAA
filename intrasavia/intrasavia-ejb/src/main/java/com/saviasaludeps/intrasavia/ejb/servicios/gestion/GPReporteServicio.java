@@ -47,6 +47,7 @@ public class GPReporteServicio extends GenericoServicio implements GPReporteLoca
                     + "LEFT JOIN maestros m ON m.id = pr.mae_sede "
                     + "WHERE t.estado IN (0,1)  AND (t.fecha_fin_real IS NULL ) "
                     + "AND t.recurrencia = 0 "
+                    + "AND t.fecha_fin >= CURDATE() "
                     + "AND p.empresas_id = :empresa_id ";
             //PARAMCONSULTA1 ESTADOS DE TAREA
             if (paramConsulta.getParametroConsulta1() != null) {
