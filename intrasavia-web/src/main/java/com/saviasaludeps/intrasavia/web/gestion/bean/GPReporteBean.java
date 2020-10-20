@@ -18,9 +18,14 @@ import org.primefaces.model.chart.AxisType;
 import org.primefaces.model.chart.BarChartModel;
 import org.primefaces.model.chart.ChartSeries;
 import com.saviasaludeps.intrasavia.web.gestion.servicio.GPReporteServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.DateUtil;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
 import javax.annotation.PostConstruct;
 import org.primefaces.context.RequestContext;
 import org.primefaces.model.chart.CategoryAxis;
@@ -57,6 +62,7 @@ public class GPReporteBean extends Url {
     private List<Persona> listaPersonasFiltro;
     private List<Maestro> listaSedes;
     private Maestro sedeFiltro;
+    private int cantidadMax;
 
     public GPReporteBean() {
         Modulo mod = super.validarModulo(Modulo.ID_GP_REPORTES);
@@ -76,19 +82,29 @@ public class GPReporteBean extends Url {
     @PostConstruct
     public void postConstruct() {
         getGpReporteServicio().cargaInial(this);
+        Calendar calQuincena = Calendar.getInstance();
+        calQuincena.add(Calendar.WEEK_OF_MONTH, -8);
+        getParamConsulta().setParametroConsulta2(DateUtil.removerTiempo(calQuincena.getTime()));
+        getParamConsulta().setParametroConsulta3(DateUtil.setFinalDia(new Date()));
         listar();
     }
 
     private void crearModeloDeBarras() {
         modeloBarras = initBarModel();
-        modeloBarras.setTitle("Tareas");
-        modeloBarras.setLegendPosition("ne");
-        Axis xAxis = modeloBarras.getAxis(AxisType.X);
-        xAxis.setLabel("Días");
-        Axis yAxis = modeloBarras.getAxis(AxisType.Y);
-        yAxis.setLabel("Cantidad");
-        yAxis.setMin(0);
-        yAxis.setMax(30);
+        if (modeloBarras != null) {
+            cantidadMax = (int) (cantidadMax + (cantidadMax * 0.05));
+            modeloBarras.setTitle("Tareas");
+            modeloBarras.setLegendPosition("ne");
+
+            Axis xAxis = modeloBarras.getAxis(AxisType.X);
+            xAxis.setLabel("Días");
+            xAxis.setMin(8);
+            xAxis.setMax(100);
+            Axis yAxis = modeloBarras.getAxis(AxisType.Y);
+            yAxis.setLabel("Cantidad");
+            yAxis.setMin(0);
+            yAxis.setMax(cantidadMax);
+        }
     }
 
     private void crearModeloAcelerador() {
@@ -182,37 +198,98 @@ public class GPReporteBean extends Url {
     }
 
     private BarChartModel initBarModel() {
-        SimpleDateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
-        BarChartModel model = new BarChartModel();
-        model.setShowPointLabels(true);
-        //VENCIDAS SIN TERMINAR
-        ChartSeries vencidas = new ChartSeries();
-        vencidas.setLabel("Pendientes Vencidas");
-        for (GpReporteTarea tarea : getListaTareasVencidaSinTerminar()) {
-            vencidas.set(formatter.format(tarea.getFechaInicio()), tarea.getCantidad());
+        try {
+            HashMap<Date, Integer> hashVencidasSinTerminar = new HashMap<>();
+            HashMap<Date, Integer> hashFinalizadas = new HashMap<>();
+            HashMap<Date, Integer> hashPendientes = new HashMap<>();
+            SimpleDateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
+            BarChartModel model = new BarChartModel();
+            model.setShowPointLabels(true);
+            //VENCIDAS SIN TERMINAR
+            ChartSeries vencidas = new ChartSeries();
+            vencidas.setLabel("Pendientes Vencidas");
+            //TOTALIZAR
+            for (GpReporteTarea tarea : getListaTareasVencidaSinTerminar()) {
+                if (hashVencidasSinTerminar.get(tarea.getFechaInicio()) != null) {
+                    hashVencidasSinTerminar.put(tarea.getFechaInicio(),
+                            hashVencidasSinTerminar.get(tarea.getFechaInicio()) + tarea.getCantidad());
+                } else {
+                    hashVencidasSinTerminar.put(tarea.getFechaInicio(), tarea.getCantidad());
+                }
+            }
+            for (Map.Entry fechaCantidad : hashVencidasSinTerminar.entrySet()) {
+                if (cantidadMax < (Integer) fechaCantidad.getValue()) {
+                    cantidadMax = (Integer) fechaCantidad.getValue();
+                }
+                vencidas.set(formatter.format(fechaCantidad.getKey()), (Integer) fechaCantidad.getValue());
+            }
+            //TERMINADAS
+            ChartSeries finalizados = new ChartSeries();
+            finalizados.setLabel("Finalizadas");
+            for (GpReporteTarea tarea : getListaTareasFinalizadas()) {
+                if (hashFinalizadas.get(tarea.getFechaInicio()) != null) {
+                    hashFinalizadas.put(tarea.getFechaInicio(),
+                            hashFinalizadas.get(tarea.getFechaInicio()) + tarea.getCantidad());
+                } else {
+                    hashFinalizadas.put(tarea.getFechaInicio(), tarea.getCantidad());
+                }
+            }
+            for (Map.Entry fechaCantidad : hashFinalizadas.entrySet()) {
+                if (cantidadMax < (Integer) fechaCantidad.getValue()) {
+                    cantidadMax = (Integer) fechaCantidad.getValue();
+                }
+                finalizados.set(formatter.format(fechaCantidad.getKey()), (Integer) fechaCantidad.getValue());
+            }
+            //PENDIENTES
+            ChartSeries pendientes = new ChartSeries();
+            pendientes.setLabel("Pendientes");
+            for (GpReporteTarea tarea : getListaTareasPendientes()) {
+                if (hashPendientes.get(tarea.getFechaInicio()) != null) {
+                    hashPendientes.put(tarea.getFechaInicio(),
+                            hashPendientes.get(tarea.getFechaInicio()) + tarea.getCantidad());
+                } else {
+                    hashPendientes.put(tarea.getFechaInicio(), tarea.getCantidad());
+                }
+            }
+            for (Map.Entry fechaCantidad : hashPendientes.entrySet()) {
+                if (cantidadMax < (Integer) fechaCantidad.getValue()) {
+                    cantidadMax = (Integer) fechaCantidad.getValue();
+                }
+                pendientes.set(formatter.format(fechaCantidad.getKey()), (Integer) fechaCantidad.getValue());
+            }
+            if (finalizados.getData().size() > 0) {
+                model.addSeries(finalizados);
+            }
+            if (pendientes.getData().size() > 0) {
+                model.addSeries(pendientes);
+            }
+            if (vencidas.getData().size() > 0) {
+                model.addSeries(vencidas);
+            }
+            if (model.getSeries().size() > 0) {
+                return model;
+            } else {
+                return null;
+            }
+        } catch (Exception ex) {
+            addError("Error: " + ex.toString());
+            return null;
         }
-        //TERMINADAS
-        ChartSeries finalizados = new ChartSeries();
-        finalizados.setLabel("Finalizadas");
-        for (GpReporteTarea tarea : getListaTareasFinalizadas()) {
-            finalizados.set(formatter.format(tarea.getFechaInicio()), tarea.getCantidad());
-        }
-        //PENDIENTES
-        ChartSeries pendientes = new ChartSeries();
-        pendientes.setLabel("Pendientes");
-        for (GpReporteTarea tarea : getListaTareasPendientes()) {
-            pendientes.set(formatter.format(tarea.getFechaInicio()), tarea.getCantidad());
-        }
-        model.addSeries(pendientes);
-        model.addSeries(vencidas);
-        model.addSeries(finalizados);
-        return model;
     }
 
     public void refrescar() {
         try {
             super.setAccion(Url.ACCION_LISTAR);
             getGpReporteServicio().Accion(this);
+            if (!listaTareasFinalizadas.isEmpty() || !listaTareasPendientes.isEmpty() || !listaTareasVencidaSinTerminar.isEmpty()) {
+                crearModeloDeBarras();
+                crearModeloAcelerador();
+                crearModeloLinear();
+                crearModeloTorta();
+            } else {
+                addError("Sin resultados");
+            }
+            procesoFinal();
         } catch (Exception ex) {
             return;
         }
@@ -247,17 +324,16 @@ public class GPReporteBean extends Url {
         generarMensajes();
     }
 
-   public void cargarAgrupacionesFiltro() {
+    public void cargarAgrupacionesFiltro() {
         try {
-            if (proyectoFiltro!=null) {
+            if (proyectoFiltro != null) {
                 Proyecto proyecto = new Proyecto(proyectoFiltro.getId());
                 listaAgrupadores = getGpReporteServicio().consultarAgrupadoresPorProyecto((proyecto == null) ? null : proyecto.getId());
             } else {
                 listaAgrupadores = new ArrayList<Agrupador>();
             }
             refrescar();
-        } catch (Exception ex)
-        {
+        } catch (Exception ex) {
             addError("Error cargando las carpetas: " + ex.toString());
         }
     }
@@ -453,5 +529,5 @@ public class GPReporteBean extends Url {
     public void setListaTareasPendientes(List<GpReporteTarea> listaTareasPendientes) {
         this.listaTareasPendientes = listaTareasPendientes;
     }
-    
+
 }

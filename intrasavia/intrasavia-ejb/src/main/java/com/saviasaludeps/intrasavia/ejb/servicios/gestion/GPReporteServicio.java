@@ -6,12 +6,14 @@ import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.gestion.GpReporteRemoto;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import javax.ejb.Local;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
 import javax.persistence.Query;
+import javax.persistence.TemporalType;
 
 @Stateless
 @Remote(GpReporteRemoto.class)
@@ -20,7 +22,7 @@ public class GPReporteServicio extends GenericoServicio implements GPReporteLoca
 
     @Override
     public List<GpReporteTarea> consultarTareasVencidasSinTerminar(int empresaId, int tipo, ParamConsulta paramConsulta) throws Exception {
-       List<GpReporteTarea> listResult = new ArrayList();
+        List<GpReporteTarea> listResult = new ArrayList();
         try {
             String nativeQuery = "SELECT COUNT(*), t.fecha_inicio, "
                     + "p.id AS id_proyecto, "
@@ -44,16 +46,11 @@ public class GPReporteServicio extends GenericoServicio implements GPReporteLoca
                     + "INNER JOIN areas ac ON ac.id = pc.areas_id "
                     + "LEFT JOIN maestros m ON m.id = pr.mae_sede "
                     + "WHERE t.estado IN (0,1)  AND (t.fecha_fin_real IS NULL ) "
-                    + "AND t.recurrencia = 0 ";
-            //FILTROS DE FECHA
-            if (paramConsulta.getParametroConsulta2()!=null) {
-                nativeQuery += "AND t.fecha_inicio > :fhIni ";
-            }
-            if (paramConsulta.getParametroConsulta3()!=null) {
-                nativeQuery += "AND t.fecha_inicio < :fhFin ";
-            }
-            //ESTADOS DE TAREA INTEGER[]
-            if (paramConsulta.getParametroConsulta4() != null) {
+                    + "AND t.recurrencia = 0 "
+                    + "AND t.fecha_fin >= CURDATE() "
+                    + "AND p.empresas_id = :empresa_id ";
+            //PARAMCONSULTA1 ESTADOS DE TAREA
+            if (paramConsulta.getParametroConsulta1() != null) {
                 Integer[] estados = (Integer[]) paramConsulta.getParametroConsulta4();
                 boolean primero = true;
                 for (int i = 0; i <= (estados.length - 1); i++) {
@@ -66,6 +63,14 @@ public class GPReporteServicio extends GenericoServicio implements GPReporteLoca
                 }
                 nativeQuery += ") ";
             }
+            //PARAMCONSULTA2-3 RANGO FECHA INICIO
+            if (paramConsulta.getParametroConsulta2() != null) {
+                nativeQuery += "AND t.fecha_inicio >= :fh_inicio ";
+            }
+            if (paramConsulta.getParametroConsulta3() != null) {
+                nativeQuery += "AND t.fecha_inicio <= :fh_fin ";
+            }
+
             //ESTADOS DEL PROYECTO ASOCIADO A LA TAREA
             if (paramConsulta.getParametroConsulta4() != null) {
                 Integer[] estados = (Integer[]) paramConsulta.getParametroConsulta4();
@@ -80,37 +85,48 @@ public class GPReporteServicio extends GenericoServicio implements GPReporteLoca
                 }
                 nativeQuery += ") ";
             }
-            //FECHA INICIO Y FECHA FIN TAREA
-            if (paramConsulta.getParametroConsulta2() != null) {
-                if (paramConsulta.getParametroConsulta3() != null) {
-                    nativeQuery += "AND (t.personasId.id = :persona_id "
-                            + "OR t.personasIdCrea.id = :persona_id "
-                            + "OR t.personasId.areasId.personasId.id = :persona_cargo_id "
-                            + "OR t.gpAgrupadoresId.gpProyectosId.personasId.id = :persona_proyecto_id "
-                            + "OR t.gpAgrupadoresId.gpProyectosId.personasIdCrea.id = :persona_proyecto_id_crea "
-                            + "OR t.personasIdCrea.areasId.id = :area_cargo_id "
-                            + "OR t.gpAgrupadoresId.gpProyectosId.areasId.id = :area_proyecto_id) ";
-                } else {
-                    nativeQuery += "AND (t.personasId.id = :persona_id "
-                            + "OR t.personasIdCrea.id = :persona_id "
-                            + "OR t.gpAgrupadoresId.gpProyectosId.personasIdCrea.id = :persona_proyecto_id_crea "
-                            + "OR t.gpAgrupadoresId.gpProyectosId.personasId.id = :persona_proyecto_id) ";
-                }
+            //PROYECTO
+            if (paramConsulta.getParametroConsulta5() != null) {
+
             }
-            //SEDE DE LA PERSONA QUE ESTA ASIGNADA A LA TAREA
-            //TODO 
-            //PROYECTO DE LA TAREA
-            //TODO
+            //CARPETA
+            if (paramConsulta.getParametroConsulta6() != null) {
+
+            }
+            //PERSONA
+            if (paramConsulta.getParametroConsulta7() != null) {
+                nativeQuery += "AND (t.personasId.id = :persona_id "
+                        + "OR t.personasIdCrea.id = :persona_id "
+                        + "OR t.personasId.areasId.personasId.id = :persona_cargo_id "
+                        + "OR t.gpAgrupadoresId.gpProyectosId.personasId.id = :persona_proyecto_id "
+                        + "OR t.gpAgrupadoresId.gpProyectosId.personasIdCrea.id = :persona_proyecto_id_crea "
+                        + "OR t.personasIdCrea.areasId.id = :area_cargo_id "
+                        + "OR t.gpAgrupadoresId.gpProyectosId.areasId.id = :area_proyecto_id) ";
+            }
+            //SEDE 
+            if (paramConsulta.getParametroConsulta8() != null) {
+
+            }
             //AREA DE LA TAREA
-            //TODO
+            if (paramConsulta.getParametroConsulta9() != null) {
+
+            }
             nativeQuery += "GROUP BY t.fecha_inicio, p.id, p.nombre, pr.id, pr.nombre_completo, pc.id, pc.nombre_completo, pr.mae_sede,ar.id, ar.nombre, ac.id, ac.nombre ";
             nativeQuery += "ORDER BY t.fecha_inicio ASC ";
             Query query = em.createNativeQuery(nativeQuery);
-            if (paramConsulta.getParametroConsulta2() != null) {// Miiembro de un area (Persona)
+            //PARAMETROS DE LA CONSULTA
+            query.setParameter("empresa_id", empresaId);
+            if (paramConsulta.getParametroConsulta2() != null) {
+                query.setParameter("fh_inicio", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
+            }
+            if (paramConsulta.getParametroConsulta3() != null) {
+                query.setParameter("fh_fin", ((Date) paramConsulta.getParametroConsulta3()), TemporalType.TIMESTAMP);
+            }
+            if (paramConsulta.getParametroConsulta7() != null) {// Miiembro de un area (Persona)
                 query.setParameter("persona_id", (int) paramConsulta.getParametroConsulta2());
                 query.setParameter("persona_proyecto_id", (int) paramConsulta.getParametroConsulta2());
                 query.setParameter("persona_proyecto_id_crea", (int) paramConsulta.getParametroConsulta2());
-                if (paramConsulta.getParametroConsulta3() != null) {//Dueño de area (Persona)
+                if (paramConsulta.getParametroConsulta8() != null) {//Dueño de area (Persona)
                     query.setParameter("persona_cargo_id", (int) paramConsulta.getParametroConsulta2());
                     query.setParameter("area_proyecto_id", (int) paramConsulta.getParametroConsulta3());
                     query.setParameter("area_cargo_id", (int) paramConsulta.getParametroConsulta3());
@@ -120,7 +136,7 @@ public class GPReporteServicio extends GenericoServicio implements GPReporteLoca
             for (Object[] per : lstObj) {
                 listResult.add(castContadoresToContador(per));
             }
-         
+
         } catch (NoResultException e) {
             listResult = null;
         } catch (Exception e) {
@@ -130,7 +146,7 @@ public class GPReporteServicio extends GenericoServicio implements GPReporteLoca
         }
         return listResult;
     }
-    
+
     @Override
     public List<GpReporteTarea> consultarTareasFinalizadas(int empresaId, int tipo, ParamConsulta paramConsulta) throws java.lang.Exception {
         List<GpReporteTarea> listResult = new ArrayList();
@@ -157,11 +173,11 @@ public class GPReporteServicio extends GenericoServicio implements GPReporteLoca
                     + "INNER JOIN areas ac ON ac.id = pc.areas_id "
                     + "LEFT JOIN maestros m ON m.id = pr.mae_sede "
                     + "WHERE t.estado = 3 AND (t.fecha_fin_real IS NOT NULL ) "
-                    + "AND t.recurrencia = 0 ";
-            String s ="AND t.fecha_inicio > '2020-01-02' ";
-            //ESTADOS DE TAREA INTEGER[]
+                    + "AND t.recurrencia = 0 "
+                    + "AND p.empresas_id = :empresa_id ";
+            //PARAMCONSULTA1 ESTADOS DE TAREA
             if (paramConsulta.getParametroConsulta1() != null) {
-                Integer[] estados = (Integer[]) paramConsulta.getParametroConsulta1();
+                Integer[] estados = (Integer[]) paramConsulta.getParametroConsulta4();
                 boolean primero = true;
                 for (int i = 0; i <= (estados.length - 1); i++) {
                     if (primero) {
@@ -173,6 +189,14 @@ public class GPReporteServicio extends GenericoServicio implements GPReporteLoca
                 }
                 nativeQuery += ") ";
             }
+            //PARAMCONSULTA2-3 RANGO FECHA INICIO
+            if (paramConsulta.getParametroConsulta2() != null) {
+                nativeQuery += "AND t.fecha_inicio >= :fh_inicio ";
+            }
+            if (paramConsulta.getParametroConsulta3() != null) {
+                nativeQuery += "AND t.fecha_inicio <= :fh_fin ";
+            }
+
             //ESTADOS DEL PROYECTO ASOCIADO A LA TAREA
             if (paramConsulta.getParametroConsulta4() != null) {
                 Integer[] estados = (Integer[]) paramConsulta.getParametroConsulta4();
@@ -187,37 +211,48 @@ public class GPReporteServicio extends GenericoServicio implements GPReporteLoca
                 }
                 nativeQuery += ") ";
             }
-            //FECHA INICIO Y FECHA FIN TAREA
-            if (paramConsulta.getParametroConsulta2() != null) {
-                if (paramConsulta.getParametroConsulta3() != null) {
-                    nativeQuery += "AND (t.personasId.id = :persona_id "
-                            + "OR t.personasIdCrea.id = :persona_id "
-                            + "OR t.personasId.areasId.personasId.id = :persona_cargo_id "
-                            + "OR t.gpAgrupadoresId.gpProyectosId.personasId.id = :persona_proyecto_id "
-                            + "OR t.gpAgrupadoresId.gpProyectosId.personasIdCrea.id = :persona_proyecto_id_crea "
-                            + "OR t.personasIdCrea.areasId.id = :area_cargo_id "
-                            + "OR t.gpAgrupadoresId.gpProyectosId.areasId.id = :area_proyecto_id) ";
-                } else {
-                    nativeQuery += "AND (t.personasId.id = :persona_id "
-                            + "OR t.personasIdCrea.id = :persona_id "
-                            + "OR t.gpAgrupadoresId.gpProyectosId.personasIdCrea.id = :persona_proyecto_id_crea "
-                            + "OR t.gpAgrupadoresId.gpProyectosId.personasId.id = :persona_proyecto_id) ";
-                }
+            //PROYECTO
+            if (paramConsulta.getParametroConsulta5() != null) {
+
             }
-            //SEDE DE LA PERSONA QUE ESTA ASIGNADA A LA TAREA
-            //TODO 
-            //PROYECTO DE LA TAREA
-            //TODO
+            //CARPETA
+            if (paramConsulta.getParametroConsulta6() != null) {
+
+            }
+            //PERSONA
+            if (paramConsulta.getParametroConsulta7() != null) {
+                nativeQuery += "AND (t.personasId.id = :persona_id "
+                        + "OR t.personasIdCrea.id = :persona_id "
+                        + "OR t.personasId.areasId.personasId.id = :persona_cargo_id "
+                        + "OR t.gpAgrupadoresId.gpProyectosId.personasId.id = :persona_proyecto_id "
+                        + "OR t.gpAgrupadoresId.gpProyectosId.personasIdCrea.id = :persona_proyecto_id_crea "
+                        + "OR t.personasIdCrea.areasId.id = :area_cargo_id "
+                        + "OR t.gpAgrupadoresId.gpProyectosId.areasId.id = :area_proyecto_id) ";
+            }
+            //SEDE 
+            if (paramConsulta.getParametroConsulta8() != null) {
+
+            }
             //AREA DE LA TAREA
-            //TODO
+            if (paramConsulta.getParametroConsulta9() != null) {
+
+            }
             nativeQuery += "GROUP BY t.fecha_inicio, p.id, p.nombre, pr.id, pr.nombre_completo, pc.id, pc.nombre_completo, pr.mae_sede,ar.id, ar.nombre, ac.id, ac.nombre ";
             nativeQuery += "ORDER BY t.fecha_inicio ASC ";
             Query query = em.createNativeQuery(nativeQuery);
-            if (paramConsulta.getParametroConsulta2() != null) {// Miiembro de un area (Persona)
+            //PARAMETROS DE LA CONSULTA
+            query.setParameter("empresa_id", empresaId);
+            if (paramConsulta.getParametroConsulta2() != null) {
+                query.setParameter("fh_inicio", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
+            }
+            if (paramConsulta.getParametroConsulta3() != null) {
+                query.setParameter("fh_fin", ((Date) paramConsulta.getParametroConsulta3()), TemporalType.TIMESTAMP);
+            }
+            if (paramConsulta.getParametroConsulta7() != null) {// Miiembro de un area (Persona)
                 query.setParameter("persona_id", (int) paramConsulta.getParametroConsulta2());
                 query.setParameter("persona_proyecto_id", (int) paramConsulta.getParametroConsulta2());
                 query.setParameter("persona_proyecto_id_crea", (int) paramConsulta.getParametroConsulta2());
-                if (paramConsulta.getParametroConsulta3() != null) {//Dueño de area (Persona)
+                if (paramConsulta.getParametroConsulta8() != null) {//Dueño de area (Persona)
                     query.setParameter("persona_cargo_id", (int) paramConsulta.getParametroConsulta2());
                     query.setParameter("area_proyecto_id", (int) paramConsulta.getParametroConsulta3());
                     query.setParameter("area_cargo_id", (int) paramConsulta.getParametroConsulta3());
@@ -227,7 +262,7 @@ public class GPReporteServicio extends GenericoServicio implements GPReporteLoca
             for (Object[] per : lstObj) {
                 listResult.add(castContadoresToContador(per));
             }
-         
+
         } catch (NoResultException e) {
             listResult = null;
         } catch (Exception e) {
@@ -237,7 +272,7 @@ public class GPReporteServicio extends GenericoServicio implements GPReporteLoca
         }
         return listResult;
     }
-    
+
     @Override
     public List<GpReporteTarea> consultarTareasPendientes(int empresaId, int tipo, ParamConsulta paramConsulta) throws java.lang.Exception {
         List<GpReporteTarea> listResult = new ArrayList();
@@ -264,11 +299,11 @@ public class GPReporteServicio extends GenericoServicio implements GPReporteLoca
                     + "INNER JOIN areas ac ON ac.id = pc.areas_id "
                     + "LEFT JOIN maestros m ON m.id = pr.mae_sede "
                     + "WHERE t.estado = 0 AND (t.fecha_fin >= CURDATE()) "
-                    + "AND t.recurrencia = 0 ";
-            String s ="AND t.fecha_inicio > '2020-01-02' ";
-            //ESTADOS DE TAREA INTEGER[]
+                    + "AND t.recurrencia = 0 "
+                    + "AND p.empresas_id = :empresa_id ";
+            //PARAMCONSULTA1 ESTADOS DE TAREA
             if (paramConsulta.getParametroConsulta1() != null) {
-                Integer[] estados = (Integer[]) paramConsulta.getParametroConsulta1();
+                Integer[] estados = (Integer[]) paramConsulta.getParametroConsulta4();
                 boolean primero = true;
                 for (int i = 0; i <= (estados.length - 1); i++) {
                     if (primero) {
@@ -280,6 +315,14 @@ public class GPReporteServicio extends GenericoServicio implements GPReporteLoca
                 }
                 nativeQuery += ") ";
             }
+            //PARAMCONSULTA2-3 RANGO FECHA INICIO
+            if (paramConsulta.getParametroConsulta2() != null) {
+                nativeQuery += "AND t.fecha_inicio >= :fh_inicio ";
+            }
+            if (paramConsulta.getParametroConsulta3() != null) {
+                nativeQuery += "AND t.fecha_inicio <= :fh_fin ";
+            }
+
             //ESTADOS DEL PROYECTO ASOCIADO A LA TAREA
             if (paramConsulta.getParametroConsulta4() != null) {
                 Integer[] estados = (Integer[]) paramConsulta.getParametroConsulta4();
@@ -294,37 +337,48 @@ public class GPReporteServicio extends GenericoServicio implements GPReporteLoca
                 }
                 nativeQuery += ") ";
             }
-            //FECHA INICIO Y FECHA FIN TAREA
-            if (paramConsulta.getParametroConsulta2() != null) {
-                if (paramConsulta.getParametroConsulta3() != null) {
-                    nativeQuery += "AND (t.personasId.id = :persona_id "
-                            + "OR t.personasIdCrea.id = :persona_id "
-                            + "OR t.personasId.areasId.personasId.id = :persona_cargo_id "
-                            + "OR t.gpAgrupadoresId.gpProyectosId.personasId.id = :persona_proyecto_id "
-                            + "OR t.gpAgrupadoresId.gpProyectosId.personasIdCrea.id = :persona_proyecto_id_crea "
-                            + "OR t.personasIdCrea.areasId.id = :area_cargo_id "
-                            + "OR t.gpAgrupadoresId.gpProyectosId.areasId.id = :area_proyecto_id) ";
-                } else {
-                    nativeQuery += "AND (t.personasId.id = :persona_id "
-                            + "OR t.personasIdCrea.id = :persona_id "
-                            + "OR t.gpAgrupadoresId.gpProyectosId.personasIdCrea.id = :persona_proyecto_id_crea "
-                            + "OR t.gpAgrupadoresId.gpProyectosId.personasId.id = :persona_proyecto_id) ";
-                }
+            //PROYECTO
+            if (paramConsulta.getParametroConsulta5() != null) {
+
             }
-            //SEDE DE LA PERSONA QUE ESTA ASIGNADA A LA TAREA
-            //TODO 
-            //PROYECTO DE LA TAREA
-            //TODO
+            //CARPETA
+            if (paramConsulta.getParametroConsulta6() != null) {
+
+            }
+            //PERSONA
+            if (paramConsulta.getParametroConsulta7() != null) {
+                nativeQuery += "AND (t.personasId.id = :persona_id "
+                        + "OR t.personasIdCrea.id = :persona_id "
+                        + "OR t.personasId.areasId.personasId.id = :persona_cargo_id "
+                        + "OR t.gpAgrupadoresId.gpProyectosId.personasId.id = :persona_proyecto_id "
+                        + "OR t.gpAgrupadoresId.gpProyectosId.personasIdCrea.id = :persona_proyecto_id_crea "
+                        + "OR t.personasIdCrea.areasId.id = :area_cargo_id "
+                        + "OR t.gpAgrupadoresId.gpProyectosId.areasId.id = :area_proyecto_id) ";
+            }
+            //SEDE 
+            if (paramConsulta.getParametroConsulta8() != null) {
+
+            }
             //AREA DE LA TAREA
-            //TODO
+            if (paramConsulta.getParametroConsulta9() != null) {
+
+            }
             nativeQuery += "GROUP BY t.fecha_inicio, p.id, p.nombre, pr.id, pr.nombre_completo, pc.id, pc.nombre_completo, pr.mae_sede,ar.id, ar.nombre, ac.id, ac.nombre ";
             nativeQuery += "ORDER BY t.fecha_inicio ASC ";
             Query query = em.createNativeQuery(nativeQuery);
-            if (paramConsulta.getParametroConsulta2() != null) {// Miiembro de un area (Persona)
+            //PARAMETROS DE LA CONSULTA
+            query.setParameter("empresa_id", empresaId);
+            if (paramConsulta.getParametroConsulta2() != null) {
+                query.setParameter("fh_inicio", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
+            }
+            if (paramConsulta.getParametroConsulta3() != null) {
+                query.setParameter("fh_fin", ((Date) paramConsulta.getParametroConsulta3()), TemporalType.TIMESTAMP);
+            }
+            if (paramConsulta.getParametroConsulta7() != null) {// Miiembro de un area (Persona)
                 query.setParameter("persona_id", (int) paramConsulta.getParametroConsulta2());
                 query.setParameter("persona_proyecto_id", (int) paramConsulta.getParametroConsulta2());
                 query.setParameter("persona_proyecto_id_crea", (int) paramConsulta.getParametroConsulta2());
-                if (paramConsulta.getParametroConsulta3() != null) {//Dueño de area (Persona)
+                if (paramConsulta.getParametroConsulta8() != null) {//Dueño de area (Persona)
                     query.setParameter("persona_cargo_id", (int) paramConsulta.getParametroConsulta2());
                     query.setParameter("area_proyecto_id", (int) paramConsulta.getParametroConsulta3());
                     query.setParameter("area_cargo_id", (int) paramConsulta.getParametroConsulta3());
@@ -334,7 +388,6 @@ public class GPReporteServicio extends GenericoServicio implements GPReporteLoca
             for (Object[] per : lstObj) {
                 listResult.add(castContadoresToContador(per));
             }
-         
         } catch (NoResultException e) {
             listResult = null;
         } catch (Exception e) {
@@ -344,7 +397,7 @@ public class GPReporteServicio extends GenericoServicio implements GPReporteLoca
         }
         return listResult;
     }
-    
+
     private GpReporteTarea castContadoresToContador(Object[] contadores) throws Exception {
         GpReporteTarea contador = new GpReporteTarea();
         contador.setCantidad(Integer.parseInt(contadores[0].toString()));
