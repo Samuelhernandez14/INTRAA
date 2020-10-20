@@ -26,6 +26,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 import javax.annotation.PostConstruct;
 import org.primefaces.context.RequestContext;
 import org.primefaces.model.chart.CategoryAxis;
@@ -62,6 +63,7 @@ public class GPReporteBean extends Url {
     private List<Persona> listaPersonasFiltro;
     private List<Maestro> listaSedes;
     private Maestro sedeFiltro;
+    private Area areaFiltro;
     private int cantidadMax;
 
     public GPReporteBean() {
@@ -92,7 +94,7 @@ public class GPReporteBean extends Url {
     private void crearModeloDeBarras() {
         modeloBarras = initBarModel();
         if (modeloBarras != null) {
-            cantidadMax = (int) (cantidadMax + (cantidadMax * 0.05));
+            cantidadMax = (int) (cantidadMax + (cantidadMax * 0.05) + 1);
             modeloBarras.setTitle("Tareas");
             modeloBarras.setLegendPosition("ne");
 
@@ -199,7 +201,10 @@ public class GPReporteBean extends Url {
 
     private BarChartModel initBarModel() {
         try {
-            HashMap<Date, Integer> hashVencidasSinTerminar = new HashMap<>();
+            HashMap<Date, Integer> hashVencidasSinTerminar = generarFechas(
+                    (Date) getParamConsulta().getParametroConsulta2(),
+                    (Date) getParamConsulta().getParametroConsulta3()
+            );
             HashMap<Date, Integer> hashFinalizadas = new HashMap<>();
             HashMap<Date, Integer> hashPendientes = new HashMap<>();
             SimpleDateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
@@ -530,4 +535,27 @@ public class GPReporteBean extends Url {
         this.listaTareasPendientes = listaTareasPendientes;
     }
 
+    private HashMap<Date, Integer> generarFechas(Date fechaInicio, Date fechaFin) {
+        HashMap<Date, Integer> fechasCantidad = new HashMap<>();
+        Calendar c = Calendar.getInstance();
+        long difMilesimas = Math.abs(fechaInicio.getTime() - fechaFin.getTime());
+        long diasConsulta = TimeUnit.DAYS.convert(difMilesimas, TimeUnit.MILLISECONDS);
+        for (int x = 0; x < diasConsulta; x++) {
+            fechasCantidad.put(fechaInicio, 0);
+        }
+
+        c.setTime(fechaInicio);
+        c.add(Calendar.DAY_OF_MONTH, 1);
+        fechaInicio = c.getTime();
+        return fechasCantidad;
+    }
+
+    public Area getAreaFiltro() {
+        return areaFiltro;
+    }
+
+    public void setAreaFiltro(Area areaFiltro) {
+        this.areaFiltro = areaFiltro;
+    }
+    
 }
