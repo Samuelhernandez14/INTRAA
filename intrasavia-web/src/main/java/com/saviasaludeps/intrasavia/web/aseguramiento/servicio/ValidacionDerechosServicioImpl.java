@@ -24,6 +24,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.apache.commons.io.IOUtils;
@@ -67,6 +68,7 @@ public class ValidacionDerechosServicioImpl extends AccionesBO implements Valida
                     cargarListaDetalleCarga(bean);
                     break;
                 case Url.ACCION_ADICIONAL_2:
+                    abortar(bean);
                     break;
                 
             }
@@ -277,9 +279,24 @@ public class ValidacionDerechosServicioImpl extends AccionesBO implements Valida
             }
             
         } catch (IOException  ex) {
-            Logger.getLogger(CargaMasivaServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(ValidacionDerechosServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
         }
         
         return mensaje;
+    }
+    
+    private void abortar(ValidacionDerechosBean bean) {
+        try {
+            bean.setObjeto(getValidacionDerechosRemoto().consultar(bean.getObjeto().getId()));
+            bean.getObjeto().setEstado(ValidacionDerechosBean.ESTADO_ABORTADO);
+            //generamos la auditoria para el objeto modificado
+            bean.auditoriaModificar(bean.getObjeto());
+            bean.getObjeto().setFechaHoraFin(new Date());
+            getValidacionDerechosRemoto().actualizar(bean.getObjeto());
+            bean.addMensaje("Se abortó la validación de derechos con éxito.");
+        } catch (Exception ex) {
+            Logger.getLogger(ValidacionDerechosServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+            bean.addError(ex.getMessage());
+        }
     }
 }

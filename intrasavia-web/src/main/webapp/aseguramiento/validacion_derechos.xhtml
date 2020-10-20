@@ -50,6 +50,9 @@
                         <p:commandButton rendered="#{validacionDerechosBean.accionAdicional1}" title="Descargar" disabled="#{validacionDerechosBean.validarEstadoCarga(obj.estado)}" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-circle-arrow-s">
                             <p:fileDownload value="#{validacionDerechosBean.generarArchivoDescarga(obj)}" />
                         </p:commandButton>
+                        <p:commandButton rendered="#{validacionDerechosBean.accionAdicional2}" title="Abortar" disabled="#{validacionDerechosBean.validarEstadoCargaProcesando(obj.estado)}" action="#{validacionDerechosBean.abortar(obj.id)}" icon="ui-icon-circle-arrow-w">
+                            <p:confirm header="Confirmación" message="¿Está seguro que desea abortar la validación de derechos?" icon="ui-icon-alert" />
+                        </p:commandButton>
                     </p:column>
 
                     <p:column headerText="Id Carga" sortBy="#{obj.id}" filterBy="#{obj.id}">
