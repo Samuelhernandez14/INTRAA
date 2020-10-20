@@ -59,6 +59,7 @@ public class TareaBean extends Url {
     private HashMap<Integer, Agrupador> hashAgrupadores;
     private List<Agrupador> listaAgrupadoresFiltro;
     private List<Persona> listaPersonasFiltro;
+    private List<Persona> listaPersonaActividades;
     private Actividad actividad;
     private List<Actividad> listaActividades;
     private Adjunto adjunto;
@@ -795,4 +796,12 @@ public class TareaBean extends Url {
         return false;
     }
 
+    public List<Persona> getListaPersonaActividades() {
+        return listaPersonaActividades;
+    }
+
+    public void setListaPersonaActividades(List<Persona> listaPersonaActividades) {
+        this.listaPersonaActividades = listaPersonaActividades;
+    }
+    
 }

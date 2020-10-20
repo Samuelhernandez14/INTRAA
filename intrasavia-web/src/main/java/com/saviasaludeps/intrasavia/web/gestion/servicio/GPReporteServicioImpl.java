@@ -93,7 +93,23 @@ public class GPReporteServicioImpl extends AccionesBO implements GPReporteServic
 
     private void listar(GPReporteBean bean) {
         try {
+            
             ParamConsulta paramConsulta = bean.getParamConsulta();
+            if (bean.getProyectoFiltro()!=null) {
+                paramConsulta.setParametroConsulta5(bean.getProyectoFiltro().getId());
+            }
+            if (bean.getAgrupadorFiltro()!=null) {
+                paramConsulta.setParametroConsulta6(bean.getAgrupadorFiltro().getId());
+            }
+            if (bean.getPersonaFiltro()!=null) {
+                paramConsulta.setParametroConsulta7(bean.getPersonaFiltro().getId());
+            }
+            if (bean.getSedeFiltro()!=null) {
+                paramConsulta.setParametroConsulta8(bean.getSedeFiltro().getId());
+            }
+            if (bean.getAreaFiltro()!=null) {
+                paramConsulta.setParametroConsulta9(bean.getAreaFiltro().getId());
+            }
             bean.setListaTareasVencidaSinTerminar(getReporteRemoto().consultarTareasVencidasSinTerminar(
                     bean.getConexion().getEmpresa().getId(),
                     GpReporteTarea.TIPO_DIARIO, 
