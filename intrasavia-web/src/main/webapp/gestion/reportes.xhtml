@@ -132,8 +132,8 @@
                     </f:facet>
                 </p:toolbar>
                 <div id="reportes" class="p-grid" style="padding:2px;">
-                    <div style="width:75%;float:left;background: #e8e8e8; height:330px;padding-top:10px;">
-                        <p:chart id="barrasTarea" type="bar" model="#{gpReporteBean.modeloBarras}" style="height:300px;width:100%;"/>
+                    <div class="contenedor-grafica-tareas">
+                        <p:chart styleClass="grafica-tareas" id="barrasTarea" type="bar" model="#{gpReporteBean.modeloBarras}" style="#{gpReporteBean.estiloModeloBarras}" />
                     </div>
                     <div style="width:25%;float:left;background: #e8e8e8; height:330px;">
                         <div class="box" style="max-width:250px;"><p:chart type="metergauge" model="#{gpReporteBean.modeloAcelerador}" style="width:100%;height:250px" /></div>
@@ -145,7 +145,15 @@
                         <div style="max-width:250px;"><p:chart type="pie" model="#{gpReporteBean.modeloTorta}" style="width:100%;height:300px" /></div>
                     </div>
                 </div>
-
+                <script>
+                    function extender() {
+                        this.cfg.seriesDefaults = {
+                            showMarker: true,
+                            renderer: $.jqplot.BarRenderer,
+                            pointLabels: {show: true, location: 'n', ypadding: 0, hideZeros: true}
+                        };
+                    }
+                </script>
             </h:form>
 
         </center>

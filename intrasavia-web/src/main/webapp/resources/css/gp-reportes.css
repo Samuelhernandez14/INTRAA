@@ -73,3 +73,15 @@
 .calendario input {
     width: 84%;
 }
+
+.grafica-tareas {
+}
+
+.contenedor-grafica-tareas {
+    overflow-x:scroll;
+    width:75%;
+    float:left;
+    background: #e8e8e8; 
+    height:330px;
+    padding-top:10px;
+}
