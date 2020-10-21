@@ -24,6 +24,15 @@ public class GpReporteTarea implements Serializable{
     public static final int TIPO_SEMANAL = 0;
     public static final int TIPO_MENSUAL = 0;
     public static final int TIPO_ANUAL = 0;
+    
+    public GpReporteTarea () {
+        
+    }
+    
+    public GpReporteTarea(Date fechaInicio, int Cantidad) {
+        this.fechaInicio = fechaInicio;
+        this.cantidad = cantidad;
+    } 
 
     public Date getFechaInicio() {
         return fechaInicio;
