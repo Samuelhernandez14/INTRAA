@@ -236,7 +236,7 @@
                                         </p:outputLabel>
                                     </p:column>
                                 </p:row>
-                                 <p:row>
+                                <p:row>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Tarea creada por"/>
                                     </p:column>
@@ -274,11 +274,11 @@
 
                         <p:panel id="pActividades" header="Actividades" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                             <p:dataTable id="tablaActividades" var="actividad" value="#{kanbanBean.listaActividades}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros">
-                                <p:column headerText="Nombre" filterBy="#{actividad.persona}">
+                                <p:column headerText="Nombre" filterBy="#{actividad.persona.id}">
                                     <f:facet name="filter">
-                                        <p:selectOneMenu onchange="PF('tablaWidgetActividades').filter()" style="width: 88%;" >
+                                        <p:selectOneMenu onchange="PF('tablaWidgetActividades').filter()" style="width: 85%;">
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                            <f:selectItems value="#{kanbanBean.listaPersonas}" var="persona" itemValue="#{persona.id}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
+                                            <f:selectItems value="#{kanbanBean.listaPersonaActividades}" var="persona" itemValue="#{persona.id}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
                                         </p:selectOneMenu>
                                     </f:facet>
                                     <h:outputText value="#{actividad.persona.nombreCompleto}" title="#{actividad.persona.nombreCompleto}"/>

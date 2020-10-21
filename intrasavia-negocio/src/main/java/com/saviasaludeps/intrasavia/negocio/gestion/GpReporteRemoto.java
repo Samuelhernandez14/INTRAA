@@ -9,15 +9,24 @@ import java.util.List;
 public interface GpReporteRemoto {
     
     /**
-     * Consultar tareas vencidas sin terminar
+     * Consultar tareas por estado
      * @param paramConsulta
+     * ParametroConsulta1 int[] estados tarea
+     * ParametroConsulta2 Date fecha inicio
+     * ParametroConsulta3 Date fecha fin
+     * ParametroConsulta4 int[] estados proyecto
+     * ParametroConsulta5 int Proyecto
+     * ParametroConsulta6 int Carpeta
+     * ParametroConsulta7 int Asignado
+     * ParametroConsulta8 int Sede
+     * ParametroConsulta9 int Area
      * @return
      * @throws Exception 
      */
-    List<GpReporteTarea> consultarTareasVencidasSinTerminar(ParamConsulta paramConsulta) throws Exception;
+    List<GpReporteTarea> consultarTareasVencidasSinTerminar(int empresaId, int tipo, ParamConsulta paramConsulta) throws Exception;
     
-    List<GpReporteTarea> consultarTareasFinalizadas(ParamConsulta paramConsulta) throws Exception;
+    List<GpReporteTarea> consultarTareasFinalizadas(int empresaId, int tipo, ParamConsulta paramConsulta) throws Exception;
     
-    List<GpReporteTarea> consultarTareasPendientes(ParamConsulta paramConsulta) throws Exception;
+    List<GpReporteTarea> consultarTareasPendientes(int empresaId, int tipo, ParamConsulta paramConsulta) throws Exception;
     
 }

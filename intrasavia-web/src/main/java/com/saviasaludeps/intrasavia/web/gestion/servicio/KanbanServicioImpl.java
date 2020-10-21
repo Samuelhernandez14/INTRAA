@@ -61,15 +61,15 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
     private ActividadRemoto getActividadRemoto() throws Exception {
         return (ActividadRemoto) RemotoEJB.getEJBRemoto("ActividadServicio", ActividadRemoto.class.getName());
     }
-    
+
     private CalendarioRemoto getCalendarioRemoto() throws Exception {
         return (CalendarioRemoto) RemotoEJB.getEJBRemoto("CalendarioServicio", CalendarioRemoto.class.getName());
     }
-    
+
     private AreaRemoto getAreaRemoto() throws Exception {
         return (AreaRemoto) RemotoEJB.getEJBRemoto("AreaServicio", AreaRemoto.class.getName());
     }
-    
+
     @Override
     public void Accion(KanbanBean bean) {
         if (super.ValidarSesion(bean)) {
@@ -181,7 +181,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
 //            bean.getParamConsulta().setParametroConsulta1(estados);
 //            bean.getParamConsulta().setRegistrosPagina(50);
 //            bean.getRegistros().addAll(getTareaRemoto().consultarLista(bean.getParamConsulta()));
-          
+
             bean.setDashboard(null);
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -190,6 +190,9 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
 
     private void ver(KanbanBean bean) {
         try {
+            bean.setListaActividades(null);
+            bean.setListaAdjuntos(null);
+            bean.setListaPersonaActividades(null);
             Tarea tarea = getTareaRemoto().consultar(bean.getObjeto().getId());
             //Actividades
             List<Actividad> listaActividades = getActividadRemoto().consultarTodas(
@@ -197,13 +200,27 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                     null,
                     tarea.getId()
             );
-            bean.setListaActividades(listaActividades);
-            tarea.setListaActividades(listaActividades);
+            if (listaActividades.size() > 0) {
+                bean.setListaActividades(listaActividades);
+                tarea.setListaActividades(listaActividades);
+            }
             //Adjuntos
             List<Adjunto> listaAdjuntos = getTareaRemoto().consultarAdjuntos(tarea.getId());
-            bean.setListaAdjuntos(listaAdjuntos);
-            tarea.setListaAdjuntos(listaAdjuntos);
+            if (listaAdjuntos.size() > 0) {
+                bean.setListaAdjuntos(listaAdjuntos);
+                tarea.setListaAdjuntos(listaAdjuntos);
+            }
             bean.setObjeto(tarea);
+            //Filtro persona actividades
+            List<Persona> listaPersonasActividad = new ArrayList<>();
+            for (Actividad actividad : listaActividades) {
+                if (actividad.getPersona() != null) {
+                    if (!isSetPersona(listaPersonasActividad, actividad.getPersona().getId())) {
+                        listaPersonasActividad.add(actividad.getPersona());
+                    }
+                }
+            }
+            bean.setListaPersonaActividades(listaPersonasActividad);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -282,16 +299,16 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                         adjuntoNuevo.getGenerarArchivo();
 
                         if ((bean.getPersonasSeleccionadas().length) > 1) {
-                            if (adjuntoNuevo.getGuardado()==null){
+                            if (adjuntoNuevo.getGuardado() == null) {
                                 String rutaArchivoGuardado = crearArchivo(adjuntoNuevo);
-                                if (!rutaArchivoGuardado.equals("")){
+                                if (!rutaArchivoGuardado.equals("")) {
                                     adjuntoNuevo.setGuardado(true);
                                     adjuntoNuevo.setRutaArchivoGuardado(rutaArchivoGuardado);
                                 }
                             } else {
-                            copiarArchivo(adjuntoNuevo.getRutaArchivoGuardado(), adjuntoNuevo.getRuta() + adjuntoNuevo.getArchivo());
+                                copiarArchivo(adjuntoNuevo.getRutaArchivoGuardado(), adjuntoNuevo.getRuta() + adjuntoNuevo.getArchivo());
                             }
-                        } else if (bean.getPersonasSeleccionadas().length==1) {
+                        } else if (bean.getPersonasSeleccionadas().length == 1) {
                             crearArchivo(adjuntoNuevo);
                         }
                         bean.auditoriaGuardar(adjuntoNuevo);
@@ -336,12 +353,12 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                 return;
             }
             //Agregar fecha inicio real si la tarea paso a finalizado y no se le asigno fecha inicio real
-            if (tarea.getFechaInicioReal()==null && bean.getObjeto().getEstado()==Tarea.ESTADO_EN_PROCESO
-                && (tarea.getEstado()==Tarea.ESTADO_PENDIENTE))   {
-                    tarea.setFechaInicioReal(new Date());
+            if (tarea.getFechaInicioReal() == null && bean.getObjeto().getEstado() == Tarea.ESTADO_EN_PROCESO
+                    && (tarea.getEstado() == Tarea.ESTADO_PENDIENTE)) {
+                tarea.setFechaInicioReal(new Date());
             }
             //Agregar fecha fin real si la tarea paso a finalizado y no se le asigno fecha fin real
-            if (tarea.getFechaFinReal()==null && bean.getObjeto().getEstado()==Tarea.ESTADO_FINALIZADO) {
+            if (tarea.getFechaFinReal() == null && bean.getObjeto().getEstado() == Tarea.ESTADO_FINALIZADO) {
                 tarea.setFechaFinReal(new Date());
             }
             int estado = bean.getObjeto().getEstado();
@@ -403,21 +420,21 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                 return;
             }
             //Prevenir fecha inicio real nula cuando ya se tenia una fecha establecida
-            if (tarea.getFechaInicioReal()!=null && bean.getObjeto().getFechaInicioReal()==null) {
+            if (tarea.getFechaInicioReal() != null && bean.getObjeto().getFechaInicioReal() == null) {
                 bean.addMensaje("No puedes remover la fecha inicio real si la tarea ya tenia una fecha indicada.");
                 return;
             }
             //Agregar fecha inicio real si la tarea paso a finalizado y no se le asigno fecha inicio real
-            if (bean.getObjeto().getFechaInicioReal()==null && bean.getObjeto().getEstado()==Tarea.ESTADO_EN_PROCESO
-                && (tarea.getEstado()==Tarea.ESTADO_PENDIENTE))   {
-                    bean.getObjeto().setFechaInicioReal(new Date());
+            if (bean.getObjeto().getFechaInicioReal() == null && bean.getObjeto().getEstado() == Tarea.ESTADO_EN_PROCESO
+                    && (tarea.getEstado() == Tarea.ESTADO_PENDIENTE)) {
+                bean.getObjeto().setFechaInicioReal(new Date());
             }
             //Agregar fecha fin real si la tarea paso a finalizado y no se le asigno fecha fin real
-            if (bean.getObjeto().getFechaFinReal()==null && bean.getObjeto().getEstado()==Tarea.ESTADO_FINALIZADO) {
+            if (bean.getObjeto().getFechaFinReal() == null && bean.getObjeto().getEstado() == Tarea.ESTADO_FINALIZADO) {
                 bean.getObjeto().setFechaFinReal(new Date());
             }
             //Agregar actividad cambio estado
-            if (tarea.getAvance()!=bean.getObjeto().getAvance()) {
+            if (tarea.getAvance() != bean.getObjeto().getAvance()) {
                 Actividad actividad = new Actividad();
                 actividad.setDescripcion("Avance anterior: " + tarea.getAvance() + "% nuevo avance: " + bean.getObjeto().getAvance() + "%");
                 actividad.setTarea(new Tarea(bean.getObjeto().getId()));
@@ -545,33 +562,33 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                     destino.close();
                 } catch (IOException e) {
                 }
-           }
+            }
         }
         return "";
     }
-    
-    private Boolean copiarArchivo(String pathOrigen,String pathDestino) {
+
+    private Boolean copiarArchivo(String pathOrigen, String pathDestino) {
         boolean guardado = false;
         InputStream inputStream = null;
         OutputStream destino = null;
         try {
             File archivo = new File(pathOrigen);
-            inputStream =  new FileInputStream(archivo);
+            inputStream = new FileInputStream(archivo);
             byte[] buffer = new byte[inputStream.available()];
             inputStream.read(buffer);
             File targetFile = new File(pathDestino);
             OutputStream outStream = new FileOutputStream(targetFile);
             outStream.write(buffer);
-            guardado=true;
+            guardado = true;
         } catch (IOException e) {
             guardado = false;
         } finally {
             if (destino != null) {
                 try {
                     destino.close();
-                 } catch (IOException e) {
+                } catch (IOException e) {
                 }
-           }
+            }
         }
         return guardado;
     }
@@ -615,7 +632,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                             objPersona.getId(),
                             estadosProyectos);
                 }
-            //CARGAR TODOS LOS PROYECTOS
+                //CARGAR TODOS LOS PROYECTOS
             } else {
                 listaProyectos = getProyectoRemoto().consultarTodos(
                         bean.getConexion().getEmpresa().getId(),
@@ -668,34 +685,34 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             if (bean.isAccionAdicional1()) {
                 listaPersonas.addAll(getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId()));
             } else {
-                if (objAreaCargo!=null) {
+                if (objAreaCargo != null) {
                     listaPersonas.addAll(
-                        getPersonaRemoto().consultarLista(
-                        bean.getConexion().getEmpresa().getId(),
-                        objArea.getId(),
-                        objAreaCargo.getId(),
-                        objPersona.getId(),
-                        null,
-                        null,
-                        Persona.MODULO_PROYECTOS
-                        )
+                            getPersonaRemoto().consultarLista(
+                                    bean.getConexion().getEmpresa().getId(),
+                                    objArea.getId(),
+                                    objAreaCargo.getId(),
+                                    objPersona.getId(),
+                                    null,
+                                    null,
+                                    Persona.MODULO_PROYECTOS
+                            )
                     );
                 } else {
                     listaPersonas.addAll(
                             getPersonaRemoto().consultarLista(
-                            bean.getConexion().getEmpresa().getId(),
-                            objArea.getId(),
-                            null,
-                            objPersona.getId(),
-                            null,
-                            null,
-                            Persona.MODULO_PROYECTOS
+                                    bean.getConexion().getEmpresa().getId(),
+                                    objArea.getId(),
+                                    null,
+                                    objPersona.getId(),
+                                    null,
+                                    null,
+                                    Persona.MODULO_PROYECTOS
                             )
                     );
                 }
             }
             bean.setListaPersonasFiltro(listaPersonas);
-            int x=0;
+            int x = 0;
             for (Persona persona : listaPersonas) {
                 hashPersonas.put(persona.getId(), persona);
                 if (persona.getId() == objPersona.getId()) {
@@ -804,7 +821,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             new Thread(new Correo(correo, encabezado, mensaje)).start();
         }
     }
-    
+
     @Override
     public void consultarAsignadosPorArea(KanbanBean bean) {
         List<Persona> listaPersonas = new ArrayList();
@@ -831,5 +848,9 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
         }
         return true;
     }
-    
+
+    public boolean isSetPersona(final List<Persona> list, final int id) {
+        return list.stream().filter(o -> o.getId() == id).findFirst().isPresent();
+    }
+
 }

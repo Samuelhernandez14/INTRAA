@@ -70,6 +70,7 @@ public class KanbanBean extends Url {
     private List<Proyecto> listaProyectos;
     private HashMap<Integer, Proyecto> hashProyectos;
     private List<Persona> listaPersonas;
+    private List<Persona> listaPersonaActividades;
     private List<Persona> listaPersonasFiltro;
     private HashMap<Integer, Persona> hashPersonas;
     private Actividad actividad;
@@ -983,6 +984,14 @@ public class KanbanBean extends Url {
 
     public void setCollapseAll(Boolean collapseAll) {
         this.collapseAll = collapseAll;
+    }
+
+    public List<Persona> getListaPersonaActividades() {
+        return listaPersonaActividades;
+    }
+
+    public void setListaPersonaActividades(List<Persona> listaPersonaActividades) {
+        this.listaPersonaActividades = listaPersonaActividades;
     }
     
 }

@@ -3,6 +3,7 @@ package com.saviasaludeps.intrasavia.web.gestion.servicio;
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
+import com.saviasaludeps.intrasavia.dominio.gestion.GpReporteTarea;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
@@ -47,7 +48,7 @@ public class GPReporteServicioImpl extends AccionesBO implements GPReporteServic
     private ActividadRemoto getActividadRemoto() throws Exception {
         return (ActividadRemoto) RemotoEJB.getEJBRemoto("ActividadServicio", ActividadRemoto.class.getName());
     }
-    
+
     private AreaRemoto getAreaRemoto() throws Exception {
         return (AreaRemoto) RemotoEJB.getEJBRemoto("AreaServicio", AreaRemoto.class.getName());
     }
@@ -92,12 +93,38 @@ public class GPReporteServicioImpl extends AccionesBO implements GPReporteServic
 
     private void listar(GPReporteBean bean) {
         try {
-
-            //Consultar por registros
-            ParamConsulta paramConsulta = new ParamConsulta();
-            bean.setListaTareasVencidaSinTerminar(getReporteRemoto().consultarTareasVencidasSinTerminar(paramConsulta));
-            bean.setListaTareasFinalizadas(getReporteRemoto().consultarTareasFinalizadas(paramConsulta));
-            bean.setListaTareasPendientes(getReporteRemoto().consultarTareasPendientes(paramConsulta));
+            if (bean.getParamConsulta().getParametroConsulta2() == null
+                    || bean.getParamConsulta().getParametroConsulta3() == null) {
+                bean.addError("Debe elegir una fecha inicial y una fecha final para generar el reporte");
+            } else {
+                if (bean.getProyectoFiltro() != null) {
+                    bean.getParamConsulta().setParametroConsulta5(bean.getProyectoFiltro().getId());
+                }
+                if (bean.getAgrupadorFiltro() != null) {
+                    bean.getParamConsulta().setParametroConsulta6(bean.getAgrupadorFiltro().getId());
+                }
+                if (bean.getPersonaFiltro() != null) {
+                    bean.getParamConsulta().setParametroConsulta7(bean.getPersonaFiltro().getId());
+                }
+                if (bean.getSedeFiltro() != null) {
+                    bean.getParamConsulta().setParametroConsulta8(bean.getSedeFiltro().getId());
+                }
+                if (bean.getAreaFiltro() != null) {
+                    bean.getParamConsulta().setParametroConsulta9(bean.getAreaFiltro().getId());
+                }
+                bean.setListaTareasVencidaSinTerminar(getReporteRemoto().consultarTareasVencidasSinTerminar(
+                        bean.getConexion().getEmpresa().getId(),
+                        GpReporteTarea.TIPO_DIARIO,
+                        bean.getParamConsulta()));
+                bean.setListaTareasFinalizadas(getReporteRemoto().consultarTareasFinalizadas(
+                        bean.getConexion().getEmpresa().getId(),
+                        GpReporteTarea.TIPO_DIARIO,
+                        bean.getParamConsulta()));
+                bean.setListaTareasPendientes(getReporteRemoto().consultarTareasPendientes(
+                        bean.getConexion().getEmpresa().getId(),
+                        GpReporteTarea.TIPO_DIARIO,
+                        bean.getParamConsulta()));
+            }
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -159,28 +186,28 @@ public class GPReporteServicioImpl extends AccionesBO implements GPReporteServic
             if (bean.isAccionAdicional1()) {
                 listaPersonas.addAll(getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId()));
             } else {
-                if (objAreaCargo!=null) {
+                if (objAreaCargo != null) {
                     listaPersonas.addAll(
-                        getPersonaRemoto().consultarLista(
-                        bean.getConexion().getEmpresa().getId(),
-                        objArea.getId(),
-                        objAreaCargo.getId(),
-                        objPersona.getId(),
-                        null,
-                        null,
-                        Persona.MODULO_PROYECTOS
-                        )
+                            getPersonaRemoto().consultarLista(
+                                    bean.getConexion().getEmpresa().getId(),
+                                    objArea.getId(),
+                                    objAreaCargo.getId(),
+                                    objPersona.getId(),
+                                    null,
+                                    null,
+                                    Persona.MODULO_PROYECTOS
+                            )
                     );
                 } else {
                     listaPersonas.addAll(
                             getPersonaRemoto().consultarLista(
-                            bean.getConexion().getEmpresa().getId(),
-                            objArea.getId(),
-                            null,
-                            objPersona.getId(),
-                            null,
-                            null,
-                            Persona.MODULO_PROYECTOS
+                                    bean.getConexion().getEmpresa().getId(),
+                                    objArea.getId(),
+                                    null,
+                                    objPersona.getId(),
+                                    null,
+                                    null,
+                                    Persona.MODULO_PROYECTOS
                             )
                     );
                 }
@@ -220,7 +247,7 @@ public class GPReporteServicioImpl extends AccionesBO implements GPReporteServic
             bean.addError(ex.toString());
         }
     }
-    
+
     @Override
     public List<Agrupador> consultarAgrupadoresPorProyecto(Integer proyectoId) {
         List<Agrupador> listaAgrupadores = new ArrayList();

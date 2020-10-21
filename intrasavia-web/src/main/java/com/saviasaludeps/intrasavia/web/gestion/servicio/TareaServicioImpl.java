@@ -137,7 +137,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
     private void listar(TareaBean bean) {
         try {
             Integer[] estadosProyecto = {Proyecto.ESTADO_EN_PROCESO, Proyecto.ESTADO_CANCELADO, Proyecto.ESTADO_FINALIZADO,
-            Proyecto.ESTADO_PENDIENTE, Proyecto.ESTADO_SUSPENDIDO};
+                Proyecto.ESTADO_PENDIENTE, Proyecto.ESTADO_SUSPENDIDO};
             if (!bean.isAccionAdicional1()) {
                 bean.getParamConsulta().setParametroConsulta4(estadosProyecto);
                 Persona objPersona = bean.getConexion().getUsuario().getPersona();
@@ -156,6 +156,9 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
 
     private void ver(TareaBean bean) {
         try {
+            bean.setListaActividades(null);
+            bean.setListaAdjuntos(null);
+            bean.setListaPersonaActividades(null);
             Tarea tarea = getTareaRemoto().consultar(bean.getObjeto().getId());
             //Actividades
             List<Actividad> listaActividades = getActividadRemoto().consultarTodas(
@@ -163,13 +166,27 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                     null,
                     tarea.getId()
             );
-            bean.setListaActividades(listaActividades);
-            tarea.setListaActividades(listaActividades);
+            if (listaActividades.size() > 0) {
+                bean.setListaActividades(listaActividades);
+                tarea.setListaActividades(listaActividades);
+            }
             //Adjuntos
             List<Adjunto> listaAdjuntos = getTareaRemoto().consultarAdjuntos(tarea.getId());
-            bean.setListaAdjuntos(listaAdjuntos);
-            tarea.setListaAdjuntos(listaAdjuntos);
+            if (listaAdjuntos.size() > 0) {
+                bean.setListaAdjuntos(listaAdjuntos);
+                tarea.setListaAdjuntos(listaAdjuntos);
+            }
             bean.setObjeto(tarea);
+            //Filtro persona actividades
+            List<Persona> listaPersonasActividad = new ArrayList<>();
+            for (Actividad actividad : listaActividades) {
+                if (actividad.getPersona() != null) {
+                    if (!isSetPersona(listaPersonasActividad, actividad.getPersona().getId())) {
+                        listaPersonasActividad.add(actividad.getPersona());
+                    }
+                }
+            }
+            bean.setListaPersonaActividades(listaPersonasActividad);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -636,8 +653,8 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             bean.addError(e.getMessage());
         }
     }
- 
-   private void borrar(TareaBean bean) {
+
+    private void borrar(TareaBean bean) {
         try {
             bean.setObjeto(getTareaRemoto().eliminar(bean.getObjeto().getId()));
             getProyectoRemoto().actualizarAvance(bean.getObjeto().getProyecto().getId());
@@ -749,7 +766,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             List<Persona> listaPersonas;
             listaPersonas = new ArrayList();
             if (bean.isAccionAdicional1()) {
-                listaPersonas.addAll(getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId(),Persona.MODULO_PROYECTOS));
+                listaPersonas.addAll(getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId(), Persona.MODULO_PROYECTOS));
             } else {
                 if (objAreaCargo != null) {
                     listaPersonas.addAll(
@@ -910,8 +927,8 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
         } catch (Exception ex) {
         }
     }
-    
-        @Override
+
+    @Override
     public void consultarAsignadosPorArea(TareaBean bean, Integer modulo) {
         List<Persona> listaPersonas = new ArrayList();
         HashMap<Integer, Persona> hashPersonas = new HashMap();
@@ -926,7 +943,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
         } catch (Exception ex) {
         }
     }
-    
+
     @Override
     public void consultarAsignadosPorNombre(TareaBean bean) {
 //        List<Persona> listaPersonas = new ArrayList();
@@ -945,12 +962,18 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
         try {
             if (getCalendarioRemoto().consultarDia(fecha) != null) {
                 return false;
+
             }
         } catch (Exception ex) {
-            Logger.getLogger(Validacion.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(Validacion.class
+                    .getName()).log(Level.SEVERE, null, ex);
             return true;
         }
         return true;
+    }
+
+    public boolean isSetPersona(final List<Persona> list, final int id) {
+        return list.stream().filter(o -> o.getId() == id).findFirst().isPresent();
     }
 
 }
