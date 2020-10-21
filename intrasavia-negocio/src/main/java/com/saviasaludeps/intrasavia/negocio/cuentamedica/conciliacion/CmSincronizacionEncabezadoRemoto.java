@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion;
 
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionEncabezado;
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import java.util.List;
 
 /**
@@ -67,5 +68,21 @@ public interface CmSincronizacionEncabezadoRemoto {
      * @throws Exception
      */
     CmSincronizacionEncabezado consultarEnacabezadoNitNumeroDocumento(String nitProveedor, String numeroDocumento) throws Exception;
+
+    /**
+     * Metodo que consulta cantidad de items encontrados en parametro de consulta.
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
+    int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception;
+
+    /**
+     * Metodo que permite consultar encabezados segun criterio busqueda.
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
+    List<CmSincronizacionEncabezado> consultarLista(ParamConsulta paramConsulta) throws Exception;
 
 }

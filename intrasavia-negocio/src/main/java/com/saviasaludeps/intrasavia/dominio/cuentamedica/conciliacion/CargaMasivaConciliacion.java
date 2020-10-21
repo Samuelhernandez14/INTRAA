@@ -25,6 +25,7 @@ public class CargaMasivaConciliacion extends Auditoria {
     private String mensajeExitoConcilicion;
     private transient InputStream adjuntoStream;
     private Integer idConciliacionMasiva;
+    private Integer idRadicado;
 
     public String getNit() {
         return nit;
@@ -98,9 +99,17 @@ public class CargaMasivaConciliacion extends Auditoria {
         this.idConciliacionMasiva = idConciliacionMasiva;
     }
 
+    public Integer getIdRadicado() {
+        return idRadicado;
+    }
+
+    public void setIdRadicado(Integer idRadicado) {
+        this.idRadicado = idRadicado;
+    }
+
     @Override
     public String toString() {
-        return "CargaMasivaConciliacion{" + "nit=" + nit + ", ips=" + ips + ", razonSocial=" + razonSocial + ", representanteEps=" + representanteEps + ", representanteIps=" + representanteIps + ", nombreArchivo=" + nombreArchivo + ", mensajeExitoConcilicion=" + mensajeExitoConcilicion + ", idConciliacionMasiva=" + idConciliacionMasiva + '}';
+        return "CargaMasivaConciliacion{" + "nit=" + nit + ", ips=" + ips + ", razonSocial=" + razonSocial + ", representanteEps=" + representanteEps + ", representanteIps=" + representanteIps + ", nombreArchivo=" + nombreArchivo + ", mensajeExitoConcilicion=" + mensajeExitoConcilicion + ", idConciliacionMasiva=" + idConciliacionMasiva + ", idRadicado=" + idRadicado + '}';
     }
    
 }

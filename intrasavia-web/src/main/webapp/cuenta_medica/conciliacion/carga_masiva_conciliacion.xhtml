@@ -144,6 +144,8 @@
                             <p:fileDownload value="#{cargaMasivaConciliacionBean.generarReporteErrores(obj)}" />
                         </p:commandButton>    
                         
+                        <p:commandButton rendered="#{cargaMasivaConciliacionBean.accionAdicional3}" title="Ver Encabezados" actionListener="#{cargaMasivaConciliacionBean.verSincronizaciones(obj.cmRadicado.id)}" icon="ui-icon-search"/>
+                        
                     </p:column>
                         
                     <p:column headerText="Id Conciliación" sortBy="#{obj.id}" filterBy="#{obj.id}">   
@@ -497,6 +499,163 @@
                     </h:form> 
                 </p:scrollPanel>
             </p:dialog>
+            
+            <p:dialog header="Ver Sincronización Encabezado" id="dialogoVerSincronizacionEncabezado" widgetVar="dialogoVerSincronizacionEncabezado" appendTo="@(body)" modal="true"  width="100%" dynamic="true">
+                <p:ajax event="open" oncomplete="PF('tablaWidgetSincronizacionEncabezado').filter();"/>     
+                <p:scrollPanel mode="native" style="height:500px">
+                         <h:form id="frmVerSincronizacionEncabezado">
+                             <p:panel id="pSincronizacionEncabezado" header="Encabezados" style="margin-bottom:10px;"> 
+                                 <p:dataTable var="obj" value="#{cargaMasivaConciliacionBean.lazySincEncabezado}" 
+                                              paginator="true"
+                                              rows="50"
+                                              currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                              emptyMessage="No se encontraron registros"
+                                              rowsPerPageTemplate="50,100,200,200" 
+                                              id="tablaRegistrosEncabezado" 
+                                              lazy="true"
+                                              widgetVar="tablaWidgetSincronizacionEncabezado"
+                                              scrollable="true"
+                                              scrollWidth="99%"
+                                              editable="true"
+                                              reflow="true"
+                                              style="font-size:12px;"
+                                              rowKey="#{obj.id}">
+
+                                     <p:column style="text-align: center;">
+                                         <f:facet name="header">
+                                             <h:outputText value="Acciones"/>
+                                         </f:facet> 
+                                         <p:commandButton rendered="#{cargaMasivaConciliacionBean.accionAdicional3 and obj.poseeConceptosContables}" title="Ver Cuentas Contables " actionListener="#{cargaMasivaConciliacionBean.verCuentasContables(obj.id)}" icon="ui-icon-search"/>
+                                     </p:column>
+                                     
+                                    <p:column headerText="Id Radicado">   
+                                         <h:outputText value="#{obj.cmRadicadosId.id}" title="#{obj.cmRadicadosId.id}"/>
+                                    </p:column>
+                                     
+                                     <p:column headerText="Id Sincronización" sortBy="#{obj.id}">
+                                         <h:outputText value="#{obj.id}" title="#{obj.id}"/>
+                                     </p:column>
+
+                                     <p:column headerText="Estado" sortBy="#{obj.estado}" filterBy="#{obj.estado}">    
+                                         <f:facet name="filter">
+                                             <p:selectOneMenu onchange="PF('tablaWidgetSincronizacionEncabezado').filter()">
+                                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                 <f:selectItem itemLabel="En proceso" itemValue="0" />
+                                                 <f:selectItem itemLabel="Sin conceptos contables" itemValue="2" />
+                                                 <f:selectItem itemLabel="Sin valores EPS" itemValue="3" />
+                                                 <f:selectItem itemLabel="Finalizado" itemValue="1" />
+                                             </p:selectOneMenu>
+                                         </f:facet>
+                                         <h:outputText value="#{obj.estadoStr}" title="#{obj.estadoStr}"/>
+                                     </p:column>
+
+                                     <p:column headerText="Número Documento" sortBy="#{obj.numeroDocumento}">
+                                         <h:outputText value="#{obj.numeroDocumento}" title="#{obj.numeroDocumento}"/>
+                                     </p:column>
+
+                                     <p:column headerText="Número Radicado" sortBy="#{obj.numeroRadicado}">
+                                         <h:outputText value="#{obj.numeroRadicado}" title="#{obj.numeroRadicado}"/>
+                                     </p:column>
+                                     
+                                     <p:column headerText="Régimen" sortBy="#{obj.regimen}" filterBy="#{obj.regimen}">
+                                         <f:facet name="filter">
+                                             <p:selectOneMenu onchange="PF('tablaWidgetSincronizacionEncabezado').filter()">
+                                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                 <f:selectItem itemLabel="SUBSIDIADO" itemValue="SUBSIDIADO" />
+                                                 <f:selectItem itemLabel="CONTRIBUTIVO" itemValue="CONTRIBUTIVO" />
+                                             </p:selectOneMenu>
+                                         </f:facet>
+                                         <h:outputText value="#{obj.regimen}" title="#{obj.regimen}"/>
+                                     </p:column>
+                                     
+                                     <p:column headerText="Valor" sortBy="#{obj.valorDocumento}">
+                                         <h:outputText value="#{obj.valorDocumento}" title="#{obj.valorDocumento}">
+                                             <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
+                                         </h:outputText>
+                                     </p:column>
+                                     
+                                     <p:column headerText="Usuario Crea" sortBy="#{obj.usuarioCrea}">
+                                         <h:outputText value="#{obj.usuarioCrea}" title="#{obj.usuarioCrea}"/>
+                                     </p:column>
+                                     
+                                 </p:dataTable>
+                                 <p:panelGrid style="width:100%;margin:10px 0px">
+                                     <f:facet name="footer">
+                                         <p:row>
+                                             <p:column colspan="4" style="text-align: center">
+                                                 <p:commandButton value="Salir" type="button" onclick="PF('dialogoVerSincronizacionEncabezado').hide()" immediate="true"/>
+                                             </p:column>
+                                         </p:row>
+                                     </f:facet>
+                                 </p:panelGrid>
+                             </p:panel>
+                         </h:form>
+                    </p:scrollPanel>
+            </p:dialog>
+            
+            <p:dialog header="Ver Cuentas Contables" id="dialogoVerCuentasContables" widgetVar="dialogoVerCuentasContables" appendTo="@(body)" modal="true"  width="100%" dynamic="true">
+                     <p:scrollPanel mode="native" style="height:500px">
+                         <h:form id="frmVerCuentasContables">
+                             <p:panel id="pCuentasContables" header="Cuentas Contables" style="margin-bottom:10px;"> 
+                                 <p:dataTable var="obj" value="#{cargaMasivaConciliacionBean.lazySincDetalle}" 
+                                              paginator="true"
+                                              rows="50"
+                                              currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                              emptyMessage="No se encontraron registros"
+                                              rowsPerPageTemplate="50,100,200,200" 
+                                              id="tablaCuentasContables" 
+                                              lazy="true"
+                                              widgetVar="tablaWidgetCuentasContables"
+                                              scrollable="true"
+                                              scrollWidth="99%"
+                                              editable="true"
+                                              reflow="true"
+                                              style="font-size:12px;"
+                                              rowKey="#{obj.id}">
+
+                                     <p:column headerText="Id Encabezado">            
+                                         <h:outputText value="#{obj.cmSincronizacionEncabezadosId.id}" title="#{obj.cmSincronizacionEncabezadosId.id}"/>
+                                     </p:column>
+
+                                     <p:column headerText="Código Municipio" sortBy="#{obj.codigoMunicipio}">   
+                                         <h:outputText value="#{obj.codigoMunicipio}" title="#{obj.codigoMunicipio}"/>
+                                     </p:column>
+
+                                     <p:column headerText="Concepto Contable" sortBy="#{obj.conceptoContable}">
+                                         <h:outputText value="#{obj.conceptoContable}" title="#{obj.conceptoContable}"/>
+                                     </p:column>
+
+                                     <p:column headerText="Valor Operación" sortBy="#{obj.valorOperacion}">
+                                         <h:outputText value="#{obj.valorOperacion}" title="#{obj.valorOperacion}">
+                                             <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
+                                         </h:outputText>
+                                     </p:column>
+   
+                                     <p:column headerText="Usuario Crea" sortBy="#{obj.usuarioCrea}">
+                                         <h:outputText value="#{obj.usuarioCrea}" title="#{obj.usuarioCrea}"/>
+                                     </p:column>
+                                     
+                                     <p:column headerText="Fecha Hora Crea" sortBy="#{obj.fechaHoraCrea}">
+                                         <h:outputText value="#{obj.fechaHoraCrea}" title="#{obj.fechaHoraCrea}"/>
+                                     </p:column>
+                                     
+                                 </p:dataTable>
+                                 <p:panelGrid style="width:100%;margin:10px 0px">
+                                     <f:facet name="footer">
+                                         <p:row>
+                                             <p:column colspan="4" style="text-align: center">
+                                                 <p:commandButton value="Salir" type="button" onclick="PF('dialogoVerCuentasContables').hide()" immediate="true"/>
+                                             </p:column>
+                                         </p:row>
+                                     </f:facet>
+                                 </p:panelGrid>
+                             </p:panel>
+                         </h:form>
+                    </p:scrollPanel>
+            </p:dialog>
+            
         </center>
     </ui:define>
 </ui:composition>

@@ -33,6 +33,7 @@ public class CmSincronizacionEncabezado extends Auditoria {
     private String terminalCrea;
     private Date fechaHoraCrea;
     private CmRadicado cmRadicadosId;
+    private boolean poseeConceptosContables;
 
     public CmSincronizacionEncabezado() {
     }
@@ -184,6 +185,17 @@ public class CmSincronizacionEncabezado extends Auditoria {
             default:
                 return "";
         }
+    }
+
+    public boolean isPoseeConceptosContables() {
+        if(this.getEstado() != ESTADO_SIN_VALORES_EPS){
+            poseeConceptosContables = true;
+        }
+        return poseeConceptosContables;
+    }
+
+    public void setPoseeConceptosContables(boolean poseeConceptosContables) {
+        this.poseeConceptosContables = poseeConceptosContables;
     }
 
 }

@@ -7,12 +7,14 @@ package com.saviasaludeps.intrasavia.ejb.servicios.cuentamedica.conciliacion;
 
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmRadicado;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionEncabezado;
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmRadicados;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmSincronizacionEncabezados;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionEncabezadoRemoto;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import javax.ejb.Local;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
@@ -27,6 +29,104 @@ import javax.persistence.NoResultException;
 @Local(CmSincronizacionEncabezadoLocal.class)
 public class CmSincronizacionEncabezadoServicio extends GenericoServicio implements CmSincronizacionEncabezadoLocal, CmSincronizacionEncabezadoRemoto {
 
+    @Override
+    public  int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception{
+         int cant = 0;
+        try {
+            String strQuery = "SELECT COUNT(cmse) FROM CmSincronizacionEncabezados cmse "
+                    + "WHERE cmse.cmRadicadosId.id = :cmRadicadosId ";
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                      switch ((String) e.getKey()) {
+                        case "cmRadicadosId":
+                            strQuery += "AND cmse.cmRadicadosId.id = " + (String) e.getValue() + " ";
+                            break;
+                        case "estado":
+                            strQuery += "AND cmse.estado = '" + (String) e.getValue() + "' ";
+                            break;
+                        case "numeroDocumento":
+                            strQuery += "AND cmse.numeroDocumento = '" + (String) e.getValue() + "' ";
+                            break;
+                        case "numeroRadicado":
+                            strQuery += "AND cmse.numeroRadicado = '" + (String) e.getValue() + "' ";
+                            break;
+                        case "regimen":
+                            strQuery += "AND cmse.regimen = '" + (String) e.getValue() + "' ";
+                            break;
+                        case "usuarioCrea":
+                            strQuery += "AND cmse.usuarioCrea = '" + (String) e.getValue() + "' ";
+                            break;
+                    }
+                }
+            }
+            cant = (int) (long) getEntityManager().createQuery(strQuery)
+                     .setParameter("cmRadicadosId", paramConsulta.getParametroConsulta1())
+                    .getSingleResult();
+        } catch (NoResultException e) {
+            cant = 0;
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return cant;
+    }
+    
+    @Override    
+    public List<CmSincronizacionEncabezado> consultarLista(ParamConsulta paramConsulta) throws Exception{
+         List<CmSincronizacionEncabezado> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM CmSincronizacionEncabezados cmse "
+                    + "WHERE cmse.cmRadicadosId.id = :cmRadicadosId  ";
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "cmRadicadosId":
+                            strQuery += "AND cmse.cmRadicadosId.id = " + (String) e.getValue() + " ";
+                            break;
+                        case "estado":
+                            strQuery += "AND cmse.estado = '" + (String) e.getValue() + "' ";
+                            break;
+                        case "numeroDocumento":
+                            strQuery += "AND cmse.numeroDocumento = '" + (String) e.getValue() + "' ";
+                            break;
+                        case "numeroRadicado":
+                            strQuery += "AND cmse.numeroRadicado = '" + (String) e.getValue() + "' ";
+                            break;
+                        case "regimen":
+                            strQuery += "AND cmse.regimen = '" + (String) e.getValue() + "' ";
+                            break;
+                        case "usuarioCrea":
+                            strQuery += "AND cmse.usuarioCrea = '" + (String) e.getValue() + "' ";
+                            break;
+                    }
+                }
+            }
+            strQuery += "ORDER BY ";
+            if (paramConsulta.getOrden() != null) {
+                strQuery += "cmse." + paramConsulta.getOrden() + " "
+                        + (paramConsulta.isAscendente() ? "ASC" : "DESC");
+            } else {
+                strQuery += "cmse.fechaHoraCrea DESC";
+            }
+            List<CmSincronizacionEncabezados> list = getEntityManager().createQuery(strQuery)
+                    .setFirstResult(paramConsulta.getPrimerRegistro())
+                    .setMaxResults(paramConsulta.getRegistrosPagina())
+                    .setParameter("cmRadicadosId", paramConsulta.getParametroConsulta1())
+                    .getResultList();
+            for (CmSincronizacionEncabezados per : list) {
+                listResult.add(castEntidadNegocio(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+    
     @Override
     public CmSincronizacionEncabezado consultar(int id) throws Exception {
         CmSincronizacionEncabezado obj = null;

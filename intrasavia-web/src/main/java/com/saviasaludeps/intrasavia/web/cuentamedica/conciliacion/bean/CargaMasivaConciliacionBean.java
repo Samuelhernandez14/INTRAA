@@ -9,6 +9,8 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CargaMasivaConciliacion;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmConciliacion;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmFactura;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionDetalle;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionEncabezado;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteConciliacion;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CargaMasivaConciliacionServicioIface;
@@ -53,6 +55,8 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
     public static final char ACCION_BUSCAR_IPS = 'T';
     public static final char ACCION_BLOQUEAR_FACTURA = 'U';
     public static final char ACCION_GENERAR_REPORTE_ERRORES = 'W';
+    public static final char ACCION_VER_ENCABEZADOS = 'X';
+    public static final char ACCION_VER_CUENTAS_CONTABLES= 'Y';
     public static int NUMERO_CAMPOS_POR_FILA_CONCILIACION = 6;
     public static int TIPO_CAMPO_VALOR_PAGADO_EPS = 1;
     public static int TIPO_CAMPO_VALOR_ACEPTADO_IPS = 2;
@@ -63,16 +67,23 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
     private boolean hayDescargaErrores = false;
     private LazyDataModel<CmConciliacion> lazyConciliaciones;
     private List<CmConciliacion> registros;
+    private List<CmSincronizacionEncabezado> registrosSincEncabezado;
+    private List<CmSincronizacionDetalle> registrosSincDetalle;
     
     private List<CmFactura> facturasEncontradas;
     private CmConciliacion cmConciliacion;
     private ParamConsulta paramConsultaUtilitario;
     private String mensajeGeneral;
     private ParamConsulta paramConsultaListaConciliaciones;
+    private ParamConsulta paramConsultaSincEncabezado;
+    private ParamConsulta paramConsultaSincDetalle;
     
     //Datos para reporte conciliacion
     private ReporteConciliacion reporteConciliacion;
     private List<ReporteConciliacion> listaReporteConciliacion;
+    
+    private LazyDataModel<CmSincronizacionEncabezado> lazySincEncabezado;
+    private LazyDataModel<CmSincronizacionDetalle> lazySincDetalle;
 
     public CargaMasivaConciliacionBean() {
         this.objeto = new CargaMasivaConciliacion();
@@ -173,6 +184,28 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
     public void setMensajeErrorFormatoConciliacion(StringBuilder mensajeErrorFormatoConciliacion) {
         this.mensajeErrorFormatoConciliacion = mensajeErrorFormatoConciliacion;
     }
+
+    public ParamConsulta getParamConsultaSincEncabezado() {
+        if ( paramConsultaSincEncabezado == null ) {
+            paramConsultaSincEncabezado = new ParamConsulta();
+        }
+        return paramConsultaSincEncabezado;
+    }
+
+    public void setParamConsultaSincEncabezado(ParamConsulta paramConsultaSincEncabezado) {
+        this.paramConsultaSincEncabezado = paramConsultaSincEncabezado;
+    }
+
+    public ParamConsulta getParamConsultaSincDetalle() {
+        if ( paramConsultaSincDetalle == null ) {
+            paramConsultaSincDetalle = new ParamConsulta();
+        }
+        return paramConsultaSincDetalle;
+    }
+
+    public void setParamConsultaSincDetalle(ParamConsulta paramConsultaSincDetalle) {
+        this.paramConsultaSincDetalle = paramConsultaSincDetalle;
+    }   
     
     public ParamConsulta getParamConsultaUtilitario() {
         if (paramConsultaUtilitario == null) {
@@ -248,6 +281,38 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
         this.lazyConciliaciones = lazyConciliaciones;
     }
 
+    public LazyDataModel<CmSincronizacionEncabezado> getLazySincEncabezado() {
+        return lazySincEncabezado;
+    }
+
+    public void setLazySincEncabezado(LazyDataModel<CmSincronizacionEncabezado> lazySincEncabezado) {
+        this.lazySincEncabezado = lazySincEncabezado;
+    }
+
+    public LazyDataModel<CmSincronizacionDetalle> getLazySincDetalle() {
+        return lazySincDetalle;
+    }
+
+    public void setLazySincDetalle(LazyDataModel<CmSincronizacionDetalle> lazySincDetalle) {
+        this.lazySincDetalle = lazySincDetalle;
+    }
+
+    public List<CmSincronizacionEncabezado> getRegistrosSincEncabezado() {
+        return registrosSincEncabezado;
+    }
+
+    public void setRegistrosSincEncabezado(List<CmSincronizacionEncabezado> registrosSincEncabezado) {
+        this.registrosSincEncabezado = registrosSincEncabezado;
+    }
+
+    public List<CmSincronizacionDetalle> getRegistrosSincDetalle() {
+        return registrosSincDetalle;
+    }
+
+    public void setRegistrosSincDetalle(List<CmSincronizacionDetalle> registrosSincDetalle) {
+        this.registrosSincDetalle = registrosSincDetalle;
+    }
+    
     public List<CmConciliacion> getRegistros() {
         return registros;
     }
@@ -258,6 +323,18 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
 
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
+        getCargaMasivaConciliacionServicio().Accion(this);
+    }
+    
+    public void refrescarSincEncabezado() {
+        super.setAccion(ACCION_ADICIONAL_3);
+        super.setDoAccion(ACCION_VER_ENCABEZADOS);
+        getCargaMasivaConciliacionServicio().Accion(this);
+    }
+    
+    public void refrescarSincDetalle() {
+        super.setAccion(ACCION_ADICIONAL_3);
+        super.setDoAccion(ACCION_VER_CUENTAS_CONTABLES);
         getCargaMasivaConciliacionServicio().Accion(this);
     }
 
@@ -356,8 +433,21 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
                 }
                 
             case CargaMasivaConciliacionBean.ACCION_ADICIONAL_2:
-                 crearLog("Ejecutar Registro Sincronizacion",getObjeto().toString());
-                 RequestContext.getCurrentInstance().update("frmCargaMasiva");
+                crearLog("Ejecutar Registro Sincronizacion", getObjeto().toString());
+                RequestContext.getCurrentInstance().update("frmCargaMasiva");
+                break;
+
+            case CargaMasivaConciliacionBean.ACCION_ADICIONAL_3:
+                switch (this.getDoAccion()) {
+                    case CargaMasivaConciliacionBean.ACCION_VER_ENCABEZADOS:
+                        crearLog("Consulta encabezados ", getObjeto().toString());
+                        RequestContext.getCurrentInstance().update("frmVerSincronizacionEncabezado");
+                        break;
+                    case CargaMasivaConciliacionBean.ACCION_VER_CUENTAS_CONTABLES:
+                        crearLog("Consulta Cuentas Contables ", getObjeto().toString());
+                        RequestContext.getCurrentInstance().update("frmVerSincronizacionEncabezado");
+                        break;
+                }
                 break;
         }
         generarMensajes();
@@ -889,6 +979,106 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
         getCargaMasivaConciliacionServicio().Accion(this);
         this.getObjeto().setIdConciliacionMasiva(null);
         getMensajes();
+    }
+    
+    public void verSincronizaciones(int  idRadicado) {
+        ParamConsulta param = new ParamConsulta();
+        setParamConsultaSincEncabezado(param);
+        getObjeto().setIdRadicado(idRadicado);
+        super.setAccion(ACCION_ADICIONAL_3);
+        super.setDoAccion(ACCION_VER_ENCABEZADOS);
+        inicializarTablaSincronizacionEncabezado();
+        getCargaMasivaConciliacionServicio().Accion(this);
+        if (!this.isError()) {
+            RequestContext.getCurrentInstance().reset("frmVerSincronizacionEncabezado:tablaRegistrosEncabezado");
+            RequestContext.getCurrentInstance().update("frmVerSincronizacionEncabezado");
+            RequestContext.getCurrentInstance().execute("PF('dialogoVerSincronizacionEncabezado').show()");
+        }
+        procesoFinal();
+    }
+    
+    public void verCuentasContables(int idSincronizazionE) {
+        ParamConsulta param = new ParamConsulta();
+        param.setParametroConsulta1(idSincronizazionE);
+        setParamConsultaSincDetalle(param);
+        super.setAccion(ACCION_ADICIONAL_3);
+        super.setDoAccion(ACCION_VER_CUENTAS_CONTABLES);
+        inicializarTablaSincronizacionDetalles();
+        getCargaMasivaConciliacionServicio().Accion(this);
+        if (!this.isError()) {
+            RequestContext.getCurrentInstance().update("frmVerCuentasContables");
+            RequestContext.getCurrentInstance().execute("PF('dialogoVerCuentasContables').show()");
+        }
+        procesoFinal();
+    }
+    
+    public void inicializarTablaSincronizacionEncabezado() {
+        lazySincEncabezado = new LazyDataModel<CmSincronizacionEncabezado>() {
+            private List<CmSincronizacionEncabezado> lista;
+            @Override
+            public List<CmSincronizacionEncabezado> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                getParamConsultaSincEncabezado().setPrimerRegistro(primerRegistro);
+                getParamConsultaSincEncabezado().setRegistrosPagina(registrosPagina);
+                getParamConsultaSincEncabezado().setOrden(orden);
+                getParamConsultaSincEncabezado().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                getParamConsultaSincEncabezado().setFiltros(filtros);
+                refrescarSincEncabezado();
+                lista = getRegistrosSincEncabezado();
+                setRowCount(getParamConsultaSincEncabezado().getCantidadRegistros());
+                return lista;
+            }
+
+            @Override
+            public Object getRowKey(CmSincronizacionEncabezado sincronizacionEncabezado) {
+                return sincronizacionEncabezado.getId();
+            }
+
+            @Override
+            public CmSincronizacionEncabezado getRowData(String encabezadoId) {
+                Integer id = Integer.valueOf(encabezadoId);
+                for (CmSincronizacionEncabezado cmsincronizacionEn : lista) {
+                    if (id.equals(cmsincronizacionEn.getId())) {
+                        return cmsincronizacionEn;
+                    }
+                }
+                return null;
+            }
+        };
+    }
+
+    public void inicializarTablaSincronizacionDetalles() {
+        lazySincDetalle = new LazyDataModel<CmSincronizacionDetalle>() {
+            private List<CmSincronizacionDetalle> lista;
+
+            @Override
+            public List<CmSincronizacionDetalle> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                getParamConsultaSincDetalle().setPrimerRegistro(primerRegistro);
+                getParamConsultaSincDetalle().setRegistrosPagina(registrosPagina);
+                getParamConsultaSincDetalle().setOrden(orden);
+                getParamConsultaSincDetalle().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                getParamConsultaSincDetalle().setFiltros(filtros);
+                refrescarSincDetalle();
+                lista = getRegistrosSincDetalle();
+                setRowCount(getParamConsultaSincDetalle().getCantidadRegistros());
+                return lista;
+            }
+
+            @Override
+            public Object getRowKey(CmSincronizacionDetalle sincronizacionD) {
+                return sincronizacionD.getId();
+            }
+
+            @Override
+            public CmSincronizacionDetalle getRowData(String personaId) {
+                Integer id = Integer.valueOf(personaId);
+                for (CmSincronizacionDetalle sincronizacionD : lista) {
+                    if (id.equals(sincronizacionD.getId())) {
+                        return sincronizacionD;
+                    }
+                }
+                return null;
+            }
+        };
     }
         
 }
