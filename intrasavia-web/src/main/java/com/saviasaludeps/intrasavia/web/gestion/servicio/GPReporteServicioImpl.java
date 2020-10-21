@@ -93,38 +93,43 @@ public class GPReporteServicioImpl extends AccionesBO implements GPReporteServic
 
     private void listar(GPReporteBean bean) {
         try {
-            if (bean.getParamConsulta().getParametroConsulta2() == null
-                    || bean.getParamConsulta().getParametroConsulta3() == null) {
-                bean.addError("Debe elegir una fecha inicial y una fecha final para generar el reporte");
+            if (bean.getProyectoFiltro() != null) {
+                bean.getParamConsulta().setParametroConsulta5(bean.getProyectoFiltro().getId());
             } else {
-                if (bean.getProyectoFiltro() != null) {
-                    bean.getParamConsulta().setParametroConsulta5(bean.getProyectoFiltro().getId());
-                }
-                if (bean.getAgrupadorFiltro() != null) {
-                    bean.getParamConsulta().setParametroConsulta6(bean.getAgrupadorFiltro().getId());
-                }
-                if (bean.getPersonaFiltro() != null) {
-                    bean.getParamConsulta().setParametroConsulta7(bean.getPersonaFiltro().getId());
-                }
-                if (bean.getSedeFiltro() != null) {
-                    bean.getParamConsulta().setParametroConsulta8(bean.getSedeFiltro().getId());
-                }
-                if (bean.getAreaFiltro() != null) {
-                    bean.getParamConsulta().setParametroConsulta9(bean.getAreaFiltro().getId());
-                }
-                bean.setListaTareasVencidaSinTerminar(getReporteRemoto().consultarTareasVencidasSinTerminar(
-                        bean.getConexion().getEmpresa().getId(),
-                        GpReporteTarea.TIPO_DIARIO,
-                        bean.getParamConsulta()));
-                bean.setListaTareasFinalizadas(getReporteRemoto().consultarTareasFinalizadas(
-                        bean.getConexion().getEmpresa().getId(),
-                        GpReporteTarea.TIPO_DIARIO,
-                        bean.getParamConsulta()));
-                bean.setListaTareasPendientes(getReporteRemoto().consultarTareasPendientes(
-                        bean.getConexion().getEmpresa().getId(),
-                        GpReporteTarea.TIPO_DIARIO,
-                        bean.getParamConsulta()));
+                bean.getParamConsulta().setParametroConsulta5(null);
             }
+            if (bean.getAgrupadorFiltro() != null) {
+                bean.getParamConsulta().setParametroConsulta6(bean.getAgrupadorFiltro().getId());
+            } else {
+                bean.getParamConsulta().setParametroConsulta6(null);
+            }
+            if (bean.getPersonaFiltro() != null) {
+                bean.getParamConsulta().setParametroConsulta7(bean.getPersonaFiltro().getId());
+            } else {
+                bean.getParamConsulta().setParametroConsulta7(null);
+            }
+            if (bean.getSedeFiltro() != null) {
+                bean.getParamConsulta().setParametroConsulta8(bean.getSedeFiltro().getId());
+            } else {
+                bean.getParamConsulta().setParametroConsulta8(null);
+            }
+            if (bean.getAreaFiltro() != null) {
+                bean.getParamConsulta().setParametroConsulta9(bean.getAreaFiltro().getId());
+            } else {
+                bean.getParamConsulta().setParametroConsulta9(null);
+            }
+            bean.setListaTareasVencidaSinTerminar(getReporteRemoto().consultarTareasVencidasSinTerminar(
+                    bean.getConexion().getEmpresa().getId(),
+                    GpReporteTarea.TIPO_DIARIO,
+                    bean.getParamConsulta()));
+            bean.setListaTareasFinalizadas(getReporteRemoto().consultarTareasFinalizadas(
+                    bean.getConexion().getEmpresa().getId(),
+                    GpReporteTarea.TIPO_DIARIO,
+                    bean.getParamConsulta()));
+            bean.setListaTareasPendientes(getReporteRemoto().consultarTareasPendientes(
+                    bean.getConexion().getEmpresa().getId(),
+                    GpReporteTarea.TIPO_DIARIO,
+                    bean.getParamConsulta()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }

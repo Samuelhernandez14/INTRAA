@@ -42,9 +42,12 @@
                                                 autocomplete="off"
                                                 navigator="true" showButtonPanel="true"
                                                 pattern="yyyy-MM-dd" class="calendario"
-                                                maxlength="10" showOn="both"
+                                                maxlength="10" showOn="both" binding="#{fechaDesde}"
                                                 value="#{gpReporteBean.paramConsulta.parametroConsulta2}">
                                         <p:ajax event="dateSelect" listener="#{gpReporteBean.refrescar()}" update="barrasTarea" />
+                                        <f:validator validatorId="validarGpReporte" />
+                                        <f:attribute name="fechaHasta" value="#{fechaHasta}" />
+                                        <f:attribute name="tipo" value="#{tipo}" />
                                     </p:calendar>
                                 </div>
                                 <div class="col-sm-4">
@@ -53,9 +56,12 @@
                                                 locale="es" showButtonPanel="true"
                                                 navigator="true"
                                                 pattern="yyyy-MM-dd"
-                                                maxlength="10" showOn="both"
+                                                maxlength="10" showOn="both" binding="#{fechaHasta}"
                                                 value="#{gpReporteBean.paramConsulta.parametroConsulta3}">
                                         <p:ajax event="dateSelect" listener="#{gpReporteBean.refrescar()}" update="barrasTarea" />
+                                        <f:validator validatorId="validarGpReporte" />
+                                        <f:attribute name="fechaDesde" value="#{fechaDesde}" />
+                                        <f:attribute name="tipo" value="#{tipo}" />
                                     </p:calendar>
                                 </div>
                                 <div class="col-sm-4">
@@ -64,6 +70,7 @@
                                                      effect="fade" var="per" style="float:left;" filter="true" filterMatchMode="startsWith">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{gpReporteBean.listaPersonasFiltro}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona}" />
+                                        <p:ajax event="change" listener="#{gpReporteBean.refrescar()}" update="barrasTarea" />
                                         <p:column>
                                             <f:facet name="header">
                                                 <h:outputText value="Asignado"/>
@@ -113,7 +120,7 @@
                                 </div>
                                 <div class="col-sm-4">
                                     <p:outputLabel value="Tipo" style="display:block;"/>
-                                    <p:selectOneMenu  value="#{gpReporteBean.paramConsulta.parametroConsulta4}" >
+                                    <p:selectOneMenu  value="#{gpReporteBean.paramConsulta.parametroConsulta4}" binding="#{tipo}" >
                                         <f:selectItem itemLabel="Diario" itemValue="0" />
                                         <f:selectItem itemLabel="Semanal" itemValue="1"/>
                                         <f:selectItem itemLabel="Mensual" itemValue="2"/>
@@ -137,7 +144,7 @@
                     </div>
                     <div class ="contenedor-medidor-tareas">
                         <div class="box" style="width:100%;">
-                            <p:chart type="metergauge" model="#{gpReporteBean.modeloAcelerador}" class="meter-gauge" style="width:100%;height:340px;" />
+                            <p:chart type="metergauge" model="#{gpReporteBean.modeloAcelerador}" class="meter-gauge" style="width:100%;height:300px;" />
                         </div>
                     </div>
                     <div style="width:75%;float:left;background: #e8e8e8; height:330px;">

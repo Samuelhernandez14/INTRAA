@@ -67,6 +67,7 @@ public class GPReporteBean extends Url {
     private Area areaFiltro;
     private int cantidadMax;
     private String estiloModeloBarras;
+    private int tipo;
 
     public GPReporteBean() {
         Modulo mod = super.validarModulo(Modulo.ID_GP_REPORTES);
@@ -87,7 +88,7 @@ public class GPReporteBean extends Url {
     public void postConstruct() {
         getGpReporteServicio().cargaInial(this);
         Calendar calQuincena = Calendar.getInstance();
-        calQuincena.add(Calendar.WEEK_OF_MONTH, -2);
+        calQuincena.add(Calendar.WEEK_OF_MONTH, -1);
         getParamConsulta().setParametroConsulta2(DateUtil.removerTiempo(calQuincena.getTime()));
         getParamConsulta().setParametroConsulta3(DateUtil.setFinalDia(new Date()));
         listar();
@@ -187,8 +188,6 @@ public class GPReporteBean extends Url {
     private void crearModeloAcelerador() {
         modeloAcelerador = initMeterGaugeModel();
         modeloAcelerador.setTitle("Tareas Completadas");
-        modeloAcelerador.setGaugeLabel("Cumplimiento 75%");
-        modeloAcelerador.setGaugeLabelPosition("bottom");
         modeloAcelerador.setSeriesColors("CA0F0F,F39016,0087CA,61DC66");
         modeloAcelerador.setMouseoverHighlight(true);
     }
@@ -631,4 +630,12 @@ public class GPReporteBean extends Url {
         return false;
     }
 
+    public int getTipo() {
+        return tipo;
+    }
+
+    public void setTipo(int tipo) {
+        this.tipo = tipo;
+    }
+    
 }
