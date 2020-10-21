@@ -40,8 +40,6 @@
                         <span title="#{cargaMasivaConciliacionBean.modulo.descripcion}">#{cargaMasivaConciliacionBean.modulo.nombre}</span>
                     </f:facet>
                     <f:facet name="right">
-                        <p:remoteCommand name="abrirVentanaSincronizacion" action="#{cargaMasivaConciliacionBean.abrirVentanaEjecutarRegistro()}" />
-                        <p:commandButton value="Ejecutar Tablas Sincronización" process="@this" onmouseup="abrirVentanaSincronizacion();" rendered="#{cargaMasivaConciliacionBean.accionAdicional2}" icon="ui-icon-shuffle"/>
                         <p:commandButton title="Refrescar" ajax="false" actionListener="#{cargaMasivaConciliacionBean.refrescar()}" icon="ui-icon-refresh"/>
                     </f:facet>
                 </p:toolbar>
@@ -146,6 +144,7 @@
                         
                         <p:commandButton rendered="#{cargaMasivaConciliacionBean.accionAdicional3}" title="Ver Encabezados" actionListener="#{cargaMasivaConciliacionBean.verSincronizaciones(obj.cmRadicado.id)}" icon="ui-icon-search"/>
                         
+                        <p:commandButton title="Ejecutar Tablas Sincronización" process="@this" actionListener="#{cargaMasivaConciliacionBean.ejecutartRegistroSincronizacion(obj.id)}" rendered="#{cargaMasivaConciliacionBean.accionAdicional2}" icon="ui-icon-shuffle"/>
                     </p:column>
                         
                     <p:column headerText="Id Conciliación" sortBy="#{obj.id}" filterBy="#{obj.id}">   
@@ -467,39 +466,7 @@
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
-            
-            <p:dialog header="Ejecutar Registro Sincronización" widgetVar="dialogoRegistroSincronizacion" appendTo="@(body)" modal="true"  width="50%" dynamic="true">           
-                <p:scrollPanel mode="native" style="height:200px">
-                    <h:form id="frmRegistroSincronizacion" style="padding: 10px;">
-                        <p:panelGrid id="panelRegistroSincronizacion" style="width:100%;margin:10px 0px;">
-                           <p:row>
-                                <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Id Conciliación Masiva"/>
-                                </p:column>
-                                <p:column>
-                                    <p:inputNumber id="idConciliacionMasiva" label="Id Conciliación Masiva" value="#{cargaMasivaConciliacionBean.objeto.idConciliacionMasiva}" 
-                                                    required="true" requiredMessage="Id Conciliación Masiva: Este campo es obligatorio." 
-                                                    size="30" decimalPlaces="0" emptyValue="empty" thousandSeparator=" " maxlength="">
-                                    </p:inputNumber>
-                                </p:column>
-                            </p:row>
-                        </p:panelGrid>
-                        <p:panelGrid  style="width:100%;margin:10px 0px">
-                            <f:facet name="footer">
-                                <p:row>
-                                    <p:column style="text-align: center">
-                                        <h:panelGroup style="display:block; text-align:center;"> 
-                                            <p:commandButton value="Salir" type="button" onclick="PF('dialogoRegistroSincronizacion').hide()" immediate="true"/>
-                                            <p:commandButton value="Registrar" actionListener="#{cargaMasivaConciliacionBean.ejecutartRegistroSincronizacion()}"/>
-                                        </h:panelGroup>
-                                    </p:column>
-                                </p:row>
-                            </f:facet>
-                        </p:panelGrid>
-                    </h:form> 
-                </p:scrollPanel>
-            </p:dialog>
-            
+              
             <p:dialog header="Ver Sincronización Encabezado" id="dialogoVerSincronizacionEncabezado" widgetVar="dialogoVerSincronizacionEncabezado" appendTo="@(body)" modal="true"  width="100%" dynamic="true">
                 <p:ajax event="open" oncomplete="PF('tablaWidgetSincronizacionEncabezado').filter();"/>     
                 <p:scrollPanel mode="native" style="height:500px">
