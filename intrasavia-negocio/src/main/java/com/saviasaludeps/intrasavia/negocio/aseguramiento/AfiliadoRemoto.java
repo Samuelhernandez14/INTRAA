@@ -155,4 +155,13 @@ public interface AfiliadoRemoto {
      * @throws Exception 
      */
     AsegAfiliado consultar(int codigoDocumento, String numeroDocumento, String primerApellido,String segundoApellido,String primerNombre,String segundoNombre, Date fechaNacimiento) throws Exception;
+    
+    /**
+     * Método que permite consultar un afiliado o afiliados por su numero de documento.
+     * @param numeroDocumento
+     * @return La lista de registros correspondientes a los afiliados consultados
+     * @throws Exception 
+     */
+    List<AsegAfiliado> consultarPorNumeroDocumento(String numeroDocumento) throws Exception;
+    
 }

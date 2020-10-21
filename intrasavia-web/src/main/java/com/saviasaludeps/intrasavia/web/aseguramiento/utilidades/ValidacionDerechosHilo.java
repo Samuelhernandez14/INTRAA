@@ -5,25 +5,25 @@
  */
 package com.saviasaludeps.intrasavia.web.aseguramiento.utilidades;
 
+import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegValidacionDerecho;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRegistroNovedad;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.NovedadAseguramiento;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegCartillaDerechoDeber;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegDigitacionesNovedad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegMaestrosSubsidiado;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegNovedad;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegNovedadSubsidiado;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegPortabilidad;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.VAsegTraslado;
-import com.saviasaludeps.intrasavia.negocio.aseguramiento.NovedadAfiliadoRemoto;
-import com.saviasaludeps.intrasavia.negocio.aseguramiento.NovedadAseguramientoRemoto;
-import com.saviasaludeps.intrasavia.negocio.aseguramiento.ReporteRemoto;
+import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
+import com.saviasaludeps.intrasavia.negocio.aseguramiento.AfiliadoRemoto;
+import com.saviasaludeps.intrasavia.negocio.aseguramiento.AsegUbicacionRemoto;
+import com.saviasaludeps.intrasavia.negocio.aseguramiento.PrestadoresRemoto;
+import com.saviasaludeps.intrasavia.negocio.aseguramiento.ValidacionDerechosRemoto;
+import com.saviasaludeps.intrasavia.web.aseguramiento.bean.ValidacionDerechosBean;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.math.BigInteger;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -46,115 +46,155 @@ public class ValidacionDerechosHilo extends Thread {
     public final static int ESTADO_PROCESADO = 2;
     public final static int ESTADO_RECHAZADO = 3;
     
-    public final static String ESTADO_NOVEDAD_PENDIENTE = "PENDIENT";// estos datos no son válidos. No se ha entregado y no se configuró maestro
-    public final static String ESTADO_NOVEDAD_REPORTADO = "GENERADO"; // estos datos no son válidos. No se ha entregado y no se configuró maestro . DATO propuesto por nosotros
-    public final static String CODIGO_NOVEDAD_NUEVO_AFILIADO = "IS-01";
-    
     private AsegValidacionDerecho validacionDerecho;
-    // normativos
-    List<VAsegMaestrosSubsidiado> listaAfiliadosNuevosMS;
-    List<VAsegNovedadSubsidiado> listaNovedadesAfiliadoNS;
-    List<VAsegTraslado> listaTrasladosAfiliadosS1;
-    //no normativos
-    List<VAsegPortabilidad> listaPortabilidad;
-    List<VAsegDigitacionesNovedad> listaDigitacionUsuarios;
-    List<VAsegCartillaDerechoDeber> listaEncuestaAfiliados;
-    List<VAsegNovedad> listaNovedadesAseguramiento;
+    private AsegValidacionDerecho validacionDerechoAux;
+    // listas
+    List<AsegValidacionDerecho> listavalidacionDerechos;
+    List<String> listaAfiliadosValidacion;
+    List<AsegAfiliado> listaAfiliados;
+    HashMap<Integer,Maestro> hashMaestros;
+    
+    
     public ValidacionDerechosHilo(AsegValidacionDerecho validacionDerecho) {
         this.validacionDerecho = validacionDerecho;
+        this.listaAfiliados = new ArrayList<> ();
+
     }
     
-    private ReporteRemoto getReporteRemoto() throws Exception {
-        Object object = RemotoEJB.getEJBRemoto("ReporteServicio", ReporteRemoto.class.getName());
-        return (ReporteRemoto) object;
+    private AfiliadoRemoto getAfiliadoRemoto() throws Exception {
+        Object object = RemotoEJB.getEJBRemoto("AfiliadoServicio", AfiliadoRemoto.class.getName());
+        return (AfiliadoRemoto) object;
+    }
+
+    private MaestroRemoto getMaestroRemoto() throws Exception {
+        Object object = RemotoEJB.getEJBRemoto("MaestroServicio", MaestroRemoto.class.getName());
+        return (MaestroRemoto) object;
+    }
+
+    private AsegUbicacionRemoto getUbicacionRemoto() throws Exception {
+        return (AsegUbicacionRemoto) RemotoEJB.getEJBRemoto("AsegUbicacionServicio", AsegUbicacionRemoto.class.getName());
+    }
+
+    private PrestadoresRemoto getPrestadoresRemoto() throws Exception {
+        return (PrestadoresRemoto) RemotoEJB.getEJBRemoto("PrestadoresServicio", PrestadoresRemoto.class.getName());
     }
     
-    private NovedadAfiliadoRemoto getNovedadAfiliadoRemoto() throws Exception {
-        Object object = RemotoEJB.getEJBRemoto("NovedadAfiliadoServicio", NovedadAfiliadoRemoto.class.getName());
-        return (NovedadAfiliadoRemoto) object;
-    }
-    
-    private NovedadAseguramientoRemoto getNovedadAseguramientoRemoto() throws Exception {
-        Object object = RemotoEJB.getEJBRemoto("NovedadAseguramientoServicio", NovedadAseguramientoRemoto.class.getName());
-        return (NovedadAseguramientoRemoto) object;
+    private ValidacionDerechosRemoto getValidacionDerechosRemoto() throws Exception {
+        return (ValidacionDerechosRemoto) RemotoEJB.getEJBRemoto(("ValidacionDerechosServicio"), ValidacionDerechosRemoto.class.getName());
     }
     
     @Override
     public void run() {
-        generarReporteAfiliadosNuevosMS();
+        try {
+            //obtenemos las listas de consulta de maestros
+            hashMaestros = getMaestroRemoto().consultarHash();
+            generarValidacionDerechos();
+        } catch (Exception ex) {
+        }
     }
 
-    private void generarReporteAfiliadosNuevosMS() {
-        int registros;
-        AsegRegistroNovedad novedad = new AsegRegistroNovedad();
-        /*try {
-            novedad.setAsegValidacionDerechosIdMarcacion(validacionDerecho.getId());
-            novedad.setFechaMarcacion(validacionDerecho.getFechaHoraCrea());
-            //novedad.setMaeEstadoNovedad(ESTADO_NOVEDAD_REPORTADO);
-            // ponemos los campos de auditoria, tomados del objeto de Reporte
-            novedad.setUsuarioModifica(validacionDerecho.getUsuarioCrea());
-            novedad.setTerminalModifica(validacionDerecho.getTerminalCrea());
-            novedad.setFechaHoraModifica(validacionDerecho.getFechaHoraCrea());
-            //1. actualizamos todos los registros y los marcamos con el identificador del Reporte
-            getNovedadAfiliadoRemoto().actualizarNovedadesReporteAfiliadosNuevosMS(novedad, validacionDerecho.getFechaDesde(), validacionDerecho.getFechaHasta());
-            validacionDerecho.setEstado(ESTADO_PROCESADO);
-            validacionDerecho.setObservacion("");
-        } catch (Exception ex) {
-            validacionDerecho.setObservacion("Ocurrió un error actualizando las novedades del Reporte. Mensaje : " + ex.getMessage());
-            validacionDerecho.setEstado(ESTADO_RECHAZADO);
-        }
-        //2. Realizamos la consulta de la vista del validacionDerecho, siempre y cuando no haya fallado la actualización
-        if (validacionDerecho.getObservacion().trim().equals("")) {
-            try {
-                listaAfiliadosNuevosMS = getReporteRemoto().consultarReporteAfiliadosNuevosMS(validacionDerecho.getId());
-            } catch (Exception ex) {
-                validacionDerecho.setObservacion("Ocurrió un error consultando la vista del Reporte. Mensaje : " + ex.getMessage());
-                validacionDerecho.setEstado(ESTADO_RECHAZADO);
-            }
-        }
-        //3. validamos que el validacionDerecho haya obtenido registros
-        if (listaAfiliadosNuevosMS != null && listaAfiliadosNuevosMS.size() > 0) {
-            //3.1 procedemos a realizar el proceso de generación del validacionDerecho
-                registros = generarArchivoReporte(REPORTE_AFILIADOS_NUEVOS_MS);
-            try {
-                //2.3 procedemos a la acualización del registro del Reporte (AsegValidacionDerecho)
-                validacionDerecho.setRegistros(registros);
-                // Controlamos el estado de Registros, si es cero, se rechaza el Reporte
-                if (registros == 0) {
-                    validacionDerecho.setEstado(ESTADO_RECHAZADO);
-                    validacionDerecho.setObservacion("No existen registros en el rango de fechas del validacionDerecho.");
-                    //procedemos a desmarcar las novedades que fueron marcadas por el validacionDerecho
-                    getNovedadAfiliadoRemoto().actualizarNovedadesPorIdReporte(validacionDerecho.getId());
+    private void generarValidacionDerechos() {
+        int registros = 0;
+        int i = 0;
+        AsegAfiliado afiliado = null;
+        List<AsegAfiliado> listaAuxAfiliados = null;
+        try {
+            if (validacionDerecho != null) {
+                // 1. recuperamos los registros del objeto
+                    listaAfiliadosValidacion = validacionDerecho.getAfiliadosValidacion();
+                // 2. buscamos cada uno de los registros a buscar, sea por contrato o por documento.
+                // -- hacer funcion para obtener una lista de objetos por documento.
+                if (validacionDerecho.getTipoValidacion() == AsegValidacionDerecho.TIPO_VALIDACION_CONTRATO ) {
+                    for (String dato: listaAfiliadosValidacion) {
+                        try {
+                            afiliado= null;
+                            afiliado = getAfiliadoRemoto().consultar(dato);
+                        } catch (Exception ex) {
+                            Logger.getLogger(ValidacionDerechosHilo.class.getName()).log(Level.SEVERE, "Error consultando un afiliado por contrato. Id " + dato, ex);
+                        }
+                        if (afiliado != null && afiliado.getId() != null && afiliado.getId() != 0) {
+                            listaAfiliados.add(afiliado);
+                        }
+                        // validamos si el registro no ha sido abortado- cada 50 iteraciones
+                        if (i++ == 50) {
+                            validacionDerechoAux = getValidacionDerechosRemoto().consultar(validacionDerecho.getId());
+                            if (validacionDerechoAux != null && validacionDerechoAux.getEstado() == ValidacionDerechosBean.ESTADO_ABORTADO) {
+                                break;
+                            }
+                            i = 1;
+                        }
+                    }
                 } else {
-                    validacionDerecho.setEstado(ESTADO_PROCESADO);
+                    //2.1 si la busqueda es por numero de documento
+                    for (String dato: listaAfiliadosValidacion) {
+                        try {
+                            listaAuxAfiliados = null;
+                            listaAuxAfiliados = getAfiliadoRemoto().consultarPorNumeroDocumento(dato);//CAMBIAR POR CONSULTA DE DOCUMENTO QUE PUEDE TRAER UNA LISTA
+                        } catch (Exception ex) {
+                            Logger.getLogger(ValidacionDerechosHilo.class.getName()).log(Level.SEVERE, "Error consultando un afiliado por documento. Id " + dato, ex);
+                        }
+                        if (listaAuxAfiliados != null && !listaAuxAfiliados.isEmpty()) {
+                            for (AsegAfiliado a: listaAuxAfiliados) {
+                                listaAfiliados.add(a);
+                            }
+                        }
+                        // validamos si el registro no ha sido abortado- cada 50 iteraciones
+                        if (i++ == 50) {
+                            validacionDerechoAux = getValidacionDerechosRemoto().consultar(validacionDerecho.getId());
+                            if (validacionDerechoAux != null && validacionDerechoAux.getEstado() == ValidacionDerechosBean.ESTADO_ABORTADO) {
+                                break;
+                            }
+                            i = 1;
+                        }
+                    }
                 }
-                validacionDerecho.setFechaHoraFin(new Date());
-                getReporteRemoto().actualizar(validacionDerecho);
-            } catch (Exception ex) {
-                Logger.getLogger(ValidacionDerechosHilo.class.getName()).log(Level.SEVERE, "[generarReporteAfiliadosNuevosMS] Error acualizando AsegValidacionDerecho con Id " + validacionDerecho.getId(), ex);
-            }
-        }else {
-            // si no hay registros en el validacionDerecho, procedemos a hacer la actualización del registro en 0
-            // creamos un archivo vacio, por el momento
-            try {
-                //3.1 ERR procedemos a desmarcar las novedades que fueron marcadas por el validacionDerecho
-                getNovedadAfiliadoRemoto().actualizarNovedadesPorIdReporte(validacionDerecho.getId());
-                //3.2 ERR procedemos a la acualización del registro del Reporte (AsegValidacionDerecho) como Rechazado con 0 registros
-                validacionDerecho.setRegistros(0);
-                if (listaAfiliadosNuevosMS != null) {
-                    validacionDerecho.setObservacion("No existen registros en el rango de fechas del validacionDerecho.");
+                try {
+                    // validamos si el registro no ha sido abortado
+                    validacionDerechoAux = getValidacionDerechosRemoto().consultar(validacionDerecho.getId());
+                } catch (Exception ex) {
                 }
-                validacionDerecho.setEstado(ESTADO_RECHAZADO);
-                validacionDerecho.setFechaHoraFin(new Date());
-                getReporteRemoto().actualizar(validacionDerecho);
-            } catch (Exception ex) {
-                Logger.getLogger(ValidacionDerechosHilo.class.getName()).log(Level.SEVERE, "[generarReporteAfiliadosNuevosMS] Error acualizando AsegValidacionDerecho con Id " + validacionDerecho.getId(), ex);
+                //validamos nuevamente si el registro no ha sido abortado
+                if (validacionDerechoAux != null && validacionDerechoAux.getEstado() != ValidacionDerechosBean.ESTADO_ABORTADO) {
+                    // 3. obtenemos la información y procedemos a realizar la creación del archivo de resultados.
+                    registros = generarArchivoValidacionDerechos();
+                }
+                // validamos que el registro de validacion derechos no haya sido abortado
+                try {
+                    // validamos si el registro no ha sido abortado
+                    validacionDerechoAux = getValidacionDerechosRemoto().consultar(validacionDerecho.getId());
+                } catch (Exception ex) {
+                }
+                if (validacionDerechoAux != null && validacionDerechoAux.getEstado() != ValidacionDerechosBean.ESTADO_ABORTADO) {
+                    // 4 actualizamos los valores en el registro de validacion derechos
+                    if (registros != 0) {
+                        validacionDerecho.setEstado(ValidacionDerechosBean.ESTADO_PROCESADO);
+                        validacionDerecho.setRegistrosCargados(registros);
+                        validacionDerecho.setFechaHoraFin(new Date());
+                        //copiar auditoria similar al mismo objeto de edicion
+                        validacionDerecho.setUsuarioModifica(validacionDerecho.getUsuarioCrea());
+                        validacionDerecho.setFechaHoraModifica(validacionDerecho.getFechaHoraFin());
+                        validacionDerecho.setTerminalModifica(validacionDerecho.getTerminalCrea());
+                    } else {
+                        // Error - Se rechaza el registro
+                        validacionDerecho.setEstado(ValidacionDerechosBean.ESTADO_RECHAZADO);
+                        validacionDerecho.setRegistrosCargados(registros);
+                        validacionDerecho.setFechaHoraFin(new Date());
+                        //copiar auditoria similar al mismo objeto de edicion
+                        validacionDerecho.setUsuarioModifica(validacionDerecho.getUsuarioCrea());
+                        validacionDerecho.setFechaHoraModifica(validacionDerecho.getFechaHoraFin());
+                        validacionDerecho.setTerminalModifica(validacionDerecho.getTerminalCrea());
+                    }
+                    getValidacionDerechosRemoto().actualizar(validacionDerecho);
+                    // 5 fin
+                }
             }
+        
+        } catch (Exception ex) {
+                Logger.getLogger(ValidacionDerechosHilo.class.getName()).log(Level.SEVERE, "[generarValidacionDerechos] Error acualizando AsegValidacionDerecho con Id " + validacionDerecho.getId(), ex);
         }
-        */
     }
     
-    private int generarArchivoReporte(int tipoReporte) {
+    private int generarArchivoValidacionDerechos() {
         int cant = 0;
         File archivo;
         BufferedWriter bw= null;
@@ -166,75 +206,64 @@ public class ValidacionDerechosHilo extends Thread {
                 archivo.createNewFile();
             }
             bw = new BufferedWriter (new FileWriter(archivo));
-            //validamos el tipo de validacionDerecho, con el objetivo de obtener los registros de la lista
-            switch (tipoReporte) {
-                case REPORTE_AFILIADOS_NUEVOS_MS:
-                    // empezamos a escribir cada linea de la vista del validacionDerecho que haya actualizado la novedad
-                    // 2020-08-14 jyperez INC270 adicionarle los encabezados a los informes.
-                    // 2020-08-24 jyperez INC 280 cambios Reportes - cambiamos el encabezado a función estatica para mantenimiento desde el objeto de negocio
-                    bw.write(VAsegMaestrosSubsidiado.getEncabezado());
-                    for (VAsegMaestrosSubsidiado reg: listaAfiliadosNuevosMS) {
-                            bw.write(reg.toString());
-                            cant++;
+            //generamos el encabezado
+            bw.write("consecutivo,contrato_afiliado,serial_bdua,tipo_documento,numero_documento,primer_apellido,segundo_apellido,primer_nombre,segundo_nombre,fecha_nacimiento,sexo,fecha_afiliacion_eps,codigo_estado_afiliacion,estado_afiliacion,direccion_residencia,telefono_fijo,telefono_movil,email,departamento_afiliacion,municipio_afiliacion,departamento_residencia,municipio_residencia,zona,regimen,nivel_sisben,categoria_ibc,puntaje_sisben,codigo_ips_primaria,codigo_grupo_poblacional,modelo_liquidacion\n");
+            for (AsegAfiliado reg: listaAfiliados) {
+                String linea = "";
+                // hacemos el tratamiento del dato, obteniendo incluso cada uno de los valores a consultar
+                linea = reg.getId()+","+
+                        reg.getIdAfiliado()+","+
+                        transformarNuloEnVacio(reg.getSerialBdua())+","+
+                        hashMaestros.get(reg.getMaeTipoDocumento()).getValor()+","+
+                        reg.getNumeroDocumento()+","+
+                        reg.getPrimerApellido()+","+
+                        transformarNuloEnVacio(reg.getSegundoApellido())+","+
+                        reg.getPrimerNombre()+","+
+                        transformarNuloEnVacio(reg.getSegundoNombre())+","+
+                        reg.getFechaNacimiento()+","+ // validar formato
+                        getGenero(reg.getGenero())+","+
+                        reg.getFechaAfiliacionEps()+","+
+                        hashMaestros.get(reg.getMaeEstadoAfiliacion()).getValor()+","+
+                        hashMaestros.get(reg.getMaeEstadoAfiliacion()).getNombre()+","+
+                        transformarNuloEnVacio(reg.getDireccionResidencia())+","+ 
+                        transformarNuloEnVacio(reg.getTelefonoFijo())+","+
+                        transformarNuloEnVacio(reg.getTelefonoMovil())+","+
+                        transformarNuloEnVacio(reg.getEmail())+",";
+                if (reg.getAfiliacionUbicacion() != null) {
+                    if (reg.getAfiliacionUbicacion().getUbicacionPadre() != null) {
+                        linea = linea + reg.getAfiliacionUbicacion().getUbicacionPadre().getPrefijo()+",";
+                    } else {
+                        linea = linea + ",";
                     }
-                break;
-                case REPORTE_NOVEDADES_AFILIADO_NS:
-                    // 2020-08-14 jyperez INC270 adicionarle los encabezados a los informes.
-                    // 2020-08-24 jyperez INC 280 cambios Reportes - cambiamos el encabezado a función estatica para mantenimiento desde el objeto de negocio
-                    bw.write(VAsegNovedadSubsidiado.getEncabezado());
-                    // empezamos a escribir cada linea de la vista del validacionDerecho que haya actualizado la novedad
-                    for (VAsegNovedadSubsidiado reg: listaNovedadesAfiliadoNS) {
-                            bw.write(reg.toString());
-                            cant++;
-                    }
-                break;
-                case REPORTE_SOLICITUD_TRASLADO_AFILIADOS_S1:
-                    // 2020-08-14 jyperez INC270 adicionarle los encabezados a los informes.
-                    // 2020-08-24 jyperez INC 280 cambios Reportes - cambiamos el encabezado a función estatica para mantenimiento desde el objeto de negocio
-                    bw.write(VAsegTraslado.getEncabezado());
-                    // empezamos a escribir cada linea de la vista del validacionDerecho que haya actualizado la novedad
-                    for (VAsegTraslado reg: listaTrasladosAfiliadosS1) {
-                            bw.write(reg.toString());
-                            cant++;
-                    }
-                break;
-                case REPORTE_PORTABILIDAD:
-                    // 2020-08-14 jyperez INC270 adicionarle los encabezados a los informes.
-                    // 2020-08-24 jyperez INC 280 cambios Reportes - cambiamos el encabezado a función estatica para mantenimiento desde el objeto de negocio
-                    bw.write(VAsegPortabilidad.getEncabezado());
-                    for (VAsegPortabilidad reg: listaPortabilidad) {
-                        bw.write(reg.toString());
-                        cant++;
-                    }
-                break;
-                case REPORTE_DIGITACION_USUARIOS:
-                    // 2020-08-14 jyperez INC270 adicionarle los encabezados a los informes.
-                    // 2020-08-24 jyperez INC 280 cambios Reportes - cambiamos el encabezado a función estatica para mantenimiento desde el objeto de negocio
-                    bw.write(VAsegDigitacionesNovedad.getEncabezado());
-                    for (VAsegDigitacionesNovedad reg: listaDigitacionUsuarios) {
-                        bw.write(reg.toString());
-                        cant++;
-                    }
-                break;
-                case REPORTE_ENCUESTAS_AFILIADOS:
-                    // 2020-08-14 jyperez INC270 adicionarle los encabezados a los informes.
-                    // 2020-08-24 jyperez INC 280 cambios Reportes - cambiamos el encabezado a función estatica para mantenimiento desde el objeto de negocio
-                    bw.write(VAsegCartillaDerechoDeber.getEncabezado());
-                    for (VAsegCartillaDerechoDeber reg: listaEncuestaAfiliados) {
-                        bw.write(reg.toString());
-                        cant++;
-                    }
-                break;
-                case REPORTE_NOVEDADES_ASEGURAMIENTO:
-                    // 2020-08-14 jyperez INC270 adicionarle los encabezados a los informes.
-                    // 2020-08-24 jyperez INC 280 cambios Reportes - cambiamos el encabezado a función estatica para mantenimiento desde el objeto de negocio
-                    bw.write(VAsegNovedad.getEncabezado());
-                    // empezamos a escribir cada linea de la vista del validacionDerecho que haya actualizado la novedad
-                    for (VAsegNovedad reg: listaNovedadesAseguramiento) {
-                        bw.write(reg.toString());
-                        cant++;
-                    }
-                break;
+                    linea = linea + reg.getAfiliacionUbicacion().getPrefijo()+",";
+                }else{
+                    linea = linea + ",,";
+                }
+                if (reg.getResidenciaUbicacion() != null) {
+                    if (reg.getResidenciaUbicacion().getUbicacionPadre() != null) {
+                        linea = linea + reg.getResidenciaUbicacion().getUbicacionPadre().getPrefijo()+",";
+                    } else {
+                        linea = linea + ",";
+                    }   
+                    linea = linea + reg.getResidenciaUbicacion().getPrefijo()+",";
+                }else{
+                    linea = linea + ",,";
+                }
+                linea = linea + reg.getZona()+","+
+                        getRegimen(reg.getRegimen())+","+
+                        transformarNuloEnVacio(reg.getNivelSisben())+","+
+                        transformarNuloEnVacio(reg.getCategoriaIbc())+","+
+                        transformarNuloEnVacio(reg.getPuntajeSisben())+",";
+                
+                if (reg.getPrimariaPrestadorSede() != null) {
+                    linea = linea + transformarNuloEnVacio(reg.getPrimariaPrestadorSede().getCodigoHabilitacionSede())+",";
+                }else{
+                    linea = linea + ",";
+                }
+                linea = linea + getModeloLiquidacion(reg.getModeloLiquidacion())+"\n";
+                // imprimimos la linea en el archivo
+                bw.write(linea);
+                cant++;
             }
             bw.close();
         } catch (IOException ex) {
@@ -258,5 +287,105 @@ public class ValidacionDerechosHilo extends Thread {
            }
         }
         return cant;
+    }
+    
+    /**
+     * Función para transformar un valor null de Texto en un valor de cadena vacia ""
+     * @param texto
+     * @return 
+     */
+    public String transformarNuloEnVacio(String texto) {
+        if (texto == null) {
+            return "";
+        } else {
+            return texto;
+        }
+    }
+    
+    /**
+     * Función para transformar un valor Integer null de Texto en un valor de cadena vacia ""
+     * @param texto
+     * @return 
+     */
+    public String transformarNuloEnVacio(Integer numero) {
+        if (numero == null) {
+            return "";
+        } else {
+            return numero.toString();
+        }
+    }
+    
+    /**
+     * Función para transformar un valor Integer null de Texto en un valor de cadena vacia ""
+     * @param texto
+     * @return 
+     */
+    public String transformarNuloEnVacio(BigInteger numero) {
+        if (numero == null) {
+            return "";
+        } else {
+            return numero.toString();
+        }
+    }
+    
+    /**
+     * Función para transformar un valor Integer null de Texto en un valor de cadena vacia ""
+     * @param texto
+     * @return 
+     */
+    public String transformarNuloEnVacio(Double numero) {
+        if (numero == null) {
+            return "";
+        } else {
+            return numero.toString();
+        }
+    }
+
+    private String getGenero(String genero) {
+        String mensaje = "";
+        switch (genero) {
+            case "1" :
+                mensaje = "F";
+            break;
+            case "2":
+                mensaje = "M";
+            break;
+            default:
+                mensaje = "SD";
+            break;
+        }
+        return mensaje;
+    }
+
+    private String getRegimen(String regimen) {
+        String mensaje = "";
+        switch (regimen) {
+            case "1" :
+                mensaje = "S";
+            break;
+            case "2":
+                mensaje = "C";
+            break;
+            default:
+                mensaje = "";
+            break;
+        }
+        return mensaje;
+    }
+
+    private String getModeloLiquidacion(String modeloLiquidacion) {
+        String mensaje = "";
+        switch (modeloLiquidacion) {
+            case "0" :
+                mensaje = "Capita";
+            break;
+            case "1":
+                mensaje = "Evento";
+            break;
+            default:
+                mensaje = "";
+            break;
+        }
+        return mensaje;
     }
 }
