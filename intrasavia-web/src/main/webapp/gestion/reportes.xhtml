@@ -132,11 +132,13 @@
                     </f:facet>
                 </p:toolbar>
                 <div id="reportes" class="p-grid" style="padding:2px;">
-                    <div class="contenedor-grafica-tareas">
+                    <div class="contenedor-grafica-tareas scrollbar style-1">
                         <p:chart styleClass="grafica-tareas" id="barrasTarea" type="bar" model="#{gpReporteBean.modeloBarras}" style="#{gpReporteBean.estiloModeloBarras}" />
                     </div>
-                    <div style="width:25%;float:left;background: #e8e8e8; height:330px;">
-                        <div class="box" style="max-width:250px;"><p:chart type="metergauge" model="#{gpReporteBean.modeloAcelerador}" style="width:100%;height:250px" /></div>
+                    <div class ="contenedor-medidor-tareas">
+                        <div class="box" style="width:100%;">
+                            <p:chart type="metergauge" model="#{gpReporteBean.modeloAcelerador}" class="meter-gauge" style="width:100%;height:340px;" />
+                        </div>
                     </div>
                     <div style="width:75%;float:left;background: #e8e8e8; height:330px;">
                         <p:chart type="line" model="#{gpReporteBean.modeloLinear}" style="height:300px;width:100%;"/>
