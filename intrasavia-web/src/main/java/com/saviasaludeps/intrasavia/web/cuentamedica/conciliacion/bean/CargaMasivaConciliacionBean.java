@@ -936,17 +936,17 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
         }
         return habilitarGeneracion;
     }
+    
     public void abrirVentanaEjecutarRegistro(){
         getObjeto().setIdConciliacionMasiva(null);
         RequestContext.getCurrentInstance().update("frmRegistroSincronizacion");
         RequestContext.getCurrentInstance().execute("PF('dialogoRegistroSincronizacion').show()");
     }
-    public void ejecutartRegistroSincronizacion(){
+    
+    public void ejecutartRegistroSincronizacion(int idConciliacionMasiva){
+        this.getObjeto().setIdConciliacionMasiva(idConciliacionMasiva);
         super.setAccion(ACCION_ADICIONAL_2);
         getCargaMasivaConciliacionServicio().Accion(this);
-        if (!this.isError()) {
-          RequestContext.getCurrentInstance().execute("PF('dialogoRegistroSincronizacion').hide()");
-        }
         procesoFinal();
     }
     
