@@ -123,13 +123,13 @@ public class ValidacionDerechosServicioImpl extends AccionesBO implements Valida
                 id = getValidacionDerechosRemoto().insertar(bean.getObjeto());
                 bean.getObjeto().setId(id);
                 // Actualizamos el nombre del archivo con el correspondiente Id
-                bean.getObjeto().setArchivo(bean.getObjeto().getArchivo()+ "_" + id);
+                bean.getObjeto().setArchivo(bean.getObjeto().getArchivo()+ "_" + id + ".txt");
                 getValidacionDerechosRemoto().actualizar(bean.getObjeto());
                 bean.addMensaje("La validación masiva de derechos " + bean.getObjeto().getArchivo() + " se cargó con exito, con número de radicado " + bean.getObjeto().getId());
                 // aca se llama al proceso que ejecutará el hilo
                 if (id != 0) {
-                    //validacionDerechosHilo = new ValidacionDerechosHilo(bean.getObjeto());
-                    //validacionDerechosHilo.start();
+                    validacionDerechosHilo = new ValidacionDerechosHilo(bean.getObjeto());
+                    validacionDerechosHilo.start();
                     //el procesamiento del archivo se realiza en el hilo, y se actualiza solo.
                 }
             }
