@@ -2,6 +2,7 @@ package com.saviasaludeps.intrasavia.dominio.gestion;
 
 import java.io.Serializable;
 import java.util.Date;
+import java.util.Objects;
 
 public class GpReporteTarea implements Serializable{
     private Date fechaInicio;
@@ -23,6 +24,15 @@ public class GpReporteTarea implements Serializable{
     public static final int TIPO_SEMANAL = 0;
     public static final int TIPO_MENSUAL = 0;
     public static final int TIPO_ANUAL = 0;
+    
+    public GpReporteTarea () {
+        
+    }
+    
+    public GpReporteTarea(Date fechaInicio, int Cantidad) {
+        this.fechaInicio = fechaInicio;
+        this.cantidad = cantidad;
+    } 
 
     public Date getFechaInicio() {
         return fechaInicio;
@@ -134,6 +144,83 @@ public class GpReporteTarea implements Serializable{
 
     public void setCantidad(int cantidad) {
         this.cantidad = cantidad;
+    }
+
+    @Override
+    public int hashCode() {
+        int hash = 7;
+        hash = 37 * hash + Objects.hashCode(this.fechaInicio);
+        hash = 37 * hash + this.idProyecto;
+        hash = 37 * hash + Objects.hashCode(this.nombreProyecto);
+        hash = 37 * hash + this.idPersona;
+        hash = 37 * hash + Objects.hashCode(this.nombrePersona);
+        hash = 37 * hash + Objects.hashCode(this.idPersonaCrea);
+        hash = 37 * hash + Objects.hashCode(this.nombrePersonaCrea);
+        hash = 37 * hash + this.idSede;
+        hash = 37 * hash + Objects.hashCode(this.nombreSede);
+        hash = 37 * hash + this.idAreaResponsable;
+        hash = 37 * hash + Objects.hashCode(this.nombreAreaResponsable);
+        hash = 37 * hash + this.idAreaCreadora;
+        hash = 37 * hash + Objects.hashCode(this.nombreAreaCreadora);
+        hash = 37 * hash + this.cantidad;
+        return hash;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        final GpReporteTarea other = (GpReporteTarea) obj;
+        if (this.idProyecto != other.idProyecto) {
+            return false;
+        }
+        if (this.idPersona != other.idPersona) {
+            return false;
+        }
+        if (this.idSede != other.idSede) {
+            return false;
+        }
+        if (this.idAreaResponsable != other.idAreaResponsable) {
+            return false;
+        }
+        if (this.idAreaCreadora != other.idAreaCreadora) {
+            return false;
+        }
+        if (this.cantidad != other.cantidad) {
+            return false;
+        }
+        if (!Objects.equals(this.nombreProyecto, other.nombreProyecto)) {
+            return false;
+        }
+        if (!Objects.equals(this.nombrePersona, other.nombrePersona)) {
+            return false;
+        }
+        if (!Objects.equals(this.idPersonaCrea, other.idPersonaCrea)) {
+            return false;
+        }
+        if (!Objects.equals(this.nombrePersonaCrea, other.nombrePersonaCrea)) {
+            return false;
+        }
+        if (!Objects.equals(this.nombreSede, other.nombreSede)) {
+            return false;
+        }
+        if (!Objects.equals(this.nombreAreaResponsable, other.nombreAreaResponsable)) {
+            return false;
+        }
+        if (!Objects.equals(this.nombreAreaCreadora, other.nombreAreaCreadora)) {
+            return false;
+        }
+        if (!Objects.equals(this.fechaInicio, other.fechaInicio)) {
+            return false;
+        }
+        return true;
     }
     
 }

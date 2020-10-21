@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.ejb.servicios.cuentamedica.conciliacion;
 
 
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmConciliacion;
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmRadicado;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacion;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionEncabezado;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CntPrestador;
@@ -278,12 +279,13 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
          ent.setCantidadFacturas(neg.getCantidadFacturas());
          ent.setCantidadFacturasRegistradas(neg.getCantidadFacturasRegistradas());
          ent.setHoraFinalizacionRegistro(neg.getHoraFinalizacionRegistro());
+         ent.setCmRadicado(new CmRadicado(asignarRadicado(neg)));
          ent.setUsuarioCrea(neg.getUsuarioCrea());
          ent.setTerminalCrea(neg.getTerminalCrea());
          ent.setFechaHoraCrea(neg.getFechaHoraCrea());
          return ent;
      }
-     
+        
      public static CmConciliaciones castNegocioEntidad(CmConciliacion ent) {
          CmConciliaciones neg = new CmConciliaciones();
          neg.setId(ent.getId());      
@@ -534,6 +536,25 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
         
         return sincronizacionOut;
     }
-     
-     
+    
+    private static Integer asignarRadicado(CmConciliaciones neg) {
+        Integer idRadicado = 0;
+        try {
+            idRadicado = neg.getCmRadicadosList() != null
+                    && neg.getCmRadicadosList().size() > 0
+                    ? neg.getCmRadicadosList().get(0).getId() : 0;
+
+            if (idRadicado == 0) {
+                CmSincronizaciones sincronizaciones = neg.getCmSincronizacionesList() != null
+                        && neg.getCmSincronizacionesList().size() > 0
+                        ? neg.getCmSincronizacionesList().get(0)
+                        : new CmSincronizaciones();
+
+                idRadicado = sincronizaciones.getCmRadicadosId() != null
+                        ? sincronizaciones.getCmRadicadosId().getId() : 0;
+            }
+        } catch (Exception e) { }
+        return idRadicado;
+    }
+      
 }

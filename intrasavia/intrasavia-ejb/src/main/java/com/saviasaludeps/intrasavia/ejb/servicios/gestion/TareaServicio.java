@@ -107,7 +107,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                             }
                             break;
                         case "nombre":
-                            strQuery += "AND t.nombre LIKE '" + (String) e.getValue() + "%' ";
+                            strQuery += "AND t.nombre LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "estado":
                             strQuery += "AND t.estado = " + (String) e.getValue() + " ";
@@ -244,7 +244,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                             }
                             break;
                         case "nombre":
-                            strQuery += "AND t.nombre LIKE '" + (String) e.getValue() + "%' ";
+                            strQuery += "AND t.nombre LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "estado":
                             strQuery += "AND t.estado = " + (String) e.getValue() + " ";

@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion;
 
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionDetalle;
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import java.util.List;
 
 /**
@@ -52,10 +53,25 @@ public interface CmSincronizacionDetalleRemoto {
      /**
      * Método para eliminar un registro
      *
-     * @param id
+     * @param idEncabezado
      * @return (CmSincronizacionDetalle) La persistencia del objeto eliminado
      * @throws java.lang.Exception
      */
     List<CmSincronizacionDetalle> consultarDetallesEncabezado(int idEncabezado) throws Exception;
+
+    /**
+     * Metodo que retorna cantidad de items encontrados segun busqueda
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
+    int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception;
+    /**
+     * Metodo que resliza consulta segun parametros dados.
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
+    List<CmSincronizacionDetalle> consultarLista(ParamConsulta paramConsulta) throws Exception;
 
 }

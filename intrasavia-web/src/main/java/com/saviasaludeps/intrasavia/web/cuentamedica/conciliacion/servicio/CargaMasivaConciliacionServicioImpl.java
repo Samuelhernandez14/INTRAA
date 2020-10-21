@@ -25,6 +25,8 @@ import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmGlosaRespuestaDetalleRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmGlosaRespuestaRemoto;
+import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionDetalleRemoto;
+import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionEncabezadoRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionPaqueteRemoto;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionRemoto;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean.CargaMasivaConciliacionBean;
@@ -130,6 +132,14 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
     private CmSincronizacionPaqueteRemoto getCmSincronizacionPaqueteRemoto() throws Exception {
         return (CmSincronizacionPaqueteRemoto) RemotoEJB.getEJBRemoto("CmSincronizacionPaqueteServicio", CmSincronizacionPaqueteRemoto.class.getName());
     }
+    
+    private CmSincronizacionEncabezadoRemoto getCmSincronizacionEncabezadoRemoto() throws Exception {
+        return (CmSincronizacionEncabezadoRemoto) RemotoEJB.getEJBRemoto("CmSincronizacionEncabezadoServicio", CmSincronizacionEncabezadoRemoto.class.getName());
+    }
+
+    private CmSincronizacionDetalleRemoto getCmSincronizacionDetalleRemoto() throws Exception {
+        return (CmSincronizacionDetalleRemoto) RemotoEJB.getEJBRemoto("CmSincronizacionDetalleServicio", CmSincronizacionDetalleRemoto.class.getName());
+    }
 
     @Override
     public void Accion(CargaMasivaConciliacionBean bean) {
@@ -176,8 +186,15 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
                     registrarEjecucionSincronizacion(bean);
                     break;
                 case Url.ACCION_ADICIONAL_3:
-                    break;
-                
+                    switch(bean.getDoAccion()){
+                        case CargaMasivaConciliacionBean.ACCION_VER_ENCABEZADOS:
+                            verEncabezados(bean);
+                        break;
+                        case CargaMasivaConciliacionBean.ACCION_VER_CUENTAS_CONTABLES:
+                            verCuentasContables(bean);
+                        break;
+                    }
+                    break; 
             }
             cargas(bean);
         }
@@ -1189,6 +1206,25 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
             fc.responseComplete();
         } catch (IOException e) {
             bean.addError("No es posible descargar este archivo, por favor contacte con el administrador : " + e.getMessage());
+        }
+    }
+      
+    private void verEncabezados(CargaMasivaConciliacionBean bean) {
+        try {
+            bean.getParamConsultaSincEncabezado().setParametroConsulta1(bean.getObjeto().getIdRadicado());
+            bean.getParamConsultaSincEncabezado().setCantidadRegistros(getCmSincronizacionEncabezadoRemoto().consultarCantidadLista(bean.getParamConsultaSincEncabezado()));
+            bean.setRegistrosSincEncabezado(getCmSincronizacionEncabezadoRemoto().consultarLista(bean.getParamConsultaSincEncabezado()));
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+     
+    private void verCuentasContables(CargaMasivaConciliacionBean bean) {
+        try {
+            bean.getParamConsultaSincDetalle().setCantidadRegistros(getCmSincronizacionDetalleRemoto().consultarCantidadLista(bean.getParamConsultaSincDetalle()));
+            bean.setRegistrosSincDetalle(getCmSincronizacionDetalleRemoto().consultarLista(bean.getParamConsultaSincDetalle()));
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
         }
     }
 }

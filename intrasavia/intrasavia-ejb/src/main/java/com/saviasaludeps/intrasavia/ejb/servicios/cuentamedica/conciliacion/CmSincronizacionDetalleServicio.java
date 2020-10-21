@@ -7,12 +7,14 @@ package com.saviasaludeps.intrasavia.ejb.servicios.cuentamedica.conciliacion;
 
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionDetalle;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincronizacionEncabezado;
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmSincronizacionDetalles;
 import com.saviasaludeps.intrasavia.ejb.entidades.CmSincronizacionEncabezados;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmSincronizacionDetalleRemoto;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import javax.ejb.Local;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
@@ -27,6 +29,98 @@ import javax.persistence.NoResultException;
 @Local(CmSincronizacionDetalleLocal.class)
 public class CmSincronizacionDetalleServicio extends GenericoServicio implements CmSincronizacionDetalleLocal, CmSincronizacionDetalleRemoto {
 
+    @Override
+    public  int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception{
+        int cant = 0;
+        try {
+            String strQuery = "SELECT COUNT(cmsd) FROM CmSincronizacionDetalles cmsd "
+                    + "WHERE cmsd.cmSincronizacionEncabezadosId.id = :cmSincronizacionEncabezadoId  ";
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "codigoMunicipio":
+                            strQuery += "AND cmsd.codigoMunicipio = " + (String) e.getValue() + " ";
+                            break;
+                        case "conceptoContable":
+                            strQuery += "AND cmsd.conceptoContable = '" + (String) e.getValue() + "' ";
+                            break;
+                        case "valorOperacion":
+                            strQuery += "AND cmsd.valorOperacion = '" + (String) e.getValue() + "' ";
+                            break;
+                        case "usuarioCrea":
+                            strQuery += "AND cmsd.usuarioCrea = '" + (String) e.getValue() + "' ";
+                            break;
+                        case "fechaHoraCrea":
+                            strQuery += "AND cmsd.fechaHoraCrea = " + (String) e.getValue() + " ";
+                            break;
+                    }
+                }
+            }
+            cant = (int) (long) getEntityManager().createQuery(strQuery)
+                    .setParameter("cmSincronizacionEncabezadoId", paramConsulta.getParametroConsulta1())
+                    .getSingleResult();
+        } catch (NoResultException e) {
+            cant = 0;
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return cant;
+    }
+    
+    @Override    
+    public List<CmSincronizacionDetalle> consultarLista(ParamConsulta paramConsulta) throws Exception{
+        List<CmSincronizacionDetalle> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM CmSincronizacionDetalles cmsd "
+                    + "WHERE cmsd.cmSincronizacionEncabezadosId.id = :cmSincronizacionEncabezadoId ";
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                   switch ((String) e.getKey()) {
+                        case "codigoMunicipio":
+                            strQuery += "AND cmsd.codigoMunicipio = " + (String) e.getValue() + " ";
+                            break;
+                        case "conceptoContable":
+                            strQuery += "AND cmsd.conceptoContable = '" + (String) e.getValue() + "' ";
+                            break;
+                        case "valorOperacion":
+                            strQuery += "AND cmsd.valorOperacion = '" + (String) e.getValue() + "' ";
+                            break;
+                        case "usuarioCrea":
+                            strQuery += "AND cmsd.usuarioCrea = '" + (String) e.getValue() + "' ";
+                            break;
+                        case "fechaHoraCrea":
+                            strQuery += "AND cmsd.fechaHoraCrea = " + (String) e.getValue() + " ";
+                            break;
+                    }
+                }
+            }
+            strQuery += "ORDER BY ";
+            if (paramConsulta.getOrden() != null) {
+                strQuery += "cmsd." + paramConsulta.getOrden() + " "
+                        + (paramConsulta.isAscendente() ? "ASC" : "DESC");
+            } else {
+                strQuery += "cmsd.fechaHoraCrea DESC";
+            }
+            List<CmSincronizacionDetalles> list = getEntityManager().createQuery(strQuery)
+                    .setFirstResult(paramConsulta.getPrimerRegistro())
+                    .setMaxResults(paramConsulta.getRegistrosPagina())
+                    .setParameter("cmSincronizacionEncabezadoId", paramConsulta.getParametroConsulta1())
+                    .getResultList();
+            for (CmSincronizacionDetalles per : list) {
+                listResult.add(castEntidadNegocio(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+    
     @Override
     public CmSincronizacionDetalle consultar(int id) throws Exception {
         CmSincronizacionDetalle obj = null;
