@@ -670,19 +670,19 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
             //ACTUALIZACION DE PROYECTO
             Proyecto proyecto = castEntidadNegocio((GpProyectos) getEntityManager().find(GpProyectos.class, idProyecto));
             String hql = "UPDATE GpProyectos SET ";
-            if (proyecto.getFechaInicioReal()==null && avance >= 1) {
-            hql += "fechaInicioReal = :fechaInicioReal, ";
-            } 
-            if (proyecto.getFechaFinReal()==null && avance ==100) {
+            if (proyecto.getFechaInicioReal() == null && avance >= 1) {
+                hql += "fechaInicioReal = :fechaInicioReal, ";
+            }
+            if (proyecto.getFechaFinReal() == null && avance == 100) {
                 hql += "fechaFinReal = :fechaFinReal, ";
-            }   
+            }
             hql += "avance = :avance ";
             hql += "WHERE id = :id";
             Query query = getEntityManager().createQuery(hql);
-            if (proyecto.getFechaInicioReal()==null && avance >= 1) {
+            if (proyecto.getFechaInicioReal() == null && avance >= 1) {
                 query.setParameter("fechaInicioReal", new Date());
             }
-            if (proyecto.getFechaFinReal()==null && avance ==100) {
+            if (proyecto.getFechaFinReal() == null && avance == 100) {
                 query.setParameter("fechaFinReal", new Date());
             }
             query.setParameter("avance", avance);
