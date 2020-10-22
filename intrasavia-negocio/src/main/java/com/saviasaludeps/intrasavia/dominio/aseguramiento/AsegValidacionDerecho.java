@@ -12,7 +12,6 @@ import java.util.List;
  */
 public class AsegValidacionDerecho extends Auditoria {
 
-    private static final long serialVersionUID = 1L;
     private Integer id;
     private int estado;
     private Date fechaHoraInicio;
@@ -31,6 +30,9 @@ public class AsegValidacionDerecho extends Auditoria {
     private int tipoValidacion;
     private transient InputStream adjuntoStream;
     private List<String> afiliadosValidacion;
+    
+    public static final int TIPO_VALIDACION_CONTRATO = 0;
+    public static final int TIPO_VALIDACION_DOCUMENTO = 1;
 
     public AsegValidacionDerecho() {
     }

@@ -4,7 +4,8 @@ import java.io.Serializable;
 import java.util.Date;
 import java.util.Objects;
 
-public class GpReporteTarea implements Serializable{
+public class GpReporteTarea implements Serializable {
+
     private Date fechaInicio;
     private int idProyecto;
     private String nombreProyecto;
@@ -12,27 +13,29 @@ public class GpReporteTarea implements Serializable{
     private String nombrePersona;
     private String idPersonaCrea;
     private String nombrePersonaCrea;
-    private int idSede;   
+    private int idSede;
     private String nombreSede;
     private int idAreaResponsable;
     private String nombreAreaResponsable;
     private int idAreaCreadora;
     private String nombreAreaCreadora;
     private int cantidad;
-    
+
     public static final int TIPO_DIARIO = 0;
-    public static final int TIPO_SEMANAL = 0;
-    public static final int TIPO_MENSUAL = 0;
-    public static final int TIPO_ANUAL = 0;
-    
-    public GpReporteTarea () {
-        
+    public static final int TIPO_SEMANAL = 1;
+    public static final int TIPO_MENSUAL = 2;
+    public static final int TIPO_ANUAL = 3;
+    public final static int MES = 30;
+    public final static int ANIO = 30;
+
+    public GpReporteTarea() {
+
     }
-    
+
     public GpReporteTarea(Date fechaInicio, int Cantidad) {
         this.fechaInicio = fechaInicio;
         this.cantidad = cantidad;
-    } 
+    }
 
     public Date getFechaInicio() {
         return fechaInicio;
@@ -222,5 +225,5 @@ public class GpReporteTarea implements Serializable{
         }
         return true;
     }
-    
+
 }

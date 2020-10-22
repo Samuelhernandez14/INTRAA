@@ -495,6 +495,11 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
             obj.setNombre(per.getNombre());
             obj.setTipo(per.getTipo());
             obj.setPrefijo(per.getPrefijo());
+            // 2020-10-21 jyperez ajuste para soportar datos de la ubicación padre - Req Validacion Derechos de Afiliado
+            if (per.getUbicacionesId() != null) {
+                obj.setUbicacionPadre(new Ubicacion(null,per.getUbicacionesId().getId(),per.getUbicacionesId().getTipo(),per.getUbicacionesId().getCodigoPostal(),per.getUbicacionesId().getNombre()));
+                obj.getUbicacionPadre().setPrefijo(per.getUbicacionesId().getPrefijo());
+            }
         }
         return obj;
     }
@@ -1189,6 +1194,28 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
             cerrarEntityManager();
         }
         return afiliadoResult;
+    }
+    
+    @Override
+    public List<AsegAfiliado> consultarPorNumeroDocumento(String numeroDocumento) throws Exception {
+        List<AsegAfiliado> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM AsegAfiliados p "
+                    + " WHERE p.numeroDocumento = '" + numeroDocumento + "' "
+                    + " ORDER BY p.id ASC";
+            List<AsegAfiliados> list = getEntityManager().createQuery(strQuery)
+                    .getResultList();
+            for (AsegAfiliados per : list) {
+                listResult.add(castEntidadNegocioLargo(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
     }
 
 }

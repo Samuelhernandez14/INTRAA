@@ -194,6 +194,9 @@ public class ValidacionDerechosBean extends Url {
             getValidacionDerechosServicio().Accion(this);
             if (!super.isError()) {
                 RequestContext.getCurrentInstance().execute("PF('dialogoCrearValidacionDerechos').hide()");
+            } else {
+                RequestContext.getCurrentInstance().update("frmCrearValidacionDerechos:panelCrearValidacionDerechos");
+                RequestContext.getCurrentInstance().execute("PF('dialogoCrearValidacionDerechos').show()");
             }
             procesoFinal();
         }else {
@@ -244,41 +247,6 @@ public class ValidacionDerechosBean extends Url {
                 break;
         }
         generarMensajes();
-    }
-    
-    public String getTipoArchivo(int tipo) {
-        String descripcion;
-        switch(tipo) {
-            case TIPO_ARCHIVO_AFILIADOS_NUEVOS:
-                descripcion = "Afiliados Nuevos (MS)";
-            break;
-            case TIPO_ARCHIVO_NOVEDADES:
-                descripcion = "Novedades de Afiliado (NS)";
-            break;
-            case TIPO_ARCHIVO_TRASLADOS:
-                descripcion = "Solicitud Traslado de Afiliados (S1)";
-            break;
-            case TIPO_ARCHIVO_PORTABILIDAD:
-                descripcion = "Portabilidad";
-            break;
-            case TIPO_ARCHIVO_DIGITACION_USUARIOS:
-                descripcion = "Digitado por Usuario";
-            break;
-            case TIPO_ARCHIVO_ENCUESTAS_AFILIADOS:
-                descripcion = "Encuestas Afiliados";
-            break;
-            case TIPO_ARCHIVO_NOVEDADES_ASEGURAMIENTO:
-                descripcion = "Actualización de Datos";
-            break;
-            case TIPO_ARCHIVO_AFILIADOS_RESPALDO:
-                descripcion = "Reporte Afiliados - Respaldo";
-            break;
-            default:
-                descripcion = "";
-            break;
-        }
-        
-        return descripcion;
     }
     
     public String getEstado(int tipo) {
@@ -377,6 +345,10 @@ public class ValidacionDerechosBean extends Url {
      */
     public void setRequeridoReporte(boolean requeridoReporte) {
         this.requeridoReporte = requeridoReporte;
+    }
+    
+    public void actualizarCampo(){
+        
     }
 
 }

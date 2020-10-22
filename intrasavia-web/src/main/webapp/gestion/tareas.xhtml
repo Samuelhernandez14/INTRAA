@@ -266,7 +266,7 @@
                                 </p:row>
                                 <p:row>                            
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Descripcion" />
+                                        <p:outputLabel value="Descripción" />
                                     </p:column>
                                     <p:column colspan="3">
                                         <p:outputLabel value="#{tareaBean.objeto.proyecto.descripcion}" />
@@ -320,7 +320,7 @@
 
                                 <p:row>                            
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Descripcion" />
+                                        <p:outputLabel value="Descripción" />
                                     </p:column>
                                     <p:column colspan="3">
                                         <p:outputLabel value="#{tareaBean.objeto.descripcion}" />
@@ -524,7 +524,7 @@
                                 </p:row>
                                 <p:row>                            
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Descripcion" />
+                                        <p:outputLabel value="Descripción" />
                                     </p:column>
                                     <p:column colspan="3">
                                         <p:outputLabel id="proyectoDescripcion" value="#{tareaBean.objeto.proyecto.descripcion}" />
@@ -626,7 +626,7 @@
                                 </p:row>
                                 <p:row>                            
                                     <p:column colspan="1" styleClass="ui-widget-header">
-                                        <p:outputLabel value="Descripcion" for="descripcion"/>
+                                        <p:outputLabel value="Descripción" for="descripcion"/>
                                     </p:column>
                                     <p:column colspan="4">
                                         <p:inputTextarea id="descripcion" label="Descripción" 
@@ -813,7 +813,7 @@
                                 </p:row>
                                 <p:row>                            
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Descripcion" for="descripcion"/>
+                                        <p:outputLabel value="Descripción" for="descripcion"/>
                                     </p:column>
                                     <p:column colspan="3">
                                         <p:inputTextarea id="descripcion" label="Descripción" value="#{tareaBean.objeto.descripcion}" cols="100" maxlength="2048"/>
@@ -1006,7 +1006,7 @@
                                 </p:row>
                                 <p:row>                            
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Descripcion" />
+                                        <p:outputLabel value="Descripción" />
                                     </p:column>
                                     <p:column colspan="3">
                                         <p:outputLabel id="proyectoDescripcion" value="#{tareaBean.objeto.proyecto.descripcion}" />
@@ -1059,7 +1059,7 @@
                                 </p:row>
                                 <p:row>                            
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Descripcion" for="descripcion"/>
+                                        <p:outputLabel value="Descripción" for="descripcion"/>
                                     </p:column>
                                     <p:column colspan="3">
                                         <p:inputTextarea id="descripcion" label="Descripción" value="#{tareaBean.objeto.descripcion}" cols="100" maxlength="2048"/>
@@ -1192,7 +1192,7 @@
                                 </p:row>
                                 <p:row>                            
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Descripcion" />
+                                        <p:outputLabel value="Descripción" />
                                     </p:column>
                                     <p:column colspan="3">
                                         <p:outputLabel value="#{tareaBean.objeto.proyecto.descripcion}" />
@@ -1246,7 +1246,7 @@
 
                                 <p:row>                            
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Descripcion" />
+                                        <p:outputLabel value="Descripción" />
                                     </p:column>
                                     <p:column colspan="3">
                                         <p:outputLabel value="#{tareaBean.objeto.descripcion}" />
@@ -1463,7 +1463,7 @@
 
                             <p:row>                            
                                 <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Descripcion" for="descripcion"/>
+                                    <p:outputLabel value="Descripción" for="descripcion"/>
                                 </p:column>
                                 <p:column colspan="3">
                                     <p:inputTextarea id="descripcion" label="Descripción" value="#{tareaBean.actividad.descripcion}" cols="100" maxlength="2048" required="true"/>
@@ -1498,7 +1498,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:selectCheckboxMenu class="multi-select" id="areas" value="#{tareaBean.areasSeleccionadas}"  label="Areas" multiple="true"
-                                                          onchange="remotePersonas();" filter="true" filterMatchMode="contain" panelStyle="width:350px;" >
+                                                          onchange="remotePersonas();" filter="true" filterMatchMode="contains" panelStyle="width:350px;" >
                                         <p:ajax event="toggleSelect" listener="#{tareaBean.cargarPersonas()}" update="personasFiltro" />
                                         <f:selectItems value="#{tareaBean.listaAreas}"
                                                        var="area" itemLabel="#{area.nombre}" itemValue="#{area.id}"/>
@@ -1513,7 +1513,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:selectCheckboxMenu class="multi-select" id="personasFiltro" value="#{tareaBean.personasSeleccionadas}"  label="Personas" multiple="true"
-                                                          filter="true" filterMatchMode="contain" panelStyle="width:350px" >
+                                                          filter="true" filterMatchMode="contains" panelStyle="width:350px" >
                                         <f:selectItems value="#{tareaBean.listaPersonas}"
                                                        var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona.id}"/>
                                     </p:selectCheckboxMenu>

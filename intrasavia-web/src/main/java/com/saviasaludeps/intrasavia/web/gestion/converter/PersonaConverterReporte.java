@@ -25,8 +25,8 @@ public class PersonaConverterReporte implements Converter {
         if (value != null && value.trim().length() > 0) {
             try {
                 Map<String, Object> viewMap = FacesContext.getCurrentInstance().getViewRoot().getViewMap();
-                GPReporteBean service = (GPReporteBean) viewMap.get("GPReporteBean");
-                for (Persona objRec : service.getListaPersonas()) {
+                GPReporteBean service = (GPReporteBean) viewMap.get("gpReporteBean");
+                for (Persona objRec : service.getListaPersonasFiltro()) {
                     if (Integer.parseInt(value) == objRec.getId()) {
                         obj = objRec;
                         break;

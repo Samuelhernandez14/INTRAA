@@ -133,10 +133,14 @@ public class Usuarios implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "usuariosId")
+    private List<PeUsuariosProgramas> peUsuariosProgramasList;
     @OneToMany(mappedBy = "usuariosId")
     private List<Personas> personasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "usuariosId")
     private List<HistDescargas> histDescargasList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "usuariosId")
+    private List<PeGestiones> peGestionesList;
     @JoinColumn(name = "empresas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Empresas empresasId;
@@ -152,6 +156,8 @@ public class Usuarios implements Serializable {
     @JoinColumn(name = "zonas_horarias_id", referencedColumnName = "id")
     @ManyToOne
     private ZonasHorarias zonasHorariasId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "usuariosId")
+    private List<PeProgramas> peProgramasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "usuariosId")
     private List<RolesUsuario> rolesUsuarioList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "usuariosId")
@@ -340,6 +346,15 @@ public class Usuarios implements Serializable {
     }
 
     @XmlTransient
+    public List<PeUsuariosProgramas> getPeUsuariosProgramasList() {
+        return peUsuariosProgramasList;
+    }
+
+    public void setPeUsuariosProgramasList(List<PeUsuariosProgramas> peUsuariosProgramasList) {
+        this.peUsuariosProgramasList = peUsuariosProgramasList;
+    }
+
+    @XmlTransient
     public List<Personas> getPersonasList() {
         return personasList;
     }
@@ -355,6 +370,15 @@ public class Usuarios implements Serializable {
 
     public void setHistDescargasList(List<HistDescargas> histDescargasList) {
         this.histDescargasList = histDescargasList;
+    }
+
+    @XmlTransient
+    public List<PeGestiones> getPeGestionesList() {
+        return peGestionesList;
+    }
+
+    public void setPeGestionesList(List<PeGestiones> peGestionesList) {
+        this.peGestionesList = peGestionesList;
     }
 
     public Empresas getEmpresasId() {
@@ -395,6 +419,15 @@ public class Usuarios implements Serializable {
 
     public void setZonasHorariasId(ZonasHorarias zonasHorariasId) {
         this.zonasHorariasId = zonasHorariasId;
+    }
+
+    @XmlTransient
+    public List<PeProgramas> getPeProgramasList() {
+        return peProgramasList;
+    }
+
+    public void setPeProgramasList(List<PeProgramas> peProgramasList) {
+        this.peProgramasList = peProgramasList;
     }
 
     @XmlTransient

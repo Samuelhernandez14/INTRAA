@@ -137,6 +137,7 @@
                                                       requiredMessage="Tipo Validación: Este campo es obligatorio." value="#{validacionDerechosBean.objeto.tipoValidacion}">
                                         <f:selectItem itemLabel="Contrato Afiliado" itemValue="0" />
                                         <f:selectItem itemLabel="Número Documento" itemValue="1" />
+                                        <p:ajax event="change" listener="#{validacionDerechosBean.actualizarCampo()}" update="tipoValidacion"/>
                                     </p:selectOneRadio>
                                 </p:column>
                             </p:row>

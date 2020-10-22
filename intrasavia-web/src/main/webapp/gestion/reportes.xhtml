@@ -42,9 +42,12 @@
                                                 autocomplete="off"
                                                 navigator="true" showButtonPanel="true"
                                                 pattern="yyyy-MM-dd" class="calendario"
-                                                maxlength="10" showOn="both"
+                                                maxlength="10" showOn="both" binding="#{fechaDesde}"
                                                 value="#{gpReporteBean.paramConsulta.parametroConsulta2}">
                                         <p:ajax event="dateSelect" listener="#{gpReporteBean.refrescar()}" update="barrasTarea" />
+                                        <f:validator validatorId="validarGpReporteFechaInicial" />
+                                        <f:attribute name="fechaHasta" value="#{fechaHasta}" />
+                                        <f:attribute name="tipoInforme" value="#{tipoInforme}" />
                                     </p:calendar>
                                 </div>
                                 <div class="col-sm-4">
@@ -53,9 +56,12 @@
                                                 locale="es" showButtonPanel="true"
                                                 navigator="true"
                                                 pattern="yyyy-MM-dd"
-                                                maxlength="10" showOn="both"
+                                                maxlength="10" showOn="both" binding="#{fechaHasta}"
                                                 value="#{gpReporteBean.paramConsulta.parametroConsulta3}">
                                         <p:ajax event="dateSelect" listener="#{gpReporteBean.refrescar()}" update="barrasTarea" />
+                                        <f:validator validatorId="validarGpReporteFechaFinal" />
+                                        <f:attribute name="fechaDesde" value="#{fechaDesde}" />
+                                        <f:attribute name="tipoInforme" value="#{tipoInforme}" />
                                     </p:calendar>
                                 </div>
                                 <div class="col-sm-4">
@@ -64,6 +70,7 @@
                                                      effect="fade" var="per" style="float:left;" filter="true" filterMatchMode="startsWith">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{gpReporteBean.listaPersonasFiltro}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona}" />
+                                        <p:ajax event="change" listener="#{gpReporteBean.refrescar()}" update="barrasTarea" />
                                         <p:column>
                                             <f:facet name="header">
                                                 <h:outputText value="Asignado"/>
@@ -113,11 +120,12 @@
                                 </div>
                                 <div class="col-sm-4">
                                     <p:outputLabel value="Tipo" style="display:block;"/>
-                                    <p:selectOneMenu  value="#{gpReporteBean.paramConsulta.parametroConsulta4}" >
-                                        <f:selectItem itemLabel="Diario" itemValue="0" />
-                                        <f:selectItem itemLabel="Semanal" itemValue="1"/>
-                                        <f:selectItem itemLabel="Mensual" itemValue="2"/>
-                                        <f:selectItem itemLabel="Anual" itemValue="3"/>
+                                    <p:selectOneMenu  value="#{gpReporteBean.tipo}" binding="#{tipoInforme}" >
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItem itemLabel="Diario" itemValue="0"  />
+                                        <f:selectItem itemLabel="Mensual" itemValue="2" />
+                                        <f:selectItem itemLabel="Anual" itemValue="3" />
+                                    <p:ajax update="fechaFin" listener="#{gpReporteBean.refrescar()}" />
                                     </p:selectOneMenu>
                                 </div>
                                 <div class="col-sm-4">
@@ -132,11 +140,13 @@
                     </f:facet>
                 </p:toolbar>
                 <div id="reportes" class="p-grid" style="padding:2px;">
-                    <div class="contenedor-grafica-tareas">
+                    <div class="contenedor-grafica-tareas scrollbar style-1">
                         <p:chart styleClass="grafica-tareas" id="barrasTarea" type="bar" model="#{gpReporteBean.modeloBarras}" style="#{gpReporteBean.estiloModeloBarras}" />
                     </div>
-                    <div style="width:25%;float:left;background: #e8e8e8; height:330px;">
-                        <div class="box" style="max-width:250px;"><p:chart type="metergauge" model="#{gpReporteBean.modeloAcelerador}" style="width:100%;height:250px" /></div>
+                    <div class ="contenedor-medidor-tareas">
+                        <div class="box" style="width:100%;">
+                            <p:chart type="metergauge" model="#{gpReporteBean.modeloAcelerador}" class="meter-gauge" style="width:100%;height:300px;" />
+                        </div>
                     </div>
                     <div style="width:75%;float:left;background: #e8e8e8; height:330px;">
                         <p:chart type="line" model="#{gpReporteBean.modeloLinear}" style="height:300px;width:100%;"/>
