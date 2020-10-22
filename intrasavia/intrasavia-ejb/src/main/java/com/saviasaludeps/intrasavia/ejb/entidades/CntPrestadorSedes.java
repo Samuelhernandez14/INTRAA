@@ -131,6 +131,8 @@ public class CntPrestadorSedes implements Serializable {
     private List<AsegAfiliados> asegAfiliadosList;
     @OneToMany(mappedBy = "portabilidadCntPrestadorSedesId")
     private List<AsegAfiliados> asegAfiliadosList1;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cntPrestadorSedesId")
+    private List<PeIpsProgramas> peIpsProgramasList;
 
     public CntPrestadorSedes() {
     }
@@ -340,6 +342,15 @@ public class CntPrestadorSedes implements Serializable {
 
     public void setAsegAfiliadosList1(List<AsegAfiliados> asegAfiliadosList1) {
         this.asegAfiliadosList1 = asegAfiliadosList1;
+    }
+
+    @XmlTransient
+    public List<PeIpsProgramas> getPeIpsProgramasList() {
+        return peIpsProgramasList;
+    }
+
+    public void setPeIpsProgramasList(List<PeIpsProgramas> peIpsProgramasList) {
+        this.peIpsProgramasList = peIpsProgramasList;
     }
 
     @Override
