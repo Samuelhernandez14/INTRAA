@@ -674,8 +674,8 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
             hql += "fechaInicioReal = :fechaInicioReal, ";
             } 
             if (proyecto.getFechaFinReal()==null && avance ==100) {
-                hql += "fechaFinReal = : fechaFinReal, ";
-            }
+                hql += "fechaFinReal = :fechaFinReal, ";
+            }   
             hql += "avance = :avance ";
             hql += "WHERE id = :id";
             Query query = getEntityManager().createQuery(hql);
