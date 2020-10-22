@@ -16,42 +16,42 @@
                 <p:toolbar>
                     <f:facet name="left" >
                         <p:panelGrid>
-                        <p:row>
-                            <span title="#{tareaBean.modulo.descripcion}" style="text-align: left;display: inherit;padding-left: 2px;margin-bottom: 3px;margin-top: 3px;">#{tareaBean.modulo.nombre}</span>
-                        </p:row>
-                        <p:row style="background:transparent!important;">
-                        <p:column colspan="1">
-                            <p:outputLabel value="Desde" for="fechaFin" />
-                        </p:column>
-                            <p:column colspan="1" style="padding-right:17px;">
-                                <p:calendar id="fechaInicio"
-                                            locale="es"
-                                            autocomplete="off"
-                                            navigator="true"
-                                            pattern="yyyy-MM-dd"
-                                            size="30"
-                                            maxlength="10"
-                                            style="width: 90px;padding-right:17px;"
-                                            value="#{tareaBean.paramConsulta.parametroConsulta5}">
-                                <p:ajax event="dateSelect" update="tablaRegistros"/>
-                                </p:calendar>
-                            </p:column>
-                            <p:column colspan="1">
-                                <p:outputLabel value="Hasta" for="fechaFin" />
-                            </p:column>
-                            <p:column colspan="1" style="padding-right:17px;">
-                                <p:calendar id="fechaFin" autocomplete="off"
-                                            locale="es"
-                                            navigator="true"
-                                            pattern="yyyy-MM-dd"
-                                            size="30"
-                                            maxlength="10"
-                                            style="width: 90px;"
-                                            value="#{tareaBean.paramConsulta.parametroConsulta6}">
-                                <p:ajax event="dateSelect" update="tablaRegistros"/>
-                                </p:calendar>
-                            </p:column>
-                        </p:row>
+                            <p:row>
+                                <span title="#{tareaBean.modulo.descripcion}" style="text-align: left;display: inherit;padding-left: 2px;margin-bottom: 3px;margin-top: 3px;">#{tareaBean.modulo.nombre}</span>
+                            </p:row>
+                            <p:row style="background:transparent!important;">
+                                <p:column colspan="1">
+                                    <p:outputLabel value="Desde" for="fechaFin" />
+                                </p:column>
+                                <p:column colspan="1" style="padding-right:17px;">
+                                    <p:calendar id="fechaInicio"
+                                                locale="es"
+                                                autocomplete="off"
+                                                navigator="true"
+                                                pattern="yyyy-MM-dd"
+                                                size="30"
+                                                maxlength="10"
+                                                style="width: 90px;padding-right:17px;"
+                                                value="#{tareaBean.paramConsulta.parametroConsulta5}">
+                                        <p:ajax event="dateSelect" update="tablaRegistros"/>
+                                    </p:calendar>
+                                </p:column>
+                                <p:column colspan="1">
+                                    <p:outputLabel value="Hasta" for="fechaFin" />
+                                </p:column>
+                                <p:column colspan="1" style="padding-right:17px;">
+                                    <p:calendar id="fechaFin" autocomplete="off"
+                                                locale="es"
+                                                navigator="true"
+                                                pattern="yyyy-MM-dd"
+                                                size="30"
+                                                maxlength="10"
+                                                style="width: 90px;"
+                                                value="#{tareaBean.paramConsulta.parametroConsulta6}">
+                                        <p:ajax event="dateSelect" update="tablaRegistros"/>
+                                    </p:calendar>
+                                </p:column>
+                            </p:row>
                         </p:panelGrid>
                     </f:facet>
                     <f:facet name="right">
@@ -561,7 +561,7 @@
                                             <f:selectItems value="#{tareaBean.listaAgrupadores}" var="agrupador" itemValue="#{agrupador}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
                                         </p:selectOneMenu>
                                     </p:column>      
-                                     <p:column styleClass="ui-widget-header">
+                                    <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Creado por"/>
                                     </p:column>
                                     <p:column>
@@ -614,14 +614,11 @@
                                         <p:outputLabel value="Asignado(s)" />
                                     </p:column>
                                     <p:column colspan="3" id="colAsignado">
-                                        <p:commandButton style="margin-right:4px;"  title="Registrar asignado" 
-                                                         actionListener="#{tareaBean.editarAsignado()}" value="Seleccionar" icon="ui-icon-clock" immediate="true"/>
-                                        <p:outputLabel value="#{tareaBean.personasSeleccionadasLength} personas asignadas"
-                                                       rendered="#{tareaBean.personasSeleccionadasLength gt 1}" />
-                                        <p:outputLabel value="#{tareaBean.personasSeleccionadasLength} persona asignada"
-                                                       rendered="#{tareaBean.personasSeleccionadasLength eq 1}" />
-                                        <p:outputLabel value="Indique la persona responsable de la tarea"
-                                                       rendered="#{tareaBean.personasSeleccionadasLength eq 0}" />
+                                        <p:commandButton id="confirmarAsignado" style="margin-right:4px;"  title="Registrar asignado" 
+                                                         actionListener="#{tareaBean.editarAsignado()}" value="Seleccionar" icon="ui-icon-clock" immediate="true">
+                                            <p:confirm header="Confirmación" message="Usted ya ha seleccionado el responsable para esta tarea si continua deberá elegir nuevamente, ¿Está seguro que desea continuar?  " icon="ui-icon-alert" disabled="#{tareaBean.confirmarPersona}" />
+                                        </p:commandButton>
+                                            <p:outputLabel value="#{tareaBean.personasSeleccionadasLength} persona(s) seleccionada(s)" id="textoAsignado"/>
                                     </p:column>
                                 </p:row>
                                 <p:row>                            
@@ -1498,7 +1495,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:selectCheckboxMenu class="multi-select" id="areas" value="#{tareaBean.areasSeleccionadas}"  label="Areas" multiple="true"
-                                                          onchange="remotePersonas();" filter="true" filterMatchMode="contains" panelStyle="width:350px;" >
+                                                          onchange="remotePersonas();" filter="true" filterMatchMode="contains" panelStyle="width:350px;">
                                         <p:ajax event="toggleSelect" listener="#{tareaBean.cargarPersonas()}" update="personasFiltro" />
                                         <f:selectItems value="#{tareaBean.listaAreas}"
                                                        var="area" itemLabel="#{area.nombre}" itemValue="#{area.id}"/>
@@ -1528,9 +1525,8 @@
                             <p:row>
                                 <p:column style="text-align: center">
                                     <h:panelGroup style="display:block; text-align:center;">
-                                        <p:commandButton action="#{tareaBean.modificarAsignado()}" value="Confirmar"/>
-                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoAsignar').hide()" 
-                                                         immediate="true" style="margin-left: 5px;"/>
+                                        <p:commandButton action="#{tareaBean.modificarAsignado()}" value="Confirmar">
+                                        </p:commandButton>
                                     </h:panelGroup>
                                 </p:column>
                             </p:row>

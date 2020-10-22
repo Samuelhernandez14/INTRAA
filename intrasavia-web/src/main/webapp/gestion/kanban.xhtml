@@ -467,14 +467,12 @@
                                         <p:outputLabel value="Asignado(s)" />
                                     </p:column>
                                     <p:column colspan="3" id="colAsignado">
-                                        <p:commandButton style="margin-right:4px;"  title="Registrar asignado" 
-                                                         actionListener="#{kanbanBean.editarAsignado()}" value="Seleccionar" icon="ui-icon-clock" immediate="true"/>
-                                        <p:outputLabel value="#{kanbanBean.personasSeleccionadasLength} personas asignadas"
-                                                       rendered="#{kanbanBean.personasSeleccionadasLength gt 1}" />
-                                        <p:outputLabel value="#{kanbanBean.personasSeleccionadasLength} persona asignada"
-                                                       rendered="#{kanbanBean.personasSeleccionadasLength eq 1}" />
-                                        <p:outputLabel value="Indique la persona responsable de la tarea"
-                                                       rendered="#{kanbanBean.personasSeleccionadasLength eq 0}" />
+                                        <p:commandButton id="confirmarAsignado" style="margin-right:4px;"  title="Registrar asignado" 
+                                                         actionListener="#{kanbanBean.editarAsignado()}" value="Seleccionar" icon="ui-icon-clock" immediate="true">
+                                            <p:confirm header="Confirmación" message="Usted ya ha seleccionado el responsable para esta tarea si continua deberá elegir nuevamente, ¿Está seguro que desea continuar?  " 
+                                                       icon="ui-icon-alert" disabled="#{kanbanBean.confirmarPersona}" />
+                                        </p:commandButton>
+                                        <p:outputLabel value="#{kanbanBean.personasSeleccionadasLength} persona(s) seleccionada(s)" id="textoAsignado"/>
                                     </p:column>
                                 </p:row>
                                 <p:row>                            
@@ -894,13 +892,17 @@
                         <script>
                             function handleLocalesDialogComplete(xhr, status, args)
                             {
-                                if (args) {
-                                    var isValid = args.isValid;
-                                    if (isValid) {
-                                        remoteActualizarKanban();
-                                    }
+                                console.log(xhr);
+                                console.log(status);
+                                console.log(args);
+                                if (!args) {
+                                    alert("no me refrescare");
+                                } else {
+                                    remoteActualizarKanban();                        
+           
                                 }
                             }
+
                         </script>
                     </h:form>
                 </p:scrollPanel>

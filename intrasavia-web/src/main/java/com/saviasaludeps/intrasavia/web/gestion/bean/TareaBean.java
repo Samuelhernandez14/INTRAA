@@ -70,6 +70,7 @@ public class TareaBean extends Url {
     private Integer[] personasSeleccionadas;
     private Boolean tareaSwitch;
     private String motivoReasignacion;
+    private Boolean confirmarPersona;
 
     public TareaBean() {
         this.objeto = new Tarea();
@@ -160,6 +161,7 @@ public class TareaBean extends Url {
 
     public void crear() {
         super.setAccion(ACCION_CREAR);
+        confirmarPersona = false;
         getTareaServicio().Accion(this);
         this.setTareaSwitch(true);
         getObjeto().setRecurrencia(Tarea.RECURRENCIA_NO_RECURRENTE);
@@ -321,6 +323,7 @@ public class TareaBean extends Url {
                     this.listaPersonas = null;
                 }
             }
+            personasSeleccionadas = null;
         } catch (Exception ex) {
             addError("Error cargando los asignados: " + ex.toString());
         }
@@ -349,10 +352,13 @@ public class TareaBean extends Url {
     }
 
     public void modificarAsignado() {
-        RequestContext.getCurrentInstance().update("frmCrear:colAsignado");
+        RequestContext.getCurrentInstance().reset("frmCrear:textoAsignado");
+        RequestContext.getCurrentInstance().update("frmCrear:textoAsignado");
+        RequestContext.getCurrentInstance().reset("frmCrear:confirmarAsignado");
+        RequestContext.getCurrentInstance().update("frmCrear:confirmarAsignado");
         RequestContext.getCurrentInstance().execute("PF('dialogoAsignar').hide()");
     }
-
+    
     public void editarAsignadoLista(int id) {
         getObjeto().setId(id);
         super.setAccion(ACCION_ADICIONAL_3);
@@ -803,5 +809,14 @@ public class TareaBean extends Url {
     public void setListaPersonaActividades(List<Persona> listaPersonaActividades) {
         this.listaPersonaActividades = listaPersonaActividades;
     }
-    
+
+    public Boolean getConfirmarPersona() {
+        if (personasSeleccionadas != null) {
+            if (personasSeleccionadas.length > 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+
 }

@@ -1,4 +1,3 @@
-
 package com.saviasaludeps.intrasavia.web.gestion.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
@@ -92,7 +91,7 @@ public class KanbanBean extends Url {
     public KanbanBean() {
         this.objeto = new Tarea();
         Modulo mod = super.validarModulo(Modulo.ID_KANBAN);
-        if (mod == null || getConexion().getUsuario().getPersona()==null || getConexion().getUsuario().getPersona() == null || (getConexion().getUsuario().getPersona().getModProyectos() == false)) {
+        if (mod == null || getConexion().getUsuario().getPersona() == null || getConexion().getUsuario().getPersona() == null || (getConexion().getUsuario().getPersona().getModProyectos() == false)) {
             super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(mod);
@@ -107,7 +106,7 @@ public class KanbanBean extends Url {
 
     @PostConstruct
     public void postConstruct() {
-        collapseAll=false;
+        collapseAll = false;
         getKanbanServicio().cargaInicial(this);
         Calendar cal = Calendar.getInstance();
         cal.setTime(new Date());
@@ -115,7 +114,7 @@ public class KanbanBean extends Url {
         cal.set(Calendar.MINUTE, 0);
         cal.set(Calendar.SECOND, 0);
         cal.set(Calendar.MILLISECOND, 0);
-        this.fechaActual= cal.getTime();
+        this.fechaActual = cal.getTime();
         listar();
     }
 
@@ -142,7 +141,7 @@ public class KanbanBean extends Url {
             }
         }
     }
-    
+
     private void procesoFinalMover() {
         if (!super.isError()) {
             crearLog(getObjeto().toString());
@@ -208,9 +207,10 @@ public class KanbanBean extends Url {
             model.addColumn(column);
         }
         dashboard.setModel(model);
-        if (!isAccionAdicional2())
+        if (!isAccionAdicional2()) {
             dashboard.setDisabled(false);
-        
+        }
+
         if (this.getRegistros() != null) {
             for (Tarea tarea : this.getRegistros()) {
                 if (tarea.getRecurrencia() != Tarea.RECURRENCIA_NO_RECURRENTE) {
@@ -219,18 +219,18 @@ public class KanbanBean extends Url {
                 Panel panel = (Panel) application.createComponent(fc, "org.primefaces.component.Panel", "org.primefaces.component.PanelRenderer");
                 GraphicImage iconoAlerta = (GraphicImage) application.createComponent(fc, "org.primefaces.component.GraphicImage", "org.primefaces.component.GraphicImageRenderer");
                 //Iconos vencimiento kanban
-                if (tarea.getFechaFin()!=null && (tarea.getEstado()==Tarea.ESTADO_EN_PROCESO || tarea.getEstado()==Tarea.ESTADO_PENDIENTE)){
+                if (tarea.getFechaFin() != null && (tarea.getEstado() == Tarea.ESTADO_EN_PROCESO || tarea.getEstado() == Tarea.ESTADO_PENDIENTE)) {
                     if (tarea.getFechaFin().before(this.fechaActual)) {
                         iconoAlerta.setValue("/resources/images/gp-vencida.png");
-                    } 
+                    }
                     if (tarea.getFechaFin().after(this.fechaActual)) {
                         iconoAlerta.setValue("/resources/images/gp-ok.png");
-                    } 
-                    if (tarea.getFechaFin().compareTo(this.fechaActual)==0) {
+                    }
+                    if (tarea.getFechaFin().compareTo(this.fechaActual) == 0) {
                         iconoAlerta.setValue("/resources/images/gp-today.png");
-                    } 
+                    }
                 } else {
-                     iconoAlerta.setValue("/resources/images/gp-nothing.png");
+                    iconoAlerta.setValue("/resources/images/gp-nothing.png");
                 }
                 iconoAlerta.setStyleClass("kanban_icono_estado");
                 panel.setId("id" + tarea.getId().toString());
@@ -359,7 +359,7 @@ public class KanbanBean extends Url {
                 panel.getChildren().add(iconoAvance);
                 panel.getChildren().add(fechaVencimiento);
                 panel.getChildren().add(btnVer);
-                if (tarea.getEstado()!=Tarea.ESTADO_FINALIZADO) {
+                if (tarea.getEstado() != Tarea.ESTADO_FINALIZADO) {
                     panel.getChildren().add(btnEditar);
                 }
             }
@@ -439,45 +439,45 @@ public class KanbanBean extends Url {
         refrescar();
         procesoFinal();
     }
+
     /*----------------------
     --------FILTROS--------
     ------------------------*/
     public void cargarAgrupacionesFiltro() {
         try {
-            if (proyectoFiltro!=null) {
+            if (proyectoFiltro != null) {
                 Proyecto proyecto = new Proyecto(proyectoFiltro.getId());
                 listaAgrupadoresFiltro = getKanbanServicio().consultarAgrupadoresPorProyecto((proyecto == null) ? null : proyecto.getId());
             } else {
                 listaAgrupadoresFiltro = new ArrayList<Agrupador>();
             }
             refrescar();
-        } catch (Exception ex)
-        {
+        } catch (Exception ex) {
             addError("Error cargando las carpetas: " + ex.toString());
         }
     }
+
     public void cargarPersonas() {
         try {
-            if (areasSeleccionadas.length>0) {
+            if (areasSeleccionadas.length > 0) {
                 getKanbanServicio().consultarAsignadosPorArea(this);
-            } 
-        } catch (Exception ex)
-        {
+            }
+            personasSeleccionadas = null;
+        } catch (Exception ex) {
             addError("Error cargando los asignados: " + ex.toString());
         }
     }
-    
+
     public void cargarPersonasFiltro(int id) {
         try {
-            Integer[] areaId={id};
-            areasSeleccionadas=areaId;
+            Integer[] areaId = {id};
+            areasSeleccionadas = areaId;
             getKanbanServicio().consultarAsignadosPorArea(this);
-        } catch (Exception ex)
-        {
+        } catch (Exception ex) {
             addError("Error cargando los asignados: " + ex.toString());
         }
     }
-    
+
     public void cargarAgrupaciones() {
         listaAgrupadores = getKanbanServicio().consultarAgrupadoresPorProyecto((objeto.getProyecto() == null) ? null : objeto.getProyecto().getId());
         hashAgrupadores = new HashMap();
@@ -503,36 +503,40 @@ public class KanbanBean extends Url {
             hashAgrupadores.put(agru.getId(), agru);
         }
     }
+
     /*----------------------
     --------ASIGNACIONES---
-    ------------------------*/  
+    ------------------------*/
     public void editarAsignado() {
         listaPersonas = new ArrayList<Persona>();
-        areasSeleccionadas= null;
-        personasSeleccionadas=null;
+        areasSeleccionadas = null;
+        personasSeleccionadas = null;
         RequestContext.getCurrentInstance().reset("frmAsignar");
         RequestContext.getCurrentInstance().update("frmAsignar");
         RequestContext.getCurrentInstance().execute("PF('dialogoAsignar').show()");
     }
-    
+
     public void modificarAsignado() {
-        RequestContext.getCurrentInstance().update("frmCrear:colAsignado");
+        RequestContext.getCurrentInstance().reset("frmCrear:textoAsignado");
+        RequestContext.getCurrentInstance().update("frmCrear:textoAsignado");
+        RequestContext.getCurrentInstance().reset("frmCrear:confirmarAsignado");
+        RequestContext.getCurrentInstance().update("frmCrear:confirmarAsignado");
         RequestContext.getCurrentInstance().execute("PF('dialogoAsignar').hide()");
     }
-    
+
     public void editarAsignadoLista(int id) {
         getObjeto().setId(id);
         super.setAccion(ACCION_ADICIONAL_3);
         super.setDoAccion(ACCION_EDITAR);
         getKanbanServicio().Accion(this);
         listaPersonas = new ArrayList<Persona>();
-        areasSeleccionadas= null;
-        personasSeleccionadas=null;
+        areasSeleccionadas = null;
+        personasSeleccionadas = null;
         RequestContext.getCurrentInstance().reset("frmReasignar");
         RequestContext.getCurrentInstance().update("frmReasignar");
         RequestContext.getCurrentInstance().execute("PF('dialogoReasignar').show()");
     }
-    
+
     public void modificarAsignadoLista() {
         super.setAccion(ACCION_ADICIONAL_3);
         super.setDoAccion(ACCION_MODIFICAR);
@@ -542,6 +546,7 @@ public class KanbanBean extends Url {
         }
         procesoFinal();
     }
+
     /*----------------------
     --------ADJUNTOS--------
     ------------------------*/
@@ -630,6 +635,7 @@ public class KanbanBean extends Url {
         }
         procesoFinal();
     }
+
     /*----------------------
     ------ACTIVIDADES-------
     ------------------------*/
@@ -678,14 +684,14 @@ public class KanbanBean extends Url {
         }
         RequestContext.getCurrentInstance().update("frmGestionar:tablaActividades");
     }
-    
+
     /*----------------------
     ------GETTERS SETTERS---
     ------------------------*/
     public void listarPorProyecto() {
 
     }
-    
+
     public DashboardModel getModel() {
         return model;
     }
@@ -817,23 +823,24 @@ public class KanbanBean extends Url {
     }
 
     public void refrescarKanban() {
-        if (!super.isError()){
+        if (!super.isError()) {
             RequestContext.getCurrentInstance().update("frmKanban:kanban:kanbanTareas");
         }
+        generarMensajes();
     }
-    
-    public String crearEnlaces(String content){
+
+    public String crearEnlaces(String content) {
         String[] linksPosibles = content.split(" ");
-        for (int i = 0; i < linksPosibles.length; i++){
+        for (int i = 0; i < linksPosibles.length; i++) {
             if (linksPosibles[i].startsWith("www")) {
-                 linksPosibles[i] = "https://" + linksPosibles[i];
+                linksPosibles[i] = "https://" + linksPosibles[i];
             }
-            if (linksPosibles[i].startsWith("https://")||linksPosibles[i].startsWith("http://")) {
-                linksPosibles[i] = "<a href='"+linksPosibles[i]+"' target='_blank'>"+linksPosibles[i]+"</a>";
+            if (linksPosibles[i].startsWith("https://") || linksPosibles[i].startsWith("http://")) {
+                linksPosibles[i] = "<a href='" + linksPosibles[i] + "' target='_blank'>" + linksPosibles[i] + "</a>";
             }
         }
         StringBuilder sbStr = new StringBuilder();
-        for (int i = 0; i <= (linksPosibles.length-1); i++) {
+        for (int i = 0; i <= (linksPosibles.length - 1); i++) {
             if (i > 0) {
                 sbStr.append(" ");
             }
@@ -865,7 +872,7 @@ public class KanbanBean extends Url {
     public void setProyectoFiltro(Proyecto proyectoFiltro) {
         this.proyectoFiltro = proyectoFiltro;
     }
-    
+
     public Integer getEstadoAnterior() {
         return estadoAnterior;
     }
@@ -905,7 +912,7 @@ public class KanbanBean extends Url {
     public void setTareaSwitch(Boolean tareaSwitch) {
         this.tareaSwitch = tareaSwitch;
     }
-    
+
     public void handleClose(CloseEvent event) {
 
     }
@@ -917,12 +924,12 @@ public class KanbanBean extends Url {
     public void setKanbanServicio(KanbanServicioIface vendedorServicio) {
         this.vendedorServicio = vendedorServicio;
     }
-    
-    public int getPersonasSeleccionadasLength() { 
-        if (this.personasSeleccionadas==null){
+
+    public int getPersonasSeleccionadasLength() {
+        if (this.personasSeleccionadas == null) {
             return 0;
         } else {
-            return this.personasSeleccionadas.length; 
+            return this.personasSeleccionadas.length;
         }
     }
 
@@ -965,16 +972,16 @@ public class KanbanBean extends Url {
     public void setListaAgrupadoresFiltro(List<Agrupador> listaAgrupadoresFiltro) {
         this.listaAgrupadoresFiltro = listaAgrupadoresFiltro;
     }
-    
+
     public boolean getRecurrencia() {
-        if (getObjeto().getRecurrencia()> Tarea.RECURRENCIA_UNICO || getObjeto().getRecurrencia() == Tarea.RECURRENCIA_NO_RECURRENTE) {
+        if (getObjeto().getRecurrencia() > Tarea.RECURRENCIA_UNICO || getObjeto().getRecurrencia() == Tarea.RECURRENCIA_NO_RECURRENTE) {
             return true;
-        } 
+        }
         return false;
     }
-    
+
     public void minimizar() {
-        this.collapseAll=!collapseAll;
+        this.collapseAll = !collapseAll;
         refrescar();
     }
 
@@ -993,5 +1000,14 @@ public class KanbanBean extends Url {
     public void setListaPersonaActividades(List<Persona> listaPersonaActividades) {
         this.listaPersonaActividades = listaPersonaActividades;
     }
-    
+
+    public Boolean getConfirmarPersona() {
+        if (personasSeleccionadas != null) {
+            if (personasSeleccionadas.length > 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+
 }
