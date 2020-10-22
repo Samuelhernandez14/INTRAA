@@ -91,6 +91,7 @@ public class GPReporteBean extends Url {
         calQuincena.add(Calendar.WEEK_OF_MONTH, -1);
         getParamConsulta().setParametroConsulta2(DateUtil.removerTiempo(calQuincena.getTime()));
         getParamConsulta().setParametroConsulta3(DateUtil.setFinalDia(new Date()));
+        this.tipo= GpReporteTarea.TIPO_DIARIO;
         listar();
     }
 
