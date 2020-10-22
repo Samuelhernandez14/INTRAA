@@ -25,9 +25,6 @@ public class ValidarGpReporteFechaFinal implements Validator {
         }
         UIInput objetoFechaDesde = (UIInput) component.getAttributes().get("fechaDesde");
         UISelectOne objetoTipo = (UISelectOne) component.getAttributes().get("tipoInforme");
-        List lista = objetoTipo.getChildren();
-        Object obj = objetoTipo.getValue();
-
         if (objetoFechaDesde == null) {
             throw new ValidatorException(new FacesMessage(FacesMessage.SEVERITY_ERROR, "ERROR: ", "Por favor ingresa la fecha inicial"));
         } else if (objetoFechaDesde.getValue() == null) {
@@ -50,13 +47,13 @@ public class ValidarGpReporteFechaFinal implements Validator {
         long difMilesimas = Math.abs(fechaDesde.getTime() - fechaHasta.getTime());
         Integer tipo = (Integer) objetoTipo.getValue();
         if (tipo != null) {
-            if (TimeUnit.DAYS.convert(difMilesimas, TimeUnit.MILLISECONDS) > 30 && tipo == GpReporteTarea.TIPO_DIARIO) {
+            if (TimeUnit.DAYS.convert(difMilesimas, TimeUnit.MILLISECONDS) > GpReporteTarea.MES && tipo == GpReporteTarea.TIPO_DIARIO) {
                 throw new ValidatorException(new FacesMessage(FacesMessage.SEVERITY_ERROR, "ERROR: ", "Solo se permiten consultas de un rango máximo de 30 días cuando el tipo es diario"));
             }
-            if (TimeUnit.DAYS.convert(difMilesimas, TimeUnit.MILLISECONDS) < 60 && tipo == GpReporteTarea.TIPO_MENSUAL) {
+            if (TimeUnit.DAYS.convert(difMilesimas, TimeUnit.MILLISECONDS) < GpReporteTarea.MES && tipo == GpReporteTarea.TIPO_MENSUAL) {
                 throw new ValidatorException(new FacesMessage(FacesMessage.SEVERITY_ERROR, "ERROR: ", "Solo se permiten consultas de un rango minimo de 60 días cuando el tipo es mensual"));
             }
-            if (TimeUnit.DAYS.convert(difMilesimas, TimeUnit.MILLISECONDS) < 365 && tipo == GpReporteTarea.TIPO_ANUAL) {
+            if (TimeUnit.DAYS.convert(difMilesimas, TimeUnit.MILLISECONDS) < GpReporteTarea.ANIO && tipo == GpReporteTarea.TIPO_ANUAL) {
                 throw new ValidatorException(new FacesMessage(FacesMessage.SEVERITY_ERROR, "ERROR: ", "Solo se permiten consultas de un rango minimo de 365 días cuando el tipo es anual"));
             }
         } else {
