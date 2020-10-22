@@ -261,4 +261,22 @@ public class ValidacionDerechosServicio extends GenericoServicio implements Vali
         //objetos
         return per;
     }
+
+    @Override
+    public int consultarValidacionDerechosPorEstado(int estado) throws java.lang.Exception {
+        int cant = 0;
+        try {
+            String strQuery = "SELECT COUNT(p) FROM AsegValidacionDerechos p "
+                    + "WHERE p.estado = " + estado;
+            cant = (int) (long) getEntityManager().createQuery(strQuery)
+                    .getSingleResult();
+        } catch (NoResultException e) {
+            cant = 0;
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return cant;
+    }
 }

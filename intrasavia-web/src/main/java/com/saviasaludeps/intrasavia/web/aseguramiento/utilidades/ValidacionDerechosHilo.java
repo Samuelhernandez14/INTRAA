@@ -168,7 +168,7 @@ public class ValidacionDerechosHilo extends Thread {
                     // 4 actualizamos los valores en el registro de validacion derechos
                     if (registros != 0) {
                         validacionDerecho.setEstado(ValidacionDerechosBean.ESTADO_PROCESADO);
-                        validacionDerecho.setRegistrosCargados(registros);
+                        validacionDerecho.setRegistrosEncontrados(registros);
                         validacionDerecho.setFechaHoraFin(new Date());
                         //copiar auditoria similar al mismo objeto de edicion
                         validacionDerecho.setUsuarioModifica(validacionDerecho.getUsuarioCrea());
@@ -177,7 +177,7 @@ public class ValidacionDerechosHilo extends Thread {
                     } else {
                         // Error - Se rechaza el registro
                         validacionDerecho.setEstado(ValidacionDerechosBean.ESTADO_RECHAZADO);
-                        validacionDerecho.setRegistrosCargados(registros);
+                        validacionDerecho.setRegistrosEncontrados(registros);
                         validacionDerecho.setFechaHoraFin(new Date());
                         //copiar auditoria similar al mismo objeto de edicion
                         validacionDerecho.setUsuarioModifica(validacionDerecho.getUsuarioCrea());
