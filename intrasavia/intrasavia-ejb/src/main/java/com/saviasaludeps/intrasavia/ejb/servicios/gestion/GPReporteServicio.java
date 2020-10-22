@@ -38,7 +38,7 @@ public class GPReporteServicio extends GenericoServicio implements GPReporteLoca
                     + "AND t.fecha_fin >= CURDATE() "
                     + "AND p.empresas_id = :empresa_id ";
             //PARAMCONSULTA1 ESTADOS DE TAREA
-            if (paramConsulta.getParametroConsulta1() != null) {
+            if (paramConsulta.getParametroConsulta4() != null) {
                 Integer[] estados = (Integer[]) paramConsulta.getParametroConsulta4();
                 boolean primero = true;
                 for (int i = 0; i <= (estados.length - 1); i++) {

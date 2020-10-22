@@ -21,9 +21,9 @@ public class GpReporteTarea implements Serializable{
     private int cantidad;
     
     public static final int TIPO_DIARIO = 0;
-    public static final int TIPO_SEMANAL = 0;
-    public static final int TIPO_MENSUAL = 0;
-    public static final int TIPO_ANUAL = 0;
+    public static final int TIPO_SEMANAL = 1;
+    public static final int TIPO_MENSUAL = 2;
+    public static final int TIPO_ANUAL = 3;
     
     public GpReporteTarea () {
         

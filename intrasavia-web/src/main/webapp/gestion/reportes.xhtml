@@ -45,7 +45,7 @@
                                                 maxlength="10" showOn="both" binding="#{fechaDesde}"
                                                 value="#{gpReporteBean.paramConsulta.parametroConsulta2}">
                                         <p:ajax event="dateSelect" listener="#{gpReporteBean.refrescar()}" update="barrasTarea" />
-                                        <f:validator validatorId="validarGpReporte" />
+                                        <f:validator validatorId="validarGpReporteFechaInicial" />
                                         <f:attribute name="fechaHasta" value="#{fechaHasta}" />
                                         <f:attribute name="tipo" value="#{tipo}" />
                                     </p:calendar>
@@ -59,9 +59,9 @@
                                                 maxlength="10" showOn="both" binding="#{fechaHasta}"
                                                 value="#{gpReporteBean.paramConsulta.parametroConsulta3}">
                                         <p:ajax event="dateSelect" listener="#{gpReporteBean.refrescar()}" update="barrasTarea" />
-                                        <f:validator validatorId="validarGpReporte" />
+                                        <f:validator validatorId="validarGpReporteFechaFinal" />
                                         <f:attribute name="fechaDesde" value="#{fechaDesde}" />
-                                        <f:attribute name="tipo" value="#{tipo}" />
+                                        <f:attribute name="tipoInforme" value="#{tipoInforme}" />
                                     </p:calendar>
                                 </div>
                                 <div class="col-sm-4">
@@ -120,11 +120,12 @@
                                 </div>
                                 <div class="col-sm-4">
                                     <p:outputLabel value="Tipo" style="display:block;"/>
-                                    <p:selectOneMenu  value="#{gpReporteBean.paramConsulta.parametroConsulta4}" binding="#{tipo}" >
-                                        <f:selectItem itemLabel="Diario" itemValue="0" />
-                                        <f:selectItem itemLabel="Semanal" itemValue="1"/>
-                                        <f:selectItem itemLabel="Mensual" itemValue="2"/>
-                                        <f:selectItem itemLabel="Anual" itemValue="3"/>
+                                    <p:selectOneMenu  value="#{gpReporteBean.tipo}" binding="#{tipoInforme}" >
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItem itemLabel="Diario" itemValue="0"  />
+                                        <f:selectItem itemLabel="Mensual" itemValue="2" />
+                                        <f:selectItem itemLabel="Anual" itemValue="3" />
+                                    <p:ajax update="fechaFin" listener="#{gpReporteBean.refrescar()}" />
                                     </p:selectOneMenu>
                                 </div>
                                 <div class="col-sm-4">
