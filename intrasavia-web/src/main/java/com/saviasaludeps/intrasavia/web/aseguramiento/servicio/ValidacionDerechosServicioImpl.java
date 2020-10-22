@@ -110,6 +110,8 @@ public class ValidacionDerechosServicioImpl extends AccionesBO implements Valida
             String ruta;
             ruta = propiedades.get(PropApl.RUTA_ASEGURAMIENTO_VALIDACION_DERECHOS);
             bean.addError(cargarRegistrosValidacion(bean));
+            //validamos si existe algun registro en proceso
+            bean.addError(validarValidacionDerechosEnProceso(bean));
             if (!bean.isError()) {
                 // actualizamos valores del objeto a guardar
                 // el id de radicado es autoincremental, por eso no se asigna valor. El tipo se seleccionó en la lista de la pantalla
@@ -298,5 +300,21 @@ public class ValidacionDerechosServicioImpl extends AccionesBO implements Valida
             Logger.getLogger(ValidacionDerechosServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
             bean.addError(ex.getMessage());
         }
+    }
+
+    private String validarValidacionDerechosEnProceso(ValidacionDerechosBean bean) {
+        int cantidad = 0;
+        String mensaje = "";
+        try {
+            cantidad = getValidacionDerechosRemoto().consultarValidacionDerechosPorEstado(ValidacionDerechosBean.ESTADO_EN_PROCESO);
+            if (cantidad > 0) {
+                mensaje = "No se puede crear una Validación de Derechos si existe una en proceso.";
+            }
+        } catch (Exception ex) {
+            Logger.getLogger(ReportesServicioImpl.class.getName()).log(Level.SEVERE, "[validarValidacionDerechosEnProceso] Error en ejecución de consulta.", ex);
+        }
+        
+        return mensaje ;
+        
     }
 }

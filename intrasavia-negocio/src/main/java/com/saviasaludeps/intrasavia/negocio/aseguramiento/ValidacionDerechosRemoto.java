@@ -64,5 +64,13 @@ public interface ValidacionDerechosRemoto {
      * @throws Exception 
      */
     List<AsegValidacionDerecho> consultarTodos() throws Exception;
+    
+    /**
+     * Realizar conteo de registros por Estado
+     * @param estado
+     * @return
+     * @throws Exception 
+     */
+    int consultarValidacionDerechosPorEstado(int estado) throws Exception;
         
 }

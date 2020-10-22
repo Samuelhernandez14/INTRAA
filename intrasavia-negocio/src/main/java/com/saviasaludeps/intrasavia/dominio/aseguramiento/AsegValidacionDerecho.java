@@ -31,8 +31,8 @@ public class AsegValidacionDerecho extends Auditoria {
     private transient InputStream adjuntoStream;
     private List<String> afiliadosValidacion;
     
-    public static final int TIPO_VALIDACION_CONTRATO = 1;
-    public static final int TIPO_VALIDACION_DOCUMENTO = 2;
+    public static final int TIPO_VALIDACION_CONTRATO = 0;
+    public static final int TIPO_VALIDACION_DOCUMENTO = 1;
 
     public AsegValidacionDerecho() {
     }
