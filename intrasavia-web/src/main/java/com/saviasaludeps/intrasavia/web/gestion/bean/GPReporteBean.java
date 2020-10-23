@@ -91,7 +91,7 @@ public class GPReporteBean extends Url {
         calQuincena.add(Calendar.WEEK_OF_MONTH, -1);
         getParamConsulta().setParametroConsulta2(DateUtil.removerTiempo(calQuincena.getTime()));
         getParamConsulta().setParametroConsulta3(DateUtil.setFinalDia(new Date()));
-        this.tipo= GpReporteTarea.TIPO_DIARIO;
+        this.tipo = GpReporteTarea.TIPO_DIARIO;
         listar();
     }
 
@@ -153,16 +153,38 @@ public class GPReporteBean extends Url {
         }
     }
 
-    private List<GpReporteTarea> generarFechas(Date fechaInicio, Date fechaFin) {
+    private List<GpReporteTarea> generarFechas(Date fechaInicio, Date fechaFin, int tipo) {
         List<GpReporteTarea> listaFechas = new ArrayList<>();
-        Calendar c = Calendar.getInstance();
-        long difMilesimas = Math.abs(fechaInicio.getTime() - fechaFin.getTime());
-        long diasConsulta = TimeUnit.DAYS.convert(difMilesimas, TimeUnit.MILLISECONDS);
-        for (int x = 0; x < diasConsulta; x++) {
-            listaFechas.add(new GpReporteTarea(fechaInicio, 0));
-            c.setTime(fechaInicio);
-            c.add(Calendar.DAY_OF_MONTH, 1);
-            fechaInicio = c.getTime();
+        try {
+
+            if (tipo == GpReporteTarea.TIPO_DIARIO) {
+                Calendar c = Calendar.getInstance();
+                long difMilesimas = Math.abs(fechaInicio.getTime() - fechaFin.getTime());
+                long diasConsulta = TimeUnit.DAYS.convert(difMilesimas, TimeUnit.MILLISECONDS);
+                for (int x = 0; x < diasConsulta; x++) {
+                    listaFechas.add(new GpReporteTarea(fechaInicio, 0));
+                    c.setTime(fechaInicio);
+                    c.add(Calendar.DAY_OF_MONTH, 1);
+                    fechaInicio = c.getTime();
+                }
+            }
+            if (tipo == GpReporteTarea.TIPO_MENSUAL) {
+                Calendar cInicio = Calendar.getInstance();
+                cInicio.setTime(fechaInicio);
+                Calendar cFin = Calendar.getInstance();
+                cFin.setTime(fechaFin);
+                int diffAnio = cFin.get(Calendar.YEAR) - cInicio.get(Calendar.YEAR);
+                int mesesConsulta = diffAnio * 12 + cFin.get(Calendar.MONTH) - cInicio.get(Calendar.MONTH);
+                Calendar c = Calendar.getInstance();
+                for (int x = 0; x < (mesesConsulta+1); x++) {
+                    listaFechas.add(new GpReporteTarea(fechaInicio, 0));
+                    c.setTime(fechaInicio);
+                    c.add(Calendar.MONTH, 1);
+                    fechaInicio = c.getTime();
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace(System.out);
         }
         return listaFechas;
     }
@@ -260,20 +282,32 @@ public class GPReporteBean extends Url {
 
     private BarChartModel initModeloTareas() {
         try {
-            DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
+            SimpleDateFormat dateFormat = null;
+            switch (this.tipo) {
+                case GpReporteTarea.TIPO_DIARIO:
+                    dateFormat = new SimpleDateFormat("yyyy-MM-dd");
+                    break;
+                case GpReporteTarea.TIPO_MENSUAL:
+                    dateFormat = new SimpleDateFormat("yyyy-MM");
+                    break;
+                case GpReporteTarea.TIPO_ANUAL:
+                    dateFormat = new SimpleDateFormat("yyyy");
+                    break;
+            }
             List<GpReporteTarea> listaFechas = generarFechas(
                     (Date) getParamConsulta().getParametroConsulta2(),
-                    (Date) getParamConsulta().getParametroConsulta3()
+                    (Date) getParamConsulta().getParametroConsulta3(),
+                    this.tipo
             );
             //AGREGAR FECHAS FALTANTES
             for (GpReporteTarea tarea : listaFechas) {
-                if (!isSetFecha(getListaTareasVencidaSinTerminar(), dateFormat.format(tarea.getFechaInicio()))) {
+                if (!isSetFecha(getListaTareasVencidaSinTerminar(), dateFormat.format(tarea.getFechaInicio()),dateFormat)) {
                     getListaTareasVencidaSinTerminar().add(tarea);
                 }
-                if (!isSetFecha(getListaTareasPendientes(),dateFormat.format(tarea.getFechaInicio()))) {
+                if (!isSetFecha(getListaTareasPendientes(), dateFormat.format(tarea.getFechaInicio()), dateFormat)) {
                     getListaTareasPendientes().add(tarea);
                 }
-                if (!isSetFecha(getListaTareasFinalizadas(), dateFormat.format(tarea.getFechaInicio()))) {
+                if (!isSetFecha(getListaTareasFinalizadas(), dateFormat.format(tarea.getFechaInicio()), dateFormat)) {
                     getListaTareasFinalizadas().add(tarea);
                 }
             }
@@ -621,10 +655,9 @@ public class GPReporteBean extends Url {
         return false;
     }
 
-    public boolean isSetFecha(final List<GpReporteTarea> listaReporte, String fecha) {
-        DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
+    public boolean isSetFecha(final List<GpReporteTarea> listaReporte, String fecha, SimpleDateFormat df) {
         for (GpReporteTarea tarea : listaReporte) {
-            if (dateFormat.format(tarea.getFechaInicio()).equals(fecha)) {
+            if (df.format(tarea.getFechaInicio()).equals(fecha)) {
                 return true;
             }
         }
@@ -638,5 +671,5 @@ public class GPReporteBean extends Url {
     public void setTipo(int tipo) {
         this.tipo = tipo;
     }
-    
+
 }
