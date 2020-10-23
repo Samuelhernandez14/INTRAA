@@ -271,8 +271,9 @@ public class ValidacionDerechosServicioImpl extends AccionesBO implements Valida
                 if(cantidad == 0 ) {
                     mensaje = "No se encontraron registros a cargar en el archivo.";
                 }
-                if (cantidad >2000) {
-                    mensaje = "La cantidad máxima de registros a cargar es de 2000.";
+                //2020-10-23 jyperez INC 321 - se aumenta a 5000 la cantidad máxima permitida
+                if (cantidad >5000) {
+                    mensaje = "La cantidad máxima de registros a cargar es de 5000.";
                 }
                 bean.getObjeto().setRegistrosCargados(cantidad);
                 
