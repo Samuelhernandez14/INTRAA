@@ -43,7 +43,7 @@ public class CmConciliacion extends Auditoria implements Cloneable{
     
     public static final int ESTADO_EN_PROCESO = 0;
     public static final int ESTADO_REGISTRADA = 1;
-    public String descripcionFacturasSincronizadas;
+    public String descripcionFacturasSincronizadas = "";
     
     public boolean facturasPendientes;
     public CmSincronizacion ultimaSincronizacion;
