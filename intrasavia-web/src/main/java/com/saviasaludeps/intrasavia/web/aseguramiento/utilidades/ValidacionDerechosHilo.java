@@ -260,7 +260,9 @@ public class ValidacionDerechosHilo extends Thread {
                 }else{
                     linea = linea + ",";
                 }
-                linea = linea + getModeloLiquidacion(reg.getModeloLiquidacion())+"\n";
+                // 2020-10-23 jyperez INC 318 - se incluye campo faltante codigo_grupo_poblacional
+                linea = linea + hashMaestros.get(reg.getMaeGrupoPoblacional()).getValor()+","+
+                        getModeloLiquidacion(reg.getModeloLiquidacion())+"\n";
                 // imprimimos la linea en el archivo
                 bw.write(linea);
                 cant++;
