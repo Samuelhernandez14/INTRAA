@@ -158,10 +158,7 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
                             break;
                           case CargaMasivaConciliacionBean.ACCION_BLOQUEAR_FACTURA:
                             actualizarBloqueoFacturas(bean);
-                            break;
-                          case CargaMasivaConciliacionBean.ACCION_GENERAR_REPORTE_ERRORES:
-                            reporteErroresConciliacion(bean);
-                            break;
+                            break;                    
                     }
                     break;
                 case Url.ACCION_CREAR:
@@ -195,6 +192,10 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
                         break;
                     }
                     break; 
+                    
+                case Url.ACCION_ADICIONAL_4:
+                        reporteErroresConciliacion(bean);
+                    break;
             }
             cargas(bean);
         }
@@ -1017,6 +1018,7 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
     }
     
      private void reporteErroresConciliacion(CargaMasivaConciliacionBean bean){
+         ByteArrayOutputStream byteOutput = new ByteArrayOutputStream();
          try {
              Map<String, Object> filtro = new HashMap<>();
              filtro.put("cmSincronizacionesId", bean.getParamConsultaUtilitario().getParametroConsulta1());
@@ -1024,32 +1026,35 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
              bean.getParamConsultaUtilitario().setRegistrosPagina(getCmSincronizacionPaqueteRemoto().consultarCantidadLista(bean.getParamConsultaUtilitario()));
              List<CmSincronizacionPaquete> paquetes = getCmSincronizacionPaqueteRemoto().consultarLista(bean.getParamConsultaUtilitario());
 
-             if( ! paquetes.isEmpty() ){
-           
              Reporte reporte = new Reporte();
              SimpleDateFormat sdf = new SimpleDateFormat("YYYYMMddHHmmss");
              String postname = sdf.format(new Date());
              HSSFWorkbook libro = new HSSFWorkbook();
              Sheet hoja = libro.createSheet("Pagina " + 1);
              Row fila = hoja.createRow(0);
+             
+            int idConciliacionMasivo = bean.getObjeto().getIdConciliacionMasiva() == null
+                         ? 0 : bean.getObjeto().getIdConciliacionMasiva();
 
-             String[] columns = {
-                 "Consecutivo", "NITProveedor",  "Tipo Documento", "Numero Documento","Numero Radicado",
-                 "Resultado", "Codigo Resultado"
-             };
+             if (!paquetes.isEmpty()) {
 
-             int tam = columns.length;
-             for (int i = 0; i < tam; i++) {
-                 fila.createCell(i).setCellValue(columns[i]);
-             }
+                 String[] columns = {
+                     "Consecutivo", "NITProveedor", "Tipo Documento", "Numero Documento", "Numero Radicado",
+                     "Resultado", "Codigo Resultado"
+                 };
 
-             int filaExcel = 1;
-             for (CmSincronizacionPaquete paquete : paquetes) {
+                 int tam = columns.length;
+                 for (int i = 0; i < tam; i++) {
+                     fila.createCell(i).setCellValue(columns[i]);
+                 }
+
+                 int filaExcel = 1;
+                 for (CmSincronizacionPaquete paquete : paquetes) {
                      if (paquete.getEstadoTransacion() != CmSincronizacionPaquete.ESTADO_TRANSACCION_TERMINADA_EXITOSA) {
                          String respuestaSap = new String(paquete.getJsonRespuesta());
                          boolean estructuraCorrecta = respuestaSap.contains("{");
-                         
-                         if ( estructuraCorrecta ) {
+
+                         if (estructuraCorrecta) {
                              JSONObject json = new JSONObject(respuestaSap);
                              if (json.has("facturas")) {
                                  JSONArray arrayAfiliado = (JSONArray) json.get("facturas");
@@ -1070,37 +1075,35 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
                              }
                          } else {
                              Row dataRow = hoja.createRow(filaExcel);
-                             dataRow.createCell(0).setCellValue("El paquete "+paquete.getId()+" posee un error en su estructura :"+paquete.getJsonRespuestaStr());
+                             dataRow.createCell(0).setCellValue("El paquete " + paquete.getId() + " posee un error en su estructura :" + paquete.getJsonRespuestaStr());
                              filaExcel++;
                          }
                      }
                  }
-             ByteArrayOutputStream bos;
-             bos = new ByteArrayOutputStream();
-             try {
-                 libro.write(bos);
-             } catch (IOException ex) {
-                bean.addError(ex.getMessage());
-             } finally {
-                 try {
-                     bos.close();
-                     //libro.close();
-                 } catch (IOException ex) {
-                      bean.addError(ex.getMessage());
-                 }
-             }
 
-             reporte.setContenidoEnBytes(bos.toByteArray());
-             int idConciliacionMasivo = bean.getObjeto().getIdConciliacionMasiva() == null ? 
-                                        0 : bean.getObjeto().getIdConciliacionMasiva();
-             reporte.setNombreReporte("ErroresConciliacion_" + idConciliacionMasivo + "_" + postname + ".xls");
-             generarSalidaInforme(bean, reporte);
-           }else{
-               bean.addMensaje("No se han encontrado respuestas relacionadas.");
-           }
-        } catch (Exception e) {
-            bean.addError(e.getMessage());
-        }
+                 libro.write(byteOutput);
+                 reporte.setContenidoEnBytes(byteOutput.toByteArray());         
+                 reporte.setNombreReporte("ErroresConciliacion_" + idConciliacionMasivo + "_" + postname + ".xls");
+                 generarSalidaInforme(bean, reporte);
+             } else {
+                   Row dataRow = hoja.createRow(1);
+                   dataRow.createCell(0).setCellValue("Ha ocurrido un error en la radicación "
+                           + "y sincronización de la conciliación masiva de id : "+idConciliacionMasivo);
+                   libro.write(byteOutput);
+                   reporte.setContenidoEnBytes(byteOutput.toByteArray());
+                   reporte.setNombreReporte("ErroresConciliacion_" + idConciliacionMasivo + "_" + postname + ".xls");
+                   bean.addMensaje("No se han encontrado respuestas relacionadas.");
+                   generarSalidaInforme(bean, reporte);      
+             }
+         } catch (Exception e) {
+             bean.addError(e.getMessage());
+         } finally {
+             try {
+                 byteOutput.close();
+             } catch (IOException ex) {
+                 bean.addError(ex.getMessage());
+             }
+         }
     
     }
     
@@ -1134,10 +1137,8 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
     private void registrarEjecucionSincronizacion( CargaMasivaConciliacionBean bean ) {
         try {
 
-            CmConciliacion conciliacion = getCmConciliacionRemoto().consultar(bean.getObjeto().getIdConciliacionMasiva());
-            
+            CmConciliacion conciliacion = getCmConciliacionRemoto().consultar(bean.getObjeto().getIdConciliacionMasiva());       
             if (conciliacion != null) {
-                
                 if ( conciliacion.getEstadoProceso() == null || 
                      conciliacion.getEstadoProceso() != CmConciliacion.ESTADO_REGISTRADA) {
                     
@@ -1149,19 +1150,16 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
                     }else{
                         
                         int numeroFacturasAsociadas = getCmGlosaRespuestaRemoto().consultarCantidadPorConciliacion(bean.getObjeto().getIdConciliacionMasiva());
-                        
                         CmConciliacion obj = getCmConciliacionRemoto().consultar(bean.getObjeto().getIdConciliacionMasiva());
                         if (obj != null) {
                             obj.setCantidadFacturas(numeroFacturasAsociadas);
                             obj.setEstadoProceso(CmConciliacion.ESTADO_EN_PROCESO);
                             getCmConciliacionRemoto().actualizar(obj);
-                        }
-                          
+                        }     
                         EjecucionRegistroTablasSincronizacionHilo ejecucionRegistroHilo = new EjecucionRegistroTablasSincronizacionHilo(copiaBean);
                         ejecucionRegistroHilo.start();
                         bean.addMensaje("Se ha lanzado el proceso de manera exitosa.");
-                    }
-                  
+                    }      
                 } else {
                     if (conciliacion.getEstadoProceso() == CmConciliacion.ESTADO_REGISTRADA) {
                        bean.addError("El identificador ya sido procesado en el registro de encabezados sincronizados.");
@@ -1170,8 +1168,6 @@ public class CargaMasivaConciliacionServicioImpl extends AccionesBO implements C
             } else {
                 bean.addError("El identificador de conciliación masiva no existe, por favor verifique.");
             }
-
-
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
