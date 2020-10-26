@@ -717,7 +717,6 @@
                                                      effect="fold" editable="fase" style="width: 170px;" requiredMessage="Tipo Documento : Este campo es obligatorio.">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{afiliadosBean.listaTiposDocumento}" var="TIPO_DOCUMENTO" itemValue="#{TIPO_DOCUMENTO.id}" itemLabel="#{TIPO_DOCUMENTO.nombre}" itemDescription="#{TIPO_DOCUMENTO.descripcion}" />
-                                        <p:ajax event="change" listener="#{afiliadosBean.validarAfiliadoExistente()}" update="panelCrear1"/>
                                     </p:selectOneMenu>
                                 </p:column>
                                 <p:column styleClass="ui-widget-header">

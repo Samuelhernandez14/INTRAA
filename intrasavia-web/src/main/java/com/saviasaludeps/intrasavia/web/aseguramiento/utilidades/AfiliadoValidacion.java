@@ -983,7 +983,7 @@ public class AfiliadoValidacion {
         AsegAfiliado afiliadoConsulta;
         try {
             //2020-07-24 jyperez Se ajusta la consulta para adicionar los campos segundoApellido y SegundoNombre, solicitados en el inc 260
-            afiliadoConsulta = getAfiliadoRemoto().consultar(objeto.getPrimerApellido(),objeto.getSegundoApellido() , objeto.getPrimerNombre(), objeto.getSegundoNombre(), objeto.getFechaNacimiento());
+            afiliadoConsulta = getAfiliadoRemoto().consultar(objeto.getPrimerApellido(),objeto.getSegundoApellido() , objeto.getPrimerNombre(),objeto.getSegundoNombre(), objeto.getFechaNacimiento());
             if (afiliadoConsulta != null
                     && afiliadoConsulta.getId() != null) {
                 mensaje = "Existe un afiliado registrado con los datos ingresados: Primer Apellido| Segundo Apellido| Primer Nombre| Segundo Nombre| Fecha de Nacimiento con Contrato " + afiliadoConsulta.getIdAfiliado();
@@ -999,13 +999,16 @@ public class AfiliadoValidacion {
     public String consultarAfiliadoExistenteEditar(AsegAfiliado objeto, AsegAfiliado objetoAnterior) {
         String mensaje = "";
         AsegAfiliado afiliadoResultado = null;
+        List<AsegAfiliado> listaAfiliados = null;
         try {
-            if (objeto.getMaeTipoDocumento() != objetoAnterior.getMaeTipoDocumento()
-                    || !objeto.getNumeroDocumento().equals(objetoAnterior.getNumeroDocumento())) {
-                afiliadoResultado = getAfiliadoRemoto().consultar(objeto.getMaeTipoDocumento(), objeto.getNumeroDocumento());
+            if (!objeto.getNumeroDocumento().equals(objetoAnterior.getNumeroDocumento())) {
+                listaAfiliados = getAfiliadoRemoto().consultarPorNumeroDocumento(objeto.getNumeroDocumento());
+                if (listaAfiliados != null && listaAfiliados.size() > 0) {
+                    afiliadoResultado = listaAfiliados.get(0);
+                }
                 if (afiliadoResultado != null
                         && afiliadoResultado.getId() != null && afiliadoResultado.getId() != 0) {
-                    mensaje = "Existe un afiliado registrado con los datos Tipo Documento y Número Documento ingresados";
+                    mensaje = "Existe un afiliado registrado con el dato Número Documento ingresado";
                 } else {
                     mensaje = "";
                 }
@@ -1018,12 +1021,16 @@ public class AfiliadoValidacion {
     
     public String consultarAfiliadoExistenteCrear(AsegAfiliado objeto) {
         String mensaje;
-        AsegAfiliado afiliadoResultado;
+        AsegAfiliado afiliadoResultado = null;
+        List<AsegAfiliado> listaAfiliados = null;
         try {
-                afiliadoResultado = getAfiliadoRemoto().consultar(objeto.getMaeTipoDocumento(), objeto.getNumeroDocumento());
+                listaAfiliados = getAfiliadoRemoto().consultarPorNumeroDocumento(objeto.getNumeroDocumento());
+                if (listaAfiliados != null && listaAfiliados.size() > 0) {
+                    afiliadoResultado = listaAfiliados.get(0);
+                }
                 if (afiliadoResultado != null
                         && afiliadoResultado.getId() != null && afiliadoResultado.getId() != 0) {
-                    mensaje = "Existe un afiliado registrado con los datos Tipo Documento y Número Documento ingresados";
+                    mensaje = "Existe un afiliado registrado con el dato Número Documento ingresado";
                 } else {
                     mensaje = "";
                 }
@@ -1035,12 +1042,16 @@ public class AfiliadoValidacion {
     
     public String consultarAfiliadoExistenteCrearCargaMasiva(AsegAfiliado objeto) {
         String mensaje;
-        AsegAfiliado afiliadoResultado;
+        AsegAfiliado afiliadoResultado = null;
+        List<AsegAfiliado> listaAfiliados = null;
         try {
-                afiliadoResultado = getAfiliadoRemoto().consultar(objeto.getMaeTipoDocumento(), objeto.getNumeroDocumento());
+                listaAfiliados = getAfiliadoRemoto().consultarPorNumeroDocumento( objeto.getNumeroDocumento());
+                if (listaAfiliados != null && listaAfiliados.size() > 0) {
+                    afiliadoResultado = listaAfiliados.get(0);
+                }
                 if (afiliadoResultado != null
                         && afiliadoResultado.getId() != null && afiliadoResultado.getId() != 0) {
-                    mensaje = "Existe un afiliado registrado con los datos Tipo Documento y Número Documento ingresados con Contrato " + afiliadoResultado.getIdAfiliado();
+                    mensaje = "Existe un afiliado registrado con el dato Número Documento ingresado con Contrato " + afiliadoResultado.getIdAfiliado();
                 } else {
                     mensaje = "";
                 }
@@ -1198,17 +1209,21 @@ public class AfiliadoValidacion {
     private String consultarAfiliadoExistenteEditarCargaMasiva(AsegAfiliado objeto, AsegAfiliado objetoAnterior) {
         String mensaje = "";
         AsegAfiliado afiliadoResultado = null;
+        List<AsegAfiliado> listaAfiliados = null;
+        
         try {
-            if (objeto.getMaeTipoDocumento() != objetoAnterior.getMaeTipoDocumento()
-                    || !objeto.getNumeroDocumento().equals(objetoAnterior.getNumeroDocumento())) {
-                afiliadoResultado = getAfiliadoRemoto().consultar(objeto.getMaeTipoDocumento(), objeto.getNumeroDocumento());
+            if (!objeto.getNumeroDocumento().equals(objetoAnterior.getNumeroDocumento())) {
+                listaAfiliados = getAfiliadoRemoto().consultarPorNumeroDocumento( objeto.getNumeroDocumento());
+                if (listaAfiliados != null && listaAfiliados.size() > 0) {
+                    afiliadoResultado = listaAfiliados.get(0);
+                }
                 if (afiliadoResultado != null
                         && afiliadoResultado.getId() != null && afiliadoResultado.getId() != 0
                         && ( hashEstadosAfiliacion.get(afiliadoResultado.getMaeEstadoAfiliacion()).getValor().equals(AfiliadosBean.ESTADO_AFILIACION_ACTIVO) ||
                              hashEstadosAfiliacion.get(afiliadoResultado.getMaeEstadoAfiliacion()).getValor().equals(AfiliadosBean.ESTADO_AFILIACION_PENDIENTE_SOPORTE) ||
                              hashEstadosAfiliacion.get(afiliadoResultado.getMaeEstadoAfiliacion()).getValor().equals(AfiliadosBean.ESTADO_AFILIACION_INACTIVO))
                     ) {
-                    mensaje = "Existe un afiliado registrado con los datos Tipo Documento y Número Documento ingresados";
+                    mensaje = "Existe un afiliado registrado con el dato Número Documento ingresado";
                 } else {
                     mensaje = "";
                 }
