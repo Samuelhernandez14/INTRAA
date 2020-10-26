@@ -138,14 +138,14 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     .getResultList();
             for (CmConciliaciones neg : list) {
-                CmConciliacion conciliacion  =  castEntidadNegocio(neg);   
+                CmConciliacion conciliacion  =  castEntidadNegocio(neg);
                 if(paramConsulta.getParametroConsulta3() != null){
-                    conciliacion.setDescripcionFacturasSincronizadas( getDescripcioSincronizacionFacturas(neg) );
-                    if (conciliacion.getDescripcionFacturasSincronizadas().
-                          contains(CmSincronizacionEncabezado.getEstadoStr(CmSincronizacionEncabezado.ESTADO_PROCESO))) {
-                        conciliacion.setFacturasPendientes(true);
-                        conciliacion.setUltimaSincronizacion(getUltimaSincronizacion(neg));
-                    }
+                    CmRadicados radicado =  obtenerRadicado(neg);
+                     conciliacion.setCmRadicado(new CmRadicado(radicado.getId()));
+                     conciliacion.setDescripcionFacturasSincronizadas( getDescripcioSincronizacionFacturas(radicado) );
+                     boolean  facturasPendintes =  radicado.getEstadoRadicado() == null ? true :  !radicado.getEstadoRadicado();
+                     conciliacion.setFacturasPendientes( facturasPendintes );
+                     conciliacion.setUltimaSincronizacion(getUltimaSincronizacion(radicado));
                 }
                 listResult.add(conciliacion);
             }
@@ -279,7 +279,10 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
          ent.setCantidadFacturas(neg.getCantidadFacturas());
          ent.setCantidadFacturasRegistradas(neg.getCantidadFacturasRegistradas());
          ent.setHoraFinalizacionRegistro(neg.getHoraFinalizacionRegistro());
-         ent.setCmRadicado(new CmRadicado(asignarRadicado(neg)));
+         Integer idRadicado = neg.getCmRadicadosList() != null && 
+                    neg.getCmRadicadosList().size() > 0 ?
+                    neg.getCmRadicadosList().get(0).getId() : null;
+         ent.setCmRadicado(new CmRadicado(idRadicado));
          ent.setUsuarioCrea(neg.getUsuarioCrea());
          ent.setTerminalCrea(neg.getTerminalCrea());
          ent.setFechaHoraCrea(neg.getFechaHoraCrea());
@@ -477,24 +480,13 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
         return listaReporteConciliacion;
     }
     
-    private String getDescripcioSincronizacionFacturas(CmConciliaciones conciliacion){
+    private String getDescripcioSincronizacionFacturas(CmRadicados radicado){
         Map<Integer, Integer> tipoEstados = new HashMap<>();
         Map<String, Integer> estadosProcesados = new HashMap<>();
         try {
-            CmRadicados radicadoConciliacion = conciliacion.getCmRadicadosList() != null
-                    && !conciliacion.getCmRadicadosList().isEmpty()
-                    ? conciliacion.getCmRadicadosList().get(0) : new CmRadicados();
-            List<CmSincronizacionEncabezados> encabezados = radicadoConciliacion.getCmSincronizacionEncabezadosList() != null
-                    ? radicadoConciliacion.getCmSincronizacionEncabezadosList() : new ArrayList<>();
-
-            if (encabezados.isEmpty()) {
-                CmSincronizaciones sincronizaciones = conciliacion.getCmSincronizacionesList() != null
-                        && conciliacion.getCmSincronizacionesList().size() > 0
-                        ? conciliacion.getCmSincronizacionesList().get(0)
-                        : new CmSincronizaciones();
-                encabezados = sincronizaciones.getCmRadicadosId() != null
-                        ? sincronizaciones.getCmRadicadosId().getCmSincronizacionEncabezadosList() : new ArrayList<>();
-            }
+            
+            List<CmSincronizacionEncabezados> encabezados = radicado.getCmSincronizacionEncabezadosList() != null
+                    ? radicado.getCmSincronizacionEncabezadosList() : new ArrayList<>();
 
             for (CmSincronizacionEncabezados encabezado : encabezados) {
                 tipoEstados.compute(encabezado.getEstado(), (key, val) -> (val == null) ? 1 : val + 1);
@@ -509,20 +501,10 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
         return estadosProcesados.toString();
     }
     
-    private CmSincronizacion getUltimaSincronizacion(CmConciliaciones neg) {
+    private CmSincronizacion getUltimaSincronizacion(CmRadicados radicado) {
  
         CmSincronizacion sincronizacionOut = new CmSincronizacion();
         try {
-            CmRadicados radicado = neg.getCmRadicadosList() != null
-                    && neg.getCmRadicadosList().size() > 0
-                    ? neg.getCmRadicadosList().get(0) : new CmRadicados();
-
-            if ( radicado.getId() == null ) {
-                radicado = neg.getCmSincronizacionesList() != null
-                        && neg.getCmSincronizacionesList().size() > 0
-                        ? neg.getCmSincronizacionesList().get(0).getCmRadicadosId() : new CmRadicados();
-            }
-
             CmSincronizaciones sincronizacionIn = radicado.getCmSincronizacionesList() != null
                     && radicado.getCmSincronizacionesList().size() > 0
                     ? radicado.getCmSincronizacionesList().
@@ -532,29 +514,29 @@ public class CmConciliacionServicio extends GenericoServicio implements CmConcil
             if (sincronizacionIn.getId() != null) {
                 sincronizacionOut = CmSincronizacionServicio.castEntidadNegocio(sincronizacionIn);
             }
-        } catch (Exception e) { }
+        } catch (Exception e) {}
         
         return sincronizacionOut;
     }
     
-    private static Integer asignarRadicado(CmConciliaciones neg) {
-        Integer idRadicado = 0;
+    private CmRadicados obtenerRadicado(CmConciliaciones neg) {
+        CmRadicados radicado = new CmRadicados();
         try {
-            idRadicado = neg.getCmRadicadosList() != null
-                    && neg.getCmRadicadosList().size() > 0
-                    ? neg.getCmRadicadosList().get(0).getId() : 0;
+            radicado = neg.getCmRadicadosList() != null &&
+                       neg.getCmRadicadosList().size() > 0 ? 
+                       neg.getCmRadicadosList().get(0) : new CmRadicados();
 
-            if (idRadicado == 0) {
-                CmSincronizaciones sincronizaciones = neg.getCmSincronizacionesList() != null
-                        && neg.getCmSincronizacionesList().size() > 0
-                        ? neg.getCmSincronizacionesList().get(0)
+            if (radicado.getId() == null) {
+                CmSincronizaciones sincronizaciones = neg.getCmSincronizacionesList() != null && 
+                        neg.getCmSincronizacionesList().size() > 0 ?
+                        neg.getCmSincronizacionesList().get(0)
                         : new CmSincronizaciones();
 
-                idRadicado = sincronizaciones.getCmRadicadosId() != null
-                        ? sincronizaciones.getCmRadicadosId().getId() : 0;
+                radicado = sincronizaciones.getCmRadicadosId() != null
+                        ? sincronizaciones.getCmRadicadosId() : new CmRadicados();
             }
-        } catch (Exception e) { }
-        return idRadicado;
+        } catch (Exception e) {}
+        return radicado;
     }
       
 }

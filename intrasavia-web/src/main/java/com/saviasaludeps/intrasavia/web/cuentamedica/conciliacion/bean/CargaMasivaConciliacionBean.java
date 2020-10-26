@@ -398,7 +398,7 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
             super.setDoAccion(ACCION_BUSCAR_IPS);
             getCargaMasivaConciliacionServicio().Accion(this);
         } else {
-            RequestContext.getCurrentInstance().update("frmCargaMasiva");
+            RequestContext.getCurrentInstance().update("frmSubirCargaMasiva");
         }
         procesoFinal();
     }
@@ -415,28 +415,29 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
                 this.getObjeto().setNit("");
                 this.getObjeto().setRazonSocial("");
                 this.getObjeto().setMensajeExitoConcilicion("");
-                RequestContext.getCurrentInstance().update("frmCargaMasiva");
+                RequestContext.getCurrentInstance().update("frmConsultaCargaMasiva");
                 break;
             case Url.ACCION_LISTAR:
-                crearLog("Ver Formulario Carga",getObjeto().toString());
+                crearLog("Ver Conciliaciones Masivas",getObjeto().toString());
                 break;
             case CargaMasivaConciliacionBean.ACCION_BUSCAR_IPS:
-                 RequestContext.getCurrentInstance().update("frmCargaMasiva");
+                 RequestContext.getCurrentInstance().update("frmSubirCargaMasiva");
                 break;
-     
             case Url.ACCION_VER:
                 switch (this.getDoAccion()) {
                     case CargaMasivaConciliacionBean.ACCION_CARGAR_CONCILIACIONES:
                         crearLog("Cargar Archivo Conciliación",getObjeto().toString());
-                        RequestContext.getCurrentInstance().update("frmCargaMasiva");
+                        RequestContext.getCurrentInstance().update("frmSubirCargaMasiva");
                         break;
                 }
-                
+             break;              
+            case CargaMasivaConciliacionBean.ACCION_ADICIONAL_1:
+                   crearLog("Generar Reporte Conciliacion", getObjeto().toString());
+                break; 
             case CargaMasivaConciliacionBean.ACCION_ADICIONAL_2:
                 crearLog("Ejecutar Registro Sincronizacion", getObjeto().toString());
-                RequestContext.getCurrentInstance().update("frmCargaMasiva");
+                RequestContext.getCurrentInstance().update("frmConsultaCargaMasiva");
                 break;
-
             case CargaMasivaConciliacionBean.ACCION_ADICIONAL_3:
                 switch (this.getDoAccion()) {
                     case CargaMasivaConciliacionBean.ACCION_VER_ENCABEZADOS:
@@ -449,6 +450,10 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
                         break;
                 }
                 break;
+                
+               case CargaMasivaConciliacionBean.ACCION_ADICIONAL_4:
+                    crearLog("Generar Reporte Errores ", getObjeto().toString());
+               break;
         }
         generarMensajes();
     }
@@ -461,7 +466,7 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
                 validarCarga = false;
             }               
             if (!validarCarga) {
-                RequestContext.getCurrentInstance().update("frmCargaMasiva:fileUploadConciliacion");
+                RequestContext.getCurrentInstance().update("frmSubirCargaMasiva:fileUploadConciliacion");
             } else {
                 UploadedFile archivo = event.getFile();
                 getObjeto().setAdjuntoStream(archivo.getInputstream());
@@ -474,6 +479,7 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
                 super.setDoAccion(ACCION_CARGAR_CONCILIACIONES);
                 getCargaMasivaConciliacionServicio().Accion(this);
                 if (!this.isError()) {
+                    RequestContext.getCurrentInstance().execute("PF('dialogoSubirCargaMasiva').hide()");
                     verConciliacionMasiva();
                 } else {
                     if (getMensajeErrorFormatoConciliacion().length() > 0) {
@@ -515,7 +521,7 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
             this.setMensajeGeneral(mensajeExito);
             RequestContext.getCurrentInstance().execute("PF('dialogoFinProcesoConciliacionMasiva').show()");
         }
-        RequestContext.getCurrentInstance().update("frmCargaMasiva");
+        RequestContext.getCurrentInstance().update("frmSubirCargaMasiva");
         RequestContext.getCurrentInstance().update("frmConsultaCargaMasiva");
     }
     
@@ -914,7 +920,6 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
         } catch (JRException ex) {
             streamedContent2 = null;
             this.addError("Error Reporte: "+ ex.toString() + ex.getMessage());
-            System.out.println("Error Stream: " + ex.toString() + ex.getMessage());
             generarMensajes();
         }
         return streamedContent2;
@@ -924,8 +929,13 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
        StreamedContent streamedContent;
        ReporteConciliacion reporte = new ReporteConciliacion();
        reporte.setId(idConciliacion);
+       this.getObjeto().setIdConciliacionMasiva(idConciliacion);
        this.setReporteConciliacion(reporte); 
        streamedContent = generarReporteConciliacion();
+       if (streamedContent != null) {
+            procesoFinal();
+       }
+       this.getObjeto().setIdConciliacionMasiva(null);
        return streamedContent;
     }
     
@@ -936,17 +946,20 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
         }
         return habilitarGeneracion;
     }
-    public void abrirVentanaEjecutarRegistro(){
+    
+    public void verFormularioCargaMasiva(){
         getObjeto().setIdConciliacionMasiva(null);
-        RequestContext.getCurrentInstance().update("frmRegistroSincronizacion");
-        RequestContext.getCurrentInstance().execute("PF('dialogoRegistroSincronizacion').show()");
+        setObjeto(new CargaMasivaConciliacion());
+        setListaIps(new HashMap<>());
+        hayDescargaErrores = false;
+        RequestContext.getCurrentInstance().update("frmSubirCargaMasiva");
+        RequestContext.getCurrentInstance().execute("PF('dialogoSubirCargaMasiva').show()");
     }
-    public void ejecutartRegistroSincronizacion(){
+    
+    public void ejecutartRegistroSincronizacion(int idConciliacionMasiva){
+        this.getObjeto().setIdConciliacionMasiva(idConciliacionMasiva);
         super.setAccion(ACCION_ADICIONAL_2);
         getCargaMasivaConciliacionServicio().Accion(this);
-        if (!this.isError()) {
-          RequestContext.getCurrentInstance().execute("PF('dialogoRegistroSincronizacion').hide()");
-        }
         procesoFinal();
     }
     
@@ -974,11 +987,10 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
                               objeto.getUltimaSincronizacion().getId() : 0 ;
         this.getParamConsultaUtilitario().setParametroConsulta1(idSincronizacion);
         this.getObjeto().setIdConciliacionMasiva(objeto.getId());
-        super.setAccion(ACCION_VER);
-        super.setDoAccion(ACCION_GENERAR_REPORTE_ERRORES);
+        super.setAccion(ACCION_ADICIONAL_4);
         getCargaMasivaConciliacionServicio().Accion(this);
+        procesoFinal();
         this.getObjeto().setIdConciliacionMasiva(null);
-        getMensajes();
     }
     
     public void verSincronizaciones(int  idRadicado) {
