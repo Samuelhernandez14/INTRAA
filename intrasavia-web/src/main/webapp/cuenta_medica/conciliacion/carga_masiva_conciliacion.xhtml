@@ -40,89 +40,20 @@
                         <span title="#{cargaMasivaConciliacionBean.modulo.descripcion}">#{cargaMasivaConciliacionBean.modulo.nombre}</span>
                     </f:facet>
                     <f:facet name="right">
+                        <p:remoteCommand name="abrirVentanaCargaMasiva" action="#{cargaMasivaConciliacionBean.verFormularioCargaMasiva()}" />
+                        <p:commandButton rendered="#{cargaMasivaConciliacionBean.accionCrear}" title="Cargar Conciliaciones Masivas"  onmouseup="abrirVentanaCargaMasiva();" icon="ui-icon-circle-arrow-n"/>
                         <p:commandButton title="Refrescar" ajax="false" actionListener="#{cargaMasivaConciliacionBean.refrescar()}" icon="ui-icon-refresh"/>
                     </f:facet>
-                </p:toolbar>
-                
-                <p:panel id="panelCargaMasivaConciliacion" header="Conciliación Masiva" style="margin-bottom:10px;">
-                            <p:panelGrid id="panelGridCargaMasivaConciliacion" style="width:100%;margin:10px 0px;">                                
-                                <p:row>
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Buscar Ips"  />
-                                    </p:column>
-                                    <p:column>
-                                        <p:outputLabel value="Nit"  for="nit"/>
-                                    </p:column>
-                                    <p:column>                                       
-                                        <p:inputText id="nit" label="Nit" value="#{cargaMasivaConciliacionBean.objeto.nit}"
-                                                maxlength="13"  >
-                                        </p:inputText>                                         
-                                    </p:column>
-                                    <p:column>
-                                        <p:outputLabel value="Razón Social" for="razonsocial" />
-                                    </p:column>
-                                    <p:column>
-                                        <p:inputText id="razonsocial" label="Razón Social" value="#{cargaMasivaConciliacionBean.objeto.razonSocial}"
-                                                maxlength="200" >
-                                            <p:keyFilter regEx="/[A-ZÀ-ÿ\s]/i" />
-                                        </p:inputText>                                    
-                                    </p:column>
-                                    <p:column styleClass="ui-widget-header">
-                                         <p:commandButton value="Buscar" type="button" onclick="buscarRemote()" validateClient="true"/>
-                                         <p:remoteCommand name="buscarRemote" action ="#{cargaMasivaConciliacionBean.buscarIps}" update="panelCargaMasivaConciliacion"/>
-                                    </p:column>
-                                </p:row>
-                                
-                                <p:row>
-                                    <p:column styleClass="ui-widget-header">
-                                          <p:outputLabel value="Ips Encontradas *" />
-                                    </p:column>
-                                    <p:column colspan="5">
-                                        <p:selectOneMenu id="ips" label="Ips " value="#{cargaMasivaConciliacionBean.objeto.ips}" >                                    
-                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                        <f:selectItems value="#{cargaMasivaConciliacionBean.listaIps.entrySet()}" var="entry" itemValue="#{entry.key}" itemLabel="#{entry.value}"/>
-                                         <p:ajax update="panelGridCargaMasivaConciliacion" />
-                                        </p:selectOneMenu>
-                                    </p:column>
-                                </p:row>
-                               
-                                <p:row>
-                                    <p:column styleClass="ui-widget-header">
-                                          <p:outputLabel value="Archivo a conciliar" />
-                                    </p:column>
-                                    <p:column colspan="5">   
-                                        <p:fileUpload id="fileUploadConciliacion"
-                                        label="Agregar Documento Conciliar"  mode="advanced" dragDropSupport="false" 
-                                        fileUploadListener="#{cargaMasivaConciliacionBean.cargarArchivoConciliar}"
-                                        uploadLabel="Conciliar Archivo" 
-                                        cancelLabel="Cancelar"
-                                        invalidFileMessage="Tipo inválido de archivo, el formato debe ser (.txt)."  
-                                        fileLimitMessage="Máximo número de archivos excedido, los permitidos son: 1" 
-                                        sizeLimit="10000000" fileLimit="1" allowTypes="/(\.|\/)(txt|TXT)$/" />
-                                    </p:column>
-                                </p:row>
-                                <p:row rendered="#{cargaMasivaConciliacionBean.hayDescargaErrores}">
-                                    <p:column styleClass="ui-widget-header">
-                                         <p:outputLabel value="Descargar Errores " />
-                                    </p:column>
-                                    <p:column colspan="5">
-                                        <p:commandButton title="Descargar Errores" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-circle-arrow-s">
-                                            <p:fileDownload value="#{cargaMasivaConciliacionBean.generarArchivoErroresCargaArchivo()}" />
-                                        </p:commandButton>
-                                    </p:column>
-                                </p:row>
-                                                              
-                            </p:panelGrid>
-                </p:panel>
+                </p:toolbar>        
             </h:form>
             
              <p:panel id="panelConsultaConcilicionMasivaConciliacion" header="Consulta Conciliaciónes Masivas" style="margin-bottom:10px;">
                  <h:form id="frmConsultaCargaMasiva">
-                 <p:dataTable var="obj" value="#{cargaMasivaConciliacionBean.lazyConciliaciones}" paginator="true" rows="5" 
+                 <p:dataTable var="obj" value="#{cargaMasivaConciliacionBean.lazyConciliaciones}" paginator="true" rows="15" 
                              emptyMessage="No se encontraron registros"
                              currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                             rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
+                             rowsPerPageTemplate="15,30,50,100" id="tablaRegistros" lazy="true"
                              widgetVar="tablaWidget"
                              style="font-size:11px;"
                              scrollable="true"
@@ -138,7 +69,7 @@
                             <p:fileDownload value="#{cargaMasivaConciliacionBean.generarReportePorConciliacion(obj.id)}" />
                         </p:commandButton>
                         
-                        <p:commandButton rendered="#{cargaMasivaConciliacionBean.habilitarDescargaReporteErrores(obj)}"  title="Generar Reporte Errores" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-calculator">
+                        <p:commandButton rendered="#{cargaMasivaConciliacionBean.accionAdicional4 and cargaMasivaConciliacionBean.habilitarDescargaReporteErrores(obj)}"  title="Generar Reporte Errores" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-calculator">
                             <p:fileDownload value="#{cargaMasivaConciliacionBean.generarReporteErrores(obj)}" />
                         </p:commandButton>    
                         
@@ -193,7 +124,21 @@
                     </p:column>  
                         
                     <p:column headerText="Valor">                        
-                        <h:outputText value="#{obj.valor}" title="#{obj.valor}"/>
+                        <h:outputText value="#{obj.valor}" title="#{obj.valor}">
+                            <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
+                        </h:outputText>
+                    </p:column>
+                     
+                    <p:column headerText="Valor Pagado EPS">                        
+                          <h:outputText value="#{obj.valorPagadoEps}" title="#{obj.valorPagadoEps}">
+                            <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
+                        </h:outputText>
+                    </p:column>
+                     
+                     <p:column headerText="Valor Aceptado IPS">                        
+                         <h:outputText value="#{obj.valorAceptadoIps}" title="#{obj.valorAceptadoIps}">
+                            <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
+                        </h:outputText>
                     </p:column>
                     
                 </p:dataTable>
@@ -623,6 +568,90 @@
                     </p:scrollPanel>
             </p:dialog>
             
+            <p:dialog header="Carga Masiva" id="dialogoSubirCargaMasiva" widgetVar="dialogoSubirCargaMasiva" appendTo="@(body)" modal="true" dynamic="true">
+                <p:scrollPanel mode="native" style="height:300px">
+                    <h:form id="frmSubirCargaMasiva">
+                        <p:panel id="panelCargaMasivaConciliacion" header="Conciliación Masiva" style="margin-bottom:10px;">
+                            <p:panelGrid id="panelGridCargaMasivaConciliacion" style="width:100%;margin:10px 0px;">                                
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Buscar Ips"  />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="Nit"  for="nit"/>
+                                    </p:column>
+                                    <p:column>                                       
+                                        <p:inputText id="nit" label="Nit" value="#{cargaMasivaConciliacionBean.objeto.nit}"
+                                                     maxlength="13"  >
+                                        </p:inputText>                                         
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="Razón Social" for="razonsocial" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:inputText id="razonsocial" label="Razón Social" value="#{cargaMasivaConciliacionBean.objeto.razonSocial}"
+                                                     maxlength="200" >
+                                            <p:keyFilter regEx="/[A-ZÀ-ÿ\s]/i" />
+                                        </p:inputText>                                    
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:commandButton value="Buscar" type="button" onclick="buscarRemote()" validateClient="true"/>
+                                        <p:remoteCommand name="buscarRemote" action ="#{cargaMasivaConciliacionBean.buscarIps}" update="panelCargaMasivaConciliacion"/>
+                                    </p:column>
+                                </p:row>
+
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Ips Encontradas *" />
+                                    </p:column>
+                                    <p:column colspan="5">
+                                        <p:selectOneMenu id="ips" label="Ips " value="#{cargaMasivaConciliacionBean.objeto.ips}" >                                    
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItems value="#{cargaMasivaConciliacionBean.listaIps.entrySet()}" var="entry" itemValue="#{entry.key}" itemLabel="#{entry.value}"/>
+                                            <p:ajax update="panelGridCargaMasivaConciliacion" />
+                                        </p:selectOneMenu>
+                                    </p:column>
+                                </p:row>
+
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Archivo a conciliar" />
+                                    </p:column>
+                                    <p:column colspan="5">   
+                                        <p:fileUpload id="fileUploadConciliacion"
+                                                      label="Agregar Documento Conciliar"  mode="advanced" dragDropSupport="false" 
+                                                      fileUploadListener="#{cargaMasivaConciliacionBean.cargarArchivoConciliar}"
+                                                      uploadLabel="Conciliar Archivo" 
+                                                      cancelLabel="Cancelar"
+                                                      invalidFileMessage="Tipo inválido de archivo, el formato debe ser (.txt)."  
+                                                      fileLimitMessage="Máximo número de archivos excedido, los permitidos son: 1" 
+                                                      sizeLimit="10000000" fileLimit="1" allowTypes="/(\.|\/)(txt|TXT)$/" />
+                                    </p:column>
+                                </p:row>
+                                <p:row rendered="#{cargaMasivaConciliacionBean.hayDescargaErrores}">
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Descargar Errores " />
+                                    </p:column>
+                                    <p:column colspan="5">
+                                        <p:commandButton title="Descargar Errores" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-circle-arrow-s">
+                                            <p:fileDownload value="#{cargaMasivaConciliacionBean.generarArchivoErroresCargaArchivo()}" />
+                                        </p:commandButton>
+                                    </p:column>
+                                </p:row>
+                            </p:panelGrid>
+                            <p:panelGrid style="width:100%;margin:10px 0px">
+                                     <f:facet name="footer">
+                                         <p:row>
+                                             <p:column style="text-align: center">
+                                                 <p:commandButton value="Salir" type="button" onclick="PF('dialogoSubirCargaMasiva').hide()" immediate="true"/>
+                                             </p:column>
+                                         </p:row>
+                                     </f:facet>
+                            </p:panelGrid>
+                        </p:panel>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>         
         </center>
     </ui:define>
 </ui:composition>
