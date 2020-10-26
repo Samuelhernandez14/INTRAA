@@ -47,25 +47,7 @@ public class ValidacionDerechosBean extends Url {
     public final static int ESTADO_ABORTADO = 3;
     public final static int ESTADO_RECHAZADO = 4;
     
-    public final static int ESTADO_DETALLE_CARGA_INGRESADO = 3;
-    public final static int ESTADO_DETALLE_CARGA_FALLIDO = 4;
-    
-    public final static int TIPO_ARCHIVO_AFILIADOS_NUEVOS = 1;
-    public final static int TIPO_ARCHIVO_NOVEDADES = 2;
-    public final static int TIPO_ARCHIVO_TRASLADOS = 3;
-    //no normativos
-    public final static int TIPO_ARCHIVO_PORTABILIDAD = 4;
-    public final static int TIPO_ARCHIVO_DIGITACION_USUARIOS = 5;
-    public final static int TIPO_ARCHIVO_ENCUESTAS_AFILIADOS = 6;
-    public final static int TIPO_ARCHIVO_NOVEDADES_ASEGURAMIENTO = 7;
-    //2020-09-17 jyperez adición nuevo reporte respaldo - No se imprime
-    public final static int TIPO_ARCHIVO_AFILIADOS_RESPALDO = 8;
-    
-    
-    public final static int IDENTIFICADOR_DEPARTAMENTO_POR_DEFECTO = 2;
-    public final static String IDENTIFICADOR_DIVIPOLA_POR_DEFECTO = "05001";
-    public final static int IDENTIFICADOR_ESTADO_ACTIVO_AFILIACION = 134;
-    public final static String IDENTIFICADOR_REGIMEN_SUBSIDIADO = "1";
+    public final static int CANTIDAD_MAXIMA_REGISTROS = 5000;
     
     private Date fechaActual;
     
