@@ -3,7 +3,6 @@ package com.saviasaludeps.intrasavia.web.gestion.servicio;
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
-import com.saviasaludeps.intrasavia.dominio.gestion.GpReporteTarea;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
@@ -135,6 +134,11 @@ public class GPReporteServicioImpl extends AccionesBO implements GPReporteServic
                     bean.getConexion().getEmpresa().getId(),
                     bean.getTipo(),
                     bean.getParamConsulta()));
+            bean.setListaActividades(getReporteRemoto().consultarActividades(
+                    bean.getConexion().getEmpresa().getId(),
+                    bean.getTipo(),
+                    bean.getParamConsulta()
+            ));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }

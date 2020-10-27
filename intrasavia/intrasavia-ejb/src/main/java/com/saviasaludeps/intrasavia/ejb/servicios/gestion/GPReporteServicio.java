@@ -1,6 +1,7 @@
 package com.saviasaludeps.intrasavia.ejb.servicios.gestion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.dominio.gestion.GpReporteActividad;
 import com.saviasaludeps.intrasavia.dominio.gestion.GpReporteTarea;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.gestion.GpReporteRemoto;
@@ -119,7 +120,7 @@ public class GPReporteServicio extends GenericoServicio implements GPReporteLoca
             }
             List<Object[]> lstObj = query.getResultList();
             for (Object[] per : lstObj) {
-                listResult.add(castContadoresToContador(per,tipo));
+                listResult.add(castTareaReportesToReporte(per, tipo));
             }
         } catch (NoResultException e) {
             listResult = null;
@@ -229,7 +230,7 @@ public class GPReporteServicio extends GenericoServicio implements GPReporteLoca
             }
             List<Object[]> lstObj = query.getResultList();
             for (Object[] per : lstObj) {
-                listResult.add(castContadoresToContador(per, tipo));
+                listResult.add(castTareaReportesToReporte(per, tipo));
             }
         } catch (NoResultException e) {
             listResult = null;
@@ -339,7 +340,7 @@ public class GPReporteServicio extends GenericoServicio implements GPReporteLoca
             }
             List<Object[]> lstObj = query.getResultList();
             for (Object[] per : lstObj) {
-                listResult.add(castContadoresToContador(per, tipo));
+                listResult.add(castTareaReportesToReporte(per, tipo));
             }
         } catch (NoResultException e) {
             listResult = null;
@@ -351,7 +352,35 @@ public class GPReporteServicio extends GenericoServicio implements GPReporteLoca
         return listResult;
     }
 
-    private GpReporteTarea castContadoresToContador(Object[] contadores, int tipo) throws Exception {
+    @Override
+    public List<GpReporteActividad> consultarActividades(int empresaId, int tipo, ParamConsulta paramConsulta) throws java.lang.Exception {
+        List<GpReporteActividad> listResult = new ArrayList<>();
+        try {
+            String nativeQuery = "SELECT p.nombre_completo, "
+                    + "ROUND((SUM(tiempo)/60),1) AS Horas "
+                    + "FROM gp_actividades a "
+                    + "INNER JOIN personas p "
+                    + "ON p.id = a.personas_id "
+                    + "WHERE a.tipo = 0 "
+                    + "AND a.fecha_hora >= '2010-01-01' "
+                    + "GROUP BY a.personas_id, p.nombre_completo "
+                    + "ORDER BY nombre_completo ASC";
+            Query query = em.createNativeQuery(nativeQuery);
+            List<Object[]> lstObj = query.getResultList();
+            for (Object[] per : lstObj) {
+                listResult.add(castActividadReportesToReporte(per, tipo));
+            }
+        } catch (NoResultException e) {
+            listResult = null;
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+
+    private GpReporteTarea castTareaReportesToReporte(Object[] contadores, int tipo) throws Exception {
         GpReporteTarea contador = new GpReporteTarea();
         contador.setCantidad(Integer.parseInt(contadores[0].toString()));
         String format = "";
@@ -367,6 +396,13 @@ public class GPReporteServicio extends GenericoServicio implements GPReporteLoca
                 break;
         }
         contador.setFechaInicio(new SimpleDateFormat(format).parse(contadores[1].toString()));
+        return contador;
+    }
+
+    private GpReporteActividad castActividadReportesToReporte(Object[] contadores, int tipo) throws Exception {
+        GpReporteActividad contador = new GpReporteActividad();
+        contador.setNombreCompleto(contadores[0].toString());
+        contador.setTotalHoras(Double.parseDouble(contadores[1].toString()));
         return contador;
     }
 
