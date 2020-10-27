@@ -459,14 +459,18 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
 
     @Override
     public void consultarAfiliadoExistente(AfiliadosBean bean) {
-        AsegAfiliado afiliadoResultado;
+        AsegAfiliado afiliadoResultado = null;
+        List<AsegAfiliado> listaAfiliados= null;
         if (bean.getObjeto() != null) {
             try {
-                afiliadoResultado = getAfiliadoRemoto().consultar(bean.getObjeto().getMaeTipoDocumento(), bean.getObjeto().getNumeroDocumento());
-                if (afiliadoResultado.getId() != null && afiliadoResultado.getId() != 0) {
+                listaAfiliados = getAfiliadoRemoto().consultarPorNumeroDocumento( bean.getObjeto().getNumeroDocumento());
+                if (listaAfiliados != null && listaAfiliados.size() > 0) {
+                    afiliadoResultado = listaAfiliados.get(0);
+                }
+                if (afiliadoResultado != null && afiliadoResultado.getId() != null && afiliadoResultado.getId() != 0) {
                     //se encontró un afiliado
                     //bean.addError("Existe un afiliado registrado con los datos ingresados");
-                    bean.setMensajeAfiliadoExistente("Existe un afiliado registrado con los datos ingresados");
+                    bean.setMensajeAfiliadoExistente("Existe un afiliado registrado con el dato ingresado");
                     bean.setAfiliadoExistente(true);
                 } else {
                     bean.setMensajeAfiliadoExistente("");

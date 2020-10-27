@@ -1155,10 +1155,24 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         try {
             String strQuery = "FROM AsegAfiliados p "
                     + " WHERE p.fechaNacimiento = '" + sdf.format(fechaNacimiento) + "' "
-                    + " AND p.primerApellido = '" + primerApellido + "' "
-                    + " AND p.segundoApellido = '" + segundoApellido + "' "
-                    + " AND p.primerNombre = '" + primerNombre + "' "
-                    + " AND p.segundoNombre = '" + segundoNombre + "' ";
+                    + " AND p.primerApellido = '" + primerApellido + "' ";
+                    //2020-10-26 jyperez INC 319 incluimos la validación por valor NULO
+                    if (segundoApellido == null) {
+                        strQuery = strQuery + " AND p.segundoApellido IS NULL ";
+                    } else if (segundoApellido.equals("")) {
+                        strQuery = strQuery + " AND (p.segundoApellido IS NULL OR p.segundoApellido = '" + segundoApellido + "') ";
+                    } else {
+                        strQuery = strQuery + " AND p.segundoApellido = '" + segundoApellido + "' ";
+                    }
+                    strQuery = strQuery + " AND p.primerNombre = '" + primerNombre + "' ";
+                    if (segundoNombre == null) {
+                        strQuery = strQuery + " AND p.segundoNombre IS NULL ";
+                    } else if (segundoNombre.equals("")) {
+                        strQuery = strQuery + " AND (p.segundoNombre IS NULL OR p.segundoNombre = '" + segundoNombre + "') ";
+                    } else {
+                        strQuery = strQuery + " AND p.segundoNombre = '" + segundoNombre + "' ";
+                    }
+                    
             AsegAfiliados obj = (AsegAfiliados) getEntityManager().createQuery(strQuery).getSingleResult();
             afiliadoResult = castEntidadNegocioCorto(obj);
         } catch (NoResultException e) {
