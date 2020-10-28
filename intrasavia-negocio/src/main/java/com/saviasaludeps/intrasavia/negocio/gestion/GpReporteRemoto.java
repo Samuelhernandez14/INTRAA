@@ -1,6 +1,7 @@
 package com.saviasaludeps.intrasavia.negocio.gestion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.dominio.gestion.GpReporteActividad;
 import com.saviasaludeps.intrasavia.dominio.gestion.GpReporteTarea;
 
 import java.util.List;
@@ -28,5 +29,7 @@ public interface GpReporteRemoto {
     List<GpReporteTarea> consultarTareasFinalizadas(int empresaId, int tipo, ParamConsulta paramConsulta) throws Exception;
     
     List<GpReporteTarea> consultarTareasPendientes(int empresaId, int tipo, ParamConsulta paramConsulta) throws Exception;
+    
+    List<GpReporteActividad> consultarActividades(int empresaId, int tipo, ParamConsulta paramConsulta) throws Exception;
     
 }

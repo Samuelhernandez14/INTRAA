@@ -90,6 +90,19 @@
     border-color: #d4d4d4;
     padding-right: 14px;
 }
+.contenedor-grafica-actividades {
+    overflow-x: scroll;
+    width: 72%;
+    float: left;
+    background: #e8e8e8;
+    height: 330px;
+    padding-top: 10px;
+    padding-left: 14px;
+    border-style: solid;
+    border-width: 2px;
+    border-color: #d4d4d4;
+    padding-right: 14px;
+}
 .jqplot-table-legend{
 
 }
