@@ -32,7 +32,7 @@ public class GpReporteTarea implements Serializable {
 
     }
 
-    public GpReporteTarea(Date fechaInicio, int Cantidad) {
+    public GpReporteTarea(Date fechaInicio, int cantidad) {
         this.fechaInicio = fechaInicio;
         this.cantidad = cantidad;
     }
