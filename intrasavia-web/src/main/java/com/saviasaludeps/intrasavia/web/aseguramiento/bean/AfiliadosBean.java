@@ -232,13 +232,13 @@ public class AfiliadosBean extends Url {
     private List<ReporteAfiliacion> listaReporteAfiliacion;
     
     //2020-10-28 jyperez Ajustes Adición Homónimos
-    private String encabezadoConfirmacion;
     private String mensajeConfirmacion;
+    private List<String> registrosHomonimos;
     
 
     public AfiliadosBean() {
-        encabezadoConfirmacion = "Confirmación";
         mensajeConfirmacion = "¿Desea continuar?";
+        registrosHomonimos = new ArrayList<String>();
         fechaActual = new Date();
         this.objeto = new AsegAfiliado();
         this.objetoAnterior = new AsegAfiliado();
@@ -511,6 +511,7 @@ public class AfiliadosBean extends Url {
     }
 
     public void guardar() {
+        RequestContext.getCurrentInstance().execute("PF('dialogoHomonimo').hide();");
         super.setAccion(ACCION_GUARDAR);
         // valores establecidos por Defecto
         this.objeto.setRegimen(AfiliadosBean.REGIMEN_SUBSIDIADO);
@@ -2836,25 +2837,18 @@ public class AfiliadosBean extends Url {
     public void setTrasladoEPS(boolean trasladoEPS) {
         this.trasladoEPS = trasladoEPS;
     }
-
-    /**
-     * @return the encabezadoConfirmacion
-     */
-    public String getEncabezadoConfirmacion() {
-        return encabezadoConfirmacion;
-    }
-
-    /**
-     * @param encabezadoConfirmacion the encabezadoConfirmacion to set
-     */
-    public void setEncabezadoConfirmacion(String encabezadoConfirmacion) {
-        this.encabezadoConfirmacion = encabezadoConfirmacion;
-    }
     
-    public String validarMensajeConfirmacion() {
+    public void validarMensajeConfirmacion() {
         // validamos si existen homónimos para la configuración de valores del objeto
         getAfiliadosServicio().consultarAfiliadosHomonimos(this);
-        return this.mensajeConfirmacion;
+        //revisamos que se haya obtenido respuesta de la consulta de homónimos, dependiendo de eso
+        // se muestra el dialogo, si no entonces se realiza la ejecución de la funcionalidad de guardar.
+        if (this.registrosHomonimos != null && this.registrosHomonimos.size() > 0) {
+            RequestContext.getCurrentInstance().update("frmHomonimo");
+            RequestContext.getCurrentInstance().execute("PF('dialogoHomonimo').show()");
+        } else {
+            guardar();
+        }
     }
 
     /**
@@ -2869,6 +2863,20 @@ public class AfiliadosBean extends Url {
      */
     public void setMensajeConfirmacion(String mensajeConfirmacion) {
         this.mensajeConfirmacion = mensajeConfirmacion;
+    }
+
+    /**
+     * @return the regitrosHomonimos
+     */
+    public List<String> getRegistrosHomonimos() {
+        return registrosHomonimos;
+    }
+
+    /**
+     * @param registrosHomonimos the regitrosHomonimos to set
+     */
+    public void setRegistrosHomonimos(List<String> registrosHomonimos) {
+        this.registrosHomonimos = registrosHomonimos;
     }
 
 }

@@ -1237,8 +1237,8 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         List<AsegAfiliado> listResult = new ArrayList();
         try {
             String strQuery = "FROM AsegAfiliados p "
-                    + " WHERE SOUNDEX(CONCAT(p.primerNombre,p.segundoNombre,p.primerApellido,p.segundoApellido)) "
-                    + " = SOUNDEX("+ primerNombre+segundoNombre+primerApellido+segundoApellido +") ";
+                    + " WHERE SOUNDEX(CONCAT(p.primerNombre,IFNULL(p.segundoNombre,''),p.primerApellido,IFNULL(p.segundoApellido,''))) "
+                    + " = SOUNDEX('"+ primerNombre+segundoNombre+primerApellido+segundoApellido +"') ";
             List<AsegAfiliados> list = getEntityManager().createQuery(strQuery)
                     .getResultList();
             for (AsegAfiliados per : list) {

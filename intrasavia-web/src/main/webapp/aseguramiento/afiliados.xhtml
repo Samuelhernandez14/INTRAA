@@ -1321,7 +1321,7 @@
                                     <p:column colspan="4" style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
                                             <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
-                                            <p:remoteCommand name="guardarRemote" action ="#{afiliadosBean.guardar}" update="panelCrear1,panelCrear2,panelCrear3,panelCrear4,panelCrear5,panelCrear6,panelCrear7,panelCrear9,panelCrear10"/>
+                                            <p:remoteCommand name="guardarRemote" action ="#{afiliadosBean.validarMensajeConfirmacion}" update="panelCrear1,panelCrear2,panelCrear3,panelCrear4,panelCrear5,panelCrear6,panelCrear7,panelCrear9,panelCrear10"/>
                                             <p:commandButton value="Cerrar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true"/>
                                         </h:panelGroup>
                                     </p:column>
@@ -2461,6 +2461,42 @@
                                 </p:row>
                             </f:facet>
                         </p:panelGrid>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+            
+            <!-- Dialogo Mensaje Homónimos -->
+            <p:dialog header="Homónimo Fonético" widgetVar="dialogoHomonimo" appendTo="@(body)" modal="true" width="60%" dynamic="true">
+                <p:scrollPanel mode="native">
+                    <h:form id="frmHomonimo">
+
+                        <p:panelGrid style="width: 100%;" id="panelGridHomonimo" >
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel value="El afiliado que està tratando de ingresar presenta simlitud fonética con los registros que se detallan a continuación. por favor. Por favor valide el usuario y evite generar duplicidades. ¿Está seguro de guardar este registro?"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <p:dataList value="#{afiliadosBean.registrosHomonimos}" var="homonimo" type="ordered">
+                                        #{homonimo}
+                                    </p:dataList>
+                                </p:column>
+                            </p:row>
+
+                            <f:facet name="footer" >
+                                <p:row>
+                                    <p:column colspan="8" style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                            <p:remoteCommand name="guardarHomonimoRemote" action ="#{afiliadosBean.guardar()}" />
+                                            <p:commandButton value="Si" type="button" onclick="guardarHomonimoRemote()" validateClient="true"/>
+                                            <p:commandButton value="No" type="button" onclick="PF('dialogoHomonimo').hide()" immediate="true"/>
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>

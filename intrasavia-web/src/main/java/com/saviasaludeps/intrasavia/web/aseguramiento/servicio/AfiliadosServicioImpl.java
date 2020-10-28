@@ -884,35 +884,36 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
     @Override
     public void consultarAfiliadosHomonimos(AfiliadosBean bean) {
         List<AsegAfiliado> listaAfiliadosHomonimos;
-        String mensaje = "";
-        String registros = "";
-        String encabezadoMensaje = "";
+        List<String> listaHomonimos = new ArrayList<>();
         int i= 0;
+        int id = 0;
         try {
+            if (bean.getObjeto().getId() != null) {
+                id = bean.getObjeto().getId();
+            }
             listaAfiliadosHomonimos = getAfiliadoRemoto().consultarPorFoneticos(bean.getObjeto().getPrimerApellido(), bean.getObjeto().getSegundoApellido(), bean.getObjeto().getPrimerNombre(), bean.getObjeto().getSegundoNombre());
             if (listaAfiliadosHomonimos != null && listaAfiliadosHomonimos.size() > 0) {
                 // generamos el mensaje para dar resultados
                 for (AsegAfiliado reg: listaAfiliadosHomonimos) {
-                    if (i < 2) {
-                        registros = registros + bean.getHashTiposDocumento().get(reg.getMaeTipoDocumento()).getValor() + reg.getNumeroDocumento() + " - " +  reg.getPrimerNombre() +" " + reg.getSegundoNombre() + " " + reg.getPrimerApellido() + " " + reg.getSegundoApellido() + "\n";
+                    if (i < 5 && reg.getId().compareTo(id) != 0) {
+                        //mensaje = mensaje + bean.getHashTiposDocumento().get(reg.getMaeTipoDocumento()).getValor() + reg.getNumeroDocumento() + " - " +  reg.getPrimerNombre() +" " + reg.getSegundoNombre() + " " + reg.getPrimerApellido() + " " + reg.getSegundoApellido() + "\n";
+                        listaHomonimos.add(bean.getHashTiposDocumento().get(reg.getMaeTipoDocumento()).getValor()+ " " + reg.getNumeroDocumento() + " - " +  reg.getPrimerNombre() +" " + validarMensajeNulo(reg.getSegundoNombre()) + " " + reg.getPrimerApellido() + " " + validarMensajeNulo(reg.getSegundoApellido()));
                         i++;
                     }
                 }
-                mensaje = " El afiliado que està tratando de ingresar presenta simlitud fonética con los registros que se detallan a continuación. por favor."
-                        + " Por favor valide el usuario y evite generar duplicidades. ¿Está seguro de guardar este registro?\n";
-                mensaje = mensaje + registros;
-                encabezadoMensaje = "Homónimo Fonético";
-            } else {
-                mensaje = "¿Desea continuar?";
-                encabezadoMensaje = "Confirmación";
             }
-            bean.setMensajeConfirmacion(mensaje);
-            bean.setEncabezadoConfirmacion(encabezadoMensaje);
+            bean.setRegistrosHomonimos(listaHomonimos);
         } catch (Exception ex) {
             Logger.getLogger(AfiliadosServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
-            bean.setMensajeConfirmacion("¿Desea continuar?");
-            bean.setEncabezadoConfirmacion("Confirmación");
-        } 
+            bean.setRegistrosHomonimos(listaHomonimos);
+        }
+    }
+    
+    public String validarMensajeNulo(String mensaje) {
+        if (mensaje == null) {
+            mensaje = "";
+        }
+        return mensaje;
     }
 
 }
