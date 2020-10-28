@@ -241,6 +241,9 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
                         if (getTareaRemoto().validarPendientesPorTarea(agrupadorOriginal.getId()) > 0) {
                             throw new Exception("No se borro la carpeta '" + agrupadorOriginal.getNombre() + "' dado que tiene tareas asignadas");
                         }
+                        if (getAgrupadorRemoto().consultarTodos(bean.getObjeto().getId(), null).size() == 1){
+                            throw new Exception("No se borro la carpeta '" + agrupadorOriginal.getNombre() + "' dado que es la única en este proyecto");
+                        }
                         getAgrupadorRemoto().eliminar(agrupadorOriginal.getId());
                     } catch (Exception e) {
                         bean.addMensaje(e.getMessage());

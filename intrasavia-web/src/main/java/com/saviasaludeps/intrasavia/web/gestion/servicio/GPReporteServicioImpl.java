@@ -3,7 +3,6 @@ package com.saviasaludeps.intrasavia.web.gestion.servicio;
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
-import com.saviasaludeps.intrasavia.dominio.gestion.GpReporteTarea;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
@@ -93,17 +92,22 @@ public class GPReporteServicioImpl extends AccionesBO implements GPReporteServic
 
     private void listar(GPReporteBean bean) {
         try {
-            if (bean.getProyectoFiltro() != null) {
-                bean.getParamConsulta().setParametroConsulta5(bean.getProyectoFiltro().getId());
-            } else {
-                bean.getParamConsulta().setParametroConsulta5(null);
-            }
+            Integer estadosProyecto[] = {
+                Proyecto.ESTADO_EN_PROCESO,
+                Proyecto.ESTADO_FINALIZADO,
+                Proyecto.ESTADO_PENDIENTE,};
+            bean.getParamConsulta().setParametroConsulta4(estadosProyecto);
             if (bean.getAgrupadorFiltro() != null) {
                 bean.getParamConsulta().setParametroConsulta6(bean.getAgrupadorFiltro().getId());
             } else {
                 bean.getParamConsulta().setParametroConsulta6(null);
             }
             if (bean.getPersonaFiltro() != null) {
+                bean.getParamConsulta().setParametroConsulta7(bean.getPersonaFiltro().getId());
+            } else {
+                bean.getParamConsulta().setParametroConsulta7(null);
+            }
+            if (bean.getProyectoFiltro() != null) {
                 bean.getParamConsulta().setParametroConsulta7(bean.getPersonaFiltro().getId());
             } else {
                 bean.getParamConsulta().setParametroConsulta7(null);
@@ -120,16 +124,21 @@ public class GPReporteServicioImpl extends AccionesBO implements GPReporteServic
             }
             bean.setListaTareasVencidaSinTerminar(getReporteRemoto().consultarTareasVencidasSinTerminar(
                     bean.getConexion().getEmpresa().getId(),
-                    GpReporteTarea.TIPO_DIARIO,
+                    bean.getTipo(),
                     bean.getParamConsulta()));
             bean.setListaTareasFinalizadas(getReporteRemoto().consultarTareasFinalizadas(
                     bean.getConexion().getEmpresa().getId(),
-                    GpReporteTarea.TIPO_DIARIO,
+                    bean.getTipo(),
                     bean.getParamConsulta()));
             bean.setListaTareasPendientes(getReporteRemoto().consultarTareasPendientes(
                     bean.getConexion().getEmpresa().getId(),
-                    GpReporteTarea.TIPO_DIARIO,
+                    bean.getTipo(),
                     bean.getParamConsulta()));
+            bean.setListaActividades(getReporteRemoto().consultarActividades(
+                    bean.getConexion().getEmpresa().getId(),
+                    bean.getTipo(),
+                    bean.getParamConsulta()
+            ));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
