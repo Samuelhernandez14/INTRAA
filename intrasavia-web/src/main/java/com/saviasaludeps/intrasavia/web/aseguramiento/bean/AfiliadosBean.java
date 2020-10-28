@@ -121,6 +121,7 @@ public class AfiliadosBean extends Url {
     public final static String CONDICION_DISCAPACIDAD_TEMPORAL = "2";
     public final static String CAUSA_NOVEDAD_MOVILIDAD_INGRESO_SUBSIDIADO = "IS-36";
     
+    
     public final static int TIPO_ARCHIVO_NOVEDADES = 50;
 
     private AfiliadosServicioIface afiliadoServicio;
@@ -229,8 +230,15 @@ public class AfiliadosBean extends Url {
     //Objetos reporte afiliciacion
     private ReporteAfiliacion reporteAfiliacion;
     private List<ReporteAfiliacion> listaReporteAfiliacion;
+    
+    //2020-10-28 jyperez Ajustes Adición Homónimos
+    private String encabezadoConfirmacion;
+    private String mensajeConfirmacion;
+    
 
     public AfiliadosBean() {
+        encabezadoConfirmacion = "Confirmación";
+        mensajeConfirmacion = "¿Desea continuar?";
         fechaActual = new Date();
         this.objeto = new AsegAfiliado();
         this.objetoAnterior = new AsegAfiliado();
@@ -2827,6 +2835,40 @@ public class AfiliadosBean extends Url {
      */
     public void setTrasladoEPS(boolean trasladoEPS) {
         this.trasladoEPS = trasladoEPS;
+    }
+
+    /**
+     * @return the encabezadoConfirmacion
+     */
+    public String getEncabezadoConfirmacion() {
+        return encabezadoConfirmacion;
+    }
+
+    /**
+     * @param encabezadoConfirmacion the encabezadoConfirmacion to set
+     */
+    public void setEncabezadoConfirmacion(String encabezadoConfirmacion) {
+        this.encabezadoConfirmacion = encabezadoConfirmacion;
+    }
+    
+    public String validarMensajeConfirmacion() {
+        // validamos si existen homónimos para la configuración de valores del objeto
+        getAfiliadosServicio().consultarAfiliadosHomonimos(this);
+        return this.mensajeConfirmacion;
+    }
+
+    /**
+     * @return the mensajeConfirmacion
+     */
+    public String getMensajeConfirmacion() {
+        return mensajeConfirmacion;
+    }
+
+    /**
+     * @param mensajeConfirmacion the mensajeConfirmacion to set
+     */
+    public void setMensajeConfirmacion(String mensajeConfirmacion) {
+        this.mensajeConfirmacion = mensajeConfirmacion;
     }
 
 }

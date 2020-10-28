@@ -66,4 +66,10 @@ public interface AfiliadosServicioIface {
      * @param bean 
      */
     public void reporteAfiliacion(AfiliadosBean bean);
+    
+    /**
+     * 
+     * @param bean 
+     */
+    public void consultarAfiliadosHomonimos(AfiliadosBean bean);
 }

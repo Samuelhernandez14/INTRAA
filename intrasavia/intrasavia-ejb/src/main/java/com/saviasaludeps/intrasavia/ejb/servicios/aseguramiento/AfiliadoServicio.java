@@ -1232,4 +1232,26 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         return listResult;
     }
 
+    @Override
+    public List<AsegAfiliado> consultarPorFoneticos(String primerApellido, String segundoApellido, String primerNombre, String segundoNombre) throws java.lang.Exception {
+        List<AsegAfiliado> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM AsegAfiliados p "
+                    + " WHERE SOUNDEX(CONCAT(p.primerNombre,p.segundoNombre,p.primerApellido,p.segundoApellido)) "
+                    + " = SOUNDEX("+ primerNombre+segundoNombre+primerApellido+segundoApellido +") ";
+            List<AsegAfiliados> list = getEntityManager().createQuery(strQuery)
+                    .getResultList();
+            for (AsegAfiliados per : list) {
+                listResult.add(castEntidadNegocioLargo(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+
 }
