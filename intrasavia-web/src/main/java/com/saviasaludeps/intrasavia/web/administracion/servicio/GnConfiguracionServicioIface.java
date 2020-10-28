@@ -17,10 +17,4 @@ public interface GnConfiguracionServicioIface {
      * @param bean 
      */
     void Accion(GnConfiguracionBean bean);
-    
-    /**
-     * Métodopara carhas inicial de variables
-     * @param bean 
-     */
-    void cargaInial(GnConfiguracionBean bean);
 }

@@ -264,7 +264,7 @@ public class PrestadoresServicio extends GenericoServicio implements Prestadores
             String strQuery = "FROM CntPrestadorSedes p "
                  + "WHERE p.municipioDivipola = '" + divipola + "' "
                  + "AND p.estadoSede = '1' "
-                 + "AND p.nivelAtencion = 1"
+                 + "AND p.nivelAtencion = 1 "
                  + "ORDER BY p.id ";
             List<CntPrestadorSedes> list = getEntityManager().createQuery(strQuery).getResultList();
             for (CntPrestadorSedes per : list) {
@@ -293,6 +293,31 @@ public class PrestadoresServicio extends GenericoServicio implements Prestadores
             for (CntPrestadorSedes per : list) {
                 CntPrestadorSede obj = castPrestadorSedesEntidadNegocio(per);
                 hashResult.put(obj.getId().toString(), obj);
+            }
+        } catch (NoResultException e) {
+            hashResult = new HashMap();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return hashResult;
+    }
+    
+    @Override
+    public HashMap<Integer, CntPrestadorSede> consultarHashSedesPorDiviPoli(String divipola) throws Exception {
+        HashMap<Integer, CntPrestadorSede> hashResult = new HashMap();
+        String strQuery = "FROM CntPrestadorSedes p "
+                                 + "WHERE p.municipioDivipola = '" + divipola + "' "
+                                 + "AND p.estadoSede = '1' "
+                                 + "AND p.nivelAtencion = 1 "
+                                 + "ORDER BY p.id ";
+        try {
+            Query query = getEntityManager().createQuery(strQuery);
+            List<CntPrestadorSedes> list = query.getResultList();
+            for (CntPrestadorSedes per : list) {
+                CntPrestadorSede obj = castPrestadorSedesEntidadNegocio(per);
+                hashResult.put(obj.getId(), obj);
             }
         } catch (NoResultException e) {
             hashResult = new HashMap();

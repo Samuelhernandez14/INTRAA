@@ -508,7 +508,7 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
         }
         return hashUsuarios;
     }
-
+    
     @Override
     public List<Usuario> consultarSegmentado(int empresaId, int tipo, int tamano, String cadena) throws Exception {
         List<Usuario> listResult = new ArrayList();
@@ -547,6 +547,30 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
             }
         }
         return listResult;
+    }
+    
+    @Override
+    public HashMap<Integer, Usuario> consultarHashTodosSimplificado(int empresaId) throws Exception {
+        HashMap<Integer, Usuario> hashUsuarios = new HashMap();
+        String strQuery = "FROM Usuarios u"
+                + " LEFT JOIN u.perfilesId p"
+                + " WHERE u.empresasId.id = :empresa_id";
+        try {
+            Query query = getEntityManager().createQuery(strQuery);
+            query.setParameter("empresa_id", empresaId);
+            List<Object> list = query.getResultList();
+            for (Object obj : list) {
+                Usuario usu = UsuarioServicio.CastEntidadNegocionSimple((Usuarios) ((Object[]) obj)[0]);
+                hashUsuarios.put(usu.getId(), usu);
+            }
+        } catch (NoResultException e) {
+            hashUsuarios = new HashMap();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return hashUsuarios;
     }
 
     public static Usuario castEntidadNegocioCorto(Usuarios per) {

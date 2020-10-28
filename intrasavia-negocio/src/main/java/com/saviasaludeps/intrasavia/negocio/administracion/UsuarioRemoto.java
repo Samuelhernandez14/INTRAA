@@ -152,4 +152,12 @@ public interface UsuarioRemoto {
      * @throws Exception 
      */
     List<Usuario> consultarPorEmpresaSimplificado(int empresaId) throws Exception;
+    
+    /**
+     * Método para consultar los usuarios de una empresa con datos basicos
+     * @param empresaId
+     * @return HashMap con Integer y Usuario.
+     * @throws Exception 
+     */
+    HashMap<Integer, Usuario> consultarHashTodosSimplificado(int empresaId) throws Exception;
 }
