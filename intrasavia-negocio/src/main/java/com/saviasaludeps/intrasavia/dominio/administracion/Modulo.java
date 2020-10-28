@@ -113,6 +113,8 @@ public class Modulo extends Auditoria {
     public static final int ID_CONSULTAR_AFILIADO_PQRSF = 96;
     
     public static final int ID_GN_CONFIGURACION = 101;
+    
+    public static final int ID_GESTION_PROGRAMA = 104;
 
     public Modulo() {
     }
