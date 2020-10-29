@@ -232,12 +232,13 @@ public class AfiliadosBean extends Url {
     private List<ReporteAfiliacion> listaReporteAfiliacion;
     
     //2020-10-28 jyperez Ajustes Adición Homónimos
-    private String mensajeConfirmacion;
     private List<String> registrosHomonimos;
+    //variable con la cual controlaremos la accion de la ventaja (acción crear = true - acción modificar = false)
+    private boolean accionCrear;
     
 
     public AfiliadosBean() {
-        mensajeConfirmacion = "¿Desea continuar?";
+        accionCrear = true;
         registrosHomonimos = new ArrayList<String>();
         fechaActual = new Date();
         this.objeto = new AsegAfiliado();
@@ -492,7 +493,8 @@ public class AfiliadosBean extends Url {
     }
 
     public void crear() {
-
+        //2020-10-29 jyperez se inicializa variable para manejar ventana de homonimos
+        accionCrear = true;
         super.setAccion(ACCION_CREAR);
         getAfiliadosServicio().Accion(this);
         marcarBeneficiario();
@@ -535,6 +537,8 @@ public class AfiliadosBean extends Url {
     }
 
     public void editar(int _id) {
+        //2020-10-29 jyperez se inicializa variable para manejar ventana de homonimos
+        accionCrear = false;
         getObjeto().setId(_id);
         super.setAccion(ACCION_EDITAR);
         // adicionamos acá la condición de que consulte por residencia
@@ -580,6 +584,7 @@ public class AfiliadosBean extends Url {
     }
 
     public void modificar() {
+        RequestContext.getCurrentInstance().execute("PF('dialogoHomonimo').hide();");
         super.setAccion(ACCION_MODIFICAR);
         this.objeto.setFechaCambioEstadoEps(this.objeto.getFechaNovedad());
         //si el cambio es una reactivacion ( osea a estado Activo)
@@ -2847,22 +2852,20 @@ public class AfiliadosBean extends Url {
             RequestContext.getCurrentInstance().update("frmHomonimo");
             RequestContext.getCurrentInstance().execute("PF('dialogoHomonimo').show()");
         } else {
-            guardar();
+            if (accionCrear) {
+                guardar();
+            } else {
+                modificar();
+            }
         }
     }
-
-    /**
-     * @return the mensajeConfirmacion
-     */
-    public String getMensajeConfirmacion() {
-        return mensajeConfirmacion;
-    }
-
-    /**
-     * @param mensajeConfirmacion the mensajeConfirmacion to set
-     */
-    public void setMensajeConfirmacion(String mensajeConfirmacion) {
-        this.mensajeConfirmacion = mensajeConfirmacion;
+    
+    public void validarAccion() {
+        if (accionCrear) {
+            guardar();
+        } else {
+            modificar();
+        }
     }
 
     /**
@@ -2877,6 +2880,20 @@ public class AfiliadosBean extends Url {
      */
     public void setRegistrosHomonimos(List<String> registrosHomonimos) {
         this.registrosHomonimos = registrosHomonimos;
+    }
+
+    /**
+     * @return the accionCrear
+     */
+    public boolean isAccionCrear() {
+        return accionCrear;
+    }
+
+    /**
+     * @param accionCrear the accionCrear to set
+     */
+    public void setAccionCrear(boolean accionCrear) {
+        this.accionCrear = accionCrear;
     }
 
 }

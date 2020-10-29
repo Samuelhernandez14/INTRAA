@@ -2048,7 +2048,7 @@
                                     <p:column colspan="4" style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
                                             <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true"/>
-                                            <p:remoteCommand name="modificarRemote" action ="#{afiliadosBean.modificar}" update="panelEditar1,panelEditar2,panelEditar3,panelEditar4,panelEditar5,panelEditar6,panelEditar7,panelEditar8,panelEditar9"/>
+                                            <p:remoteCommand name="modificarRemote" action ="#{afiliadosBean.validarMensajeConfirmacion}" update="panelEditar1,panelEditar2,panelEditar3,panelEditar4,panelEditar5,panelEditar6,panelEditar7,panelEditar8,panelEditar9"/>
                                             <p:commandButton value="Cerrar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true"/>
                                         </h:panelGroup>
                                     </p:column>
@@ -2473,7 +2473,7 @@
                         <p:panelGrid style="width: 100%;" id="panelGridHomonimo" >
                             <p:row>
                                 <p:column>
-                                    <p:outputLabel value="El afiliado que està tratando de ingresar presenta simlitud fonética con los registros que se detallan a continuación. por favor. Por favor valide el usuario y evite generar duplicidades. ¿Está seguro de guardar este registro?"/>
+                                    <p:outputLabel value="El afiliado que está tratando de ingresar presenta simlitud fonética con los registros que se detallan a continuación. Por favor valide el usuario y evite generar duplicidades. ¿Está seguro de guardar este registro?"/>
                                 </p:column>
                             </p:row>
                             <p:row>
@@ -2488,7 +2488,7 @@
                                 <p:row>
                                     <p:column colspan="8" style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                            <p:remoteCommand name="guardarHomonimoRemote" action ="#{afiliadosBean.guardar()}" />
+                                            <p:remoteCommand name="guardarHomonimoRemote" action ="#{afiliadosBean.validarAccion()}" />
                                             <p:commandButton value="Si" type="button" onclick="guardarHomonimoRemote()" validateClient="true"/>
                                             <p:commandButton value="No" type="button" onclick="PF('dialogoHomonimo').hide()" immediate="true"/>
                                         </h:panelGroup>
