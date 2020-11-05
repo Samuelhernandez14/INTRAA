@@ -76,6 +76,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
         StringBuilder builderCadena = new StringBuilder();
         PreparedStatement preparedStatement;
         ResultSet resultSet;
+        int cantidadRegistros = 0;
         try {
              
             String strQuery = "SELECT cmf.nit, cmf.ips, cmf.numero_facturado, "
@@ -90,7 +91,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
             
             
             dbConnection = this.getConnection();
-            
+ 
             if (paramConsulta.getParametroConsulta1() != null
                     && paramConsulta.getParametroConsulta2() != null) {
 
@@ -110,7 +111,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
 
                 preparedStatement = dbConnection.prepareStatement(strQuery);
                 resultSet = preparedStatement.executeQuery();
-
+               
                 while (resultSet.next()) {
                     builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("nit")));
                     builderCadena.append(SEPARADOR);
@@ -153,6 +154,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(resultSet.getString("fecha_radicacion"));
                     builderCadena.append("\n");
+                    cantidadRegistros++;
                 }
             }
           
@@ -160,10 +162,13 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
               StringBuilder builderFinal = new StringBuilder(); 
               builderFinal.append(ENCABEZADO_MOTIVOS);
               builderFinal.append(builderCadena);
-              reporte.setContenidoEnBytes(builderFinal.toString().getBytes());
+              //reporte.setContenidoEnBytes(builderFinal.toString().getBytes());
+              reporte.setContenidoEnString(builderFinal.toString());
+              reporte.setCantidadRegistros(cantidadRegistros);
             }
         } catch (NoResultException e) {
             reporte = new Reporte();
+            reporte.setObservacion(e.getMessage());
         } catch (Exception e) {
             Exception(CONSULTAR_TODOS, e);
         } finally {
@@ -181,6 +186,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
         PreparedStatement preparedStatement;
         ResultSet resultSet;
         StringBuilder builderCadena = new StringBuilder();
+        int cantidadRegistros = 0;
         try {
             String strQuery = "SELECT cmf.nit, cmf.ips, cmf.fecha_radicacion, cmf.numero_facturado, cmf.numero_radicado, "
                     + " cmf.valor_factura, cmd.tipo_documento, cmd.documento, cmd.nombre_completo_afiliado,"
@@ -223,7 +229,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                 estados.put(String.valueOf(CmGlosaRespuesta.TIPO_RESPUESTA_RESPUESTA), CmGlosaRespuesta.getTipoRespuestaStr(CmGlosaRespuesta.TIPO_RESPUESTA_RESPUESTA));
                 estados.put(String.valueOf(CmGlosaRespuesta.TIPO_RESPUESTA_CONCILIACION),CmGlosaRespuesta.getTipoRespuestaStr(CmGlosaRespuesta.TIPO_RESPUESTA_CONCILIACION));
                 estados.put(String.valueOf(CmGlosaRespuesta.TIPO_RESPUESTA_RATIFICACION) ,CmGlosaRespuesta.getTipoRespuestaStr(CmGlosaRespuesta.TIPO_RESPUESTA_RATIFICACION)); 
-               
+                
                 while (resultSet.next()) {
                     builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("nit")));
                     builderCadena.append(SEPARADOR);
@@ -290,6 +296,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     builderCadena.append(SEPARADOR);
                     builderCadena.append("Si");
                     builderCadena.append("\n");
+                    cantidadRegistros++;
                 }
             }
                 
@@ -297,10 +304,13 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
               StringBuilder builderFinal = new StringBuilder(); 
               builderFinal.append(ENCABEZADO_RESPUESTA_DETALLES);
               builderFinal.append(builderCadena);
-              reporte.setContenidoEnBytes(builderFinal.toString().getBytes());
+              //reporte.setContenidoEnBytes(builderFinal.toString().getBytes());
+              reporte.setContenidoEnString(builderFinal.toString());
+              reporte.setCantidadRegistros(cantidadRegistros);
             }
         } catch (NoResultException e) {
             reporte = new Reporte();
+            reporte.setObservacion(e.getMessage());
         } catch (Exception e) {
             Exception(CONSULTAR_TODOS, e);
         } finally {
@@ -318,6 +328,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
         PreparedStatement preparedStatement;
         ResultSet resultSet;
         StringBuilder builderCadena = new StringBuilder();
+        int cantidadRegistros = 0;
         try {
             
             String strQuery = "SELECT cmf.nit, cmf.ips, cmf.fecha_radicacion, cmf.numero_facturado, cmf.numero_radicado, "
@@ -350,7 +361,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                 
                 preparedStatement = dbConnection.prepareStatement(strQuery);
                 resultSet = preparedStatement.executeQuery();
-  
+               
                 while (resultSet.next()) {
                     builderCadena.append(Util.filtroSupresionSaltoLinea(resultSet.getString("nit")));
                     builderCadena.append(SEPARADOR);
@@ -383,6 +394,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     valorPendinteActual = valorPendinteActual.replace(SEPARADOS_PUNTO, SEPARADOS_COMA);
                     builderCadena.append(valorPendinteActual);
                     builderCadena.append("\n");
+                    cantidadRegistros++;
                 }
             }
                 
@@ -390,10 +402,13 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
               StringBuilder builderFinal = new StringBuilder(); 
               builderFinal.append(ENCABEZADO_DETALLES_SIN_RESPUESTA);
               builderFinal.append(builderCadena);
-              reporte.setContenidoEnBytes(builderFinal.toString().getBytes());
+              //reporte.setContenidoEnBytes(builderFinal.toString().getBytes());
+              reporte.setContenidoEnString(builderFinal.toString());
+              reporte.setCantidadRegistros(cantidadRegistros);
             }
         } catch (NoResultException e) {
             reporte = new Reporte();
+            reporte.setObservacion(e.getMessage());
         } catch (Exception e) {
             Exception(CONSULTAR_TODOS, e);
         } finally {
@@ -411,6 +426,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
         PreparedStatement preparedStatement;
         ResultSet resultSet;
         StringBuilder builderCadena = new StringBuilder();
+        int cantidadRegistros = 0;
         try {
             String strQuery = " SELECT cmf.nit, cmf.ips , cmf.fecha_radicacion, cmf.numero_facturado, cmf.numero_radicado,"
                     + " cmd.tipo_documento , cmd.documento , cmd.nombre_completo_afiliado, "
@@ -430,7 +446,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     + " on cmr.id = cmrd.cm_glosa_respuestas_id "
                     + " where 1 = 1 ";           
             dbConnection = this.getConnection();
-            
+           
             if (paramConsulta.getParametroConsulta1() != null
                     && paramConsulta.getParametroConsulta2() != null) {
 
@@ -455,7 +471,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                 estados.put(String.valueOf(CmGlosaRespuesta.TIPO_RESPUESTA_RESPUESTA), CmGlosaRespuesta.getTipoRespuestaStr(CmGlosaRespuesta.TIPO_RESPUESTA_RESPUESTA));
                 estados.put(String.valueOf(CmGlosaRespuesta.TIPO_RESPUESTA_CONCILIACION),CmGlosaRespuesta.getTipoRespuestaStr(CmGlosaRespuesta.TIPO_RESPUESTA_CONCILIACION));
                 estados.put(String.valueOf(CmGlosaRespuesta.TIPO_RESPUESTA_RATIFICACION) ,CmGlosaRespuesta.getTipoRespuestaStr(CmGlosaRespuesta.TIPO_RESPUESTA_RATIFICACION)); 
-
+              
                 while (resultSet.next()) {
                     
                     String[] fechasRepuestas = filtroValoresRetorno(resultSet.getString("fechas_creacion_respuesta"));                     
@@ -540,6 +556,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(observacionesRespueta[2]);  
                     builderCadena.append("\n");
+                    cantidadRegistros++;
                 }
             }
                 
@@ -547,10 +564,13 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
               StringBuilder builderFinal = new StringBuilder(); 
               builderFinal.append(ENCABEZADO_REPUESTAS_POR_DETALLE);
               builderFinal.append(builderCadena);
-              reporte.setContenidoEnBytes(builderFinal.toString().getBytes());
+              //reporte.setContenidoEnBytes(builderFinal.toString().getBytes());
+              reporte.setContenidoEnString(builderFinal.toString());
+              reporte.setCantidadRegistros(cantidadRegistros);
             }
         } catch (NoResultException e) {
             reporte = new Reporte();
+            reporte.setObservacion(e.getMessage());
         } catch (Exception e) {
             Exception(CONSULTAR_TODOS, e);
         } finally {

@@ -2845,19 +2845,20 @@ public class AfiliadosBean extends Url {
     
     public void validarMensajeConfirmacion() {
         // validamos si existen homónimos para la configuración de valores del objeto
-        getAfiliadosServicio().consultarAfiliadosHomonimos(this);
+        // 2020-10-30 se comenta código teniendo en cuenta que debemos mejorar los tiempos de los registros homónimos
+        //getAfiliadosServicio().consultarAfiliadosHomonimos(this);
         //revisamos que se haya obtenido respuesta de la consulta de homónimos, dependiendo de eso
         // se muestra el dialogo, si no entonces se realiza la ejecución de la funcionalidad de guardar.
-        if (this.registrosHomonimos != null && this.registrosHomonimos.size() > 0) {
+        /*if (this.registrosHomonimos != null && this.registrosHomonimos.size() > 0) {
             RequestContext.getCurrentInstance().update("frmHomonimo");
             RequestContext.getCurrentInstance().execute("PF('dialogoHomonimo').show()");
-        } else {
+        } else {*/
             if (accionCrear) {
                 guardar();
             } else {
                 modificar();
             }
-        }
+        //}
     }
     
     public void validarAccion() {

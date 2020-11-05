@@ -5,23 +5,26 @@
  */
 package com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio;
 
+import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmInforme;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.Reporte;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmInformeRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.ReporteCuentasMedicasRemoto;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean.ReporteCuentasMedicasBean;
+import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.utilidades.ReportesCargaMasivaHilo;
+import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
 import java.io.IOException;
 import java.io.OutputStream;
-import java.text.SimpleDateFormat;
 import java.util.Date;
 import javax.faces.context.ExternalContext;
 import javax.faces.context.FacesContext;
 
 /**
  *
- * @author Jaime Andres Olarte
+ * @author jperezn
  */
 public class ReporteCuentasMedicasServicioImpl extends AccionesBO implements ReporteCuentasMedicasServicioIface {
 
@@ -32,12 +35,19 @@ public class ReporteCuentasMedicasServicioImpl extends AccionesBO implements Rep
     private ReporteCuentasMedicasRemoto getReporteCuentasMedicasRemoto() throws Exception {
         return (ReporteCuentasMedicasRemoto) RemotoEJB.getEJBRemoto(("ReporteCuentasMedicasServicio"), ReporteCuentasMedicasRemoto.class.getName());
     }
+    
+    private CmInformeRemoto getCmInformeRemoto() throws Exception {
+        return (CmInformeRemoto) RemotoEJB.getEJBRemoto(("CmInformeServicio"), CmInformeRemoto.class.getName());
+    }
 
     @Override
     public void Accion(ReporteCuentasMedicasBean bean) {
         if (super.ValidarSesion(bean)) {
             switch (bean.getAccion()) {
-                case Url.ACCION_VER:
+                case Url.ACCION_LISTAR:
+                    listar(bean);
+                    break;
+                case Url.ACCION_CREAR:
                     procesarTipoInforme(bean);
                     break;
             }
@@ -55,41 +65,29 @@ public class ReporteCuentasMedicasServicioImpl extends AccionesBO implements Rep
 
     private void procesarTipoInforme(ReporteCuentasMedicasBean bean) {
         try {
-            String mensajeProceso = "Informe generado exitosamente.";
-            Reporte reporte = null;
-            SimpleDateFormat sdf = new SimpleDateFormat("YYYYMMddHHmmss");
-            String postname = sdf.format(new Date());
-            switch (bean.getObjeto().getTipoReporte()) {
-                case Reporte.REPORTE_MOTIVOS:
-                    reporte = getReporteCuentasMedicasRemoto().generarReporteMotivos(bean.getParamConsulta());
-                    reporte.setNombreReporte("reporteMotivos_"+postname+".txt");
-                    break;
-                case Reporte.REPORTE_RESPUESTA_DETALLES:
-                    reporte = getReporteCuentasMedicasRemoto().generarReporteRespuestaDetalles(bean.getParamConsulta());
-                    reporte.setNombreReporte("reporteRespuestaDetalles_"+postname+".txt");
-                    break;
-                case Reporte.REPORTE_DETALLES_SIN_RESPUESTA:
-                    reporte = getReporteCuentasMedicasRemoto().generarReporteDetallesSinRespuestas(bean.getParamConsulta());
-                    reporte.setNombreReporte("reporteDetallesSinRespuesta_"+postname+".txt");
-                    break;
-                     case Reporte.REPORTE_RESPUESTAS_POR_DETALLE:
-                    reporte = getReporteCuentasMedicasRemoto().generarReporteRespuestasPorDetalle(bean.getParamConsulta());
-                    reporte.setNombreReporte("reporteRespuetaPorDetalle_"+postname+".txt");
-                    break;
-                default:
-                    break;
+            String mensajeProceso ;
+            CmInforme informe = bean.getObjeto();
+            PropApl propiedades = new PropApl();
+            String ruta = propiedades.get(PropApl.RUTA_CUENTAS_MEDICAS_REPORTES);
+            informe.setEstado(CmInforme.ESTADO_PROCESO);
+            informe.setFechaHoraInicio(new Date());
+            informe.setFechaHoraFin(new Date());
+            informe.setRuta(ruta);
+            informe.setArchivo(informe.getAsignarcionNombre());
+            informe.setObservacion("");
+            bean.auditoriaGuardar(informe);
+            int idInforme =  getCmInformeRemoto().insertar(informe);
+            informe.setId(idInforme);
+            informe.setArchivo(informe.getAsignarcionNombre());
+            getCmInformeRemoto().actualizar(informe);
+            
+            mensajeProceso = "El reporte " + bean.getObjeto().getArchivo() + " se cargó con exito, con número de radicado " + bean.getObjeto().getId();
+                
+            if (informe.getId() != null) {
+                ReportesCargaMasivaHilo reporteHilo = new ReportesCargaMasivaHilo(informe, bean.getParamConsulta());
+                reporteHilo.start();
             }
-
-            if (reporte != null) {
-                if (reporte.getContenidoEnBytes() != null && reporte.getContenidoEnBytes().length > 0) {
-                    generarInforme(bean, reporte);
-                    mensajeProceso = "Se ha generado con exito el informe. "+reporte.getNombreReporte();
-                } else {
-                    mensajeProceso = "No se encontrarón registros con los filtros de búsqueda indicados.";
-                }
-            } else {
-                mensajeProceso = "El tipo de informe no esta implementado en el sistema.";
-            }
+          
             bean.setParamConsulta(new ParamConsulta());
             bean.addMensaje(mensajeProceso);
         } catch (Exception e) {
@@ -101,7 +99,16 @@ public class ReporteCuentasMedicasServicioImpl extends AccionesBO implements Rep
             }        
         }
     }
-
+   
+    private void listar(ReporteCuentasMedicasBean bean) {
+        try {
+            bean.getParamConsultaUtilitario().setCantidadRegistros(getCmInformeRemoto().consultarCantidadLista(bean.getParamConsultaUtilitario()));
+            bean.setRegistros(getCmInformeRemoto().consultarLista(bean.getParamConsultaUtilitario()));
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
     private void generarInforme(ReporteCuentasMedicasBean bean, Reporte reporte) {
         try {
             byte[] exportContent = reporte.getContenidoEnBytes();
