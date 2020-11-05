@@ -139,6 +139,8 @@ public class Usuarios implements Serializable {
     private List<Personas> personasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "usuariosId")
     private List<HistDescargas> histDescargasList;
+    @OneToMany(mappedBy = "usuariosId")
+    private List<PeAfiliadosProgramas> peAfiliadosProgramasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "usuariosId")
     private List<PeGestiones> peGestionesList;
     @JoinColumn(name = "empresas_id", referencedColumnName = "id")
@@ -370,6 +372,15 @@ public class Usuarios implements Serializable {
 
     public void setHistDescargasList(List<HistDescargas> histDescargasList) {
         this.histDescargasList = histDescargasList;
+    }
+
+    @XmlTransient
+    public List<PeAfiliadosProgramas> getPeAfiliadosProgramasList() {
+        return peAfiliadosProgramasList;
+    }
+
+    public void setPeAfiliadosProgramasList(List<PeAfiliadosProgramas> peAfiliadosProgramasList) {
+        this.peAfiliadosProgramasList = peAfiliadosProgramasList;
     }
 
     @XmlTransient

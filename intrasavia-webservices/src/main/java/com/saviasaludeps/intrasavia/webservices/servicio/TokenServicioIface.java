@@ -13,6 +13,7 @@ import com.saviasaludeps.intrasavia.webservices.rest.objeto.autenticacion.Token;
  */
 public interface TokenServicioIface {
 
+    
     /**
      *
      * @param usuario
