@@ -99,7 +99,7 @@ public class Util {
         Dialog dialog = new Dialog();
         dialog.setId("dialogoMensaje");
         dialog.setWidgetVar("dialogoMensaje");
-        dialog.setHeader("Históricos - Integra@ARS");
+        dialog.setHeader("Históricos - Integr@ARS");
         dialog.setAppendTo("@(body)");
         dialog.setModal(true);
         dialog.setDynamic(true);
