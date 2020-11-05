@@ -202,6 +202,9 @@
     <bean id="gestionProgramaServicio" class="com.saviasaludeps.intrasavia.web.especial.servicio.GestionProgramaServicioImpl">
     </bean>
     
+    <bean id="afiliadosPEServicio" class="com.saviasaludeps.intrasavia.web.especial.servicio.GestionAfiliadosPEServicioImpl">
+    </bean>
+    
     <!--bean id="propertyConfigurer"
           class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer"
           p:location="/WEB-INF/jdbc.properties" />

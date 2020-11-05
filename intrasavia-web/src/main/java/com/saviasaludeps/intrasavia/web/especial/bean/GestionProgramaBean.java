@@ -186,8 +186,8 @@ public class GestionProgramaBean extends Url {
         this.sedeRecursiva = sedeRecursiva;
     }
     
-    public void ver(int _id) {
-        getObjeto().setId(_id);
+    public void ver(int id) {
+        getObjeto().setId(id);
         super.setAccion(ACCION_VER);
         getGestionProgramaServicio().Accion(this);
         RequestContext.getCurrentInstance().update("frmVer");
@@ -213,8 +213,8 @@ public class GestionProgramaBean extends Url {
         procesoFinal();
     }
 
-    public void editar(int _id) {
-        getObjeto().setId(_id);
+    public void editar(int id) {
+        getObjeto().setId(id);
         super.setAccion(ACCION_EDITAR);
         getGestionProgramaServicio().Accion(this);
         RequestContext.getCurrentInstance().reset("frmEditar");

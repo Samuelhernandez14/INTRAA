@@ -282,7 +282,7 @@
             </p:dialog>
 
             <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true"  width="95%" dynamic="true">
-                <p:scrollPanel mode="native" style="height:600px">
+                <p:scrollPanel mode="native" style="height:450px">
                     <h:form id="frmCrear">                        
                         <p:panel id="pnlPrograma" header="Programa" style="margin-bottom:10px;" toggleable="true">
                             <p:panelGrid id="panelCrear" style="width: 99%;">
@@ -335,7 +335,7 @@
                         </p:panel>
 
                         <p:panel id="pnlUsuario" header="Usuarios Responsables" style="margin-bottom:10px;" toggleable="true">
-                            <div align="center">
+                            <div align="right">
                                 <p:commandButton rendered="#{gestionProgramaBean.accionAdicional1}" title="Agregar Usuario" actionListener="#{gestionProgramaBean.crearUsuario()}" icon="ui-icon-plusthick"/>
                             </div>
                             <br/>
@@ -392,7 +392,7 @@
                         </p:panel>
 
                         <p:panel id="pnlIps" header="Ips" style="margin-bottom:10px;" toggleable="true">
-                            <div align="center">
+                            <div align="right">
                                 <p:commandButton rendered="#{gestionProgramaBean.accionAdicional2}" title="Agregar Ips" actionListener="#{gestionProgramaBean.crearIps()}" icon="ui-icon-plusthick"/>
                             </div>
                             <br/>
@@ -455,7 +455,7 @@
             </p:dialog>
 
             <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" width="95%" dynamic="true">
-                <p:scrollPanel mode="native" style="height:600px">
+                <p:scrollPanel mode="native" style="height:450px">
                     <h:form id="frmEditar">
                         <p:panel id="pnlPrograma" header="Programa" style="margin-bottom:10px;" toggleable="true">
                             <p:panelGrid id="panelEditar" style="width: 99%;">
@@ -508,7 +508,7 @@
                         </p:panel>
 
                         <p:panel id="pnlUsuario" header="Usuarios Responsables" style="margin-bottom:10px;" toggleable="true">
-                            <div align="center">
+                            <div align="right">
                                 <p:commandButton rendered="#{gestionProgramaBean.accionAdicional1}" title="Agregar Usuario" immediate="true" actionListener="#{gestionProgramaBean.crearUsuario()}" icon="ui-icon-plusthick"/>
                             </div>
                             <br/>
@@ -562,7 +562,7 @@
                         </p:panel>
 
                         <p:panel id="pnlIps" header="Ips" style="margin-bottom:10px;" toggleable="true">
-                            <div align="center">
+                            <div align="right">
                                 <p:commandButton rendered="#{gestionProgramaBean.accionAdicional2}" title="Agregar Ips" immediate="true" actionListener="#{gestionProgramaBean.crearIps()}" icon="ui-icon-plusthick"/>
                             </div>
                             <br/>

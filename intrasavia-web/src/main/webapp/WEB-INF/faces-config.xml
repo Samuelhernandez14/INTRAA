@@ -752,5 +752,15 @@
             <value>#{gestionProgramaServicio}</value>
         </managed-property>
     </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>gestionAfiliadosPEBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.especial.bean.GestionAfiliadosPEBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>afiliadosPEServicio</property-name>
+            <value>#{afiliadosPEServicio}</value>
+        </managed-property>
+    </managed-bean>
 
 </faces-config>

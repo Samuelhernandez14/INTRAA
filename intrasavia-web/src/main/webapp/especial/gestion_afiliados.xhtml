@@ -1,0 +1,1187 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<ui:composition template="/home.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+    <ui:define name="bodyJR">
+        <center>
+            <h:form id="frmGestion">
+                <p:toolbar>
+                    <f:facet name="left" >
+                        <span title="#{gestionAfiliadosPEBean.modulo.descripcion}">#{gestionAfiliadosPEBean.modulo.nombre}</span>
+                    </f:facet>
+                    <f:facet name="right">
+                        <p:commandButton rendered="#{gestionAfiliadosPEBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{gestionAfiliadosPEBean.refrescar}" icon="ui-icon-refresh"/>
+                        <p:commandButton rendered="#{gestionAfiliadosPEBean.accionCrear}" title="Crear" ajax="false" actionListener="#{gestionAfiliadosPEBean.crear}" icon="ui-icon-document"/>
+                    </f:facet>
+                </p:toolbar>
+                <p:dataTable var="obj" value="#{gestionAfiliadosPEBean.lazyAfiliadosPE}" paginator="true" rows="#{gestionAfiliadosPEBean.tamanoPagina}" 
+                             emptyMessage="No se encontraron registros"
+                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
+                             widgetVar="tablaWidget"
+                             style="font-size:11px;"
+                             scrollable="true"
+                             scrollWidth="100%"
+                             rowKey="#{obj.id}" reflow="true">
+
+                    <p:column headerText="Tipo Documento" sortBy="#{obj.asegAfiliado.maeTipoDocumento}" filterBy="#{obj.asegAfiliado.maeTipoDocumento}">
+                        <f:facet name="filter">
+
+                        </f:facet>
+                        <h:outputText value="#{gestionAfiliadosPEBean.getTipoDocumento(obj.asegAfiliado.maeTipoDocumento)}" title="#{gestionAfiliadosPEBean.getTipoDocumento(obj.asegAfiliado.maeTipoDocumento)}"/>
+                    </p:column>
+
+                    <p:column headerText="Documento" sortBy="#{obj.asegAfiliado.numeroDocumento}" filterBy="#{obj.asegAfiliado.numeroDocumento}">
+                        <f:facet name="filter">
+                            <p:inputText label="Documento" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.asegAfiliado.numeroDocumento}" title="#{obj.asegAfiliado.numeroDocumento}"/>
+                    </p:column>
+
+                    <p:column headerText="Nombres" sortBy="#{obj.asegAfiliado.nombres}" filterBy="#{obj.asegAfiliado.nombres}">
+                        <f:facet name="filter">
+                            <p:inputText label="Nombres" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.asegAfiliado.nombres} " title="#{obj.asegAfiliado.nombres}"/>
+                    </p:column>
+
+                    <p:column headerText="Apellidos" sortBy="#{obj.asegAfiliado.apellidos}" filterBy="#{obj.asegAfiliado.apellidos}">
+                        <f:facet name="filter">                            
+                            <p:inputText label="Apellidos" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.asegAfiliado.apellidos} " title="#{obj.asegAfiliado.apellidos}"/>
+                    </p:column>
+
+                    <p:column headerText="Fecha Nacimiento" sortBy="#{obj.asegAfiliado.fechaNacimiento}">                    
+                        <h:outputText value="#{obj.asegAfiliado.fechaNacimiento}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
+
+                    <p:column headerText="Género" sortBy="#{obj.asegAfiliado.genero}" filterBy="#{obj.asegAfiliado.genero}">
+                        <f:facet name="filter">
+
+                        </f:facet>
+                        <h:outputText value="#{gestionAfiliadosPEBean.getTipoGenero(obj.asegAfiliado.genero)}"/>
+                    </p:column>
+
+                    <p:column headerText="Municipio Afiliación" sortBy="#{obj.asegAfiliado.afiliacionUbicacion.nombre}">
+                        <f:facet name="filter">
+                            <p:inputText label="Nombres" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.asegAfiliado.afiliacionUbicacion.nombre} " title="#{obj.asegAfiliado.afiliacionUbicacion.nombre}"/>
+                    </p:column>
+
+                    <p:column headerText="Estado Afiliación" sortBy="#{obj.asegAfiliado.maeEstadoAfiliacion}" filterBy="#{obj.asegAfiliado.maeEstadoAfiliacion}">
+                        <f:facet name="filter">
+                            <p:inputText maxlength="64" style="width: 95%;" onkeypress="
+                                    if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }" onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{gestionAfiliadosPEBean.getEstadoAfiliacion(obj.asegAfiliado.maeEstadoAfiliacion)}" title="#{gestionAfiliadosPEBean.getEstadoAfiliacion(obj.asegAfiliado.maeEstadoAfiliacion)}"/>
+                    </p:column>
+
+                    <p:column headerText="Régimen" sortBy="#{obj.asegAfiliado.regimen}" filterBy="#{obj.asegAfiliado.regimen}">
+                        <f:facet name="filter">
+                            <p:inputText maxlength="64" style="width: 95%;" onkeypress="
+                                    if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }" onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{gestionAfiliadosPEBean.getRegimen(obj.asegAfiliado.regimen)}" title="#{gestionAfiliadosPEBean.getRegimen(obj.asegAfiliado.regimen)}"/>
+                    </p:column>
+
+                    <p:column headerText="Estado Programa" sortBy="#{obj.estado}" filterBy="#{obj.estado}">
+                        <f:facet name="filter">
+                            <p:inputText maxlength="64" style="width: 95%;" onkeypress="
+                                    if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }" onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{gestionAfiliadosPEBean.getEstadoRecursiva(obj.estado)}" title="#{obj.estado}"/>
+                    </p:column>
+
+                    <p:column headerText="Programa Especial" sortBy="#{obj.pePrograma.descripcionPrograma}" filterBy="#{obj.pePrograma.descripcionPrograma}">
+                        <f:facet name="filter">
+                            <p:inputText maxlength="64" style="width: 95%;" onkeypress="
+                                    if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }" onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.pePrograma.descripcionPrograma}" title="#{obj.pePrograma.descripcionPrograma}"/>
+                    </p:column>
+
+                    <p:column headerText="Diagnosticos">
+                        <h:outputText value="1. #{obj.maeDxPrincipal.valor}" title="#{gestionAfiliadosPEBean.getDxRecursiva(obj.maeDxPrincipalId)}" /><br/>
+                        <h:outputText value="2. #{obj.maeDx2.valor}" title="#{gestionAfiliadosPEBean.getDxRecursiva(obj.maeDx2Id)}" /><br/>
+                        <h:outputText value="3. #{obj.maeDx3.valor}" title="#{gestionAfiliadosPEBean.getDxRecursiva(obj.maeDx3Id)}" />
+                    </p:column>
+
+                    <p:column headerText="Región Corporal Afectada" sortBy="#{obj.maeRegionCorporalId}" filterBy="#{obj.maeRegionCorporalId}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{gestionAfiliadosPEBean.listaRegionCorporal}" var="corp" itemValue="#{corp.id}" itemLabel="#{corp.nombre}" itemDescription="#{corp.descripcion}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{gestionAfiliadosPEBean.getRegionCorporalRecursiva(obj.maeRegionCorporalId)}" title="#{gestionAfiliadosPEBean.getRegionCorporalRecursiva(obj.maeRegionCorporalId)}"/>
+                    </p:column>
+
+                    <p:column headerText="Responsable Programa" sortBy="#{obj.pePrograma.usuariosId.nombre}" filterBy="#{obj.pePrograma.usuariosId.nombre}">
+                        <f:facet name="filter">
+                            <p:inputText maxlength="64" style="width: 95%;" onkeypress="
+                                    if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }" onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.pePrograma.usuariosId.nombre}" title="#{obj.pePrograma.usuariosId.nombre}"/>
+                    </p:column>
+
+                    <p:column headerText="Fecha Ingreso" sortBy="#{obj.fechaInicioPrograma}">                    
+                        <h:outputText value="#{obj.fechaInicioPrograma}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
+
+                    <p:column headerText="Acciones" style="text-align: center;">                            
+                        <p:commandButton rendered="#{gestionAfiliadosPEBean.accionVer}" title="Ver" actionListener="#{gestionAfiliadosPEBean.ver(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{gestionAfiliadosPEBean.accionEditar}" title="Editar" actionListener="#{gestionAfiliadosPEBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                        <p:commandButton rendered="#{gestionAfiliadosPEBean.accionBorrar}" title="Borrar" action="#{gestionAfiliadosPEBean.borrar(obj.id)}" icon="ui-icon-trash">
+                            <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
+                        </p:commandButton>
+                        <p:commandButton rendered="#{gestionAfiliadosPEBean.accionAdicional1}" title="Adjuntos" action="#{gestionAfiliadosPEBean.abrirAdjuntos()}" icon="ui-icon-folder-open">
+                            <f:setPropertyActionListener value="#{obj}" target="#{gestionAfiliadosPEBean.objeto}" />
+                        </p:commandButton>
+                        <p:commandButton rendered="#{gestionAfiliadosPEBean.accionAdicional2}" title="Gestiones" action="#{gestionAfiliadosPEBean.abrirGestion()}" icon="ui-icon-script">
+                            <f:setPropertyActionListener value="#{obj}" target="#{gestionAfiliadosPEBean.objeto}" />
+                        </p:commandButton>
+                    </p:column>
+                </p:dataTable>
+                <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                    <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
+                    <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
+                </p:confirmDialog>
+            </h:form>
+
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  width="95%" dynamic="true">
+                <p:scrollPanel mode="native">
+                    <h:form id="frmVerAfiliado">
+                        <p:panel id="pnlAfiliado" header="Datos afiliado" style="margin-bottom:10px;" toggleable="true">
+                            <p:panelGrid id="panelAfiliado" style="width: 100%;">
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Tipo Documento" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.getTipoDocumento(gestionAfiliadosPEBean.objeto.asegAfiliado.maeTipoDocumento)}"/>                                        
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Número Documento" for="txtNumeroDocumento" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel id="txtNumeroDocumento" value="#{gestionAfiliadosPEBean.objeto.asegAfiliado.numeroDocumento}" style="width: 181px;"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha Nacimiento" />
+                                    </p:column>
+                                    <p:column>                                
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.asegAfiliado.fechaNacimiento}">
+                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                        </p:outputLabel>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Nombres" />
+                                    </p:column>
+                                    <p:column colspan="2">
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.asegAfiliado.nombres}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Apellidos" />
+                                    </p:column>
+                                    <p:column colspan="2">
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.asegAfiliado.apellidos}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Género" />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{gestionAfiliadosPEBean.getTipoGenero(gestionAfiliadosPEBean.objeto.asegAfiliado.genero)}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Régimen" />
+                                    </p:column>
+                                    <p:column>                                
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.asegAfiliado.regimen == '1' ? 'Subsidiado' : gestionAfiliadosPEBean.objeto.asegAfiliado.regimen == '2' ? 'Contributivo' : ''}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Estado Afiliación" />
+                                    </p:column>
+                                    <p:column>                                
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.getEstadoAfiliacion(gestionAfiliadosPEBean.objeto.asegAfiliado.maeEstadoAfiliacion)}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>    
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Dirección" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.asegAfiliado.direccionResidencia}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Telefono" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.asegAfiliado.telefonoFijo}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Celular" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.asegAfiliado.telefonoMovil}"/>
+                                    </p:column> 
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Municipio Afiliación" />
+                                    </p:column>
+                                    <p:column colspan="5">
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.getUbicacionRecursiva(gestionAfiliadosPEBean.objeto.asegAfiliado.afiliacionUbicacion.id)}"/>
+                                    </p:column>
+                                </p:row>                                    
+                            </p:panelGrid>
+                        </p:panel>                        
+                    </h:form>
+                    <h:form id="frmVer">
+                        <p:panel id="pnlMatricula" header="Matricula Programa Especial" style="margin-bottom:10px;" toggleable="true">
+                            <p:panelGrid id="panelAfiliado" style="width: 100%;">
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Programa Especial"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.pePrograma.descripcionPrograma}"/>                                        
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Estado"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.getEstadoRecursiva(gestionAfiliadosPEBean.objeto.estado)}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha Inicio Programa"/>
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{gestionAfiliadosPEBean.objeto.fechaInicioPrograma}">
+                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                        </h:outputText>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha fin"/>
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{gestionAfiliadosPEBean.objeto.fechaFinPrograma}">
+                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                        </h:outputText>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Diagnostico Principal"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.getDxRecursiva(gestionAfiliadosPEBean.objeto.maeDxPrincipalId)}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Diagnostico 2"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.getDxRecursiva(gestionAfiliadosPEBean.objeto.maeDx2Id)}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Diagnostico 3"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.getDxRecursiva(gestionAfiliadosPEBean.objeto.maeDx3Id)}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha Diagnostico"/>
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{gestionAfiliadosPEBean.objeto.fechaDiagnostico}">
+                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                        </h:outputText>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Región Corporal"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.getRegionCorporalRecursiva(gestionAfiliadosPEBean.objeto.maeRegionCorporalId)}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Medio Diagnóstico"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.getMedioDxRecursiva(gestionAfiliadosPEBean.objeto.maeMedioDxId)}"/>
+                                    </p:column>
+                                </p:row>
+                            </p:panelGrid>                        
+                        </p:panel>
+                        <p:panelGrid style="width: 100%;">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column colspan="4" style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                            <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true">
+                <p:scrollPanel mode="native" >
+                    <h:form id="frmAfiliado">
+                        <p:panel id="pnlAfiliado" header="Datos afiliado" style="margin-bottom:10px;" toggleable="true">
+                            <p:panelGrid id="panelAfiliado" style="width: 100%;">
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Tipo Documento" for="somTipoDocumento" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:selectOneMenu id="somTipoDocumento" value="#{gestionAfiliadosPEBean.objeto.asegAfiliado.maeTipoDocumento}" style="width: 181px;" effect="fold" editable="false" required="true">
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItems value="#{gestionAfiliadosPEBean.listaTiposDocumento}" var="tipo" itemValue="#{tipo.id}" itemLabel="#{tipo.nombre}" itemDescription="#{tipo.descripcion}"/>
+                                        </p:selectOneMenu>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Número Documento" for="txtNumeroDocumento" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:inputText id="txtNumeroDocumento" value="#{gestionAfiliadosPEBean.objeto.asegAfiliado.numeroDocumento}" style="width: 181px;" required="true"/>
+                                        <p:commandButton value="Buscar" action="#{gestionAfiliadosPEBean.consultarAfiliado()}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha Nacimiento" />
+                                    </p:column>
+                                    <p:column>                                
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.asegAfiliado.fechaNacimiento}">
+                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                        </p:outputLabel>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Nombres" />
+                                    </p:column>
+                                    <p:column colspan="2">
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.asegAfiliado.nombres}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Apellidos" />
+                                    </p:column>
+                                    <p:column colspan="2">
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.asegAfiliado.apellidos}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Género" />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{gestionAfiliadosPEBean.getTipoGenero(gestionAfiliadosPEBean.objeto.asegAfiliado.genero)}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Régimen" />
+                                    </p:column>
+                                    <p:column>                                
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.asegAfiliado.regimen == '1' ? 'Subsidiado' : gestionAfiliadosPEBean.objeto.asegAfiliado.regimen == '2' ? 'Contributivo' : ''}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Estado Afiliación" />
+                                    </p:column>
+                                    <p:column>                                
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.getEstadoAfiliacion(gestionAfiliadosPEBean.objeto.asegAfiliado.maeEstadoAfiliacion)}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>    
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Dirección" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.asegAfiliado.direccionResidencia}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Telefono" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.asegAfiliado.telefonoFijo}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Celular" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.asegAfiliado.telefonoMovil}"/>
+                                    </p:column>                                    
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Municipio Afiliación" />
+                                    </p:column>
+                                    <p:column colspan="5">
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.getUbicacionRecursiva(gestionAfiliadosPEBean.objeto.asegAfiliado.afiliacionUbicacion.id)}"/>
+                                    </p:column> 
+                                </p:row>
+                            </p:panelGrid>
+                        </p:panel>                    
+                    </h:form>
+                    <h:form id="frmCrear">
+                        <p:panel id="pnlMatricula" header="Matricula Programa Especial" style="margin-bottom:10px;" toggleable="true">
+                            <p:panelGrid id="panelAfiliado" style="width: 100%;">
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Programa Especial" for="auPrograma"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:autoComplete id="auPrograma" dropdown="false" value="#{gestionAfiliadosPEBean.objeto.pePrograma}" completeMethod="#{gestionAfiliadosPEBean.completarPePrograma}"
+                                                        var="prog" itemLabel="#{gestionAfiliadosPEBean.getPeProgramaRecursiva(prog.id)}" itemValue="#{prog}" 
+                                                        converter="peProgramaConverterPrograma" forceSelection="true" size="30" required="true" />
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Estado" for="somEstado"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:selectOneMenu id="somEstado" required="true" value="#{gestionAfiliadosPEBean.objeto.estado}" >
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItem itemLabel="Activo" itemValue="1" />
+                                            <f:selectItem itemLabel="Inactivo" itemValue="2" />
+                                        </p:selectOneMenu>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha Inicio Programa" for="fechaInicio"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:calendar id="fechaInicio"
+                                                    autocomplete="off"
+                                                    navigator="true"
+                                                    pattern="yyyy-MM-dd"
+                                                    size="30"
+                                                    maxlength="10"
+                                                    style="width: 181px;"
+                                                    value="#{gestionAfiliadosPEBean.objeto.fechaInicioPrograma}"
+                                                    required="true">
+                                            <p:ajax event="dateSelect" update="fechaFin" />
+                                        </p:calendar>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha fin"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:calendar id="fechaFin"
+                                                    autocomplete="off"
+                                                    navigator="true"
+                                                    pattern="yyyy-MM-dd"
+                                                    size="30"
+                                                    maxlength="10"
+                                                    style="width: 181px;"
+                                                    value="#{gestionAfiliadosPEBean.objeto.fechaFinPrograma}"
+                                                    mindate="#{gestionAfiliadosPEBean.objeto.fechaInicioPrograma}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Diagnostico Principal" for="auDx1"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:autoComplete id="auDx1" dropdown="false" value="#{gestionAfiliadosPEBean.objeto.maeDxPrincipal}" completeMethod="#{gestionAfiliadosPEBean.completarDx}"
+                                                        var="dx1" itemLabel="#{gestionAfiliadosPEBean.getDxRecursiva(dx1.id)}" itemValue="#{dx1}" converter="diagnosticosConverterPrograma" forceSelection="true" size="30" required="true" />
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Diagnostico 2"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:autoComplete id="auDx2" dropdown="false" value="#{gestionAfiliadosPEBean.objeto.maeDx2}" completeMethod="#{gestionAfiliadosPEBean.completarDx}"
+                                                        var="dx2" itemLabel="#{gestionAfiliadosPEBean.getDxRecursiva(dx2.id)}" itemValue="#{dx2}" converter="diagnosticosConverterPrograma" forceSelection="true" size="30" required="false" />
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Diagnostico 3"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:autoComplete id="auDx3" dropdown="false" value="#{gestionAfiliadosPEBean.objeto.maeDx3}" completeMethod="#{gestionAfiliadosPEBean.completarDx}"
+                                                        var="dx3" itemLabel="#{gestionAfiliadosPEBean.getDxRecursiva(dx3.id)}" itemValue="#{dx3}" converter="diagnosticosConverterPrograma" forceSelection="true" size="30" required="false" />
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha Diagnostico"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:calendar id="fechaDx"
+                                                    autocomplete="off"
+                                                    navigator="true"
+                                                    pattern="yyyy-MM-dd"
+                                                    size="30"
+                                                    maxlength="10"
+                                                    style="width: 181px;"
+                                                    value="#{gestionAfiliadosPEBean.objeto.fechaDiagnostico}">
+                                            <p:ajax event="dateSelect" update="fechaFin" />
+                                        </p:calendar>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Región Corporal"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:autoComplete id="auRC" dropdown="false" value="#{gestionAfiliadosPEBean.objeto.maeRegionCorporal}" completeMethod="#{gestionAfiliadosPEBean.completarRegionCorporal}"
+                                                        var="regionCorpal" itemLabel="#{gestionAfiliadosPEBean.getRegionCorporalRecursiva(regionCorpal.id)}" converter="regionConverterPrograma" itemValue="#{regionCorpal}" forceSelection="true" size="30" required="false" />
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Medio Diagnóstico"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:autoComplete id="auMedioDx" dropdown="false" value="#{gestionAfiliadosPEBean.objeto.maeMedioDx}" completeMethod="#{gestionAfiliadosPEBean.completarMedioDx}"
+                                                        var="medioDx" itemLabel="#{gestionAfiliadosPEBean.getMedioDxRecursiva(medioDx.id)}" converter="medioDxConverterPrograma" itemValue="#{medioDx}" forceSelection="true" size="30" required="false" />
+                                    </p:column>
+                                </p:row>
+                            </p:panelGrid>                        
+                        </p:panel>
+
+                        <p:panelGrid id="panelCrear" style="width: 100%;">
+
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column colspan="6" style="text-align: center">
+                                        <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
+                                        <p:remoteCommand name="guardarRemote" action ="#{gestionAfiliadosPEBean.guardar}" update="panelCrear"/>
+                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true">
+                <p:scrollPanel mode="native" style="height:500px">
+                    <h:form id="frmEditarAfiliado">
+                        <p:panel id="pnlAfiliado" header="Datos afiliado" style="margin-bottom:10px;" toggleable="true">
+                            <p:panelGrid id="panelAfiliado" style="width: 100%;">
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Tipo Documento"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.getTipoDocumento(gestionAfiliadosPEBean.objeto.asegAfiliado.maeTipoDocumento)}" title="#{gestionAfiliadosPEBean.getTipoDocumento(obj.asegAfiliado.maeTipoDocumento)}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Número Documento"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.asegAfiliado.numeroDocumento}" style="width: 181px;"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha Nacimiento" />
+                                    </p:column>
+                                    <p:column>                                
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.asegAfiliado.fechaNacimiento}">
+                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                        </p:outputLabel>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Nombres" />
+                                    </p:column>
+                                    <p:column colspan="2">
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.asegAfiliado.nombres}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Apellidos" />
+                                    </p:column>
+                                    <p:column colspan="2">
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.asegAfiliado.apellidos}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Género" />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{gestionAfiliadosPEBean.getTipoGenero(gestionAfiliadosPEBean.objeto.asegAfiliado.genero)}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Régimen" />
+                                    </p:column>
+                                    <p:column>                                
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.asegAfiliado.regimen == '1' ? 'Subsidiado' : gestionAfiliadosPEBean.objeto.asegAfiliado.regimen == '2' ? 'Contributivo' : ''}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Estado Afiliación" />
+                                    </p:column>
+                                    <p:column>                                
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.getEstadoAfiliacion(gestionAfiliadosPEBean.objeto.asegAfiliado.maeEstadoAfiliacion)}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>    
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Dirección" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.asegAfiliado.direccionResidencia}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Telefono" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.asegAfiliado.telefonoFijo}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Celular" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.asegAfiliado.telefonoMovil}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Municipio Afiliación" />
+                                    </p:column>
+                                    <p:column colspan="5">
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.getUbicacionRecursiva(gestionAfiliadosPEBean.objeto.asegAfiliado.afiliacionUbicacion.id)}"/>
+                                    </p:column> 
+                                </p:row>
+                            </p:panelGrid>
+                        </p:panel>                    
+                    </h:form>
+                    <h:form id="frmEditar">
+                        <p:panel id="pnlMatricula" header="Matricula Programa Especial" style="margin-bottom:10px;" toggleable="true">
+                            <p:panelGrid id="panelAfiliado" style="width: 100%;">
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Programa Especial" for="auPrograma"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:autoComplete id="auPrograma" dropdown="false" value="#{gestionAfiliadosPEBean.objeto.pePrograma}" completeMethod="#{gestionAfiliadosPEBean.completarPePrograma}"
+                                                        var="prog" itemLabel="#{gestionAfiliadosPEBean.getPeProgramaRecursiva(prog.id)}" itemValue="#{prog}" converter="peProgramaConverterPrograma" forceSelection="true" size="30" required="false" />
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Estado" for="somEstado"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:selectOneMenu id="somEstado" required="true" value="#{gestionAfiliadosPEBean.objeto.estado}" >
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItem itemLabel="Activo" itemValue="1" />
+                                            <f:selectItem itemLabel="Inactivo" itemValue="2" />
+                                        </p:selectOneMenu>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha Inicio Programa" for="fechaInicio"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:calendar id="fechaInicio"
+                                                    autocomplete="off"
+                                                    navigator="true"
+                                                    pattern="yyyy-MM-dd"
+                                                    size="30"
+                                                    maxlength="10"
+                                                    style="width: 181px;"
+                                                    value="#{gestionAfiliadosPEBean.objeto.fechaInicioPrograma}"
+                                                    required="true">
+                                            <p:ajax event="dateSelect" update="fechaFin" />
+                                        </p:calendar>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha fin"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:calendar id="fechaFin"
+                                                    autocomplete="off"
+                                                    navigator="true"
+                                                    pattern="yyyy-MM-dd"
+                                                    size="30"
+                                                    maxlength="10"
+                                                    style="width: 181px;"
+                                                    value="#{gestionAfiliadosPEBean.objeto.fechaFinPrograma}"
+                                                    mindate="#{gestionAfiliadosPEBean.objeto.fechaInicioPrograma}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Diagnostico Principal" for="auDx1"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:autoComplete id="auDx1" dropdown="false" value="#{gestionAfiliadosPEBean.objeto.maeDxPrincipal}" completeMethod="#{gestionAfiliadosPEBean.completarDx}"
+                                                        var="dx1" itemLabel="#{gestionAfiliadosPEBean.getDxRecursiva(dx1.id)}" itemValue="#{dx1}" converter="diagnosticosConverterPrograma" forceSelection="true" size="30" required="true" />
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Diagnostico 2"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:autoComplete id="auDx2" dropdown="false" value="#{gestionAfiliadosPEBean.objeto.maeDx2}" completeMethod="#{gestionAfiliadosPEBean.completarDx}" 
+                                                        var="dx2" itemLabel="#{gestionAfiliadosPEBean.getDxRecursiva(dx2.id)}" itemValue="#{dx2}" converter="diagnosticosConverterPrograma" forceSelection="true" size="30" required="false" />
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Diagnostico 3"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:autoComplete id="auDx3" dropdown="false" value="#{gestionAfiliadosPEBean.objeto.maeDx3}" completeMethod="#{gestionAfiliadosPEBean.completarDx}"
+                                                        var="dx3" itemLabel="#{gestionAfiliadosPEBean.getDxRecursiva(dx3.id)}" itemValue="#{dx3}" converter="diagnosticosConverterPrograma" forceSelection="true" size="30" required="false" />
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha Diagnostico"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:calendar id="fechaDx"
+                                                    autocomplete="off"
+                                                    navigator="true"
+                                                    pattern="yyyy-MM-dd"
+                                                    size="30"
+                                                    maxlength="10"
+                                                    style="width: 181px;"
+                                                    value="#{gestionAfiliadosPEBean.objeto.fechaDiagnostico}">
+                                            <p:ajax event="dateSelect" update="fechaFin" />
+                                        </p:calendar>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Región Corporal"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:autoComplete id="auRC" dropdown="false" value="#{gestionAfiliadosPEBean.objeto.maeRegionCorporal}" completeMethod="#{gestionAfiliadosPEBean.completarRegionCorporal}"
+                                                        var="regionCorpal" itemLabel="#{gestionAfiliadosPEBean.getRegionCorporalRecursiva(regionCorpal.id)}" converter="regionConverterPrograma" itemValue="#{regionCorpal}" forceSelection="true" size="30" required="false" />
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Medio Diagnóstico"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:autoComplete id="auMedioDx" dropdown="false" value="#{gestionAfiliadosPEBean.objeto.maeMedioDx}" completeMethod="#{gestionAfiliadosPEBean.completarMedioDx}"
+                                                        var="medioDx" itemLabel="#{gestionAfiliadosPEBean.getMedioDxRecursiva(medioDx.id)}" converter="medioDxConverterPrograma" itemValue="#{medioDx}" forceSelection="true" size="30" required="false" />
+                                    </p:column>
+                                </p:row>
+                            </p:panelGrid>                        
+                        </p:panel>
+
+                        <p:panelGrid id="panelCrear" style="width: 100%;">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column colspan="4" style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                            <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true"/>
+                                            <p:remoteCommand name="modificarRemote" action="#{gestionAfiliadosPEBean.modificar}"/>
+                                            <p:commandButton value="Salir" type="button" onclick="PF('dialogoEditar').hide()" immediate="true"/>
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+
+            <p:dialog header="Adjuntos" widgetVar="dialogoAdjuntos" appendTo="@(body)" modal="true" width="95%">
+                <h:form id="frmAdjunto">
+                    <p:panel id="pnlSubir" header="Datos afiliado" style="margin-bottom:10px;" toggleable="true">
+                        <p:panelGrid id="panelAdjuntos" style="width: 99%;">
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Tipo"/> 
+                                </p:column>
+                                <p:column>
+                                    <p:selectOneMenu id="somTipo" value="#{gestionAfiliadosPEBean.objectoAdjunto.maeTipoArchivoId}" >
+                                        <p:ajax event="blur" process="somTipo"/>
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItem itemLabel="Documento de identidad" itemValue="1" />
+                                        <f:selectItem itemLabel="Exámenes de laboratorio" itemValue="2" />
+                                        <f:selectItem itemLabel="Historia clínica" itemValue="3" />
+                                        <f:selectItem itemLabel="Examen confirma patologia" itemValue="4" />
+                                    </p:selectOneMenu>
+                                </p:column>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Archivo" for="adjuntoArchivo"/> 
+                                </p:column>
+                                <p:column>
+                                    <p:fileUpload id="adjuntoArchivo" label="Adjunto" mode="advanced"
+                                                  skinSimple="true"
+                                                  value="#{gestionAfiliadosPEBean.archivoAdjunto}"
+                                                  fileUploadListener="#{gestionAfiliadosPEBean.cargarArchivoDocumento}"
+                                                  multiple="false"
+                                                  auto="true"                                              
+                                                  invalidFileMessage="Tipo inválido de archivo"
+                                                  fileLimitMessage="Máximo número de archivos excedido."
+                                                  uploadLabel="Subir"  cancelLabel="Cancelar"
+                                                  allowTypes="/(\.|\/)(pdf|PDF)$/"
+                                                  widgetVar="subirManual" />                                    
+                                </p:column>
+                            </p:row>                        
+                        </p:panelGrid>
+
+                        <br/>
+                        <p:dataTable var="adj" widgetVar="tablaArchivo" value="#{gestionAfiliadosPEBean.peAdjuntos}">
+                            <p:column headerText="Nombre">
+                                <p:outputLabel value="#{gestionAfiliadosPEBean.getTipoAdjuntoRecursiva(adj.maeTipoArchivoId)}"/>
+                            </p:column>
+                            <p:column headerText="Nombre">
+                                <p:outputLabel value="#{adj.nombre}#{adj.extensión}"/>
+                            </p:column>
+                            <p:column>
+                                <p:commandButton icon="ui-icon-closethick" title="Borrar Adjunto" action="#{gestionAfiliadosPEBean.borrarAdjunto(adj.nombre)}"/>
+                            </p:column>
+                        </p:dataTable>
+                    </p:panel>
+                    <p:panel id="pnlAdjuntosEx" header="Adjuntos" style="margin-bottom:10px;" toggleable="true">
+                        <br/>
+                        <p:dataTable var="adj" widgetVar="tablaArchivo" value="#{gestionAfiliadosPEBean.objeto.listPeAdjunto}">
+                            <p:column headerText="Tipo">
+                                <p:outputLabel value="#{gestionAfiliadosPEBean.getTipoAdjuntoRecursiva(adj.maeTipoArchivoId)}"/>
+                            </p:column>
+                            <p:column headerText="Nombre">
+                                <p:outputLabel value="#{adj.nombre}#{adj.extensión}"/>
+                            </p:column>
+                            <p:column>
+                                <p:commandButton icon="ui-icon-arrowstop-1-s" 
+                                                 title="Descargar Adjunto" 
+                                                 action="#{gestionAfiliadosPEBean.descargarAdjunto(adj)}" 
+                                                 ajax="false" 
+                                                 process="@this"/>
+                            </p:column>
+                        </p:dataTable>
+                    </p:panel>
+
+                    <p:panelGrid id="panelCrearAdjuntar" style="width: 100%;">
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="4" style="text-align: center">
+                                    <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                        <p:commandButton value="Guardar" type="button" onclick="GuardarAdjuntoRemote()" validateClient="true"/>
+                                        <p:remoteCommand name="GuardarAdjuntoRemote" action="#{gestionAfiliadosPEBean.guardarAdjunto()}" />
+                                        <p:commandButton value="Salir" type="button" onclick="PF('dialogoAdjuntos').hide()" immediate="true"/>
+                                    </h:panelGroup>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+
+            <p:dialog header="Gestionar" widgetVar="dialogoGestiones" appendTo="@(body)" modal="true"  width="95%" dynamic="true">
+                <p:scrollPanel mode="native" style="max-height:400px">
+                    <h:form id="frmGestionAfiliado">
+                        <p:panel id="pnlAfiliado" header="Datos afiliado" style="margin-bottom:10px;" toggleable="true">
+                            <p:panelGrid id="panelAfiliado" style="width: 100%;">
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Tipo Documento" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.getTipoDocumento(gestionAfiliadosPEBean.objeto.asegAfiliado.maeTipoDocumento)}"/>                                        
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Número Documento" for="txtNumeroDocumento" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel id="txtNumeroDocumento" value="#{gestionAfiliadosPEBean.objeto.asegAfiliado.numeroDocumento}" style="width: 181px;"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha Nacimiento" />
+                                    </p:column>
+                                    <p:column>                                
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.asegAfiliado.fechaNacimiento}">
+                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                        </p:outputLabel>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Nombres" />
+                                    </p:column>
+                                    <p:column colspan="2">
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.asegAfiliado.nombres}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Apellidos" />
+                                    </p:column>
+                                    <p:column colspan="2">
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.asegAfiliado.apellidos}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Género" />
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{gestionAfiliadosPEBean.getTipoGenero(gestionAfiliadosPEBean.objeto.asegAfiliado.genero)}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Régimen" />
+                                    </p:column>
+                                    <p:column>                                
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.asegAfiliado.regimen == '1' ? 'Subsidiado' : gestionAfiliadosPEBean.objeto.asegAfiliado.regimen == '2' ? 'Contributivo' : ''}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Estado Afiliación" />
+                                    </p:column>
+                                    <p:column>                                
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.getEstadoAfiliacion(gestionAfiliadosPEBean.objeto.asegAfiliado.maeEstadoAfiliacion)}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>    
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Dirección" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.asegAfiliado.direccionResidencia}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Telefono" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.asegAfiliado.telefonoFijo}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Celular" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.asegAfiliado.telefonoMovil}"/>
+                                    </p:column> 
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Municipio Afiliación" />
+                                    </p:column>
+                                    <p:column colspan="5">
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.getUbicacionRecursiva(gestionAfiliadosPEBean.objeto.asegAfiliado.afiliacionUbicacion.id)}"/>
+                                    </p:column>
+                                </p:row>                                    
+                            </p:panelGrid>
+                        </p:panel>                        
+                    </h:form>
+                    <h:form id="frmGestionPrograma">
+                        <p:panel id="pnlMatricula" header="Matricula Programa Especial" style="margin-bottom:10px;" toggleable="true">
+                            <p:panelGrid id="panelAfiliado" style="width: 100%;">
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Programa Especial"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.pePrograma.descripcionPrograma}"/>                                        
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Estado"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.getEstadoRecursiva(gestionAfiliadosPEBean.objeto.estado)}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha Inicio Programa"/>
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{gestionAfiliadosPEBean.objeto.fechaInicioPrograma}">
+                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                        </h:outputText>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha fin"/>
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{gestionAfiliadosPEBean.objeto.fechaFinPrograma}">
+                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                        </h:outputText>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Diagnostico Principal"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.getDxRecursiva(gestionAfiliadosPEBean.objeto.maeDxPrincipalId)}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Diagnostico 2"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.getDxRecursiva(gestionAfiliadosPEBean.objeto.maeDx2Id)}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Diagnostico 3"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.getDxRecursiva(gestionAfiliadosPEBean.objeto.maeDx3Id)}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha Diagnostico"/>
+                                    </p:column>
+                                    <p:column>
+                                        <h:outputText value="#{gestionAfiliadosPEBean.objeto.fechaDiagnostico}">
+                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                        </h:outputText>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Región Corporal"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.getRegionCorporalRecursiva(gestionAfiliadosPEBean.objeto.maeRegionCorporalId)}"/>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Medio Diagnóstico"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.getMedioDxRecursiva(gestionAfiliadosPEBean.objeto.maeMedioDxId)}"/>
+                                    </p:column>
+                                </p:row>
+                            </p:panelGrid>                        
+                        </p:panel>
+                        <p:panel id="pnlGestion" header="Gestiones" style="margin-bottom:10px;" toggleable="true">
+                            <p:toolbar>
+                                <f:facet name="left" >
+
+                                </f:facet>
+                                <f:facet name="right">
+                                    <p:commandButton rendered="#{gestionAfiliadosPEBean.accionAdicional2}" title="Crear Gestión" action="#{gestionAfiliadosPEBean.crearGestion()}" icon="ui-icon-plusthick"/>
+                                </f:facet>
+                            </p:toolbar>
+                            <p:dataTable var="objG" value="#{gestionAfiliadosPEBean.objeto.listPeGestion}"                                             
+                                         emptyMessage="No se encontraron registros"
+                                         id="tablaGestiones"
+                                         widgetVar="tablaGWidget"
+                                         style="font-size:11px;"
+                                         scrollable="true"
+                                         rowKey="#{objG.id}">
+                                <p:column headerText="Estado">
+                                    <h:outputText value="#{gestionAfiliadosPEBean.getTipoAdjuntoRecursiva(objG.tipo)}"/>
+                                </p:column>
+                                <p:column headerText="Usuario">
+                                    <h:outputText value="#{objG.usuariosId.nombre}"/>
+                                </p:column>
+                                <p:column headerText="Fecha Hora">
+                                    <h:outputText value="#{objG.fechaHoraCrea}">
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>
+                                <p:column headerText="Descripción">
+                                    <h:outputText value="#{objG.descripcion}"/>
+                                </p:column>
+                            </p:dataTable>
+                        </p:panel>
+                        <p:panelGrid style="width: 100%;">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column colspan="4" style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                            <p:commandButton value="Salir" type="button" onclick="PF('dialogoGestiones').hide()" immediate="true"/>
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+
+            <p:dialog header="Gestiones" widgetVar="dialogoCrearGestion" appendTo="@(body)" modal="true" width="500px">
+                <h:form id="frmGestiones">
+                    <p:panelGrid id="panelGestion" style="width: 99%;">
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Tipo"/> 
+                            </p:column>
+                            <p:column colspan="3">
+                                <p:selectOneMenu id="somTipo" required="true" value="#{gestionAfiliadosPEBean.objetoGestion.tipo}" >
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                    <f:selectItem itemLabel="Documento de identidad" itemValue="1" />
+                                    <f:selectItem itemLabel="Exámenes de laboratorio" itemValue="2" />
+                                    <f:selectItem itemLabel="Historia clínica" itemValue="3" />
+                                    <f:selectItem itemLabel="Examen confirma patologia" itemValue="4" />
+                                </p:selectOneMenu>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Tipo"/>
+                            </p:column>
+                            <p:column>
+                                <p:inputTextarea id="descripcion" label="Descripción" value="#{gestionAfiliadosPEBean.objetoGestion.descripcion}" style="width: 99%;" cols="40" maxlength="1024"/>
+                            </p:column>
+                        </p:row>
+                    </p:panelGrid>
+                    <p:panelGrid id="panelGestionAdjuntar" style="width: 99%;">
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="4" style="text-align: center">
+                                    <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                        <p:commandButton value="Guardar" type="button" onclick="GuardarGestionRemote()" validateClient="true"/>
+                                        <p:remoteCommand name="GuardarGestionRemote" action="#{gestionAfiliadosPEBean.guardarGestiones()}" />
+                                        <p:commandButton value="Salir" type="button" onclick="PF('dialogoGestiones').hide()" immediate="true"/>
+                                    </h:panelGroup>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+
+            <p:dialog header="Confirmación" widgetVar="dialogoConfirma" closable="false" appendTo="@(body)" modal="true">
+                <h:form id="frmConfirma">
+                    <p:panelGrid id="panelAfiliado" style="width: 100%;">
+                        <p:row>
+                            <p:column>
+                                <p:outputLabel value="El usuario se encuentra en estado #{gestionAfiliadosPEBean.estadoAfiliado}. ¿Desea continuar?" />
+                            </p:column>
+                        </p:row>
+                    </p:panelGrid>
+                    <p:panelGrid style="width: 100%;">
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="2" style="text-align: center">
+                                    <p:commandButton value="Si" action="#{gestionAfiliadosPEBean.continuar()}"/>
+                                    <p:commandButton value="No" action="#{gestionAfiliadosPEBean.cancelar()}" style="margin-left: 5px;"/>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+        </center>
+    </ui:define>
+</ui:composition>

@@ -49,6 +49,21 @@ public interface UbicacionRemoto {
     int insertar(Ubicacion obj)throws Exception;
     
     /**
+     * Método para consultar la ubicación por id
+     * @param id
+     * @return
+     * @throws Exception 
+     */
+    com.saviasaludeps.intrasavia.dominio.aseguramiento.Ubicacion consultarPorId(int id) throws Exception;
+    
+    /**
+     * Método para consultar la lista de municipios con sus departamentos y paises
+     * @return HashMap Integer, com.saviasaludeps.intrasavia.dominio.aseguramiento.Ubicacion
+     * @throws Exception 
+     */
+    HashMap<Integer, com.saviasaludeps.intrasavia.dominio.aseguramiento.Ubicacion> consultarMunicipiosAseg() throws Exception;
+    
+    /**
      * Método para actualizar la información de una Ubicacion
      * @param obj (Ubicaciones)
      * @throws java.lang.Exception

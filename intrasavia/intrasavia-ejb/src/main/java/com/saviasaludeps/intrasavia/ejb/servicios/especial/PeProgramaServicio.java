@@ -133,6 +133,27 @@ public class PeProgramaServicio extends GenericoServicio implements PeProgramaLo
     }
     
     @Override
+    public List<PePrograma> consultarTodos() throws Exception {
+        List<PePrograma> listResult = new ArrayList();
+        try {
+            String strQuery = "SELECT p FROM PeProgramas p ";
+            
+            List<PeProgramas> list = getEntityManager().createQuery(strQuery)
+                    .getResultList();
+            for (PeProgramas per : list) {
+                listResult.add(castEntidadNegocio(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+    
+    @Override
     public PePrograma consultar(int id) throws Exception {
         PePrograma objResult = new PePrograma();
         

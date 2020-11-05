@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.negocio.especial;
 
 import com.saviasaludeps.intrasavia.dominio.especial.PePrograma;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import java.util.HashMap;
 import java.util.List;
 
 /**
@@ -29,6 +30,13 @@ public interface PeProgramaRemoto {
      * @throws Exception 
      */
     List<PePrograma> consultarLista(ParamConsulta paramConsulta) throws Exception;
+    
+    /**
+     * Consultar lista de registro
+     * @return
+     * @throws Exception 
+     */
+    List<PePrograma> consultarTodos() throws Exception;
     
     /**
      * Consulta un registro por Id

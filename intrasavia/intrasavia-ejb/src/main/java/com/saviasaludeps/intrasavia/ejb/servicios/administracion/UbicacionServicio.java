@@ -119,6 +119,45 @@ public class UbicacionServicio extends GenericoServicio implements UbicacionRemo
         }
         return objRes;
     }
+    
+    @Override
+    public com.saviasaludeps.intrasavia.dominio.aseguramiento.Ubicacion consultarPorId(int id) throws Exception {
+        com.saviasaludeps.intrasavia.dominio.aseguramiento.Ubicacion objRes = null;
+        try {
+            objRes = castEntidadNegocioAseg((Ubicaciones) getEntityManager().find(Ubicaciones.class, id));
+        } catch (NoResultException e) {
+            objRes = null;
+        } catch (Exception e) {
+            Exception(CONSULTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return objRes;
+    }
+    
+
+    @Override
+    public HashMap<Integer, com.saviasaludeps.intrasavia.dominio.aseguramiento.Ubicacion> consultarMunicipiosAseg() throws Exception {
+        HashMap<Integer, com.saviasaludeps.intrasavia.dominio.aseguramiento.Ubicacion> listCiudades = new HashMap();
+        String strQuery = "FROM Ubicaciones"
+                + " WHERE tipo = "+Ubicacion.TIPO_MUNICIPIO
+                + " ORDER BY nombre ";
+        try {
+            Query query = getEntityManager().createQuery(strQuery);
+            List<Ubicaciones> list = query.getResultList();
+            for (Ubicaciones obj : list) {
+                com.saviasaludeps.intrasavia.dominio.aseguramiento.Ubicacion _municipio = castEntidadNegocioAseg(obj);
+                listCiudades.put(_municipio.getId(),_municipio);
+            }
+        } catch (NoResultException e) {
+            listCiudades = new HashMap();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listCiudades;
+    }
 
     @Override
     public int insertar(Ubicacion obj) throws Exception {
@@ -389,6 +428,31 @@ public class UbicacionServicio extends GenericoServicio implements UbicacionRemo
         try {
             if (padre != null && padre.getId() != null && padre.getId() != 0) {
                 obj.setUbicacionPadre(castEntidadNegocio(padre));
+            }
+        } catch (Exception e) {
+            obj.setUbicacionPadre(null);
+        }
+        obj.setTipo(per.getTipo());
+        obj.setNombre(per.getNombre());
+        obj.setDescripcion(per.getDescripcion());
+        obj.setPrefijo(per.getPrefijo());
+        //Auditoría
+        obj.setUsuarioCrea(per.getUsuarioCrea());
+        obj.setTerminalCrea(per.getTerminalCrea());
+        obj.setFechaHoraCrea(per.getFechaHoraCrea());
+        obj.setUsuarioModifica(per.getUsuarioModifica());
+        obj.setTerminalModifica(per.getTerminalModifica());
+        obj.setFechaHoraModifica(per.getFechaHoraModifica());
+        return obj;
+    }
+    
+    public static com.saviasaludeps.intrasavia.dominio.aseguramiento.Ubicacion castEntidadNegocioAseg(Ubicaciones per) {
+        com.saviasaludeps.intrasavia.dominio.aseguramiento.Ubicacion obj = new com.saviasaludeps.intrasavia.dominio.aseguramiento.Ubicacion();
+        obj.setId(per.getId());
+        Ubicaciones padre = (Ubicaciones) per.getUbicacionesId();
+        try {
+            if (padre != null && padre.getId() != null && padre.getId() != 0) {
+                obj.setUbicacionPadre(castEntidadNegocioAseg(padre));
             }
         } catch (Exception e) {
             obj.setUbicacionPadre(null);

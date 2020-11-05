@@ -29,6 +29,7 @@ public class PropApl {
     public static final int RUTA_SERVICIO_CONSUMO_AFILIADO = 6;
     public static final int USUARIO_CONSUMO_SERVICIO_TOKEN = 7;
     public static final int PASSWORD_CONSUMO_SERVICIO_TOKEN = 8;
+    public static final int RUTA_ADJUNTOS_GESTIONES = 44;
     
     public static final int SMTP_BASE_AUTH_USER = 9;
     public static final int SMTP_BASE_AUTH_PWD = 10;
