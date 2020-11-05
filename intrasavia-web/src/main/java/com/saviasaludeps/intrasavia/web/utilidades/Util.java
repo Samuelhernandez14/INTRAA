@@ -10,6 +10,16 @@ import java.text.SimpleDateFormat;
 import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Date;
+import javax.faces.application.Application;
+import javax.faces.component.UIComponent;
+import javax.faces.component.UIForm;
+import javax.faces.component.html.HtmlOutputText;
+import javax.faces.component.html.HtmlPanelGrid;
+import javax.faces.context.FacesContext;
+import org.primefaces.component.commandbutton.CommandButton;
+import org.primefaces.component.dialog.Dialog;
+import org.primefaces.component.graphicimage.GraphicImage;
+import org.primefaces.context.RequestContext;
 
 /**
  *
@@ -79,5 +89,52 @@ public class Util {
         String fechaComoCadena = sdf.format(fecha);
         return fechaComoCadena;
     }
+    
 
+    public static void mostrarAdvertencias(String contenedor) {
+       
+        FacesContext fc = FacesContext.getCurrentInstance();
+        Application application = fc.getApplication();
+        
+        Dialog dialog = new Dialog();
+        dialog.setId("dialogoMensaje");
+        dialog.setWidgetVar("dialogoMensaje");
+        dialog.setHeader("Históricos - Integra@ARS");
+        dialog.setAppendTo("@(body)");
+        dialog.setModal(true);
+        dialog.setDynamic(true);
+        dialog.setClosable(true);
+        dialog.setWidth("50%");
+        dialog.setStyle("text-align:center;");
+        
+        UIForm form = new UIForm();
+        form.getChildren().clear();
+ 
+        
+        GraphicImage iconoAlerta = (GraphicImage) application.createComponent(fc, "org.primefaces.component.GraphicImage", "org.primefaces.component.GraphicImageRenderer");
+        iconoAlerta.setValue("/resources/images/acc_alerta.png");  
+        
+        HtmlOutputText responsable = new HtmlOutputText();
+        responsable.setValue("Recuerde: La consulta se esta realizando sobre el módulo de Históricos - Integr@ARS, razón por la que esta información no "
+                + "se encuentra actualizada. Si desea realizar consultas sobre información vigente de la EPS, por favor diríjase al módulo de Consultas Internas.");
+        responsable.setStyle("display:block; text-align:left;");
+        
+        HtmlPanelGrid grid = (HtmlPanelGrid) application.createComponent(HtmlPanelGrid.COMPONENT_TYPE);
+        grid.setColumns(2);
+        
+        grid.getChildren().add(iconoAlerta);
+        grid.getChildren().add(responsable);
+        
+        form.getChildren().add(grid);
+         
+        CommandButton button = new CommandButton();
+        button.setOnclick("PF('dialogoMensaje').hide();");
+        button.setValue("Cerrar");
+        form.getChildren().add(button);
+        dialog.getChildren().add(form);
+       
+        RequestContext.getCurrentInstance().execute("PF('dialogoMensaje').show()");
+        UIComponent panelGroup = fc.getViewRoot().findComponent(contenedor);
+        panelGroup.getChildren().add(dialog);
+    }
 }
