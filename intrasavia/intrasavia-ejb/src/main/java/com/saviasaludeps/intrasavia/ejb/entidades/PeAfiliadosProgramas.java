@@ -118,6 +118,9 @@ public class PeAfiliadosProgramas implements Serializable {
     @JoinColumn(name = "aseg_afiliados_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private AsegAfiliados asegAfiliadosId;
+    @JoinColumn(name = "usuarios_id", referencedColumnName = "id")
+    @ManyToOne
+    private Usuarios usuariosId;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "peAfiliadosProgramasId")
     private List<PeGestiones> peGestionesList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "peAfiliadosId")
@@ -282,6 +285,14 @@ public class PeAfiliadosProgramas implements Serializable {
 
     public void setAsegAfiliadosId(AsegAfiliados asegAfiliadosId) {
         this.asegAfiliadosId = asegAfiliadosId;
+    }
+
+    public Usuarios getUsuariosId() {
+        return usuariosId;
+    }
+
+    public void setUsuariosId(Usuarios usuariosId) {
+        this.usuariosId = usuariosId;
     }
 
     @XmlTransient

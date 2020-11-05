@@ -182,6 +182,8 @@ public class Personas implements Serializable {
     private List<FiOrdenes> fiOrdenesList1;
     @OneToMany(mappedBy = "apruebaId")
     private List<FiOrdenes> fiOrdenesList2;
+    @OneToMany(mappedBy = "personasId")
+    private List<EvdeFormularioAsignaciones> evdeFormularioAsignacionesList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
     private List<IntPersonaHistoricos> intPersonaHistoricosList;
     @JoinColumn(name = "areas_id", referencedColumnName = "id")
@@ -211,6 +213,8 @@ public class Personas implements Serializable {
     private List<PcContratos> pcContratosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
     private List<IntTareas> intTareasList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
+    private List<EvdeFormularios> evdeFormulariosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
     private List<GpActividades> gpActividadesList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
@@ -524,6 +528,15 @@ public class Personas implements Serializable {
     }
 
     @XmlTransient
+    public List<EvdeFormularioAsignaciones> getEvdeFormularioAsignacionesList() {
+        return evdeFormularioAsignacionesList;
+    }
+
+    public void setEvdeFormularioAsignacionesList(List<EvdeFormularioAsignaciones> evdeFormularioAsignacionesList) {
+        this.evdeFormularioAsignacionesList = evdeFormularioAsignacionesList;
+    }
+
+    @XmlTransient
     public List<IntPersonaHistoricos> getIntPersonaHistoricosList() {
         return intPersonaHistoricosList;
     }
@@ -635,6 +648,15 @@ public class Personas implements Serializable {
 
     public void setIntTareasList(List<IntTareas> intTareasList) {
         this.intTareasList = intTareasList;
+    }
+
+    @XmlTransient
+    public List<EvdeFormularios> getEvdeFormulariosList() {
+        return evdeFormulariosList;
+    }
+
+    public void setEvdeFormulariosList(List<EvdeFormularios> evdeFormulariosList) {
+        this.evdeFormulariosList = evdeFormulariosList;
     }
 
     @XmlTransient

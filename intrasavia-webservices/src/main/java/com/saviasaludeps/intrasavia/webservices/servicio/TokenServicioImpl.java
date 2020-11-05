@@ -5,8 +5,10 @@
  */
 package com.saviasaludeps.intrasavia.webservices.servicio;
 
+import com.saviasaludeps.intrasavia.dominio.webservice.WsToken;
+import com.saviasaludeps.intrasavia.negocio.webservice.WebserviceRemoto;
 import com.saviasaludeps.intrasavia.webservices.rest.objeto.autenticacion.Token;
-import com.saviasaludeps.intrasavia.webservices.utilidades.PropApl;
+import com.saviasaludeps.intrasavia.webservices.utilidades.RemotoEJB;
 
 /**
  *
@@ -14,13 +16,15 @@ import com.saviasaludeps.intrasavia.webservices.utilidades.PropApl;
  */
 public class TokenServicioImpl implements TokenServicioIface {
 
+    private WebserviceRemoto getWebserviceRemoto() throws Exception {
+        return (WebserviceRemoto) RemotoEJB.getEJBRemoto("WebserviceServicio", WebserviceRemoto.class.getName());
+    }
+
     @Override
     public Token consumoToken(String usuario, String contrasena, String ip, String llave) throws Exception {
         Token token = null;
-        String usuarioWs = PropApl.getInstance().get(PropApl.WS_USUARIO_TOKEN);
-        String contrasenaWs = PropApl.getInstance().get(PropApl.WS_CONTRASENA_TOKEN);
-        String tokenWs = PropApl.getInstance().get(PropApl.WS_SERVIDOR_TOKEN);
-        if (!usuario.equals(usuarioWs) || !contrasena.equals(contrasenaWs)) {
+        WsToken wsToken = getWebserviceRemoto().generarToken(usuario, contrasena, llave, ip, 3600);
+        if (wsToken == null) {
             token = new Token();
             token.setAccessToken("");
             token.setExpiresIn("");
@@ -28,8 +32,8 @@ public class TokenServicioImpl implements TokenServicioIface {
             token.setTokenType("");
         } else {
             token = new Token();
-            token.setAccessToken(tokenWs);
-            token.setExpiresIn("");
+            token.setAccessToken(wsToken.getToken());
+            token.setExpiresIn(String.valueOf(wsToken.getTiempo()));
             token.setErrorDescription("Token generado de manera exitosa");
             token.setTokenType("");
         }
