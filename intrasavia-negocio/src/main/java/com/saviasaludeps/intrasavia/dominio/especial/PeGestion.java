@@ -15,6 +15,11 @@ import java.io.Serializable;
  */
 public class PeGestion extends Auditoria implements Serializable {
     
+    public static final int LLAMADA_TELEFONICA = 1;
+    public static final int CORREO_ELECTRONICO = 2;
+    public static final int NOTIFICACION_OFICIO = 3;
+    public static final int GESTION_CITA = 4;
+    
     private Integer id;
     private int tipo;
     private String descripcion;    

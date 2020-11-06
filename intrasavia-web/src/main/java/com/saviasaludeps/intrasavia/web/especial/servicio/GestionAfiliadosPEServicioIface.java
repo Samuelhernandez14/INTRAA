@@ -5,7 +5,6 @@
  */
 package com.saviasaludeps.intrasavia.web.especial.servicio;
 
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.web.especial.bean.GestionAfiliadosPEBean;
 
 /**
@@ -26,6 +25,5 @@ public interface GestionAfiliadosPEServicioIface {
      * @param bean
      */
     void cargaInicial(GestionAfiliadosPEBean bean);
-    
-    AsegAfiliado consultarAfiliado(GestionAfiliadosPEBean bean) throws Exception;
+        
 }

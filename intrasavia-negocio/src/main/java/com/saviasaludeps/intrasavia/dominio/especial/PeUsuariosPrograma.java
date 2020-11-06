@@ -26,7 +26,10 @@ public class PeUsuariosPrograma  extends Auditoria implements Serializable{
     private Usuario usuariosId;
     
     public static final Integer TIPO_COORDINADOR = 1;
-    public static final Integer TIPO_ANALISTA = 1;
+    public static final Integer TIPO_ANALISTA = 2;
+    
+    public static final Integer InActivo = 0;
+    public static final Integer Activo = 1;
 
     public Integer getId() {
         return id;

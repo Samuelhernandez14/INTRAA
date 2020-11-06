@@ -5,6 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.especial;
 
+import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.especial.PeAfiliadosPrograma;
 import com.saviasaludeps.intrasavia.dominio.especial.PePrograma;
@@ -12,6 +13,7 @@ import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados;
 import com.saviasaludeps.intrasavia.ejb.entidades.PeAfiliadosProgramas;
 import com.saviasaludeps.intrasavia.ejb.entidades.PeProgramas;
+import com.saviasaludeps.intrasavia.ejb.entidades.Usuarios;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.especial.PeAfiliadosProgramaRemoto;
 import java.util.ArrayList;
@@ -118,8 +120,8 @@ public class PeAfiliadosProgramaServicio extends GenericoServicio implements PeA
                         case "id":
                             strQuery += "AND p.id = '" + (String) e.getValue() + "' ";
                             break;
-                        case "estado":
-                            strQuery += "AND p.estado = '" + (String) e.getValue() + "' ";
+                        case "activo":
+                            strQuery += "AND p.activo = '" + (String) e.getValue() + "' ";
                             break;
                         case "asegAfiliado.maeTipoDocumento":
                             strQuery += "AND p.asegAfiliadosId.maeTipoDocumentoId = '" + (String) e.getValue() + "' ";
@@ -208,6 +210,28 @@ public class PeAfiliadosProgramaServicio extends GenericoServicio implements PeA
         
         return objResult;
     }
+    
+    @Override
+    public List<PeAfiliadosPrograma> consultarAfiliados(int idAfiliado) throws Exception {
+        List<PeAfiliadosPrograma> listResult = new ArrayList<>();
+        try {
+            String strQuery = "SELECT p FROM PeAfiliadosProgramas p WHERE p.asegAfiliadosId.id = :id ";
+
+            List<PeAfiliadosProgramas> list = getEntityManager().createQuery(strQuery)
+                    .setParameter("id", idAfiliado)
+                    .getResultList();
+            for (PeAfiliadosProgramas per : list) {
+                listResult.add(castEntidadNegocio(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
 
     @Override
     public int insertar(PeAfiliadosPrograma obj) throws Exception {
@@ -228,7 +252,9 @@ public class PeAfiliadosProgramaServicio extends GenericoServicio implements PeA
     public void actualizar(PeAfiliadosPrograma obj) throws Exception {
         try {
             String sql = "UPDATE PeAfiliadosProgramas SET "
-                    + "estado = :estado, "
+                    + "activo = :activo, "
+                    + "maeCausaActivoId = :maeCausaActivoId, "
+                    + "maeCausaInactivoId = :maeCausaInactivoId, "
                     + "fechaInicioPrograma = :fechaInicioPrograma, "
                     + "fechaFinPrograma = :fechaFinPrograma, "
                     + "maeDxPrincipalId = :maeDxPrincipalId, "
@@ -244,12 +270,15 @@ public class PeAfiliadosProgramaServicio extends GenericoServicio implements PeA
                     + "terminalModifica = :terminalModifica, "
                     + "fechaHoraModifica = :fechaHoraModifica, "
                     + "peProgramasId.id = :peProgramasId, "
-                    + "asegAfiliadosId.id = :asegAfiliadosId "
+                    + "asegAfiliadosId.id = :asegAfiliadosId, "
+                    + "usuariosId.id = :usuariosId "
                     + "WHERE id = :id";
 
             Query query = getEntityManager().createQuery(sql);
             query.setParameter("id", obj.getId());
-            query.setParameter("estado", obj.getEstado());
+            query.setParameter("activo", obj.getActivo());
+            query.setParameter("maeCausaActivoId", obj.getMaeCausaActivo());
+            query.setParameter("maeCausaInactivoId", obj.getMaeCausaInactivo());
             query.setParameter("fechaInicioPrograma", obj.getFechaInicioPrograma());
             query.setParameter("fechaFinPrograma", obj.getFechaFinPrograma());
             query.setParameter("maeDxPrincipalId", obj.getMaeDxPrincipalId());
@@ -266,6 +295,7 @@ public class PeAfiliadosProgramaServicio extends GenericoServicio implements PeA
             query.setParameter("fechaHoraModifica", obj.getFechaHoraModifica());
             query.setParameter("peProgramasId", obj.getPePrograma().getId());
             query.setParameter("asegAfiliadosId", obj.getAsegAfiliado().getId());
+            query.setParameter("usuariosId", obj.getUsuario().getId());
             query.executeUpdate();
         } catch (NoResultException e) {
 
@@ -301,7 +331,7 @@ public class PeAfiliadosProgramaServicio extends GenericoServicio implements PeA
         if (ent.getAsegAfiliadosId() != null) {
             obj.setAsegAfiliado(new AsegAfiliado(ent.getAsegAfiliadosId().getId()));
         }
-        obj.setEstado(ent.getEstado());
+        obj.setActivo(ent.getActivo());
         obj.setFechaDiagnostico(ent.getFechaDiagnostico());
         obj.setFechaFinPrograma(ent.getFechaFinPrograma());
         obj.setFechaHoraCrea(ent.getFechaHoraCrea());
@@ -320,6 +350,11 @@ public class PeAfiliadosProgramaServicio extends GenericoServicio implements PeA
         obj.setTerminalModifica(ent.getTerminalModifica());
         obj.setUsuarioCrea(ent.getUsuarioCrea());
         obj.setUsuarioModifica(ent.getUsuarioModifica());
+        obj.setMaeCausaActivo(ent.getMaeCausaActivoId());
+        obj.setMaeCausaInactivo(ent.getMaeCausaInactivoId());
+        if (ent.getUsuariosId() != null) {
+            obj.setUsuario(new Usuario(ent.getUsuariosId().getId()));
+        }
 
         return obj;
     }
@@ -330,7 +365,7 @@ public class PeAfiliadosProgramaServicio extends GenericoServicio implements PeA
         if (obj.getAsegAfiliado() != null) {
             ent.setAsegAfiliadosId(new AsegAfiliados(obj.getAsegAfiliado().getId()));
         }
-        ent.setEstado(obj.getEstado());
+        ent.setActivo(obj.getActivo());
         ent.setFechaDiagnostico(obj.getFechaDiagnostico());
         ent.setFechaFinPrograma(obj.getFechaFinPrograma());
         ent.setFechaHoraCrea(obj.getFechaHoraCrea());
@@ -349,6 +384,11 @@ public class PeAfiliadosProgramaServicio extends GenericoServicio implements PeA
         ent.setTerminalModifica(obj.getTerminalModifica());
         ent.setUsuarioCrea(obj.getUsuarioCrea());
         ent.setUsuarioModifica(obj.getUsuarioModifica());
+        ent.setMaeCausaActivoId(obj.getMaeCausaActivo());
+        ent.setMaeCausaInactivoId(obj.getMaeCausaInactivo());
+        if (obj.getUsuario() != null) {
+            ent.setUsuariosId(new Usuarios(obj.getUsuario().getId()));
+        }
 
         return ent;
     }

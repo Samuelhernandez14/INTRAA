@@ -7,21 +7,21 @@ package com.saviasaludeps.intrasavia.web.especial.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
-import com.saviasaludeps.intrasavia.dominio.administracion.ModuloManual;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.especial.PeAdjunto;
 import com.saviasaludeps.intrasavia.dominio.especial.PeAfiliadosPrograma;
 import com.saviasaludeps.intrasavia.dominio.especial.PeGestion;
 import com.saviasaludeps.intrasavia.dominio.especial.PePrograma;
+import com.saviasaludeps.intrasavia.dominio.especial.PeUsuariosPrograma;
 import com.saviasaludeps.intrasavia.web.especial.servicio.GestionAfiliadosPEServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
-import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -33,10 +33,8 @@ import javax.faces.context.FacesContext;
 import org.apache.commons.io.FilenameUtils;
 import org.primefaces.context.RequestContext;
 import org.primefaces.event.FileUploadEvent;
-import org.primefaces.model.DefaultStreamedContent;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
-import org.primefaces.model.StreamedContent;
 import org.primefaces.model.UploadedFile;
 
 /**
@@ -75,12 +73,23 @@ public class GestionAfiliadosPEBean extends Url {
     private List<Ubicacion> listaUbicacion;
     private HashMap<Integer, Ubicacion> hashUbicacion;
     private List<PeAdjunto> peAdjuntos;
+    private List<PeUsuariosPrograma> listResponsablesProg;
+    private List<PeAfiliadosPrograma> listAfiliadoProgramas;
+    private List<Maestro> listCausasActivo;
+    private HashMap<Integer, Maestro> hashCausasActivo;
+    private List<Maestro> listCausasInactivo;
+    private HashMap<Integer, Maestro> hashCausasInActivo;
 
     private String estadoAfiliado;
+    private String mensajeConfirma;
+    private Date fechaHoy;
+    private String causaActivo="";
+    private String causaInActivo="";
 
     public final static int IDENTIFICADOR_ESTADO_ACTIVO_AFILIACION = 134;
 
     public GestionAfiliadosPEBean() {
+        fechaHoy = new Date();
         this.objeto = new PeAfiliadosPrograma();
         this.objeto.setAsegAfiliado(new AsegAfiliado());
         this.objectoAdjunto = new PeAdjunto();
@@ -349,7 +358,87 @@ public class GestionAfiliadosPEBean extends Url {
         this.objetoGestion = objetoGestion;
     }
 
-    private void refrescar() {
+    public List<PeUsuariosPrograma> getListResponsablesProg() {
+        return listResponsablesProg;
+    }
+
+    public void setListResponsablesProg(List<PeUsuariosPrograma> listResponsablesProg) {
+        this.listResponsablesProg = listResponsablesProg;
+    }
+
+    public List<PeAfiliadosPrograma> getListAfiliadoProgramas() {
+        return listAfiliadoProgramas;
+    }
+
+    public void setListAfiliadoProgramas(List<PeAfiliadosPrograma> listAfiliadoProgramas) {
+        this.listAfiliadoProgramas = listAfiliadoProgramas;
+    }
+
+    public String getMensajeConfirma() {
+        return mensajeConfirma;
+    }
+
+    public void setMensajeConfirma(String mensajeConfirma) {
+        this.mensajeConfirma = mensajeConfirma;
+    }
+
+    public Date getFechaHoy() {
+        return fechaHoy;
+    }
+
+    public void setFechaHoy(Date fechaHoy) {
+        this.fechaHoy = fechaHoy;
+    }
+
+    public List<Maestro> getListCausasActivo() {
+        return listCausasActivo;
+    }
+
+    public void setListCausasActivo(List<Maestro> listCausasActivo) {
+        this.listCausasActivo = listCausasActivo;
+    }
+
+    public List<Maestro> getListCausasInactivo() {
+        return listCausasInactivo;
+    }
+
+    public void setListCausasInactivo(List<Maestro> listCausasInactivo) {
+        this.listCausasInactivo = listCausasInactivo;
+    }
+
+    public HashMap<Integer, Maestro> getHashCausasActivo() {
+        return hashCausasActivo;
+    }
+
+    public void setHashCausasActivo(HashMap<Integer, Maestro> hashCausasActivo) {
+        this.hashCausasActivo = hashCausasActivo;
+    }
+
+    public HashMap<Integer, Maestro> getHashCausasInActivo() {
+        return hashCausasInActivo;
+    }
+
+    public void setHashCausasInActivo(HashMap<Integer, Maestro> hashCausasInActivo) {
+        this.hashCausasInActivo = hashCausasInActivo;
+    }
+
+    public String getCausaActivo() {
+        return causaActivo;
+    }
+
+    public void setCausaActivo(String causaActivo) {
+        this.causaActivo = causaActivo;
+    }
+
+    public String getCausaInActivo() {
+        return causaInActivo;
+    }
+
+    public void setCausaInActivo(String causaInActivo) {
+        this.causaInActivo = causaInActivo;
+    }
+    
+    public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
         getAfiliadosPEServicio().Accion(this);
     }
@@ -368,7 +457,9 @@ public class GestionAfiliadosPEBean extends Url {
 
     public void crear() {
         super.setAccion(ACCION_CREAR);
+        super.setDoAccion(ACCION_CREAR);
         getAfiliadosPEServicio().Accion(this);
+        cambiarCausas();
         RequestContext.getCurrentInstance().reset("frmCrear");
         RequestContext.getCurrentInstance().update("frmCrear");
         RequestContext.getCurrentInstance().reset("frmAfiliado");
@@ -377,11 +468,24 @@ public class GestionAfiliadosPEBean extends Url {
         procesoFinal();
     }
 
+    public void validarGuardar() {
+        super.setAccion(ACCION_GUARDAR);
+        super.setDoAccion(ACCION_CREAR);
+        setMensajeConfirma("");
+        getAfiliadosPEServicio().Accion(this);
+
+        if (!mensajeConfirma.isEmpty()) {
+            RequestContext.getCurrentInstance().update("frmConfirmaPA");
+            RequestContext.getCurrentInstance().execute("PF('dialogoProgAfil').show()");
+        }
+    }
+
     public void guardar() {
         super.setAccion(ACCION_GUARDAR);
+        super.setDoAccion(ACCION_GUARDAR);
         getAfiliadosPEServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
+            RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide()");
         }
         procesoFinal();
     }
@@ -390,6 +494,7 @@ public class GestionAfiliadosPEBean extends Url {
         getObjeto().setId(id);
         super.setAccion(ACCION_EDITAR);
         getAfiliadosPEServicio().Accion(this);
+        cambiarCausas();
         RequestContext.getCurrentInstance().reset("frmEditarAfiliado");
         RequestContext.getCurrentInstance().update("frmEditarAfiliado");
         RequestContext.getCurrentInstance().reset("frmEditar");
@@ -465,27 +570,37 @@ public class GestionAfiliadosPEBean extends Url {
 
     public void consultarAfiliado() {
         try {
-            getObjeto().setAsegAfiliado(getAfiliadosPEServicio().consultarAfiliado(this));
+            super.setAccion(ACCION_CREAR);
+            super.setDoAccion(ACCION_VER);
+            getAfiliadosPEServicio().Accion(this);
             if (getObjeto().getAsegAfiliado() == null) {
                 this.addError("No se encontro ningún afiliado");
+                getObjeto().setAsegAfiliado(new AsegAfiliado());
                 RequestContext.getCurrentInstance().update("frmAfiliado:panelAfiliado");
                 generarMensajes();
             } else if (getObjeto().getAsegAfiliado().getId() != null && getObjeto().getAsegAfiliado().getMaeEstadoAfiliacion() != IDENTIFICADOR_ESTADO_ACTIVO_AFILIACION) {
                 setEstadoAfiliado(hashEstadosAfiliacion.get(getObjeto().getAsegAfiliado().getMaeEstadoAfiliacion()).getNombre());
                 RequestContext.getCurrentInstance().update("frmConfirma");
                 RequestContext.getCurrentInstance().execute("PF('dialogoConfirma').show()");
-            }                        
+            }
         } catch (Exception ex) {
             getObjeto().setAsegAfiliado(new AsegAfiliado());
             addError(ex.getMessage());
         }
     }
-    
+
+    public void consultarResponsablesProg(int idPrograma) {
+        super.setAccion(ACCION_CREAR);
+        super.setDoAccion(ACCION_LISTAR);
+        getAfiliadosPEServicio().Accion(this);
+        RequestContext.getCurrentInstance().update("frmCrear:SomResponsable");
+    }
+
     public void continuar() {
-        RequestContext.getCurrentInstance().execute("PF('dialogoConfirma').hide()");    
+        RequestContext.getCurrentInstance().execute("PF('dialogoConfirma').hide()");
         RequestContext.getCurrentInstance().update("frmAfiliado:panelAfiliado");
     }
-    
+
     public void cancelar() {
         getObjeto().setAsegAfiliado(new AsegAfiliado());
         RequestContext.getCurrentInstance().execute("PF('dialogoConfirma').hide()");
@@ -586,15 +701,12 @@ public class GestionAfiliadosPEBean extends Url {
         return medioDxStr;
     }
 
-    public String getEstadoRecursiva(int id) {
-        if (PeAfiliadosPrograma.ESTADO_ACTIVO == id) {
-            return "Activo";
-        } else if (PeAfiliadosPrograma.ESTADO_INACTIVO == id) {
-            return "Inactivo";
+    public String getEstadoRecursiva(Boolean estado) {
+        if (estado != null && estado) {
+            return "Si";
         } else {
-            return String.valueOf(id);
-        }
-
+            return "No";
+        } 
     }
 
     public String getTipoAdjuntoRecursiva(int id) {
@@ -606,6 +718,20 @@ public class GestionAfiliadosPEBean extends Url {
             return "Historia clínica";
         } else if (PeAdjunto.EXAMEN_CONFIRMA_PATOLOGIA == id) {
             return "Examen confirma patologia";
+        } else {
+            return "";
+        }
+    }
+    
+    public String getTipoGestionRecursiva(int id) {
+        if (PeGestion.LLAMADA_TELEFONICA == id) {
+            return "Llamada telefonica";
+        } else if (PeGestion.CORREO_ELECTRONICO == id) {
+            return "Correo Electronico";
+        } else if (PeGestion.NOTIFICACION_OFICIO == id) {
+            return "Notificacion de Oficio";
+        } else if (PeGestion.GESTION_CITA == id) {
+            return "Gestion de citas";
         } else {
             return "";
         }
@@ -629,6 +755,39 @@ public class GestionAfiliadosPEBean extends Url {
             ubicacionStr = municipio.getNombre() + " - " + ubicacionStr;
         }
         return ubicacionStr;
+    }
+
+    public String getProgramaRecursiva(int id) {
+        String programaStr = "";
+
+        for (PePrograma pePrograma : listaPePrograma) {
+            if (pePrograma.getId().intValue() == id) {
+                programaStr = pePrograma.getDescripcionPrograma();
+                break;
+            }
+        }
+
+        return programaStr;
+    }
+    
+    public String getCausasRecursiva(int id) {
+        String causasStr = "";
+
+        for (Maestro maestro : listCausasActivo) {
+            if (maestro.getId().intValue() == id) {
+                causasStr = maestro.getNombre();
+                break;
+            }
+        }   
+        
+        for (Maestro maestro : listCausasInactivo) {
+            if (maestro.getId().intValue() == id) {
+                causasStr = maestro.getNombre();
+                break;
+            }
+        }
+
+        return causasStr;
     }
 
     public void cargarArchivoDocumento(FileUploadEvent event) throws IOException {
@@ -695,7 +854,7 @@ public class GestionAfiliadosPEBean extends Url {
         procesoFinal();
         setPeAdjuntos(new ArrayList<>());
     }
-    
+
     public void descargarAdjunto(PeAdjunto adjunto) {
         String rutaCompleta = adjunto.getRuta() + adjunto.getArchivo();
         try {
@@ -742,7 +901,7 @@ public class GestionAfiliadosPEBean extends Url {
         RequestContext.getCurrentInstance().update("frmGestionPrograma");
         RequestContext.getCurrentInstance().execute("PF('dialogoGestiones').show()");
     }
-    
+
     public void crearGestion() {
         setObjetoGestion(new PeGestion());
         RequestContext.getCurrentInstance().reset("frmGestiones");
@@ -760,6 +919,16 @@ public class GestionAfiliadosPEBean extends Url {
             RequestContext.getCurrentInstance().execute("PF('dialogoCrearGestion').hide();");
         }
         procesoFinal();
+    }
+    
+    public void cambiarCausas() {
+        if (getObjeto().getActivo() != null && getObjeto().getActivo()) {
+            causaActivo = "visible";
+            causaInActivo ="noVisible";
+        } else {
+            causaActivo = "noVisible";
+            causaInActivo ="visible";
+        }
     }
 
     private void procesoFinal() {

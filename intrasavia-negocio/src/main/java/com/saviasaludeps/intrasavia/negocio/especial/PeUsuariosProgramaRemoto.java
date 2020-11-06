@@ -23,6 +23,11 @@ public interface PeUsuariosProgramaRemoto {
     List<PeUsuariosPrograma> consultarPorPrograma(int idPrograma) throws Exception;
     
     /**
+     * Consulta los usuario responsables de un programa que esten activos
+     */
+    List<PeUsuariosPrograma> consultarPorProgramaActivo(int idPrograma) throws Exception;
+    
+    /**
      * Inserta un registro de tipo PeUsuariosProgramas
      * @param obj
      * @return

@@ -39,6 +39,8 @@ public interface PeAfiliadosProgramaRemoto {
      */
     PeAfiliadosPrograma consultar(int id) throws Exception;
     
+    List<PeAfiliadosPrograma> consultarAfiliados(int idAfiliado) throws Exception;
+    
     /**
      * Inserta un registro PeAfiliadosProgramas
      * @param obj

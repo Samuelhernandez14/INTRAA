@@ -12,6 +12,7 @@ import com.saviasaludeps.intrasavia.dominio.especial.PeAdjunto;
 import com.saviasaludeps.intrasavia.dominio.especial.PeAfiliadosPrograma;
 import com.saviasaludeps.intrasavia.dominio.especial.PeGestion;
 import com.saviasaludeps.intrasavia.dominio.especial.PePrograma;
+import com.saviasaludeps.intrasavia.dominio.especial.PeUsuariosPrograma;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.UsuarioRemoto;
@@ -20,6 +21,7 @@ import com.saviasaludeps.intrasavia.negocio.especial.PeAdjuntoProgramaRemoto;
 import com.saviasaludeps.intrasavia.negocio.especial.PeAfiliadosProgramaRemoto;
 import com.saviasaludeps.intrasavia.negocio.especial.PeGestionProgramaRemoto;
 import com.saviasaludeps.intrasavia.negocio.especial.PeProgramaRemoto;
+import com.saviasaludeps.intrasavia.negocio.especial.PeUsuariosProgramaRemoto;
 import com.saviasaludeps.intrasavia.web.especial.bean.GestionAfiliadosPEBean;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
@@ -30,8 +32,12 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import org.apache.commons.io.IOUtils;
 
 /**
@@ -73,6 +79,10 @@ public class GestionAfiliadosPEServicioImpl extends AccionesBO implements Gestio
         return (PeAdjuntoProgramaRemoto) RemotoEJB.getEJBRemoto("PeAdjuntoProgramaServicio", PeAdjuntoProgramaRemoto.class.getName());
     }
 
+    private PeUsuariosProgramaRemoto getPeUsuariosProgramaRemoto() throws Exception {
+        return (PeUsuariosProgramaRemoto) RemotoEJB.getEJBRemoto("PeUsuariosProgramaServicio", PeUsuariosProgramaRemoto.class.getName());
+    }
+
     @Override
     public void Accion(GestionAfiliadosPEBean bean) {
         if (super.ValidarSesion(bean)) {
@@ -84,10 +94,29 @@ public class GestionAfiliadosPEServicioImpl extends AccionesBO implements Gestio
                     ver(bean);
                     break;
                 case Url.ACCION_CREAR:
-                    crear(bean);
+                    switch (bean.getDoAccion()) {
+                        case Url.ACCION_VER:
+                            consultarAfiliado(bean);
+                            break;
+                        case Url.ACCION_LISTAR:
+                            consultarResponsablesPrograma(bean);
+                            break;
+                        case Url.ACCION_CREAR:
+                            crear(bean);
+                            break;
+                    }
+
                     break;
                 case Url.ACCION_GUARDAR:
-                    guardar(bean);
+                    switch (bean.getDoAccion()) {
+                        case Url.ACCION_CREAR:
+                            validarAfiliadoPrograma(bean);
+                            break;
+                        case Url.ACCION_GUARDAR:
+                            guardar(bean);
+                            break;
+                    }
+                    
                     break;
                 case Url.ACCION_EDITAR:
                     editar(bean);
@@ -176,14 +205,47 @@ public class GestionAfiliadosPEServicioImpl extends AccionesBO implements Gestio
 
             //Ubicacion
             bean.setHashUbicacion(getUbicacionRemoto().consultarMunicipiosAseg());
+            bean.getObjeto().setPePrograma(new PePrograma());
+            
+            //Causas Activo
+            bean.setListCausasActivo(getMaestroRemoto().consultarPorTipo(Maestro.PE_CAUSA_ESTADO_ACTIVO));
+            bean.setHashCausasActivo(new HashMap<>());
+            for (Maestro m : bean.getListCausasActivo()) {
+                bean.getHashCausasActivo().put(m.getId(), m);
+            }
+            
+            //Causas InActivo
+            bean.setListCausasInactivo(getMaestroRemoto().consultarPorTipo(Maestro.PE_CAUSA_ESTADO_INACTIVO));
+            bean.setHashCausasInActivo(new HashMap<>());
+            for (Maestro m : bean.getListCausasInactivo()) {
+                bean.getHashCausasInActivo().put(m.getId(), m);
+            }
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
     }
 
-    @Override
-    public AsegAfiliado consultarAfiliado(GestionAfiliadosPEBean bean) throws Exception {
-        return getAfiliadoRemoto().consultar(bean.getObjeto().getAsegAfiliado().getMaeTipoDocumento(), bean.getObjeto().getAsegAfiliado().getNumeroDocumento());
+    private void consultarResponsablesPrograma(GestionAfiliadosPEBean bean) {
+        List<PeUsuariosPrograma> listResponsablesPrograma = new ArrayList<>();
+        try {
+            listResponsablesPrograma = getPeUsuariosProgramaRemoto().consultarPorProgramaActivo(bean.getObjeto().getPePrograma().getId());
+            for (PeUsuariosPrograma peUsuariosPrograma : listResponsablesPrograma) {
+                peUsuariosPrograma.setUsuariosId(getUsuarioRemoto().consultar(peUsuariosPrograma.getUsuariosId().getId()));
+            }
+            
+            bean.setListResponsablesProg(listResponsablesPrograma);
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+        
+    }
+
+    private void consultarAfiliado(GestionAfiliadosPEBean bean) {
+        try {
+            bean.getObjeto().setAsegAfiliado(getAfiliadoRemoto().consultar(bean.getObjeto().getAsegAfiliado().getMaeTipoDocumento(), bean.getObjeto().getAsegAfiliado().getNumeroDocumento()));
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
     }
 
     private void ver(GestionAfiliadosPEBean bean) {
@@ -205,6 +267,8 @@ public class GestionAfiliadosPEServicioImpl extends AccionesBO implements Gestio
             bean.setObjeto(new PeAfiliadosPrograma());
             bean.getObjeto().setAsegAfiliado(new AsegAfiliado());
             bean.getObjeto().setPePrograma(new PePrograma());
+            bean.getObjeto().setUsuario(new Usuario());
+            bean.getObjeto().setActivo(Boolean.TRUE);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -231,14 +295,47 @@ public class GestionAfiliadosPEServicioImpl extends AccionesBO implements Gestio
             bean.addError(e.getMessage());
         }
     }
-
-    private void guardar(GestionAfiliadosPEBean bean) {
+    
+    private void validarAfiliadoPrograma(GestionAfiliadosPEBean bean) {
         try {
             if (bean.getObjeto().getAsegAfiliado() == null || bean.getObjeto().getAsegAfiliado().getPrimerNombre() == null || bean.getObjeto().getAsegAfiliado().getPrimerNombre().trim().isEmpty()) {
                 bean.addError("Debe seleccionar un afiliado");
                 return;
             }
+            
+            List<PeAfiliadosPrograma> listAfiliadoProgramas = getPeAfiliadosProgramaRemoto().consultarAfiliados(bean.getObjeto().getAsegAfiliado().getId());
+            
+            boolean validaPrograma = true;
+            
+            for (PeAfiliadosPrograma afiliadoPrograma : listAfiliadoProgramas) {
+                if (afiliadoPrograma.getPePrograma().getId().intValue() == bean.getObjeto().getPePrograma().getId().intValue()) {
+                    if (afiliadoPrograma.getFechaFinPrograma() != null && afiliadoPrograma.getFechaFinPrograma().before(bean.getFechaHoy())) {
+                        validaPrograma = false;
+                        bean.setMensajeConfirma("El afiliado tiene una matrícula finalizada para este programa.");
+                    } else {
+                        if (afiliadoPrograma.getActivo()) {
+                            validaPrograma = false;
+                            bean.setMensajeConfirma("El afiliado tiene una matrícula para el programa.");
+                        } else {
+                            validaPrograma = false;
+                            bean.setMensajeConfirma("El afiliado tiene una matrícula inactiva para este programa.");
+                        }
+                    }
+                }
+            }
+            
+            if (validaPrograma) {
+                bean.guardar();
+            } else {
+                return;
+            }
+        } catch (Exception ex) {
+            bean.addError(ex.getMessage());
+        }
+    }
 
+    private void guardar(GestionAfiliadosPEBean bean) {
+        try {
             bean.auditoriaGuardar(bean.getObjeto());
             bean.getObjeto().setMaeDxPrincipalId(bean.getObjeto().getMaeDxPrincipal().getId());
             if (bean.getObjeto().getMaeDx2() != null) {
@@ -272,6 +369,11 @@ public class GestionAfiliadosPEServicioImpl extends AccionesBO implements Gestio
                 bean.getObjeto().getPePrograma().setUsuariosId(getUsuarioRemoto().consultar(bean.getObjeto().getPePrograma().getUsuariosId().getId()));
                 bean.getObjeto().getAsegAfiliado().setAfiliacionUbicacion(getUbicacionRemoto().consultarPorId(bean.getObjeto().getAsegAfiliado().getAfiliacionUbicacion().getId()));
                 bean.getObjeto().setMaeDxPrincipal(new Maestro(bean.getObjeto().getMaeDxPrincipalId()));
+                if (bean.getObjeto().getUsuario() != null) {
+                    bean.getObjeto().setUsuario(getUsuarioRemoto().consultar(bean.getObjeto().getUsuario().getId()));
+                } else {
+                    bean.getObjeto().setUsuario(new Usuario());
+                }
                 if (bean.getObjeto().getMaeDx2Id() != null) {
                     bean.getObjeto().setMaeDx2(new Maestro(bean.getObjeto().getMaeDx2Id()));
                 }
@@ -287,6 +389,7 @@ public class GestionAfiliadosPEServicioImpl extends AccionesBO implements Gestio
                 if (bean.getObjeto().getMaeMedioDxId() != null) {
                     bean.getObjeto().setMaeMedioDx(new Maestro(bean.getObjeto().getMaeMedioDxId()));
                 }
+                consultarResponsablesPrograma(bean);
             }
         } catch (Exception e) {
             bean.addError(e.getMessage());

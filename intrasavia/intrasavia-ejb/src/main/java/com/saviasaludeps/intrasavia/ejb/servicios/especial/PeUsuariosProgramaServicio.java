@@ -12,9 +12,9 @@ import com.saviasaludeps.intrasavia.ejb.entidades.PeProgramas;
 import com.saviasaludeps.intrasavia.ejb.entidades.PeUsuariosProgramas;
 import com.saviasaludeps.intrasavia.ejb.entidades.Usuarios;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
-import com.saviasaludeps.intrasavia.negocio.administracion.UsuarioRemoto;
 import com.saviasaludeps.intrasavia.negocio.especial.PeUsuariosProgramaRemoto;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import javax.ejb.Local;
 import javax.ejb.Remote;
@@ -42,6 +42,35 @@ public class PeUsuariosProgramaServicio extends GenericoServicio implements PeUs
             
             List<PeUsuariosProgramas> list = getEntityManager().createQuery(strQuery)
                     .setParameter("idPrograma", idPrograma)
+                    .getResultList();
+            for (PeUsuariosProgramas per : list) {
+                listResult.add(castEntidadNegocio(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+    
+    @Override
+    public List<PeUsuariosPrograma> consultarPorProgramaActivo(int idPrograma) throws Exception {
+        List<PeUsuariosPrograma> listResult = new ArrayList();
+        try {
+            String strQuery = "SELECT p FROM PeUsuariosProgramas p "
+                    + "WHERE p.peProgramasId.id = :idPrograma "
+                    + "AND p.activo = :activo "
+                    + "AND p.fechaInicio <= :fecha "
+                    + "AND P.fechaFin >= :fecha "
+                    + "ORDER BY p.id ";
+            
+            List<PeUsuariosProgramas> list = getEntityManager().createQuery(strQuery)
+                    .setParameter("idPrograma", idPrograma)
+                    .setParameter("activo", true)
+                    .setParameter("fecha", new Date())
                     .getResultList();
             for (PeUsuariosProgramas per : list) {
                 listResult.add(castEntidadNegocio(per));

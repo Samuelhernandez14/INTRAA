@@ -7,6 +7,15 @@
                 xmlns:ui="http://java.sun.com/jsf/facelets"
                 xmlns:p="http://primefaces.org/ui">
     <ui:define name="bodyJR">
+        <style type="text/css">
+            .visible {
+                visibility: visible;
+            }
+            
+            .noVisible {
+                visibility: hidden;
+            }
+        </style>
         <center>
             <h:form id="frmGestion">
                 <p:toolbar>
@@ -111,7 +120,7 @@
                         <h:outputText value="#{gestionAfiliadosPEBean.getRegimen(obj.asegAfiliado.regimen)}" title="#{gestionAfiliadosPEBean.getRegimen(obj.asegAfiliado.regimen)}"/>
                     </p:column>
 
-                    <p:column headerText="Estado Programa" sortBy="#{obj.estado}" filterBy="#{obj.estado}">
+                    <p:column headerText="Estado Programa" sortBy="#{obj.activo}" filterBy="#{obj.activo}">
                         <f:facet name="filter">
                             <p:inputText maxlength="64" style="width: 95%;" onkeypress="
                                     if (event.keyCode === 13) {
@@ -119,7 +128,7 @@
                                         return false;
                                     }" onchange="PF('tablaWidget').filter()" />
                         </f:facet>
-                        <h:outputText value="#{gestionAfiliadosPEBean.getEstadoRecursiva(obj.estado)}" title="#{obj.estado}"/>
+                        <h:outputText value="#{gestionAfiliadosPEBean.getEstadoRecursiva(obj.activo)}" title="#{obj.activo}"/>
                     </p:column>
 
                     <p:column headerText="Programa Especial" sortBy="#{obj.pePrograma.descripcionPrograma}" filterBy="#{obj.pePrograma.descripcionPrograma}">
@@ -288,13 +297,20 @@
                                     <p:column>
                                         <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.pePrograma.descripcionPrograma}"/>                                        
                                     </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Activo"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.getEstadoRecursiva(gestionAfiliadosPEBean.objeto.activo)}"/>
+                                    </p:column>
                                 </p:row>
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Estado"/>
+                                        <p:outputLabel value="Causa"/>
                                     </p:column>
                                     <p:column>
-                                        <p:outputLabel value="#{gestionAfiliadosPEBean.getEstadoRecursiva(gestionAfiliadosPEBean.objeto.estado)}"/>
+                                        <p:outputLabel rendered="#{gestionAfiliadosPEBean.objeto.activo}" value="#{gestionAfiliadosPEBean.getCausasRecursiva(gestionAfiliadosPEBean.objeto.maeCausaActivo)}"/>
+                                        <p:outputLabel rendered="#{!gestionAfiliadosPEBean.objeto.activo}" value="#{gestionAfiliadosPEBean.getCausasRecursiva(gestionAfiliadosPEBean.objeto.maeCausaInactivo)}"/>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Fecha Inicio Programa"/>
@@ -466,30 +482,46 @@
                                     </p:column> 
                                 </p:row>
                             </p:panelGrid>
-                        </p:panel>                    
+                        </p:panel>
                     </h:form>
                     <h:form id="frmCrear">
                         <p:panel id="pnlMatricula" header="Matricula Programa Especial" style="margin-bottom:10px;" toggleable="true">
                             <p:panelGrid id="panelAfiliado" style="width: 100%;">
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Programa Especial" for="auPrograma"/>
+                                        <p:outputLabel value="Programa Especial" for="SomPrograma"/>
                                     </p:column>
                                     <p:column>
-                                        <p:autoComplete id="auPrograma" dropdown="false" value="#{gestionAfiliadosPEBean.objeto.pePrograma}" completeMethod="#{gestionAfiliadosPEBean.completarPePrograma}"
-                                                        var="prog" itemLabel="#{gestionAfiliadosPEBean.getPeProgramaRecursiva(prog.id)}" itemValue="#{prog}" 
-                                                        converter="peProgramaConverterPrograma" forceSelection="true" size="30" required="true" />
+                                        <p:selectOneMenu id="SomPrograma" value="#{gestionAfiliadosPEBean.objeto.pePrograma.id}" required="true">
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItems value="#{gestionAfiliadosPEBean.listaPePrograma}" var="progResC" itemLabel="#{progResC.descripcionPrograma}" itemValue="#{progResC.id}" />
+                                            <p:ajax listener="#{gestionAfiliadosPEBean.consultarResponsablesProg(gestionAfiliadosPEBean.objeto.pePrograma.id)}" update="SomResponsable"/>
+                                        </p:selectOneMenu>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Responsable Programa" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:selectOneMenu id="SomResponsable" value="#{gestionAfiliadosPEBean.objeto.usuario.id}">
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItems value="#{gestionAfiliadosPEBean.listResponsablesProg}" var="resp" itemLabel="#{resp.usuariosId.nombre}" itemValue="#{resp.usuariosId.id}" />
+                                        </p:selectOneMenu>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Activo"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.getEstadoRecursiva(gestionAfiliadosPEBean.objeto.activo)}"/>
                                     </p:column>
                                 </p:row>
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Estado" for="somEstado"/>
+                                        <p:outputLabel value="Causa"/>
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu id="somEstado" required="true" value="#{gestionAfiliadosPEBean.objeto.estado}" >
-                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                            <f:selectItem itemLabel="Activo" itemValue="1" />
-                                            <f:selectItem itemLabel="Inactivo" itemValue="2" />
+                                        <p:selectOneMenu id="SomCausasActivo" value="#{gestionAfiliadosPEBean.objeto.maeCausaActivo}" required="true" styleClass="#{gestionAfiliadosPEBean.causaActivo}">
+                                            <f:selectItem itemLabel=" -- " itemValue="#{0}" noSelectionOption="true" />
+                                            <f:selectItems value="#{gestionAfiliadosPEBean.listCausasActivo}" var="CausaA" itemLabel="#{CausaA.descripcion}" itemValue="#{CausaA.id}" />                                            
                                         </p:selectOneMenu>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
@@ -502,6 +534,7 @@
                                                     pattern="yyyy-MM-dd"
                                                     size="30"
                                                     maxlength="10"
+                                                    maxdate="#{gestionAfiliadosPEBean.fechaHoy}"
                                                     style="width: 181px;"
                                                     value="#{gestionAfiliadosPEBean.objeto.fechaInicioPrograma}"
                                                     required="true">
@@ -586,7 +619,7 @@
                                 <p:row>
                                     <p:column colspan="6" style="text-align: center">
                                         <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
-                                        <p:remoteCommand name="guardarRemote" action ="#{gestionAfiliadosPEBean.guardar}" update="panelCrear"/>
+                                        <p:remoteCommand name="guardarRemote" action ="#{gestionAfiliadosPEBean.validarGuardar}" />
                                         <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
                                     </p:column>
                                 </p:row>
@@ -693,22 +726,41 @@
                             <p:panelGrid id="panelAfiliado" style="width: 100%;">
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Programa Especial" for="auPrograma"/>
+                                        <p:outputLabel value="Programa Especial"/>
                                     </p:column>
                                     <p:column>
-                                        <p:autoComplete id="auPrograma" dropdown="false" value="#{gestionAfiliadosPEBean.objeto.pePrograma}" completeMethod="#{gestionAfiliadosPEBean.completarPePrograma}"
-                                                        var="prog" itemLabel="#{gestionAfiliadosPEBean.getPeProgramaRecursiva(prog.id)}" itemValue="#{prog}" converter="peProgramaConverterPrograma" forceSelection="true" size="30" required="false" />
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.getProgramaRecursiva(gestionAfiliadosPEBean.objeto.pePrograma.id)}" />
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Responsable Programa" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:selectOneMenu id="SomResponsable" value="#{gestionAfiliadosPEBean.objeto.usuario.id}">
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItems value="#{gestionAfiliadosPEBean.listResponsablesProg}" var="resp" itemLabel="#{resp.usuariosId.nombre}" itemValue="#{resp.usuariosId.id}" />
+                                        </p:selectOneMenu>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Activo"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:selectBooleanButton id="blActivo" value="#{gestionAfiliadosPEBean.objeto.activo}" onLabel="Si" offLabel="No"  onIcon="ui-icon-check" offIcon="ui-icon-close" style="width:60px" >
+                                            <p:ajax listener="#{gestionAfiliadosPEBean.cambiarCausas()}" update="frmEditar"/>
+                                        </p:selectBooleanButton>
                                     </p:column>
                                 </p:row>
-                                <p:row>
+                                <p:row>                                    
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Estado" for="somEstado"/>
+                                        <p:outputLabel value="Causa"/>
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu id="somEstado" required="true" value="#{gestionAfiliadosPEBean.objeto.estado}" >
-                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                            <f:selectItem itemLabel="Activo" itemValue="1" />
-                                            <f:selectItem itemLabel="Inactivo" itemValue="2" />
+                                        <p:selectOneMenu id="SomCausasActivoE" value="#{gestionAfiliadosPEBean.objeto.maeCausaActivo}" required="true" styleClass="#{gestionAfiliadosPEBean.causaActivo}">
+                                            <f:selectItem itemLabel=" -- " itemValue="#{0}" noSelectionOption="true" />
+                                            <f:selectItems value="#{gestionAfiliadosPEBean.listCausasActivo}" var="CausaA" itemLabel="#{CausaA.descripcion}" itemValue="#{CausaA.id}" />                                            
+                                        </p:selectOneMenu>
+                                        <p:selectOneMenu id="SomCausasInActivoE" value="#{gestionAfiliadosPEBean.objeto.maeCausaInactivo}" styleClass="#{gestionAfiliadosPEBean.causaInActivo}">
+                                            <f:selectItem itemLabel=" -- " itemValue="#{0}" noSelectionOption="true" />
+                                            <f:selectItems value="#{gestionAfiliadosPEBean.listCausasInactivo}" var="CausaI" itemLabel="#{CausaI.descripcion}" itemValue="#{CausaI.id}" />                                            
                                         </p:selectOneMenu>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
@@ -722,6 +774,7 @@
                                                     size="30"
                                                     maxlength="10"
                                                     style="width: 181px;"
+                                                    maxdate="#{gestionAfiliadosPEBean.fechaHoy}"
                                                     value="#{gestionAfiliadosPEBean.objeto.fechaInicioPrograma}"
                                                     required="true">
                                             <p:ajax event="dateSelect" update="fechaFin" />
@@ -1003,13 +1056,20 @@
                                     <p:column>
                                         <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.pePrograma.descripcionPrograma}"/>                                        
                                     </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Activo"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.getEstadoRecursiva(gestionAfiliadosPEBean.objeto.activo)}"/>
+                                    </p:column>
                                 </p:row>
                                 <p:row>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Estado"/>
+                                        <p:outputLabel value="Causa"/>
                                     </p:column>
                                     <p:column>
-                                        <p:outputLabel value="#{gestionAfiliadosPEBean.getEstadoRecursiva(gestionAfiliadosPEBean.objeto.estado)}"/>
+                                        <p:outputLabel rendered="#{gestionAfiliadosPEBean.objeto.activo}" value="#{gestionAfiliadosPEBean.getCausasRecursiva(gestionAfiliadosPEBean.objeto.maeCausaActivo)}"/>
+                                        <p:outputLabel rendered="#{!gestionAfiliadosPEBean.objeto.activo}" value="#{gestionAfiliadosPEBean.getCausasRecursiva(gestionAfiliadosPEBean.objeto.maeCausaInactivo)}"/>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
                                         <p:outputLabel value="Fecha Inicio Programa"/>
@@ -1088,8 +1148,8 @@
                                          style="font-size:11px;"
                                          scrollable="true"
                                          rowKey="#{objG.id}">
-                                <p:column headerText="Estado">
-                                    <h:outputText value="#{gestionAfiliadosPEBean.getTipoAdjuntoRecursiva(objG.tipo)}"/>
+                                <p:column headerText="Tipo">
+                                    <h:outputText value="#{gestionAfiliadosPEBean.getTipoGestionRecursiva(objG.tipo)}"/>
                                 </p:column>
                                 <p:column headerText="Usuario">
                                     <h:outputText value="#{objG.usuariosId.nombre}"/>
@@ -1129,10 +1189,10 @@
                             <p:column colspan="3">
                                 <p:selectOneMenu id="somTipo" required="true" value="#{gestionAfiliadosPEBean.objetoGestion.tipo}" >
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                    <f:selectItem itemLabel="Documento de identidad" itemValue="1" />
-                                    <f:selectItem itemLabel="Exámenes de laboratorio" itemValue="2" />
-                                    <f:selectItem itemLabel="Historia clínica" itemValue="3" />
-                                    <f:selectItem itemLabel="Examen confirma patologia" itemValue="4" />
+                                    <f:selectItem itemLabel="Llamada telefonica" itemValue="1" />
+                                    <f:selectItem itemLabel="Correo Electronico" itemValue="2" />
+                                    <f:selectItem itemLabel="Notificacion de Oficio" itemValue="3" />
+                                    <f:selectItem itemLabel="Gestion de citas" itemValue="4" />
                                 </p:selectOneMenu>
                             </p:column>
                         </p:row>
@@ -1176,6 +1236,29 @@
                                 <p:column colspan="2" style="text-align: center">
                                     <p:commandButton value="Si" action="#{gestionAfiliadosPEBean.continuar()}"/>
                                     <p:commandButton value="No" action="#{gestionAfiliadosPEBean.cancelar()}" style="margin-left: 5px;"/>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+
+            <p:dialog header="Confirmación" widgetVar="dialogoProgAfil" closable="false" appendTo="@(body)" modal="true">
+                <h:form id="frmConfirmaPA">
+                    <p:panelGrid id="panelAfiliado" style="width: 100%;">
+                        <p:row>
+                            <p:column>
+                                <p:outputLabel value="#{gestionAfiliadosPEBean.mensajeConfirma}" />
+                                <p:outputLabel value="¿Desea continuar?" />
+                            </p:column>
+                        </p:row>
+                    </p:panelGrid>
+                    <p:panelGrid style="width: 100%;">
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="2" style="text-align: center">
+                                    <p:commandButton value="Si" action="#{gestionAfiliadosPEBean.guardar()}" onclick="PF('dialogoProgAfil').hide()"/>
+                                    <p:commandButton value="No" type="button" onclick="PF('dialogoProgAfil').hide()" immediate="true"/>
                                 </p:column>
                             </p:row>
                         </f:facet>

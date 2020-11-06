@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.dominio.especial;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.io.Serializable;
@@ -18,11 +19,10 @@ import java.util.List;
  */
 public class PeAfiliadosPrograma extends Auditoria implements Serializable {
 
-    public static final int ESTADO_ACTIVO = 1;
-    public static final int ESTADO_INACTIVO = 2;
-
     private Integer id;
-    private int estado;
+    private Boolean activo;
+    private int maeCausaActivo;
+    private Integer maeCausaInactivo;
     private Date fechaInicioPrograma;
     private Date fechaFinPrograma;
     private int maeDxPrincipalId;
@@ -33,6 +33,7 @@ public class PeAfiliadosPrograma extends Auditoria implements Serializable {
     private Integer maeMedioDxId;
     private PePrograma pePrograma;
     private AsegAfiliado asegAfiliado;
+    private Usuario usuario;
     private List<PeGestion> listPeGestion;
     private List<PeAdjunto> listPeAdjunto;
 
@@ -57,16 +58,32 @@ public class PeAfiliadosPrograma extends Auditoria implements Serializable {
         this.id = id;
     }
 
-    public int getEstado() {
-        return estado;
+    public Boolean getActivo() {
+        return activo;
     }
 
-    public void setEstado(int estado) {
-        this.estado = estado;
+    public void setActivo(Boolean activo) {
+        this.activo = activo;
+    }
+
+    public int getMaeCausaActivo() {
+        return maeCausaActivo;
+    }
+
+    public void setMaeCausaActivo(int maeCausaActivo) {
+        this.maeCausaActivo = maeCausaActivo;
     }
 
     public Date getFechaInicioPrograma() {
         return fechaInicioPrograma;
+    }
+
+    public Integer getMaeCausaInactivo() {
+        return maeCausaInactivo;
+    }
+
+    public void setMaeCausaInactivo(Integer maeCausaInactivo) {
+        this.maeCausaInactivo = maeCausaInactivo;
     }
 
     public void setFechaInicioPrograma(Date fechaInicioPrograma) {
@@ -201,9 +218,17 @@ public class PeAfiliadosPrograma extends Auditoria implements Serializable {
         this.maeMedioDx = maeMedioDx;
     }
 
+    public Usuario getUsuario() {
+        return usuario;
+    }
+
+    public void setUsuario(Usuario usuario) {
+        this.usuario = usuario;
+    }
+
     @Override
     public String toString() {
-            return "PeAfiliadosPrograma{" + "id=" + id + ", estado=" + estado + ", FechaInicioPrograma=" + fechaInicioPrograma + ", fechaFinPrograma=" + fechaFinPrograma + ", Dxrincipal=" + maeDxPrincipalId
+            return "PeAfiliadosPrograma{" + "id=" + id + ", activo=" + activo + ", FechaInicioPrograma=" + fechaInicioPrograma + ", fechaFinPrograma=" + fechaFinPrograma + ", Dxrincipal=" + maeDxPrincipalId
                     + ", Dx2=" + maeDx2Id + ", Dx3=" + maeDx3Id + ", FechaDiagnostico=" + fechaDiagnostico + ", RegiónCorporal=" + maeRegionCorporalId + ", MedioDx=" + maeMedioDxId
                     + ", Programa=" + pePrograma + ", Afiliado=" + asegAfiliado + '}';
     }

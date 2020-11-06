@@ -69,6 +69,8 @@ public class Maestro extends Auditoria {
     public static final String PE_DIAGNOSTICO = "39";
     public static final String PE_REGION_CORPORAL = "37";
     public static final String PE_MEDIO_DIAGNOSTICO = "38";
+    public static final String PE_CAUSA_ESTADO_ACTIVO = "40";
+    public static final String PE_CAUSA_ESTADO_INACTIVO = "41";
 
     private Integer id;
     private String tipo = "";
@@ -212,6 +214,21 @@ public class Maestro extends Auditoria {
             case ASEG_EPS:
                 str = "ASEG EPS's";
                 break;
+            case PE_REGION_CORPORAL:
+                str = "PE Region Corporal";
+                break;
+            case PE_MEDIO_DIAGNOSTICO:
+                str = "PE Medio Diagnostico";
+                break;
+            case PE_DIAGNOSTICO:
+                str = "PE Diagnosticos";
+                break;
+            case PE_CAUSA_ESTADO_ACTIVO:
+                str = "PE Causa Activo";
+                break;
+            case PE_CAUSA_ESTADO_INACTIVO:
+                str = "PE Causa Inactivo";
+                break; 
             default:
                 str = "NINGUNO";
                 break;
