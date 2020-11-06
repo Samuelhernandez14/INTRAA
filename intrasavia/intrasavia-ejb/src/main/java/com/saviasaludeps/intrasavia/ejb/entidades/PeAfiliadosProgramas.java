@@ -38,7 +38,9 @@ import javax.xml.bind.annotation.XmlTransient;
 @NamedQueries({
     @NamedQuery(name = "PeAfiliadosProgramas.findAll", query = "SELECT p FROM PeAfiliadosProgramas p")
     , @NamedQuery(name = "PeAfiliadosProgramas.findById", query = "SELECT p FROM PeAfiliadosProgramas p WHERE p.id = :id")
-    , @NamedQuery(name = "PeAfiliadosProgramas.findByEstado", query = "SELECT p FROM PeAfiliadosProgramas p WHERE p.estado = :estado")
+    , @NamedQuery(name = "PeAfiliadosProgramas.findByActivo", query = "SELECT p FROM PeAfiliadosProgramas p WHERE p.activo = :activo")
+    , @NamedQuery(name = "PeAfiliadosProgramas.findByMaeCausaActivoId", query = "SELECT p FROM PeAfiliadosProgramas p WHERE p.maeCausaActivoId = :maeCausaActivoId")
+    , @NamedQuery(name = "PeAfiliadosProgramas.findByMaeCausaInactivoId", query = "SELECT p FROM PeAfiliadosProgramas p WHERE p.maeCausaInactivoId = :maeCausaInactivoId")
     , @NamedQuery(name = "PeAfiliadosProgramas.findByFechaInicioPrograma", query = "SELECT p FROM PeAfiliadosProgramas p WHERE p.fechaInicioPrograma = :fechaInicioPrograma")
     , @NamedQuery(name = "PeAfiliadosProgramas.findByFechaFinPrograma", query = "SELECT p FROM PeAfiliadosProgramas p WHERE p.fechaFinPrograma = :fechaFinPrograma")
     , @NamedQuery(name = "PeAfiliadosProgramas.findByMaeDxPrincipalId", query = "SELECT p FROM PeAfiliadosProgramas p WHERE p.maeDxPrincipalId = :maeDxPrincipalId")
@@ -63,8 +65,14 @@ public class PeAfiliadosProgramas implements Serializable {
     private Integer id;
     @Basic(optional = false)
     @NotNull
-    @Column(name = "estado")
-    private int estado;
+    @Column(name = "activo")
+    private boolean activo;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "mae_causa_activo_id")
+    private int maeCausaActivoId;
+    @Column(name = "mae_causa_inactivo_id")
+    private Integer maeCausaInactivoId;
     @Basic(optional = false)
     @NotNull
     @Column(name = "fecha_inicio_programa")
@@ -133,9 +141,10 @@ public class PeAfiliadosProgramas implements Serializable {
         this.id = id;
     }
 
-    public PeAfiliadosProgramas(Integer id, int estado, Date fechaInicioPrograma, int maeDxPrincipalId, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public PeAfiliadosProgramas(Integer id, boolean activo, int maeCausaActivoId, Date fechaInicioPrograma, int maeDxPrincipalId, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
-        this.estado = estado;
+        this.activo = activo;
+        this.maeCausaActivoId = maeCausaActivoId;
         this.fechaInicioPrograma = fechaInicioPrograma;
         this.maeDxPrincipalId = maeDxPrincipalId;
         this.usuarioCrea = usuarioCrea;
@@ -151,12 +160,28 @@ public class PeAfiliadosProgramas implements Serializable {
         this.id = id;
     }
 
-    public int getEstado() {
-        return estado;
+    public boolean getActivo() {
+        return activo;
     }
 
-    public void setEstado(int estado) {
-        this.estado = estado;
+    public void setActivo(boolean activo) {
+        this.activo = activo;
+    }
+
+    public int getMaeCausaActivoId() {
+        return maeCausaActivoId;
+    }
+
+    public void setMaeCausaActivoId(int maeCausaActivoId) {
+        this.maeCausaActivoId = maeCausaActivoId;
+    }
+
+    public Integer getMaeCausaInactivoId() {
+        return maeCausaInactivoId;
+    }
+
+    public void setMaeCausaInactivoId(Integer maeCausaInactivoId) {
+        this.maeCausaInactivoId = maeCausaInactivoId;
     }
 
     public Date getFechaInicioPrograma() {
