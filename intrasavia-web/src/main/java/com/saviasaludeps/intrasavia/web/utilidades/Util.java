@@ -92,49 +92,50 @@ public class Util {
     
 
     public static void mostrarAdvertencias(String contenedor) {
-       
-        FacesContext fc = FacesContext.getCurrentInstance();
-        Application application = fc.getApplication();
-        
-        Dialog dialog = new Dialog();
-        dialog.setId("dialogoMensaje");
-        dialog.setWidgetVar("dialogoMensaje");
-        dialog.setHeader("Históricos - Integr@ARS");
-        dialog.setAppendTo("@(body)");
-        dialog.setModal(true);
-        dialog.setDynamic(true);
-        dialog.setClosable(true);
-        dialog.setWidth("50%");
-        dialog.setStyle("text-align:center;");
-        
-        UIForm form = new UIForm();
-        form.getChildren().clear();
- 
-        
-        GraphicImage iconoAlerta = (GraphicImage) application.createComponent(fc, "org.primefaces.component.GraphicImage", "org.primefaces.component.GraphicImageRenderer");
-        iconoAlerta.setValue("/resources/images/acc_alerta.png");  
-        
-        HtmlOutputText responsable = new HtmlOutputText();
-        responsable.setValue("Recuerde: La consulta se esta realizando sobre el módulo de Históricos - Integr@ARS, razón por la que esta información no "
-                + "se encuentra actualizada. Si desea realizar consultas sobre información vigente de la EPS, por favor diríjase al módulo de Consultas Internas.");
-        responsable.setStyle("display:block; text-align:left;");
-        
-        HtmlPanelGrid grid = (HtmlPanelGrid) application.createComponent(HtmlPanelGrid.COMPONENT_TYPE);
-        grid.setColumns(2);
-        
-        grid.getChildren().add(iconoAlerta);
-        grid.getChildren().add(responsable);
-        
-        form.getChildren().add(grid);
-         
-        CommandButton button = new CommandButton();
-        button.setOnclick("PF('dialogoMensaje').hide();");
-        button.setValue("Cerrar");
-        form.getChildren().add(button);
-        dialog.getChildren().add(form);
-       
-        RequestContext.getCurrentInstance().execute("PF('dialogoMensaje').show()");
-        UIComponent panelGroup = fc.getViewRoot().findComponent(contenedor);
-        panelGroup.getChildren().add(dialog);
+        try {
+            FacesContext fc = FacesContext.getCurrentInstance();
+            Application application = fc.getApplication();
+
+            Dialog dialog = new Dialog();
+            dialog.setId("dialogoMensaje");
+            dialog.setWidgetVar("dialogoMensaje");
+            dialog.setHeader("Históricos - Integr@ARS");
+            dialog.setAppendTo("@(body)");
+            dialog.setModal(true);
+            dialog.setDynamic(true);
+            dialog.setClosable(true);
+            dialog.setWidth("50%");
+            dialog.setStyle("text-align:center;");
+
+            UIForm form = new UIForm();
+            form.getChildren().clear();
+
+            GraphicImage iconoAlerta = (GraphicImage) application.createComponent(fc, "org.primefaces.component.GraphicImage", "org.primefaces.component.GraphicImageRenderer");
+            iconoAlerta.setValue("/resources/images/acc_alerta.png");
+
+            HtmlOutputText responsable = new HtmlOutputText();
+            responsable.setValue("Recuerde: La consulta se esta realizando sobre el módulo de Históricos - Integr@ARS, razón por la que esta información no "
+                    + "se encuentra actualizada. Si desea realizar consultas sobre información vigente de la EPS, por favor diríjase al módulo de Consultas Internas.");
+            responsable.setStyle("display:block; text-align:left;");
+
+            HtmlPanelGrid grid = (HtmlPanelGrid) application.createComponent(HtmlPanelGrid.COMPONENT_TYPE);
+            grid.setColumns(2);
+
+            grid.getChildren().add(iconoAlerta);
+            grid.getChildren().add(responsable);
+
+            form.getChildren().add(grid);
+
+            CommandButton button = new CommandButton();
+            button.setOnclick("PF('dialogoMensaje').hide();");
+            button.setValue("Cerrar");
+            form.getChildren().add(button);
+            dialog.getChildren().add(form);
+
+            RequestContext.getCurrentInstance().execute("PF('dialogoMensaje').show()");
+            UIComponent panelGroup = fc.getViewRoot().findComponent(contenedor);
+            panelGroup.getChildren().add(dialog);
+        } catch (Exception e) {
+        }
     }
 }
