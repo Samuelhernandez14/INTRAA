@@ -29,6 +29,7 @@ import javax.faces.bean.ViewScoped;
 import org.primefaces.context.RequestContext;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
+import com.saviasaludeps.intrasavia.web.utilidades.Util;
 
 /**
  *
@@ -112,6 +113,7 @@ public class AuditoriaConcurrenteBean extends Url {
         getAuditoriaConcurrenteServicio().cargaInial(this);
         super.setAccion(Url.ACCION_LISTAR);
         procesoFinal();
+        Util.mostrarAdvertencias("frmAuditorias");
     }
 
     public AcAuditoria getObjeto() {

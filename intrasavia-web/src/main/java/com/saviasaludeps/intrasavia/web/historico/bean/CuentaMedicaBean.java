@@ -15,6 +15,7 @@ import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
 import com.saviasaludeps.intrasavia.web.historico.servicio.CuentaMedicaServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import com.saviasaludeps.intrasavia.web.utilidades.Util;
 import java.util.Calendar;
 import java.util.HashMap;
 import java.util.List;
@@ -108,6 +109,7 @@ public class CuentaMedicaBean extends Url {
         getCuentaMedicaServicio().cargaInial(this);
         super.setAccion(Url.ACCION_LISTAR);
         procesoFinal();
+        Util.mostrarAdvertencias("frmCuentaMedicas");
     }
 
     public CmCuentaMedica getObjeto() {

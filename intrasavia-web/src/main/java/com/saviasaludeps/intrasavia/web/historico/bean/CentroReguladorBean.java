@@ -21,6 +21,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_ADICIONAL_1;
 import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_ADICIONAL_2;
 import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_ADICIONAL_4;
+import com.saviasaludeps.intrasavia.web.utilidades.Util;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -121,6 +122,7 @@ public class CentroReguladorBean extends Url {
         getCentroReguladorServicio().cargaInial(this);
         super.setAccion(Url.ACCION_LISTAR);
         procesoFinal();
+        Util.mostrarAdvertencias("frmCentroRegulador");
     }
 
     public CrContactoDatoClinico getObjeto() {

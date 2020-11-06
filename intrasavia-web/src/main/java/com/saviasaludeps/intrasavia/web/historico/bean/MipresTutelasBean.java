@@ -14,6 +14,7 @@ import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
 import com.saviasaludeps.intrasavia.web.historico.servicio.MipresTutelasServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import com.saviasaludeps.intrasavia.web.utilidades.Util;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -98,6 +99,7 @@ public class MipresTutelasBean extends Url {
     @PostConstruct
     public void postConstruct() {
         getMipresTutelasServicio().cargaInial(this);
+        Util.mostrarAdvertencias("frmMipress");
     }
 
     public CtMipresPrescripcionTutela getObjeto() {
