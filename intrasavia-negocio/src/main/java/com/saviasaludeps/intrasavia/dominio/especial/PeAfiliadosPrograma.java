@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.dominio.especial;
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.io.Serializable;
 import java.util.Date;
@@ -42,6 +43,13 @@ public class PeAfiliadosPrograma extends Auditoria implements Serializable {
     private Maestro maeDx3;
     private Maestro maeRegionCorporal;
     private Maestro maeMedioDx;
+    private Maestro maeCausaActivoObj;
+    private Maestro maeCausaInactivoObj;
+    private transient CntPrestadorSede cntPrestadorSede;
+    private transient Integer sincronizado;
+    private transient String programaCargaMasiva;
+    private String errorCarga;
+    
 
     public PeAfiliadosPrograma() {
     }
@@ -224,6 +232,54 @@ public class PeAfiliadosPrograma extends Auditoria implements Serializable {
 
     public void setUsuario(Usuario usuario) {
         this.usuario = usuario;
+    }
+
+    public String getProgramaCargaMasiva() {
+        return programaCargaMasiva;
+    }
+
+    public void setProgramaCargaMasiva(String programaCargaMasiva) {
+        this.programaCargaMasiva = programaCargaMasiva;
+    }
+
+    public Integer getSincronizado() {
+        return sincronizado;
+    }
+
+    public void setSincronizado(Integer sincronizado) {
+        this.sincronizado = sincronizado;
+    }    
+
+    public String getErrorCarga() {
+        return errorCarga;
+    }
+
+    public void setErrorCarga(String errorCarga) {
+        this.errorCarga = errorCarga;
+    }
+
+    public Maestro getMaeCausaActivoObj() {
+        return maeCausaActivoObj;
+    }
+
+    public void setMaeCausaActivoObj(Maestro maeCausaActivoObj) {
+        this.maeCausaActivoObj = maeCausaActivoObj;
+    }
+
+    public Maestro getMaeCausaInactivoObj() {
+        return maeCausaInactivoObj;
+    }
+
+    public void setMaeCausaInactivoObj(Maestro maeCausaInactivoObj) {
+        this.maeCausaInactivoObj = maeCausaInactivoObj;
+    }
+
+    public CntPrestadorSede getCntPrestadorSede() {
+        return cntPrestadorSede;
+    }
+
+    public void setCntPrestadorSede(CntPrestadorSede cntPrestadorSede) {
+        this.cntPrestadorSede = cntPrestadorSede;
     }
 
     @Override

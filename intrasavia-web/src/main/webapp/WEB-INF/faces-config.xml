@@ -762,5 +762,15 @@
             <value>#{afiliadosPEServicio}</value>
         </managed-property>
     </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>gestionCargaMasivaBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.especial.bean.GestionCargaMasivaBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>gestionarCargaMasivaServicio</property-name>
+            <value>#{gestionarCargaMasivaServicio}</value>
+        </managed-property>
+    </managed-bean>
 
 </faces-config>
