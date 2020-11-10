@@ -61,7 +61,12 @@ public class GestionCargaMasivaImpl extends AccionesBO implements GestionCargaMa
                 case Url.ACCION_BORRAR:
 //                    borrar(bean);
                     break;
-                
+                case Url.ACCION_ADICIONAL_1:
+                    descargar(bean);
+                    break;
+                case Url.ACCION_ADICIONAL_2:
+                    abortar(bean);
+                    break;
             }
         }
     }
@@ -227,6 +232,27 @@ public class GestionCargaMasivaImpl extends AccionesBO implements GestionCargaMa
             posicion = cadena.indexOf(caracter, posicion + 1);
         }
         return contador;
+    }
+    
+    
+    private void abortar(GestionCargaMasivaBean bean) {
+        try {
+            bean.setObjeto(getPeCargaMasivaRemoto().consultar(bean.getObjeto().getId()));
+            bean.getObjeto().setEstado(GestionCargaMasivaBean.ESTADO_ABORTADO);
+            bean.getObjeto().setFechaHoraFin(new Date());
+            getPeCargaMasivaRemoto().actualizar(bean.getObjeto());
+            bean.addMensaje("Se abortó la carga masiva con éxito. Recuerde esperar unos minutos antes de descargar los resultados, debido a que hay procesos internos que están finalizando.");
+        } catch (Exception ex) {
+            bean.addError(ex.getMessage());
+        }
+    }
+    
+    private void descargar(GestionCargaMasivaBean bean) {
+        try {
+            bean.setObjeto(getPeCargaMasivaRemoto().consultar(bean.getObjeto().getId()));
+        } catch (Exception ex) {
+            bean.addError(ex.getMessage());
+        }
     }
     
 }

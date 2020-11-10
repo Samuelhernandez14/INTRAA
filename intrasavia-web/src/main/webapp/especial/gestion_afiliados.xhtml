@@ -37,6 +37,20 @@
                              scrollable="true"
                              scrollWidth="100%"
                              rowKey="#{obj.id}" reflow="true">
+                    
+                    <p:column headerText="Acciones" style="text-align: center;">                            
+                        <p:commandButton rendered="#{gestionAfiliadosPEBean.accionVer}" title="Ver" actionListener="#{gestionAfiliadosPEBean.ver(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{gestionAfiliadosPEBean.accionEditar}" title="Editar" actionListener="#{gestionAfiliadosPEBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                        <p:commandButton rendered="#{gestionAfiliadosPEBean.accionBorrar}" title="Borrar" action="#{gestionAfiliadosPEBean.borrar(obj.id)}" icon="ui-icon-trash">
+                            <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
+                        </p:commandButton>
+                        <p:commandButton rendered="#{gestionAfiliadosPEBean.accionAdicional1}" title="Adjuntos" action="#{gestionAfiliadosPEBean.abrirAdjuntos()}" icon="ui-icon-folder-open">
+                            <f:setPropertyActionListener value="#{obj}" target="#{gestionAfiliadosPEBean.objeto}" />
+                        </p:commandButton>
+                        <p:commandButton rendered="#{gestionAfiliadosPEBean.accionAdicional2}" title="Gestiones" action="#{gestionAfiliadosPEBean.abrirGestion()}" icon="ui-icon-script">
+                            <f:setPropertyActionListener value="#{obj}" target="#{gestionAfiliadosPEBean.objeto}" />
+                        </p:commandButton>
+                    </p:column>
 
                     <p:column headerText="Tipo Documento" sortBy="#{obj.asegAfiliado.maeTipoDocumento}" filterBy="#{obj.asegAfiliado.maeTipoDocumento}">
                         <f:facet name="filter">
@@ -173,20 +187,6 @@
                         <h:outputText value="#{obj.fechaInicioPrograma}">
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
                         </h:outputText>
-                    </p:column>
-
-                    <p:column headerText="Acciones" style="text-align: center;">                            
-                        <p:commandButton rendered="#{gestionAfiliadosPEBean.accionVer}" title="Ver" actionListener="#{gestionAfiliadosPEBean.ver(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{gestionAfiliadosPEBean.accionEditar}" title="Editar" actionListener="#{gestionAfiliadosPEBean.editar(obj.id)}" icon="ui-icon-pencil"/>
-                        <p:commandButton rendered="#{gestionAfiliadosPEBean.accionBorrar}" title="Borrar" action="#{gestionAfiliadosPEBean.borrar(obj.id)}" icon="ui-icon-trash">
-                            <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
-                        </p:commandButton>
-                        <p:commandButton rendered="#{gestionAfiliadosPEBean.accionAdicional1}" title="Adjuntos" action="#{gestionAfiliadosPEBean.abrirAdjuntos()}" icon="ui-icon-folder-open">
-                            <f:setPropertyActionListener value="#{obj}" target="#{gestionAfiliadosPEBean.objeto}" />
-                        </p:commandButton>
-                        <p:commandButton rendered="#{gestionAfiliadosPEBean.accionAdicional2}" title="Gestiones" action="#{gestionAfiliadosPEBean.abrirGestion()}" icon="ui-icon-script">
-                            <f:setPropertyActionListener value="#{obj}" target="#{gestionAfiliadosPEBean.objeto}" />
-                        </p:commandButton>
                     </p:column>
                 </p:dataTable>
                 <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
@@ -502,7 +502,7 @@
                                         <p:outputLabel value="Responsable Programa" />
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu id="SomResponsable" value="#{gestionAfiliadosPEBean.objeto.usuario.id}">
+                                        <p:selectOneMenu id="SomResponsable" value="#{gestionAfiliadosPEBean.objeto.usuario.id}" style="width: 171px;">
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                             <f:selectItems value="#{gestionAfiliadosPEBean.listResponsablesProg}" var="resp" itemLabel="#{resp.usuariosId.nombre}" itemValue="#{resp.usuariosId.id}" />
                                         </p:selectOneMenu>

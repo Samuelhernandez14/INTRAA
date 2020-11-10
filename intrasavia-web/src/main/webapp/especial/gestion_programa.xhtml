@@ -29,6 +29,14 @@
                              scrollable="true"
                              scrollWidth="100%"
                              rowKey="#{obj.id}" reflow="true">
+                    
+                    <p:column headerText="Acciones" style="text-align: center;">                            
+                        <p:commandButton rendered="#{gestionProgramaBean.accionVer}" title="Ver" actionListener="#{gestionProgramaBean.ver(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{gestionProgramaBean.accionEditar}" title="Editar" actionListener="#{gestionProgramaBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                        <p:commandButton rendered="#{gestionProgramaBean.accionBorrar}" title="Borrar" action="#{gestionProgramaBean.borrar(obj.id)}" icon="ui-icon-trash">
+                            <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
+                        </p:commandButton>
+                    </p:column>
 
                     <p:column headerText="Id" sortBy="#{obj.id}" filterBy="#{obj.id}" style="width: 10%;">
                         <f:facet name="filter">
@@ -92,13 +100,6 @@
                         <h:outputText value="#{obj.fechaHoraCrea}">
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
                         </h:outputText>
-                    </p:column>
-                    <p:column headerText="Acciones" style="text-align: center;">                            
-                        <p:commandButton rendered="#{gestionProgramaBean.accionVer}" title="Ver" actionListener="#{gestionProgramaBean.ver(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{gestionProgramaBean.accionEditar}" title="Editar" actionListener="#{gestionProgramaBean.editar(obj.id)}" icon="ui-icon-pencil"/>
-                        <p:commandButton rendered="#{gestionProgramaBean.accionBorrar}" title="Borrar" action="#{gestionProgramaBean.borrar(obj.id)}" icon="ui-icon-trash">
-                            <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
-                        </p:commandButton>
                     </p:column>
                 </p:dataTable>
                 <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">

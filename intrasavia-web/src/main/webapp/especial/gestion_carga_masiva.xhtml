@@ -33,11 +33,14 @@
                     <p:column style="text-align: center;">
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
-                        </f:facet>    
-                        <p:commandButton rendered="#{gestionCargaMasivaBean.accionAdicional1}" title="Descargar" disabled="#{gestionCargaMasivaBean.validarEstadoCarga(obj.estado)}" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-circle-arrow-s">
-                            <p:fileDownload value="#{gestionCargaMasivaBean.generarArchivoResultados(obj.id)}" />
-                        </p:commandButton>
-                        <p:commandButton rendered="#{gestionCargaMasivaBean.accionAdicional2}" title="Abortar" disabled="#{gestionCargaMasivaBean.validarEstadoCargaProcesando(obj.estado)}" action="#{gestionCargaMasivaBean.abortar(obj.id)}" icon="ui-icon-circle-arrow-w">
+                        </f:facet>
+                        <p:commandButton icon="ui-icon-arrowstop-1-s"
+                                         rendered="#{gestionCargaMasivaBean.accionAdicional1}"
+                                         title="Descargar" 
+                                         action="#{gestionCargaMasivaBean.generarArchivoResultados(obj.id)}" 
+                                         ajax="false" 
+                                         process="@this"/>
+                        <p:commandButton  title="Abortar" disabled="#{gestionCargaMasivaBean.validarEstadoCargaProcesando(obj.estado)}" action="#{gestionCargaMasivaBean.abortar(obj.id)}" icon="ui-icon-circle-arrow-w">
                             <p:confirm header="Confirmación" message="Está seguro que desea abortar la carga masiva?" icon="ui-icon-alert" />
                         </p:commandButton>
                     </p:column>
@@ -51,17 +54,6 @@
                                     }" onchange="PF('tablaWidget').filter()" />
                         </f:facet>
                         <h:outputText value="#{obj.id}" title="#{obj.id}"/>
-                    </p:column>
-
-                    <p:column headerText="Tipo de Archivo" sortBy="#{obj.tipo}" filterBy="#{obj.tipo}">
-                        <f:facet name="filter">
-                            <p:selectOneMenu effect="fold" editable="false" style="margin-right: 10px; width: 85%;" onchange="PF('tablaWidget').filter()">
-                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItem itemLabel="Afiliados" itemValue="1"  />
-                                <f:selectItem itemLabel="Novedades de afiliados" itemValue="2" />
-                            </p:selectOneMenu>
-                        </f:facet>
-                        <h:outputText value="#{gestionCargaMasivaBean.getTipoArchivo(obj.tipo)} " title="#{gestionCargaMasivaBean.getTipoArchivo(obj.tipo)}"/>
                     </p:column>
 
                     <p:column headerText="Nombre Archivo" sortBy="#{obj.archivo}" filterBy="#{obj.archivo}">

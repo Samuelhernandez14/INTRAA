@@ -58,10 +58,6 @@ public class CargaMasivaProgramaHilo extends Thread {
     public static final int ESTADO_CARGA_ABORTADO = 3;
 
     private HashMap<String, Maestro> hashValorTipoDocumento;
-    private HashMap<String, Maestro> hashValorEstadoAfiliacion;
-    private HashMap<Integer, Maestro> hashEstadoAfiliacion;
-    private HashMap<Integer, Maestro> hashOrigenAfiliado;
-    private HashMap<String, Maestro> hashDiagnosticos;
     private HashMap<String, Maestro> hashCausaActivo;
     private HashMap<String, Maestro> hashCausaInactivo;
 
@@ -76,9 +72,6 @@ public class CargaMasivaProgramaHilo extends Thread {
             this.fechaActual = new Date();
             this.carga = carga;
             this.hashValorTipoDocumento = getMaestroRemoto().consultarHashPorTipoValor(Maestro.ASEG_TIPO_DOCUMENTO);
-            this.hashValorEstadoAfiliacion = getMaestroRemoto().consultarHashPorTipoValor(Maestro.ASEG_ESTADO_AFILIACION);
-            this.hashEstadoAfiliacion = getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_ESTADO_AFILIACION);
-            this.hashOrigenAfiliado = getMaestroRemoto().consultarHashPorTipo(Maestro.ASEG_ORIGEN_AFILIADO);
             this.listCausasActivo = getMaestroRemoto().consultarPorTipo(Maestro.PE_CAUSA_ESTADO_ACTIVO);
             this.listCausasInActivo = getMaestroRemoto().consultarPorTipo(Maestro.PE_CAUSA_ESTADO_INACTIVO);
 
@@ -654,28 +647,6 @@ public class CargaMasivaProgramaHilo extends Thread {
             resultado = this.hashValorTipoDocumento.get(campo).getId();
         } catch (Exception e) {
             resultado = 0;
-        }
-        return resultado;
-    }
-
-    private int getEstadoAfiliacion(String campo) {
-        int resultado = 0;
-        try {
-            resultado = this.hashValorEstadoAfiliacion.get(campo).getId();
-        } catch (Exception e) {
-
-        }
-        return resultado;
-    }
-
-    private int getOrigenAfiliado(String campo) {
-        int resultado = 0;
-        Integer valor;
-        try {
-            valor = Integer.valueOf(campo);
-            resultado = this.hashOrigenAfiliado.get(valor).getId();
-        } catch (Exception e) {
-
         }
         return resultado;
     }

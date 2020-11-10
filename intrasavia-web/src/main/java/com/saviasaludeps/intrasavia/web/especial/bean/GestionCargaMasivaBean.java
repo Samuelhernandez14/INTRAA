@@ -9,16 +9,22 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.especial.PeCarga;
 import com.saviasaludeps.intrasavia.web.especial.servicio.GestionCargaMasivaIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.io.File;
+import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.OutputStream;
 import java.util.List;
 import java.util.Map;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
+import javax.faces.context.ExternalContext;
+import javax.faces.context.FacesContext;
 import org.apache.commons.io.FilenameUtils;
 import org.primefaces.context.RequestContext;
 import org.primefaces.event.FileUploadEvent;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
+import org.primefaces.model.StreamedContent;
 import org.primefaces.model.UploadedFile;
 
 /**
@@ -28,8 +34,7 @@ import org.primefaces.model.UploadedFile;
 @ManagedBean
 @ViewScoped
 public class GestionCargaMasivaBean extends Url {
-    
-    public final static int ESTADO_EN_COLA = 0;
+
     public final static int ESTADO_PROCESANDO = 1;
     public final static int ESTADO_PROCESADO = 2;
     public final static int ESTADO_ABORTADO = 3;
@@ -159,25 +164,22 @@ public class GestionCargaMasivaBean extends Url {
         }
         procesoFinal();
     }
-    
+
     public String getEstado(int tipo) {
         String descripcion;
-        switch(tipo) {
-            case ESTADO_EN_COLA:
-                descripcion = "En Cola";
-            break;
+        switch (tipo) {
             case ESTADO_PROCESANDO:
                 descripcion = "En Proceso";
-            break;
+                break;
             case ESTADO_PROCESADO:
                 descripcion = "Procesado";
-            break;
+                break;
             case ESTADO_ABORTADO:
                 descripcion = "Abortado";
-            break;
+                break;
             default:
                 descripcion = "";
-            break;
+                break;
         }
         return descripcion;
     }
@@ -203,6 +205,67 @@ public class GestionCargaMasivaBean extends Url {
                 break;
         }
         generarMensajes();
+    }
+
+    public void abortar(int id) {
+        super.setAccion(ACCION_ADICIONAL_2);
+        this.objeto = new PeCarga(id);
+        getGestionarCargaMasivaServicio().Accion(this);
+        procesoFinal();
+    }
+
+    public void generarArchivoResultados(int id) {
+        super.setAccion(ACCION_ADICIONAL_1);
+        getGestionarCargaMasivaServicio().Accion(this);
+        String rutaCompleta = this.objeto.getRuta() + this.objeto.getArchivo();
+        try {
+            File file = new File(rutaCompleta);
+            byte[] exportContent = new byte[(int) file.length()];
+            FileInputStream fis = new FileInputStream(file);
+            fis.read(exportContent);
+            int i = rutaCompleta.lastIndexOf(".");
+            String ext = rutaCompleta.substring(i, rutaCompleta.length());
+            FacesContext fc = FacesContext.getCurrentInstance();
+            ExternalContext ec = fc.getExternalContext();
+            ec.responseReset();
+            ec.setResponseContentLength(exportContent.length);
+            String attachmentName = "attachment; filename=\"" + this.objeto.getNombre() + "\"";
+            ec.setResponseHeader("Content-Disposition", attachmentName);
+            if (ext.equalsIgnoreCase(".pdf")) {
+                ec.setResponseContentType("application/pdf");
+            } else if (ext.equalsIgnoreCase(".jpg")) {
+                ec.setResponseContentType("image/jpg");
+            } else if (ext.equalsIgnoreCase(".jpeg")) {
+                ec.setResponseContentType("image/jpeg");
+            } else if (ext.equalsIgnoreCase(".png")) {
+                ec.setResponseContentType("image/png");
+            } else {
+                throw new Exception();
+            }
+            OutputStream output = ec.getResponseOutputStream();
+            output.write(exportContent);
+            output.close();
+            fc.responseComplete();
+        } catch (Exception e) {
+            this.addError("Ocurrio un error al intentar descargar el archivo");
+        }
+        procesoFinal();
+    }
+
+    public boolean validarEstadoCarga(int estado) {
+        boolean deshabilitar = true;
+        if (estado == ESTADO_PROCESADO || estado == ESTADO_ABORTADO) {
+            deshabilitar = false;
+        }
+        return deshabilitar;
+    }
+
+    public boolean validarEstadoCargaProcesando(int estado) {
+        boolean deshabilitar = true;
+        if (estado == ESTADO_PROCESANDO) {
+            deshabilitar = false;
+        }
+        return deshabilitar;
     }
 
 }
