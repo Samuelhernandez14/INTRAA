@@ -40,7 +40,7 @@
                                          action="#{gestionCargaMasivaBean.generarArchivoResultados(obj.id)}" 
                                          ajax="false" 
                                          process="@this"/>
-                        <p:commandButton  title="Abortar" disabled="#{gestionCargaMasivaBean.validarEstadoCargaProcesando(obj.estado)}" action="#{gestionCargaMasivaBean.abortar(obj.id)}" icon="ui-icon-circle-arrow-w">
+                        <p:commandButton  title="Abortar" rendered="#{gestionCargaMasivaBean.accionAdicional2}" disabled="#{gestionCargaMasivaBean.validarEstadoCargaProcesando(obj.estado)}" action="#{gestionCargaMasivaBean.abortar(obj.id)}" icon="ui-icon-circle-arrow-w">
                             <p:confirm header="Confirmación" message="Está seguro que desea abortar la carga masiva?" icon="ui-icon-alert" />
                         </p:commandButton>
                     </p:column>
