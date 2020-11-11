@@ -126,6 +126,9 @@ public class PeAfiliadosProgramas implements Serializable {
     @JoinColumn(name = "aseg_afiliados_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private AsegAfiliados asegAfiliadosId;
+    @JoinColumn(name = "cnt_prestador_sedes_id", referencedColumnName = "id")
+    @ManyToOne(optional = false)
+    private CntPrestadorSedes cntPrestadorSedesId;
     @JoinColumn(name = "usuarios_id", referencedColumnName = "id")
     @ManyToOne
     private Usuarios usuariosId;
@@ -310,6 +313,14 @@ public class PeAfiliadosProgramas implements Serializable {
 
     public void setAsegAfiliadosId(AsegAfiliados asegAfiliadosId) {
         this.asegAfiliadosId = asegAfiliadosId;
+    }
+
+    public CntPrestadorSedes getCntPrestadorSedesId() {
+        return cntPrestadorSedesId;
+    }
+
+    public void setCntPrestadorSedesId(CntPrestadorSedes cntPrestadorSedesId) {
+        this.cntPrestadorSedesId = cntPrestadorSedesId;
     }
 
     public Usuarios getUsuariosId() {

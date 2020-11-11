@@ -13,8 +13,6 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
 import javax.persistence.Table;
@@ -106,9 +104,6 @@ public class PeCargas implements Serializable {
     @Column(name = "fecha_hora_crea")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraCrea;
-    @JoinColumn(name = "pe_ips_programas_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
-    private PeIpsProgramas peIpsProgramasId;
 
     public PeCargas() {
     }
@@ -239,14 +234,6 @@ public class PeCargas implements Serializable {
 
     public void setFechaHoraCrea(Date fechaHoraCrea) {
         this.fechaHoraCrea = fechaHoraCrea;
-    }
-
-    public PeIpsProgramas getPeIpsProgramasId() {
-        return peIpsProgramasId;
-    }
-
-    public void setPeIpsProgramasId(PeIpsProgramas peIpsProgramasId) {
-        this.peIpsProgramasId = peIpsProgramasId;
     }
 
     @Override

@@ -212,9 +212,9 @@ public class PeCargaMasivaServicio extends GenericoServicio implements PeCargaMa
         obj.setFechaHoraInicio(ent.getFechaHoraInicio());
         obj.setId(ent.getId());
         obj.setNombre(ent.getNombre());        
-        if(ent.getPeIpsProgramasId() != null) {
+        /*if(ent.getPeIpsProgramasId() != null) {
             obj.setPeIpsPrograma(new PeIpsPrograma(ent.getPeIpsProgramasId().getId()));
-        }
+        }*/
         obj.setRegistros(ent.getRegistros());
         obj.setRuta(ent.getRuta());
         obj.setTerminalCrea(ent.getTerminalCrea());
@@ -236,9 +236,9 @@ public class PeCargaMasivaServicio extends GenericoServicio implements PeCargaMa
         ent.setFechaHoraInicio(ent.getFechaHoraInicio());
         ent.setId(ent.getId());
         ent.setNombre(ent.getNombre());        
-        if(obj.getPeIpsPrograma() != null) {
+        /*if(obj.getPeIpsPrograma() != null) {
             ent.setPeIpsProgramasId(new PeIpsProgramas(obj.getPeIpsPrograma().getId()));
-        }
+        }*/
         ent.setRegistros(ent.getRegistros());
         ent.setRuta(ent.getRuta());
         ent.setTerminalCrea(ent.getTerminalCrea());
