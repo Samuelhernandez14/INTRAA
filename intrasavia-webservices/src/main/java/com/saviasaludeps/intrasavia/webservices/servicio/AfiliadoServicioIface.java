@@ -5,6 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.webservices.servicio;
 
+import com.saviasaludeps.intrasavia.webservices.rest.objeto.afiliado.SolicitudAfiliado;
 import com.saviasaludeps.intrasavia.webservices.rest.portabilidad.SolicitudConsultaPortabilidad;
 import com.saviasaludeps.intrasavia.webservices.rest.portabilidad.SolicitudPortabilidad;
 import javax.ws.rs.core.Response;
@@ -34,5 +35,16 @@ public interface AfiliadoServicioIface {
      * @throws Exception
      */
     Response consultarSolicitudPortabilidad(SolicitudConsultaPortabilidad solicitud, String bearerToken, String ipUsuario) throws Exception;
+
+    /**
+     *
+     * @param solicitudAfiliado
+     * @param idServicio
+     * @param bearerToken
+     * @param ipUsuario
+     * @return
+     * @throws Exception
+     */
+    Response consultarAfiliado(SolicitudAfiliado solicitudAfiliado, Integer idServicio, String bearerToken, String ipUsuario) throws Exception;
 
 }

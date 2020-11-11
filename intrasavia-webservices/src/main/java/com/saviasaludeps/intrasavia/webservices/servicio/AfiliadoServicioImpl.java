@@ -12,10 +12,20 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegPortabilidad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
+import com.saviasaludeps.intrasavia.dominio.webservice.WsConexion;
+import com.saviasaludeps.intrasavia.dominio.webservice.WsServicio;
+import com.saviasaludeps.intrasavia.dominio.webservice.WsTransaccion;
+import com.saviasaludeps.intrasavia.dominio.webservices.Afiliado;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AsegUbicacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AfiliadoRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.PortabilidadRemoto;
+import com.saviasaludeps.intrasavia.negocio.webservice.WebserviceRemoto;
+import com.saviasaludeps.intrasavia.webservices.rest.dominio.AfiliadoLargoDTO;
+import com.saviasaludeps.intrasavia.webservices.rest.objeto.afiliado.RespuestaAfiliadoInformacionSystemSavia;
+import com.saviasaludeps.intrasavia.webservices.rest.objeto.afiliado.RespuestaAfiliadoSystemSavia;
+import com.saviasaludeps.intrasavia.webservices.rest.objeto.afiliado.SolicitudAfiliado;
+import com.saviasaludeps.intrasavia.webservices.rest.objeto.autenticacion.Token;
 import com.saviasaludeps.intrasavia.webservices.rest.portabilidad.DetalleRespuestaPortabilidad;
 import com.saviasaludeps.intrasavia.webservices.rest.portabilidad.DetalleRespuestaSolicitudPortabilidad;
 import com.saviasaludeps.intrasavia.webservices.rest.portabilidad.RespuestaPortabilidad;
@@ -31,6 +41,7 @@ import java.time.Duration;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.logging.Level;
@@ -59,6 +70,10 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
 
     private AsegUbicacionRemoto getUbicacionRemoto() throws Exception {
         return (AsegUbicacionRemoto) RemotoEJB.getEJBRemoto("AsegUbicacionServicio", AsegUbicacionRemoto.class.getName());
+    }
+
+    private WebserviceRemoto getWebserviceRemoto() throws Exception {
+        return (WebserviceRemoto) RemotoEJB.getEJBRemoto("WebserviceServicio", WebserviceRemoto.class.getName());
     }
 
     @Override
@@ -502,6 +517,78 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
         return response;
     }
 
+    @Override
+    public Response consultarAfiliado(SolicitudAfiliado solicitudAfiliado, Integer idServicio, String bearerToken, String ipUsuario) throws Exception {
+        Response response = null;
+        RespuestaAfiliadoSystemSavia respuesta = null;
+        RespuestaAfiliadoInformacionSystemSavia afiliadoDto;
+        RespuestaAfiliadoInformacionSystemSavia[] afiliados = null;
+        GsonBuilder gsonBuilderRespuesta = new GsonBuilder();
+        DateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy hh:mm:ss");
+        List<AsegAfiliado> asegAfiliados = null;
+        try {
+            WsConexion conexion = getWebserviceRemoto().consultaConexion(bearerToken, idServicio);
+            WsServicio servicio = conexion.getServicio();
+            gsonBuilderRespuesta.setDateFormat("yyyy-MM-dd"); //Formato fecha 
+            gsonBuilderRespuesta.serializeNulls();
+            Gson gson = gsonBuilderRespuesta.create();
+
+            if (!solicitudAfiliado.getTipoDocumento().equals("") || !solicitudAfiliado.getNumeroDocumento().equals("")
+                    || !solicitudAfiliado.getFechaNacimiento().equals("") || !solicitudAfiliado.getPrimerApellido().equals("")
+                    || !solicitudAfiliado.getSegundoApellido().equals("") || !solicitudAfiliado.getPrimerNombre().equals("")) {
+
+                if (!solicitudAfiliado.getTipoDocumento().equals("")) {
+                    Maestro mae = getMaestroRemoto().consultarPorValorTipo(solicitudAfiliado.getTipoDocumento(), Maestro.ASEG_TIPO_DOCUMENTO);
+                    if (mae != null) {
+                        asegAfiliados = getAfiliadoRemoto().consultarAfiliadoLargo(mae.getId().toString(), solicitudAfiliado.getNumeroDocumento(), solicitudAfiliado.getFechaNacimiento(), solicitudAfiliado.getPrimerNombre(), solicitudAfiliado.getSegundoNombre(), solicitudAfiliado.getPrimerApellido(), solicitudAfiliado.getSegundoApellido());
+                    } else {
+                        respuesta.setRegistros(0);
+                        respuesta.setMensaje("Afiliado no encontrado");
+                        respuesta.setFechaTransaccion(dateFormat.format(new Date()));
+                        response = Response.status(200).entity(gson.toJson(respuesta)).build();
+                    }
+                } else {
+                    asegAfiliados = getAfiliadoRemoto().consultarAfiliadoLargo("", solicitudAfiliado.getNumeroDocumento(), solicitudAfiliado.getFechaNacimiento(), solicitudAfiliado.getPrimerNombre(), solicitudAfiliado.getSegundoNombre(), solicitudAfiliado.getPrimerApellido(), solicitudAfiliado.getSegundoApellido());
+                }
+
+                if (asegAfiliados != null) {
+                    int i = 0;
+                    afiliados = new RespuestaAfiliadoInformacionSystemSavia[asegAfiliados.size()];
+                    for (AsegAfiliado asegAfiliado : asegAfiliados) {
+                        afiliadoDto = castAfiliadoInformacionSystemSavia(asegAfiliado);
+
+                        afiliados[i] = afiliadoDto;
+                        i++;
+                    }
+
+                    respuesta = new RespuestaAfiliadoSystemSavia();
+
+                    respuesta.setRegistros(1);
+                    respuesta.setMensaje("Afiliado encontrado");
+                    respuesta.setFechaTransaccion(dateFormat.format(new Date()));
+                    respuesta.setAfiliados(afiliados);
+                    response = Response.status(200).entity(gson.toJson(respuesta)).build();
+                } else {
+                    respuesta.setRegistros(0);
+                    respuesta.setMensaje("Afiliado no encontrado");
+                    respuesta.setFechaTransaccion(dateFormat.format(new Date()));
+                    response = Response.status(200).entity(gson.toJson(respuesta)).build();
+                }
+
+            } else {
+                respuesta.setRegistros(0);
+                respuesta.setMensaje("Afiliado no encontrado");
+                respuesta.setFechaTransaccion(dateFormat.format(new Date()));
+                response = Response.status(200).entity(gson.toJson(respuesta)).build();
+            }
+
+        } catch (Exception e) {
+
+            throw new Exception("ERROR. " + "MENSAJE: " + e.getMessage());
+        }
+        return response;
+    }
+
     public String calcularTipoPortabilidadString(Date periodoInicial, Date periodoFinal) {
         String tipoPortabilidad = "";
         if (periodoInicial != null
@@ -547,6 +634,98 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
             dias = diasDuracion.toString();
         }
         return dias;
+    }
+
+    public RespuestaAfiliadoInformacionSystemSavia castAfiliadoInformacionSystemSavia(AsegAfiliado afiliado) {
+
+        RespuestaAfiliadoInformacionSystemSavia afiliadoDTO = new RespuestaAfiliadoInformacionSystemSavia();
+        DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
+
+        try {
+
+            if (afiliado.isRegistroBdua()) {
+                afiliadoDTO.setConsecutivoBDUA(afiliado.getSerialBdua().toString());
+            }
+            Maestro mae = getMaestroRemoto().consultar(afiliado.getMaeTipoDocumentoCf());
+            Maestro mae2 = getMaestroRemoto().consultar(afiliado.getMaeTipoDocumento());
+            Maestro maeGenero = getMaestroRemoto().consultar(Integer.parseInt(afiliado.getGenero()));
+            Maestro maePoblacion = getMaestroRemoto().consultar(afiliado.getMaeGrupoPoblacional());
+            Maestro maeEstadoAfiliacion = getMaestroRemoto().consultar(afiliado.getMaeEstadoAfiliacion());
+            Maestro maeOrigenAfiliado = getMaestroRemoto().consultar(afiliado.getMaeOrigenAfiliado());
+            afiliadoDTO.setTipoDocumentoCabezaFamilia(mae.getValor());
+            afiliadoDTO.setDocumentoCabezaFamilia(afiliado.getNumeroDocumentoCf());
+            afiliadoDTO.setTipoDocumentoAfiliado(mae2.getValor());
+            afiliadoDTO.setDocumentoAfiliado(afiliado.getNumeroDocumento());
+            afiliadoDTO.setPrimerApellidoAfiliado(afiliado.getPrimerApellido());
+            afiliadoDTO.setSegundoApellidoAfiliado(afiliado.getSegundoApellido());
+            afiliadoDTO.setPrimerNombreAfiliado(afiliado.getPrimerNombre());
+            afiliadoDTO.setSegundoNombreAfiliado(afiliado.getSegundoNombre());
+            if (afiliado.getFechaNacimiento() != null) {
+                afiliadoDTO.setFechaNacimientoAfiliado(dateFormat.format(afiliado.getFechaNacimiento()));
+            }
+
+            afiliadoDTO.setSexoAfiliado(maeGenero.getNombre());
+            afiliadoDTO.setTipoAfiliado(afiliado.getTipoBeneficiario());
+            afiliadoDTO.setParentescoCabezaFamilia(afiliado.getParentescoCotizante());
+            afiliadoDTO.setGrupoPoblacional(maePoblacion.getNombre());
+            afiliadoDTO.setNivelSisben(afiliado.getNivelSisben());
+            afiliadoDTO.setCodDepartamentoAfiliacion(afiliado.getAfiliacionUbicacion().getPrefijo());
+            afiliadoDTO.setCodMunicipioAfiliacion(afiliado.getAfiliacionUbicacion().getPrefijo());
+            afiliadoDTO.setZonaAfiliacion(afiliado.getZona());
+            if (afiliado.getFechaAfiliacionSgsss() != null) {
+                afiliadoDTO.setFechaAfiliacionSGSSS(dateFormat.format(afiliado.getFechaAfiliacionSgsss()));
+            }
+            if (afiliado.getFechaAfiliacionEps() != null) {
+                afiliadoDTO.setFechaAfiliacionEntidad(dateFormat.format(afiliado.getFechaAfiliacionEps()));
+            }
+
+            afiliadoDTO.setEstadoAfiliacion(maeEstadoAfiliacion.getNombre());
+            afiliadoDTO.setDireccion(afiliado.getDireccionResidencia());
+            afiliadoDTO.setOrigenAfiliado(maeOrigenAfiliado.getNombre());
+            afiliadoDTO.setPuntajeSisben(afiliado.getPuntajeSisben().toString());
+            afiliadoDTO.setTelefono(afiliado.getTelefonoFijo());
+            afiliadoDTO.setCodigoIPS(afiliado.getPrimariaPrestadorSede().getCodigoHabilitacionSede());
+            afiliadoDTO.setSedeIPSPortabilidad(afiliado.getPortabilidadPrestadorSede().getCodigoSede());
+            if (afiliado.isDiscapacidad()) {
+                afiliadoDTO.setDiscapacidad("SI");
+            } else {
+                afiliadoDTO.setDiscapacidad("NO");
+            }
+
+            afiliadoDTO.setRegimen(afiliado.getRegimen());
+            if (afiliado.getFechaReactivacion() != null) {
+                afiliadoDTO.setFechaReactivacion(dateFormat.format(afiliado.getFechaReactivacion()));
+            }
+            if (afiliado.getFechaEgresoEps() != null) {
+                afiliadoDTO.setFechaRetiro(dateFormat.format(afiliado.getFechaEgresoEps()));
+            }
+            if (afiliado.getVictima()) {
+                afiliadoDTO.setVictimaLey1448("SI");
+            } else {
+                afiliadoDTO.setVictimaLey1448("NO");
+            }
+
+            afiliadoDTO.setTipoDiscapacidad(afiliado.getTipoDiscapacidad());
+            afiliadoDTO.setCodDepartamentoResidencia(afiliado.getResidenciaUbicacion().getPrefijo());
+            afiliadoDTO.setCodCiudadResidencia(afiliado.getResidenciaUbicacion().getPrefijo());
+            afiliadoDTO.setCodBarrioResidencia(afiliado.getBarrio());
+            afiliadoDTO.setCiudadAfiliacion(afiliado.getAfiliacionUbicacion().getNombre());
+            afiliadoDTO.setDepartamentoAfiliacion(afiliado.getAfiliacionUbicacion().getDescripcion());
+            afiliadoDTO.setCodOrigenAfiliado(maeOrigenAfiliado.getValor());
+            if (afiliado.getPortabilidadPrestadorSede() != null) {
+                afiliadoDTO.setCodMunicipioPortabilidad(afiliado.getPortabilidadPrestadorSede().getDescMunicipio());
+                afiliadoDTO.setCodDepartamentoPortabilidad(afiliado.getPortabilidadPrestadorSede().getDescDepartamento());
+                afiliadoDTO.setDepartamentoPortabilidad(afiliado.getPortabilidadPrestadorSede().getDescDepartamento());
+                afiliadoDTO.setIpsportabilidad(afiliado.getPortabilidadPrestadorSede().getNombreSede());
+            }
+            afiliadoDTO.setSedeIPSPrimaria(afiliado.getPrimariaPrestadorSede().getNombreSede());
+            afiliadoDTO.setIpsprimaria(afiliado.getPrimariaPrestadorSede().getNombreSede());
+
+        } catch (Exception ex) {
+
+        }
+
+        return afiliadoDTO;
     }
 
     public DetalleRespuestaSolicitudPortabilidad castDetalleRespuestaSolicitudPortabilidad(AsegPortabilidad asegPortabilidad, AsegAfiliado afiliado, String tipoDocumento) {
