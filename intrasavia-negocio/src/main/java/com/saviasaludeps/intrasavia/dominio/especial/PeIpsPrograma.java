@@ -24,6 +24,13 @@ public class PeIpsPrograma extends Auditoria implements Serializable{
     private CntPrestadorSede cntPrestadorSedesId;
     private PePrograma peProgramasId;
 
+    public PeIpsPrograma() {
+    }
+
+    public PeIpsPrograma(Integer id) {
+        this.id = id;
+    }
+
     public Integer getId() {
         return id;
     }
@@ -76,5 +83,9 @@ public class PeIpsPrograma extends Auditoria implements Serializable{
         this.peProgramasId = peProgramasId;
     }
     
-    
+    @Override
+    public String toString() {
+        return "PeAdjunto{" + "id=" + id + ", FechaInicio=" + fechaInicio + ", FechaFin=" + fechaFin + ", Activo=" + activo 
+                + ", cntPrestadorSedeId=" + cntPrestadorSedesId + ", PePrograma=" + peProgramasId + '}';
+    }
 }

@@ -171,6 +171,25 @@ public class PeProgramaServicio extends GenericoServicio implements PeProgramaLo
     }
     
     @Override
+    public PePrograma consultarPorCodigo(String codigoPrograma) throws Exception {
+        PePrograma objResult = new PePrograma();
+         String strQuery = "SELECT p FROM PeProgramas p WHERE p.codigoPrograma = :codigoPrograma";
+         
+         try {
+         PeProgramas resultado = (PeProgramas) getEntityManager().createQuery(strQuery)
+                    .setParameter("codigoPrograma", codigoPrograma)
+                    .setMaxResults(1)
+                    .getSingleResult();
+         
+         objResult = castEntidadNegocio(resultado);
+         
+         } catch (NoResultException e) {
+             objResult = null;
+         }
+        return objResult;
+    }
+    
+    @Override
     public int insertar(PePrograma obj) throws Exception {
         int id = 0;
         try {

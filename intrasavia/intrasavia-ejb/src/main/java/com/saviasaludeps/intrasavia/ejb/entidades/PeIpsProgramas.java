@@ -7,9 +7,7 @@ package com.saviasaludeps.intrasavia.ejb.entidades;
 
 import java.io.Serializable;
 import java.util.Date;
-import java.util.List;
 import javax.persistence.Basic;
-import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -19,14 +17,12 @@ import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
-import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
-import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
@@ -91,8 +87,6 @@ public class PeIpsProgramas implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "peIpsProgramasId")
-    private List<PeCargas> peCargasList;
     @JoinColumn(name = "cnt_prestador_sedes_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private CntPrestadorSedes cntPrestadorSedesId;
@@ -194,15 +188,6 @@ public class PeIpsProgramas implements Serializable {
 
     public void setFechaHoraModifica(Date fechaHoraModifica) {
         this.fechaHoraModifica = fechaHoraModifica;
-    }
-
-    @XmlTransient
-    public List<PeCargas> getPeCargasList() {
-        return peCargasList;
-    }
-
-    public void setPeCargasList(List<PeCargas> peCargasList) {
-        this.peCargasList = peCargasList;
     }
 
     public CntPrestadorSedes getCntPrestadorSedesId() {

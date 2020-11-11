@@ -127,6 +127,8 @@ public class CntPrestadorSedes implements Serializable {
     @JoinColumn(name = "cnt_prestadores_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private CntPrestadores cntPrestadoresId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cntPrestadorSedesId")
+    private List<PeAfiliadosProgramas> peAfiliadosProgramasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "primariaCntPrestadorSedesId")
     private List<AsegAfiliados> asegAfiliadosList;
     @OneToMany(mappedBy = "portabilidadCntPrestadorSedesId")
@@ -324,6 +326,15 @@ public class CntPrestadorSedes implements Serializable {
 
     public void setCntPrestadoresId(CntPrestadores cntPrestadoresId) {
         this.cntPrestadoresId = cntPrestadoresId;
+    }
+
+    @XmlTransient
+    public List<PeAfiliadosProgramas> getPeAfiliadosProgramasList() {
+        return peAfiliadosProgramasList;
+    }
+
+    public void setPeAfiliadosProgramasList(List<PeAfiliadosProgramas> peAfiliadosProgramasList) {
+        this.peAfiliadosProgramasList = peAfiliadosProgramasList;
     }
 
     @XmlTransient

@@ -582,6 +582,8 @@ public class GestionAfiliadosPEBean extends Url {
                 setEstadoAfiliado(hashEstadosAfiliacion.get(getObjeto().getAsegAfiliado().getMaeEstadoAfiliacion()).getNombre());
                 RequestContext.getCurrentInstance().update("frmConfirma");
                 RequestContext.getCurrentInstance().execute("PF('dialogoConfirma').show()");
+            } else if (getObjeto().getAsegAfiliado() != null && getObjeto().getAsegAfiliado().getMaeEstadoAfiliacion() == IDENTIFICADOR_ESTADO_ACTIVO_AFILIACION) {
+                RequestContext.getCurrentInstance().update("frmAfiliado:panelAfiliado");
             }
         } catch (Exception ex) {
             getObjeto().setAsegAfiliado(new AsegAfiliado());
@@ -872,12 +874,6 @@ public class GestionAfiliadosPEBean extends Url {
             ec.setResponseHeader("Content-Disposition", attachmentName);
             if (ext.equalsIgnoreCase(".pdf")) {
                 ec.setResponseContentType("application/pdf");
-            } else if (ext.equalsIgnoreCase(".jpg")) {
-                ec.setResponseContentType("image/jpg");
-            } else if (ext.equalsIgnoreCase(".jpeg")) {
-                ec.setResponseContentType("image/jpeg");
-            } else if (ext.equalsIgnoreCase(".png")) {
-                ec.setResponseContentType("image/png");
             } else {
                 throw new Exception();
             }

@@ -23,6 +23,15 @@ public interface PeIpsProgramaRemoto {
     List<PeIpsPrograma> consultarPorPrograma(int idPrograma) throws Exception;
     
     /**
+     * Consulta los registros por Ips Prestadora y por programa
+     * @param idPrograma
+     * @param idSede
+     * @return
+     * @throws Exception 
+     */
+    List<PeIpsPrograma> consultarPorProgramaEIPS(int idPrograma, int idSede) throws Exception;
+    
+    /**
      * Guarda un objeto de tipo PeIpsProgramas
      * @param obj
      * @return Id de PeIpsPrograma

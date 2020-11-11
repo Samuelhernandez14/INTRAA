@@ -64,6 +64,8 @@ public class PropApl {
     public static final int RUTA_ADJUNTOS_GESTION = 35;
     
     public static final int RUTA_MANUALES_AYUDA = 36;
+    
+    public static final int RUTA_ADJUNTOS_GESTIONES_CARGA_MASIVA = 45;
 
     public PropApl() {
         try {
