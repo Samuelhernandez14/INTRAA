@@ -85,6 +85,7 @@ public class ReportesCargaMasivaHilo extends Thread {
                 } else {
                     mensaje = (e.getMessage());
                 }
+                informe.setEstado(CmInforme.ESTADO_ERROR);
                 informe.setObservacion(mensaje);
                 getCmInformeRemoto().actualizar(informe);
             } catch (Exception ex) {
