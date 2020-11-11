@@ -77,7 +77,7 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
     }
 
     @Override
-    public Response solicitudPortabilidad(SolicitudPortabilidad solicitud, String bearerToken, String ipUsuario) throws Exception {
+    public Response solicitudPortabilidad(SolicitudPortabilidad solicitud, Integer idServicio, String bearerToken, String ipUsuario) throws Exception {
         Response response = null;
         GsonBuilder gsonBuilderRespuesta = new GsonBuilder();
         DateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy hh:mm:ss");
@@ -88,8 +88,8 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
         AsegPortabilidad portabilidad = null;
         boolean crearPortabilidad = true;
         try {
-            String tokenWs = PropApl.getInstance().get(PropApl.WS_SERVIDOR_TOKEN);
-            if (bearerToken != null && bearerToken.equals(tokenWs)) {
+            WsConexion conexion = getWebserviceRemoto().consultaConexion(bearerToken, idServicio);
+            if (conexion != null) {
                 if (solicitud != null) {
                     Maestro mae = getMaestroRemoto().consultarPorValorTipo(solicitud.getTipoDocumento(), Maestro.ASEG_TIPO_DOCUMENTO);
                     if (mae != null) {
@@ -369,7 +369,7 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
     }
 
     @Override
-    public Response consultarSolicitudPortabilidad(SolicitudConsultaPortabilidad solicitud, String bearerToken, String ipUsuario) throws Exception {
+    public Response consultarSolicitudPortabilidad(SolicitudConsultaPortabilidad solicitud, Integer idServicio, String bearerToken, String ipUsuario) throws Exception {
         Response response = null;
         GsonBuilder gsonBuilderRespuesta = new GsonBuilder();
         DateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy hh:mm:ss");
@@ -377,8 +377,8 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
         gsonBuilderRespuesta.serializeNulls();
         Gson gson = gsonBuilderRespuesta.create();
         try {
-            String tokenWs = PropApl.getInstance().get(PropApl.WS_SERVIDOR_TOKEN);
-            if (bearerToken != null && bearerToken.equals(tokenWs)) {
+            WsConexion conexion = getWebserviceRemoto().consultaConexion(bearerToken, idServicio);
+            if (conexion != null) {
                 if (solicitud != null) {
 
                     if (solicitud.getSolicitudPortabilidad() != null && !solicitud.getSolicitudPortabilidad().equals("")) {
@@ -524,67 +524,75 @@ public class AfiliadoServicioImpl implements AfiliadoServicioIface {
         RespuestaAfiliadoInformacionSystemSavia afiliadoDto;
         RespuestaAfiliadoInformacionSystemSavia[] afiliados = null;
         GsonBuilder gsonBuilderRespuesta = new GsonBuilder();
+        gsonBuilderRespuesta.setDateFormat("yyyy-MM-dd");
+        gsonBuilderRespuesta.serializeNulls();
+        Gson gson = gsonBuilderRespuesta.create();
         DateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy hh:mm:ss");
         List<AsegAfiliado> asegAfiliados = null;
         try {
             WsConexion conexion = getWebserviceRemoto().consultaConexion(bearerToken, idServicio);
-            WsServicio servicio = conexion.getServicio();
-            gsonBuilderRespuesta.setDateFormat("yyyy-MM-dd"); //Formato fecha 
-            gsonBuilderRespuesta.serializeNulls();
-            Gson gson = gsonBuilderRespuesta.create();
+            if (conexion != null) {
 
-            if (!solicitudAfiliado.getTipoDocumento().equals("") || !solicitudAfiliado.getNumeroDocumento().equals("")
-                    || !solicitudAfiliado.getFechaNacimiento().equals("") || !solicitudAfiliado.getPrimerApellido().equals("")
-                    || !solicitudAfiliado.getSegundoApellido().equals("") || !solicitudAfiliado.getPrimerNombre().equals("")) {
+                if (!solicitudAfiliado.getTipoDocumento().equals("") || !solicitudAfiliado.getNumeroDocumento().equals("")
+                        || !solicitudAfiliado.getFechaNacimiento().equals("") || !solicitudAfiliado.getPrimerApellido().equals("")
+                        || !solicitudAfiliado.getSegundoApellido().equals("") || !solicitudAfiliado.getPrimerNombre().equals("")) {
 
-                if (!solicitudAfiliado.getTipoDocumento().equals("")) {
-                    Maestro mae = getMaestroRemoto().consultarPorValorTipo(solicitudAfiliado.getTipoDocumento(), Maestro.ASEG_TIPO_DOCUMENTO);
-                    if (mae != null) {
-                        asegAfiliados = getAfiliadoRemoto().consultarAfiliadoLargo(mae.getId().toString(), solicitudAfiliado.getNumeroDocumento(), solicitudAfiliado.getFechaNacimiento(), solicitudAfiliado.getPrimerNombre(), solicitudAfiliado.getSegundoNombre(), solicitudAfiliado.getPrimerApellido(), solicitudAfiliado.getSegundoApellido());
+                    if (!solicitudAfiliado.getTipoDocumento().equals("")) {
+                        Maestro mae = getMaestroRemoto().consultarPorValorTipo(solicitudAfiliado.getTipoDocumento(), Maestro.ASEG_TIPO_DOCUMENTO);
+                        if (mae != null) {
+                            asegAfiliados = getAfiliadoRemoto().consultarAfiliadoLargo(mae.getId().toString(), solicitudAfiliado.getNumeroDocumento(), solicitudAfiliado.getFechaNacimiento(), solicitudAfiliado.getPrimerNombre(), solicitudAfiliado.getSegundoNombre(), solicitudAfiliado.getPrimerApellido(), solicitudAfiliado.getSegundoApellido());
+                        } else {
+                            respuesta.setRegistros(0);
+                            respuesta.setMensaje("Afiliado no encontrado");
+                            respuesta.setFechaTransaccion(dateFormat.format(new Date()));
+                            response = Response.status(200).entity(gson.toJson(respuesta)).build();
+                        }
+                    } else {
+                        asegAfiliados = getAfiliadoRemoto().consultarAfiliadoLargo("", solicitudAfiliado.getNumeroDocumento(), solicitudAfiliado.getFechaNacimiento(), solicitudAfiliado.getPrimerNombre(), solicitudAfiliado.getSegundoNombre(), solicitudAfiliado.getPrimerApellido(), solicitudAfiliado.getSegundoApellido());
+                    }
+
+                    if (asegAfiliados != null) {
+                        int i = 0;
+                        afiliados = new RespuestaAfiliadoInformacionSystemSavia[asegAfiliados.size()];
+                        for (AsegAfiliado asegAfiliado : asegAfiliados) {
+                            afiliadoDto = castAfiliadoInformacionSystemSavia(asegAfiliado);
+
+                            afiliados[i] = afiliadoDto;
+                            i++;
+                        }
+
+                        respuesta = new RespuestaAfiliadoSystemSavia();
+
+                        respuesta.setRegistros(1);
+                        respuesta.setMensaje("Afiliado encontrado");
+                        respuesta.setFechaTransaccion(dateFormat.format(new Date()));
+                        respuesta.setAfiliados(afiliados);
+                        response = Response.status(200).entity(gson.toJson(respuesta)).build();
                     } else {
                         respuesta.setRegistros(0);
                         respuesta.setMensaje("Afiliado no encontrado");
                         respuesta.setFechaTransaccion(dateFormat.format(new Date()));
                         response = Response.status(200).entity(gson.toJson(respuesta)).build();
                     }
-                } else {
-                    asegAfiliados = getAfiliadoRemoto().consultarAfiliadoLargo("", solicitudAfiliado.getNumeroDocumento(), solicitudAfiliado.getFechaNacimiento(), solicitudAfiliado.getPrimerNombre(), solicitudAfiliado.getSegundoNombre(), solicitudAfiliado.getPrimerApellido(), solicitudAfiliado.getSegundoApellido());
-                }
 
-                if (asegAfiliados != null) {
-                    int i = 0;
-                    afiliados = new RespuestaAfiliadoInformacionSystemSavia[asegAfiliados.size()];
-                    for (AsegAfiliado asegAfiliado : asegAfiliados) {
-                        afiliadoDto = castAfiliadoInformacionSystemSavia(asegAfiliado);
-
-                        afiliados[i] = afiliadoDto;
-                        i++;
-                    }
-
-                    respuesta = new RespuestaAfiliadoSystemSavia();
-
-                    respuesta.setRegistros(1);
-                    respuesta.setMensaje("Afiliado encontrado");
-                    respuesta.setFechaTransaccion(dateFormat.format(new Date()));
-                    respuesta.setAfiliados(afiliados);
-                    response = Response.status(200).entity(gson.toJson(respuesta)).build();
                 } else {
                     respuesta.setRegistros(0);
                     respuesta.setMensaje("Afiliado no encontrado");
                     respuesta.setFechaTransaccion(dateFormat.format(new Date()));
                     response = Response.status(200).entity(gson.toJson(respuesta)).build();
                 }
-
             } else {
                 respuesta.setRegistros(0);
-                respuesta.setMensaje("Afiliado no encontrado");
+                respuesta.setMensaje("Token invalido");
                 respuesta.setFechaTransaccion(dateFormat.format(new Date()));
-                response = Response.status(200).entity(gson.toJson(respuesta)).build();
+                response = Response.status(401).entity(gson.toJson(respuesta)).build();
             }
 
         } catch (Exception e) {
-
-            throw new Exception("ERROR. " + "MENSAJE: " + e.getMessage());
+            respuesta.setRegistros(0);
+            respuesta.setMensaje("ERROR. " + "MENSAJE: " + e.getMessage());
+            respuesta.setFechaTransaccion(dateFormat.format(new Date()));
+            response = Response.status(400).entity(gson.toJson(respuesta)).build();
         }
         return response;
     }

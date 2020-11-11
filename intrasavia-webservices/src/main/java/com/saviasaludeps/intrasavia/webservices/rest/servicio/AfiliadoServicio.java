@@ -46,6 +46,8 @@ public class AfiliadoServicio {
     private static final int SERVICIO_CONSULTAR_AFILIADO = 1;
     private static final int SERVICIO_CONSULTAR_AFILIADO_2 = 2;
     private static final int SERVICIO_CONSULTAR_AFILIADO_3 = 3;
+    private static final int SERVICIO_PORTABILIDAD = 4;
+    private static final int SERVICIO_CONSULTAR_PORTABILIDAD = 5;
 
     /**
      *
@@ -127,7 +129,7 @@ public class AfiliadoServicio {
             try {
                 AfiliadoServicioIface servicioAfiliado = new AfiliadoServicioImpl();
                 String ipDevice = "127.0.0.1";
-                return servicioAfiliado.solicitudPortabilidad(solicitudPortabilidad, bearerToken.replace("Bearer", "").trim(), ipDevice);
+                return servicioAfiliado.solicitudPortabilidad(solicitudPortabilidad, SERVICIO_PORTABILIDAD, bearerToken.replace("Bearer", "").trim(), ipDevice);
 
             } catch (JSONException exception) {
                 return Response.status(200).entity("Sin respuesta 1 - MENSAJE: " + exception.getMessage()).build();
@@ -155,7 +157,7 @@ public class AfiliadoServicio {
             try {
                 AfiliadoServicioIface servicioAfiliado = new AfiliadoServicioImpl();
                 String ipDevice = "127.0.0.1";
-                return servicioAfiliado.consultarSolicitudPortabilidad(solicitudConsultaPortabilidad, bearerToken.replace("Bearer", "").trim(), ipDevice);
+                return servicioAfiliado.consultarSolicitudPortabilidad(solicitudConsultaPortabilidad, SERVICIO_CONSULTAR_PORTABILIDAD, bearerToken.replace("Bearer", "").trim(), ipDevice);
 
             } catch (JSONException exception) {
                 return Response.status(200).entity("Sin respuesta 1 - MENSAJE: " + exception.getMessage()).build();

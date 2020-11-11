@@ -19,22 +19,24 @@ public interface AfiliadoServicioIface {
     /**
      *
      * @param solicitud
+     * @param idServicio
      * @param bearerToken
      * @param ipUsuario
      * @return
      * @throws Exception
      */
-    Response solicitudPortabilidad(SolicitudPortabilidad solicitud, String bearerToken, String ipUsuario) throws Exception;
+    Response solicitudPortabilidad(SolicitudPortabilidad solicitud, Integer idServicio, String bearerToken, String ipUsuario) throws Exception;
 
     /**
      *
      * @param solicitud
+     * @param idServicio
      * @param bearerToken
      * @param ipUsuario
      * @return
      * @throws Exception
      */
-    Response consultarSolicitudPortabilidad(SolicitudConsultaPortabilidad solicitud, String bearerToken, String ipUsuario) throws Exception;
+    Response consultarSolicitudPortabilidad(SolicitudConsultaPortabilidad solicitud, Integer idServicio, String bearerToken, String ipUsuario) throws Exception;
 
     /**
      *
