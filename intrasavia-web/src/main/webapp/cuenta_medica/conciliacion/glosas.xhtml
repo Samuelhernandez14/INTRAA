@@ -197,18 +197,9 @@
                          <f:convertNumber locale="es_CO" currencySymbol="$" type="currency" maxFractionDigits="4"/>
                         </h:outputText>
                     </p:column>
-                    
-                    
-                    <p:column headerText="MultiUsuario" filterBy="#{obj.multiUsuario}">
-                        <f:facet name="filter">
-                            <p:selectOneMenu  value="#{cmFacturaGlosaBean.habilitarBusquedaMuliUsuario}" >
-                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItem itemLabel="Si" itemValue="false" />
-                                <f:selectItem itemLabel="No" itemValue="true" />
-                                <p:ajax event="change" listener="#{cmFacturaGlosaBean.habilitarBusquedaUsuarioMultiple}" />
-                            </p:selectOneMenu>
-                        </f:facet>
-                        <h:outputText value=""/>
+                        
+                    <p:column headerText="MultiUsuario" id="com">
+                        <h:outputText  value="#{obj.multiUsuarioStr}" title="Doc : #{obj.documentoMonoUsuario} - #{obj.nombreMonoUsuario}"/>
                     </p:column>
                     
                     <p:column headerText="Documento" rendered="#{cmFacturaGlosaBean.habilitarBusquedaMuliUsuario}">  

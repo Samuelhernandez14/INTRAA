@@ -497,7 +497,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
             obj.setPrefijo(per.getPrefijo());
             // 2020-10-21 jyperez ajuste para soportar datos de la ubicación padre - Req Validacion Derechos de Afiliado
             if (per.getUbicacionesId() != null) {
-                obj.setUbicacionPadre(new Ubicacion(null,per.getUbicacionesId().getId(),per.getUbicacionesId().getTipo(),per.getUbicacionesId().getCodigoPostal(),per.getUbicacionesId().getNombre()));
+                obj.setUbicacionPadre(new Ubicacion(null, per.getUbicacionesId().getId(), per.getUbicacionesId().getTipo(), per.getUbicacionesId().getCodigoPostal(), per.getUbicacionesId().getNombre()));
                 obj.getUbicacionPadre().setPrefijo(per.getUbicacionesId().getPrefijo());
             }
         }
@@ -656,6 +656,59 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
     }
 
     @Override
+    public List<AsegAfiliado> consultarAfiliadoLargo(String tipodocumento, String numeroDocumento, String fechaNacimiento, String primerNombre, String segundoNombre, String primerApellido, String segundoApellido) throws Exception {
+        List<AsegAfiliado> listResult = new ArrayList();
+        int i = 0;
+        try {
+            String strQuery = "FROM AsegAfiliados p "
+                    + "WHERE 1 = 1 ";
+
+            if (!tipodocumento.equals("")) {
+                strQuery += "AND p.maeTipoDocumentoId = " + tipodocumento + " ";
+            }
+
+            if (!numeroDocumento.equals("")) {
+                strQuery += "AND p.numeroDocumento = '" + numeroDocumento + "' ";
+            }
+
+            if (!primerNombre.equals("")) {
+                strQuery += "AND p.primerNombre = '" + primerNombre + "' ";
+            }
+
+            if (!segundoNombre.equals("")) {
+                strQuery += "AND p.segundoNombre = '" + segundoNombre + "' ";
+            }
+
+            if (!primerApellido.equals("")) {
+                strQuery += "AND p.primerApellido = '" + primerApellido + "' ";
+            }
+
+            if (!segundoApellido.equals("")) {
+                strQuery += "AND p.segundoApellido = '" + segundoApellido + "' ";
+            }
+
+            if (!fechaNacimiento.equals("")) {
+                strQuery += "AND p.fechaNacimiento = '" + fechaNacimiento + "' ";
+            }
+
+            strQuery += "ORDER BY p.id DESC";
+
+            List<AsegAfiliados> list = getEntityManager().createQuery(strQuery)
+                    .getResultList();
+            for (AsegAfiliados per : list) {
+                listResult.add(castEntidadNegocioLargo(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+
+    @Override
     public AsegAfiliado consultar(String primerApellido, String primerNombre, Date fechaNacimiento) throws Exception {
         AsegAfiliado afiliadoResult = null;
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
@@ -808,7 +861,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         obj.setTipoDiscapacidad(per.getTipoDiscapacidad());
         obj.setVictima(per.getVictima());
         obj.setObservacionNovedad(per.getObservacion());
-        
+
         if (per.getPrimariaCntPrestadorSedesId() != null) {
             obj.setPrimariaPrestadorSede(new CntPrestadorSede(per.getPrimariaCntPrestadorSedesId().getId(), per.getPrimariaCntPrestadorSedesId().getNombreSede(), null));
             //obj.setPrimariaPrestadorSede(castPrestadorSedesEntidadNegocio(per.getPrimariaCntPrestadorSedesId()));
@@ -1156,23 +1209,23 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
             String strQuery = "FROM AsegAfiliados p "
                     + " WHERE p.fechaNacimiento = '" + sdf.format(fechaNacimiento) + "' "
                     + " AND p.primerApellido = '" + primerApellido + "' ";
-                    //2020-10-26 jyperez INC 319 incluimos la validación por valor NULO
-                    if (segundoApellido == null) {
-                        strQuery = strQuery + " AND p.segundoApellido IS NULL ";
-                    } else if (segundoApellido.equals("")) {
-                        strQuery = strQuery + " AND (p.segundoApellido IS NULL OR p.segundoApellido = '" + segundoApellido + "') ";
-                    } else {
-                        strQuery = strQuery + " AND p.segundoApellido = '" + segundoApellido + "' ";
-                    }
-                    strQuery = strQuery + " AND p.primerNombre = '" + primerNombre + "' ";
-                    if (segundoNombre == null) {
-                        strQuery = strQuery + " AND p.segundoNombre IS NULL ";
-                    } else if (segundoNombre.equals("")) {
-                        strQuery = strQuery + " AND (p.segundoNombre IS NULL OR p.segundoNombre = '" + segundoNombre + "') ";
-                    } else {
-                        strQuery = strQuery + " AND p.segundoNombre = '" + segundoNombre + "' ";
-                    }
-                    
+            //2020-10-26 jyperez INC 319 incluimos la validación por valor NULO
+            if (segundoApellido == null) {
+                strQuery = strQuery + " AND p.segundoApellido IS NULL ";
+            } else if (segundoApellido.equals("")) {
+                strQuery = strQuery + " AND (p.segundoApellido IS NULL OR p.segundoApellido = '" + segundoApellido + "') ";
+            } else {
+                strQuery = strQuery + " AND p.segundoApellido = '" + segundoApellido + "' ";
+            }
+            strQuery = strQuery + " AND p.primerNombre = '" + primerNombre + "' ";
+            if (segundoNombre == null) {
+                strQuery = strQuery + " AND p.segundoNombre IS NULL ";
+            } else if (segundoNombre.equals("")) {
+                strQuery = strQuery + " AND (p.segundoNombre IS NULL OR p.segundoNombre = '" + segundoNombre + "') ";
+            } else {
+                strQuery = strQuery + " AND p.segundoNombre = '" + segundoNombre + "' ";
+            }
+
             AsegAfiliados obj = (AsegAfiliados) getEntityManager().createQuery(strQuery).getSingleResult();
             afiliadoResult = castEntidadNegocioCorto(obj);
         } catch (NoResultException e) {
@@ -1209,7 +1262,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         }
         return afiliadoResult;
     }
-    
+
     @Override
     public List<AsegAfiliado> consultarPorNumeroDocumento(String numeroDocumento) throws Exception {
         List<AsegAfiliado> listResult = new ArrayList();
@@ -1238,7 +1291,7 @@ public class AfiliadoServicio extends GenericoServicio implements AfiliadoRemoto
         try {
             String strQuery = "FROM AsegAfiliados p "
                     + " WHERE SOUNDEX(CONCAT(p.primerNombre,IFNULL(p.segundoNombre,''),p.primerApellido,IFNULL(p.segundoApellido,''))) "
-                    + " = SOUNDEX('"+ primerNombre+segundoNombre+primerApellido+segundoApellido +"') ";
+                    + " = SOUNDEX('" + primerNombre + segundoNombre + primerApellido + segundoApellido + "') ";
             List<AsegAfiliados> list = getEntityManager().createQuery(strQuery)
                     .getResultList();
             for (AsegAfiliados per : list) {
