@@ -313,6 +313,9 @@ public class GestionAfiliadosPEServicioImpl extends AccionesBO implements Gestio
                 registro.getPePrograma().setUsuariosId(getUsuarioRemoto().consultar(registro.getPePrograma().getUsuariosId().getId()));
                 registro.getAsegAfiliado().setAfiliacionUbicacion(getUbicacionRemoto().consultarPorId(registro.getAsegAfiliado().getAfiliacionUbicacion().getId()));
                 registro.setMaeDxPrincipal(getMaestroRemoto().consultar(registro.getMaeDxPrincipalId()));
+                if (registro.getUsuario() != null) {
+                    registro.setUsuario(getUsuarioRemoto().consultar(registro.getUsuario().getId()));
+                }
                 if (registro.getMaeDx2Id() != null) {
                     registro.setMaeDx2(getMaestroRemoto().consultar(registro.getMaeDx2Id()));
                 }

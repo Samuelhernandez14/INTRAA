@@ -92,8 +92,8 @@ public class PeAfiliadosProgramaServicio extends GenericoServicio implements PeA
                         case "maeRegionCorporalId":
                             strQuery += "AND p.maeRegionCorporalId = '" + e.getValue() + "' ";
                             break;
-                        case "pePrograma.usuariosId.nombre":
-                            strQuery += "AND p.peProgramasId.usuariosId.nombre = '" + e.getValue() + "' ";
+                        case "usuario.nombre":
+                            strQuery += "AND p.usuariosId.nombre LIKE '" + e.getValue() + "%' ";
                             break;
                     }
                 }
@@ -166,8 +166,8 @@ public class PeAfiliadosProgramaServicio extends GenericoServicio implements PeA
                         case "maeRegionCorporalId":
                             strQuery += "AND p.maeRegionCorporalId = '" + e.getValue() + "' ";
                             break;
-                        case "pePrograma.usuariosId.nombre":
-                            strQuery += "AND p.peProgramasId.usuariosId.nombre = '" + e.getValue() + "' ";
+                        case "usuario.nombre":
+                            strQuery += "AND p.usuariosId.nombre LIKE '" + e.getValue() + "%' ";
                             break;
                     }
                 }
