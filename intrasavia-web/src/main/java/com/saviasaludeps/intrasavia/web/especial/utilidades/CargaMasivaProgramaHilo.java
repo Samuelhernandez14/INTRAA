@@ -33,7 +33,6 @@ import java.io.InputStreamReader;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -71,6 +70,8 @@ public class CargaMasivaProgramaHilo extends Thread {
         try {
             this.fechaActual = new Date();
             this.carga = carga;
+            this.hashCausaActivo = new HashMap<>();
+            this.hashCausaInactivo = new HashMap<>();
             this.hashValorTipoDocumento = getMaestroRemoto().consultarHashPorTipoValor(Maestro.ASEG_TIPO_DOCUMENTO);
             this.listCausasActivo = getMaestroRemoto().consultarPorTipo(Maestro.PE_CAUSA_ESTADO_ACTIVO);
             this.listCausasInActivo = getMaestroRemoto().consultarPorTipo(Maestro.PE_CAUSA_ESTADO_INACTIVO);
@@ -160,8 +161,10 @@ public class CargaMasivaProgramaHilo extends Thread {
 
                     Maestro estado_causa = null;
                     if (objeto.getActivo()) {
+                        estado_causa = new Maestro();
                         estado_causa = hashCausaActivo.get(objeto.getMaeCausaActivoObj().getValor());
                     } else {
+                        estado_causa = new Maestro();
                         estado_causa = hashCausaInactivo.get(objeto.getMaeCausaInactivoObj().getValor());
                     }
 
@@ -476,7 +479,7 @@ public class CargaMasivaProgramaHilo extends Thread {
 
         //programa
         if (campos[i] != null && !campos[i].trim().equals("")) {
-            aux = validarCampoTexto(campos[i].trim());
+            aux = validarCampoTextoNumero(campos[i].trim());
             if (aux.equals("")) {
                 obj.setPePrograma(new PePrograma());
                 obj.getPePrograma().setCodigoPrograma(campos[i].trim());
@@ -492,7 +495,7 @@ public class CargaMasivaProgramaHilo extends Thread {
 
         //diagnosito principal
         if (campos[i] != null && !campos[i].trim().equals("")) {
-            aux = validarCampoTexto(campos[i].trim());
+            aux = validarCampoTextoNumero(campos[i].trim());
             if (aux.equals("")) {
                 obj.setMaeDxPrincipal(new Maestro());
                 obj.getMaeDxPrincipal().setValor(campos[i].trim());
@@ -508,7 +511,7 @@ public class CargaMasivaProgramaHilo extends Thread {
 
         //diagnostico_2
         if (campos[i] != null && !campos[i].trim().equals("")) {
-            aux = validarCampoTexto(campos[i].trim());
+            aux = validarCampoTextoNumero(campos[i].trim());
             if (aux.equals("")) {
                 obj.setMaeDx2(new Maestro());
                 obj.getMaeDx2().setValor(campos[i].trim());
@@ -521,7 +524,7 @@ public class CargaMasivaProgramaHilo extends Thread {
 
         //diagnostico_3
         if (campos[i] != null && !campos[i].trim().equals("")) {
-            aux = validarCampoTexto(campos[i].trim());
+            aux = validarCampoTextoNumero(campos[i].trim());
             if (aux.equals("")) {
                 obj.setMaeDx3(new Maestro());
                 obj.getMaeDx3().setValor(campos[i].trim());
@@ -544,7 +547,7 @@ public class CargaMasivaProgramaHilo extends Thread {
 
         //region_corporal
         if (campos[i] != null && !campos[i].trim().equals("")) {
-            aux = validarCampoTexto(campos[i].trim());
+            aux = validarCampoTextoNumero(campos[i].trim());
             if (aux.equals("")) {
                 obj.setMaeRegionCorporal(new Maestro());
                 obj.getMaeRegionCorporal().setValor(campos[i].trim());
@@ -557,7 +560,7 @@ public class CargaMasivaProgramaHilo extends Thread {
 
         //medio_diagnostico
         if (campos[i] != null && !campos[i].trim().equals("")) {
-            aux = validarCampoTexto(campos[i].trim());
+            aux = validarCampoTextoNumero(campos[i].trim());
             if (aux.equals("")) {
                 obj.setMaeMedioDx(new Maestro());
                 obj.getMaeMedioDx().setValor(campos[i].trim());
@@ -625,7 +628,7 @@ public class CargaMasivaProgramaHilo extends Thread {
 
         //codigo_ips
         if (campos[i] != null && !campos[i].trim().equals("")) {
-            aux = validarCampoTexto(campos[i].trim());
+            aux = validarCampoTextoNumero(campos[i].trim());
             if (aux.equals("")) {
                 obj.setCntPrestadorSede(new CntPrestadorSede());
                 obj.getCntPrestadorSede().setCodigoHabilitacionSede(campos[i].trim());
@@ -654,6 +657,16 @@ public class CargaMasivaProgramaHilo extends Thread {
     private String validarCampoTexto(String texto) {
         String mensaje = "";
         Pattern patron = Pattern.compile("[A-ZÑÁÀÂÄÉÈÊËÍÌÎÏÓÒÔÖÚÙÛÜ.\\s]+");
+        Matcher emparejador = patron.matcher(texto);
+        if (!emparejador.matches()) {
+            mensaje = "no cumple con el formato Texto.";
+        }
+        return mensaje;
+    }
+    
+    private String validarCampoTextoNumero(String texto) {
+        String mensaje = "";
+        Pattern patron = Pattern.compile("[a-zA-Z0-9]+");
         Matcher emparejador = patron.matcher(texto);
         if (!emparejador.matches()) {
             mensaje = "no cumple con el formato Texto.";
@@ -691,7 +704,7 @@ public class CargaMasivaProgramaHilo extends Thread {
         File archivo;
         BufferedWriter bw = null;
         try {
-            archivo = new File(carga.getRuta(), carga.getNombre());
+            archivo = new File(carga.getRuta(), carga.getArchivo());
             if (!archivo.exists()) {
                 archivo.createNewFile();
             }

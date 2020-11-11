@@ -37,15 +37,14 @@ public class PeAfiliadosPrograma extends Auditoria implements Serializable {
     private Usuario usuario;
     private List<PeGestion> listPeGestion;
     private List<PeAdjunto> listPeAdjunto;
-
+    private CntPrestadorSede cntPrestadorSede;
     private Maestro maeDxPrincipal;
     private Maestro maeDx2;
     private Maestro maeDx3;
     private Maestro maeRegionCorporal;
     private Maestro maeMedioDx;
     private Maestro maeCausaActivoObj;
-    private Maestro maeCausaInactivoObj;
-    private transient CntPrestadorSede cntPrestadorSede;
+    private Maestro maeCausaInactivoObj;    
     private transient Integer sincronizado;
     private transient String programaCargaMasiva;
     private String errorCarga;
@@ -286,7 +285,7 @@ public class PeAfiliadosPrograma extends Auditoria implements Serializable {
     public String toString() {
             return "PeAfiliadosPrograma{" + "id=" + id + ", activo=" + activo + ", FechaInicioPrograma=" + fechaInicioPrograma + ", fechaFinPrograma=" + fechaFinPrograma + ", Dxrincipal=" + maeDxPrincipalId
                     + ", Dx2=" + maeDx2Id + ", Dx3=" + maeDx3Id + ", FechaDiagnostico=" + fechaDiagnostico + ", RegiónCorporal=" + maeRegionCorporalId + ", MedioDx=" + maeMedioDxId
-                    + ", Programa=" + pePrograma + ", Afiliado=" + asegAfiliado + '}';
+                    + ", Programa=" + pePrograma + ", Afiliado=" + asegAfiliado + ", CntPrestadorSede=" + cntPrestadorSede + '}';
     }
 
 }

@@ -24,7 +24,6 @@ import org.primefaces.context.RequestContext;
 import org.primefaces.event.FileUploadEvent;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
-import org.primefaces.model.StreamedContent;
 import org.primefaces.model.UploadedFile;
 
 /**
@@ -215,6 +214,7 @@ public class GestionCargaMasivaBean extends Url {
     }
 
     public void generarArchivoResultados(int id) {
+        this.setObjeto(new PeCarga(id));
         super.setAccion(ACCION_ADICIONAL_1);
         getGestionarCargaMasivaServicio().Accion(this);
         String rutaCompleta = this.objeto.getRuta() + this.objeto.getArchivo();
@@ -229,16 +229,10 @@ public class GestionCargaMasivaBean extends Url {
             ExternalContext ec = fc.getExternalContext();
             ec.responseReset();
             ec.setResponseContentLength(exportContent.length);
-            String attachmentName = "attachment; filename=\"" + this.objeto.getNombre() + "\"";
+            String attachmentName = "attachment; filename=\"" + this.objeto.getArchivo()+ "\"";
             ec.setResponseHeader("Content-Disposition", attachmentName);
-            if (ext.equalsIgnoreCase(".pdf")) {
-                ec.setResponseContentType("application/pdf");
-            } else if (ext.equalsIgnoreCase(".jpg")) {
-                ec.setResponseContentType("image/jpg");
-            } else if (ext.equalsIgnoreCase(".jpeg")) {
-                ec.setResponseContentType("image/jpeg");
-            } else if (ext.equalsIgnoreCase(".png")) {
-                ec.setResponseContentType("image/png");
+            if (ext.equalsIgnoreCase(".txt")) {
+                ec.setResponseContentType("text/plain");
             } else {
                 throw new Exception();
             }

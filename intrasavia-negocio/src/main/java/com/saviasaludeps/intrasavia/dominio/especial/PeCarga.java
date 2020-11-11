@@ -27,10 +27,6 @@ public class PeCarga extends Auditoria implements Serializable {
     private String detalle;
     private Date fechaHoraInicio;
     private Date fechaHoraFin;
-    private String usuarioCrea;
-    private String terminalCrea;
-    private Date fechaHoraCrea;
-    private PeIpsPrograma peIpsPrograma;    
     // variables para carga de adjunto
     private transient InputStream adjuntoStream;
 
@@ -129,38 +125,6 @@ public class PeCarga extends Auditoria implements Serializable {
         this.fechaHoraFin = fechaHoraFin;
     }
 
-    public String getUsuarioCrea() {
-        return usuarioCrea;
-    }
-
-    public void setUsuarioCrea(String usuarioCrea) {
-        this.usuarioCrea = usuarioCrea;
-    }
-
-    public String getTerminalCrea() {
-        return terminalCrea;
-    }
-
-    public void setTerminalCrea(String terminalCrea) {
-        this.terminalCrea = terminalCrea;
-    }
-
-    public Date getFechaHoraCrea() {
-        return fechaHoraCrea;
-    }
-
-    public void setFechaHoraCrea(Date fechaHoraCrea) {
-        this.fechaHoraCrea = fechaHoraCrea;
-    }
-
-    public PeIpsPrograma getPeIpsPrograma() {
-        return peIpsPrograma;
-    }
-
-    public void setPeIpsPrograma(PeIpsPrograma peIpsPrograma) {
-        this.peIpsPrograma = peIpsPrograma;
-    }
-
     public InputStream getAdjuntoStream() {
         return adjuntoStream;
     }
@@ -169,10 +133,13 @@ public class PeCarga extends Auditoria implements Serializable {
         this.adjuntoStream = adjuntoStream;
     }
     
+    public Integer getRegistrosPendientes() {
+        return exitosos + fallidos;
+    }
+    
     @Override
     public String toString() {
         return "PeAdjunto{" + "id=" + id + ", Nombre=" + nombre + ", Ruta=" + ruta + ", Archivo=" + archivo + ", Estado=" + estado + ", Registros=" + registros + ", Exitosos=" + exitosos +
-                ", Fallidos=" + fallidos + ", Detalle=" + detalle + ", FechaHoraInicio=" + fechaHoraInicio + ", FechaHoraFin=" + fechaHoraFin + ", UsuarioCrea=" + usuarioCrea +
-                ", TerminalCrea=" + terminalCrea + ", FechaHoraCrea=" + fechaHoraCrea + ", PeIpsPrograma=" + peIpsPrograma + '}';
+                ", Fallidos=" + fallidos + ", Detalle=" + detalle + ", FechaHoraInicio=" + fechaHoraInicio + ", FechaHoraFin=" + fechaHoraFin + '}';
     }
 }

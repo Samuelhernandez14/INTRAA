@@ -122,17 +122,16 @@ public class GestionCargaMasivaImpl extends AccionesBO implements GestionCargaMa
                 // trabajando sobre un hilo
                 bean.getObjeto().setEstado(GestionCargaMasivaBean.ESTADO_PROCESANDO);
                 // guardamos la fecha
-                bean.getObjeto().setFechaHoraInicio(fecha);
-                //guardamos el archivo en la ruta
-                generarArchivo(bean);
+                bean.getObjeto().setFechaHoraInicio(fecha);                
                 //generamos la auditoria para el objeto nuevo
                 bean.auditoriaGuardar(bean.getObjeto());
                 //guardamos el registro en PeCarga
                 id = getPeCargaMasivaRemoto().insertar(bean.getObjeto());
-                bean.getObjeto().setId(id);
-                
+                bean.getObjeto().setId(id);                
                 bean.getObjeto().setArchivo(nombre + "_" + id + extension);
                 getPeCargaMasivaRemoto().actualizar(bean.getObjeto());
+                //guardamos el archivo en la ruta
+                generarArchivo(bean.getObjeto());
                 bean.addMensaje("El archivo " + bean.getObjeto().getNombre() + " se cargó con exito, con número de radicado " + bean.getObjeto().getId());
                 // aca se llama al proceso que ejecutará el hilo
                 if (id != 0) {
@@ -148,14 +147,14 @@ public class GestionCargaMasivaImpl extends AccionesBO implements GestionCargaMa
         }
     }
     
-    private boolean generarArchivo(GestionCargaMasivaBean bean) throws Exception {
+    private boolean generarArchivo(PeCarga objeto) throws Exception {
         boolean esArchivoGuardado = false;
         OutputStream destino = null;
         try {
-            File archivo = new File(bean.getObjeto().getRuta(), bean.getObjeto().getArchivo());
+            File archivo = new File(objeto.getRuta(), objeto.getArchivo());
             destino = new FileOutputStream(archivo);
-            IOUtils.copy(bean.getObjeto().getAdjuntoStream(), destino);
-            IOUtils.closeQuietly(bean.getObjeto().getAdjuntoStream());
+            IOUtils.copy(objeto.getAdjuntoStream(), destino);
+            IOUtils.closeQuietly(objeto.getAdjuntoStream());
             IOUtils.closeQuietly(destino);
             esArchivoGuardado = true;
         } catch (FileNotFoundException ex) {
@@ -166,7 +165,7 @@ public class GestionCargaMasivaImpl extends AccionesBO implements GestionCargaMa
             try {
                 destino.close();
             } catch (IOException e) {
-                bean.addError(e.getMessage());
+                esArchivoGuardado = false;
             }
         }
 

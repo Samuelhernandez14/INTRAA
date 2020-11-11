@@ -8,10 +8,12 @@ package com.saviasaludeps.intrasavia.web.especial.bean;
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.especial.PeAdjunto;
 import com.saviasaludeps.intrasavia.dominio.especial.PeAfiliadosPrograma;
 import com.saviasaludeps.intrasavia.dominio.especial.PeGestion;
+import com.saviasaludeps.intrasavia.dominio.especial.PeIpsPrograma;
 import com.saviasaludeps.intrasavia.dominio.especial.PePrograma;
 import com.saviasaludeps.intrasavia.dominio.especial.PeUsuariosPrograma;
 import com.saviasaludeps.intrasavia.web.especial.servicio.GestionAfiliadosPEServicioIface;
@@ -75,6 +77,7 @@ public class GestionAfiliadosPEBean extends Url {
     private List<PeAdjunto> peAdjuntos;
     private List<PeUsuariosPrograma> listResponsablesProg;
     private List<PeAfiliadosPrograma> listAfiliadoProgramas;
+    private List<PeIpsPrograma> listPrestadorSede;
     private List<Maestro> listCausasActivo;
     private HashMap<Integer, Maestro> hashCausasActivo;
     private List<Maestro> listCausasInactivo;
@@ -92,6 +95,7 @@ public class GestionAfiliadosPEBean extends Url {
         fechaHoy = new Date();
         this.objeto = new PeAfiliadosPrograma();
         this.objeto.setAsegAfiliado(new AsegAfiliado());
+        this.objeto.setCntPrestadorSede(new CntPrestadorSede());
         this.objectoAdjunto = new PeAdjunto();
         this.objetoGestion = new PeGestion();
         peAdjuntos = new ArrayList<>();
@@ -443,6 +447,14 @@ public class GestionAfiliadosPEBean extends Url {
         getAfiliadosPEServicio().Accion(this);
     }
 
+    public List<PeIpsPrograma> getListPrestadorSede() {
+        return listPrestadorSede;
+    }
+
+    public void setListPrestadorSede(List<PeIpsPrograma> listPrestadorSede) {
+        this.listPrestadorSede = listPrestadorSede;
+    }
+    
     public void ver(int id) {
         getObjeto().setId(id);
         super.setAccion(ACCION_VER);
@@ -596,6 +608,7 @@ public class GestionAfiliadosPEBean extends Url {
         super.setDoAccion(ACCION_LISTAR);
         getAfiliadosPEServicio().Accion(this);
         RequestContext.getCurrentInstance().update("frmCrear:SomResponsable");
+        RequestContext.getCurrentInstance().update("frmCrear:SomIps");
     }
 
     public void continuar() {

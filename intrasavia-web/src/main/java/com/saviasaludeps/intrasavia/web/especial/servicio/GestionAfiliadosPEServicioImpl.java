@@ -8,18 +8,22 @@ package com.saviasaludeps.intrasavia.web.especial.servicio;
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
 import com.saviasaludeps.intrasavia.dominio.especial.PeAdjunto;
 import com.saviasaludeps.intrasavia.dominio.especial.PeAfiliadosPrograma;
 import com.saviasaludeps.intrasavia.dominio.especial.PeGestion;
+import com.saviasaludeps.intrasavia.dominio.especial.PeIpsPrograma;
 import com.saviasaludeps.intrasavia.dominio.especial.PePrograma;
 import com.saviasaludeps.intrasavia.dominio.especial.PeUsuariosPrograma;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.UsuarioRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AfiliadoRemoto;
+import com.saviasaludeps.intrasavia.negocio.aseguramiento.PrestadoresRemoto;
 import com.saviasaludeps.intrasavia.negocio.especial.PeAdjuntoProgramaRemoto;
 import com.saviasaludeps.intrasavia.negocio.especial.PeAfiliadosProgramaRemoto;
 import com.saviasaludeps.intrasavia.negocio.especial.PeGestionProgramaRemoto;
+import com.saviasaludeps.intrasavia.negocio.especial.PeIpsProgramaRemoto;
 import com.saviasaludeps.intrasavia.negocio.especial.PeProgramaRemoto;
 import com.saviasaludeps.intrasavia.negocio.especial.PeUsuariosProgramaRemoto;
 import com.saviasaludeps.intrasavia.web.especial.bean.GestionAfiliadosPEBean;
@@ -81,6 +85,14 @@ public class GestionAfiliadosPEServicioImpl extends AccionesBO implements Gestio
         return (PeUsuariosProgramaRemoto) RemotoEJB.getEJBRemoto("PeUsuariosProgramaServicio", PeUsuariosProgramaRemoto.class.getName());
     }
 
+    private PeIpsProgramaRemoto getPeIpsProgramaRemoto() throws Exception {
+        return (PeIpsProgramaRemoto) RemotoEJB.getEJBRemoto("PeIpsProgramaServicio", PeIpsProgramaRemoto.class.getName());
+    }
+    
+    private PrestadoresRemoto getPrestadoresRemoto() throws Exception {
+        return (PrestadoresRemoto) RemotoEJB.getEJBRemoto("PrestadoresServicio", PrestadoresRemoto.class.getName());
+    }
+
     @Override
     public void Accion(GestionAfiliadosPEBean bean) {
         if (super.ValidarSesion(bean)) {
@@ -98,6 +110,7 @@ public class GestionAfiliadosPEServicioImpl extends AccionesBO implements Gestio
                             break;
                         case Url.ACCION_LISTAR:
                             consultarResponsablesPrograma(bean);
+                            consultarCntPrestadoresPrograma(bean);
                             break;
                         case Url.ACCION_CREAR:
                             crear(bean);
@@ -114,7 +127,7 @@ public class GestionAfiliadosPEServicioImpl extends AccionesBO implements Gestio
                             guardar(bean);
                             break;
                     }
-                    
+
                     break;
                 case Url.ACCION_EDITAR:
                     editar(bean);
@@ -204,14 +217,14 @@ public class GestionAfiliadosPEServicioImpl extends AccionesBO implements Gestio
             //Ubicacion
             bean.setHashUbicacion(getUbicacionRemoto().consultarMunicipiosAseg());
             bean.getObjeto().setPePrograma(new PePrograma());
-            
+
             //Causas Activo
             bean.setListCausasActivo(getMaestroRemoto().consultarPorTipo(Maestro.PE_CAUSA_ESTADO_ACTIVO));
             bean.setHashCausasActivo(new HashMap<>());
             for (Maestro m : bean.getListCausasActivo()) {
                 bean.getHashCausasActivo().put(m.getId(), m);
             }
-            
+
             //Causas InActivo
             bean.setListCausasInactivo(getMaestroRemoto().consultarPorTipo(Maestro.PE_CAUSA_ESTADO_INACTIVO));
             bean.setHashCausasInActivo(new HashMap<>());
@@ -230,12 +243,27 @@ public class GestionAfiliadosPEServicioImpl extends AccionesBO implements Gestio
             for (PeUsuariosPrograma peUsuariosPrograma : listResponsablesPrograma) {
                 peUsuariosPrograma.setUsuariosId(getUsuarioRemoto().consultar(peUsuariosPrograma.getUsuariosId().getId()));
             }
-            
+
             bean.setListResponsablesProg(listResponsablesPrograma);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
-        
+
+    }
+
+    private void consultarCntPrestadoresPrograma(GestionAfiliadosPEBean bean) {
+        try {
+            List<PeIpsPrograma> listIpsProgramas = getPeIpsProgramaRemoto().consultarPorProgramaActivo(bean.getObjeto().getPePrograma().getId());
+            
+            for (PeIpsPrograma ipsPrograma : listIpsProgramas) {
+                ipsPrograma.setCntPrestadorSedesId(getPrestadoresRemoto().consultarSedePorId(ipsPrograma.getCntPrestadorSedesId().getId()));
+            }
+            
+            bean.setListPrestadorSede(listIpsProgramas);
+
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
     }
 
     private void consultarAfiliado(GestionAfiliadosPEBean bean) {
@@ -254,6 +282,8 @@ public class GestionAfiliadosPEServicioImpl extends AccionesBO implements Gestio
                 bean.getObjeto().setPePrograma(getPeProgramaRemoto().consultar(bean.getObjeto().getPePrograma().getId()));
                 bean.getObjeto().getPePrograma().setUsuariosId(getUsuarioRemoto().consultar(bean.getObjeto().getPePrograma().getUsuariosId().getId()));
                 bean.getObjeto().getAsegAfiliado().setAfiliacionUbicacion(getUbicacionRemoto().consultarPorId(bean.getObjeto().getAsegAfiliado().getAfiliacionUbicacion().getId()));
+                bean.getObjeto().setCntPrestadorSede(getPrestadoresRemoto().consultarSedePorId(bean.getObjeto().getCntPrestadorSede().getId()));
+                bean.getObjeto().setUsuario(getUsuarioRemoto().consultar(bean.getObjeto().getUsuario().getId()));
             }
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -266,6 +296,7 @@ public class GestionAfiliadosPEServicioImpl extends AccionesBO implements Gestio
             bean.getObjeto().setAsegAfiliado(new AsegAfiliado());
             bean.getObjeto().setPePrograma(new PePrograma());
             bean.getObjeto().setUsuario(new Usuario());
+            bean.getObjeto().setCntPrestadorSede(new CntPrestadorSede());
             bean.getObjeto().setActivo(Boolean.TRUE);
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -293,18 +324,18 @@ public class GestionAfiliadosPEServicioImpl extends AccionesBO implements Gestio
             bean.addError(e.getMessage());
         }
     }
-    
+
     private void validarAfiliadoPrograma(GestionAfiliadosPEBean bean) {
         try {
             if (bean.getObjeto().getAsegAfiliado() == null || bean.getObjeto().getAsegAfiliado().getPrimerNombre() == null || bean.getObjeto().getAsegAfiliado().getPrimerNombre().trim().isEmpty()) {
                 bean.addError("Debe seleccionar un afiliado");
                 return;
             }
-            
+
             List<PeAfiliadosPrograma> listAfiliadoProgramas = getPeAfiliadosProgramaRemoto().consultarAfiliados(bean.getObjeto().getAsegAfiliado().getId());
-            
+
             boolean validaPrograma = true;
-            
+
             for (PeAfiliadosPrograma afiliadoPrograma : listAfiliadoProgramas) {
                 if (afiliadoPrograma.getPePrograma().getId().intValue() == bean.getObjeto().getPePrograma().getId().intValue()) {
                     if (afiliadoPrograma.getFechaFinPrograma() != null && afiliadoPrograma.getFechaFinPrograma().before(bean.getFechaHoy())) {
@@ -321,7 +352,7 @@ public class GestionAfiliadosPEServicioImpl extends AccionesBO implements Gestio
                     }
                 }
             }
-            
+
             if (validaPrograma) {
                 bean.guardar();
             } else {
@@ -388,6 +419,7 @@ public class GestionAfiliadosPEServicioImpl extends AccionesBO implements Gestio
                     bean.getObjeto().setMaeMedioDx(new Maestro(bean.getObjeto().getMaeMedioDxId()));
                 }
                 consultarResponsablesPrograma(bean);
+                consultarCntPrestadoresPrograma(bean);
             }
         } catch (Exception e) {
             bean.addError(e.getMessage());

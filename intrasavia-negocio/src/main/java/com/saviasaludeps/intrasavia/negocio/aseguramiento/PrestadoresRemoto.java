@@ -97,4 +97,6 @@ public interface PrestadoresRemoto {
      * @throws java.lang.Exception
      */
     CntPrestadorSede consultarSedePorCodigoHabilitacion(String codigo) throws Exception;
+
+    public CntPrestadorSede consultarSedePorId(int id) throws Exception;
 }

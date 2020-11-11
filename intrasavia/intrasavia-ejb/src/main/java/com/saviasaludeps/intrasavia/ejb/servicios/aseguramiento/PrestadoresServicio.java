@@ -410,5 +410,20 @@ public class PrestadoresServicio extends GenericoServicio implements Prestadores
         }
         return result;
     }
+    
+    @Override
+    public CntPrestadorSede consultarSedePorId(int id) throws Exception {
+        CntPrestadorSede objRes = null;
+        try {
+            objRes = castPrestadorSedesEntidadNegocio((CntPrestadorSedes) getEntityManager().find(CntPrestadorSedes.class, id));
+        } catch (NoResultException e) {
+            objRes = null;
+        } catch (Exception e) {
+            Exception(CONSULTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return objRes;
+    }
 
 }

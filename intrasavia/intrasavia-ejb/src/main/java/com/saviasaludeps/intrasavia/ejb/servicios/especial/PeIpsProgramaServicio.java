@@ -158,6 +158,33 @@ public class PeIpsProgramaServicio extends GenericoServicio implements PeIpsProg
     }
     
     
+    @Override
+    public List<PeIpsPrograma> consultarPorProgramaActivo(int idPrograma) throws Exception {
+        List<PeIpsPrograma> listResult = new ArrayList<>();
+        try {
+            String strQuery = "SELECT p FROM PeIpsProgramas p "
+                    + "WHERE p.peProgramasId.id = :idPrograma "
+                    + "AND p.activo = :activo "
+                    + "ORDER BY p.id ";
+            
+            List<PeIpsProgramas> list = getEntityManager().createQuery(strQuery)
+                    .setParameter("idPrograma", idPrograma)
+                    .setParameter("activo", true)
+                    .getResultList();
+            for (PeIpsProgramas per : list) {
+                listResult.add(castEntidadNegocio(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+    
+    
     public static PeIpsPrograma castEntidadNegocio(PeIpsProgramas ent) {
         PeIpsPrograma obj = new PeIpsPrograma();
         

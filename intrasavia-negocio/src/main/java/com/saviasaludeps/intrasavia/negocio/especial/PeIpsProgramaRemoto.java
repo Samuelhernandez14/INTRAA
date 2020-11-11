@@ -53,5 +53,8 @@ public interface PeIpsProgramaRemoto {
      * @throws Exception 
      */
     PeIpsPrograma eliminar(int id) throws Exception;
+
+    
+    public List<PeIpsPrograma> consultarPorProgramaActivo(int idPrograma) throws Exception;
     
 }

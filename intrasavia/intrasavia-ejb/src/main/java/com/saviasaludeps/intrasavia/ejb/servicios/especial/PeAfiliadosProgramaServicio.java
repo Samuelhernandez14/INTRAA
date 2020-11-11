@@ -7,10 +7,12 @@ package com.saviasaludeps.intrasavia.ejb.servicios.especial;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
 import com.saviasaludeps.intrasavia.dominio.especial.PeAfiliadosPrograma;
 import com.saviasaludeps.intrasavia.dominio.especial.PePrograma;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados;
+import com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes;
 import com.saviasaludeps.intrasavia.ejb.entidades.PeAfiliadosProgramas;
 import com.saviasaludeps.intrasavia.ejb.entidades.PeProgramas;
 import com.saviasaludeps.intrasavia.ejb.entidades.Usuarios;
@@ -271,7 +273,8 @@ public class PeAfiliadosProgramaServicio extends GenericoServicio implements PeA
                     + "fechaHoraModifica = :fechaHoraModifica, "
                     + "peProgramasId.id = :peProgramasId, "
                     + "asegAfiliadosId.id = :asegAfiliadosId, "
-                    + "usuariosId.id = :usuariosId "
+                    + "usuariosId.id = :usuariosId, "
+                    + "cntPrestadorSedesId.id = :cntPrestadorSedesId "
                     + "WHERE id = :id";
 
             Query query = getEntityManager().createQuery(sql);
@@ -296,6 +299,7 @@ public class PeAfiliadosProgramaServicio extends GenericoServicio implements PeA
             query.setParameter("peProgramasId", obj.getPePrograma().getId());
             query.setParameter("asegAfiliadosId", obj.getAsegAfiliado().getId());
             query.setParameter("usuariosId", obj.getUsuario().getId());
+            query.setParameter("cntPrestadorSedesId", obj.getCntPrestadorSede().getId());
             query.executeUpdate();
         } catch (NoResultException e) {
 
@@ -355,6 +359,10 @@ public class PeAfiliadosProgramaServicio extends GenericoServicio implements PeA
         if (ent.getUsuariosId() != null) {
             obj.setUsuario(new Usuario(ent.getUsuariosId().getId()));
         }
+        
+        if (ent.getCntPrestadorSedesId() != null) {
+            obj.setCntPrestadorSede(new CntPrestadorSede(ent.getCntPrestadorSedesId().getId()));
+        }
 
         return obj;
     }
@@ -388,6 +396,10 @@ public class PeAfiliadosProgramaServicio extends GenericoServicio implements PeA
         ent.setMaeCausaInactivoId(obj.getMaeCausaInactivo());
         if (obj.getUsuario() != null) {
             ent.setUsuariosId(new Usuarios(obj.getUsuario().getId()));
+        }
+        
+        if (obj.getCntPrestadorSede() != null) {
+            ent.setCntPrestadorSedesId(new CntPrestadorSedes(obj.getCntPrestadorSede().getId()));
         }
 
         return ent;

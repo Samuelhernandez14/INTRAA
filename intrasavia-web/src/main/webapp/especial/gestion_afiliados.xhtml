@@ -298,10 +298,16 @@
                                         <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.pePrograma.descripcionPrograma}"/>                                        
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Activo"/>
+                                        <p:outputLabel value="Responsable Programa" />
                                     </p:column>
                                     <p:column>
-                                        <p:outputLabel value="#{gestionAfiliadosPEBean.getEstadoRecursiva(gestionAfiliadosPEBean.objeto.activo)}"/>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.usuario.nombre}" />
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Ips Programa" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.objeto.cntPrestadorSede.nombreSede}" />
                                     </p:column>
                                 </p:row>
                                 <p:row>
@@ -369,6 +375,14 @@
                                     </p:column>
                                     <p:column>
                                         <p:outputLabel value="#{gestionAfiliadosPEBean.getMedioDxRecursiva(gestionAfiliadosPEBean.objeto.maeMedioDxId)}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Activo"/>
+                                    </p:column>
+                                    <p:column colspan="5">
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.getEstadoRecursiva(gestionAfiliadosPEBean.objeto.activo)}"/>
                                     </p:column>
                                 </p:row>
                             </p:panelGrid>                        
@@ -502,16 +516,19 @@
                                         <p:outputLabel value="Responsable Programa" />
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu id="SomResponsable" value="#{gestionAfiliadosPEBean.objeto.usuario.id}" style="width: 171px;">
+                                        <p:selectOneMenu id="SomResponsable" value="#{gestionAfiliadosPEBean.objeto.usuario.id}" style="max-width: 171px;">
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                             <f:selectItems value="#{gestionAfiliadosPEBean.listResponsablesProg}" var="resp" itemLabel="#{resp.usuariosId.nombre}" itemValue="#{resp.usuariosId.id}" />
                                         </p:selectOneMenu>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Activo"/>
+                                        <p:outputLabel value="Ips Programa" />
                                     </p:column>
                                     <p:column>
-                                        <p:outputLabel value="#{gestionAfiliadosPEBean.getEstadoRecursiva(gestionAfiliadosPEBean.objeto.activo)}"/>
+                                        <p:selectOneMenu id="SomIps" value="#{gestionAfiliadosPEBean.objeto.cntPrestadorSede.id}" style="max-width: 171px;">
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItems value="#{gestionAfiliadosPEBean.listPrestadorSede}" var="sede" itemLabel="#{sede.cntPrestadorSedesId.nombreSede}" itemValue="#{sede.cntPrestadorSedesId.id}" />
+                                        </p:selectOneMenu>
                                     </p:column>
                                 </p:row>
                                 <p:row>
@@ -519,7 +536,8 @@
                                         <p:outputLabel value="Causa"/>
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu id="SomCausasActivo" value="#{gestionAfiliadosPEBean.objeto.maeCausaActivo}" required="true" styleClass="#{gestionAfiliadosPEBean.causaActivo}">
+                                        <p:selectOneMenu id="SomCausasActivo" value="#{gestionAfiliadosPEBean.objeto.maeCausaActivo}" required="true"
+                                                         style="max-width: 171px;" styleClass="#{gestionAfiliadosPEBean.causaActivo}">
                                             <f:selectItem itemLabel=" -- " itemValue="#{0}" noSelectionOption="true" />
                                             <f:selectItems value="#{gestionAfiliadosPEBean.listCausasActivo}" var="CausaA" itemLabel="#{CausaA.descripcion}" itemValue="#{CausaA.id}" />                                            
                                         </p:selectOneMenu>
@@ -608,6 +626,14 @@
                                     <p:column>
                                         <p:autoComplete id="auMedioDx" dropdown="false" value="#{gestionAfiliadosPEBean.objeto.maeMedioDx}" completeMethod="#{gestionAfiliadosPEBean.completarMedioDx}"
                                                         var="medioDx" itemLabel="#{gestionAfiliadosPEBean.getMedioDxRecursiva(medioDx.id)}" converter="medioDxConverterPrograma" itemValue="#{medioDx}" forceSelection="true" size="30" required="false" />
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Activo"/>
+                                    </p:column>
+                                    <p:column colspan="5">
+                                        <p:outputLabel value="#{gestionAfiliadosPEBean.getEstadoRecursiva(gestionAfiliadosPEBean.objeto.activo)}"/>
                                     </p:column>
                                 </p:row>
                             </p:panelGrid>                        
@@ -741,12 +767,13 @@
                                         </p:selectOneMenu>
                                     </p:column>
                                     <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Activo"/>
+                                        <p:outputLabel value="Ips Programa" />
                                     </p:column>
                                     <p:column>
-                                        <p:selectBooleanButton id="blActivo" value="#{gestionAfiliadosPEBean.objeto.activo}" onLabel="Si" offLabel="No"  onIcon="ui-icon-check" offIcon="ui-icon-close" style="width:60px" >
-                                            <p:ajax listener="#{gestionAfiliadosPEBean.cambiarCausas()}" update="frmEditar"/>
-                                        </p:selectBooleanButton>
+                                        <p:selectOneMenu id="SomIps" value="#{gestionAfiliadosPEBean.objeto.cntPrestadorSede.id}" style="max-width: 171px;">
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItems value="#{gestionAfiliadosPEBean.listPrestadorSede}" var="sede" itemLabel="#{sede.cntPrestadorSedesId.nombreSede}" itemValue="#{sede.cntPrestadorSedesId.id}" />
+                                        </p:selectOneMenu>
                                     </p:column>
                                 </p:row>
                                 <p:row>                                    
@@ -754,11 +781,11 @@
                                         <p:outputLabel value="Causa"/>
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu id="SomCausasActivoE" value="#{gestionAfiliadosPEBean.objeto.maeCausaActivo}" required="true" styleClass="#{gestionAfiliadosPEBean.causaActivo}">
+                                        <p:selectOneMenu id="SomCausasActivoE" value="#{gestionAfiliadosPEBean.objeto.maeCausaActivo}" required="true" style="max-width: 171px;" styleClass="#{gestionAfiliadosPEBean.causaActivo}">
                                             <f:selectItem itemLabel=" -- " itemValue="#{0}" noSelectionOption="true" />
                                             <f:selectItems value="#{gestionAfiliadosPEBean.listCausasActivo}" var="CausaA" itemLabel="#{CausaA.descripcion}" itemValue="#{CausaA.id}" />                                            
                                         </p:selectOneMenu>
-                                        <p:selectOneMenu id="SomCausasInActivoE" value="#{gestionAfiliadosPEBean.objeto.maeCausaInactivo}" styleClass="#{gestionAfiliadosPEBean.causaInActivo}">
+                                        <p:selectOneMenu id="SomCausasInActivoE" value="#{gestionAfiliadosPEBean.objeto.maeCausaInactivo}" style="max-width: 171px;" styleClass="#{gestionAfiliadosPEBean.causaInActivo}">
                                             <f:selectItem itemLabel=" -- " itemValue="#{0}" noSelectionOption="true" />
                                             <f:selectItems value="#{gestionAfiliadosPEBean.listCausasInactivo}" var="CausaI" itemLabel="#{CausaI.descripcion}" itemValue="#{CausaI.id}" />                                            
                                         </p:selectOneMenu>
@@ -847,6 +874,16 @@
                                     <p:column>
                                         <p:autoComplete id="auMedioDx" dropdown="false" value="#{gestionAfiliadosPEBean.objeto.maeMedioDx}" completeMethod="#{gestionAfiliadosPEBean.completarMedioDx}"
                                                         var="medioDx" itemLabel="#{gestionAfiliadosPEBean.getMedioDxRecursiva(medioDx.id)}" converter="medioDxConverterPrograma" itemValue="#{medioDx}" forceSelection="true" size="30" required="false" />
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Activo"/>
+                                    </p:column>
+                                    <p:column colspan="5">
+                                        <p:selectBooleanButton id="blActivo" value="#{gestionAfiliadosPEBean.objeto.activo}" onLabel="Si" offLabel="No"  onIcon="ui-icon-check" offIcon="ui-icon-close" style="width:60px" >
+                                            <p:ajax listener="#{gestionAfiliadosPEBean.cambiarCausas()}" update="frmEditar"/>
+                                        </p:selectBooleanButton>
                                     </p:column>
                                 </p:row>
                             </p:panelGrid>                        

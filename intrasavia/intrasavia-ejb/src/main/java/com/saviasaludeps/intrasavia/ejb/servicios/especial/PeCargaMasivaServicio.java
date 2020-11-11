@@ -152,8 +152,7 @@ public class PeCargaMasivaServicio extends GenericoServicio implements PeCargaMa
                     + "fechaHoraFin = :fechaHoraFin, "
                     + "usuarioCrea = :usuarioCrea, "
                     + "terminalCrea = :terminalCrea, "
-                    + "fechaHoraCrea = :fechaHoraCrea, "
-                    + "peIpsProgramasId.id = :peIpsProgramasId, "
+                    + "fechaHoraCrea = :fechaHoraCrea "
                     + "WHERE id = :id";
             
             Query query = getEntityManager().createQuery(sql);
@@ -164,12 +163,12 @@ public class PeCargaMasivaServicio extends GenericoServicio implements PeCargaMa
             query.setParameter("registros", obj.getRegistros());
             query.setParameter("exitosos", obj.getExitosos());            
             query.setParameter("fallidos", obj.getFallidos());
+            query.setParameter("detalle", obj.getDetalle());
             query.setParameter("fechaHoraInicio", obj.getFechaHoraInicio());
             query.setParameter("fechaHoraFin", obj.getFechaHoraFin());
             query.setParameter("usuarioCrea", obj.getUsuarioCrea());
             query.setParameter("terminalCrea", obj.getTerminalCrea());
             query.setParameter("fechaHoraCrea", obj.getFechaHoraCrea());
-            query.setParameter("peIpsProgramasId", obj.getPeIpsPrograma().getId());
             query.setParameter("id", obj.getId());
             query.executeUpdate();
         } catch (NoResultException e) {
@@ -226,23 +225,23 @@ public class PeCargaMasivaServicio extends GenericoServicio implements PeCargaMa
     public static PeCargas castNegocioEntidad(PeCarga obj) {
         PeCargas ent = new PeCargas();
         
-        ent.setArchivo(ent.getArchivo());
-        ent.setDetalle(ent.getDetalle());
-        ent.setEstado(ent.getEstado());
-        ent.setExitosos(ent.getExitosos());
-        ent.setFallidos(ent.getFallidos());
-        ent.setFechaHoraCrea(ent.getFechaHoraCrea());
-        ent.setFechaHoraFin(ent.getFechaHoraFin());
-        ent.setFechaHoraInicio(ent.getFechaHoraInicio());
-        ent.setId(ent.getId());
-        ent.setNombre(ent.getNombre());        
+        ent.setArchivo(obj.getArchivo());
+        ent.setDetalle(obj.getDetalle());
+        ent.setEstado(obj.getEstado());
+        ent.setExitosos(obj.getExitosos());
+        ent.setFallidos(obj.getFallidos());
+        ent.setFechaHoraCrea(obj.getFechaHoraCrea());
+        ent.setFechaHoraFin(obj.getFechaHoraFin());
+        ent.setFechaHoraInicio(obj.getFechaHoraInicio());
+        ent.setId(obj.getId());
+        ent.setNombre(obj.getNombre());        
         /*if(obj.getPeIpsPrograma() != null) {
             ent.setPeIpsProgramasId(new PeIpsProgramas(obj.getPeIpsPrograma().getId()));
         }*/
-        ent.setRegistros(ent.getRegistros());
-        ent.setRuta(ent.getRuta());
-        ent.setTerminalCrea(ent.getTerminalCrea());
-        ent.setUsuarioCrea(ent.getUsuarioCrea());
+        ent.setRegistros(obj.getRegistros());
+        ent.setRuta(obj.getRuta());
+        ent.setTerminalCrea(obj.getTerminalCrea());
+        ent.setUsuarioCrea(obj.getUsuarioCrea());
         
         return ent;
     }
