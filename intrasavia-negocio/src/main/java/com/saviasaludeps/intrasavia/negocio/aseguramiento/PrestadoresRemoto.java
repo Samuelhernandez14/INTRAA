@@ -98,5 +98,9 @@ public interface PrestadoresRemoto {
      */
     CntPrestadorSede consultarSedePorCodigoHabilitacion(String codigo) throws Exception;
 
-    public CntPrestadorSede consultarSedePorId(int id) throws Exception;
+    CntPrestadorSede consultarSedePorId(int id) throws Exception;
+
+    CntPrestadorSede consultarSedePorCodigoHabilitacionTodos(String codigo) throws Exception;
+
+    List<CntPrestadorSede> consultarListaSedesTodos() throws Exception;
 }

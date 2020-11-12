@@ -5,6 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.especial.servicio;
 
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
 import com.saviasaludeps.intrasavia.dominio.especial.PeIpsPrograma;
 import com.saviasaludeps.intrasavia.dominio.especial.PePrograma;
 import com.saviasaludeps.intrasavia.dominio.especial.PeUsuariosPrograma;
@@ -18,6 +19,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 /**
@@ -120,8 +122,12 @@ public class GestionProgramaServicioImpl extends AccionesBO implements GestionPr
         try {
             bean.setUsuarioRecursiva(getUsuarioRemoto().consultarHashTodosSimplificado(bean.getConexion().getEmpresa().getId()));
             bean.setListaUsuario(getUsuarioRemoto().consultarPorEmpresaSimplificado(bean.getConexion().getEmpresa().getId()));
-            bean.setSedeRecursiva(getPrestadoresRemoto().consultarHashSedesPorDiviPoli(bean.IDENTIFICADOR_DIVIPOLA_POR_DEFECTO));
-            bean.setListSede(getPrestadoresRemoto().consultarListaSedes(bean.IDENTIFICADOR_DIVIPOLA_POR_DEFECTO));
+            bean.setSedeRecursiva(new HashMap<>());
+            bean.setListSede(getPrestadoresRemoto().consultarListaSedesTodos());
+            
+            for (CntPrestadorSede cntPrestadorSede : bean.getListSede()) {
+                bean.getSedeRecursiva().put(cntPrestadorSede.getId(), cntPrestadorSede);
+            }
         } catch (Exception ex) {
             bean.addError(ex.getMessage());
         }
