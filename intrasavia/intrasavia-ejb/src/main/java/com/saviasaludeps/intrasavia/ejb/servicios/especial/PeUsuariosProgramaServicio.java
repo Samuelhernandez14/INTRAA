@@ -86,6 +86,29 @@ public class PeUsuariosProgramaServicio extends GenericoServicio implements PeUs
     }
     
     @Override
+    public List<PeUsuariosPrograma> consultarTodos() throws Exception {
+        List<PeUsuariosPrograma> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM PeUsuariosProgramas p "
+                    + "WHERE p.activo = :activo "
+                    + "ORDER BY p.usuariosId.nombre DESC";
+            List<PeUsuariosProgramas> list = getEntityManager().createQuery(strQuery)
+                    .setParameter("activo", true)
+                    .getResultList();
+            for (PeUsuariosProgramas per : list) {
+                listResult.add(castEntidadNegocio(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+    
+    @Override
     public int insertar(PeUsuariosPrograma obj) throws Exception {
         int id = 0;
         try {

@@ -231,6 +231,12 @@ public class GestionAfiliadosPEServicioImpl extends AccionesBO implements Gestio
             for (Maestro m : bean.getListCausasInactivo()) {
                 bean.getHashCausasInActivo().put(m.getId(), m);
             }
+            
+            //Usuarios por programa
+            bean.setListResponsablesProg(getPeUsuariosProgramaRemoto().consultarTodos());
+            for (PeUsuariosPrograma peUsuariosPrograma : bean.getListResponsablesProg()) {
+                peUsuariosPrograma.setUsuariosId(getUsuarioRemoto().consultar(peUsuariosPrograma.getUsuariosId().getId()));
+            }
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }

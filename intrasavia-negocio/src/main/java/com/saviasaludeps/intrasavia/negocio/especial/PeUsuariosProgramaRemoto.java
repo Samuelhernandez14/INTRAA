@@ -49,4 +49,6 @@ public interface PeUsuariosProgramaRemoto {
      * @throws Exception 
      */
     PeUsuariosPrograma eliminar(int id) throws Exception;
+
+    public List<PeUsuariosPrograma> consultarTodos() throws Exception;
 }
