@@ -178,12 +178,18 @@ public class CargaMasivaProgramaHilo extends Thread {
                         error.append("No se encontro ningún causa estado. ");
                     }
 
-                    objeto.setCntPrestadorSede(getPrestadoresRemoto().consultarSedePorCodigoHabilitacion(objeto.getCntPrestadorSede().getCodigoHabilitacionSede()));
+                    objeto.setCntPrestadorSede(getPrestadoresRemoto().consultarSedePorCodigoHabilitacionTodos(objeto.getCntPrestadorSede().getCodigoHabilitacionSede()));
 
                     if (objeto.getCntPrestadorSede() == null) {
                         error.append("No se encontro ningúna IPS. ");
                     }
-
+                    
+                    if (!objeto.getActivo()) {
+                        if (objeto.getFechaFinPrograma() == null) {
+                            error.append("No se encontro Fecha Egreso. ");
+                        }
+                    }
+                    
                     boolean actulizar = false;
                     if (objeto.getAsegAfiliado() != null) {
                         List<PeAfiliadosPrograma> listAfiliadoProgramas = getPeAfiliadosProgramaRemoto().consultarAfiliados(objeto.getAsegAfiliado().getId());

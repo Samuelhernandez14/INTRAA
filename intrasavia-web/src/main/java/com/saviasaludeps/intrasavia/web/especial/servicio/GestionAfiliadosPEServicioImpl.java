@@ -347,7 +347,7 @@ public class GestionAfiliadosPEServicioImpl extends AccionesBO implements Gestio
                     } else {
                         if (afiliadoPrograma.getActivo()) {
                             validaPrograma = false;
-                            bean.setMensajeConfirma("El afiliado tiene una matrícula para el programa.");
+                            bean.setMensajeConfirma("El afiliado ya tiene una matrícula para este programa.");
                         } else {
                             validaPrograma = false;
                             bean.setMensajeConfirma("El afiliado tiene una matrícula inactiva para este programa.");

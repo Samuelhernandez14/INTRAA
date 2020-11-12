@@ -412,6 +412,28 @@ public class PrestadoresServicio extends GenericoServicio implements Prestadores
     }
     
     @Override
+    public CntPrestadorSede consultarSedePorCodigoHabilitacionTodos(String codigo) throws java.lang.Exception {
+        CntPrestadorSede result = null;
+        int i = 0;
+        try {
+            String strQuery = "FROM CntPrestadorSedes p "
+                 + "WHERE p.codigoHabilitacionSede = '" + codigo + "' "
+                 + "ORDER BY p.id ";
+            List<CntPrestadorSedes> list = getEntityManager().createQuery(strQuery).getResultList();
+            for (CntPrestadorSedes per : list) {
+                result =castPrestadorSedesEntidadNegocio(per);
+            }
+        } catch (NoResultException e) {
+            result = null;
+        } catch (Exception e) {
+            Exception(CONSULTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return result;
+    }
+    
+    @Override
     public CntPrestadorSede consultarSedePorId(int id) throws Exception {
         CntPrestadorSede objRes = null;
         try {
@@ -425,5 +447,25 @@ public class PrestadoresServicio extends GenericoServicio implements Prestadores
         }
         return objRes;
     }
+    
+    @Override
+    public List<CntPrestadorSede> consultarListaSedesTodos() throws java.lang.Exception {
+        List<CntPrestadorSede> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM CntPrestadorSedes p "
+                 + "ORDER BY p.id ";
+            List<CntPrestadorSedes> list = getEntityManager().createQuery(strQuery).getResultList();
+            for (CntPrestadorSedes per : list) {
+                listResult.add(castPrestadorSedesEntidadNegocio(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
 
-}
+ }

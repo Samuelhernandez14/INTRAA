@@ -61,7 +61,7 @@ public class PeIpsProgramaServicio extends GenericoServicio implements PeIpsProg
             String strQuery = "SELECT p FROM PeIpsProgramas p "
                     + "WHERE p.peProgramasId.id = :idPrograma "
                     + "AND p.cntPrestadorSedesId.id = :idSede "
-                    + "AND p.activo = :activo"
+                    + "AND p.activo = :activo "
                     + "ORDER BY p.id ";
             
             List<PeIpsProgramas> list = getEntityManager().createQuery(strQuery)
