@@ -203,6 +203,7 @@ public class NotificacionFacturaHilo extends Thread {
                     sincronizacionPaqute.setCodigoRespuesta(0);
                     sincronizacionPaqute.setEstadoTransacion(CmSincronizacionPaquete.ESTADO_TRANSACCION_FALLIDA);
                     sincronizacionPaqute.setMensajeRespuesta(mensajeError);
+                    sincronizacionPaqute.setJsonRespuesta(mensajeError.getBytes());
                     sincronizacionPaqute.setFechaHoraRespuesta(new Date());
                     getCmSincronizacionPaqueteRemoto().actualizar(sincronizacionPaqute);
                 }
@@ -216,6 +217,7 @@ public class NotificacionFacturaHilo extends Thread {
      private static Response consumoPostGenerico(String httpUrl, RespuestaTokenIntersavia token, String jsonEntrada) {
         String result = "";
         Response response = null;
+        String prefijoError = "Error al consumir servicio SAP : ";
         try {
             //Objeto GSON
             GsonBuilder gsonBuilderRespuesta = new GsonBuilder();
@@ -241,7 +243,7 @@ public class NotificacionFacturaHilo extends Thread {
             } catch (IOException exception) {
                 if(conn.getErrorStream() == null){
                   getBuildErrores().append(" ->");
-                  getBuildErrores().append(exception.getMessage());
+                  getBuildErrores().append(exception.toString());
                   Logger.getLogger("Error SAP : "+NotificacionFacturaHilo.class.getName()).log(Level.SEVERE, null, exception);
                 }else{
                   read = new InputStreamReader(conn.getErrorStream(), "UTF-8");
@@ -250,14 +252,19 @@ public class NotificacionFacturaHilo extends Thread {
             if (conn.getResponseCode() != 200 && conn.getResponseCode() != 201) {
                 //Lectura por linea
                 InputStream ins = conn.getErrorStream();
-                InputStreamReader isr = new InputStreamReader(ins);
-                try (BufferedReader in = new BufferedReader(isr)) {
-                    String inputLine;
-                    while ((inputLine = in.readLine()) != null) {
-                        result += inputLine;
-                    }
+                if (ins != null) {
+                    InputStreamReader isr = new InputStreamReader(ins);
+                    try (BufferedReader in = new BufferedReader(isr)) {
+                        String inputLine;
+                        while ((inputLine = in.readLine()) != null) {
+                            result += inputLine;
+                        }
 
-                    response = Response.status(conn.getResponseCode()).entity(result).build();
+                        response = Response.status(conn.getResponseCode()).entity(result).build();
+                    }
+                }else{
+                   result += getBuildErrores().toString();
+                   response = Response.status(conn.getResponseCode()).entity(result).build();
                 }
             } else {
                 //Lectura por linea
@@ -273,16 +280,24 @@ public class NotificacionFacturaHilo extends Thread {
             }
         } catch (MalformedURLException ex) {
             getBuildErrores().append(" ->");
+            getBuildErrores().append(prefijoError);
             getBuildErrores().append(ex.getMessage());
-            Logger.getLogger("Error al consumir servicio SAP : "+NotificacionFacturaHilo.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(prefijoError + NotificacionFacturaHilo.class.getName()).log(Level.SEVERE, null, ex);
         } catch (IOException ex) {
             getBuildErrores().append(" ->");
+            getBuildErrores().append(prefijoError);
             getBuildErrores().append(ex.getMessage());
-            Logger.getLogger("Error al consumir servicio SAP : "+NotificacionFacturaHilo.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(prefijoError + NotificacionFacturaHilo.class.getName()).log(Level.SEVERE, null, ex);
         } catch (JsonSyntaxException | org.primefaces.json.JSONException ex) {
             getBuildErrores().append(" ->");
+            getBuildErrores().append(prefijoError);
             getBuildErrores().append(ex.getMessage());
-            Logger.getLogger("Error al consumir servicio SAP : "+NotificacionFacturaHilo.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(prefijoError + NotificacionFacturaHilo.class.getName()).log(Level.SEVERE, null, ex);
+        } catch (Exception ex) {
+            getBuildErrores().append(" ->");
+            getBuildErrores().append(prefijoError);
+            getBuildErrores().append(ex.toString());
+            Logger.getLogger(prefijoError + NotificacionFacturaHilo.class.getName()).log(Level.SEVERE, null, ex);
         }
         return response;
     }
