@@ -78,7 +78,7 @@ public class PeAfiliadosProgramaServicio extends GenericoServicio implements PeA
                             strQuery += "AND p.asegAfiliadosId.regimen = '" + e.getValue() + "' ";
                             break;
                         case "pePrograma.descripcionPrograma":
-                            strQuery += "AND p.peProgramasId.descripcionPrograma = '" + e.getValue() + "' ";
+                            strQuery += "AND p.peProgramasId.id = '" + e.getValue() + "' ";
                             break;
                         case "maeDxPrincipalId":
                             strQuery += "AND p.maeDxPrincipalId = '" + e.getValue() + "' ";
@@ -93,7 +93,7 @@ public class PeAfiliadosProgramaServicio extends GenericoServicio implements PeA
                             strQuery += "AND p.maeRegionCorporalId = '" + e.getValue() + "' ";
                             break;
                         case "usuario.nombre":
-                            strQuery += "AND p.usuariosId.nombre LIKE '" + e.getValue() + "%' ";
+                            strQuery += "AND p.usuariosId.id = '" + e.getValue() + "' ";
                             break;
                     }
                 }
@@ -152,7 +152,7 @@ public class PeAfiliadosProgramaServicio extends GenericoServicio implements PeA
                             strQuery += "AND p.asegAfiliadosId.regimen = '" + e.getValue() + "' ";
                             break;
                         case "pePrograma.descripcionPrograma":
-                            strQuery += "AND p.peProgramasId.descripcionPrograma = '" + e.getValue() + "' ";
+                            strQuery += "AND p.peProgramasId.id = '" + e.getValue() + "' ";
                             break;
                         case "maeDxPrincipalId":
                             strQuery += "AND p.maeDxPrincipalId = '" + e.getValue() + "' ";
@@ -167,7 +167,7 @@ public class PeAfiliadosProgramaServicio extends GenericoServicio implements PeA
                             strQuery += "AND p.maeRegionCorporalId = '" + e.getValue() + "' ";
                             break;
                         case "usuario.nombre":
-                            strQuery += "AND p.usuariosId.nombre LIKE '" + e.getValue() + "%' ";
+                            strQuery += "AND p.usuariosId.id = '" + e.getValue() + "' ";
                             break;
                     }
                 }

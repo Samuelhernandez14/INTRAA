@@ -11,7 +11,7 @@
             .visible {
                 visibility: visible;
             }
-            
+
             .noVisible {
                 visibility: hidden;
             }
@@ -37,7 +37,7 @@
                              scrollable="true"
                              scrollWidth="100%"
                              rowKey="#{obj.id}" reflow="true">
-                    
+
                     <p:column headerText="Acciones" style="text-align: center;">                            
                         <p:commandButton rendered="#{gestionAfiliadosPEBean.accionVer}" title="Ver" actionListener="#{gestionAfiliadosPEBean.ver(obj.id)}" icon="ui-icon-search"/>
                         <p:commandButton rendered="#{gestionAfiliadosPEBean.accionEditar}" title="Editar" actionListener="#{gestionAfiliadosPEBean.editar(obj.id)}" icon="ui-icon-pencil"/>
@@ -120,44 +120,42 @@
 
                     <p:column headerText="Estado Afiliación" sortBy="#{obj.asegAfiliado.maeEstadoAfiliacion}" filterBy="#{obj.asegAfiliado.maeEstadoAfiliacion}">
                         <f:facet name="filter">
-                            <p:inputText maxlength="64" style="width: 95%;" onkeypress="
-                                    if (event.keyCode === 13) {
-                                        onchange();
-                                        return false;
-                                    }" onchange="PF('tablaWidget').filter()" />
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{gestionAfiliadosPEBean.listaEstadosAfiliacion}" var="esta" itemValue="#{esta.id}" itemLabel="#{esta.nombre}"/>
+                            </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{gestionAfiliadosPEBean.getEstadoAfiliacion(obj.asegAfiliado.maeEstadoAfiliacion)}" title="#{gestionAfiliadosPEBean.getEstadoAfiliacion(obj.asegAfiliado.maeEstadoAfiliacion)}"/>
                     </p:column>
 
                     <p:column headerText="Régimen" sortBy="#{obj.asegAfiliado.regimen}" filterBy="#{obj.asegAfiliado.regimen}">
                         <f:facet name="filter">
-                            <p:inputText maxlength="64" style="width: 95%;" onkeypress="
-                                    if (event.keyCode === 13) {
-                                        onchange();
-                                        return false;
-                                    }" onchange="PF('tablaWidget').filter()" />
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItem itemLabel="Subsidiado" itemValue="1"  />
+                                <f:selectItem itemLabel="Contributivo" itemValue="2" />
+                            </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{gestionAfiliadosPEBean.getRegimen(obj.asegAfiliado.regimen)}" title="#{gestionAfiliadosPEBean.getRegimen(obj.asegAfiliado.regimen)}"/>
                     </p:column>
 
                     <p:column headerText="Activo Programa" sortBy="#{obj.activo}" filterBy="#{obj.activo}">
                         <f:facet name="filter">
-                            <p:inputText maxlength="64" style="width: 95%;" onkeypress="
-                                    if (event.keyCode === 13) {
-                                        onchange();
-                                        return false;
-                                    }" onchange="PF('tablaWidget').filter()" />
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItem itemLabel="No" itemValue="0"  />
+                                <f:selectItem itemLabel="Si" itemValue="1" />
+                            </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{gestionAfiliadosPEBean.getEstadoRecursiva(obj.activo)}" title="#{obj.activo}"/>
                     </p:column>
 
                     <p:column headerText="Programa Especial" sortBy="#{obj.pePrograma.descripcionPrograma}" filterBy="#{obj.pePrograma.descripcionPrograma}">
                         <f:facet name="filter">
-                            <p:inputText maxlength="64" style="width: 95%;" onkeypress="
-                                    if (event.keyCode === 13) {
-                                        onchange();
-                                        return false;
-                                    }" onchange="PF('tablaWidget').filter()" />
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{gestionAfiliadosPEBean.listaPePrograma}" var="prog" itemValue="#{prog.id}" itemLabel="#{prog.descripcionPrograma}"/>
+                            </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{obj.pePrograma.descripcionPrograma}" title="#{obj.pePrograma.descripcionPrograma}"/>
                     </p:column>
@@ -180,11 +178,10 @@
 
                     <p:column headerText="Responsable Programa" sortBy="#{obj.usuario.nombre}" filterBy="#{obj.usuario.nombre}">
                         <f:facet name="filter">
-                            <p:inputText maxlength="64" style="width: 95%;" onkeypress="
-                                    if (event.keyCode === 13) {
-                                        onchange();
-                                        return false;
-                                    }" onchange="PF('tablaWidget').filter()" />
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{gestionAfiliadosPEBean.listResponsablesProg}" var="respo" itemValue="#{respo.usuariosId.id}" itemLabel="#{respo.usuariosId.nombre}"/>
+                            </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{obj.usuario.nombre}" title="#{obj.usuario.nombre}"/>
                     </p:column>

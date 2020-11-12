@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.web.especial.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
+import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.Ubicacion;
@@ -82,6 +83,7 @@ public class GestionAfiliadosPEBean extends Url {
     private HashMap<Integer, Maestro> hashCausasActivo;
     private List<Maestro> listCausasInactivo;
     private HashMap<Integer, Maestro> hashCausasInActivo;
+    private List<PeUsuariosPrograma> listPrograma;
 
     private String estadoAfiliado;
     private String mensajeConfirma;
@@ -96,6 +98,7 @@ public class GestionAfiliadosPEBean extends Url {
         this.objeto = new PeAfiliadosPrograma();
         this.objeto.setAsegAfiliado(new AsegAfiliado());
         this.objeto.setCntPrestadorSede(new CntPrestadorSede());
+        this.objeto.setUsuario(new Usuario());
         this.objectoAdjunto = new PeAdjunto();
         this.objetoGestion = new PeGestion();
         peAdjuntos = new ArrayList<>();
@@ -440,6 +443,14 @@ public class GestionAfiliadosPEBean extends Url {
 
     public void setCausaInActivo(String causaInActivo) {
         this.causaInActivo = causaInActivo;
+    }
+
+    public List<PeUsuariosPrograma> getListPrograma() {
+        return listPrograma;
+    }
+
+    public void setListPrograma(List<PeUsuariosPrograma> listPrograma) {
+        this.listPrograma = listPrograma;
     }
     
     public void refrescar() {
