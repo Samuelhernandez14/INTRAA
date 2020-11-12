@@ -18,7 +18,6 @@ import com.saviasaludeps.intrasavia.ejb.entidades.CmGlosaRespuestas;
 import com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadores;
 import com.saviasaludeps.intrasavia.ejb.entidades.Empresas;
 import com.saviasaludeps.intrasavia.negocio.cuentamedica.conciliacion.CmFacturaGlosaRemoto;
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -442,18 +441,6 @@ public class CmFacturaGlosaServicio extends GenericoServicio implements CmFactur
         }
     }
     
-    private void asignarMonoUsuario(CmFacturas neg , CmFactura ent){
-       String nombre = null, documento = null; 
-       if ( getHashFacturasMonoUsuario().get(ent.getId()) != null ) {
-           for (CmDetalles cmDetalles : neg.getCmDetallesList()) {
-               nombre = cmDetalles.getNombreCompletoAfiliado();
-               documento = cmDetalles.getDocumento();
-               break;
-           }
-           ent.setDocumentoMonoUsuario(documento);
-           ent.setNombreMonoUsuario(nombre);
-       }  
-   }
     
    private void verificarMultiUsuario(CmFacturas neg, CmFactura ent) {
         ent.setMultiUsuario(true);
