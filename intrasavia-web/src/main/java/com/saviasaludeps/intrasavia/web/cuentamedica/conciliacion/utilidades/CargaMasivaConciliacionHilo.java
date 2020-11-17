@@ -280,20 +280,31 @@ public class CargaMasivaConciliacionHilo extends Thread {
             BigDecimal nuevoPendientaActual = valorPendienteActual.subtract(respuestaDetalle.getValorPagado())
                   .setScale(4, RoundingMode.HALF_UP);
             
-            BigDecimal ajuste = new BigDecimal("0.0");
+            BigDecimal ajusteEPS = new BigDecimal("0.0");
+            BigDecimal ajusteEPS_menor = new BigDecimal("0.0");
+            BigDecimal ajusteIPS = new BigDecimal("0.0");
+            BigDecimal ajusteIPS_menor = new BigDecimal("0.0");
             
             if (!getMapAjuste().isEmpty()) {
                if(getMapAjuste().get(TIPO_AJUSTE_EPS) != null){
-                  ajuste = getMapAjuste().get(TIPO_AJUSTE_EPS);
+                  ajusteEPS = getMapAjuste().get(TIPO_AJUSTE_EPS);
                }
                if (getMapAjuste().get(TIPO_AJUSTE_IPS) != null) {
-                  ajuste = getMapAjuste().get(TIPO_AJUSTE_IPS);
+                  ajusteIPS = getMapAjuste().get(TIPO_AJUSTE_IPS);
+               }
+               if (getMapAjuste().get(TIPO_AJUSTE_EPS_MENOR) != null) {
+                  ajusteEPS_menor = getMapAjuste().get(TIPO_AJUSTE_EPS_MENOR);
+               }
+               if (getMapAjuste().get(TIPO_AJUSTE_IPS_MENOR) != null) {
+                  ajusteIPS_menor = getMapAjuste().get(TIPO_AJUSTE_IPS_MENOR);
                }
             }
 
             if (nuevoPendientaActual.compareTo(new BigDecimal("0.0")) < 0) {
-                BigDecimal deuda = nuevoPendientaActual.abs();
-                if (ajuste.compareTo(new BigDecimal("0.0")) > 0 && ajuste.compareTo(deuda) >= 0) {
+                BigDecimal deuda = nuevoPendientaActual.abs().setScale(3, RoundingMode.HALF_UP);
+                BigDecimal ajusteTotal = ajusteEPS.add(ajusteIPS).add(ajusteEPS_menor).
+                                         add(ajusteIPS_menor).setScale(3, RoundingMode.HALF_UP);
+                if (ajusteTotal.compareTo(new BigDecimal("0.0")) > 0 && ajusteTotal.compareTo(deuda) >= 0) {
                     nuevoPendientaActual = new BigDecimal("0.0");
                 }
             }
@@ -376,7 +387,10 @@ public class CargaMasivaConciliacionHilo extends Thread {
         respuestaDetalle.setPorcentajePagadoEps(porcentajePagadoEPS);
         
          BigDecimal ajuste ;
-         BigDecimal valorAjuste = new BigDecimal("0.0");
+         BigDecimal valorAjusteEPS = new BigDecimal("0.0");
+         BigDecimal valorAjusteIPS = new BigDecimal("0.0");
+         BigDecimal valorAjusteEPSmenor = new BigDecimal("0.0");
+         BigDecimal valorAjusteIPSmenor = new BigDecimal("0.0");
         //se calcula porcentaje(ips,eps)  con base al valor pendiente de cada detalle
         if( porcentajePagadoEPS != null ){
             BigDecimal promedio = porcentajePagadoEPS.divide(new  BigDecimal(100), 4, RoundingMode.CEILING);
@@ -392,13 +406,13 @@ public class CargaMasivaConciliacionHilo extends Thread {
                 if (getMapAjuste().get(TIPO_AJUSTE_EPS) != null) {
                     ajuste = respuestaDetalle.getValorPagadoEps().subtract(getMapAjuste().get(TIPO_AJUSTE_EPS));
                     respuestaDetalle.setValorPagadoEps(ajuste);
-                    valorAjuste = getMapAjuste().get(TIPO_AJUSTE_EPS);
+                    valorAjusteEPS = getMapAjuste().get(TIPO_AJUSTE_EPS);
                 }
                 //es mayor el ips de detalles que el sugerido y el eps sugerido es mayor o igual a sugerido
                 if ( getMapAjuste().get(TIPO_AJUSTE_EPS_MENOR) != null) {
                     ajuste = respuestaDetalle.getValorPagadoEps().add(getMapAjuste().get(TIPO_AJUSTE_EPS_MENOR));
                     respuestaDetalle.setValorPagadoEps(ajuste);
-                    valorAjuste = getMapAjuste().get(TIPO_AJUSTE_EPS_MENOR);
+                    valorAjusteEPSmenor = getMapAjuste().get(TIPO_AJUSTE_EPS_MENOR);
                 }      
             }  
         }
@@ -411,13 +425,13 @@ public class CargaMasivaConciliacionHilo extends Thread {
                 if (getMapAjuste().get(TIPO_AJUSTE_IPS) != null ) {
                     ajuste = respuestaDetalle.getValorAceptadoIps().subtract(getMapAjuste().get(TIPO_AJUSTE_IPS));
                     respuestaDetalle.setValorAceptadoIps(ajuste);
-                    valorAjuste = getMapAjuste().get(TIPO_AJUSTE_IPS);
+                    valorAjusteIPS = getMapAjuste().get(TIPO_AJUSTE_IPS);
                 }
                 
                 if (getMapAjuste().get(TIPO_AJUSTE_IPS_MENOR) != null) {
                     ajuste = respuestaDetalle.getValorAceptadoIps().add(getMapAjuste().get(TIPO_AJUSTE_IPS_MENOR));    
                     respuestaDetalle.setValorAceptadoIps(ajuste);
-                    valorAjuste = getMapAjuste().get(TIPO_AJUSTE_IPS_MENOR);
+                    valorAjusteIPSmenor = getMapAjuste().get(TIPO_AJUSTE_IPS_MENOR);
                 }             
             }
         }
@@ -433,8 +447,11 @@ public class CargaMasivaConciliacionHilo extends Thread {
          
          
          if(valorPendiente.compareTo( new BigDecimal("0.0") ) < 0){
-             BigDecimal deuda = valorPendiente.abs();
-             if(valorAjuste.compareTo(new BigDecimal("0.0")) > 0 &&  valorAjuste.compareTo(deuda) >= 0 ){
+             BigDecimal deuda = valorPendiente.abs().setScale(3, RoundingMode.HALF_UP);
+             BigDecimal valorAjusteTotal = valorAjusteEPS.add(valorAjusteIPS).
+                            add(valorAjusteEPSmenor).add(valorAjusteIPSmenor).
+                            setScale(3, RoundingMode.HALF_UP);
+             if(valorAjusteTotal.compareTo(new BigDecimal("0.0")) > 0 &&  valorAjusteTotal.compareTo(deuda) >= 0 ){
                  valorPendiente = new BigDecimal("0.0");
              }
          }
