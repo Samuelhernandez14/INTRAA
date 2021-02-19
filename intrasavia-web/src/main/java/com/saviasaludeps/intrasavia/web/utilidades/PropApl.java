@@ -29,6 +29,7 @@ public class PropApl {
     public static final int RUTA_SERVICIO_CONSUMO_AFILIADO = 6;
     public static final int USUARIO_CONSUMO_SERVICIO_TOKEN = 7;
     public static final int PASSWORD_CONSUMO_SERVICIO_TOKEN = 8;
+    public static final int RUTA_ADJUNTOS_GESTIONES = 44;
     
     public static final int SMTP_BASE_AUTH_USER = 9;
     public static final int SMTP_BASE_AUTH_PWD = 10;
@@ -53,6 +54,7 @@ public class PropApl {
     public static final int RUTA_ASEGURAMIENTO_CARGA_MASIVA_NOVEDADES = 29;
     public static final int RUTA_ASEGURAMIENTO_REPORTES = 34;
     public static final int RUTA_ASEGURAMIENTO_VALIDACION_DERECHOS = 42;
+    public static final int RUTA_CUENTAS_MEDICAS_REPORTES = 43;
     
     public static final int WS_USUARIO_TOKEN_CONCILIACION_FACTURA = 30;
     public static final int WS_CONTRASENA_TOKEN_CONCILIACION_FACTURA = 31;
@@ -62,6 +64,8 @@ public class PropApl {
     public static final int RUTA_ADJUNTOS_GESTION = 35;
     
     public static final int RUTA_MANUALES_AYUDA = 36;
+    
+    public static final int RUTA_ADJUNTOS_GESTIONES_CARGA_MASIVA = 45;
 
     public PropApl() {
         try {

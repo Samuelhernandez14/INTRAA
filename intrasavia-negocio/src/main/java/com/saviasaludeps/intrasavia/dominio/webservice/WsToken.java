@@ -5,57 +5,40 @@
  */
 package com.saviasaludeps.intrasavia.dominio.webservice;
 
-import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.io.Serializable;
 import java.util.Date;
-import javax.persistence.Basic;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
-import javax.persistence.NamedQueries;
-import javax.persistence.NamedQuery;
-import javax.persistence.Table;
-import javax.persistence.Temporal;
-import javax.persistence.TemporalType;
-import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Size;
-import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author yjimenez
  */
-public class WsToken extends Auditoria{
+public class WsToken implements Serializable {
 
-    private static final long serialVersionUID = 1L;
     private Integer id;
     private String token;
+    private String tokenCorto;
     private Date fechaHoraInicio;
     private int tiempo;
     private Date fechaHoraFin;
     private String ipSolicita;
     private int transacciones;
-    private WsConexion wsConexiones;
+    private WsConexion wsConexion;
 
     public WsToken() {
     }
 
-    public WsToken(Integer id) {
-        this.id = id;
-    }
-
-    public WsToken(Integer id, String token, Date fechaHoraInicio, int tiempo, Date fechaHoraFin, String ipSolicita, int transacciones) {
+    public WsToken(Integer id, String token, Date fechaHoraInicio, int tiempo, Date fechaHoraFin, int transacciones, WsConexion wsConexion) {
         this.id = id;
         this.token = token;
         this.fechaHoraInicio = fechaHoraInicio;
         this.tiempo = tiempo;
         this.fechaHoraFin = fechaHoraFin;
-        this.ipSolicita = ipSolicita;
         this.transacciones = transacciones;
+        this.wsConexion = wsConexion;
+    }
+
+    public WsToken(Integer id) {
+        this.id = id;
     }
 
     public Integer getId() {
@@ -114,17 +97,25 @@ public class WsToken extends Auditoria{
         this.transacciones = transacciones;
     }
 
-    public WsConexion getWsConexiones() {
-        return wsConexiones;
+    public WsConexion getWsConexion() {
+        return wsConexion;
     }
 
-    public void setWsConexiones(WsConexion wsConexiones) {
-        this.wsConexiones = wsConexiones;
+    public void setWsConexion(WsConexion wsConexion) {
+        this.wsConexion = wsConexion;
+    }
+
+    public String getTokenCorto() {
+        return tokenCorto;
+    }
+
+    public void setTokenCorto(String tokenCorto) {
+        this.tokenCorto = tokenCorto;
     }
 
     @Override
     public String toString() {
-        return "WsTokens{" + "id=" + id + ", token=" + token + ", fechaHoraInicio=" + fechaHoraInicio + ", tiempo=" + tiempo + ", fechaHoraFin=" + fechaHoraFin + ", ipSolicita=" + ipSolicita + ", transacciones=" + transacciones + ", wsConexiones=" + wsConexiones + '}';
+        return "WsToken{" + "id=" + id + ", token=" + token + ", fechaHoraInicio=" + fechaHoraInicio + ", tiempo=" + tiempo + ", fechaHoraFin=" + fechaHoraFin + ", ipSolicita=" + ipSolicita + ", transacciones=" + transacciones + ", wsConexion=" + wsConexion + '}';
     }
-  
+
 }

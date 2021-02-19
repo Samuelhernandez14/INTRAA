@@ -223,7 +223,6 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
             //validar al menos una glosa en la consulta 
             //strQuery += " AND cmf.cmDetallesList IS NOT EMPTY ";
           
-            obtenerIdFacturasMonoUsuario(paramConsulta);
               
             strQuery += " ORDER BY ";
             if (paramConsulta.getOrden() != null) {
@@ -249,6 +248,8 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     .getResultList();
            
+            obtenerIdFacturasMonoUsuario(paramConsulta, list);
+           
             for (CmFacturas neg : list) {
                 CmFactura ent = castEntidadNegocio(neg);
                 if ( neg.getCmGlosaRespuestasList() != null && 
@@ -257,7 +258,7 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
                                      get(neg.getCmGlosaRespuestasList().size() - 1); 
                      ent.setTipoRespuesta(ultimaRespuesta.getTipoRespuesta());
                 }
-                asignarMonoUsuario( neg, ent );
+                verificarMultiUsuario(neg, ent);
                 listResult.add(ent);
             }
         } catch (NoResultException e) {
@@ -409,41 +410,54 @@ public class CmFacturaConciliacionServicio extends GenericoServicio implements C
         neg.setFechaHoraModifica(ent.getFechaHoraModifica());
         return neg;
     }
-   
-    private void obtenerIdFacturasMonoUsuario(ParamConsulta paramConsulta) throws Exception {
-        try {
-             getHashFacturasMonoUsuario().clear();
-            if (paramConsulta.getParametroConsulta4() != null && 
-                paramConsulta.getParametroConsulta4().equals(true)) {
-                
-                String strQuery = " SELECT cmd.cmFacturasId.id , "
-                        + " count( distinct cmd.documento ) FROM CmDetalles "
-                        + " cmd group by cmd.cmFacturasId.id "
-                        + " HAVING COUNT( distinct cmd.documento ) = 1 ";
-                Query query = getEntityManager().createQuery(strQuery);
-                List<Object> list = query.getResultList();
-                for (Object list1 : list) {
-                    Integer idFactura = (Integer) ((Object[]) list1)[0];
-                    getHashFacturasMonoUsuario().put(idFactura, idFactura);
-                }
+      
+    private void verificarMultiUsuario(CmFacturas neg, CmFactura ent) {
+        ent.setMultiUsuario(true);
+        String nombre = null, documento = null;
+        if (getHashFacturasMonoUsuario().get(ent.getId()) != null) {
+            ent.setMultiUsuario(false);
+             for (CmDetalles cmDetalles : neg.getCmDetallesList()) {
+                nombre = cmDetalles.getNombreCompletoAfiliado();
+                documento = cmDetalles.getDocumento();
+                break;
             }
+            ent.setDocumentoMonoUsuario(documento);
+            ent.setNombreMonoUsuario(nombre);
+        }
+    }
+    
+     private void obtenerIdFacturasMonoUsuario(ParamConsulta paramConsulta, List<CmFacturas> facturas) throws Exception {
+         try {
+            getHashFacturasMonoUsuario().clear();
+            
+            if (! facturas.isEmpty()) {
+                StringBuilder sb = new StringBuilder();
+                for (CmFacturas neg : facturas) {
+                    sb.append(neg.getId()).append(",");
+                }
+                String idFacturas = "";
+                if (sb.length() > 0) {
+                    idFacturas = sb.deleteCharAt(sb.length() - 1).toString();
+                }
+
+                if (paramConsulta.getParametroConsulta4() != null) {
+                    String strQuery = "SELECT cmd.cmFacturasId.id, "
+                            + "COUNT(distinct cmd.documento) "
+                            + "FROM CmDetalles cmd WHERE cmd.cmFacturasId.id IN (" + idFacturas + ")"
+                            + "GROUP BY cmd.cmFacturasId.id "
+                            + "HAVING COUNT( distinct cmd.documento ) = 1 ";
+                    Query query = getEntityManager().createQuery(strQuery);
+                    List<Object> list = query.getResultList();
+                    for (Object list1 : list) {
+                        Integer idFactura = (Integer) ((Object[]) list1)[0];
+                        getHashFacturasMonoUsuario().put(idFactura, idFactura);
+                    }
+                }
+            }          
         } catch (Exception e) {
             Exception(CONSULTAR_TODOS, e);
         }
     }
-      
-    private void asignarMonoUsuario(CmFacturas neg , CmFactura ent){
-       String nombre = null, documento = null; 
-       if ( getHashFacturasMonoUsuario().get(ent.getId()) != null ) {
-           for (CmDetalles cmDetalles : neg.getCmDetallesList()) {
-               nombre = cmDetalles.getNombreCompletoAfiliado();
-               documento = cmDetalles.getDocumento();
-               break;
-           }
-           ent.setDocumentoMonoUsuario(documento);
-           ent.setNombreMonoUsuario(nombre);
-       }  
-   }
 
 
 }

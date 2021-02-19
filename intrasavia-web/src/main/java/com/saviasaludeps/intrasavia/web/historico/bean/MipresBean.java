@@ -19,6 +19,7 @@ import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
 import com.saviasaludeps.intrasavia.web.historico.servicio.MipresServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import com.saviasaludeps.intrasavia.web.utilidades.Util;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -110,6 +111,7 @@ public class MipresBean extends Url {
         getMipresServicio().cargaInial(this);
         super.setAccion(Url.ACCION_LISTAR);
         procesoFinal();
+        Util.mostrarAdvertencias("frmMipress");
     }
 
     public CtMipresPrescripcionObj getObjeto() {

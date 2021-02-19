@@ -37,11 +37,6 @@ public class GnConfiguracionServicioImpl extends AccionesBO implements GnConfigu
             }
         }
     }
-
-    @Override
-    public void cargaInial(GnConfiguracionBean bean) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
-    }
     
     private void listar(GnConfiguracionBean bean) {
         try {

@@ -12,6 +12,7 @@ import com.saviasaludeps.intrasavia.dominio.webservice.WsExternoServicio;
 import com.saviasaludeps.intrasavia.dominio.webservice.WsExternoToken;
 import com.saviasaludeps.intrasavia.dominio.webservice.WsExternoUsuario;
 import com.saviasaludeps.intrasavia.dominio.webservice.WsServicio;
+import com.saviasaludeps.intrasavia.dominio.webservice.WsToken;
 import com.saviasaludeps.intrasavia.dominio.webservice.WsTransaccion;
 import com.saviasaludeps.intrasavia.ejb.entidades.BasesDatos;
 import com.saviasaludeps.intrasavia.ejb.entidades.WsConexiones;
@@ -27,7 +28,9 @@ import javax.persistence.NoResultException;
 import javax.persistence.Query;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.webservice.WebserviceRemoto;
+import java.util.Calendar;
 import java.util.Date;
+import java.util.concurrent.TimeUnit;
 
 /**
  *
@@ -196,19 +199,18 @@ public class WebserviceServicio extends GenericoServicio implements WebserviceRe
         }
         return conexion;
     }
-        
 
     @Override
     public WsExternoServicio consultarServicioExterno(int id) throws Exception {
         WsExternoServicio objRes = null;
-        
+
         return objRes;
     }
 
     @Override
     public void insertarToken(Integer idConexion, Integer idServcicio, String token, int tiempo) throws Exception {
         try {
-            
+
         } catch (NoResultException e) {
         } catch (Exception e) {
         } finally {
@@ -347,8 +349,7 @@ public class WebserviceServicio extends GenericoServicio implements WebserviceRe
         }
         return servicio;
     }
-    
-    
+
     @Override
     public WsConexion consultaConexion(String token, Integer idServicioInterno) throws Exception {
         WsConexion conexion = null;
@@ -515,7 +516,7 @@ public class WebserviceServicio extends GenericoServicio implements WebserviceRe
         }
         return conexion;
     }
-    
+
     @Override
     public int insertarTransaccion(WsTransaccion obj) throws Exception {
         int id = 0;
@@ -568,6 +569,94 @@ public class WebserviceServicio extends GenericoServicio implements WebserviceRe
         } finally {
             cerrarEntityManager();
         }
+    }
+
+    @Override
+    public WsToken generarToken(String usuario, String contrasena, String llave, String ip, int tiempo) throws Exception {
+        WsToken token = null;
+        try {
+            //Consultar conexión
+            String sql1 = "FROM WsConexiones "
+                    + "WHERE usuario = :usuario "
+                    + "AND contrasena = :contrasena";
+            String pass = Encrypt.sha512(contrasena);
+            Query query1 = getEntityManager().createQuery(sql1)
+                    .setParameter("usuario", usuario)
+                    .setParameter("contrasena", Encrypt.sha512(contrasena));
+            WsConexiones conexiones = (WsConexiones) query1.getSingleResult();
+//            WsConexiones conexiones = (WsConexiones) getEntityManager().find(WsConexiones.class, idConexion);
+            if (conexiones != null && conexiones.getActivo()) {
+                //Cosultar último token
+                String sql2 = "FROM WsTokens "
+                        + "WHERE wsConexionesId.id = :idConexion "
+                        + "ORDER BY id DESC ";
+                Query query2 = getEntityManager().createQuery(sql2)
+                        .setParameter("idConexion", conexiones.getId())
+                        .setMaxResults(1);
+                List<Object> list = query2.getResultList();
+                WsTokens tt = null;
+                if (list != null && list.size() > 0) {
+                    tt = (WsTokens) list.get(0);
+                    if (tt.getFechaHoraFin().before(new Date())) {
+                        tt = null;
+                    }
+                }
+                if (tt == null) {
+                    WsTokens wsTokens = new WsTokens();
+                    wsTokens.setWsConexionesId(new WsConexiones(conexiones.getId()));
+                    Calendar cal = Calendar.getInstance();
+                    String clave
+                            = usuario
+                            + String.valueOf(cal.get(Calendar.YEAR))
+                            + String.valueOf(cal.get(Calendar.MONTH))
+                            + String.valueOf(cal.get(Calendar.DAY_OF_MONTH))
+                            + String.valueOf(cal.get(Calendar.HOUR_OF_DAY))
+                            + String.valueOf(cal.get(Calendar.MINUTE))
+                            + String.valueOf(cal.get(Calendar.SECOND))
+                            + String.valueOf(cal.get(Calendar.MILLISECOND));
+                    String encriptada = Encrypt.sha512(clave);
+                    wsTokens.setToken(encriptada);
+                    Calendar calInicio = Calendar.getInstance();
+                    wsTokens.setFechaHoraInicio(calInicio.getTime());
+                    wsTokens.setTiempo(tiempo);
+                    Calendar calFin = (Calendar) calInicio.clone();
+                    calFin.add(Calendar.SECOND, tiempo);
+                    wsTokens.setFechaHoraFin(calFin.getTime());
+                    wsTokens.setIpSolicita(ip);
+                    wsTokens.setTransacciones(0);
+                    wsTokens.setId(getEntityManager().merge(wsTokens).getId());
+                    token = new WsToken(
+                            wsTokens.getId(),
+                            wsTokens.getToken(),
+                            wsTokens.getFechaHoraInicio(),
+                            wsTokens.getTiempo(),
+                            wsTokens.getFechaHoraFin(),
+                            wsTokens.getTransacciones(),
+                            new WsConexion(conexiones.getId())
+                    );
+                } else {
+                    long milliseconds = tt.getFechaHoraFin().getTime() - new Date().getTime();
+                    int seconds = (int) TimeUnit.MILLISECONDS.toSeconds(milliseconds);
+                    token = new WsToken(
+                            tt.getId(),
+                            tt.getToken(),
+                            tt.getFechaHoraInicio(),
+                            seconds,
+                            tt.getFechaHoraFin(),
+                            tt.getTransacciones(),
+                            new WsConexion(conexiones.getId())
+                    );
+                }
+
+            }
+        } catch (NoResultException e) {
+            token = null;
+        } catch (Exception e) {
+            token = null;
+        } finally {
+            cerrarEntityManager();
+        }
+        return token;
     }
 
 }

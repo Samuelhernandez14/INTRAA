@@ -204,16 +204,8 @@
                         </h:outputText>
                     </p:column>
                          
-                    <p:column  headerText="MultiUsuario" filterBy="#{obj.multiUsuario}">
-                        <f:facet name="filter">
-                            <p:selectOneMenu  value="#{cmFacturaConciliacionBean.habilitarBusquedaMuliUsuario}" >
-                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItem itemLabel="Si" itemValue="false" />
-                                <f:selectItem itemLabel="No" itemValue="true" />
-                                <p:ajax event="change" listener="#{cmFacturaConciliacionBean.habilitarBusquedaUsuarioMultiple}" />
-                            </p:selectOneMenu>
-                        </f:facet>
-                        <h:outputText value=""/>
+                    <p:column  headerText="MultiUsuario">
+                       <h:outputText  value="#{obj.multiUsuarioStr}" title="Doc : #{obj.documentoMonoUsuario} - #{obj.nombreMonoUsuario}"/>
                     </p:column>
                     
                     <p:column  headerText="Documento"  rendered="#{cmFacturaConciliacionBean.habilitarBusquedaMuliUsuario}">  

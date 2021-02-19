@@ -199,6 +199,15 @@
      <bean id="gnConfiguracionServicio" class="com.saviasaludeps.intrasavia.web.administracion.servicio.GnConfiguracionServicioImpl">
     </bean>
     
+    <bean id="gestionProgramaServicio" class="com.saviasaludeps.intrasavia.web.especial.servicio.GestionProgramaServicioImpl">
+    </bean>
+    
+    <bean id="afiliadosPEServicio" class="com.saviasaludeps.intrasavia.web.especial.servicio.GestionAfiliadosPEServicioImpl">
+    </bean>
+    
+    <bean id="gestionarCargaMasivaServicio" class="com.saviasaludeps.intrasavia.web.especial.servicio.GestionCargaMasivaImpl">
+    </bean>
+    
     <!--bean id="propertyConfigurer"
           class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer"
           p:location="/WEB-INF/jdbc.properties" />

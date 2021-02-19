@@ -65,6 +65,13 @@ public class Maestro extends Auditoria {
     public static final String ASEG_TIPO_DOCUMENTO = "33";
     public static final String ASEG_EPS = "34";
 
+    //Programas Especiales
+    public static final String PE_DIAGNOSTICO = "39";
+    public static final String PE_REGION_CORPORAL = "37";
+    public static final String PE_MEDIO_DIAGNOSTICO = "38";
+    public static final String PE_CAUSA_ESTADO_ACTIVO = "40";
+    public static final String PE_CAUSA_ESTADO_INACTIVO = "41";
+
     private Integer id;
     private String tipo = "";
     private String valor = "";
@@ -207,6 +214,21 @@ public class Maestro extends Auditoria {
             case ASEG_EPS:
                 str = "ASEG EPS's";
                 break;
+            case PE_REGION_CORPORAL:
+                str = "PE Region Corporal";
+                break;
+            case PE_MEDIO_DIAGNOSTICO:
+                str = "PE Medio Diagnostico";
+                break;
+            case PE_DIAGNOSTICO:
+                str = "PE Diagnosticos";
+                break;
+            case PE_CAUSA_ESTADO_ACTIVO:
+                str = "PE Causa Activo";
+                break;
+            case PE_CAUSA_ESTADO_INACTIVO:
+                str = "PE Causa Inactivo";
+                break; 
             default:
                 str = "NINGUNO";
                 break;
@@ -218,7 +240,7 @@ public class Maestro extends Auditoria {
         LinkedHashMap<String, String> tipos = new LinkedHashMap<>();
         tipos.put(Maestro.getTipoStr(Maestro.GN_TIPO_DOCUMENTO), Maestro.GN_TIPO_DOCUMENTO);
         tipos.put(Maestro.getTipoStr(Maestro.GN_SEXO), Maestro.GN_SEXO);
-        
+
         tipos.put(Maestro.getTipoStr(Maestro.REG_CARGO), Maestro.REG_CARGO);
         tipos.put(Maestro.getTipoStr(Maestro.REG_TIPO_PERSONA), Maestro.REG_TIPO_PERSONA);
         tipos.put(Maestro.getTipoStr(Maestro.REG_TIPO_SISTEMA), Maestro.REG_TIPO_SISTEMA);
@@ -256,7 +278,7 @@ public class Maestro extends Auditoria {
         tipos.put(Maestro.getTipoStr(Maestro.ASEG_CAUSA_NOVEDAD_PENDIENTE_SOPORTE), Maestro.ASEG_CAUSA_NOVEDAD_PENDIENTE_SOPORTE);
         tipos.put(Maestro.getTipoStr(Maestro.ASEG_TIPO_DOCUMENTO), Maestro.ASEG_TIPO_DOCUMENTO);
         tipos.put(Maestro.getTipoStr(Maestro.ASEG_EPS), Maestro.ASEG_EPS);
-        
+
         return tipos;
     }
 

@@ -41,6 +41,8 @@ import java.util.List;
 import org.apache.commons.io.IOUtils;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AsegUbicacionRemoto;
 import java.util.Objects;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  *
@@ -877,6 +879,41 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
         bean.getObjeto().setTipoDiscapacidad(afiliado.getTipoDiscapacidad());
         bean.getObjeto().setVictima(afiliado.getVictima());
         bean.getObjeto().setObservacionNovedad(afiliado.getObservacionNovedad());
+    }
+
+    @Override
+    public void consultarAfiliadosHomonimos(AfiliadosBean bean) {
+        List<AsegAfiliado> listaAfiliadosHomonimos;
+        List<String> listaHomonimos = new ArrayList<>();
+        int i= 0;
+        int id = 0;
+        try {
+            if (bean.getObjeto().getId() != null) {
+                id = bean.getObjeto().getId();
+            }
+            listaAfiliadosHomonimos = getAfiliadoRemoto().consultarPorFoneticos(bean.getObjeto().getPrimerApellido(), bean.getObjeto().getSegundoApellido(), bean.getObjeto().getPrimerNombre(), bean.getObjeto().getSegundoNombre());
+            if (listaAfiliadosHomonimos != null && listaAfiliadosHomonimos.size() > 0) {
+                // generamos el mensaje para dar resultados
+                for (AsegAfiliado reg: listaAfiliadosHomonimos) {
+                    if (i < 5 && reg.getId().compareTo(id) != 0) {
+                        //mensaje = mensaje + bean.getHashTiposDocumento().get(reg.getMaeTipoDocumento()).getValor() + reg.getNumeroDocumento() + " - " +  reg.getPrimerNombre() +" " + reg.getSegundoNombre() + " " + reg.getPrimerApellido() + " " + reg.getSegundoApellido() + "\n";
+                        listaHomonimos.add(bean.getHashTiposDocumento().get(reg.getMaeTipoDocumento()).getValor()+ " " + reg.getNumeroDocumento() + " - " +  reg.getPrimerNombre() +" " + validarMensajeNulo(reg.getSegundoNombre()) + " " + reg.getPrimerApellido() + " " + validarMensajeNulo(reg.getSegundoApellido()));
+                        i++;
+                    }
+                }
+            }
+            bean.setRegistrosHomonimos(listaHomonimos);
+        } catch (Exception ex) {
+            Logger.getLogger(AfiliadosServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+            bean.setRegistrosHomonimos(listaHomonimos);
+        }
+    }
+    
+    public String validarMensajeNulo(String mensaje) {
+        if (mensaje == null) {
+            mensaje = "";
+        }
+        return mensaje;
     }
 
 }

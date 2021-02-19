@@ -19,6 +19,7 @@ import javax.ejb.Local;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
+import javax.persistence.Query;
 
 /**
  *
@@ -161,8 +162,41 @@ public class CmSincronizacionEncabezadoServicio extends GenericoServicio impleme
 
     @Override
     public void actualizar(CmSincronizacionEncabezado obj) throws Exception {
-        try {
-            obj.setId((int) getEntityManager().merge(castNegocioEntidad(obj)).getId());
+        try {  
+            CmSincronizacionEncabezados encabezados = castNegocioEntidad(obj);       
+            
+            String hql = "UPDATE CmSincronizacionEncabezados SET"
+                    + " estado = :estado,"
+                    + " proveedorNit = :proveedorNit,"
+                    + " numeroDocumento = :numeroDocumento,"
+                    + " numeroRadicado  = :numeroRadicado,"                  
+                    + " regimen = :regimen,"
+                    + " valorDocumento = :valorDocumento,"
+                    + " fechaHoraDocumento = :fechaHoraDocumento,"
+                    + " fechaHoraProceso = :fechaHoraProceso,"    
+                    + " usuarioCrea = :usuarioCrea, "
+                    + " terminalCrea = :terminalCrea, "
+                    + " fechaHoraCrea = :fechaHoraCrea, "
+                    + " cmRadicadosId.id = :cmRadicadosId "
+                    + " WHERE id = :id";
+             
+            Query query = getEntityManager().createQuery(hql);
+            query.setParameter("estado",encabezados.getEstado());
+            query.setParameter("proveedorNit", encabezados.getProveedorNit());
+            query.setParameter("numeroDocumento", encabezados.getNumeroDocumento());
+            query.setParameter("numeroRadicado", encabezados.getNumeroRadicado());     
+            query.setParameter("regimen",encabezados.getRegimen());
+            query.setParameter("valorDocumento", encabezados.getValorDocumento());
+            query.setParameter("fechaHoraDocumento", encabezados.getFechaHoraDocumento());
+            query.setParameter("fechaHoraProceso", encabezados.getFechaHoraProceso());
+            query.setParameter("usuarioCrea", encabezados.getUsuarioCrea());
+            query.setParameter("terminalCrea", encabezados.getTerminalCrea());
+            query.setParameter("fechaHoraCrea", encabezados.getFechaHoraCrea());
+            query.setParameter("cmRadicadosId", encabezados.getCmRadicadosId().getId()); 
+            query.setParameter("id", encabezados.getId());
+            query.executeUpdate();
+           
+           // obj.setId((int) getEntityManager().merge(castNegocioEntidad(obj)).getId());
         } catch (NoResultException e) {
 
         } catch (Exception e) {

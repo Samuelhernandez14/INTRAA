@@ -28,6 +28,7 @@ import org.primefaces.model.SortOrder;
 import com.saviasaludeps.intrasavia.web.historico.servicio.ContratoIpsServicioIface;
 import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_ADICIONAL_1;
 import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_ADICIONAL_3;
+import com.saviasaludeps.intrasavia.web.utilidades.Util;
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileInputStream;
@@ -121,6 +122,7 @@ public class ContratoIpsBean extends Url {
     @PostConstruct
     public void postConstruct() {
         getcontratoIpsServicio().cargaInial(this);
+        Util.mostrarAdvertencias("frmContrato");
     }
 
     public CoContratoIps getObjeto() {

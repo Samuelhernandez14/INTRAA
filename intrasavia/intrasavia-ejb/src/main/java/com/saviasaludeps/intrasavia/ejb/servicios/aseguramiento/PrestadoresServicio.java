@@ -264,7 +264,7 @@ public class PrestadoresServicio extends GenericoServicio implements Prestadores
             String strQuery = "FROM CntPrestadorSedes p "
                  + "WHERE p.municipioDivipola = '" + divipola + "' "
                  + "AND p.estadoSede = '1' "
-                 + "AND p.nivelAtencion = 1"
+                 + "AND p.nivelAtencion = 1 "
                  + "ORDER BY p.id ";
             List<CntPrestadorSedes> list = getEntityManager().createQuery(strQuery).getResultList();
             for (CntPrestadorSedes per : list) {
@@ -293,6 +293,31 @@ public class PrestadoresServicio extends GenericoServicio implements Prestadores
             for (CntPrestadorSedes per : list) {
                 CntPrestadorSede obj = castPrestadorSedesEntidadNegocio(per);
                 hashResult.put(obj.getId().toString(), obj);
+            }
+        } catch (NoResultException e) {
+            hashResult = new HashMap();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return hashResult;
+    }
+    
+    @Override
+    public HashMap<Integer, CntPrestadorSede> consultarHashSedesPorDiviPoli(String divipola) throws Exception {
+        HashMap<Integer, CntPrestadorSede> hashResult = new HashMap();
+        String strQuery = "FROM CntPrestadorSedes p "
+                                 + "WHERE p.municipioDivipola = '" + divipola + "' "
+                                 + "AND p.estadoSede = '1' "
+                                 + "AND p.nivelAtencion = 1 "
+                                 + "ORDER BY p.id ";
+        try {
+            Query query = getEntityManager().createQuery(strQuery);
+            List<CntPrestadorSedes> list = query.getResultList();
+            for (CntPrestadorSedes per : list) {
+                CntPrestadorSede obj = castPrestadorSedesEntidadNegocio(per);
+                hashResult.put(obj.getId(), obj);
             }
         } catch (NoResultException e) {
             hashResult = new HashMap();
@@ -385,5 +410,62 @@ public class PrestadoresServicio extends GenericoServicio implements Prestadores
         }
         return result;
     }
+    
+    @Override
+    public CntPrestadorSede consultarSedePorCodigoHabilitacionTodos(String codigo) throws java.lang.Exception {
+        CntPrestadorSede result = null;
+        int i = 0;
+        try {
+            String strQuery = "FROM CntPrestadorSedes p "
+                 + "WHERE p.codigoHabilitacionSede = '" + codigo + "' "
+                 + "ORDER BY p.id ";
+            List<CntPrestadorSedes> list = getEntityManager().createQuery(strQuery).getResultList();
+            for (CntPrestadorSedes per : list) {
+                result =castPrestadorSedesEntidadNegocio(per);
+            }
+        } catch (NoResultException e) {
+            result = null;
+        } catch (Exception e) {
+            Exception(CONSULTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return result;
+    }
+    
+    @Override
+    public CntPrestadorSede consultarSedePorId(int id) throws Exception {
+        CntPrestadorSede objRes = null;
+        try {
+            objRes = castPrestadorSedesEntidadNegocio((CntPrestadorSedes) getEntityManager().find(CntPrestadorSedes.class, id));
+        } catch (NoResultException e) {
+            objRes = null;
+        } catch (Exception e) {
+            Exception(CONSULTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return objRes;
+    }
+    
+    @Override
+    public List<CntPrestadorSede> consultarListaSedesTodos() throws java.lang.Exception {
+        List<CntPrestadorSede> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM CntPrestadorSedes p "
+                 + "ORDER BY p.id ";
+            List<CntPrestadorSedes> list = getEntityManager().createQuery(strQuery).getResultList();
+            for (CntPrestadorSedes per : list) {
+                listResult.add(castPrestadorSedesEntidadNegocio(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
 
-}
+ }

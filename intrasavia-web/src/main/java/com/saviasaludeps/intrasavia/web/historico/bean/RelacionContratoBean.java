@@ -12,6 +12,7 @@ import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliadoAnexo;
 import com.saviasaludeps.intrasavia.dominio.historico.Contrato;
 import com.saviasaludeps.intrasavia.web.historico.servicio.RelacionContratoServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import com.saviasaludeps.intrasavia.web.utilidades.Util;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.PostConstruct;
@@ -88,6 +89,7 @@ public class RelacionContratoBean extends Url {
     public void postConstruct() {
         super.setAccion(Url.ACCION_LISTAR);
         procesoFinal();
+        Util.mostrarAdvertencias("frmRelacionContratos");
     }
 
     public Contrato getObjeto() {

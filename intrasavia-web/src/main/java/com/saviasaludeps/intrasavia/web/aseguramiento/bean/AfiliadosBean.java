@@ -121,6 +121,7 @@ public class AfiliadosBean extends Url {
     public final static String CONDICION_DISCAPACIDAD_TEMPORAL = "2";
     public final static String CAUSA_NOVEDAD_MOVILIDAD_INGRESO_SUBSIDIADO = "IS-36";
     
+    
     public final static int TIPO_ARCHIVO_NOVEDADES = 50;
 
     private AfiliadosServicioIface afiliadoServicio;
@@ -229,8 +230,16 @@ public class AfiliadosBean extends Url {
     //Objetos reporte afiliciacion
     private ReporteAfiliacion reporteAfiliacion;
     private List<ReporteAfiliacion> listaReporteAfiliacion;
+    
+    //2020-10-28 jyperez Ajustes Adición Homónimos
+    private List<String> registrosHomonimos;
+    //variable con la cual controlaremos la accion de la ventaja (acción crear = true - acción modificar = false)
+    private boolean accionCrear;
+    
 
     public AfiliadosBean() {
+        accionCrear = true;
+        registrosHomonimos = new ArrayList<String>();
         fechaActual = new Date();
         this.objeto = new AsegAfiliado();
         this.objetoAnterior = new AsegAfiliado();
@@ -484,7 +493,8 @@ public class AfiliadosBean extends Url {
     }
 
     public void crear() {
-
+        //2020-10-29 jyperez se inicializa variable para manejar ventana de homonimos
+        accionCrear = true;
         super.setAccion(ACCION_CREAR);
         getAfiliadosServicio().Accion(this);
         marcarBeneficiario();
@@ -503,6 +513,7 @@ public class AfiliadosBean extends Url {
     }
 
     public void guardar() {
+        RequestContext.getCurrentInstance().execute("PF('dialogoHomonimo').hide();");
         super.setAccion(ACCION_GUARDAR);
         // valores establecidos por Defecto
         this.objeto.setRegimen(AfiliadosBean.REGIMEN_SUBSIDIADO);
@@ -526,6 +537,8 @@ public class AfiliadosBean extends Url {
     }
 
     public void editar(int _id) {
+        //2020-10-29 jyperez se inicializa variable para manejar ventana de homonimos
+        accionCrear = false;
         getObjeto().setId(_id);
         super.setAccion(ACCION_EDITAR);
         // adicionamos acá la condición de que consulte por residencia
@@ -571,6 +584,7 @@ public class AfiliadosBean extends Url {
     }
 
     public void modificar() {
+        RequestContext.getCurrentInstance().execute("PF('dialogoHomonimo').hide();");
         super.setAccion(ACCION_MODIFICAR);
         this.objeto.setFechaCambioEstadoEps(this.objeto.getFechaNovedad());
         //si el cambio es una reactivacion ( osea a estado Activo)
@@ -2827,6 +2841,60 @@ public class AfiliadosBean extends Url {
      */
     public void setTrasladoEPS(boolean trasladoEPS) {
         this.trasladoEPS = trasladoEPS;
+    }
+    
+    public void validarMensajeConfirmacion() {
+        // validamos si existen homónimos para la configuración de valores del objeto
+        // 2020-10-30 se comenta código teniendo en cuenta que debemos mejorar los tiempos de los registros homónimos
+        //getAfiliadosServicio().consultarAfiliadosHomonimos(this);
+        //revisamos que se haya obtenido respuesta de la consulta de homónimos, dependiendo de eso
+        // se muestra el dialogo, si no entonces se realiza la ejecución de la funcionalidad de guardar.
+        /*if (this.registrosHomonimos != null && this.registrosHomonimos.size() > 0) {
+            RequestContext.getCurrentInstance().update("frmHomonimo");
+            RequestContext.getCurrentInstance().execute("PF('dialogoHomonimo').show()");
+        } else {*/
+            if (accionCrear) {
+                guardar();
+            } else {
+                modificar();
+            }
+        //}
+    }
+    
+    public void validarAccion() {
+        if (accionCrear) {
+            guardar();
+        } else {
+            modificar();
+        }
+    }
+
+    /**
+     * @return the regitrosHomonimos
+     */
+    public List<String> getRegistrosHomonimos() {
+        return registrosHomonimos;
+    }
+
+    /**
+     * @param registrosHomonimos the regitrosHomonimos to set
+     */
+    public void setRegistrosHomonimos(List<String> registrosHomonimos) {
+        this.registrosHomonimos = registrosHomonimos;
+    }
+
+    /**
+     * @return the accionCrear
+     */
+    public boolean isAccionCrear() {
+        return accionCrear;
+    }
+
+    /**
+     * @param accionCrear the accionCrear to set
+     */
+    public void setAccionCrear(boolean accionCrear) {
+        this.accionCrear = accionCrear;
     }
 
 }

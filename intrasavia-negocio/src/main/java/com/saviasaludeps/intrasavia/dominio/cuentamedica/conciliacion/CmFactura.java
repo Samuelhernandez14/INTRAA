@@ -374,7 +374,7 @@ public class CmFactura extends Auditoria implements Cloneable{
     }
 
     public String getTipoRespuestaStr() {
-        if (getTipoRespuesta() > 0) {
+        if (getTipoRespuesta() >= 0) {
             CmGlosaRespuesta respuesta = new CmGlosaRespuesta();
             respuesta.setTipoRespuesta(getTipoRespuesta());
             tipoRespuestaStr = respuesta.getTipoRespuestaStr();
@@ -410,7 +410,10 @@ public class CmFactura extends Auditoria implements Cloneable{
         this.tipoCalculoConciliacion = tipoCalculoConciliacion;
     }
     
-    
+    public String getMultiUsuarioStr(){
+       return this.isMultiUsuario() ? "Si" : "No";
+    }
+      
     public String getTipoAuditoriaStr() {
         switch (tipoAuditoria) {
             case TIPO_AUDITORIA_SIN_AUDITORIA:
