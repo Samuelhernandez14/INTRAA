@@ -85,8 +85,8 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     + " cmd.codigo_servicio, cmd.nombre_servicio, "
                     + " cmd.valor_pendiente_actual as valor_pendiente_servicio, cmd.motivo_glosa, "
                     + " cmd.observacion as observacion_servicio ,cmd.documento, "
-                    + " cmd.nombre_completo_afiliado, cmf.fecha_radicacion FROM intra_savia.cm_facturas cmf "
-                    + " INNER JOIN intra_savia.cm_detalles cmd ON cmd.cm_facturas_id = cmf.id "
+                    + " cmd.nombre_completo_afiliado, cmf.fecha_radicacion FROM cm_facturas cmf "
+                    + " INNER JOIN cm_detalles cmd ON cmd.cm_facturas_id = cmf.id "
                     + " where 1 = 1 ";
             
             
@@ -198,10 +198,10 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     + " cmrd.valor_aceptado_ips as valor_aceptado_ips_servicio, "
                     + " cmd.valor_pendiente_actual as valor_pendiente_actual_servicio, "
                     + " cmrd.observacion as observacion_respuesta_servicio "
-                    + " FROM intra_savia.cm_facturas cmf  INNER JOIN intra_savia.cm_glosa_respuestas cmr ON "
-                    + " cmr.cm_facturas_id = cmf.id INNER JOIN intra_savia.cm_glosa_respuesta_detalles cmrd ON "
+                    + " FROM cm_facturas cmf  INNER JOIN cm_glosa_respuestas cmr ON "
+                    + " cmr.cm_facturas_id = cmf.id INNER JOIN cm_glosa_respuesta_detalles cmrd ON "
                     + " cmrd.cm_glosa_respuestas_id = cmr.id "
-                    + " INNER JOIN intra_savia.cm_detalles cmd ON cmd.id = cmrd.cm_detalles_id "
+                    + " INNER JOIN cm_detalles cmd ON cmd.id = cmrd.cm_detalles_id "
                     + " where 1 = 1 ";           
             dbConnection = this.getConnection();
             
@@ -336,8 +336,8 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     + " cmd.valor_facturado as valor_facturado_servicio, cmd.observacion as observacion_servicio, "
                     + " cmd.consecutivo_item , cmd.codigo_servicio , cmd.nombre_servicio, "
                     + " cmd.observacion as observacion_servicio, cmd.motivo_glosa, cmd.valor_pendiente_actual "
-                    + " FROM intra_savia.cm_facturas cmf  INNER JOIN intra_savia.cm_detalles cmd ON "
-                    + " cmd.cm_facturas_id = cmf.id LEFT JOIN intra_savia.cm_glosa_respuestas cmr ON "
+                    + " FROM cm_facturas cmf  INNER JOIN cm_detalles cmd ON "
+                    + " cmd.cm_facturas_id = cmf.id LEFT JOIN cm_glosa_respuestas cmr ON "
                     + " cmr.cm_facturas_id = cmf.id  "
                     + " where 1 = 1 AND cmr.cm_facturas_id is null and cmd.valor_pendiente_actual > 0 ";           
             dbConnection = this.getConnection();
@@ -440,9 +440,9 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     + " group_concat(concat('','',COALESCE(cmrd.porcentaje_pagado_eps, '0') ,'') separator '|') as porcenaje_EPS,"
                     + " group_concat(concat('','',COALESCE(cmrd.porcentaje_aceptado_ips, '0') ,'') separator '|') as porcenaje_IPS, "
                     + " group_concat(concat('','',cmrd.observacion ,'') separator '|') as observaciones_respuesta "
-                    + " FROM intra_savia.cm_facturas cmf  INNER JOIN intra_savia.cm_detalles cmd ON "
-                    + " cmd.cm_facturas_id = cmf.id INNER JOIN intra_savia.cm_glosa_respuesta_detalles cmrd  ON "
-                    + " cmrd.cm_detalles_id = cmd.id  INNER JOIN intra_savia.cm_glosa_respuestas cmr "
+                    + " FROM cm_facturas cmf  INNER JOIN cm_detalles cmd ON "
+                    + " cmd.cm_facturas_id = cmf.id INNER JOIN cm_glosa_respuesta_detalles cmrd  ON "
+                    + " cmrd.cm_detalles_id = cmd.id  INNER JOIN cm_glosa_respuestas cmr "
                     + " on cmr.id = cmrd.cm_glosa_respuestas_id "
                     + " where 1 = 1 ";           
             dbConnection = this.getConnection();
