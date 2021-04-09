@@ -36,6 +36,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.net.HttpURLConnection;
 import java.net.MalformedURLException;
 import java.net.URL;
@@ -44,6 +46,7 @@ import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -128,6 +131,11 @@ public class NotificacionFacturaServicio {
                                     for (CmSincronizacionDetalle detalle : detalles) {
                                         detalleServicio.add(castCmSincronizacionDetalleToDetalleServicio(detalle));                                       
                                     }
+                                    
+                                    if( detalleServicio.size() > 0 ){
+                                       detalleServicio = unificarRegistroPorConceptoMunicipio(detalleServicio);
+                                    }
+                                    
                                     notificacion.setDetalleServicio(detalleServicio);
                                     listaNotificacion.add(notificacion);
                                     listaNotificacionPorPaquete.add(notificacion);
@@ -223,55 +231,6 @@ public class NotificacionFacturaServicio {
                         notificacionHilos.start();
                     }
                 }
-                /**
-                 * fin nuevo proceso sincronizacion
-                 */
-
-                /**
-                 * inicio viejo proceso 
-                 */
-                /*
-                response = consumoPostGenerico(rutaServicio, token, jsonEntrada);
-                if (response != null && response.getStatus() == 200) {
-                    RespuestaSolicitudNotificacionFactura respuesta = gson.fromJson(response.getEntity().toString(), RespuestaSolicitudNotificacionFactura.class
-                    );
-                    if (respuesta != null && !respuesta.getFacturas().isEmpty()) {
-                        for (RespuestaNotificacionFactura factura : respuesta.getFacturas()) {
-                            if (factura.getCodigoResultado().equals("13")) {
-                                CmSincronizacionEncabezado enca = getCmSincronizacionEncabezadoRemoto().consultarEnacabezadoNitNumeroDocumento(factura.getNITProveedor(), factura.getNumeroDocumento());
-                                if (enca != null) {
-                                    enca.setEstado(1);
-                                    getCmSincronizacionEncabezadoRemoto().actualizar(enca);
-                                    CmRadicado radicado = getCmRadicadoRemoto().consultar(enca.getCmRadicadosId().getId());
-                                    listaRadicados.add(radicado);
-                                }
-                            }
-                        }
-                    }
-
-                }
-                if (response != null) {
-
-                    for (CmSincronizacion cmSincronizacion : listaSincronizacion) {
-                        cmSincronizacion.setJsonRespuesta(response.getEntity().toString());
-                        cmSincronizacion.setCodigoRetorno(response.getStatus());
-                        cmSincronizacion.setFechaHoraRespuesta(new Date());
-                        getCmSincronizacionRemoto().actualizar(cmSincronizacion);
-
-                    }
-                }
-
-                for (CmRadicado radicado : listaRadicados) {
-                    List<CmSincronizacionEncabezado> encabezado = getCmSincronizacionEncabezadoRemoto().consultarDetalles(radicado.getId());
-                    if (encabezado.isEmpty()) {
-                        radicado.setEstado_radicado(Boolean.TRUE);
-                        getCmRadicadoRemoto().actualizar(radicado);
-                    }
-                }
-                */
-                /**
-                 * fin viejo proceso
-                 */
             }
 
         } catch (Exception ex) {
@@ -451,5 +410,32 @@ public class NotificacionFacturaServicio {
             System.err.println("ERROR: " + ex.toString());
         }
         return response;
+    }
+    
+    private  List<DetalleServicio> unificarRegistroPorConceptoMunicipio( List<DetalleServicio> detallesServicioEntrada ){
+        List<DetalleServicio> detalleServicioSalida;
+        HashMap<String, DetalleServicio> hashMunicipioConcepto = new HashMap<>();
+        try {
+            
+            for (DetalleServicio servicio : detallesServicioEntrada) {
+                 String idMunicipioConcepto = servicio.getMunicipio() + "-" + servicio.getConceptoContable();
+                if (hashMunicipioConcepto.get(idMunicipioConcepto) == null) {
+                    hashMunicipioConcepto.put(idMunicipioConcepto, servicio);
+                } else {
+                    DetalleServicio detalleMunicipioConcepto = hashMunicipioConcepto.get(idMunicipioConcepto);
+                    BigDecimal valorHashMunicipioConcepto = new BigDecimal(detalleMunicipioConcepto.getValorOperacion().replace(",", "."));
+                    BigDecimal valorServicio = new BigDecimal(servicio.getValorOperacion().replace(",", "."));
+                    BigDecimal valorAcumulado = valorHashMunicipioConcepto.
+                            add(valorServicio).setScale(4, RoundingMode.DOWN);
+                    detalleMunicipioConcepto.setValorOperacion(valorAcumulado.toString().replace(".", ","));
+                }
+            }   
+            detalleServicioSalida = new ArrayList<>(hashMunicipioConcepto.values());
+        } catch (Exception e) {
+            detalleServicioSalida = new ArrayList<>();
+            Logger.getLogger("Error unificarRegistroPorConceptoMunicipio : " + NotificacionFacturaServicio.class.getName()).log(Level.SEVERE, null, e);
+        }
+
+        return detalleServicioSalida;
     }
 }
