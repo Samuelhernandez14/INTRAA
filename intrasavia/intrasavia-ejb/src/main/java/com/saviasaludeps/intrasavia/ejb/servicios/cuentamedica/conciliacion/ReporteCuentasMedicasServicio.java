@@ -156,8 +156,8 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     builderCadena.append(resultSet.getString("fecha_radicacion"));
                     builderCadena.append("\n");
                     cantidadRegistros++;
+                    }
                 }
-            }
           
             if(builderCadena.length()> 0){
               StringBuilder builderFinal = new StringBuilder(); 
@@ -165,6 +165,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
               builderFinal.append(builderCadena);
               reporte.setContenidoEnString(builderFinal.toString());
               reporte.setCantidadRegistros(cantidadRegistros);
+              builderCadena.setLength(0);
             }
         } catch (NoResultException e) {
             reporte = new Reporte();
@@ -308,6 +309,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
               builderFinal.append(builderCadena);
               reporte.setContenidoEnString(builderFinal.toString());
               reporte.setCantidadRegistros(cantidadRegistros);
+              builderCadena.setLength(0);
             }
         } catch (NoResultException e) {
             reporte = new Reporte();
@@ -407,6 +409,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
               builderFinal.append(builderCadena);
               reporte.setContenidoEnString(builderFinal.toString());
               reporte.setCantidadRegistros(cantidadRegistros);
+              builderCadena.setLength(0);
             }
         } catch (NoResultException e) {
             reporte = new Reporte();
@@ -569,6 +572,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
               builderFinal.append(builderCadena);
               reporte.setContenidoEnString(builderFinal.toString());
               reporte.setCantidadRegistros(cantidadRegistros);
+              builderCadena.setLength(0);
             }
         } catch (NoResultException e) {
             reporte = new Reporte();
