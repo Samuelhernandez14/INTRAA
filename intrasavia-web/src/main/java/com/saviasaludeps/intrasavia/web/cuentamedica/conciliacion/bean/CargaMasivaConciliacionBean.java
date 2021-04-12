@@ -903,6 +903,7 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
     public StreamedContent generarReporteConciliacion(){
         StreamedContent streamedContent2 = null;
         InputStream is = null;
+        InputStream stream = null;
         try {
             listaReporteConciliacion = new ArrayList();
             super.setAccion(ACCION_ADICIONAL_1);
@@ -914,7 +915,7 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
                 parameters.put(JRParameter.REPORT_LOCALE, new Locale("es", "CO"));
 
                 byte[] bytes = JasperRunManager.runReportToPdf(is, parameters, beanColDataSource);
-                InputStream stream = new ByteArrayInputStream(bytes);
+                stream = new ByteArrayInputStream(bytes);
                 stream.mark(0); //remember to this position!
                 streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", "Reporte.pdf");        
             }else{
@@ -929,6 +930,13 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
             if (is != null) {
                 try {
                     is.close();
+                } catch (IOException ex) {
+                    Logger.getLogger(CargaMasivaConciliacionBean.class.getName()).log(Level.SEVERE, null, ex);
+                }
+            }
+             if (stream != null) {
+                try {
+                    stream.close();
                 } catch (IOException ex) {
                     Logger.getLogger(CargaMasivaConciliacionBean.class.getName()).log(Level.SEVERE, null, ex);
                 }
