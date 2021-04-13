@@ -530,7 +530,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(porcentajesIps[0]);
                     builderCadena.append(SEPARADOR);
-                    builderCadena.append(observacionesRespueta[0]);
+                    builderCadena.append(Util.filtroSupresionSaltoLinea(observacionesRespueta[0]));
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(fechasRepuestas[1]);
                     builderCadena.append(SEPARADOR);
@@ -545,7 +545,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(porcentajesIps[1]);
                     builderCadena.append(SEPARADOR);
-                    builderCadena.append(observacionesRespueta[1]);    
+                    builderCadena.append(Util.filtroSupresionSaltoLinea(observacionesRespueta[1]));    
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(fechasRepuestas[2]);
                     builderCadena.append(SEPARADOR);
@@ -560,7 +560,7 @@ public class ReporteCuentasMedicasServicio extends GenericoServicio implements R
                     builderCadena.append(SEPARADOR);
                     builderCadena.append(porcentajesIps[2]);
                     builderCadena.append(SEPARADOR);
-                    builderCadena.append(observacionesRespueta[2]);  
+                    builderCadena.append(Util.filtroSupresionSaltoLinea(observacionesRespueta[2]));  
                     builderCadena.append("\n");
                     cantidadRegistros++;
                 }
