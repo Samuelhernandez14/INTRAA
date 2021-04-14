@@ -7,7 +7,6 @@ package com.saviasaludeps.intrasavia.ejb.servicios.solicitud;
 
 
 
-import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAdjunto;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
@@ -17,7 +16,6 @@ import com.saviasaludeps.intrasavia.negocio.solicitud.GsAdjuntoRemoto;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import javax.ejb.Local;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
