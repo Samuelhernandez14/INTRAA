@@ -38,10 +38,10 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
-                        <p:commandButton rendered="#{reportesBean.accionAdicional1}" title="Descargar" disabled="#{reporteCuentasMedicasBean.habilitarDescarga(obj)}" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-circle-arrow-s">
+                        <p:commandButton rendered="#{reporteCuentasMedicasBean.accionAdicional1}" title="Descargar" disabled="#{reporteCuentasMedicasBean.habilitarDescarga(obj)}" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-circle-arrow-s">
                             <p:fileDownload value="#{reporteCuentasMedicasBean.generarArchivoReporte(obj)}" />
                         </p:commandButton>
-                        <p:commandButton rendered="#{reportesBean.accionAdicional1 and reporteCuentasMedicasBean.validarEstadoError(obj.estado)}" title="Ver Error" actionListener="#{reporteCuentasMedicasBean.verMensajeGeneral(obj.observacion)}" icon="ui-icon-search">
+                        <p:commandButton rendered="#{reporteCuentasMedicasBean.accionAdicional1 and reporteCuentasMedicasBean.validarEstadoError(obj.estado)}" title="Ver Error" actionListener="#{reporteCuentasMedicasBean.verMensajeGeneral(obj.observacion)}" icon="ui-icon-search">
                         </p:commandButton>
                     </p:column>
                         

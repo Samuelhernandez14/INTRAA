@@ -20,6 +20,8 @@ import java.util.Calendar;
 import java.util.GregorianCalendar;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
@@ -319,17 +321,26 @@ public final class ReporteCuentasMedicasBean extends Url {
     
     public StreamedContent generarArchivoReporte(CmInforme obj) {
         StreamedContent streamedContent = null;
+        InputStream stream = null;
         try {
             String archivo = obj.getRuta() + obj.getArchivo();
             Path path = Paths.get(archivo);
             byte[] bytes = Files.readAllBytes(path);
-            InputStream stream = new ByteArrayInputStream(bytes);
+            stream = new ByteArrayInputStream(bytes);
             stream.mark(0);
             streamedContent = new DefaultStreamedContent(stream, "application/txt", obj.getArchivo());
         } catch (IOException ex) {
             streamedContent = null;
             addError("Ocurrió un error descargando el archivo desde la ruta especificada. {"+ex.toString()+"}");
             generarMensajes();
+        }finally{
+         if( stream != null ){
+             try {
+                 stream.close();
+             } catch (IOException ex) {
+                 Logger.getLogger(ReporteCuentasMedicasBean.class.getName()).log(Level.SEVERE, null, ex);
+             }
+         }
         }
         return streamedContent;
     }

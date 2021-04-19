@@ -62,7 +62,7 @@
                         </p:calendar>
                     </f:facet>
                     <f:facet name="right">
-                        <p:commandButton rendered="#{gsSolicitudBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{gsSolicitudBean.refrescar()}" icon="ui-icon-refresh"/>
+                        <p:commandButton rendered="#{gsSolicitudBean.accionListar}" title="Refrescar" ajax="false" actionListener="PF('tablaWidget').filter()" icon="ui-icon-refresh"/>
                         <p:commandButton rendered="#{gsSolicitudBean.accionCrear}" title="Crear" actionListener="#{gsSolicitudBean.crear()}" icon="ui-icon-document"/>
                     </f:facet>
                 </p:toolbar>
@@ -87,7 +87,7 @@
                         <h:outputText value="#{obj.id}"/>
                     </p:column>
 
-                    <p:column headerText="Tipo" sortBy="#{obj.tipo}" filterBy="#{obj.tipo}">
+                    <p:column headerText="Tipo" filterBy="#{obj.tipo}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
@@ -98,7 +98,7 @@
                         <h:outputText value="#{obj.tipoStr}"/>
                     </p:column>
 
-                    <p:column headerText="Tipo Documento" filterBy="#{obj.gsAfiliado.documentoTipo}" sortBy="#{obj.gsAfiliado.documentoTipo}">
+                    <p:column headerText="Tipo Documento" filterBy="#{obj.gsAfiliado.documentoTipo}" >
                         <f:facet name="filter">
                             <p:inputText label="Tipo Documento" maxlength="16" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>

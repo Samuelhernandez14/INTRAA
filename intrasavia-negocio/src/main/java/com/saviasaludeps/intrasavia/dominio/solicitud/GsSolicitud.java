@@ -43,6 +43,7 @@ public class GsSolicitud implements Serializable {
     private String descripcion;
     private String observacion;
     private int estado;
+    private boolean cambioEstado = false;
     private int notificacion;
     private String contactoTelefono;
     private String contactoCelular;
@@ -165,6 +166,14 @@ public class GsSolicitud implements Serializable {
 
     public void setEstado(int estado) {
         this.estado = estado;
+    }
+
+    public boolean isCambioEstado() {
+        return cambioEstado;
+    }
+
+    public void setCambioEstado(boolean cambioEstado) {
+        this.cambioEstado = cambioEstado;
     }
 
     public int getNotificacion() {

@@ -16,6 +16,7 @@ import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CargaMasivaConciliacionServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.io.ByteArrayInputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -364,13 +365,14 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
         StreamedContent streamedContentError= null;
         String nombre;
         String texto;
+        InputStream stream = null;
         try {
             if( getMensajeErrorFormatoConciliacion().length() > 0 ){                
                 texto =  getMensajeErrorFormatoConciliacion().toString();
                 SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
                 nombre = this.getObjeto().getNombreArchivo() + "_error_"  +sdf.format(new Date())  + ".txt";
                 byte[] bytes = texto.getBytes();
-                InputStream stream = new ByteArrayInputStream(bytes);
+                stream = new ByteArrayInputStream(bytes);
                 stream.mark(0); 
                 streamedContentError = new DefaultStreamedContent(stream, "application/txt", nombre );
             }else{
@@ -381,6 +383,14 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
             streamedContentError = null;
             addError("Error al mostrar errores conciliacion : "+ ex.getMessage());
             generarMensajes();
+        }finally {
+            if (stream != null) {
+                try {
+                    stream.close();
+                } catch (IOException ex) {
+                    Logger.getLogger(CargaMasivaConciliacionBean.class.getName()).log(Level.SEVERE, null, ex);
+                }
+            }
         }
         return streamedContentError;
     }
@@ -892,35 +902,45 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
     
     public StreamedContent generarReporteConciliacion(){
         StreamedContent streamedContent2 = null;
-        
+        InputStream is = null;
+        InputStream stream = null;
         try {
             listaReporteConciliacion = new ArrayList();
             super.setAccion(ACCION_ADICIONAL_1);
             getCargaMasivaConciliacionServicio().Accion(this);
             if(listaReporteConciliacion.size() > 0){
-                
-                //Estrucutra de JasperReport
-                InputStream is = getClass().getResourceAsStream("/reportes/conciliaciones.jasper");
-                JRBeanCollectionDataSource beanColDataSource = new JRBeanCollectionDataSource(listaReporteConciliacion);
-                
+                is = getClass().getResourceAsStream("/reportes/conciliaciones.jasper");
+                JRBeanCollectionDataSource beanColDataSource = new JRBeanCollectionDataSource(listaReporteConciliacion);              
                 Map parameters = new HashMap();
                 parameters.put(JRParameter.REPORT_LOCALE, new Locale("es", "CO"));
 
                 byte[] bytes = JasperRunManager.runReportToPdf(is, parameters, beanColDataSource);
-                InputStream stream = new ByteArrayInputStream(bytes);
+                stream = new ByteArrayInputStream(bytes);
                 stream.mark(0); //remember to this position!
-                streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", "Reporte.pdf");
-                
+                streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", "Reporte.pdf");        
             }else{
                 this.addError("Error no hay datos para generar el formulario");
                 generarMensajes();
             }
-            
-
         } catch (JRException ex) {
             streamedContent2 = null;
             this.addError("Error Reporte: "+ ex.toString() + ex.getMessage());
             generarMensajes();
+        }finally {
+            if (is != null) {
+                try {
+                    is.close();
+                } catch (IOException ex) {
+                    Logger.getLogger(CargaMasivaConciliacionBean.class.getName()).log(Level.SEVERE, null, ex);
+                }
+            }
+             if (stream != null) {
+                try {
+                    stream.close();
+                } catch (IOException ex) {
+                    Logger.getLogger(CargaMasivaConciliacionBean.class.getName()).log(Level.SEVERE, null, ex);
+                }
+            }
         }
         return streamedContent2;
     }

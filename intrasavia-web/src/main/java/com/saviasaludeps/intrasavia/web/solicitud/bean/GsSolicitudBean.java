@@ -50,6 +50,8 @@ public final class GsSolicitudBean extends Url {
 
     private List<GsZona> listaZonas;
 
+    private boolean refrescarGestion = false;
+
     public GsSolicitudBean() {
         this.objeto = new GsSolicitud();
         gsGestion = new GsGestion();
@@ -229,10 +231,13 @@ public final class GsSolicitudBean extends Url {
     }
 
     public void gestionar(int id) {
+        refrescarGestion = false;
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_LISTAR);
         getObjeto().setId(id);
         getGsSolicitudServicio().Accion(this);
+        refrescarGestion = getObjeto().isCambioEstado();
+        getObjeto().setCambioEstado(false);
         RequestContext.getCurrentInstance().reset("frmGestionar");
         RequestContext.getCurrentInstance().update("frmGestionar");
         RequestContext.getCurrentInstance().execute("PF('dialogoGestionar').show()");
@@ -257,7 +262,7 @@ public final class GsSolicitudBean extends Url {
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_CREAR);
         getGsSolicitudServicio().Accion(this);
-        if (!isError()) {
+        if (!isError()) {            
             RequestContext.getCurrentInstance().reset("frmCrearGestion");
             RequestContext.getCurrentInstance().update("frmCrearGestion");
             RequestContext.getCurrentInstance().execute("PF('dialogoCrearGestion').show()");
@@ -266,10 +271,13 @@ public final class GsSolicitudBean extends Url {
     }
 
     public void guardarGestion() {
+        refrescarGestion = false;
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_GUARDAR);
         getGsSolicitudServicio().Accion(this);
         if (!super.isError()) {
+            refrescarGestion = getObjeto().isCambioEstado();
+            getObjeto().setCambioEstado(false);
             RequestContext.getCurrentInstance().execute("PF('dialogoCrearGestion').hide();");
             RequestContext.getCurrentInstance().reset("frmGestionar");
             RequestContext.getCurrentInstance().update("frmGestionar");
@@ -342,15 +350,21 @@ public final class GsSolicitudBean extends Url {
                     switch (getDoAccion()) {
                         case Url.ACCION_LISTAR:
                             crearLog("Gestionar", "Lista de Registro");
+                            if (refrescarGestion) {
+                                RequestContext.getCurrentInstance().update("frmSolicitudes");
+                            }
                             break;
                         case Url.ACCION_CREAR:
                             crearLog("Crear Gestión", "Creación de Registro");
                             break;
                         case Url.ACCION_GUARDAR:
                             crearLog("Guardar Gestión", getGsGestion().toString());
+                            if (refrescarGestion) {
+                                RequestContext.getCurrentInstance().update("frmSolicitudes");
+                            }
                             break;
                     }
-                    RequestContext.getCurrentInstance().update("frmSolicitudes");
+//                    RequestContext.getCurrentInstance().update("frmSolicitudes");
                     break;
                 case Url.ACCION_ADICIONAL_3:
                     switch (getDoAccion()) {

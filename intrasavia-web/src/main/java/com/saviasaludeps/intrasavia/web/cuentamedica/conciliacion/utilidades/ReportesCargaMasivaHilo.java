@@ -75,7 +75,10 @@ public class ReportesCargaMasivaHilo extends Thread {
              int estado = reporte.getObservacion().length() > 0 ? CmInforme.ESTADO_ERROR : CmInforme.ESTADO_FINALIZADO;
              informe.setEstado(estado);
              getCmInformeRemoto().actualizar(informe);
-            
+             reporte.setContenidoEnString(null);
+             reporte.setContenidoEnBytes(null);
+             reporte = null;
+                              
         } catch (Exception e) {
             try {
                 String mensaje ;

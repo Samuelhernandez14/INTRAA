@@ -16,6 +16,7 @@ import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmFacturaGlosaServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.io.ByteArrayInputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -27,6 +28,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
@@ -1261,7 +1264,8 @@ public final class CmFacturaGlosaBean extends Url {
      
     public StreamedContent generarReporteRespuestaGlosa(Integer id) {
         StreamedContent streamedContent2 = null;
-        
+        InputStream stream = null;
+        InputStream is  = null;
         try {
             setListaReporteRespuestaGlosa(new ArrayList());
             setReporteRespuestaGlosa(new ReporteRespuestaGlosa());
@@ -1271,14 +1275,14 @@ public final class CmFacturaGlosaBean extends Url {
             if( getListaReporteRespuestaGlosa().size() > 0){
                 
                 //Estrucutra de JasperReport
-                InputStream is = getClass().getResourceAsStream("/reportes/respuesta_glosa.jasper");
+                is = getClass().getResourceAsStream("/reportes/respuesta_glosa.jasper");
                 JRBeanCollectionDataSource beanColDataSource = new JRBeanCollectionDataSource(getListaReporteRespuestaGlosa());
                 
                 Map parameters = new HashMap();
                 parameters.put(JRParameter.REPORT_LOCALE, new Locale("es", "CO"));
 
                 byte[] bytes = JasperRunManager.runReportToPdf(is, parameters, beanColDataSource);
-                InputStream stream = new ByteArrayInputStream(bytes);
+                stream = new ByteArrayInputStream(bytes);
                 stream.mark(0); //remember to this position!
                 streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", "Reporte.pdf");
                 
@@ -1288,12 +1292,26 @@ public final class CmFacturaGlosaBean extends Url {
                 }
                 generarMensajes();
             }
-            
 
         } catch (JRException ex) {
             streamedContent2 = null;
             this.addError("Error Reporte: "+ ex.toString() + ex.getMessage());
             generarMensajes();
+        }finally {
+            if ( is != null ) {
+                try {
+                    is.close();
+                } catch (IOException ex) {
+                    Logger.getLogger(CmFacturaGlosaBean.class.getName()).log(Level.SEVERE, null, ex);
+                }
+            }
+            if ( stream != null ) {
+                try {
+                    stream.close();
+                } catch (IOException ex) {
+                    Logger.getLogger(CmFacturaGlosaBean.class.getName()).log(Level.SEVERE, null, ex);
+                }
+            }
         }
         return streamedContent2;
     }

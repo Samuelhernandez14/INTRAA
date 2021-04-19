@@ -199,6 +199,7 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
                 solicitud.setFechaHoraAtiende(new Date());
                 solicitud.setUsuarioAtiende(bean.getConexion().getUsuario().getUsuarioNombre());
                 solicitud.setEstado(GsSolicitud.ESTADO_GESTION);
+                solicitud.setCambioEstado(true);
                 getGsSolicitudRemoto().actualizarEstado(solicitud);
                 //Creación de Gestion
                 GsGestion gestion = new GsGestion();
@@ -242,6 +243,7 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
                 solicitud.setFechaHoraFinaliza(new Date());
                 solicitud.setUsuarioFinaliza(bean.getConexion().getUsuario().getUsuarioNombre());
                 solicitud.setEstado(bean.getGsGestion().getEstado());
+                solicitud.setCambioEstado(true);
                 solicitud.setDescripcion(bean.getGsMensaje().getMensajeLargo());
                 solicitud.setGsMensaje(new GsMensaje(bean.getGsMensaje().getId()));
                 getGsSolicitudRemoto().actualizarEstado(solicitud);
@@ -286,6 +288,7 @@ public class GsSolicitudServicioImpl extends AccionesBO implements GsSolicitudSe
             GsSolicitud solicitud = getGsSolicitudRemoto().consultar(bean.getObjeto().getId());
             solicitud.setListaGsAdjuntos(getGsAdjuntoRemoto().consultarPorSolicitud(solicitud.getId()));
             solicitud.setListaGsGestiones(getGsGestionRemoto().consultarPorSolicitud(solicitud.getId()));
+            solicitud.setCambioEstado(bean.getObjeto().isCambioEstado());
             bean.setObjeto(solicitud);
         } catch (Exception e) {
             bean.addError(e.getMessage());
