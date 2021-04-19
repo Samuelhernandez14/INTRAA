@@ -328,6 +328,7 @@ public class SolicitudAutorizacionBean extends Url {
                 case Url.ACCION_LISTAR:
                     break;
                 case Url.ACCION_GUARDAR:
+                    crearLog("Guardar solicitud web", getObjeto().toString());
                     nombreDocumento = "";
                     nombreFormula = "";
                     nombreHistoriaClini = "";
