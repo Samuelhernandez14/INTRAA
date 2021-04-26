@@ -90,6 +90,9 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
                         case CmFacturaConciliacionBean.ACCION_LISTAR_DETALLES_SIN_PAGINAR:
                             listarDetallesSinPaginar(bean);
                             break;
+                        case CmFacturaConciliacionBean.ACCION_VER_RESPUESTA_GLOSA:
+                            verRespuestaGlosa(bean);
+                            break;
                     }
                     break;
                 case Url.ACCION_CREAR:          
@@ -449,6 +452,16 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
             bean.addError(e.getMessage());
         }
     }
+    
+    private void verRespuestaGlosa(CmFacturaConciliacionBean bean) {
+        try {
+             bean.getParamConsultaUtilitario().setParametroConsulta1(bean.getCmGlosaRespuesta().getId());
+             bean.setCmGlosaRespuesta(getCmGlosaRespuestaRemoto().consultar((int) bean.getParamConsultaUtilitario().getParametroConsulta1()));
+             bean.getParamConsultaUtilitario().setParametroConsulta1(null);
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
  
     @Override
     public void cargaInial(CmFacturaConciliacionBean bean) {
@@ -562,7 +575,6 @@ public class CmFacturaConciliacionServicioImpl extends AccionesBO implements CmF
     
     private void listarGlosaRespuestaDetalles(CmFacturaConciliacionBean bean) {
         try {
-            bean.setCmGlosaRespuesta(getCmGlosaRespuestaRemoto().consultar((int) bean.getParamConsultaDestallesGlosa().getParametroConsulta1()));
             bean.getParamConsultaDestallesGlosa().setCantidadRegistros(getCmGlosaRespuestaDetalleRemoto().consultarCantidadLista(bean.getParamConsultaDestallesGlosa()));
             bean.setRegistrosGlosaRespuestaDetalle(getCmGlosaRespuestaDetalleRemoto().consultarLista(bean.getParamConsultaDestallesGlosa()));
         } catch (Exception e) {
