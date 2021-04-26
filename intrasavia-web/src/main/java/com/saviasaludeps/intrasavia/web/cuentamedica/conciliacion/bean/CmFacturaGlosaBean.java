@@ -90,6 +90,7 @@ public final class CmFacturaGlosaBean extends Url {
     public static final char ACCION_LISTAR_RESPUESTA_DETALLES = 'X';
     public static final char ACCION_LISTAR_DETALLES = 'Y';
     public static final char ACCION_LISTAR_DETALLES_SIN_PAGINAR = 'Z';
+    public static final char ACCION_VER_RESPUESTA_GLOSA = 'a';
     public static final int  DIAS_ADICIONALES_BLOQUEO = 15;
     public static final int  LONGITUD_OBSERVACION_RATIFICACION = 5;
     private boolean seleccionarTodosDetalles;
@@ -276,6 +277,9 @@ public final class CmFacturaGlosaBean extends Url {
     }
 
     public CmGlosaRespuesta getCmGlosaRespuesta() {
+        if(cmGlosaRespuesta == null){
+            cmGlosaRespuesta = new CmGlosaRespuesta();
+        }
         return cmGlosaRespuesta;
     }
 
@@ -487,6 +491,10 @@ public final class CmFacturaGlosaBean extends Url {
     }
     
     public void verRespuestaDestallesGlosa(int _idGlosaRespuesta) {
+        this.getCmGlosaRespuesta().setId(_idGlosaRespuesta);
+        super.setAccion(ACCION_VER);
+        super.setDoAccion(ACCION_VER_RESPUESTA_GLOSA);
+        getCmFacturaGlosaServicio().Accion(this);
         inicializarTablaGlosaRespuestaDetalles( _idGlosaRespuesta );
         RequestContext.getCurrentInstance().reset("frmVerGlosaRespuesas");
         RequestContext.getCurrentInstance().update("frmVerGlosaRespuesas");
