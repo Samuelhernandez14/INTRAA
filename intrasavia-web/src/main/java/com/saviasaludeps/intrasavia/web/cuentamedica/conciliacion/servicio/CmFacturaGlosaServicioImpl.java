@@ -86,6 +86,9 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
                           case CmFacturaGlosaBean.ACCION_LISTAR_RESPUESTA_DETALLES:
                               listarGlosaRespuestaDetalles(bean);
                               break;
+                          case CmFacturaGlosaBean.ACCION_VER_RESPUESTA_GLOSA:
+                              verRespuestaGlosa(bean);
+                            break;
                     }
                     break;
                 case Url.ACCION_CREAR:              
@@ -118,7 +121,7 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
                         case CmFacturaGlosaBean.ACCION_GUARDAR_VALORES_AUDITORIA:
                             guardarValoresAuditoria(bean);
                             actualizarHistoriaProcesoFactura(bean, TIPO_OPERACION_MODIFIACION_VALORES_AUDITORIA);
-                            break;            
+                            break; 
                     }
                     break;
                 case Url.ACCION_ADICIONAL_2:
@@ -183,7 +186,6 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
     
     private void listarGlosaRespuestaDetalles(CmFacturaGlosaBean bean) {
         try {
-            bean.setCmGlosaRespuesta(getCmGlosaRespuestaRemoto().consultar((int) bean.getParamConsultaDestallesGlosa().getParametroConsulta1()));
             bean.getParamConsultaDestallesGlosa().setCantidadRegistros(getCmGlosaRespuestaDetalleRemoto().consultarCantidadLista(bean.getParamConsultaDestallesGlosa()));
             bean.setRegistrosGlosaRespuestaDetalle(getCmGlosaRespuestaDetalleRemoto().consultarLista(bean.getParamConsultaDestallesGlosa()));
         } catch (Exception e) {
@@ -194,6 +196,16 @@ public class CmFacturaGlosaServicioImpl extends AccionesBO implements CmFacturaG
     private void verFactura(CmFacturaGlosaBean bean) {
         try {
             bean.setObjeto( getCmFacturaRemoto().consultar(bean.getObjeto().getId()) );
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+    
+    private void verRespuestaGlosa(CmFacturaGlosaBean bean) {
+        try {
+             bean.getParamConsultaUtilitario().setParametroConsulta1(bean.getCmGlosaRespuesta().getId());
+             bean.setCmGlosaRespuesta(getCmGlosaRespuestaRemoto().consultar((int) bean.getParamConsultaUtilitario().getParametroConsulta1()));
+             bean.getParamConsultaUtilitario().setParametroConsulta1(null);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }

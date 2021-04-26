@@ -95,6 +95,7 @@ public final class CmFacturaConciliacionBean extends Url {
     public static final char ACCION_LISTAR_RESPUESTA_DETALLES = 'W';
     public static final char ACCION_LISTAR_DETALLES = 'X';
     public static final char ACCION_GUARDAR_CONCILIACION_IN= 'Z';
+    public static final char ACCION_VER_RESPUESTA_GLOSA = 'a';
     
     private String mensajeGeneral;
     private String mensajeFaceGeneral; 
@@ -280,6 +281,9 @@ public final class CmFacturaConciliacionBean extends Url {
     }
 
     public CmGlosaRespuesta getCmGlosaRespuesta() {
+        if(cmGlosaRespuesta == null){
+            cmGlosaRespuesta = new CmGlosaRespuesta();
+        }
         return cmGlosaRespuesta;
     }
 
@@ -507,6 +511,10 @@ public final class CmFacturaConciliacionBean extends Url {
     }
     
     public void verRespuestaDestallesGlosa(int _idGlosaRespuesta) {
+        this.getCmGlosaRespuesta().setId(_idGlosaRespuesta);
+        super.setAccion(ACCION_VER);
+        super.setDoAccion(ACCION_VER_RESPUESTA_GLOSA);
+        getCmFacturaConciliacionServicio().Accion(this);
         inicializarTablaGlosaRespuestaDetalles( _idGlosaRespuesta);
         RequestContext.getCurrentInstance().reset("frmVerGlosaRespuesas");
         RequestContext.getCurrentInstance().update("frmVerGlosaRespuesas");
