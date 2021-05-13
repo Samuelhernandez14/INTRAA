@@ -444,7 +444,7 @@ public class OrdenServicio extends GenericoServicio implements OrdenLocal, Orden
 
         try {
             obj.setRow_num(per.getId());
-            obj.setId(per.getId());
+            obj.setId(ord.getId());
             obj.setTipo_orden(String.valueOf(ord.getMaeTipoOrden()));//Maestro
             obj.setFecha_orden(ord.getFechaOrden());
             obj.setActa_tipo(String.valueOf(ord.getMaeActaTipo()));
