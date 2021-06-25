@@ -444,7 +444,7 @@ public class OrdenServicio extends GenericoServicio implements OrdenLocal, Orden
 
         try {
             obj.setRow_num(per.getId());
-            obj.setId(per.getId());
+            obj.setId(ord.getId());
             obj.setTipo_orden(String.valueOf(ord.getMaeTipoOrden()));//Maestro
             obj.setFecha_orden(ord.getFechaOrden());
             obj.setActa_tipo(String.valueOf(ord.getMaeActaTipo()));
@@ -467,7 +467,7 @@ public class OrdenServicio extends GenericoServicio implements OrdenLocal, Orden
             obj.setValor_adicional(ord.getValorAdicional());
 
             obj.setNombre_comercial(ord.getProveedor().getNombreComercial());
-            obj.setContacto_proveedor(ord.getProveedor().getNombreRepresentante());
+            obj.setContacto_proveedor(ord.getProveedor().getContactoNombre());
             obj.setTelefono(ord.getProveedor().getTelefono());
             obj.setDepartamento(ord.getProveedor().getUbicacion().getUbicacionPadre().getNombre());//ord.getProveedor().getUbicacion().getUbicacionPadre().getNombre()//Maestro
             obj.setMunicipio(ord.getProveedor().getUbicacion().getNombre());//ord.getProveedor().getUbicacion().getNombre()//Maestro
