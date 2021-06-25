@@ -56,7 +56,7 @@
                         <h:commandLink class="ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only">
                         <p:commandButton icon="ui-icon-excel"/>
                             <p:dataExporter type="xls" postProcessor="#{cmFacturaGlosaBean.postProcessXLS}"
-                                            target="tablaRegistros" fileName="intrasavia-respuesta-glosa" />
+                                            target="tablaRegistros" fileName="intrasavia-respuesta-glosa" pageOnly="true"  />
                         </h:commandLink>
                     </f:facet>
                 </p:toolbar>

@@ -57,7 +57,7 @@
                         <h:commandLink class="ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only">
                         <p:commandButton icon="ui-icon-excel"/>
                             <p:dataExporter type="xls" postProcessor="#{cmFacturaConciliacionBean.postProcessXLS}"
-                                            target="tablaRegistros" fileName="intrasavia-conciliacion" />
+                                            target="tablaRegistros" fileName="intrasavia-conciliacion" pageOnly="true" />
                         </h:commandLink>
                     </f:facet>
                 </p:toolbar>
