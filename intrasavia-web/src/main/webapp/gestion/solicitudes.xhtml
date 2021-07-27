@@ -30,21 +30,11 @@
 
                     <p:ajax event="rowReorder" listener="#{solicitudBean.onRowReorder}" />
 
-                    <p:column headerText="Quien Solicita" filterBy="#{obj.personaSolicitante.id}">
+                    <p:column headerText="Id" filterBy="#{obj.id}">
                         <f:facet name="filter">
-                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
-                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItems value="#{solicitudBean.listaPersonas}" var="persona" itemValue="#{persona.id}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
-                            </p:selectOneMenu>
+                            <p:inputText label="Id" maxlength="8" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
-                        <h:outputText value="#{obj.personaSolicitante.nombreCompleto}" title="#{obj.personaSolicitante.nombreCompleto}"/>
-                    </p:column>
-
-                    <p:column headerText="Nombre Solicitud" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}">
-                        <f:facet name="filter">
-                            <p:inputText label="Nombre Solicitud" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
-                        </f:facet>
-                        <h:outputText value="#{obj.nombre}" title="#{obj.nombre}"/>
+                        <h:outputText value="#{obj.id}" title="#{obj.id}"/>
                     </p:column>
 
                     <p:column headerText="Sistema" filterBy="#{obj.sistemas.id}">
@@ -65,6 +55,23 @@
                             </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{obj.getTipoStr()}" title="#{obj.getTipoStr()}}"/>
+                    </p:column>
+                    
+                    <p:column headerText="Quien Solicita" filterBy="#{obj.personaSolicitante.id}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{solicitudBean.listaPersonas}" var="persona" itemValue="#{persona.id}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.personaSolicitante.nombreCompleto}" title="#{obj.personaSolicitante.nombreCompleto}"/>
+                    </p:column>
+
+                    <p:column headerText="Nombre Solicitud" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}">
+                        <f:facet name="filter">
+                            <p:inputText label="Nombre Solicitud" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.nombre}" title="#{obj.nombre}"/>
                     </p:column>
 
                     <p:column headerText="Asignado A" filterBy="#{obj.personaAsignada.id}">

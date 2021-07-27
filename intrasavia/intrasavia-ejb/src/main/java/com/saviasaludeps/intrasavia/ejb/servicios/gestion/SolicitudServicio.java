@@ -5,7 +5,6 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.gestion;
 
-
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.gestion.Solicitud;
 import com.saviasaludeps.intrasavia.dominio.gestion.SolicitudAdjunto;
@@ -43,19 +42,22 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
         try {
             String strQuery = "SELECT COUNT(s) FROM GpSolicitudes s "
                     + "WHERE 1 = 1 ";
-            
-           if (paramConsulta.getParametroConsulta1() != null) {
+
+            if (paramConsulta.getParametroConsulta1() != null) {
                 strQuery += " AND (";
-                strQuery +=     " s.solicitantePersonasId.id = :persona_id OR";
-                strQuery +=     " s.directivoPersonasId.id   = :persona_id OR";
-                strQuery +=     " s.sistemaPersonasId.id     = :persona_id OR";
-                strQuery +=     " s.asignadoPersonasId.id    = :persona_id ";
+                strQuery += " s.solicitantePersonasId.id = :persona_id OR";
+                strQuery += " s.directivoPersonasId.id   = :persona_id OR";
+                strQuery += " s.sistemaPersonasId.id     = :persona_id OR";
+                strQuery += " s.asignadoPersonasId.id    = :persona_id ";
                 strQuery += " ) ";
             }
-        
+
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
+                        case "id":
+                            strQuery += "AND s.id = " + (String) e.getValue() + " ";
+                            break;
                         case "nombre":
                             strQuery += "AND s.nombre LIKE '%" + (String) e.getValue() + "%' ";
                             break;
@@ -76,7 +78,7 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
                             break;
                         case "tipo":
                             strQuery += "AND s.tipo = " + e.getValue() + " ";
-                            break;                          
+                            break;
                         case "personaSolicitante.id":
                             strQuery += "AND s.solicitantePersonasId.id =" + e.getValue() + " ";
                             break;
@@ -96,15 +98,15 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
                     }
                 }
             }
-       
+
             Query query = getEntityManager().createQuery(strQuery);
-            
-           if (paramConsulta.getParametroConsulta1() != null) {
+
+            if (paramConsulta.getParametroConsulta1() != null) {
                 query.setParameter("persona_id", paramConsulta.getParametroConsulta1());
             }
-           
+
             cant = (int) (long) query.getSingleResult();
-            
+
         } catch (NoResultException e) {
             cant = 0;
         } catch (Exception e) {
@@ -120,20 +122,23 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
         List<Solicitud> listResult = new ArrayList();
         try {
             String strQuery = " FROM GpSolicitudes s "
-                    + "WHERE 1 = 1 ";  
-            
+                    + "WHERE 1 = 1 ";
+
             if (paramConsulta.getParametroConsulta1() != null) {
                 strQuery += " AND (";
-                strQuery +=     " s.solicitantePersonasId.id = :persona_id OR";
-                strQuery +=     " s.directivoPersonasId.id   = :persona_id OR";
-                strQuery +=     " s.sistemaPersonasId.id     = :persona_id OR";
-                strQuery +=     " s.asignadoPersonasId.id    = :persona_id ";
+                strQuery += " s.solicitantePersonasId.id = :persona_id OR";
+                strQuery += " s.directivoPersonasId.id   = :persona_id OR";
+                strQuery += " s.sistemaPersonasId.id     = :persona_id OR";
+                strQuery += " s.asignadoPersonasId.id    = :persona_id ";
                 strQuery += " ) ";
             }
-            
+
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
+                        case "id":
+                            strQuery += "AND s.id = " + (String) e.getValue() + " ";
+                            break;
                         case "nombre":
                             strQuery += "AND s.nombre LIKE '%" + (String) e.getValue() + "%' ";
                             break;
@@ -181,19 +186,19 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
             } else {
                 strQuery += " s.sistemasId.nombre ASC, s.orden ASC, s.fechaHoraCrea DESC";
             }
-            
+
             Query query = getEntityManager().createQuery(strQuery);
-            
+
             if (paramConsulta.getParametroConsulta1() != null) {
                 query.setParameter("persona_id", paramConsulta.getParametroConsulta1());
             }
-            
+
             List<GpSolicitudes> list = query
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     .getResultList();
             for (GpSolicitudes per : list) {
-                Solicitud solicitud  = castEntidadNegocio(per);
+                Solicitud solicitud = castEntidadNegocio(per);
                 habilitarAutorizacionSolicitud(solicitud, paramConsulta);
                 listResult.add(solicitud);
             }
@@ -206,7 +211,7 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
         }
         return listResult;
     }
-      
+
     @Override
     public Solicitud consultar(int id) throws Exception {
         Solicitud objRes = null;
@@ -279,13 +284,13 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
             query.setParameter("prioridad", gpSolicitudes.getPrioridad());
             query.setParameter("maeEstado", gpSolicitudes.getMaeEstado());
             query.setParameter("orden", gpSolicitudes.getOrden());
-            
+
             query.setParameter("sistemasId", gpSolicitudes.getSistemasId().getId());
             query.setParameter("directivoPersonasId", gpSolicitudes.getDirectivoPersonasId().getId());
             query.setParameter("sistemaPersonasId", gpSolicitudes.getSistemaPersonasId().getId());
             query.setParameter("solicitantePersonasId", gpSolicitudes.getSolicitantePersonasId().getId());
             query.setParameter("asignadoPersonasId", gpSolicitudes.getAsignadoPersonasId().getId());
-            
+
             query.setParameter("usuarioCrear", gpSolicitudes.getUsuarioCrear());
             query.setParameter("terminalCrea", gpSolicitudes.getTerminalCrea());
             query.setParameter("fechaHoraCrea", gpSolicitudes.getFechaHoraCrea());
@@ -295,7 +300,7 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
             query.setParameter("id", gpSolicitudes.getId());
 
             query.executeUpdate();
-            
+
         } catch (NoResultException e) {
 
         } catch (Exception e) {
@@ -304,11 +309,11 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
             cerrarEntityManager();
         }
     }
-    
-     @Override
+
+    @Override
     public void actualizarOrden(Solicitud obj) throws Exception {
         try {
-            
+
             String hql = "UPDATE GpSolicitudes SET"
                     + " orden =:inOrden "
                     + " WHERE id =:id";
@@ -348,14 +353,14 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
     public List<Solicitud> consultarTodos(int empresaId, Integer usuarioId) throws Exception {
         List<Solicitud> listResult = new ArrayList();
         try {
-            
+
             String strQuery = "FROM GpSolicitudes s "
                     + "WHERE s.empresasId.id = :empresa_id ";
             if (usuarioId != null) {
                 strQuery += "AND s.personasId.usuariosId.id = :usuario_id ";
             }
             strQuery += "ORDER BY s.fechaHoraCrea ASC";
-                   
+
             Query query = getEntityManager().createQuery(strQuery);
             query.setParameter("empresa_id", empresaId);
             if (usuarioId != null) {
@@ -365,7 +370,7 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
             for (GpSolicitudes per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
-          
+
         } catch (NoResultException e) {
             listResult = new ArrayList();
         } catch (Exception e) {
@@ -375,21 +380,21 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
         }
         return listResult;
     }
-    
-     @Override
+
+    @Override
     public int consultarCantidadPorSistemas(int idSistema) throws Exception {
         int cant = 0;
-        try {        
+        try {
             String strQuery = "SELECT COUNT(s) FROM GpSolicitudes s "
                     + "WHERE s.sistemasId.id = :sistemas_id ";
-  
+
             strQuery += "ORDER BY s.fechaHoraCrea ASC";
-                   
+
             Query query = getEntityManager().createQuery(strQuery);
             query.setParameter("sistemas_id", idSistema);
-      
+
             cant = (int) (long) query.getSingleResult();
-          
+
         } catch (NoResultException e) {
             cant = 0;
         } catch (Exception e) {
@@ -403,34 +408,34 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
     public static Solicitud castEntidadNegocio(GpSolicitudes per) {
         Solicitud obj = new Solicitud();
         obj.setId(per.getId());
-        if(per.getSolicitantePersonasId() != null){
-           obj.setPersonaSolicitante( new Persona( 
-                                      per.getSolicitantePersonasId().getId(),
-                                      per.getSolicitantePersonasId().getNombreCompleto()
-           ) );
+        if (per.getSolicitantePersonasId() != null) {
+            obj.setPersonaSolicitante(new Persona(
+                    per.getSolicitantePersonasId().getId(),
+                    per.getSolicitantePersonasId().getNombreCompleto()
+            ));
         }
-      
-        if(per.getDirectivoPersonasId() != null){
-             obj.setPersonaDirectivo( new Persona(
-                                       per.getDirectivoPersonasId().getId(),
-                                       per.getDirectivoPersonasId().getNombreCompleto()
-             ) );
+
+        if (per.getDirectivoPersonasId() != null) {
+            obj.setPersonaDirectivo(new Persona(
+                    per.getDirectivoPersonasId().getId(),
+                    per.getDirectivoPersonasId().getNombreCompleto()
+            ));
         }
-       
+
         if (per.getSistemasId() != null) {
             obj.setSistemas(new Sistema(
                     per.getSistemasId().getId(),
                     per.getSistemasId().getNombre(),
                     per.getSistemasId().getDescripcion(),
                     per.getSistemasId().getMaeTipoSistema()
-             ) );
+            ));
         }
-        
-        if( per.getSistemaPersonasId() != null ){
-                obj.setPersonaSistema( new Persona(
-                        per.getSistemaPersonasId().getId(),
-                        per.getSistemaPersonasId().getNombreCompleto()
-                ) );
+
+        if (per.getSistemaPersonasId() != null) {
+            obj.setPersonaSistema(new Persona(
+                    per.getSistemaPersonasId().getId(),
+                    per.getSistemaPersonasId().getNombreCompleto()
+            ));
         }
 
         if (per.getAsignadoPersonasId() != null) {
@@ -439,67 +444,67 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
                     per.getAsignadoPersonasId().getNombreCompleto()
             ));
         }
-        
-        obj.setNombre( per.getNombre() );
-        obj.setTipo( per.getTipo() );
-        obj.setQue( per.getQue() );
-        obj.setPara( per.getPara() );
-        obj.setComo( per.getComo() );
-        obj.setCriteriosAceptacion( per.getCriteriosAceptacion() );
-        obj.setProcesosAfectados( per.getProcesosAfectados() );
-        obj.setPrioridad( per.getPrioridad() );
-        obj.setMaeEstado( per.getMaeEstado() );
-        obj.setOrden( per.getOrden() );
-        obj.setUsuarioCrea( per.getUsuarioCrear() );
-        obj.setUsuarioModifica( per.getUsuarioModifica() );
-        obj.setFechaHoraCrea( per.getFechaHoraCrea() );
-        obj.setFechaHoraModifica( per.getFechaHoraModifica() );
-        obj.setTerminalCrea( per.getTerminalCrea() );
-        obj.setTerminalModifica( per.getTerminalModifica() );
+
+        obj.setNombre(per.getNombre());
+        obj.setTipo(per.getTipo());
+        obj.setQue(per.getQue());
+        obj.setPara(per.getPara());
+        obj.setComo(per.getComo());
+        obj.setCriteriosAceptacion(per.getCriteriosAceptacion());
+        obj.setProcesosAfectados(per.getProcesosAfectados());
+        obj.setPrioridad(per.getPrioridad());
+        obj.setMaeEstado(per.getMaeEstado());
+        obj.setOrden(per.getOrden());
+        obj.setUsuarioCrea(per.getUsuarioCrear());
+        obj.setUsuarioModifica(per.getUsuarioModifica());
+        obj.setFechaHoraCrea(per.getFechaHoraCrea());
+        obj.setFechaHoraModifica(per.getFechaHoraModifica());
+        obj.setTerminalCrea(per.getTerminalCrea());
+        obj.setTerminalModifica(per.getTerminalModifica());
         return obj;
     }
-    
+
     public static GpSolicitudes castNegocioEntidad(Solicitud obj) {
         GpSolicitudes per = new GpSolicitudes();
-        per.setId( obj.getId() );
-        per.setSolicitantePersonasId( new Personas(obj.getPersonaSolicitante().getId()) );
-        per.setDirectivoPersonasId( new Personas(obj.getPersonaDirectivo().getId()) );
-        per.setSistemasId( new Sistemas(obj.getSistemas().getId()) );
-        per.setSistemaPersonasId( new Personas(obj.getPersonaSistema().getId()) );
-        per.setAsignadoPersonasId( new Personas(obj.getPersonaAsignada().getId()) );
-        per.setNombre( obj.getNombre() );
-        per.setTipo( obj.getTipo() );
-        per.setQue( obj.getQue() );
-        per.setPara( obj.getPara() );
-        per.setComo( obj.getComo() );
-        per.setCriteriosAceptacion( obj.getCriteriosAceptacion() );
-        per.setProcesosAfectados( obj.getProcesosAfectados() );
-        per.setPrioridad( obj.getPrioridad() );
-        per.setMaeEstado( obj.getMaeEstado() );
-        per.setOrden( obj.getOrden() );
-        per.setUsuarioCrear( obj.getUsuarioCrea() );
-        per.setUsuarioModifica( obj.getUsuarioModifica() );
-        per.setFechaHoraCrea( obj.getFechaHoraCrea() );
-        per.setFechaHoraModifica( obj.getFechaHoraModifica() );
-        per.setTerminalCrea( obj.getTerminalCrea() );
-        per.setTerminalModifica( obj.getTerminalModifica() );
+        per.setId(obj.getId());
+        per.setSolicitantePersonasId(new Personas(obj.getPersonaSolicitante().getId()));
+        per.setDirectivoPersonasId(new Personas(obj.getPersonaDirectivo().getId()));
+        per.setSistemasId(new Sistemas(obj.getSistemas().getId()));
+        per.setSistemaPersonasId(new Personas(obj.getPersonaSistema().getId()));
+        per.setAsignadoPersonasId(new Personas(obj.getPersonaAsignada().getId()));
+        per.setNombre(obj.getNombre());
+        per.setTipo(obj.getTipo());
+        per.setQue(obj.getQue());
+        per.setPara(obj.getPara());
+        per.setComo(obj.getComo());
+        per.setCriteriosAceptacion(obj.getCriteriosAceptacion());
+        per.setProcesosAfectados(obj.getProcesosAfectados());
+        per.setPrioridad(obj.getPrioridad());
+        per.setMaeEstado(obj.getMaeEstado());
+        per.setOrden(obj.getOrden());
+        per.setUsuarioCrear(obj.getUsuarioCrea());
+        per.setUsuarioModifica(obj.getUsuarioModifica());
+        per.setFechaHoraCrea(obj.getFechaHoraCrea());
+        per.setFechaHoraModifica(obj.getFechaHoraModifica());
+        per.setTerminalCrea(obj.getTerminalCrea());
+        per.setTerminalModifica(obj.getTerminalModifica());
         return per;
     }
-    
-    private void habilitarAutorizacionSolicitud(Solicitud solicitud,  ParamConsulta paramConsulta) {
+
+    private void habilitarAutorizacionSolicitud(Solicitud solicitud, ParamConsulta paramConsulta) {
         boolean habilitarAutorizacion = false;
-        Integer idPersonaAutenticada =  (Integer) paramConsulta.getParametroConsulta2();
+        Integer idPersonaAutenticada = (Integer) paramConsulta.getParametroConsulta2();
         //Integer idEstadoValidoAutorizar =  (Integer) paramConsulta.getParametroConsulta3();
-   
-        if ( Objects.equals(solicitud.getPersonaDirectivo().getId(), idPersonaAutenticada) || 
-             Objects.equals(solicitud.getPersonaSistema().getId(), idPersonaAutenticada)   ||
-             Objects.equals(solicitud.getPersonaAsignada().getId(), idPersonaAutenticada) ) {
+
+        if (Objects.equals(solicitud.getPersonaDirectivo().getId(), idPersonaAutenticada)
+                || Objects.equals(solicitud.getPersonaSistema().getId(), idPersonaAutenticada)
+                || Objects.equals(solicitud.getPersonaAsignada().getId(), idPersonaAutenticada)) {
             habilitarAutorizacion = true;
         }
-        
+
         solicitud.setHabilitarAutorizacion(habilitarAutorizacion);
     }
-    
+
     /* ADJUNTOS */
     @Override
     public List<SolicitudAdjunto> consultarAdjuntos(Integer solicitudId) throws java.lang.Exception {
@@ -559,7 +564,7 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
         }
         return obj;
     }
-    
+
     public static GpSolicitudAdjuntos castNegocioEntidad(SolicitudAdjunto obj) {
         GpSolicitudAdjuntos per = new GpSolicitudAdjuntos();
         per.setId(obj.getId());
@@ -573,7 +578,7 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
         per.setFechaHoraCrea(obj.getFechaHoraCrea());
         return per;
     }
-    
+
     public static GpSolicitudAdjuntos castNegocioEntidad(GpSolicitudAdjuntos obj) {
         GpSolicitudAdjuntos per = new GpSolicitudAdjuntos();
         per.setId(obj.getId());
@@ -589,8 +594,8 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
         per.setFechaHoraCrea(obj.getFechaHoraCrea());
         return per;
     }
-    
-        public static SolicitudAdjunto castEntidadNegocio(GpSolicitudAdjuntos per) {
+
+    public static SolicitudAdjunto castEntidadNegocio(GpSolicitudAdjuntos per) {
         SolicitudAdjunto obj = new SolicitudAdjunto();
         obj.setId(per.getId());
         obj.setSolicitud(new Solicitud(per.getGpSolicitudesId().getId()));
@@ -604,5 +609,5 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
         obj.setFechaHoraCrea(per.getFechaHoraCrea());
         return obj;
     }
-    
+
 }

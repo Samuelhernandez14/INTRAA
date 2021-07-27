@@ -15,7 +15,6 @@ import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.ejb.entidades.Areas;
 import com.saviasaludeps.intrasavia.ejb.entidades.Empresas;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpConfiguracion;
-import com.saviasaludeps.intrasavia.ejb.entidades.GpProyectos;
 import com.saviasaludeps.intrasavia.ejb.entidades.Usuarios;
 import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import java.util.ArrayList;
@@ -634,7 +633,7 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
     @Override
     public List<Persona> consultarTodasPorNombre(int empresaId, String nombre) throws Exception {
         List<Persona> listResult = new ArrayList();
-        if (nombre.isEmpty() || nombre == null) {
+        if (nombre == null || nombre.isEmpty()) {
             return listResult;
         }
         try {
@@ -792,21 +791,23 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
     public List<Persona> consultarTodasFiltroAreaCargo(int empresaId, Integer personaId, Integer personaDirectivoId) throws Exception {
         List<Persona> listResult = new ArrayList();
         try {
-            String strQuery = "SELECT p.areasId.personasId FROM Personas p "
+            String strQuery = "SELECT p.areasId.personasId "
+                    + "FROM Personas p "
                     + "INNER JOIN p.areasId a "
-                    + "LEFT JOIN p.areasId a "
+                    + "LEFT JOIN a.personasId pd "
+//                    + "LEFT JOIN p.areasId a "
                     + "WHERE p.empresasId.id = :empresaid ";
             if (personaId != null && personaDirectivoId == null) {
-                strQuery += "AND p.id = :personaid ";
+                strQuery += "AND p.id = :persona_id ";
             }
             if (personaDirectivoId != null && personaId == null) {
-                strQuery += "AND p.id = :persona_directivo_id ";
+                strQuery += "AND pd.id = :persona_directivo_id ";
             }
             strQuery += "ORDER BY p.nombreCompleto ASC";
             Query query = getEntityManager().createQuery(strQuery);
             query.setParameter("empresaid", empresaId);
             if (personaId != null) {
-                query.setParameter("personaid", personaId);
+                query.setParameter("persona_id", personaId);
             }
             if (personaDirectivoId != null) {
                 query.setParameter("persona_directivo_id", personaDirectivoId);
