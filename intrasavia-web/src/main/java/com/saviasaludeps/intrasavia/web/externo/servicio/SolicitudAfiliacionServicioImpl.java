@@ -119,7 +119,7 @@ public class SolicitudAfiliacionServicioImpl extends AccionesBO implements Solic
     private void guardarAfiliado(SolicitudAfiliacionBean bean) {
         try {
             String rutaDescarga = PropApl.getInstance().get(PropApl.RUTA_ADJUNTOS_SOLICITUDES);
-            if (rutaDescarga == null || rutaDescarga == "") {
+            if (rutaDescarga == null || rutaDescarga.equals("")) {
                 bean.addError("Error configure la ruta adjunto de solicitudes en tabla parametros");
                 return;
             }
