@@ -9,20 +9,19 @@ import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import java.io.Serializable;
 
-
 public class SolicitudHistorico extends Auditoria implements Serializable {
 
     private static final long serialVersionUID = 1L;
     private Integer id;
-    private String tipo;
+    private int tipo;
     private int maeEstado;
     private String descripcion;
     private Solicitud solicitud;
     private Persona persona;
-    
-    public static String TIPO_HISTORICO_CREACION      = "1";
-    public static String TIPO_HISTORICO_ACTUALIZACION = "2";
- 
+
+    public static int TIPO_HISTORICO_CREACION = 1;
+    public static int TIPO_HISTORICO_ACTUALIZACION = 2;
+
     public Integer getId() {
         return id;
     }
@@ -31,11 +30,11 @@ public class SolicitudHistorico extends Auditoria implements Serializable {
         this.id = id;
     }
 
-    public String getTipo() {
+    public int getTipo() {
         return tipo;
     }
 
-    public void setTipo(String tipo) {
+    public void setTipo(int tipo) {
         this.tipo = tipo;
     }
 
@@ -70,10 +69,10 @@ public class SolicitudHistorico extends Auditoria implements Serializable {
     public void setPersona(Persona persona) {
         this.persona = persona;
     }
-    
+
     @Override
     public String toString() {
         return "SolicitudHistorico{" + "id=" + id + ", tipo=" + tipo + ", maeEstado=" + maeEstado + ", descripcion=" + descripcion + ", solicitud=" + solicitud + '}';
     }
- 
+
 }
