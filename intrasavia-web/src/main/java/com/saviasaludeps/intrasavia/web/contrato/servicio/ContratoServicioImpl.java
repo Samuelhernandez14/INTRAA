@@ -298,7 +298,7 @@ public class ContratoServicioImpl extends AccionesBO implements ContratoServicio
             bean.setHashAreas(hashAreas);
             //CARGAR PERSONAS
             HashMap<Integer, Persona> hashPersonas = new HashMap();
-            List<Persona> listaPersonas = getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
+            List<Persona> listaPersonas = getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId(), Persona.MODULO_CONTRATOS);
             for (Persona persona : listaPersonas) {
                 hashPersonas.put(persona.getId(), persona);
             }

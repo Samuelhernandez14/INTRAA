@@ -75,7 +75,7 @@ public class TareaBean extends Url {
     public TareaBean() {
         this.objeto = new Tarea();
         Modulo mod = super.validarModulo(Modulo.ID_TAREAS);
-        if (mod == null || getConexion().getUsuario().getPersona() == null || (getConexion().getUsuario().getPersona().getModProyectos() == false)) {
+        if (mod == null || getConexion().getUsuario().getPersona() == null || (getConexion().getUsuario().getPersona().isModProyectos() == false)) {
             super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(mod);

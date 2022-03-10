@@ -28,7 +28,7 @@ import org.primefaces.model.SortOrder;
 @ManagedBean
 @ViewScoped
 public class SistemaBean extends Url {
-
+    
     private SistemaServicioIface personaServicio;
     private Sistema objeto;
     private List<Sistema> registros;
@@ -251,6 +251,14 @@ public class SistemaBean extends Url {
 
         }
         generarMensajes();        
+    }
+    
+    public String estiloTachado(int estado){
+        if(estado == Persona.ESTADO_MAE_ACTIVO){
+            return "";
+        }else{
+            return "text-decoration:line-through; color: red;";
+        }
     }
     
 }

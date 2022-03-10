@@ -733,9 +733,10 @@ public class UsuarioServicio extends GenericoServicio implements UsuarioRemoto {
                 }
             }
             //Accesos a modulos
-            obj.getPersona().setModProyectos(personas.getModProyectos());
             obj.getPersona().setModContratos(personas.getModContratos());
+            obj.getPersona().setModProyectos(personas.getModProyectos());
             obj.getPersona().setModSistemas(personas.getModSistemas());
+            obj.getPersona().setModSolicitudesDllo(personas.getModSolicitudesDesarrollo());
 //            Persona persona = PersonaServicio.castEntidadNegocio(per.getPersonasList().get(0));
 //            obj.setPersona(persona);
         }

@@ -21,6 +21,7 @@ import javax.ejb.Local;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
+import javax.persistence.Query;
 
 /**
  *
@@ -45,6 +46,9 @@ public class SistemaServicio extends GenericoServicio implements SistemaLocal, S
                             break;
                         case "nombre":
                             strQuery += "AND s.nombre LIKE '%" + (String) e.getValue() + "%' ";
+                            break;
+                        case "persona.id":
+                            strQuery += "AND s.personasId.id = " + e.getValue() + " ";
                             break;
                     }
                 }
@@ -76,6 +80,9 @@ public class SistemaServicio extends GenericoServicio implements SistemaLocal, S
                             break;
                         case "nombre":
                             strQuery += "AND s.nombre LIKE '%" + (String) e.getValue() + "%' ";
+                            break;
+                        case "persona.id":
+                            strQuery += "AND s.personasId.id = " + e.getValue() + " ";
                             break;
                     }
                 }
@@ -140,9 +147,28 @@ public class SistemaServicio extends GenericoServicio implements SistemaLocal, S
     @Override
     public void actualizar(Sistema obj) throws Exception {
         try {
-            getEntityManager().merge(castNegocioEntidad(obj));
+//            getEntityManager().merge(castNegocioEntidad(obj));
+            String hql = "UPDATE Sistemas SET "
+                    + "maeTipoSistema = :maeTipoSistema, "
+                    + "nombre = :nombre, "
+                    + "descripcion = :descripcion, "
+                    + "personasId.id = :personasId, "
+                    + "usuarioModifica = :usuarioModifica, "
+                    + "terminalModifica = :terminalModifica, "
+                    + "fechaHoraModifica = :fechaHoraModifica "
+                    + "WHERE id = :id";
+            Query query = getEntityManager().createQuery(hql);
+            query.setParameter("maeTipoSistema", obj.getMaeTipoSistema());
+            query.setParameter("nombre", obj.getNombre());
+            query.setParameter("descripcion", obj.getDescripcion());
+            query.setParameter("personasId", obj.getPersona().getId());
+            query.setParameter("usuarioModifica", obj.getUsuarioModifica());
+            query.setParameter("terminalModifica", obj.getTerminalModifica());
+            query.setParameter("fechaHoraModifica", obj.getFechaHoraModifica());
+            query.setParameter("id", obj.getId());
+            query.executeUpdate();
         } catch (NoResultException e) {
-
+            Exception(ACTUALIZAR, "No se encontro registro para editar");
         } catch (Exception e) {
             Exception(ACTUALIZAR, e);
         } finally {
@@ -191,24 +217,25 @@ public class SistemaServicio extends GenericoServicio implements SistemaLocal, S
         }
         return listResult;
     }
-    
+
     public static Sistema castEntidadNegocio(Sistemas per) {
         Sistema obj = new Sistema();
         obj.setId(per.getId());
         obj.setMaeTipoSistema(per.getMaeTipoSistema());
         obj.setNombre(per.getNombre());
         obj.setDescripcion(per.getDescripcion());
-        if(per.getPersonasId()!= null){
+        if (per.getPersonasId() != null) {
             Persona persona = new Persona(per.getPersonasId().getId());
             persona.setNombres(per.getPersonasId().getNombres());
             persona.setApellidos(per.getPersonasId().getApellidos());
             persona.setNombreCompleto(per.getPersonasId().getNombreCompleto());
-            if(per.getPersonasId().getAreasId()!=null){
-                Area area = new Area (per.getPersonasId().getId());
-                area.setNombre(per.getPersonasId().getAreasId().getNombre());
-                area.setId(per.getPersonasId().getAreasId().getId());
-                persona.setArea(area);
-            }
+            persona.setMaeEstado(per.getPersonasId().getMaeEstado());
+//            if (per.getPersonasId().getAreasId() != null) {
+//                Area area = new Area(per.getPersonasId().getId());
+//                area.setNombre(per.getPersonasId().getAreasId().getNombre());
+//                area.setId(per.getPersonasId().getAreasId().getId());
+//                persona.setArea(area);
+//            }
             obj.setPersona(persona);
         }
 
@@ -229,7 +256,7 @@ public class SistemaServicio extends GenericoServicio implements SistemaLocal, S
         per.setMaeTipoSistema(obj.getMaeTipoSistema());
         per.setNombre(obj.getNombre());
         per.setDescripcion(obj.getDescripcion());
-        if(obj.getPersona() != null){
+        if (obj.getPersona() != null) {
             per.setPersonasId(new Personas(obj.getPersona().getId()));
         }
         //Auditoria

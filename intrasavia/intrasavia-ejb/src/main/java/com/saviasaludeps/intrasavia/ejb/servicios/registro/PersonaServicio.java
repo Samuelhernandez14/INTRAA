@@ -197,7 +197,8 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
                     + "fechaNacimiento = :fechaNacimiento, "
                     + "modProyectos = :modProyectos, "
                     + "modContratos = :modContratos, "
-                    + "modSistemas = :modSistemas, ";
+                    + "modSistemas = :modSistemas, "
+                    + "modSolicitudesDesarrollo = :modSolicitudesDesarrollo, ";
             if (obj.getEmpresa() != null
                     && obj.getEmpresa().getId() > 0) {
                 hql += "empresasId.id = :empresasId, ";
@@ -232,9 +233,10 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
             query.setParameter("telefono", obj.getTelefono());
             query.setParameter("celular", obj.getCelular());
             query.setParameter("fechaNacimiento", obj.getFechaNacimiento());
-            query.setParameter("modProyectos", obj.getModProyectos());
-            query.setParameter("modContratos", obj.getModContratos());
-            query.setParameter("modSistemas", obj.getModSistemas());
+            query.setParameter("modProyectos", obj.isModProyectos());
+            query.setParameter("modContratos", obj.isModContratos());
+            query.setParameter("modSistemas", obj.isModSistemas());
+            query.setParameter("modSolicitudesDesarrollo", obj.isModSolicitudesDllo());
             if (obj.getEmpresa() != null
                     && obj.getEmpresa().getId() > 0) {
                 query.setParameter("empresasId", obj.getEmpresa().getId());
@@ -326,9 +328,9 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
                     case Persona.MODULO_SISTEMAS:
                         strQuery += "AND modSistemas = TRUE ";
                         break;
-                    case Persona.MODULO_EVALUACION_DESEMPENO:
-                        strQuery += "AND modEvaluacionDesempeno = TRUE ";
-                        break;
+//                    case Persona.MODULO_EVALUACION_DESEMPENO:
+//                        strQuery += "AND modEvaluacionDesempeno = TRUE ";
+//                        break;
                 }
             }
             strQuery += "ORDER BY p.nombreCompleto ASC";
@@ -372,9 +374,9 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
                         case Persona.MODULO_SISTEMAS:
                             strQuery += "AND modSistemas = TRUE ";
                             break;
-                        case Persona.MODULO_EVALUACION_DESEMPENO:
-                            strQuery += "AND modEvaluacionDesempeno = TRUE ";
-                            break;
+//                        case Persona.MODULO_EVALUACION_DESEMPENO:
+//                            strQuery += "AND modEvaluacionDesempeno = TRUE ";
+//                            break;
                     }
                 }
             } else {
@@ -435,9 +437,9 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
                         case Persona.MODULO_SISTEMAS:
                             strQuery += "AND p.modSistemas = TRUE ";
                             break;
-                        case Persona.MODULO_EVALUACION_DESEMPENO:
-                            strQuery += "AND p.modEvaluacionDesempeno = TRUE ";
-                            break;
+//                        case Persona.MODULO_EVALUACION_DESEMPENO:
+//                            strQuery += "AND p.modEvaluacionDesempeno = TRUE ";
+//                            break;
                     }
                 }
                 query = getEntityManager().createQuery(strQuery);
@@ -474,9 +476,9 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
                         case Persona.MODULO_SISTEMAS:
                             strQuery += "AND p.modSistemas = TRUE ";
                             break;
-                        case Persona.MODULO_EVALUACION_DESEMPENO:
-                            strQuery += "AND p.modEvaluacionDesempeno = TRUE ";
-                            break;
+//                        case Persona.MODULO_EVALUACION_DESEMPENO:
+//                            strQuery += "AND p.modEvaluacionDesempeno = TRUE ";
+//                            break;
                     }
                 }
                 query = getEntityManager().createQuery(strQuery);
@@ -512,9 +514,9 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
                         case Persona.MODULO_SISTEMAS:
                             strQuery += "AND p.modSistemas = TRUE ";
                             break;
-                        case Persona.MODULO_EVALUACION_DESEMPENO:
-                            strQuery += "AND p.modEvaluacionDesempeno = TRUE ";
-                            break;
+//                        case Persona.MODULO_EVALUACION_DESEMPENO:
+//                            strQuery += "AND p.modEvaluacionDesempeno = TRUE ";
+//                            break;
                     }
                 }
                 query = getEntityManager().createQuery(strQuery);
@@ -608,9 +610,9 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
                     case Persona.MODULO_SISTEMAS:
                         strQuery += "AND p.modSistemas = TRUE ";
                         break;
-                    case Persona.MODULO_EVALUACION_DESEMPENO:
-                        strQuery += "AND p.modEvaluacionDesempeno = TRUE ";
-                        break;
+//                    case Persona.MODULO_EVALUACION_DESEMPENO:
+//                        strQuery += "AND p.modEvaluacionDesempeno = TRUE ";
+//                        break;
                 }
             }
             strQuery += "ORDER BY p.nombres ASC";
@@ -712,9 +714,10 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
         obj.setArea(area);
         obj.setMaeCargo(per.getMaeCargo());
         obj.setMaeSede(per.getMaeSede());
-        obj.setModProyectos(per.getModProyectos());
         obj.setModContratos(per.getModContratos());
+        obj.setModProyectos(per.getModProyectos());
         obj.setModSistemas(per.getModSistemas());
+        obj.setModSolicitudesDllo(per.getModSolicitudesDesarrollo());
         //Auditoría
         obj.setFechaNacimiento(per.getFechaNacimiento());
         obj.setUsuarioCrea(per.getUsuarioCrea());
@@ -749,9 +752,10 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
         per.setAreasId(new Areas(obj.getArea().getId()));
         per.setMaeCargo(obj.getMaeCargo());
         per.setMaeSede(obj.getMaeSede());
-        per.setModProyectos(obj.getModProyectos());
-        per.setModContratos(obj.getModContratos());
-        per.setModSistemas(obj.getModSistemas());
+        per.setModContratos(obj.isModContratos());
+        per.setModProyectos(obj.isModProyectos());
+        per.setModSistemas(obj.isModSistemas());
+        per.setModSolicitudesDesarrollo(obj.isModSolicitudesDllo());
         //Auditoria
         per.setFechaNacimiento(obj.getFechaNacimiento());
         per.setUsuarioCrea(obj.getUsuarioCrea());
@@ -795,7 +799,7 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
                     + "FROM Personas p "
                     + "INNER JOIN p.areasId a "
                     + "LEFT JOIN a.personasId pd "
-//                    + "LEFT JOIN p.areasId a "
+                    //                    + "LEFT JOIN p.areasId a "
                     + "WHERE p.empresasId.id = :empresaid ";
             if (personaId != null && personaDirectivoId == null) {
                 strQuery += "AND p.id = :persona_id ";
@@ -822,6 +826,50 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
             listResult = new ArrayList();
         } catch (Exception e) {
             Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+
+    @Override
+    public List<Persona> consultarJefesDeArea(int empresaId, Integer modulo) {
+        List<Persona> listResult = new ArrayList();
+        try {
+            String strQuery = "SELECT p "
+                    + "FROM Areas a "
+                    + "INNER JOIN a.personasId p "
+                    + "WHERE p.empresasId.id = :empresaid ";
+            if (modulo != null) {
+                switch (modulo) {
+                    case Persona.MODULO_PROYECTOS:
+                        strQuery += "AND p.modProyectos = TRUE ";
+                        break;
+                    case Persona.MODULO_SOLICITUDES_DESARROLLO:
+                        strQuery += "AND p.modSolicitudesDesarrollo = TRUE ";
+                        break;
+                    case Persona.MODULO_CONTRATOS:
+                        strQuery += "AND p.modContratos = TRUE ";
+                        break;
+                    case Persona.MODULO_SISTEMAS:
+                        strQuery += "AND p.modSistemas = TRUE ";
+                        break;
+//                    case Persona.MODULO_EVALUACION_DESEMPENO:
+//                        strQuery += "AND p.modEvaluacionDesempeno = TRUE ";
+//                        break;
+                }
+            }
+            strQuery += "ORDER BY p.nombreCompleto ASC";
+            Query query = getEntityManager().createQuery(strQuery);
+            query.setParameter("empresaid", empresaId);
+            List<Personas> list = query.getResultList();
+            for (Personas per : list) {
+                listResult.add(castEntidadNegocio(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            listResult = new ArrayList();
         } finally {
             cerrarEntityManager();
         }

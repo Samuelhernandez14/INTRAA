@@ -102,5 +102,16 @@ public class Auditoria implements Serializable{
         }
         return strCss;
     }
+    
+    public String getAuditoriaCrea() {
+         return "USUARIO: " + usuarioCrea + " - FECHA HORA: " + fechaHoraCrea;
+    }
+
+    public String getAuditoriaModifica() {
+        if( !"".equals(this.getUsuarioModifica()) && this.getUsuarioModifica() != null ){
+            return "USUARIO: " + usuarioModifica + " - FECHA HORA: " + fechaHoraModifica;
+        }
+        return "";
+    }
 
 }

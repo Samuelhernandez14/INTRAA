@@ -16,6 +16,8 @@ import java.util.Date;
 import java.util.List;
 
 public class Persona extends Auditoria implements Serializable{
+    
+    public static int ESTADO_MAE_ACTIVO = 418;
 
     public static final int TIPO_EMPLEADO = 0;
     public static final int TIPO_MISION = 1;
@@ -27,7 +29,7 @@ public class Persona extends Auditoria implements Serializable{
     public static final int MODULO_SOLICITUDES_DESARROLLO = 2;
     public static final int MODULO_CONTRATOS = 3;
     public static final int MODULO_SISTEMAS = 4;
-    public static final int MODULO_EVALUACION_DESEMPENO = 5;
+//    public static final int MODULO_EVALUACION_DESEMPENO = 5;
 
     private Integer id;
     private Empresa empresa;
@@ -44,6 +46,7 @@ public class Persona extends Auditoria implements Serializable{
     private boolean modProyectos;
     private boolean modContratos;
     private boolean modSistemas; 
+    private boolean modSolicitudesDllo; 
     private String documento;
     private String nombres;
     private String apellidos;
@@ -69,6 +72,12 @@ public class Persona extends Auditoria implements Serializable{
     public Persona(Integer id, String nombreCompleto) {
         this.id = id;
         this.nombreCompleto = nombreCompleto;
+    }
+    
+    public Persona(Integer id, String nombreCompleto, int maeEstado) {
+        this.id = id;
+        this.nombreCompleto = nombreCompleto;
+        this.maeEstado = maeEstado;
     }
 
     public Persona(Integer id, int maeTipoDocumento, String documento, String nombreCompleto) {
@@ -270,7 +279,7 @@ public class Persona extends Auditoria implements Serializable{
         this.maeEstado = maeEstado;
     }
 
-    public boolean getModProyectos() {
+    public boolean isModProyectos() {
         return modProyectos;
     }
 
@@ -278,7 +287,7 @@ public class Persona extends Auditoria implements Serializable{
         this.modProyectos = modProyectos;
     }
 
-    public boolean getModContratos() {
+    public boolean isModContratos() {
         return modContratos;
     }
 
@@ -286,12 +295,20 @@ public class Persona extends Auditoria implements Serializable{
         this.modContratos = modContratos;
     }
 
-    public boolean getModSistemas() {
+    public boolean isModSistemas() {
         return modSistemas;
     }
 
     public void setModSistemas(boolean modSistemas) {
         this.modSistemas = modSistemas;
+    }
+
+    public boolean isModSolicitudesDllo() {
+        return modSolicitudesDllo;
+    }
+
+    public void setModSolicitudesDllo(boolean modSolicitudesDllo) {
+        this.modSolicitudesDllo = modSolicitudesDllo;
     }
 
     public List<GpConfiguracion> getListaGpConfiguracion() {

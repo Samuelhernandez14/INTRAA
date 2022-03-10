@@ -20,4 +20,25 @@ public interface SolicitudServicioIface {
      */
     void cargaInial(SolicitudBean bean);
     
+//    /**
+//     * 
+//     * @param bean 
+//     * @throws java.lang.Exception 
+//     */
+//    void autoCompletarPersonaAsignada(SolicitudBean bean)throws Exception;
+//    
+    /**
+     * 
+     * @param bean 
+     */
+    void autoCompletarPersonaSistema(SolicitudBean bean);
+    
+    /**
+     * 
+     * @param bean 
+     */
+    void modificarOrdenamiento(SolicitudBean bean);
+    
+    
+    
 }

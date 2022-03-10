@@ -23,6 +23,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
@@ -62,8 +64,9 @@ public class SolicitudBean extends Url {
     private HashMap<Integer, Persona> hashPersonasSistema;
     private SolicitudAdjunto adjunto;
     private List<SolicitudAdjunto> listaAdjuntos;
-    private final static int AUTORIZADO=128;
-    private final static int CANCELADO=418; 
+    private final static int ESTADO_MAE_AUTORIZADO = 128;
+    private final static int ESTADO_MAE_CANCELADO = 418;
+
     static {
         listaTiposSolicitud = Solicitud.getTipos();
         listaPrioridades = Solicitud.getPrioridades();
@@ -254,10 +257,12 @@ public class SolicitudBean extends Url {
         super.setAccion(ACCION_CREAR);
         super.setDoAccion(ACCION_CREAR);
         getSolicitudServicio().Accion(this);
-        this.getObjeto().setPersonaAsignada(getHashPersonasJefes().get(getObjeto().getPersonaDirectivo()));
-        RequestContext.getCurrentInstance().reset("frmCrear");
-        RequestContext.getCurrentInstance().update("frmCrear");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
+//        this.getObjeto().setPersonaAsignada(getHashPersonasJefes().get(getObjeto().getPersonaDirectivo()));
+        if (!isError()) {
+            RequestContext.getCurrentInstance().reset("frmCrear");
+            RequestContext.getCurrentInstance().update("frmCrear");
+            RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
+        }
         procesoFinal();
     }
 
@@ -273,28 +278,29 @@ public class SolicitudBean extends Url {
     public void editar(int _id) {
         getObjeto().setId(_id);
         super.setAccion(ACCION_EDITAR);
-        super.setDoAccion(ACCION_EDITAR);
         getSolicitudServicio().Accion(this);
-        if (getObjeto().getPersonaSolicitante() != null) {
-            getObjeto().setPersonaSolicitante(getHashPersonas().get(getObjeto().getPersonaSolicitante().getId()));
+        if (!isError()) {
+            RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
+            RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
+            RequestContext.getCurrentInstance().update("frmEditar:pAdjuntos");
+            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
         }
-        if (getObjeto().getPersonaDirectivo() != null) {
-            getObjeto().setPersonaDirectivo(getHashPersonasJefes().get(getObjeto().getPersonaDirectivo().getId()));
-        }
-        if (getObjeto().getSistemas() != null) {
-            getObjeto().setSistemas(getHashSistemas().get(getObjeto().getSistemas().getId()));
-        }
-        RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().update("frmEditar:pAdjuntos");
-        RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
         procesoFinal();
     }
-    
+
+    public void modificar() {
+        super.setAccion(ACCION_MODIFICAR);
+        getSolicitudServicio().Accion(this);
+        if (!super.isError()) {
+            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
+        }
+        procesoFinal();
+    }
+
     public void gestionar(int _id) {
         getObjeto().setId(_id);
         super.setAccion(ACCION_ADICIONAL_3);
-        super.setDoAccion(ACCION_EDITAR);
+        super.setDoAccion(ACCION_CREAR);
         getSolicitudServicio().Accion(this);
         if (getObjeto().getPersonaSolicitante() != null) {
             getObjeto().setPersonaSolicitante(getHashPersonas().get(getObjeto().getPersonaSolicitante().getId()));
@@ -311,46 +317,39 @@ public class SolicitudBean extends Url {
         procesoFinal();
     }
 
-    public void modificar() {
-        super.setAccion(ACCION_MODIFICAR);
-        getSolicitudServicio().Accion(this);
-        if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
-        }
-        procesoFinal();
-    }
-    
-    public void modificarGestion() {
+    public void guardarGestion() {
         super.setAccion(ACCION_ADICIONAL_3);
-        super.setDoAccion(ACCION_MODIFICAR);
+        super.setDoAccion(ACCION_GUARDAR);
         getSolicitudServicio().Accion(this);
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
-        }
-        procesoFinal();
-    }
-   
-    public void autorizar(int estado) {
-        if (estado==1){
-            this.objeto.setMaeEstado(AUTORIZADO);
-        } else {
-           this.objeto.setMaeEstado(CANCELADO);
-        }
-        super.setAccion(ACCION_ADICIONAL_2);
-        getSolicitudServicio().Accion(this);
-        if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoAutorizar').hide();");
         }
         procesoFinal();
     }
 
-    public void verSolicitarAutorizar(int _id) {
+    public void autorizar(int _id) {
         getObjeto().setId(_id);
-        super.setAccion(ACCION_VER);
+        super.setAccion(ACCION_ADICIONAL_2);
+        super.setDoAccion(ACCION_CREAR);
         getSolicitudServicio().Accion(this);
         RequestContext.getCurrentInstance().update("frmAutorizar:panelAutorizar");
         RequestContext.getCurrentInstance().reset("frmAutorizar:panelAutorizar");
         RequestContext.getCurrentInstance().execute("PF('dialogoAutorizar').show()");
+        procesoFinal();
+    }
+
+    public void guardarAutorizacion(int estado) {
+        if (estado == 1) {
+            this.objeto.setMaeEstado(ESTADO_MAE_AUTORIZADO);
+        } else {
+            this.objeto.setMaeEstado(ESTADO_MAE_CANCELADO);
+        }
+        super.setAccion(ACCION_ADICIONAL_2);
+        super.setDoAccion(ACCION_GUARDAR);
+        getSolicitudServicio().Accion(this);
+        if (!super.isError()) {
+            RequestContext.getCurrentInstance().execute("PF('dialogoAutorizar').hide();");
+        }
         procesoFinal();
     }
 
@@ -376,6 +375,10 @@ public class SolicitudBean extends Url {
                 case Url.ACCION_ADICIONAL_2:
                     RequestContext.getCurrentInstance().update("frmSolicitudes");
                     break;
+            }
+        } else {
+            if (getAccion() == Url.ACCION_LISTAR) {
+                RequestContext.getCurrentInstance().update("frmSolicitudes");
             }
         }
         generarMensajes();
@@ -410,9 +413,10 @@ public class SolicitudBean extends Url {
                 } else {
                     solicitudMovida.setOrden(ordeSolicitudCambiada);
                     this.setObjeto(solicitudMovida);
-                    super.setAccion(ACCION_ADICIONAL_3);
-                    super.setDoAccion(ACCION_ADICIONAL_3);
-                    getSolicitudServicio().Accion(this);
+//                    super.setAccion(ACCION_ADICIONAL_3);
+//                    super.setDoAccion(ACCION_ADICIONAL_3);
+//                    getSolicitudServicio().Accion(this);
+                    getSolicitudServicio().modificarOrdenamiento(this);
                     solicitudCambiada.setOrden(ordeSolicitudMovida);
                     this.setObjeto(solicitudCambiada);
                     super.setAccion(ACCION_ADICIONAL_3);
@@ -423,95 +427,49 @@ public class SolicitudBean extends Url {
         RequestContext.getCurrentInstance().update("frmSolicitudes");
     }
 
-    public void autoCompletarResponsableSistema() {
-        super.setAccion(ACCION_CREAR);
-        super.setDoAccion(ACCION_ADICIONAL_1);
-        getSolicitudServicio().Accion(this);
+    public void ajaxResponsableSistema() {
+        Persona personaResponsable = getObjeto().getSistemas().getPersona();
+        getObjeto().setPersonaSistema(personaResponsable);
     }
-    
+
+    public void autoCompletarResponsableSistema() {
+        try {
+            //        super.setAccion(ACCION_CREAR);
+//        super.setDoAccion(ACCION_ADICIONAL_1);
+//        getSolicitudServicio().Accion(this);
+//            getSolicitudServicio().autoCompletarPersonaAsignada(this);
+        } catch (Exception ex) {
+
+        }
+    }
+
     public void autoCompletarAsignadoSistema() {
-        super.setAccion(ACCION_CREAR);
-        super.setDoAccion(ACCION_ADICIONAL_2);
-        getSolicitudServicio().Accion(this);
+//        super.setAccion(ACCION_CREAR);
+//        super.setDoAccion(ACCION_ADICIONAL_2);
+//        getSolicitudServicio().Accion(this);
+        getSolicitudServicio().autoCompletarPersonaSistema(this);
         objeto.setPersonaAsignada(getHashPersonas().get(objeto.getPersonaAsignada()));
     }
-    
-    
 
     public LazyDataModel<Solicitud> getLazySolicitud() {
         return lazySolicitud;
     }
+    
+    public boolean isAccionAutorizar(int idPersonaDirectivo, int estado) {
+        //SI tengo permiso adicional 2, soy directivo y solicitud en estado creada
+        //O tengo permiso adicional 1 (Vero todos) y soliciotud en estado creada        
+//        return (isAccionAdicional2() && idPersonaDirectivo == getConexion().getUsuario().getPersona().getId() && estado == Solicitud.ESTADO_MAE_CREADO) 
+//                || (isAccionAdicional1() && estado == Solicitud.ESTADO_MAE_CREADO);
+        return estado == Solicitud.ESTADO_MAE_CREADO && ((isAccionAdicional2() && idPersonaDirectivo == getConexion().getUsuario().getPersona().getId())
+                || (isAccionAdicional1()));
 
-    public static char getACCION_LISTAR() {
-        return ACCION_LISTAR;
     }
 
-    public static char getACCION_VER() {
-        return ACCION_VER;
-    }
-
-    public static char getACCION_CREAR() {
-        return ACCION_CREAR;
-    }
-
-    public static char getACCION_GUARDAR() {
-        return ACCION_GUARDAR;
-    }
-
-    public static char getACCION_EDITAR() {
-        return ACCION_EDITAR;
-    }
-
-    public static char getACCION_MODIFICAR() {
-        return ACCION_MODIFICAR;
-    }
-
-    public static char getACCION_BORRAR() {
-        return ACCION_BORRAR;
-    }
-
-    public static char getACCION_ADICIONAL_1() {
-        return ACCION_ADICIONAL_1;
-    }
-
-    public static char getACCION_ADICIONAL_2() {
-        return ACCION_ADICIONAL_2;
-    }
-
-    public static char getACCION_ADICIONAL_3() {
-        return ACCION_ADICIONAL_3;
-    }
-
-    public static char getACCION_ADICIONAL_4() {
-        return ACCION_ADICIONAL_4;
-    }
-
-    public static char getACCION_ADICIONAL_5() {
-        return ACCION_ADICIONAL_5;
-    }
-
-    public static char getACCION_ADICIONAL_6() {
-        return ACCION_ADICIONAL_6;
-    }
-
-    public static char getACCION_ADICIONAL_7() {
-        return ACCION_ADICIONAL_7;
-    }
-
-    public static char getACCION_ADICIONAL_8() {
-        return ACCION_ADICIONAL_8;
-    }
-
-    public static char getACCION_ADICIONAL_9() {
-        return ACCION_ADICIONAL_9;
-    }
-
-    public static char getACCION_ADICIONAL_10() {
-        return ACCION_ADICIONAL_10;
-    }
-
-    public static char getACCION_ADICIONAL_11() {
-        return ACCION_ADICIONAL_11;
+    public boolean isAccionGestionar(int idPersonaAsignada, int idPersonaSistema, int estado) {
+        return (isAccionAdicional3()
+                && (idPersonaAsignada == getConexion().getUsuario().getPersona().getId() || idPersonaSistema == getConexion().getUsuario().getPersona().getId())
+                && (estado == Solicitud.ESTADO_MAE_AUTORIZADO || estado == Solicitud.ESTADO_MAE_PRIORIZADO || estado == Solicitud.ESTADO_MAE_TERMINADO))
+                || (isAccionAdicional1() && estado == Solicitud.ESTADO_MAE_CREADO);
     }
 
     public List<Persona> getListaPersonasJefes() {
@@ -573,7 +531,7 @@ public class SolicitudBean extends Url {
         int idInsertar = 1;
         for (SolicitudAdjunto adj : listaAdjuntos) {
             if (adj.getIdInsertar() != null && adj.getIdInsertar() >= idInsertar) {
-               idInsertar = adj.getIdInsertar() + 1;
+                idInsertar = adj.getIdInsertar() + 1;
             }
         }
         SolicitudAdjunto adj = new SolicitudAdjunto(nombre, ruta, inputStream);
@@ -587,7 +545,7 @@ public class SolicitudBean extends Url {
             for (int i = 0; i < listaAdjuntos.size(); i++) {
                 SolicitudAdjunto adj = listaAdjuntos.get(i);
                 if (adj.getIdInsertar() != null && adj.getIdInsertar() == id) {
-                   listaAdjuntos.remove(i);
+                    listaAdjuntos.remove(i);
                     break;
                 }
             }
@@ -650,6 +608,14 @@ public class SolicitudBean extends Url {
             this.addError("Ocurrio un error al intentar descargar el archivo");
         }
         procesoFinal();
+    }
+
+    public String estiloTachado(int estado) {
+        if (estado == Persona.ESTADO_MAE_ACTIVO) {
+            return "";
+        } else {
+            return "text-decoration:line-through; color: red;";
+        }
     }
 
 }

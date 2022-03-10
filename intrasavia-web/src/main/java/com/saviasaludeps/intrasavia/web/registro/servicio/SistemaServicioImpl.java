@@ -15,6 +15,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.negocio.registro.SistemaRemoto;
 import com.saviasaludeps.intrasavia.web.registro.bean.SistemaBean;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
@@ -31,7 +32,7 @@ public class SistemaServicioImpl extends AccionesBO implements SistemaServicioIf
     private MaestroRemoto getMaestroRemoto() throws Exception {
         return (MaestroRemoto) RemotoEJB.getEJBRemoto("MaestroServicio", MaestroRemoto.class.getName());
     }
-    
+
     private PersonaRemoto getPersonaRemoto() throws Exception {
         return (PersonaRemoto) RemotoEJB.getEJBRemoto("PersonaServicio", PersonaRemoto.class.getName());
     }
@@ -163,12 +164,16 @@ public class SistemaServicioImpl extends AccionesBO implements SistemaServicioIf
     public void cargaInial(SistemaBean bean) {
         try {
             bean.setListaTiposSistema(getMaestroRemoto().consultarPorTipo(Maestro.REG_TIPO_SISTEMA));
-            bean.setHashTiposSistema(getMaestroRemoto().consultarHashPorTipo(Maestro.REG_TIPO_SISTEMA));            
+            bean.setHashTiposSistema(getMaestroRemoto().consultarHashPorTipo(Maestro.REG_TIPO_SISTEMA));
             //CARGAR PERSONAS
             HashMap<Integer, Persona> hashPersonas = new HashMap();
-            List<Persona> listaPersonas = getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
-            for (Persona persona : listaPersonas) {
-                hashPersonas.put(persona.getId(), persona);
+            List<Persona> listaPersonas = new ArrayList();
+//            List<Persona> listaPersonas = getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
+            for (Persona persona : getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId(), Persona.MODULO_SISTEMAS)) {
+                if (persona.getMaeEstado() == Persona.ESTADO_MAE_ACTIVO) {
+                    hashPersonas.put(persona.getId(), persona);
+                    listaPersonas.add(persona);
+                }
             }
             bean.setListaPersonas(listaPersonas);
             bean.setHashPersonas(hashPersonas);

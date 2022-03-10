@@ -87,6 +87,7 @@ public interface PersonaRemoto {
      * Consultar todas las Personas
      *
      * @param empresaId
+     * @param modulo
      * @return
      * @throws Exception 
      */
@@ -125,5 +126,13 @@ public interface PersonaRemoto {
     List<Persona> consultarTodasPorArea(Integer[] areaId, Integer modulo) throws Exception;
     
     List<Persona> consultarTodasPorNombre(int empresasId, String nombre) throws Exception;
+    
+    /**
+     * COnsulta de todos los jefes de área
+     * @param empresaId
+     * @param modulo
+     * @return 
+     */
+    List<Persona> consultarJefesDeArea(int empresaId, Integer modulo);
     
 }

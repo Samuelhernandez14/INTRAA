@@ -78,7 +78,7 @@
 
                     <p:column headerText="Area" filterBy="#{obj.area.id}">
                         <f:facet name="filter">
-                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" filter="true" filterMatchMode="contains">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                 <f:selectItems value="#{personaBean.listaAreas}" var="area" itemValue="#{area.id}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
                             </p:selectOneMenu>
@@ -232,14 +232,17 @@
                                     </p:column>
                                     <p:column colspan="3">
                                         
-                                        <p:outputLabel value="Proyectos: "/>
-                                        <p:outputLabel value="#{personaBean.objeto.modProyectos ? 'Si' : 'No'}"/>
-                                        <p:spacer width="50" height="0"/>
                                         <p:outputLabel value="Contratos: "/>
                                         <p:outputLabel value="#{personaBean.objeto.modContratos ? 'Si' : 'No'}"/>
                                         <p:spacer width="50" height="0"/>
+                                        <p:outputLabel value="Proyectos: "/>
+                                        <p:outputLabel value="#{personaBean.objeto.modProyectos ? 'Si' : 'No'}"/>
+                                        <p:spacer width="50" height="0"/>
                                         <p:outputLabel value="Sistemas: "/>
                                         <p:outputLabel value="#{personaBean.objeto.modSistemas ? 'Si' : 'No'}"/>
+                                        <p:spacer width="50" height="0"/>
+                                        <p:outputLabel value="Solicitudes Dllo: "/>
+                                        <p:outputLabel value="#{personaBean.objeto.modSolicitudesDllo ? 'Si' : 'No'}"/>
                                     </p:column>
                                 </p:row>
                             </p:panelGrid>
@@ -449,7 +452,7 @@
                                         <p:outputLabel value="Area" for="area"/>
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu id="area" label="Area" value="#{personaBean.objeto.area}" converter="areaConverterPersona" effect="fold" editable="fase" style="width:300px;" required="true">  
+                                        <p:selectOneMenu id="area" label="Area" value="#{personaBean.objeto.area}" converter="areaConverterPersona" effect="fold" editable="fase" style="width:300px;" required="true" filter="true" filterMatchMode="contains">  
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                             <f:selectItems value="#{personaBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
                                         </p:selectOneMenu>
@@ -469,9 +472,10 @@
                                         <p:outputLabel value="Módulos"/>
                                     </p:column>
                                     <p:column colspan="3">
-                                        <p:selectBooleanCheckbox value="#{personaBean.objeto.modProyectos}" itemLabel="Proyectos"/>
                                         <p:selectBooleanCheckbox value="#{personaBean.objeto.modContratos}" itemLabel="Contratos"/>
+                                        <p:selectBooleanCheckbox value="#{personaBean.objeto.modProyectos}" itemLabel="Proyectos"/>
                                         <p:selectBooleanCheckbox value="#{personaBean.objeto.modSistemas}" itemLabel="Sistemas"/>
+                                        <p:selectBooleanCheckbox value="#{personaBean.objeto.modSolicitudesDllo}" itemLabel="Solicitudes Dllo"/>
                                     </p:column>
                                 </p:row>
                             </p:panelGrid>
@@ -685,7 +689,7 @@
                                         <p:outputLabel value="Area" for="area"/>
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu id="area" label="Area" value="#{personaBean.objeto.area}" converter="areaConverterPersona" effect="fold" editable="fase" style="width:300px;" required="true">  
+                                        <p:selectOneMenu id="area" label="Area" value="#{personaBean.objeto.area}" converter="areaConverterPersona" effect="fold" editable="fase" style="width:300px;" required="true" filter="true" filterMatchMode="contains">  
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                             <f:selectItems value="#{personaBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
                                         </p:selectOneMenu>
@@ -705,9 +709,10 @@
                                         <p:outputLabel value="Módulos"/>
                                     </p:column>
                                     <p:column colspan="3">
-                                        <p:selectBooleanCheckbox value="#{personaBean.objeto.modProyectos}" itemLabel="Proyectos"/>
                                         <p:selectBooleanCheckbox value="#{personaBean.objeto.modContratos}" itemLabel="Contratos"/>
+                                        <p:selectBooleanCheckbox value="#{personaBean.objeto.modProyectos}" itemLabel="Proyectos"/>
                                         <p:selectBooleanCheckbox value="#{personaBean.objeto.modSistemas}" itemLabel="Sistemas"/>
+                                        <p:selectBooleanCheckbox value="#{personaBean.objeto.modSolicitudesDllo}" itemLabel="Solicitudes Dllo"/>
                                     </p:column>
                                 </p:row>
                                 

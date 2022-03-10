@@ -198,7 +198,7 @@ public class GPReporteServicioImpl extends AccionesBO implements GPReporteServic
             List<Persona> listaPersonas;
             listaPersonas = new ArrayList();
             if (bean.isAccionAdicional1()) {
-                listaPersonas.addAll(getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId()));
+                listaPersonas.addAll(getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId(), Persona.MODULO_PROYECTOS));
             } else {
                 if (objAreaCargo != null) {
                     listaPersonas.addAll(

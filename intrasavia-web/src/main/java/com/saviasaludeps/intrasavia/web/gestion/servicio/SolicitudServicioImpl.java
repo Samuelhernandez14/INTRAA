@@ -59,12 +59,6 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
         return (MaestroAccionRemoto) RemotoEJB.getEJBRemoto("MaestroAccionServicio", MaestroAccionRemoto.class.getName());
     }
 
-    private final static int AUTORIZADO = 128;
-    private final static int CREADO = 129;
-    private final static int EN_DESARROLLO = 130;
-    private final static int PRIORIZADO = 131;
-    private final static int TERMINADO = 133;
-
     @Override
     public void Accion(SolicitudBean bean) {
         if (super.ValidarSesion(bean)) {
@@ -76,34 +70,35 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
                     ver(bean);
                     break;
                 case Url.ACCION_CREAR:
-                    switch (bean.getDoAccion()) {
-                        case Url.ACCION_CREAR:
-                            crear(bean);
-                            break;
-                        case Url.ACCION_ADICIONAL_1:
-                            autoCompletarPersonaSistema(bean);
-                            break;
-                        case Url.ACCION_ADICIONAL_2:
-                            autoCompletarPersonaAsignada(bean);
-                            break;
-                    }
-
+                    crear(bean);
+//                    switch (bean.getDoAccion()) {
+//                        case Url.ACCION_CREAR:
+//                            crear(bean);
+//                            break;
+//                        case Url.ACCION_ADICIONAL_1:
+//                            autoCompletarPersonaSistema(bean);
+//                            break;
+//                        case Url.ACCION_ADICIONAL_2:
+//                            autoCompletarPersonaAsignada(bean);
+//                            break;
+//                    }
                     break;
                 case Url.ACCION_GUARDAR:
                     guardar(bean);
                     break;
                 case Url.ACCION_EDITAR:
-                    switch (bean.getDoAccion()) {
-                        case Url.ACCION_EDITAR:
-                            editar(bean);
-                            break;
-                        case Url.ACCION_ADICIONAL_1:
-                            autoCompletarPersonaSistema(bean);
-                            break;
-                        case Url.ACCION_ADICIONAL_2:
-                            autoCompletarPersonaAsignada(bean);
-                            break;
-                    }
+                    editar(bean);
+//                    switch (bean.getDoAccion()) {
+//                        case Url.ACCION_EDITAR:
+//                            editar(bean);
+//                            break;
+//                        case Url.ACCION_ADICIONAL_1:
+//                            autoCompletarPersonaSistema(bean);
+//                            break;
+//                        case Url.ACCION_ADICIONAL_2:
+//                            autoCompletarPersonaAsignada(bean);
+//                            break;
+//                    }
                     break;
                 case Url.ACCION_MODIFICAR:
                     modificar(bean);
@@ -111,27 +106,34 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
                 case Url.ACCION_BORRAR:
                     borrar(bean);
                     break;
-                case Url.ACCION_ADICIONAL_1:
+                case Url.ACCION_ADICIONAL_1: //Ver todas (N/A)
                     break;
-                case Url.ACCION_ADICIONAL_2:
-                    autorizar(bean);
-                    break;
-                case Url.ACCION_ADICIONAL_3:
+                case Url.ACCION_ADICIONAL_2://Autorizar
                     switch (bean.getDoAccion()) {
-                        case Url.ACCION_EDITAR:
+                        case Url.ACCION_CREAR:
+                            autorizar(bean);
+                            break;
+                        case Url.ACCION_GUARDAR:
+                            guardarAutorizacion(bean);
+                            break;
+                    }
+                    break;
+                case Url.ACCION_ADICIONAL_3://Gestionar
+                    switch (bean.getDoAccion()) {
+                        case Url.ACCION_CREAR:
                             gestionar(bean);
                             break;
-                        case Url.ACCION_MODIFICAR:
+                        case Url.ACCION_GUARDAR:
                             modificarGestion(bean);
                             break;
-                        case Url.ACCION_ADICIONAL_1:
-                            autoCompletarPersonaSistema(bean);
-                            break;
-                        case Url.ACCION_ADICIONAL_2:
-                            autoCompletarPersonaAsignada(bean);
-                            break;
-                        case Url.ACCION_ADICIONAL_3:
-                            modificarOrdenamiento(bean);
+//                        case Url.ACCION_ADICIONAL_1:
+//                            autoCompletarPersonaSistema(bean);
+//                            break;
+//                        case Url.ACCION_ADICIONAL_2:
+//                            autoCompletarPersonaAsignada(bean);
+//                            break;
+//                        case Url.ACCION_ADICIONAL_3:
+//                            modificarOrdenamiento(bean);
                     }
 
                     break;
@@ -226,93 +228,25 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
 
     private void crear(SolicitudBean bean) {
         try {
-            //CARGAR JEFE(S)
-            HashMap<Integer, Persona> hashJefes = new HashMap();
-            List<Persona> listaPersonasJefes;
-            listaPersonasJefes = getPersonaRemoto().consultarTodasFiltroAreaCargo(
-                    bean.getConexion().getEmpresa().getId(),
-                    bean.getConexion().getUsuario().getPersona().getId(), null);
             bean.setObjeto(new Solicitud());
-            for (Persona persona : listaPersonasJefes) {
-                hashJefes.put(persona.getId(), persona);
-                bean.getObjeto().setPersonaDirectivo(persona);
+            Persona personaSolicita = bean.getConexion().getPersona();
+            //Cargar solicitante
+            if (personaSolicita == null || !personaSolicita.isModSolicitudesDllo()) {
+                throw new Exception("Este usuario no tiene una persona con asignación a este módulo");
             }
-            bean.setListaAdjuntos(new ArrayList());
-            bean.setHashPersonasJefes(hashJefes);
-            bean.setListaPersonasJefes(listaPersonasJefes);
-
-            Integer idEstado = consultarIdEstadoCreado(bean);
-            if (idEstado != null) {
-                bean.getObjeto().setMaeEstado(idEstado);
-            }
-        } catch (Exception e) {
-            bean.addError(e.getMessage());
-        }
-    }
-
-    private void editar(SolicitudBean bean) {
-        try {
-            bean.setObjeto(getSolicitudRemoto().consultar(bean.getObjeto().getId()));
-            //CARGAR JEFE(S)
-            HashMap<Integer, Persona> hashJefes = new HashMap();
-            List<Persona> listaPersonasJefes;
-            if (!bean.isAccionAdicional1()) {
-                listaPersonasJefes = getPersonaRemoto().consultarTodasFiltroAreaCargo(
-                        bean.getConexion().getEmpresa().getId(),
-                        null,
-                        bean.getObjeto().getPersonaDirectivo().getId());
+            bean.getObjeto().setPersonaSolicitante(bean.getConexion().getPersona());
+            //Cargar JefeSolicita
+            List<Persona> listaPersonasJefes = getPersonaRemoto().consultarTodasFiltroAreaCargo(bean.getConexion().getEmpresa().getId(), personaSolicita.getId(), null);
+            if (listaPersonasJefes.isEmpty()) {
+                throw new Exception("Este usuario no tiene una persona asignada con un jefe que autorice la solicitud");
             } else {
-                listaPersonasJefes = getPersonaRemoto().consultarTodasFiltroAreaCargo(
-                        bean.getConexion().getEmpresa().getId(),
-                        null, null);
+                Persona personaJefeSolicita = listaPersonasJefes.get(0);
+                if (personaJefeSolicita == null || !personaJefeSolicita.isModSolicitudesDllo()) {
+                    throw new Exception("El jefe de este usuario no tiene asignación a este módulo");
+                }
+                bean.getObjeto().setPersonaDirectivo(personaJefeSolicita);
+                bean.getObjeto().setPersonaAsignada(personaJefeSolicita);
             }
-            //Adjuntos
-            List<SolicitudAdjunto> listaAdjuntos = getSolicitudRemoto().consultarAdjuntos(bean.getObjeto().getId());
-            List<SolicitudAdjunto> adjuntosOriginales = new ArrayList();
-            List<SolicitudAdjunto> adjuntosNuevos = new ArrayList();
-            for (SolicitudAdjunto adjunto : listaAdjuntos) {
-                adjuntosOriginales.add(adjunto);
-                adjuntosNuevos.add(adjunto);
-            }
-            bean.getObjeto().setListaSolicitudAdjuntos(adjuntosOriginales);
-            bean.setListaAdjuntos(adjuntosNuevos);
-            for (Persona persona : listaPersonasJefes) {
-                hashJefes.put(persona.getId(), persona);
-                bean.getObjeto().setPersonaDirectivo(persona);
-            }
-            bean.setHashPersonasJefes(hashJefes);
-            bean.setListaPersonasJefes(listaPersonasJefes);
-            autoCompletarPersonaSistema(bean);
-            autoCompletarPersonaAsignada(bean);
-        } catch (Exception e) {
-            bean.addError(e.getMessage());
-        }
-    }
-
-    private void gestionar(SolicitudBean bean) {
-        try {
-            bean.setObjeto(getSolicitudRemoto().consultar(bean.getObjeto().getId()));
-            //CARGAR JEFE(S)
-            HashMap<Integer, Persona> hashJefes = new HashMap();
-            List<Persona> listaPersonasJefes;
-            if (!bean.isAccionAdicional1()) {
-                listaPersonasJefes = getPersonaRemoto().consultarTodasFiltroAreaCargo(
-                        bean.getConexion().getEmpresa().getId(),
-                        null,
-                        bean.getObjeto().getPersonaDirectivo().getId());
-            } else {
-                listaPersonasJefes = getPersonaRemoto().consultarTodasFiltroAreaCargo(
-                        bean.getConexion().getEmpresa().getId(),
-                        null, null);
-            }
-            for (Persona persona : listaPersonasJefes) {
-                hashJefes.put(persona.getId(), persona);
-                bean.getObjeto().setPersonaDirectivo(persona);
-            }
-            bean.setHashPersonasJefes(hashJefes);
-            bean.setListaPersonasJefes(listaPersonasJefes);
-            autoCompletarPersonaSistema(bean);
-            autoCompletarPersonaAsignada(bean);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -321,12 +255,12 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
     private void guardar(SolicitudBean bean) {
         try {
             bean.auditoriaGuardar(bean.getObjeto());
-            bean.getObjeto().setPersonaSolicitante(bean.getConexion().getUsuario().getPersona());
-            bean.getObjeto().setMaeEstado(CREADO);
+            bean.getObjeto().setMaeEstado(Solicitud.ESTADO_MAE_CREADO);
             int orden = getSolicitudRemoto().consultarCantidadPorSistemas(bean.getObjeto().getSistemas().getId()) + 1;
             bean.getObjeto().setOrden(orden);
             bean.getObjeto().setId(getSolicitudRemoto().insertar(bean.getObjeto()));
-            asignacionDatosSolicitudHistorico(bean, bean.getObjeto().getId());
+            //Crear histórico
+            bean.getObjeto().setSolicitudHistorico(generarInformacionHistorico(bean.getObjeto()));
             bean.auditoriaGuardar(bean.getObjeto().getSolicitudHistorico());
             bean.getObjeto().getSolicitudHistorico().setTipo(SolicitudHistorico.TIPO_HISTORICO_CREACION);
             getSolicitudHistoricoRemoto().insertar(bean.getObjeto().getSolicitudHistorico());
@@ -350,15 +284,32 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
         }
     }
 
-    private void autorizar(SolicitudBean bean) {
+    private void editar(SolicitudBean bean) {
         try {
-            bean.auditoriaModificar(bean.getObjeto());
-            getSolicitudRemoto().actualizar(bean.getObjeto());
-            asignacionDatosSolicitudHistorico(bean, bean.getObjeto().getId());
-            bean.auditoriaGuardar(bean.getObjeto().getSolicitudHistorico());
-            bean.getObjeto().getSolicitudHistorico().setTipo(SolicitudHistorico.TIPO_HISTORICO_ACTUALIZACION);
-            getSolicitudHistoricoRemoto().actualizar(bean.getObjeto().getSolicitudHistorico());
-            bean.addMensaje("Se actualizó un registro de manera exitosa");
+            bean.setObjeto(getSolicitudRemoto().consultar(bean.getObjeto().getId()));
+            //Adjuntos
+            List<SolicitudAdjunto> listaAdjuntos = getSolicitudRemoto().consultarAdjuntos(bean.getObjeto().getId());
+            List<SolicitudAdjunto> adjuntosOriginales = new ArrayList();
+            List<SolicitudAdjunto> adjuntosNuevos = new ArrayList();
+            for (SolicitudAdjunto adjunto : listaAdjuntos) {
+                adjuntosOriginales.add(adjunto);
+                adjuntosNuevos.add(adjunto);
+            }
+            bean.getObjeto().setListaSolicitudAdjuntos(adjuntosOriginales);
+            bean.setListaAdjuntos(adjuntosNuevos);
+//            autoCompletarPersonaSistema(bean);
+//            autoCompletarPersonaAsignada(bean);
+
+            if (bean.getObjeto().getPersonaSolicitante() != null) {
+                bean.getObjeto().setPersonaSolicitante(bean.getHashPersonas().get(bean.getObjeto().getPersonaSolicitante().getId()));
+            }
+            if (bean.getObjeto().getPersonaDirectivo() != null) {
+                bean.getObjeto().setPersonaDirectivo(bean.getHashPersonasJefes().get(bean.getObjeto().getPersonaDirectivo().getId()));
+            }
+            if (bean.getObjeto().getSistemas() != null) {
+                bean.getObjeto().setSistemas(bean.getHashSistemas().get(bean.getObjeto().getSistemas().getId()));
+            }
+
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -369,8 +320,8 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
             bean.auditoriaModificar(bean.getObjeto());
             verificarAsignarOrdenamientoFinal(bean.getObjeto(), bean);
             getSolicitudRemoto().actualizar(bean.getObjeto());
-
-            asignacionDatosSolicitudHistorico(bean, bean.getObjeto().getId());
+            //Crear histórico
+            bean.getObjeto().setSolicitudHistorico(generarInformacionHistorico(bean.getObjeto()));
             bean.auditoriaGuardar(bean.getObjeto().getSolicitudHistorico());
             bean.getObjeto().getSolicitudHistorico().setTipo(SolicitudHistorico.TIPO_HISTORICO_ACTUALIZACION);
             getSolicitudHistoricoRemoto().actualizar(bean.getObjeto().getSolicitudHistorico());
@@ -412,20 +363,57 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
         }
     }
 
-    private void modificarGestion(SolicitudBean bean) {
+    private void gestionar(SolicitudBean bean) {
         try {
-            if (bean.getObjeto().getMaeEstado() == AUTORIZADO) {
-                bean.addError("Debes cambiar el estado AUTORIZADO para poder gestionar esta solicitud");
-                return;
+            bean.setObjeto(getSolicitudRemoto().consultar(bean.getObjeto().getId()));
+            //CARGAR JEFE(S)
+            HashMap<Integer, Persona> hashJefes = new HashMap();
+            List<Persona> listaPersonasJefes;
+            if (!bean.isAccionAdicional1()) {
+                listaPersonasJefes = getPersonaRemoto().consultarTodasFiltroAreaCargo(
+                        bean.getConexion().getEmpresa().getId(),
+                        null,
+                        bean.getObjeto().getPersonaDirectivo().getId());
+            } else {
+                listaPersonasJefes = getPersonaRemoto().consultarTodasFiltroAreaCargo(
+                        bean.getConexion().getEmpresa().getId(),
+                        null, null);
             }
-            if (bean.getObjeto().getMaeEstado() == CREADO) {
-                bean.addError("No se puede reversar el estado de la solicitud");
-                return;
+            for (Persona persona : listaPersonasJefes) {
+                hashJefes.put(persona.getId(), persona);
+                bean.getObjeto().setPersonaDirectivo(persona);
             }
+            bean.setHashPersonasJefes(hashJefes);
+            bean.setListaPersonasJefes(listaPersonasJefes);
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void autorizar(SolicitudBean bean) {
+        try {
+            Solicitud solicitud = getSolicitudRemoto().consultar(bean.getObjeto().getId());
+            Integer idPersona = bean.getConexion().getUsuario().getPersona() != null
+                    ? bean.getConexion().getUsuario().getPersona().getId() : 0;
+
+            asignacionGrupoEstadosPermitidos(solicitud, idPersona);
+            asignarListaEstadosPorPerfil(bean);
+            //Adjuntos
+            List<SolicitudAdjunto> listaAdjuntos = getSolicitudRemoto().consultarAdjuntos(solicitud.getId());
+            bean.setListaAdjuntos(listaAdjuntos);
+            solicitud.setListaSolicitudAdjuntos(listaAdjuntos);
+            bean.setObjeto(solicitud);
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void guardarAutorizacion(SolicitudBean bean) {
+        try {
             bean.auditoriaModificar(bean.getObjeto());
-            verificarAsignarOrdenamientoFinal(bean.getObjeto(), bean);
             getSolicitudRemoto().actualizar(bean.getObjeto());
-            asignacionDatosSolicitudHistorico(bean, bean.getObjeto().getId());
+            //Crear histórico
+            bean.getObjeto().setSolicitudHistorico(generarInformacionHistorico(bean.getObjeto()));
             bean.auditoriaGuardar(bean.getObjeto().getSolicitudHistorico());
             bean.getObjeto().getSolicitudHistorico().setTipo(SolicitudHistorico.TIPO_HISTORICO_ACTUALIZACION);
             getSolicitudHistoricoRemoto().actualizar(bean.getObjeto().getSolicitudHistorico());
@@ -435,7 +423,32 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
         }
     }
 
-    private void modificarOrdenamiento(SolicitudBean bean) {
+    private void modificarGestion(SolicitudBean bean) {
+        try {
+            if (bean.getObjeto().getMaeEstado() == Solicitud.ESTADO_MAE_AUTORIZADO) {
+                bean.addError("Debes cambiar el estado AUTORIZADO para poder gestionar esta solicitud");
+                return;
+            }
+            if (bean.getObjeto().getMaeEstado() == Solicitud.ESTADO_MAE_CREADO) {
+                bean.addError("No se puede reversar el estado de la solicitud");
+                return;
+            }
+            bean.auditoriaModificar(bean.getObjeto());
+            verificarAsignarOrdenamientoFinal(bean.getObjeto(), bean);
+            getSolicitudRemoto().actualizar(bean.getObjeto());
+            //Generar histórico
+            bean.getObjeto().setSolicitudHistorico(generarInformacionHistorico(bean.getObjeto()));
+            bean.auditoriaGuardar(bean.getObjeto().getSolicitudHistorico());
+            bean.getObjeto().getSolicitudHistorico().setTipo(SolicitudHistorico.TIPO_HISTORICO_ACTUALIZACION);
+            getSolicitudHistoricoRemoto().actualizar(bean.getObjeto().getSolicitudHistorico());
+            bean.addMensaje("Se actualizó un registro de manera exitosa");
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    @Override
+    public void modificarOrdenamiento(SolicitudBean bean) {
         try {
             bean.auditoriaModificar(bean.getObjeto());
             getSolicitudRemoto().actualizarOrden(bean.getObjeto());
@@ -461,7 +474,19 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
                 case Url.ACCION_VER:
                     break;
                 case Url.ACCION_CREAR:
+                    break;
                 case Url.ACCION_EDITAR:
+                    HashMap<Integer, Persona> hashPersonasJefes = new HashMap();
+                    List<Persona> listaPersonasJefes = new ArrayList();                    
+                    for (Persona persona : getPersonaRemoto().consultarJefesDeArea(bean.getConexion().getEmpresa().getId(), Persona.MODULO_SOLICITUDES_DESARROLLO)) {
+                        listaPersonasJefes.add(persona);
+                        hashPersonasJefes.put(persona.getId(), persona);
+                        if(Objects.equals(persona.getId(), bean.getObjeto().getPersonaDirectivo().getId())){
+                            bean.getObjeto().setPersonaDirectivo(persona);
+                        }
+                    }
+                    bean.setHashPersonasJefes(hashPersonasJefes);
+                    bean.setListaPersonasJefes(listaPersonasJefes);
                     break;
                 default:
                     break;
@@ -473,24 +498,21 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
     @Override
     public void cargaInial(SolicitudBean bean) {
         try {
-            //CARGAR PERSONAS
+            //Carga personas
             HashMap<Integer, Persona> hashPersonas = new HashMap();
-            List<Persona> listaPersonas = getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
-            for (Persona persona : listaPersonas) {
-                hashPersonas.put(persona.getId(), persona);
+            List<Persona> listaPersonas = new ArrayList();
+            for (Persona persona : getPersonaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId(), Persona.MODULO_SOLICITUDES_DESARROLLO)) {
+                if (persona.getMaeEstado() == Persona.ESTADO_MAE_ACTIVO) {
+                    hashPersonas.put(persona.getId(), persona);
+                    listaPersonas.add(persona);
+                }
             }
             bean.setListaPersonas(listaPersonas);
             bean.setHashPersonas(hashPersonas);
-            //carga estadoSolicitudGestion
+            //Carga estadoSolicitudGestion
             bean.setListaTipoEstadoSolicitud(getMaestroRemoto().consultarPorTipo(Maestro.GES_SOL_TIPO_ESTADO_SOLICITUD));
             bean.setHashTipoEstadoSolicitud(getMaestroRemoto().consultarHashPorTipo(Maestro.GES_SOL_TIPO_ESTADO_SOLICITUD));
-            bean.setListaPersonas(listaPersonas);
-            bean.setHashPersonas(hashPersonas);
-
-            //carga estadoSolicitudGestion
-            bean.setListaTipoEstadoSolicitud(getMaestroRemoto().consultarPorTipo(Maestro.GES_SOL_TIPO_ESTADO_SOLICITUD));
-            bean.setHashTipoEstadoSolicitud(getMaestroRemoto().consultarHashPorTipo(Maestro.GES_SOL_TIPO_ESTADO_SOLICITUD));
-
+            //Carga Sistemas
             HashMap<Integer, Sistema> hashSistemas = new HashMap();
             List<Sistema> listaSistemas = getSistemaRemoto().consultarTodos(bean.getConexion().getEmpresa().getId());
             for (Sistema sistema : listaSistemas) {
@@ -498,27 +520,25 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
             }
             bean.setHashSistemas(hashSistemas);
             bean.setListaSistemas(listaSistemas);
-
         } catch (Exception ex) {
         }
     }
 
-    private void asignacionDatosSolicitudHistorico(SolicitudBean bean, int idSolicitud) {
-        SolicitudHistorico solicitudHistorico = bean.getObjeto().getSolicitudHistorico();
-        solicitudHistorico.setSolicitud(new Solicitud(idSolicitud));
-        solicitudHistorico.setPersona(new Persona(bean.getObjeto().getPersonaSolicitante().getId()));
-        solicitudHistorico.setMaeEstado(bean.getObjeto().getMaeEstado());
-        String descripcion = (solicitudHistorico.getDescripcion() == ""
-                || solicitudHistorico.getDescripcion() == null) ? "Modificación Estado"
+    private SolicitudHistorico generarInformacionHistorico(Solicitud sol) {
+        SolicitudHistorico solicitudHistorico = new SolicitudHistorico();
+        solicitudHistorico.setSolicitud(new Solicitud(sol.getId()));
+        solicitudHistorico.setPersona(new Persona(sol.getPersonaSolicitante().getId()));
+        solicitudHistorico.setMaeEstado(sol.getMaeEstado());
+        String descripcion = (solicitudHistorico.getDescripcion() == null || solicitudHistorico.getDescripcion().equals("")) ? "Modificación Estado"
                 : solicitudHistorico.getDescripcion();
         solicitudHistorico.setDescripcion(descripcion);
+        return solicitudHistorico;
     }
 
-    private Integer consultarIdEstadoCreado(SolicitudBean bean) {
-        Integer idEstadoValidoAutorizar = PropApl.getInstance().get(PropApl.ID_ESTADO_PERMITIDO_ACTUALIZAR) != null
-                ? Integer.parseInt(PropApl.getInstance().get(PropApl.ID_ESTADO_PERMITIDO_ACTUALIZAR)) : null;
+    private Integer consultarIdEstadoCreado(SolicitudBean bean) throws Exception {
+        Integer idEstadoValidoAutorizar = (PropApl.getInstance().get(PropApl.ID_ESTADO_PERMITIDO_ACTUALIZAR) != null) ? Integer.parseInt(PropApl.getInstance().get(PropApl.ID_ESTADO_PERMITIDO_ACTUALIZAR)) : null;
         if (idEstadoValidoAutorizar == null) {
-            bean.addError("Por favor verifique la existencia de parámetro id_permitido_actualizar de la tabla gn_configuracion.");
+            throw new Exception("Por favor verifique la existencia de parámetro id_permitido_actualizar de la tabla gn_configuracion.");
         }
         return idEstadoValidoAutorizar;
     }
@@ -535,7 +555,8 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
         }
     }
 
-    private void autoCompletarPersonaSistema(SolicitudBean bean) {
+    @Override
+    public void autoCompletarPersonaSistema(SolicitudBean bean) {
         try {
             List<Persona> listaPersonasSistema = new ArrayList();
             Sistema sistema = (getSistemaRemoto().consultar(bean.getObjeto().getSistemas().getId()));
@@ -549,12 +570,13 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
         }
     }
 
-    private void autoCompletarPersonaAsignada(SolicitudBean bean) {
+//    @Override
+    public void autoCompletarPersonaAsignada(SolicitudBean bean) throws Exception {
         try {
-            HashMap<Integer, Persona> hashPersonas = new HashMap();
-            Area areaCargo = bean.getConexion().getAreaCargo();
             List<Persona> listaPersonasAsignadas = new ArrayList();
+            HashMap<Integer, Persona> hashPersonas = new HashMap();
             if (!bean.isAccionAdicional1()) {
+                Area areaCargo = bean.getConexion().getAreaCargo();
                 if (areaCargo != null) {
                     listaPersonasAsignadas.addAll(
                             getPersonaRemoto().consultarLista(
@@ -564,7 +586,7 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
                                     bean.getConexion().getUsuario().getPersona().getId(),
                                     null,
                                     null,
-                                    Persona.MODULO_PROYECTOS
+                                    Persona.MODULO_SOLICITUDES_DESARROLLO
                             )
                     );
                 }
@@ -575,25 +597,25 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
                         bean.getObjeto().getPersonaSistema().getId(),
                         null,
                         null,
-                        Persona.MODULO_PROYECTOS)
+                        Persona.MODULO_SOLICITUDES_DESARROLLO)
                 );
                 for (Persona persona : listaPersonasAsignadas) {
                     hashPersonas.put(persona.getId(), persona);
                 }
-                bean.setListaPersonas(listaPersonasAsignadas);
-                bean.getObjeto().setPersonaAsignada(hashPersonas.get(bean.getObjeto().getPersonaAsignada().getId()));
             } else {
-                listaPersonasAsignadas = (getPersonaRemoto()
-                        .consultarTodas(bean.getConexion().getEmpresa().getId()));
+                listaPersonasAsignadas = (getPersonaRemoto().consultarTodas(
+                        bean.getConexion().getEmpresa().getId(),
+                        Persona.MODULO_SOLICITUDES_DESARROLLO));
                 for (Persona persona : listaPersonasAsignadas) {
                     hashPersonas.put(persona.getId(), persona);
                 }
-                bean.setListaPersonas(listaPersonasAsignadas);
+            }
+            bean.setListaPersonas(listaPersonasAsignadas);
+            if (bean.getObjeto().getPersonaAsignada() != null) {
                 bean.getObjeto().setPersonaAsignada(hashPersonas.get(bean.getObjeto().getPersonaAsignada().getId()));
-
             }
         } catch (Exception e) {
-            bean.addError(e.getMessage());
+            throw new Exception("");
         }
     }
 

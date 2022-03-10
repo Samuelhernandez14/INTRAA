@@ -411,17 +411,17 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
         if (per.getSolicitantePersonasId() != null) {
             obj.setPersonaSolicitante(new Persona(
                     per.getSolicitantePersonasId().getId(),
-                    per.getSolicitantePersonasId().getNombreCompleto()
+                    per.getSolicitantePersonasId().getNombreCompleto(),
+                    per.getSolicitantePersonasId().getMaeEstado()
             ));
         }
-
         if (per.getDirectivoPersonasId() != null) {
             obj.setPersonaDirectivo(new Persona(
                     per.getDirectivoPersonasId().getId(),
-                    per.getDirectivoPersonasId().getNombreCompleto()
+                    per.getDirectivoPersonasId().getNombreCompleto(),
+                    per.getDirectivoPersonasId().getMaeEstado()
             ));
         }
-
         if (per.getSistemasId() != null) {
             obj.setSistemas(new Sistema(
                     per.getSistemasId().getId(),
@@ -430,21 +430,20 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
                     per.getSistemasId().getMaeTipoSistema()
             ));
         }
-
         if (per.getSistemaPersonasId() != null) {
             obj.setPersonaSistema(new Persona(
                     per.getSistemaPersonasId().getId(),
-                    per.getSistemaPersonasId().getNombreCompleto()
+                    per.getSistemaPersonasId().getNombreCompleto(),
+                    per.getSistemaPersonasId().getMaeEstado()
             ));
         }
-
         if (per.getAsignadoPersonasId() != null) {
             obj.setPersonaAsignada(new Persona(
                     per.getAsignadoPersonasId().getId(),
-                    per.getAsignadoPersonasId().getNombreCompleto()
+                    per.getAsignadoPersonasId().getNombreCompleto(),
+                    per.getAsignadoPersonasId().getMaeEstado()
             ));
         }
-
         obj.setNombre(per.getNombre());
         obj.setTipo(per.getTipo());
         obj.setQue(per.getQue());

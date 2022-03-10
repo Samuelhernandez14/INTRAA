@@ -21,6 +21,7 @@ import javax.ejb.Local;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
+import javax.persistence.Query;
 
 /**
  *
@@ -30,7 +31,7 @@ import javax.persistence.NoResultException;
 @Remote(ProveedorRemoto.class)
 @Local(ProveedorLocal.class)
 public class ProveedorServicio extends GenericoServicio implements ProveedorLocal, ProveedorRemoto {
-    
+
     @Override
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
         int cant = 0;
@@ -118,7 +119,7 @@ public class ProveedorServicio extends GenericoServicio implements ProveedorLoca
         }
         return listResult;
     }
-    
+
     @Override
     public Proveedor consultar(int id) throws Exception {
         Proveedor objRes = null;
@@ -151,11 +152,48 @@ public class ProveedorServicio extends GenericoServicio implements ProveedorLoca
     }
 
     @Override
-    public void actualizar(Proveedor obj) throws Exception{
-        try{
-            getEntityManager().merge(castNegocioEntidad(obj));
+    public void actualizar(Proveedor obj) throws Exception {
+        try {
+//            getEntityManager().merge(castNegocioEntidad(obj));
+            String hql = "UPDATE Proveedores SET "
+                    + "maeTipoDocumento = :maeTipoDocumento, "
+                    + "documento = :documento, "
+                    + "razonSocial = :razonSocial, "
+                    + "nombreComercial = :nombreComercial, "
+                    + "ubicacionesId.id = :ubicacionesId, "
+                    + "telefono = :telefono, "
+                    + "direccion = :direccion, "
+                    + "maeTipoDocumentoRepresentante = :maeTipoDocumentoRepresentante, "
+                    + "documentoRepresentante = :documentoRepresentante, "
+                    + "nombreRepresentante = :nombreRepresentante, "
+                    + "contactoNombre = :contactoNombre, "
+                    + "contactoCorreoElectronico = :contactoCorreoElectronico, "
+                    + "contactoTelefono = :contactoTelefono, "
+                    + "usuarioModifica = :usuarioModifica, "
+                    + "terminalModifica = :terminalModifica, "
+                    + "fechaHoraModifica = :fechaHoraModifica "
+                    + "WHERE id = :id";
+            Query query = getEntityManager().createQuery(hql);
+            query.setParameter("maeTipoDocumento", obj.getMaeTipoDocumento());
+            query.setParameter("documento", obj.getDocumento());
+            query.setParameter("razonSocial", obj.getRazonSocial());
+            query.setParameter("nombreComercial", obj.getNombreComercial());
+            query.setParameter("ubicacionesId", obj.getUbicacion().getId());
+            query.setParameter("telefono", obj.getTelefono());
+            query.setParameter("direccion", obj.getDireccion());
+            query.setParameter("maeTipoDocumentoRepresentante", obj.getMaeTipoDocumentoRepresentante());
+            query.setParameter("documentoRepresentante", obj.getDocumentoRepresentante());
+            query.setParameter("nombreRepresentante", obj.getNombreRepresentante());
+            query.setParameter("contactoNombre", obj.getContactoNombre());
+            query.setParameter("contactoCorreoElectronico", obj.getContactoCorreoElectronico());
+            query.setParameter("contactoTelefono", obj.getContactoTelefono());
+            query.setParameter("usuarioModifica", obj.getUsuarioModifica());
+            query.setParameter("terminalModifica", obj.getTerminalModifica());
+            query.setParameter("fechaHoraModifica", obj.getFechaHoraModifica());
+            query.setParameter("id", obj.getId());
+            query.executeUpdate();
         } catch (NoResultException e) {
-            
+            Exception(ACTUALIZAR, "No se encontro registro para editar");
         } catch (Exception e) {
             Exception(ACTUALIZAR, e);
         } finally {
@@ -181,7 +219,7 @@ public class ProveedorServicio extends GenericoServicio implements ProveedorLoca
         }
         return obj;
     }
-    
+
     @Override
     public List<Proveedor> consultarTodas(int empresaId) throws Exception {
         List<Proveedor> listResult = new ArrayList();
@@ -205,10 +243,10 @@ public class ProveedorServicio extends GenericoServicio implements ProveedorLoca
         return listResult;
     }
 
-    public static Proveedor castEntidadNegocio(Proveedores per){
+    public static Proveedor castEntidadNegocio(Proveedores per) {
         Proveedor obj = new Proveedor();
         obj.setId(per.getId());
-        obj.setEmpresa(new Empresa(per.getEmpresasId().getId()));        
+        obj.setEmpresa(new Empresa(per.getEmpresasId().getId()));
         obj.setMaeTipoDocumento(per.getMaeTipoDocumento());
         obj.setDocumento(per.getDocumento());
         obj.setRazonSocial(per.getRazonSocial());
@@ -230,8 +268,9 @@ public class ProveedorServicio extends GenericoServicio implements ProveedorLoca
         obj.setTerminalModifica(per.getTerminalModifica());
         obj.setFechaHoraModifica(per.getFechaHoraModifica());
         return obj;
-    }    
-    public static Proveedores castNegocioEntidad(Proveedor obj){
+    }
+
+    public static Proveedores castNegocioEntidad(Proveedor obj) {
         Proveedores per = new Proveedores();
         per.setId(obj.getId());
         per.setEmpresasId(new Empresas(obj.getEmpresa().getId()));
@@ -251,11 +290,11 @@ public class ProveedorServicio extends GenericoServicio implements ProveedorLoca
         //Auditoria
         per.setUsuarioCrea(obj.getUsuarioCrea());
         per.setTerminalCrea(obj.getTerminalCrea());
-        per.setFechaHoraCrea(obj.getFechaHoraCrea());        
+        per.setFechaHoraCrea(obj.getFechaHoraCrea());
         per.setUsuarioModifica(obj.getUsuarioModifica());
         per.setTerminalModifica(obj.getTerminalModifica());
         per.setFechaHoraModifica(obj.getFechaHoraModifica());
         return per;
     }
-    
+
 }

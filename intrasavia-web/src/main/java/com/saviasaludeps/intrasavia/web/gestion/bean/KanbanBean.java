@@ -91,7 +91,7 @@ public class KanbanBean extends Url {
     public KanbanBean() {
         this.objeto = new Tarea();
         Modulo mod = super.validarModulo(Modulo.ID_KANBAN);
-        if (mod == null || getConexion().getUsuario().getPersona() == null || getConexion().getUsuario().getPersona() == null || (getConexion().getUsuario().getPersona().getModProyectos() == false)) {
+        if (mod == null || getConexion().getUsuario().getPersona() == null || getConexion().getUsuario().getPersona() == null || (getConexion().getUsuario().getPersona().isModProyectos() == false)) {
             super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(mod);
