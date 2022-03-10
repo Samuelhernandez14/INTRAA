@@ -27,7 +27,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author drgiraldo
+ * @author rcorrea
  */
 @Entity
 @Table(name = "fi_orden_detalles")

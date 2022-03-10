@@ -29,7 +29,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author drgiraldo
+ * @author rcorrea
  */
 @Entity
 @Table(name = "ws_externo_usuarios")

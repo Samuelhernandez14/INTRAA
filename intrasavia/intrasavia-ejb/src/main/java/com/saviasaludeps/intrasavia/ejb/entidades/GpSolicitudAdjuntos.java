@@ -26,7 +26,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author drgiraldo
+ * @author rcorrea
  */
 @Entity
 @Table(name = "gp_solicitud_adjuntos")
@@ -87,7 +87,7 @@ public class GpSolicitudAdjuntos implements Serializable {
     @ManyToOne
     private GpSolicitudHistoricos gpSolicitudHistoricosId;
     @JoinColumn(name = "gp_solicitudes_id", referencedColumnName = "id")
-    @ManyToOne
+    @ManyToOne(optional = false)
     private GpSolicitudes gpSolicitudesId;
 
     public GpSolicitudAdjuntos() {

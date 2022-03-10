@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author drgiraldo
+ * @author rcorrea
  */
 @Entity
 @Table(name = "personas")
@@ -215,6 +215,8 @@ public class Personas implements Serializable {
     private List<IntTareas> intTareasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
     private List<EvdeFormularios> evdeFormulariosList;
+    @OneToMany(mappedBy = "personasId")
+    private List<SistemaModulos> sistemaModulosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
     private List<GpActividades> gpActividadesList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
@@ -657,6 +659,15 @@ public class Personas implements Serializable {
 
     public void setEvdeFormulariosList(List<EvdeFormularios> evdeFormulariosList) {
         this.evdeFormulariosList = evdeFormulariosList;
+    }
+
+    @XmlTransient
+    public List<SistemaModulos> getSistemaModulosList() {
+        return sistemaModulosList;
+    }
+
+    public void setSistemaModulosList(List<SistemaModulos> sistemaModulosList) {
+        this.sistemaModulosList = sistemaModulosList;
     }
 
     @XmlTransient

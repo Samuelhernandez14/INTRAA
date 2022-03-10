@@ -29,7 +29,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author drgiraldo
+ * @author rcorrea
  */
 @Entity
 @Table(name = "maestros")
@@ -41,6 +41,7 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "Maestros.findByTipo", query = "SELECT m FROM Maestros m WHERE m.tipo = :tipo")
     , @NamedQuery(name = "Maestros.findByValor", query = "SELECT m FROM Maestros m WHERE m.valor = :valor")
     , @NamedQuery(name = "Maestros.findByDescripcion", query = "SELECT m FROM Maestros m WHERE m.descripcion = :descripcion")
+    , @NamedQuery(name = "Maestros.findByOrden", query = "SELECT m FROM Maestros m WHERE m.orden = :orden")
     , @NamedQuery(name = "Maestros.findByActivo", query = "SELECT m FROM Maestros m WHERE m.activo = :activo")
     , @NamedQuery(name = "Maestros.findByUsuarioCrea", query = "SELECT m FROM Maestros m WHERE m.usuarioCrea = :usuarioCrea")
     , @NamedQuery(name = "Maestros.findByTerminalCrea", query = "SELECT m FROM Maestros m WHERE m.terminalCrea = :terminalCrea")
@@ -72,6 +73,8 @@ public class Maestros implements Serializable {
     @Size(max = 512)
     @Column(name = "descripcion")
     private String descripcion;
+    @Column(name = "orden")
+    private Integer orden;
     @Basic(optional = false)
     @NotNull
     @Column(name = "activo")
@@ -164,6 +167,14 @@ public class Maestros implements Serializable {
 
     public void setDescripcion(String descripcion) {
         this.descripcion = descripcion;
+    }
+
+    public Integer getOrden() {
+        return orden;
+    }
+
+    public void setOrden(Integer orden) {
+        this.orden = orden;
     }
 
     public boolean getActivo() {

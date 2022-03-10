@@ -29,7 +29,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author drgiraldo
+ * @author rcorrea
  */
 @Entity
 @Table(name = "gp_solicitud_historicos")
@@ -53,9 +53,8 @@ public class GpSolicitudHistoricos implements Serializable {
     private Integer id;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 45)
     @Column(name = "tipo")
-    private String tipo;
+    private int tipo;
     @Basic(optional = false)
     @NotNull
     @Column(name = "mae_estado")
@@ -96,7 +95,7 @@ public class GpSolicitudHistoricos implements Serializable {
         this.id = id;
     }
 
-    public GpSolicitudHistoricos(Integer id, String tipo, int maeEstado, String descripcion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public GpSolicitudHistoricos(Integer id, int tipo, int maeEstado, String descripcion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.tipo = tipo;
         this.maeEstado = maeEstado;
@@ -114,11 +113,11 @@ public class GpSolicitudHistoricos implements Serializable {
         this.id = id;
     }
 
-    public String getTipo() {
+    public int getTipo() {
         return tipo;
     }
 
-    public void setTipo(String tipo) {
+    public void setTipo(int tipo) {
         this.tipo = tipo;
     }
 

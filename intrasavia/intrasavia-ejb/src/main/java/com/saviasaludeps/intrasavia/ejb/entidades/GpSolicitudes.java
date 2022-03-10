@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author drgiraldo
+ * @author rcorrea
  */
 @Entity
 @Table(name = "gp_solicitudes")
@@ -128,10 +128,13 @@ public class GpSolicitudes implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
-    @OneToMany(mappedBy = "gpSolicitudesId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpSolicitudesId")
     private List<GpSolicitudAdjuntos> gpSolicitudAdjuntosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpSolicitudesId")
     private List<GpSolicitudHistoricos> gpSolicitudHistoricosList;
+    @JoinColumn(name = "gp_sprints_id", referencedColumnName = "id")
+    @ManyToOne
+    private GpSprints gpSprintsId;
     @JoinColumn(name = "asignado_personas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Personas asignadoPersonasId;
@@ -144,6 +147,9 @@ public class GpSolicitudes implements Serializable {
     @JoinColumn(name = "directivo_personas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Personas directivoPersonasId;
+    @JoinColumn(name = "sistema_modulos_id", referencedColumnName = "id")
+    @ManyToOne
+    private SistemaModulos sistemaModulosId;
     @JoinColumn(name = "sistemas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Sistemas sistemasId;
@@ -324,6 +330,14 @@ public class GpSolicitudes implements Serializable {
         this.gpSolicitudHistoricosList = gpSolicitudHistoricosList;
     }
 
+    public GpSprints getGpSprintsId() {
+        return gpSprintsId;
+    }
+
+    public void setGpSprintsId(GpSprints gpSprintsId) {
+        this.gpSprintsId = gpSprintsId;
+    }
+
     public Personas getAsignadoPersonasId() {
         return asignadoPersonasId;
     }
@@ -354,6 +368,14 @@ public class GpSolicitudes implements Serializable {
 
     public void setDirectivoPersonasId(Personas directivoPersonasId) {
         this.directivoPersonasId = directivoPersonasId;
+    }
+
+    public SistemaModulos getSistemaModulosId() {
+        return sistemaModulosId;
+    }
+
+    public void setSistemaModulosId(SistemaModulos sistemaModulosId) {
+        this.sistemaModulosId = sistemaModulosId;
     }
 
     public Sistemas getSistemasId() {

@@ -3,6 +3,7 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
+
 package com.saviasaludeps.intrasavia.ejb.entidades;
 
 import java.io.Serializable;
@@ -26,7 +27,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author drgiraldo
+ * @author rcorrea
  */
 @Entity
 @Table(name = "hist_descargas")
@@ -225,5 +226,5 @@ public class HistDescargas implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.HistDescargas[ id=" + id + " ]";
     }
-    
+
 }
