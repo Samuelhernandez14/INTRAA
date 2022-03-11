@@ -37,6 +37,7 @@ import javax.xml.bind.annotation.XmlTransient;
     , @NamedQuery(name = "GpSprints.findById", query = "SELECT g FROM GpSprints g WHERE g.id = :id")
     , @NamedQuery(name = "GpSprints.findByNombre", query = "SELECT g FROM GpSprints g WHERE g.nombre = :nombre")
     , @NamedQuery(name = "GpSprints.findByDescripcion", query = "SELECT g FROM GpSprints g WHERE g.descripcion = :descripcion")
+    , @NamedQuery(name = "GpSprints.findByEstado", query = "SELECT g FROM GpSprints g WHERE g.estado = :estado")
     , @NamedQuery(name = "GpSprints.findByFechaInicio", query = "SELECT g FROM GpSprints g WHERE g.fechaInicio = :fechaInicio")
     , @NamedQuery(name = "GpSprints.findByFechaFinal", query = "SELECT g FROM GpSprints g WHERE g.fechaFinal = :fechaFinal")
     , @NamedQuery(name = "GpSprints.findByFechaInicioReal", query = "SELECT g FROM GpSprints g WHERE g.fechaInicioReal = :fechaInicioReal")
@@ -65,6 +66,10 @@ public class GpSprints implements Serializable {
     @Size(max = 512)
     @Column(name = "descripcion")
     private String descripcion;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "estado")
+    private int estado;
     @Basic(optional = false)
     @NotNull
     @Column(name = "fecha_inicio")
@@ -150,6 +155,14 @@ public class GpSprints implements Serializable {
 
     public void setDescripcion(String descripcion) {
         this.descripcion = descripcion;
+    }
+    
+    public int getEstado() {
+        return estado;
+    }
+
+    public void setEstado(int estado) {
+        this.estado = estado;
     }
 
     public Date getFechaInicio() {
