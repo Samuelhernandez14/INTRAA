@@ -54,6 +54,7 @@ public class Solicitud extends Auditoria implements Serializable  {
     private List<SolicitudHistorico> listaSolicitudHistoricos;
     private boolean habilitarAutorizacion;
     private SolicitudHistorico solicitudHistorico;
+    private GpSprint gpSprintId;
     
     public List<Integer> listaGrupo;
 
@@ -316,7 +317,15 @@ public class Solicitud extends Auditoria implements Serializable  {
     public void setListaGrupo(List<Integer> listaGrupo) {
         this.listaGrupo = listaGrupo;
     }
-    
+
+    public GpSprint getGpSprintId() {
+        return gpSprintId;
+    }
+
+    public void setGpSprintId(GpSprint gpSprintId) {
+        this.gpSprintId = gpSprintId;
+    }
+     
     @Override
     public int hashCode() {
         int hash = 0;

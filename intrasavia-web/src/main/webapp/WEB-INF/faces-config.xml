@@ -772,5 +772,15 @@
             <value>#{gestionarCargaMasivaServicio}</value>
         </managed-property>
     </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>gpSprintBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.gestion.bean.GpSprintBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>gpSprintServicio</property-name>
+            <value>#{gpSprintServicio}</value>
+        </managed-property>
+    </managed-bean>
 
 </faces-config>

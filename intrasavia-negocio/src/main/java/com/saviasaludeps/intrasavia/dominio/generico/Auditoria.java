@@ -14,7 +14,7 @@ import java.util.List;
  *
  * @author ripalacios
  */
-public class Auditoria implements Serializable{
+public class Auditoria implements Serializable {
     
     private String usuarioCrea;
     private String terminalCrea;

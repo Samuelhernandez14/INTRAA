@@ -208,6 +208,9 @@
     <bean id="gestionarCargaMasivaServicio" class="com.saviasaludeps.intrasavia.web.especial.servicio.GestionCargaMasivaImpl">
     </bean>
     
+    <bean id="gpSprintServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.GpSprintServicioImpl">
+    </bean>
+    
     <!--bean id="propertyConfigurer"
           class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer"
           p:location="/WEB-INF/jdbc.properties" />

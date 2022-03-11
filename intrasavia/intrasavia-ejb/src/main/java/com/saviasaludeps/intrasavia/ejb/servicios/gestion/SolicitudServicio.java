@@ -246,7 +246,6 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
     @Override
     public void actualizar(Solicitud obj) throws Exception {
         try {
-            //getEntityManager().merge(castNegocioEntidad(obj));
             GpSolicitudes gpSolicitudes = castNegocioEntidad(obj);
 
             String hql = "UPDATE GpSolicitudes SET"
@@ -607,6 +606,194 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
         obj.setTerminalCrea(per.getTerminalCrea());
         obj.setFechaHoraCrea(per.getFechaHoraCrea());
         return obj;
+    }
+
+    @Override
+    public List<Solicitud> getListaPorIdSprint(int idSprint) throws Exception {
+        List<Solicitud> listResult = new ArrayList();
+        try {
+
+            String strQuery = "FROM GpSolicitudes s "
+                    + "WHERE s.gpSprintsId.id = :idSprint ";
+            strQuery += "ORDER BY s.fechaHoraCrea ASC";
+
+            Query query = getEntityManager().createQuery(strQuery);
+            query.setParameter("idSprint", idSprint);
+            List<GpSolicitudes> list = query.getResultList();
+            for (GpSolicitudes per : list) {
+                listResult.add(castEntidadNegocio(per));
+            }
+
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+
+    @Override
+    public int consultarCantidadListaParaSprint(ParamConsulta paramConsulta) throws Exception {
+        int cant = 0;
+        try {
+            String strQuery = "SELECT COUNT(s) FROM GpSolicitudes s "
+                    + "WHERE s.maeEstado IN (128,131) ";
+
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "id":
+                            strQuery += "AND s.id = " + (String) e.getValue() + " ";
+                            break;
+                        case "nombre":
+                            strQuery += "AND s.nombre LIKE '%" + (String) e.getValue() + "%' ";
+                            break;
+                        case "area.id":
+                            strQuery += "AND s.areasId.id = " + e.getValue() + " ";
+                            break;
+                        case "persona.id":
+                            strQuery += "AND s.personasId.id = " + e.getValue() + " ";
+                            break;
+                        case "proveedor.id":
+                            strQuery += "AND s.proveedoresId.id = " + e.getValue() + " ";
+                            break;
+                        case "contrato":
+                            strQuery += "AND s.contrato = " + e.getValue() + " ";
+                            break;
+                        case "sistemas.id":
+                            strQuery += "AND s.sistemasId.id = " + e.getValue() + " ";
+                            break;
+                        case "tipo":
+                            strQuery += "AND s.tipo = " + e.getValue() + " ";
+                            break;
+                        case "personaSolicitante.id":
+                            strQuery += "AND s.solicitantePersonasId.id =" + e.getValue() + " ";
+                            break;
+                        case "personaAsignada.id":
+                            strQuery += "AND s.asignadoPersonasId.id = " + e.getValue() + " ";
+                            break;
+                        case "orden":
+                            strQuery += "AND s.orden = " + e.getValue() + " ";
+                            break;
+                        case "prioridad":
+                            strQuery += "AND s.prioridad = " + e.getValue() + " ";
+                            break;
+                    }
+                }
+            }
+
+            Query query = getEntityManager().createQuery(strQuery);
+
+            cant = (int) (long) query.getSingleResult();
+
+        } catch (NoResultException e) {
+            cant = 0;
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return cant;
+    }
+
+    @Override
+    public List<Solicitud> consultarListaParaSprint(ParamConsulta paramConsulta) throws Exception {
+        List<Solicitud> listResult = new ArrayList();
+        try {
+            String strQuery = " FROM GpSolicitudes s "
+                    + "WHERE s.maeEstado IN (128,131) ";
+
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "id":
+                            strQuery += "AND s.id = " + (String) e.getValue() + " ";
+                            break;
+                        case "nombre":
+                            strQuery += "AND s.nombre LIKE '%" + (String) e.getValue() + "%' ";
+                            break;
+                        case "area.id":
+                            strQuery += "AND s.areasId.id = " + e.getValue() + " ";
+                            break;
+                        case "persona.id":
+                            strQuery += "AND s.personasId.id = " + e.getValue() + " ";
+                            break;
+                        case "proveedor.id":
+                            strQuery += "AND s.proveedoresId.id = " + e.getValue() + " ";
+                            break;
+                        case "contrato":
+                            strQuery += "AND s.contrato = " + e.getValue() + " ";
+                            break;
+                        case "sistemas.id":
+                            strQuery += "AND s.sistemasId.id = " + e.getValue() + " ";
+                            break;
+                        case "tipo":
+                            strQuery += "AND s.tipo = " + e.getValue() + " ";
+                            break;
+                        case "personaSolicitante.id":
+                            strQuery += "AND s.solicitantePersonasId.id = " + e.getValue() + " ";
+                            break;
+                        case "personaAsignada.id":
+                            strQuery += "AND s.asignadoPersonasId.id = " + e.getValue() + " ";
+                            break;
+                        case "orden":
+                            strQuery += "AND s.orden = " + e.getValue() + " ";
+                            break;
+                        case "prioridad":
+                            strQuery += "AND s.prioridad = " + e.getValue() + " ";
+                            break;
+                    }
+                }
+            }
+            strQuery += "ORDER BY ";
+            if (paramConsulta.getOrden() != null) {
+                strQuery += "s." + paramConsulta.getOrden() + " "
+                        + (paramConsulta.isAscendente() ? "DESC" : "ASC");
+            } else {
+                strQuery += " s.sistemasId.nombre ASC, s.orden ASC, s.fechaHoraCrea DESC";
+            }
+
+            Query query = getEntityManager().createQuery(strQuery);
+
+            List<GpSolicitudes> list = query
+                    .setFirstResult(paramConsulta.getPrimerRegistro())
+                    .setMaxResults(paramConsulta.getRegistrosPagina())
+                    .getResultList();
+            for (GpSolicitudes per : list) {
+                Solicitud solicitud = castEntidadNegocio(per);
+                habilitarAutorizacionSolicitud(solicitud, paramConsulta);
+                listResult.add(solicitud);
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+
+    @Override
+    public void actualizarSprint(Solicitud obj) throws Exception {
+        try {
+
+            String hql = "UPDATE GpSolicitudes SET"
+                    + " gpSprintsId.id =:idSprint "
+                    + " WHERE id =:id";
+            Query query = getEntityManager().createQuery(hql);
+            query.setParameter("idSprint", obj.getGpSprintId().getId());
+            query.setParameter("id", obj.getId());
+            query.executeUpdate();
+        } catch (NoResultException e) {
+
+        } catch (Exception e) {
+            Exception(ACTUALIZAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
     }
 
 }

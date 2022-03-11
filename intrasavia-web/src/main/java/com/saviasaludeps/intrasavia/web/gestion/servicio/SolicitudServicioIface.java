@@ -15,18 +15,11 @@ public interface SolicitudServicioIface {
     void Accion(SolicitudBean bean);
     
     /**
-     * Cargar lista de Zonas
+     * Cargar lista de solicitudes
      * @param bean 
      */
     void cargaInial(SolicitudBean bean);
     
-//    /**
-//     * 
-//     * @param bean 
-//     * @throws java.lang.Exception 
-//     */
-//    void autoCompletarPersonaAsignada(SolicitudBean bean)throws Exception;
-//    
     /**
      * 
      * @param bean 

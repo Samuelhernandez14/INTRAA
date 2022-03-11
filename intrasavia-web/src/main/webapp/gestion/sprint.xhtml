@@ -1,0 +1,217 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<ui:composition template="/home.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+    <ui:define name="bodyJR">
+        <h:outputStylesheet name="css/gp.css"/>
+        <h:outputScript name="js/calendar-localization.js"/>
+        <center>
+            
+            <!-- Lista Inicial -->
+            <h:form id="frmSprints">
+                <p:toolbar>
+                    <f:facet name="left" >
+                        <span title="#{gpSprintBean.modulo.descripcion}">#{gpSprintBean.modulo.nombre}</span>
+                    </f:facet>
+                    <f:facet name="right">
+                        <p:commandButton rendered="#{gpSprintBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{gpSprintBean.refrescar()}" icon="ui-icon-refresh"/>
+                        <p:commandButton rendered="#{gpSprintBean.accionCrear}" title="Crear" actionListener="#{gpSprintBean.crear()}" icon="ui-icon-document"/>
+                    </f:facet>
+                </p:toolbar>
+                <p:dataTable var="obj" value="#{gpSprintBean.lazyGpSprint}" paginator="true" rows="#{gpSprintBean.tamanoPagina}" 
+                             emptyMessage="No se encontraron registros"
+                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
+                             widgetVar="tablaWidget"
+                             rowKey="#{obj.id}" reflow="true" draggableRows="true">
+
+
+                    <p:column headerText="Id" filterBy="#{obj.id}">
+                        <f:facet name="filter">
+                            <p:inputText label="Id" maxlength="8" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.id}" title="#{obj.id}"/>
+                    </p:column>
+
+                    <p:column headerText="Estado" sortBy="#{obj.estado}" filterBy="#{obj.estado}">
+                        <f:facet name="filter">
+                            <p:inputText label="Estado" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.estadoStr}" title="#{obj.estadoStr}"/>
+                    </p:column>
+                    
+                    <p:column headerText="Nombre" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}">
+                        <f:facet name="filter">
+                            <p:inputText label="Nombre" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.nombre}" title="#{obj.nombre}"/>
+                    </p:column>
+                    
+                    <p:column headerText="Descripción" sortBy="#{obj.descripcion}" filterBy="#{obj.descripcion}">
+                        <f:facet name="filter">
+                            <p:inputText label="Descripción" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.descripcion}" title="#{obj.descripcion}"/>
+                    </p:column>
+
+                    <p:column headerText="Fecha Inicio" sortBy="#{obj.fechaInicio}" style="width:70px;text-align: center;">                        
+                        <h:outputText value="#{obj.fechaInicio}" title="Registro: #{obj.fechaInicio}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
+                    
+                    <p:column headerText="Fecha Final" sortBy="#{obj.fechaFinal}" style="width:70px;text-align: center;">                        
+                        <h:outputText value="#{obj.fechaFinal}" title="Registro: #{obj.fechaFinal}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
+                    
+                    <p:column headerText="Fecha Despliegue" sortBy="#{obj.fechaDespliegue}" style="width:70px;text-align: center;">                        
+                        <h:outputText value="#{obj.fechaDespliegue}" title="Registro: #{obj.fechaDespliegue}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
+
+                    <p:column style="text-align: center;">
+                        <f:facet name="header">
+                            <h:outputText value="Acciones"/>
+                        </f:facet>    
+                        <p:commandButton title="Ver" rendered="#{gpSprintBean.accionVer}" actionListener="#{gpSprintBean.ver(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton title="Editar" rendered="#{gpSprintBean.accionEditar}" actionListener="#{gpSprintBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                        <p:commandButton title="Borrar" rendered="#{gpSprintBean.accionBorrar}" action="#{gpSprintBean.borrar(obj.id)}" icon="ui-icon-trash">
+                            <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
+                        </p:commandButton>
+                    </p:column>
+
+                </p:dataTable>
+                <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                    <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
+                    <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
+                </p:confirmDialog>
+            </h:form>
+            
+            <!-- Crear -->
+            <p:dialog header="Crear" widgetVar="dialogoCrear" width="90%" appendTo="@(body)" modal="true" dynamic="true">
+                <p:scrollPanel mode="native" style="height: 500px">
+                    <h:form id="frmCrear">
+                        <p:panel id="pCrearSprint" header="Sprint" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                            <p:panelGrid id="panelCrearSprint" style="width:100%;margin:10px 0px">                                
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Nombre" for="nombre" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:inputText id="nombre" class="txtInputText" label="Nombre" value="#{gpSprintBean.objeto.nombre}" size="30" maxlength="45" required="true" requiredMessage="Nombre: Este campo es obligatorio." style="width: 99%">
+                                        </p:inputText>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Estado" for="estado" />
+                                    </p:column>
+                                    <p:column>
+                                        <p:inputText id="estado" class="txtInputText" label="Descripción" value="#{gpSprintBean.objeto.estadoStr}" readonly="true" style="width: 99%">
+                                        </p:inputText>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Descripción" for="descripion"/>
+                                    </p:column>
+                                    <p:column colspan="3">
+                                        <p:inputTextarea id="descripion" class="txtInputText" rows="3" label="Descripción" value="#{gpSprintBean.objeto.descripcion}" maxlength="150" required="true" requiredMessage="Descripción: Este campo es obligatorio." style="width: 99%">
+                                        </p:inputTextarea>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha Inicio" for="fechaInicio"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:calendar id="fechaInicio" label="Fecha Inicio" inputStyle="width: 99%"
+                                                    navigator="true" pattern="yyyy-MM-dd"  value="#{gpSprintBean.objeto.fechaInicio}" 
+                                                    size="7" maxlength="10" required="true" requiredMessage="La fecha Inicio: este campo es obligatorio">
+                                        </p:calendar>
+                                    </p:column>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Fecha Final" for="fechaFinal"/>
+                                    </p:column>
+                                    <p:column>
+                                        <p:calendar id="fechaFinal" label="Fecha Final" inputStyle="width: 99%"
+                                                    navigator="true" pattern="yyyy-MM-dd"  value="#{gpSprintBean.objeto.fechaFinal}" 
+                                                    size="7" maxlength="10">
+                                        </p:calendar>
+                                    </p:column>
+                                </p:row>
+                            </p:panelGrid>
+                        </p:panel>
+                        <p:panel id="pCrearSprintSolicitudes" header="Solicitudes" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                            <div align="right"> 
+                                <p:commandButton immediate="true" action="#{gpSprintBean.consultarSolicitudes()}" icon="ui-icon-script" title="Agregar Soliciud"/>
+                            </div>
+                            <p:dataTable id="tablaCrearSolicitudes" var="solicitud" value="#{gpSprintBean.objeto.gpSolicitudesList}" widgetVar="tablaCrearSolicitudes" scrollable="true" emptyMessage="No se encontraron registros">
+                                <p:column headerText="Id">
+                                    <h:outputText value="#{solicitud.id}"/>
+                                </p:column>
+                                <p:column headerText="Nombre">
+                                    <h:outputText value="#{solicitud.nombre}"/>
+                                </p:column>
+                                <p:column headerText="Tipo">
+                                    <h:outputText value="#{solicitud.tipoStr}"/>
+                                </p:column>
+                                <p:column headerText="Prioridad">
+                                    <h:outputText value="#{solicitud.prioridadStr}"/>
+                                </p:column>
+                                <p:column headerText="Acciones">
+                                </p:column>
+                            </p:dataTable>
+                        </p:panel>
+                        <p:panelGrid  style="width:100%;margin:0px">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column colspan="4" style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center;">
+                                            <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
+                                            <p:remoteCommand name="guardarRemote" action="#{gpSprintBean.guardar}" update="frmCrear" />
+                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                    </h:form>
+                </p:scrollPanel>                
+            </p:dialog>
+            
+            <!-- Ver -->
+            
+            <!-- Editar -->
+            
+            <!-- Lista Solicitudes -->
+            <p:dialog header="Consultar Solicitudes" widgetVar="dialogoSolicitudLista" appendTo="@(body)" modal="true" style="width: 90%;max-height: 90%;" dynamic="true" onShow="PF('tablaWidgetSolicitudes').filter()">
+                <p:scrollPanel mode="native" style="max-height: 550px;">
+                    <h:form id="frmSolicitudLista">
+                        <div align="right">
+                            <p:commandButton title="Refrescar" actionListener="#{c.refrescarSolicitudes()}" oncomplete="PF('tablaWidgetSolicitudes').filter()" icon="ui-icon-refresh"/>
+                        </div>
+                        <p:panelGrid id="panelSolicitudLista" style="height:auto;" columns="10">
+                            <p:row>
+                                <p:dataTable id="tablaRegistrosSolicitudes" widgetVar="tablaWidgetSolicitudes" var="solicitud" value="#{gpSprintBean.lazySolicitudes}" rowKey="#{solicitud.id}"
+                                             rows="#{gpSprintBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
+                                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                             rowsPerPageTemplate="5,10,30,50,100" 
+                                             emptyMessage="No se encontraron registros" selectionMode="single">
+                                    <p:ajax event="rowSelect" listener="#{gpSprintBean.onRowSelectSolicitud}" />
+                                </p:dataTable>
+                            </p:row>
+                        </p:panelGrid>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+        </center>
+    </ui:define>
+</ui:composition>

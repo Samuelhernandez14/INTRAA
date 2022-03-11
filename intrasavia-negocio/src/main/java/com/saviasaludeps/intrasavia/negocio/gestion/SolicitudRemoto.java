@@ -95,4 +95,35 @@ public interface SolicitudRemoto {
 
     SolicitudAdjunto eliminarAdjunto(int id) throws Exception;
     
+    /**
+     * Obtiene la lista de solicitudes de un sprint
+     * @param idSprint
+     * @return
+     * @throws Exception 
+     */
+    List<Solicitud> getListaPorIdSprint(int idSprint) throws Exception;
+    
+    /**
+     * Consulta la cantidad de solicitudes con las validaciones de sprint
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
+    int consultarCantidadListaParaSprint(ParamConsulta paramConsulta) throws Exception;
+    
+    /**
+     * Consula la lista de solicitudes con las validaciones de sprint
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
+    List<Solicitud> consultarListaParaSprint(ParamConsulta paramConsulta) throws Exception;
+    
+    /**
+     * Actualiza el sprint de la solicitud
+     * @param obj
+     * @throws Exception 
+     */
+    void actualizarSprint(Solicitud obj) throws Exception;
+    
 }
