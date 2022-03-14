@@ -123,12 +123,12 @@
                                          actionListener="#{solicitudBean.autorizar(obj.id)}" icon="ui-icon-alert"/>
                         <p:commandButton title="Gestionar" rendered="#{solicitudBean.isAccionGestionar(obj.personaAsignada.id, obj.personaSistema.id ,obj.maeEstado)}"
                                          actionListener="#{solicitudBean.gestionar(obj.id)}" icon="ui-icon-seek-next"/>
-
+                        <p:commandButton title="Sprint" rendered="#{solicitudBean.accionAdicional4}" icon="ui-icon-bookmark"
+                                         actionListener="#{solicitudBean.ventanaSprint()}"/>
                         <p:commandButton title="Borrar" rendered="#{solicitudBean.accionBorrar}" action="#{solicitudBean.borrar(obj.id)}" icon="ui-icon-trash">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
                     </p:column>
-
                 </p:dataTable>
                 <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
                     <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
@@ -213,6 +213,15 @@
                                 <p:column>
                                     <p:outputLabel value="#{solicitudBean.objeto.orden}" title="#{solicitudBean.objeto.orden}" />
                                 </p:column>                            
+                            </p:row>
+                            
+                            <p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Sprint"/>
+                                </p:column>
+                                <p:column colspan="3">
+                                    <p:outputLabel value="#{solicitudBean.objeto.gpSprintNombre}" title="#{solicitudBean.objeto.gpSprintNombre}" />
+                                </p:column>                          
                             </p:row>
 
                             <p:row>
@@ -923,6 +932,51 @@
                         </p:panelGrid>
                     </p:scrollPanel>
                 </h:form>
+            </p:dialog>
+            
+            <!-- Lista Sprints -->
+            <p:dialog header="Consultar Sprints" widgetVar="dialogoSprintLista" appendTo="@(body)" modal="true" style="width: 90%;max-height: 90%;" dynamic="true" onShow="PF('tablaWidgetSprints').filter()">
+                <p:scrollPanel mode="native" style="max-height: 550px;">
+                    <h:form id="frmSprintLista">
+                        <div align="right">
+                            <p:commandButton title="Refrescar" actionListener="#{solicitudBean.refrescarSprints()}" oncomplete="PF('tablaWidgetSprints').filter()" icon="ui-icon-refresh"/>
+                        </div>
+                        <p:panelGrid id="panelSprintsLista" style="height:auto;" columns="10">
+                            <p:row>
+                                <p:dataTable id="tablaRegistrosSprints" widgetVar="tablaWidgetSprints" var="sprint" value="#{solicitudBean.lazySprints}" rowKey="#{sprint.id}"
+                                             rows="#{solicitudBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
+                                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                             rowsPerPageTemplate="5,10,30,50,100" style="align-items: center"
+                                             emptyMessage="No se encontraron registros" selectionMode="single">
+                                    <p:ajax event="rowSelect" listener="#{solicitudBean.onRowSelectSprint}" />
+                                    <p:column headerText="Id" sortBy="#{sprint.id}" filterBy="#{sprint.id}">
+                                        <f:facet name="filter">
+                                            <p:inputText label="Id" maxlength="128" style="width: 95%;" onchange="PF('tablaWidgetSprints').filter()"/>
+                                        </f:facet>
+                                        <h:outputText value="#{sprint.id}"/>
+                                    </p:column>
+                                    <p:column headerText="Nombre" sortBy="#{sprint.nombre}" filterBy="#{sprint.nombre}">
+                                        <f:facet name="filter">
+                                            <p:inputText label="Nombre" maxlength="128" style="width: 95%;" onchange="PF('tablaWidgetSprints').filter()"/>
+                                        </f:facet>
+                                        <h:outputText value="#{sprint.nombre}"/>
+                                    </p:column>
+                                    <p:column headerText="Estado" sortBy="#{sprint.estado}" filterBy="#{sprint.estado}">
+                                        <f:facet name="filter">
+                                            <p:selectOneMenu onchange="PF('tablaWidgetSolicitudes').filter()">
+                                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                                <f:selectItem itemLabel=" Planeado " itemValue="0" />
+                                                <f:selectItem itemLabel=" En ejecución " itemValue="1" />
+                                            </p:selectOneMenu>
+                                        </f:facet>
+                                        <h:outputText value="#{sprint.estadoStr}"/>
+                                    </p:column>
+                                </p:dataTable>
+                            </p:row>
+                        </p:panelGrid>
+                    </h:form>
+                </p:scrollPanel>
             </p:dialog>
         </center>
     </ui:define>

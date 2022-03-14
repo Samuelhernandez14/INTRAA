@@ -10,6 +10,7 @@ import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Sistema;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroAccionRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
+import com.saviasaludeps.intrasavia.negocio.gestion.GpSprintRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.SolicitudHistoricoRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.SolicitudRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
@@ -57,6 +58,10 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
 
     private MaestroAccionRemoto getMaestroAccionRemoto() throws Exception {
         return (MaestroAccionRemoto) RemotoEJB.getEJBRemoto("MaestroAccionServicio", MaestroAccionRemoto.class.getName());
+    }
+    
+    private GpSprintRemoto getGpSprintRemoto() throws Exception {
+        return (GpSprintRemoto) RemotoEJB.getEJBRemoto("GpSprintServicio", GpSprintRemoto.class.getName());
     }
 
     @Override
@@ -136,6 +141,16 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
 //                            modificarOrdenamiento(bean);
                     }
 
+                    break;
+                case Url.ACCION_ADICIONAL_4:
+                    switch(bean.getDoAccion()) {
+                        case Url.ACCION_LISTAR:
+                            consultarSprints(bean);
+                            break;
+                        case Url.ACCION_MODIFICAR:
+                            actualizarSprint(bean);
+                            break;
+                    }
                     break;
                 default:
                     break;
@@ -640,6 +655,25 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
             }
         }
         return "";
+    }
+
+    public void consultarSprints(SolicitudBean bean) {
+        try {
+            bean.getParamConsulta2().setParametroConsulta1("Externo");
+            bean.getParamConsulta2().setCantidadRegistros(getGpSprintRemoto().consultarCantidadLista(bean.getParamConsulta2()));
+            bean.setListaSprints(getGpSprintRemoto().consultarLista(bean.getParamConsulta2()));
+        } catch (Exception e) {
+            bean.addError("Hubo un error consultando los sprint, favor contactar con el adminitrador");
+        }
+    }
+    
+    public void actualizarSprint(SolicitudBean bean) {
+        try {
+            getSolicitudRemoto().actualizarSprint(bean.getObjeto());
+            bean.addMensaje("Se actualizo de manera exitosa");
+        } catch (Exception e) {
+            bean.addError("Hubo un fallo actualizando la solicitud, favor comunicarse con el adminitrador");
+        }
     }
 
 }

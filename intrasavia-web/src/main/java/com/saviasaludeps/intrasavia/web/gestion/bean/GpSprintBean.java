@@ -11,6 +11,7 @@ import com.saviasaludeps.intrasavia.dominio.gestion.GpSprint;
 import com.saviasaludeps.intrasavia.dominio.gestion.Solicitud;
 import com.saviasaludeps.intrasavia.web.gestion.servicio.GpSprintServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.PostConstruct;
@@ -38,6 +39,7 @@ public class GpSprintBean extends Url {
     private ParamConsulta paramConsulta2;
     private List<Solicitud> listaSolicitudes;
     private LazyDataModel<Solicitud> lazySolicitudes;
+    private Solicitud solicitud;
     
     public GpSprintBean() {
         this.objeto = new GpSprint();
@@ -85,6 +87,7 @@ public class GpSprintBean extends Url {
 
                 @Override
                 public List<Solicitud> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                    setParamConsulta2(new ParamConsulta());
                     getParamConsulta2().setPrimerRegistro(primerRegistro);
                     getParamConsulta2().setRegistrosPagina(registrosPagina);
                     getParamConsulta2().setOrden(orden);
@@ -175,6 +178,15 @@ public class GpSprintBean extends Url {
     public void setLazySolicitudes(LazyDataModel<Solicitud> lazySolicitudes) {
         this.lazySolicitudes = lazySolicitudes;
     }
+
+    public Solicitud getSolicitud() {
+        return solicitud;
+    }
+
+    public void setSolicitud(Solicitud solicitud) {
+        this.solicitud = solicitud;
+    }
+    
     
     
     
@@ -211,7 +223,9 @@ public class GpSprintBean extends Url {
     }
     
     public void modificar() {
-        
+        super.setAccion(ACCION_MODIFICAR);
+        getGpSprintServicio().Accion(this);
+        procesoFinal();        
     }
     
     public void borrar(int id) {
@@ -232,9 +246,40 @@ public class GpSprintBean extends Url {
     
     public void onRowSelectSolicitud(SelectEvent event) {
         Solicitud soliciud = (Solicitud) event.getObject();
-        getObjeto().getGpSolicitudesList().add(soliciud);
-        RequestContext.getCurrentInstance().update("frmCrear:pCrearSprintSolicitudes");
-        RequestContext.getCurrentInstance().execute("PF('dialogoSolicitudLista').hide()");
+        if (solicitud.getGpSprintId() == null) {
+            if (getObjeto().getGpSolicitudesList() == null) {
+                getObjeto().setGpSolicitudesList(new ArrayList());
+            }
+            getObjeto().getGpSolicitudesList().add(soliciud);
+            RequestContext.getCurrentInstance().update("frmCrear:pCrearSprintSolicitudes");
+            RequestContext.getCurrentInstance().update("frmEditar:pEditarSprintSolicitudes");
+            RequestContext.getCurrentInstance().execute("PF('dialogoSolicitudLista').hide()");
+        } else {
+            addError("Esa solicitud ya tiene un sprint asignado");
+            generarMensajes();
+        } 
+    }
+    
+    public void borrarSolicitud(int idSolicitud) {
+        List<Solicitud> newList = new ArrayList<>();
+        getObjeto().getGpSolicitudesList().forEach((sol) -> {
+            if (sol.getId().equals(idSolicitud)) {
+                if (sol.getGpSprintId() != null) {
+                    setSolicitud(sol);
+                    getGpSprintServicio().eliminarSolicitud(this);
+                }
+            } else {
+                newList.add(sol);
+            }
+        });
+        if(!isError()) {
+            getObjeto().setGpSolicitudesList(newList);
+            RequestContext.getCurrentInstance().update("frmCrear:pCrearSprintSolicitudes");
+            RequestContext.getCurrentInstance().update("frmEditar:pEditarSprintSolicitudes");
+        } else {
+            generarMensajes();
+        }
+        
     }
     
     private void procesoFinal() {
@@ -249,7 +294,17 @@ public class GpSprintBean extends Url {
                     RequestContext.getCurrentInstance().update("frmSprints");
                     RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide()");
                     break;
+                case Url.ACCION_EDITAR:
+                    RequestContext.getCurrentInstance().update("frmEditar");
+                    RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
+                    break;
                 case Url.ACCION_MODIFICAR:
+                    RequestContext.getCurrentInstance().update("frmSprints");
+                    RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide()");
+                    break;
+                case Url.ACCION_VER:
+                    RequestContext.getCurrentInstance().update("frmVer");
+                    RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
                     break;
                 case Url.ACCION_BORRAR:
                     RequestContext.getCurrentInstance().update("frmSprints");

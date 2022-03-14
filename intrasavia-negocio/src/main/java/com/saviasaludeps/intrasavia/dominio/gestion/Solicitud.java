@@ -345,6 +345,19 @@ public class Solicitud extends Auditoria implements Serializable  {
         }
         return true;
     }
+    
+    public String getGpSprintNombre() {
+        String texto = "Sprint no asignado";
+        if (getGpSprintId() == null) {
+            return texto;
+        } else {
+            if (getGpSprintId().getNombre() != null) {
+                return getGpSprintId().getNombre();
+            } else {
+                return texto;
+            }
+        }
+    }
 
     @Override
     public String toString() {

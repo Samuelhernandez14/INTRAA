@@ -5,6 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.gestion.servicio;
 
+import com.saviasaludeps.intrasavia.dominio.gestion.Solicitud;
 import com.saviasaludeps.intrasavia.web.gestion.bean.GpSprintBean;
 
 /**
@@ -26,5 +27,11 @@ public interface GpSprintServicioIface {
      * @param bean 
      */
     void listarSolicitudes(GpSprintBean bean);
+    
+    /**
+     * Elimina la solicitud
+     * @param bean 
+     */
+    void eliminarSolicitud(GpSprintBean bean);
     
 }

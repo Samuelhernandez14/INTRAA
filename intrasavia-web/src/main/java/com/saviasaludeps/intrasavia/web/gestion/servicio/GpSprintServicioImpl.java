@@ -120,6 +120,13 @@ public class GpSprintServicioImpl extends AccionesBO implements GpSprintServicio
     
     private void modificar(GpSprintBean bean) {
         try {
+            bean.auditoriaModificar(bean.getObjeto());
+            getGpSprintRemoto().actualizar(bean.getObjeto());
+            for (Solicitud solicitud : bean.getObjeto().getGpSolicitudesList()) {
+                solicitud.setGpSprintId(bean.getObjeto());
+                bean.auditoriaModificar(solicitud);
+                getSolicitudRemoto().actualizarSprint(solicitud);
+            }
             bean.addMensaje("La modifición fue exitosa");
         } catch (Exception e) {
             bean.addError("Hubo un fallo al modificar, favor contactar al administrador");
@@ -142,6 +149,17 @@ public class GpSprintServicioImpl extends AccionesBO implements GpSprintServicio
             bean.setListaSolicitudes(getSolicitudRemoto().consultarListaParaSprint(bean.getParamConsulta2()));
         } catch (Exception e) {
             bean.addError("Hubo un fallo al listar solicitudes, favor contactar al adminitrador");
+        }
+    }
+
+    @Override
+    public void eliminarSolicitud(GpSprintBean bean) {
+        try {
+            bean.getSolicitud().setGpSprintId(null);
+            getSolicitudRemoto().actualizarSprint(bean.getSolicitud());
+            bean.addMensaje("Se elimino correctamente la solicitud");
+        } catch (Exception e) {
+            bean.addError("Hubo un fallo al eliminar la solicitud, favor comunicarse con el adminitrador");
         }
     }
     

@@ -41,7 +41,13 @@ public class GpSprint extends Auditoria implements Serializable {
     }
 
     public GpSprint() {
-    }    
+    }
+    
+    public GpSprint(Integer id, String nombre, String descripcion) {
+        this.id = id;
+        this.nombre = nombre;
+        this.descripcion = descripcion;
+    }
 
     public Integer getId() {
         return id;

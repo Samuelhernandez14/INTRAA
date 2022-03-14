@@ -7,6 +7,8 @@ package com.saviasaludeps.intrasavia.web.gestion.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.dominio.gestion.GpSprint;
 import com.saviasaludeps.intrasavia.dominio.gestion.SolicitudAdjunto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Solicitud;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
@@ -19,6 +21,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -31,6 +34,7 @@ import javax.faces.context.FacesContext;
 import org.primefaces.context.RequestContext;
 import org.primefaces.event.FileUploadEvent;
 import org.primefaces.event.ReorderEvent;
+import org.primefaces.event.SelectEvent;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import org.primefaces.model.UploadedFile;
@@ -64,6 +68,11 @@ public class SolicitudBean extends Url {
     private List<SolicitudAdjunto> listaAdjuntos;
     private final static int ESTADO_MAE_AUTORIZADO = 128;
     private final static int ESTADO_MAE_CANCELADO = 418;
+
+    //Variables para sprint
+    private ParamConsulta paramConsulta2;
+    private List<GpSprint> listaSprints;
+    private LazyDataModel<GpSprint> lazySprints;
 
     static {
         listaTiposSolicitud = Solicitud.getTipos();
@@ -110,6 +119,40 @@ public class SolicitudBean extends Url {
                     for (Solicitud solicitud : solicitudes) {
                         if (id.equals(solicitud.getId())) {
                             return solicitud;
+                        }
+                    }
+                    return null;
+                }
+            };
+            //Sprints
+            lazySprints = new LazyDataModel<GpSprint>() {
+                private List<GpSprint> sprints;
+
+                @Override
+                public List<GpSprint> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                    setParamConsulta2(new ParamConsulta());
+                    getParamConsulta2().setPrimerRegistro(primerRegistro);
+                    getParamConsulta2().setRegistrosPagina(registrosPagina);
+                    getParamConsulta2().setOrden(orden);
+                    getParamConsulta2().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsulta2().setFiltros(filtros);
+                    refrescarSprints();
+                    sprints = getListaSprints();
+                    setRowCount(getParamConsulta().getCantidadRegistros());
+                    return sprints;
+                }
+
+                @Override
+                public Object getRowKey(GpSprint sprint) {
+                    return sprint.getId();
+                }
+
+                @Override
+                public GpSprint getRowData(String sprintId) {
+                    Integer id = Integer.valueOf(sprintId);
+                    for (GpSprint sprint : sprints) {
+                        if (id.equals(sprint.getId())) {
+                            return sprint;
                         }
                     }
                     return null;
@@ -452,7 +495,7 @@ public class SolicitudBean extends Url {
     public LazyDataModel<Solicitud> getLazySolicitud() {
         return lazySolicitud;
     }
-    
+
     public boolean isAccionAutorizar(int idPersonaDirectivo, int estado) {
         //SI tengo permiso adicional 2, soy directivo y solicitud en estado creada
         //O tengo permiso adicional 1 (Vero todos) y soliciotud en estado creada        
@@ -516,6 +559,30 @@ public class SolicitudBean extends Url {
 
     public void setListaAdjuntos(List<SolicitudAdjunto> listaAdjuntos) {
         this.listaAdjuntos = listaAdjuntos;
+    }
+
+    public ParamConsulta getParamConsulta2() {
+        return paramConsulta2;
+    }
+
+    public void setParamConsulta2(ParamConsulta paramConsulta2) {
+        this.paramConsulta2 = paramConsulta2;
+    }
+
+    public List<GpSprint> getListaSprints() {
+        return listaSprints;
+    }
+
+    public void setListaSprints(List<GpSprint> listaSprints) {
+        this.listaSprints = listaSprints;
+    }
+
+    public LazyDataModel<GpSprint> getLazySprints() {
+        return lazySprints;
+    }
+
+    public void setLazySprints(LazyDataModel<GpSprint> lazySprints) {
+        this.lazySprints = lazySprints;
     }
 
     /*----------------------
@@ -614,6 +681,32 @@ public class SolicitudBean extends Url {
         } else {
             return "text-decoration:line-through; color: red;";
         }
+    }
+
+    public void ventanaSprints() {
+        RequestContext.getCurrentInstance().update("frmSprintLista");
+        RequestContext.getCurrentInstance().execute("PF('dialogoSprintLista').show()");
+    }
+
+    public void refrescarSprints() {
+        super.setAccion(ACCION_ADICIONAL_4);
+        super.setDoAccion(ACCION_LISTAR);
+        getSolicitudServicio().Accion(this);
+        generarMensajes();
+    }
+    
+    public void onRowSelectSprint(SelectEvent event) {
+        GpSprint sprint = (GpSprint) event.getObject();
+        getObjeto().setGpSprintId(sprint);
+        super.setAccion(ACCION_ADICIONAL_4);
+        super.setDoAccion(ACCION_MODIFICAR);
+        getSolicitudServicio().Accion(this);
+        if (!isError()) {
+            RequestContext.getCurrentInstance().update("frmSolicitudes");
+            RequestContext.getCurrentInstance().execute("PF('dialogoSprintLista').hide()");  
+        }
+        generarMensajes();
+              
     }
 
 }

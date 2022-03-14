@@ -32,6 +32,4 @@ public interface SolicitudServicioIface {
      */
     void modificarOrdenamiento(SolicitudBean bean);
     
-    
-    
 }

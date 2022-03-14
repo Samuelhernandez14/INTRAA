@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.ejb.servicios.gestion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.dominio.gestion.GpSprint;
 import com.saviasaludeps.intrasavia.dominio.gestion.Solicitud;
 import com.saviasaludeps.intrasavia.dominio.gestion.SolicitudAdjunto;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
@@ -443,6 +444,14 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
                     per.getAsignadoPersonasId().getMaeEstado()
             ));
         }
+        
+        if (per.getGpSprintsId() != null) {
+            obj.setGpSprintId(new GpSprint(
+                    per.getGpSprintsId().getId(),
+                    per.getGpSprintsId().getNombre(),
+                    per.getGpSprintsId().getDescripcion()
+            ));
+        }
         obj.setNombre(per.getNombre());
         obj.setTipo(per.getTipo());
         obj.setQue(per.getQue());
@@ -639,7 +648,7 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
         int cant = 0;
         try {
             String strQuery = "SELECT COUNT(s) FROM GpSolicitudes s "
-                    + "WHERE s.maeEstado IN (128,131) ";
+                    + "WHERE s.maeEstado IN (128,131) AND s.gpSprintsId = null ";
 
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -703,7 +712,7 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
         List<Solicitud> listResult = new ArrayList();
         try {
             String strQuery = " FROM GpSolicitudes s "
-                    + "WHERE s.maeEstado IN (128,131) ";
+                    + "WHERE s.maeEstado IN (128,131) AND s.gpSprintsId = null ";
 
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -763,7 +772,6 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
                     .getResultList();
             for (GpSolicitudes per : list) {
                 Solicitud solicitud = castEntidadNegocio(per);
-                habilitarAutorizacionSolicitud(solicitud, paramConsulta);
                 listResult.add(solicitud);
             }
         } catch (NoResultException e) {
@@ -784,7 +792,7 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
                     + " gpSprintsId.id =:idSprint "
                     + " WHERE id =:id";
             Query query = getEntityManager().createQuery(hql);
-            query.setParameter("idSprint", obj.getGpSprintId().getId());
+            query.setParameter("idSprint", obj.getGpSprintId() == null ? null : obj.getGpSprintId().getId());
             query.setParameter("id", obj.getId());
             query.executeUpdate();
         } catch (NoResultException e) {

@@ -34,6 +34,10 @@ public class GpSprintServicio extends GenericoServicio implements GpSprintRemoto
             String strQuery = "SELECT COUNT(s) FROM GpSprints s "
                     + "WHERE 1 = 1 ";
 
+            if (paramConsulta.getParametroConsulta1() != null && paramConsulta.getParametroConsulta1().equals("Externo")) {
+                strQuery += "AND s.estado != 2 ";
+            }
+            
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
@@ -73,6 +77,10 @@ public class GpSprintServicio extends GenericoServicio implements GpSprintRemoto
             String strQuery = " FROM GpSprints s "
                     + "WHERE 1 = 1 ";
 
+            if (paramConsulta.getParametroConsulta1() != null && paramConsulta.getParametroConsulta1().equals("Externo")) {
+                strQuery += "AND s.estado != 2 ";
+            }
+            
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
@@ -169,7 +177,7 @@ public class GpSprintServicio extends GenericoServicio implements GpSprintRemoto
                     + " fechaFinReal = :fechaFinReal,"
                     + " fechaDespliegue = :fechaDespliegue,"
                     + " versionDespliegue = :versionDespliegue,"
-                    + " usuarioCrear = :usuarioCrear,"
+                    + " usuarioCrea = :usuarioCrea,"
                     + " terminalCrea = :terminalCrea,"
                     + " fechaHoraCrea = :fechaHoraCrea,"
                     + " usuarioModifica = :usuarioModifica,"
@@ -187,7 +195,7 @@ public class GpSprintServicio extends GenericoServicio implements GpSprintRemoto
             query.setParameter("fechaFinReal", gpSprint.getFechaFinReal());
             query.setParameter("fechaDespliegue", gpSprint.getFechaDespliegue());
             query.setParameter("versionDespliegue", gpSprint.getVersionDespliegue());
-            query.setParameter("usuarioCrear", gpSprint.getUsuarioCrea());
+            query.setParameter("usuarioCrea", gpSprint.getUsuarioCrea());
             query.setParameter("terminalCrea", gpSprint.getTerminalCrea());
             query.setParameter("fechaHoraCrea", gpSprint.getFechaHoraCrea());
             query.setParameter("usuarioModifica", gpSprint.getUsuarioModifica());
