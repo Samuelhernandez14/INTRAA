@@ -322,8 +322,9 @@ public class SolicitudBean extends Url {
         getSolicitudServicio().Accion(this);
         if (!isError()) {
             RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
-            RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
-            RequestContext.getCurrentInstance().update("frmEditar:pAdjuntos");
+            RequestContext.getCurrentInstance().update("frmEditar");
+            //RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
+            //RequestContext.getCurrentInstance().update("frmEditar:pAdjuntos");
             RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
         }
         procesoFinal();
@@ -363,7 +364,7 @@ public class SolicitudBean extends Url {
         super.setDoAccion(ACCION_GUARDAR);
         getSolicitudServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
+            RequestContext.getCurrentInstance().execute("PF('dialogoGestionar').hide();");
         }
         procesoFinal();
     }
@@ -384,6 +385,7 @@ public class SolicitudBean extends Url {
             this.objeto.setMaeEstado(ESTADO_MAE_AUTORIZADO);
         } else {
             this.objeto.setMaeEstado(ESTADO_MAE_CANCELADO);
+            this.objeto.setPersonaAsignada(this.objeto.getPersonaSolicitante());
         }
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_GUARDAR);
@@ -683,7 +685,8 @@ public class SolicitudBean extends Url {
         }
     }
 
-    public void ventanaSprints() {
+    public void ventanaSprints(int id) {
+        setObjeto(new Solicitud(id));
         RequestContext.getCurrentInstance().update("frmSprintLista");
         RequestContext.getCurrentInstance().execute("PF('dialogoSprintLista').show()");
     }
@@ -707,6 +710,14 @@ public class SolicitudBean extends Url {
         }
         generarMensajes();
               
+    }
+    
+    public String obtenerEstadoSolicitud(int estado) {
+        try {
+            return getHashTipoEstadoSolicitud().get(estado).getNombre();
+        } catch (Exception e) {
+            return "";
+        }
     }
 
 }

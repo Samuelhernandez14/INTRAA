@@ -312,19 +312,34 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
             }
             bean.getObjeto().setListaSolicitudAdjuntos(adjuntosOriginales);
             bean.setListaAdjuntos(adjuntosNuevos);
-//            autoCompletarPersonaSistema(bean);
-//            autoCompletarPersonaAsignada(bean);
-
-            if (bean.getObjeto().getPersonaSolicitante() != null) {
-                bean.getObjeto().setPersonaSolicitante(bean.getHashPersonas().get(bean.getObjeto().getPersonaSolicitante().getId()));
-            }
-            if (bean.getObjeto().getPersonaDirectivo() != null) {
-                bean.getObjeto().setPersonaDirectivo(bean.getHashPersonasJefes().get(bean.getObjeto().getPersonaDirectivo().getId()));
+            if (bean.getObjeto().getPersonaAsignada() != null) {
+                bean.getObjeto().setPersonaAsignada(bean.getHashPersonas().get(bean.getObjeto().getPersonaAsignada().getId()));
             }
             if (bean.getObjeto().getSistemas() != null) {
                 bean.getObjeto().setSistemas(bean.getHashSistemas().get(bean.getObjeto().getSistemas().getId()));
             }
-
+            //Lista y Hash jefes
+            List<Persona> listaPersonaJefes = getPersonaRemoto().consultarJefesDeArea(bean.getConexion().getEmpresa().getId(), Persona.MODULO_SOLICITUDES_DESARROLLO);
+            listaPersonaJefes.add(bean.getObjeto().getPersonaDirectivo());
+            bean.setListaPersonasJefes(listaPersonaJefes);
+            HashMap<Integer, Persona> hashJefe = new HashMap<>();
+            listaPersonaJefes.forEach((persona) -> {                
+                hashJefe.put(persona.getId(), persona);
+            });
+            bean.setListaPersonasJefes(listaPersonaJefes);
+            bean.setHashPersonasJefes(hashJefe);
+            //Lista y Hash Reponsable sistema
+            List<Persona> listaResponsable = new ArrayList();
+            listaResponsable.add(bean.getObjeto().getPersonaSistema());
+            if (!bean.getObjeto().getPersonaSistema().getId().equals(bean.getObjeto().getSistemas().getPersona().getId())){
+                listaResponsable.add(bean.getObjeto().getSistemas().getPersona());
+            }                
+            HashMap<Integer, Persona> hashResponsable = new HashMap<>();
+            listaResponsable.forEach((persona) -> {
+                hashResponsable.put(persona.getId(), persona);
+            });
+            bean.setListaPersonasSistema(listaResponsable);
+            bean.setHashPersonasSistema(hashResponsable);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }

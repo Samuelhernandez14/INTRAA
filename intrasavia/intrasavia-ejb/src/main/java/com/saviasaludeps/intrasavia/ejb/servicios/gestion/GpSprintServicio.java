@@ -9,7 +9,6 @@ import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.gestion.GpSprint;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpSprints;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
-import com.saviasaludeps.intrasavia.ejb.utilidades.Util;
 import com.saviasaludeps.intrasavia.negocio.gestion.GpSprintRemoto;
 import java.util.ArrayList;
 import java.util.List;
@@ -108,10 +107,6 @@ public class GpSprintServicio extends GenericoServicio implements GpSprintRemoto
             }
 
             Query query = getEntityManager().createQuery(strQuery);
-
-            if (paramConsulta.getParametroConsulta1() != null) {
-                query.setParameter("persona_id", paramConsulta.getParametroConsulta1());
-            }
 
             List<GpSprints> list = query
                     .setFirstResult(paramConsulta.getPrimerRegistro())

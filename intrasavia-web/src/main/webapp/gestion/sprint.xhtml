@@ -485,11 +485,11 @@
             </p:dialog>
             
             <!-- Lista Solicitudes -->
-            <p:dialog header="Consultar Solicitudes" widgetVar="dialogoSolicitudLista" appendTo="@(body)" modal="true" style="width: 90%;max-height: 90%;" dynamic="true" onShow="PF('tablaWidgetSolicitudes').filter()">
-                <p:scrollPanel mode="native" style="max-height: 550px;">
+            <p:dialog header="Consultar Solicitudes" widgetVar="dialogoSolicitudLista" appendTo="@(body)" modal="true" style="width: 90%;" dynamic="true" onShow="PF('tablaWidgetSolicitudes').filter()">
+                <p:scrollPanel mode="native" style="height: 500px;">
                     <h:form id="frmSolicitudLista">
                         <div align="right">
-                            <p:commandButton title="Refrescar" actionListener="#{c.refrescarSolicitudes()}" oncomplete="PF('tablaWidgetSolicitudes').filter()" icon="ui-icon-refresh"/>
+                            <p:commandButton title="Refrescar" actionListener="#{gpSprintBean.refrescarSolicitudes()}" oncomplete="PF('tablaWidgetSolicitudes').filter()" icon="ui-icon-refresh"/>
                         </div>
                         <p:panelGrid id="panelSolicitudLista" style="height:auto;" columns="10">
                             <p:row>

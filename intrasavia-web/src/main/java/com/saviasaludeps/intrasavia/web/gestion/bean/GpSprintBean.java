@@ -95,7 +95,7 @@ public class GpSprintBean extends Url {
                     getParamConsulta2().setFiltros(filtros);
                     refrescarSolicitudes();
                     solicitudes = getListaSolicitudes();
-                    setRowCount(getParamConsulta().getCantidadRegistros());
+                    setRowCount(getParamConsulta2().getCantidadRegistros());
                     return solicitudes;
                 }
 
@@ -236,7 +236,7 @@ public class GpSprintBean extends Url {
     }
     
     public void consultarSolicitudes() {
-        RequestContext.getCurrentInstance().update("frmSolicitudLista");
+        //RequestContext.getCurrentInstance().update("frmSolicitudLista");
         RequestContext.getCurrentInstance().execute("PF('dialogoSolicitudLista').show()");
     }
     

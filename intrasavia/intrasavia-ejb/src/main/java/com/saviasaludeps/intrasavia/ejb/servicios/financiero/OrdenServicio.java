@@ -29,6 +29,7 @@ import javax.ejb.Local;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
+import javax.persistence.Query;
 
 /**
  *
@@ -211,13 +212,96 @@ public class OrdenServicio extends GenericoServicio implements OrdenLocal, Orden
     @Override
     public void actualizar(Orden obj) throws Exception {
         try {
-            FiOrdenes per = castNegocioEntidad(obj);
-            int id = (int) getEntityManager().merge(per).getId();
-            obj.setId(id);
+            FiOrdenes fiOrdenes = castNegocioEntidad(obj);
+            
+            String hql = "UPDATE FiOrdenes SET"
+                    + " empresasId.id = : empresasId, "
+                    + " maeTipoOrden = : maeTipoOrden, "
+                    + " fechaOrden = : fechaOrden, "
+                    + " areasId.id = : areasId, "
+                    + " maeActaTipo = : maeActaTipo, "
+                    + " actaNumero = : actaNumero, "
+                    + " actaFecha = : actaFecha, "
+                    + " proveedoresId.id = : proveedoresId, "
+                    + " objeto = : objeto, "
+                    + " observacion = : observacion, "
+                    + " subTotalSinIva = : subTotalSinIva, "
+                    + " valorDescuento = : valorDescuento, "
+                    + " valorAdicional = : valorAdicional, "
+                    + " subTotal = : subTotal, "
+                    + " porcentajeImpuestoConsumo = : porcentajeImpuestoConsumo, "
+                    + " valorImpuestoConsumo = : valorImpuestoConsumo, "
+                    + " porcentajeRetefuente = : porcentajeRetefuente, "
+                    + " valorRetefuente = : valorRetefuente, "
+                    + " valorIva = : valorIva, "
+                    + " total = : total, "
+                    + " anticipo = : anticipo, "
+                    + " plazo = : plazo, "
+                    + " solicito = : solicito, "
+                    + " reviso = : reviso, "
+                    + " aprobo = : aprobo, "
+                    + " estado = : estado, "
+                    + " solicitaId.id = : solicitaId, "
+                    + " fechaHoraSolicita = : fechaHoraSolicita, "
+                    + " revisaId.id = : revisaId, "
+                    + " fechaHoraRevisa = : fechaHoraRevisa, "
+                    + " apruebaId.id = : apruebaId, "
+                    + " fechaHoraAprueba = : fechaHoraAprueba, "
+                    + " usuarioCrea = :usuarioCrea, "
+                    + " terminalCrea = :terminalCrea, "
+                    + " fechaHoraCrea = :fechaHoraCrea, "
+                    + " usuarioModifica = :usuarioModifica, "
+                    + " terminalModifica = :terminalModifica, "
+                    + " fechaHoraModifica = :fechaHoraModifica "
+                    + " WHERE id = :id";
+            
+            Query query = getEntityManager().createQuery(hql);
+            query.setParameter("empresasId", fiOrdenes.getEmpresasId().getId());
+            query.setParameter("maeTipoOrden", fiOrdenes.getMaeTipoOrden());
+            query.setParameter("fechaOrden", fiOrdenes.getFechaOrden());
+            query.setParameter("areasId", fiOrdenes.getAreasId().getId());
+            query.setParameter("maeActaTipo", fiOrdenes.getMaeActaTipo());
+            query.setParameter("actaNumero", fiOrdenes.getActaNumero());
+            query.setParameter("actaFecha", fiOrdenes.getActaFecha());
+            query.setParameter("proveedoresId", fiOrdenes.getProveedoresId().getId());
+            query.setParameter("objeto", fiOrdenes.getObjeto());
+            query.setParameter("observacion", fiOrdenes.getObservacion());
+            query.setParameter("subTotalSinIva", fiOrdenes.getSubTotalSinIva());
+            query.setParameter("valorDescuento", fiOrdenes.getValorDescuento());
+            query.setParameter("valorAdicional", fiOrdenes.getValorAdicional());
+            query.setParameter("subTotal", fiOrdenes.getSubTotal());
+            query.setParameter("porcentajeImpuestoConsumo", fiOrdenes.getPorcentajeImpuestoConsumo());
+            query.setParameter("valorImpuestoConsumo", fiOrdenes.getValorImpuestoConsumo());
+            query.setParameter("porcentajeRetefuente", fiOrdenes.getPorcentajeRetefuente());
+            query.setParameter("valorRetefuente", fiOrdenes.getValorRetefuente());
+            query.setParameter("valorIva", fiOrdenes.getValorIva());
+            query.setParameter("total", fiOrdenes.getTotal());
+            query.setParameter("anticipo", fiOrdenes.getAnticipo());
+            query.setParameter("plazo", fiOrdenes.getPlazo());
+            query.setParameter("solicito", fiOrdenes.getSolicito());
+            query.setParameter("reviso", fiOrdenes.getReviso());
+            query.setParameter("aprobo", fiOrdenes.getAprobo());
+            query.setParameter("estado", fiOrdenes.getEstado());
+            query.setParameter("solicitaId", fiOrdenes.getSolicitaId() == null ? null : fiOrdenes.getSolicitaId().getId());
+            query.setParameter("fechaHoraSolicita", fiOrdenes.getFechaHoraSolicita());
+            query.setParameter("revisaId", fiOrdenes.getRevisaId() == null ? null : fiOrdenes.getRevisaId().getId());
+            query.setParameter("fechaHoraRevisa", fiOrdenes.getFechaHoraRevisa());
+            query.setParameter("apruebaId", fiOrdenes.getApruebaId() == null ? null : fiOrdenes.getApruebaId().getId());
+            query.setParameter("fechaHoraAprueba", fiOrdenes.getFechaHoraAprueba());
+            query.setParameter("usuarioCrea", fiOrdenes.getUsuarioCrea());
+            query.setParameter("terminalCrea", fiOrdenes.getTerminalCrea());
+            query.setParameter("fechaHoraCrea", fiOrdenes.getFechaHoraCrea());
+            query.setParameter("usuarioModifica", fiOrdenes.getUsuarioModifica());
+            query.setParameter("terminalModifica", fiOrdenes.getTerminalModifica());
+            query.setParameter("fechaHoraModifica", fiOrdenes.getFechaHoraModifica());
+            query.setParameter("id", fiOrdenes.getId());
+
+            query.executeUpdate();
+            
             List<OrdenDetalle> listaOrdenes = new ArrayList();
             for (OrdenDetalle objDet : obj.getListaOrdenDetalles()) {
                 if (objDet.getAccion() == OrdenDetalle.ACCION_INSERTAR) {
-                    objDet.setOrden(new Orden(id));
+                    objDet.setOrden(new Orden(fiOrdenes.getId()));
                     objDet.setUsuarioCrea(obj.getUsuarioModifica());
                     objDet.setTerminalCrea(obj.getTerminalModifica());
                     objDet.setFechaHoraCrea(obj.getFechaHoraModifica());

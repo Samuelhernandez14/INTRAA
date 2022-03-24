@@ -429,6 +429,14 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
                     per.getSistemasId().getDescripcion(),
                     per.getSistemasId().getMaeTipoSistema()
             ));
+            if (obj.getSistemas().getPersona() != null) {
+                obj.getSistemas().setPersona(new Persona(
+                    per.getSistemasId().getPersonasId().getId(),
+                    per.getSistemasId().getPersonasId().getNombreCompleto(),
+                    per.getSistemasId().getPersonasId().getMaeEstado()
+                ));
+            }
+            
         }
         if (per.getSistemaPersonasId() != null) {
             obj.setPersonaSistema(new Persona(
@@ -648,7 +656,7 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
         int cant = 0;
         try {
             String strQuery = "SELECT COUNT(s) FROM GpSolicitudes s "
-                    + "WHERE s.maeEstado IN (128,131) AND s.gpSprintsId = null ";
+                    + "WHERE ( s.maeEstado = 128 OR s.maeEstado = 131) AND s.gpSprintsId = null ";
 
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -712,7 +720,7 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
         List<Solicitud> listResult = new ArrayList();
         try {
             String strQuery = " FROM GpSolicitudes s "
-                    + "WHERE s.maeEstado IN (128,131) AND s.gpSprintsId = null ";
+                    + "WHERE ( s.maeEstado = 128 OR s.maeEstado = 131) AND s.gpSprintsId = null ";
 
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -761,7 +769,7 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
                 strQuery += "s." + paramConsulta.getOrden() + " "
                         + (paramConsulta.isAscendente() ? "DESC" : "ASC");
             } else {
-                strQuery += " s.sistemasId.nombre ASC, s.orden ASC, s.fechaHoraCrea DESC";
+                strQuery += " s.fechaHoraCrea DESC";
             }
 
             Query query = getEntityManager().createQuery(strQuery);
