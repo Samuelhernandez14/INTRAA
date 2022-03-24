@@ -19,8 +19,9 @@ public class SolicitudHistorico extends Auditoria implements Serializable {
     private Solicitud solicitud;
     private Persona persona;
 
-    public static int TIPO_HISTORICO_CREACION = 1;
-    public static int TIPO_HISTORICO_ACTUALIZACION = 2;
+    public static final int TIPO_HISTORICO_CREACION = 1;
+    public static final int TIPO_HISTORICO_ACTUALIZACION = 2;
+    public static final int TIPO_HISTORICO_COMENTARIO = 3;
 
     public Integer getId() {
         return id;
@@ -36,6 +37,14 @@ public class SolicitudHistorico extends Auditoria implements Serializable {
 
     public void setTipo(int tipo) {
         this.tipo = tipo;
+        switch(tipo) {
+            case TIPO_HISTORICO_CREACION:
+                this.descripcion = "Se creo la solicitud";
+                break;
+            case TIPO_HISTORICO_ACTUALIZACION:
+                this.descripcion = "Se actualizo la solicitud";
+                break;            
+        }
     }
 
     public int getMaeEstado() {
@@ -68,6 +77,24 @@ public class SolicitudHistorico extends Auditoria implements Serializable {
 
     public void setPersona(Persona persona) {
         this.persona = persona;
+    }
+    
+    public String getTipoStr() {
+        String texto = "";
+        switch(tipo) {
+            case TIPO_HISTORICO_CREACION:
+                texto = "Creación";
+                break;
+            case TIPO_HISTORICO_ACTUALIZACION:
+                texto = "Actualización";
+                break;
+            case TIPO_HISTORICO_COMENTARIO:
+                texto = "Comentario";
+                break;
+            default:
+                break;
+        }
+        return texto;
     }
 
     @Override

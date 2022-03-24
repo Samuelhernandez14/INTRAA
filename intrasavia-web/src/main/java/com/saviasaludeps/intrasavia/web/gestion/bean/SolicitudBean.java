@@ -298,7 +298,7 @@ public class SolicitudBean extends Url {
         super.setAccion(ACCION_CREAR);
         super.setDoAccion(ACCION_CREAR);
         getSolicitudServicio().Accion(this);
-//        this.getObjeto().setPersonaAsignada(getHashPersonasJefes().get(getObjeto().getPersonaDirectivo()));
+        setListaAdjuntos(new ArrayList());
         if (!isError()) {
             RequestContext.getCurrentInstance().reset("frmCrear");
             RequestContext.getCurrentInstance().update("frmCrear");
@@ -319,6 +319,7 @@ public class SolicitudBean extends Url {
     public void editar(int _id) {
         getObjeto().setId(_id);
         super.setAccion(ACCION_EDITAR);
+        setListaAdjuntos(new ArrayList());
         getSolicitudServicio().Accion(this);
         if (!isError()) {
             RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
@@ -341,10 +342,11 @@ public class SolicitudBean extends Url {
 
     public void gestionar(int _id) {
         getObjeto().setId(_id);
+        setListaAdjuntos(new ArrayList());
         super.setAccion(ACCION_ADICIONAL_3);
         super.setDoAccion(ACCION_CREAR);
         getSolicitudServicio().Accion(this);
-        if (getObjeto().getPersonaSolicitante() != null) {
+        /*if (getObjeto().getPersonaSolicitante() != null) {
             getObjeto().setPersonaSolicitante(getHashPersonas().get(getObjeto().getPersonaSolicitante().getId()));
         }
         if (getObjeto().getPersonaDirectivo() != null) {
@@ -352,7 +354,7 @@ public class SolicitudBean extends Url {
         }
         if (getObjeto().getSistemas() != null) {
             getObjeto().setSistemas(getHashSistemas().get(getObjeto().getSistemas().getId()));
-        }
+        }*/
         RequestContext.getCurrentInstance().reset("frmGestionar");
         RequestContext.getCurrentInstance().update("frmGestionar");
         RequestContext.getCurrentInstance().execute("PF('dialogoGestionar').show()");
@@ -373,8 +375,9 @@ public class SolicitudBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_CREAR);
+        setListaAdjuntos(new ArrayList());
         getSolicitudServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmAutorizar:panelAutorizar");
+        RequestContext.getCurrentInstance().update("frmAutorizar");
         RequestContext.getCurrentInstance().reset("frmAutorizar:panelAutorizar");
         RequestContext.getCurrentInstance().execute("PF('dialogoAutorizar').show()");
         procesoFinal();
@@ -383,6 +386,7 @@ public class SolicitudBean extends Url {
     public void guardarAutorizacion(int estado) {
         if (estado == 1) {
             this.objeto.setMaeEstado(ESTADO_MAE_AUTORIZADO);
+            this.objeto.setPersonaAsignada(this.objeto.getPersonaSistema());
         } else {
             this.objeto.setMaeEstado(ESTADO_MAE_CANCELADO);
             this.objeto.setPersonaAsignada(this.objeto.getPersonaSolicitante());
@@ -619,6 +623,7 @@ public class SolicitudBean extends Url {
         }
         RequestContext.getCurrentInstance().update("frmCrear:tablaAdjuntos");
         RequestContext.getCurrentInstance().update("frmEditar:tablaAdjuntos");
+        RequestContext.getCurrentInstance().update("frmGestionar:tablaAdjuntos");
     }
 
     public void borrarAdjunto(int id) {
@@ -631,6 +636,7 @@ public class SolicitudBean extends Url {
         }
         RequestContext.getCurrentInstance().update("frmCrear:tablaAdjuntos");
         RequestContext.getCurrentInstance().update("frmEditar:tablaAdjuntos");
+        RequestContext.getCurrentInstance().update("frmGestionar:tablaAdjuntos");
     }
 
     public void descargarAdjunto(SolicitudAdjunto adj) {
@@ -717,6 +723,14 @@ public class SolicitudBean extends Url {
             return getHashTipoEstadoSolicitud().get(estado).getNombre();
         } catch (Exception e) {
             return "";
+        }
+    }
+    
+    public boolean validarEstadoSprint(int estado) {
+        if (estado == Solicitud.ESTADO_MAE_AUTORIZADO || estado == Solicitud.ESTADO_MAE_PRIORIZADO) {
+            return true;
+        } else {
+            return false;
         }
     }
 

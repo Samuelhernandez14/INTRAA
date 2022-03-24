@@ -124,7 +124,7 @@
                                          actionListener="#{solicitudBean.autorizar(obj.id)}" icon="ui-icon-alert"/>
                         <p:commandButton title="Gestionar" rendered="#{solicitudBean.isAccionGestionar(obj.personaAsignada.id, obj.personaSistema.id ,obj.maeEstado)}"
                                          actionListener="#{solicitudBean.gestionar(obj.id)}" icon="ui-icon-seek-next"/>
-                        <p:commandButton title="Sprint" rendered="#{obj.gpSprintId == null and solicitudBean.accionAdicional4}" icon="ui-icon-bookmark"
+                        <p:commandButton title="Sprint" rendered="#{obj.gpSprintId == null and solicitudBean.accionAdicional4 and solicitudBean.validarEstadoSprint(obj.maeEstado)}" icon="ui-icon-bookmark"
                                          actionListener="#{solicitudBean.ventanaSprints(obj.id)}"/>
                         <p:commandButton title="Borrar" rendered="#{solicitudBean.accionBorrar}" action="#{solicitudBean.borrar(obj.id)}" icon="ui-icon-trash">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
@@ -898,6 +898,38 @@
                         </p:panel>
                         <p:panel id="pProcesos" header="Procesos afectados " style="margin-bottom:10px;" collapsed="false" toggleable="true">
                             <p:inputTextarea id="procesoAfectadosModificacion" class="txtInputArea" label="Procesos Afectados" value="#{solicitudBean.objeto.procesosAfectados}" maxlength="1024"  cols="100" readonly="true" />
+                        </p:panel>
+                        <p:panel id="pAdjuntos" style="" class="tblModal" header="Adjuntos" collapsed="false" toggleable="true">
+                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{solicitudBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros">
+                                <p:column headerText="Nombre">
+                                    <h:outputText value="#{adjunto.nombre}"/>
+                                </p:column>
+                                <p:column headerText="Usuario">
+                                    <h:outputText value="#{adjunto.usuarioCrea}"/>
+                                </p:column>
+                                <p:column headerText="F.H. Crea">
+                                    <h:outputText value="#{adjunto.fechaHoraCrea}">
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>
+                                <p:column headerText="Acciones" style="text-align: center;">
+                                    <p:commandButton rendered="#{adjunto.id != null}" title="Borrar Adjunto" action="#{solicitudBean.borrarAdjunto(adjunto.id)}" icon="ui-icon-trash" immediate="true">
+                                        <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
+                                    </p:commandButton>
+                                    <p:commandButton rendered="#{adjunto.id == null}" title="Retirar Adjunto" action="#{solicitudBean.retirarAdjunto(adjunto.idInsertar)}" icon="ui-icon-close" immediate="true">
+                                        <p:confirm header="Confirmación" message="Está seguro que desea retirar?" icon="ui-icon-alert" />
+                                    </p:commandButton>
+                                </p:column>
+                            </p:dataTable>
+                            <p:fileUpload id="anexo" label="Agregar archivo" uploadLabel="Subir" cancelLabel="Cancelar"
+                                          fileLimitMessage="Máximo número de archivos excedido"
+                                          invalidFileMessage="Tipo de archivo Iinválido"
+                                          fileUploadListener="#{solicitudBean.adicionarAdjunto}"
+                                          mode="advanced"
+                                          update="tablaAdjuntos"
+                                          dragDropSupport="true" auto="true" multiple="true"
+                                          fileLimit="5" sizeLimit="5000000"
+                                          allowTypes="/(\.|\/)(gif|jpe?g|png|pdf|doc|docx|xls|xlsx)$/" />
                         </p:panel>
                         <p:panelGrid  style="width:100%;margin:0px">
                             <f:facet name="footer">

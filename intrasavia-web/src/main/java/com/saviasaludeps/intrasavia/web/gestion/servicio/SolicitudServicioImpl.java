@@ -275,9 +275,8 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
             bean.getObjeto().setOrden(orden);
             bean.getObjeto().setId(getSolicitudRemoto().insertar(bean.getObjeto()));
             //Crear histórico
-            bean.getObjeto().setSolicitudHistorico(generarInformacionHistorico(bean.getObjeto()));
+            bean.getObjeto().setSolicitudHistorico(generarInformacionHistorico(bean.getObjeto(), SolicitudHistorico.TIPO_HISTORICO_CREACION));
             bean.auditoriaGuardar(bean.getObjeto().getSolicitudHistorico());
-            bean.getObjeto().getSolicitudHistorico().setTipo(SolicitudHistorico.TIPO_HISTORICO_CREACION);
             getSolicitudHistoricoRemoto().insertar(bean.getObjeto().getSolicitudHistorico());
             //ADJUNTOS
             List<SolicitudAdjunto> adjuntosNuevos = bean.getListaAdjuntos();
@@ -351,9 +350,8 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
             verificarAsignarOrdenamientoFinal(bean.getObjeto(), bean);
             getSolicitudRemoto().actualizar(bean.getObjeto());
             //Crear histórico
-            bean.getObjeto().setSolicitudHistorico(generarInformacionHistorico(bean.getObjeto()));
+            bean.getObjeto().setSolicitudHistorico(generarInformacionHistorico(bean.getObjeto(), SolicitudHistorico.TIPO_HISTORICO_ACTUALIZACION));
             bean.auditoriaGuardar(bean.getObjeto().getSolicitudHistorico());
-            bean.getObjeto().getSolicitudHistorico().setTipo(SolicitudHistorico.TIPO_HISTORICO_ACTUALIZACION);
             getSolicitudHistoricoRemoto().actualizar(bean.getObjeto().getSolicitudHistorico());
             //ADJUNTOS
             List<SolicitudAdjunto> adjuntosOriginales = getSolicitudRemoto().consultarAdjuntos(bean.getObjeto().getId());
@@ -415,6 +413,9 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
             }
             bean.setHashPersonasJefes(hashJefes);
             bean.setListaPersonasJefes(listaPersonasJefes);
+            if (bean.getObjeto().getPersonaAsignada() != null) {
+                bean.getObjeto().setPersonaAsignada(bean.getHashPersonas().get(bean.getObjeto().getPersonaAsignada().getId()));
+            }
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -443,9 +444,8 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
             bean.auditoriaModificar(bean.getObjeto());
             getSolicitudRemoto().actualizar(bean.getObjeto());
             //Crear histórico
-            bean.getObjeto().setSolicitudHistorico(generarInformacionHistorico(bean.getObjeto()));
+            bean.getObjeto().setSolicitudHistorico(generarInformacionHistorico(bean.getObjeto(), SolicitudHistorico.TIPO_HISTORICO_ACTUALIZACION));
             bean.auditoriaGuardar(bean.getObjeto().getSolicitudHistorico());
-            bean.getObjeto().getSolicitudHistorico().setTipo(SolicitudHistorico.TIPO_HISTORICO_ACTUALIZACION);
             getSolicitudHistoricoRemoto().actualizar(bean.getObjeto().getSolicitudHistorico());
             bean.addMensaje("Se actualizó un registro de manera exitosa");
         } catch (Exception e) {
@@ -459,18 +459,49 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
                 bean.addError("Debes cambiar el estado AUTORIZADO para poder gestionar esta solicitud");
                 return;
             }
-            if (bean.getObjeto().getMaeEstado() == Solicitud.ESTADO_MAE_CREADO) {
+            /*if (bean.getObjeto().getMaeEstado() == Solicitud.ESTADO_MAE_CREADO) {
                 bean.addError("No se puede reversar el estado de la solicitud");
                 return;
-            }
+            }*/
             bean.auditoriaModificar(bean.getObjeto());
             verificarAsignarOrdenamientoFinal(bean.getObjeto(), bean);
             getSolicitudRemoto().actualizar(bean.getObjeto());
             //Generar histórico
-            bean.getObjeto().setSolicitudHistorico(generarInformacionHistorico(bean.getObjeto()));
+            bean.getObjeto().setSolicitudHistorico(generarInformacionHistorico(bean.getObjeto(), SolicitudHistorico.TIPO_HISTORICO_ACTUALIZACION));
             bean.auditoriaGuardar(bean.getObjeto().getSolicitudHistorico());
-            bean.getObjeto().getSolicitudHistorico().setTipo(SolicitudHistorico.TIPO_HISTORICO_ACTUALIZACION);
             getSolicitudHistoricoRemoto().actualizar(bean.getObjeto().getSolicitudHistorico());
+            //Adjuntos
+            List<SolicitudAdjunto> adjuntosOriginales = getSolicitudRemoto().consultarAdjuntos(bean.getObjeto().getId());
+            List<SolicitudAdjunto> adjuntosNuevos = bean.getListaAdjuntos();
+            //Insertar nuevos
+            for (SolicitudAdjunto adjuntoNuevo : adjuntosNuevos) {
+                if (adjuntoNuevo.getIdInsertar() != null && adjuntoNuevo.getIdInsertar() != 0) {
+                    //Insertar
+                    adjuntoNuevo.setSolicitud(new Solicitud(bean.getObjeto().getId()));
+                    adjuntoNuevo.getGenerarArchivo();
+                    crearArchivo(adjuntoNuevo);
+                    adjuntoNuevo.setInputStream(null);
+                    bean.auditoriaGuardar(adjuntoNuevo);
+                    getSolicitudRemoto().insertarAdjunto(adjuntoNuevo);
+                }
+            }
+            //Borrar retirados
+            for (SolicitudAdjunto adjuntoOriginal : adjuntosOriginales) {
+                boolean borrar = true;
+                for (SolicitudAdjunto adjuntoNuevo : adjuntosNuevos) {
+                    if (Objects.equals(adjuntoOriginal.getId(), adjuntoNuevo.getId())) {
+                        borrar = false;
+                        break;
+                    }
+                }
+                if (borrar) {
+                    try {
+                        getSolicitudRemoto().eliminarAdjunto(adjuntoOriginal.getId());
+                    } catch (Exception e) {
+                        bean.addMensaje(e.getMessage());
+                    }
+                }
+            }
             bean.addMensaje("Se actualizó un registro de manera exitosa");
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -554,15 +585,13 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
         }
     }
 
-    private SolicitudHistorico generarInformacionHistorico(Solicitud sol) {
-        SolicitudHistorico solicitudHistorico = new SolicitudHistorico();
-        solicitudHistorico.setSolicitud(new Solicitud(sol.getId()));
-        solicitudHistorico.setPersona(new Persona(sol.getPersonaSolicitante().getId()));
-        solicitudHistorico.setMaeEstado(sol.getMaeEstado());
-        String descripcion = (solicitudHistorico.getDescripcion() == null || solicitudHistorico.getDescripcion().equals("")) ? "Modificación Estado"
-                : solicitudHistorico.getDescripcion();
-        solicitudHistorico.setDescripcion(descripcion);
-        return solicitudHistorico;
+    private SolicitudHistorico generarInformacionHistorico(Solicitud sol, int tipo) {
+        SolicitudHistorico historico = new SolicitudHistorico();
+        historico.setSolicitud(new Solicitud(sol.getId()));
+        historico.setPersona(new Persona(sol.getPersonaSolicitante().getId()));
+        historico.setMaeEstado(sol.getMaeEstado());
+        historico.setTipo(tipo);
+        return historico;
     }
 
     private Integer consultarIdEstadoCreado(SolicitudBean bean) throws Exception {

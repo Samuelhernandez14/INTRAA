@@ -246,18 +246,13 @@ public class GpSprintBean extends Url {
     
     public void onRowSelectSolicitud(SelectEvent event) {
         Solicitud soliciud = (Solicitud) event.getObject();
-        if (solicitud.getGpSprintId() == null) {
-            if (getObjeto().getGpSolicitudesList() == null) {
-                getObjeto().setGpSolicitudesList(new ArrayList());
-            }
-            getObjeto().getGpSolicitudesList().add(soliciud);
-            RequestContext.getCurrentInstance().update("frmCrear:pCrearSprintSolicitudes");
-            RequestContext.getCurrentInstance().update("frmEditar:pEditarSprintSolicitudes");
-            RequestContext.getCurrentInstance().execute("PF('dialogoSolicitudLista').hide()");
-        } else {
-            addError("Esa solicitud ya tiene un sprint asignado");
-            generarMensajes();
-        } 
+        if (getObjeto().getGpSolicitudesList() == null) {
+            getObjeto().setGpSolicitudesList(new ArrayList());
+        }
+        getObjeto().getGpSolicitudesList().add(soliciud);
+        RequestContext.getCurrentInstance().update("frmCrear:pCrearSprintSolicitudes");
+        RequestContext.getCurrentInstance().update("frmEditar:pEditarSprintSolicitudes");
+        RequestContext.getCurrentInstance().execute("PF('dialogoSolicitudLista').hide()");         
     }
     
     public void borrarSolicitud(int idSolicitud) {

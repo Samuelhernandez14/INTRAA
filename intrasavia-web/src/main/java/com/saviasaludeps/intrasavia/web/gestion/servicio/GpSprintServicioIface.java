@@ -5,7 +5,6 @@
  */
 package com.saviasaludeps.intrasavia.web.gestion.servicio;
 
-import com.saviasaludeps.intrasavia.dominio.gestion.Solicitud;
 import com.saviasaludeps.intrasavia.web.gestion.bean.GpSprintBean;
 
 /**
