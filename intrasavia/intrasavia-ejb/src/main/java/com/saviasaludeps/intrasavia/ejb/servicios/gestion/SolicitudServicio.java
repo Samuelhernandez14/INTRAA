@@ -96,6 +96,9 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
                         case "prioridad":
                             strQuery += "AND s.prioridad = " + e.getValue() + " ";
                             break;
+                        case "gpSprintId.id" :
+                            strQuery += "AND s.gpSprintsId.id = " + e.getValue() + " ";
+                            break;
                     }
                 }
             }
@@ -176,6 +179,9 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
                             break;
                         case "prioridad":
                             strQuery += "AND s.prioridad = " + e.getValue() + " ";
+                            break;
+                        case "gpSprintId.id" :
+                            strQuery += "AND s.gpSprintsId.id = " + e.getValue() + " ";
                             break;
                     }
                 }

@@ -11,6 +11,7 @@ import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.gestion.GpSprint;
 import com.saviasaludeps.intrasavia.dominio.gestion.SolicitudAdjunto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Solicitud;
+import com.saviasaludeps.intrasavia.dominio.gestion.SolicitudHistorico;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Sistema;
 import com.saviasaludeps.intrasavia.web.gestion.servicio.SolicitudServicioIface;
@@ -73,6 +74,8 @@ public class SolicitudBean extends Url {
     private ParamConsulta paramConsulta2;
     private List<GpSprint> listaSprints;
     private LazyDataModel<GpSprint> lazySprints;
+    private List<GpSprint> sprints;
+    private SolicitudHistorico objetoHistorico;
 
     static {
         listaTiposSolicitud = Solicitud.getTipos();
@@ -515,7 +518,7 @@ public class SolicitudBean extends Url {
     public boolean isAccionGestionar(int idPersonaAsignada, int idPersonaSistema, int estado) {
         return (isAccionAdicional3()
                 && (idPersonaAsignada == getConexion().getUsuario().getPersona().getId() || idPersonaSistema == getConexion().getUsuario().getPersona().getId())
-                && (estado == Solicitud.ESTADO_MAE_AUTORIZADO || estado == Solicitud.ESTADO_MAE_PRIORIZADO || estado == Solicitud.ESTADO_MAE_TERMINADO))
+                && (estado == Solicitud.ESTADO_MAE_AUTORIZADO )) //|| estado == Solicitud.ESTADO_MAE_PRIORIZADO || estado == Solicitud.ESTADO_MAE_TERMINADO))
                 || (isAccionAdicional1() && estado == Solicitud.ESTADO_MAE_CREADO);
     }
 
@@ -589,6 +592,22 @@ public class SolicitudBean extends Url {
 
     public void setLazySprints(LazyDataModel<GpSprint> lazySprints) {
         this.lazySprints = lazySprints;
+    }
+
+    public List<GpSprint> getSprints() {
+        return sprints;
+    }
+
+    public void setSprints(List<GpSprint> sprints) {
+        this.sprints = sprints;
+    }
+
+    public SolicitudHistorico getObjetoHistorico() {
+        return objetoHistorico;
+    }
+
+    public void setObjetoHistorico(SolicitudHistorico objetoHistorico) {
+        this.objetoHistorico = objetoHistorico;
     }
 
     /*----------------------
@@ -732,6 +751,23 @@ public class SolicitudBean extends Url {
         } else {
             return false;
         }
+    }
+    
+    public void ventanaComentario() {
+        SolicitudHistorico historico = new SolicitudHistorico();
+        historico.setTipo(SolicitudHistorico.TIPO_HISTORICO_COMENTARIO);
+        historico.setMaeEstado(getObjeto().getMaeEstado());
+        historico.setPersona(getObjeto().getPersonaAsignada());
+        historico.setSolicitud(getObjeto());
+        setObjetoHistorico(historico);
+        RequestContext.getCurrentInstance().update("frmComentario");
+        RequestContext.getCurrentInstance().execute("PF('dialogoComentario').show()");
+    }
+    
+    public void agregarComentario() {
+        getObjeto().getListaSolicitudHistoricos().add(getObjetoHistorico());
+        RequestContext.getCurrentInstance().update("frmGestionar:pHistorico");
+        RequestContext.getCurrentInstance().execute("PF('dialogoComentario').hide()");
     }
 
 }

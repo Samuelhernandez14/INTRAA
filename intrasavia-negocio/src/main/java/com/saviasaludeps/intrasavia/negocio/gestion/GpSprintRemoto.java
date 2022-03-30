@@ -63,4 +63,11 @@ public interface GpSprintRemoto {
      */
     GpSprint eliminar(int id) throws Exception;
     
+    /**
+     * Método para listar todos los sprints
+     * @return
+     * @throws Exception 
+     */
+    List<GpSprint> listarTodos() throws Exception;
+    
 }

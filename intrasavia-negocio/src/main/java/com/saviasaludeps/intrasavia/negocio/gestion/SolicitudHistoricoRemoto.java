@@ -73,4 +73,12 @@ public interface SolicitudHistoricoRemoto {
      */
     List<SolicitudHistorico> consultarTodos(int empresaId, Integer usuarioId) throws Exception;
     
+    /**
+     * Lista el historico de la solicitud
+     * @param idSolicitud
+     * @return
+     * @throws Exception 
+     */
+    List<SolicitudHistorico> listarPorIdSolicitud(int idSolicitud) throws Exception;
+    
 }

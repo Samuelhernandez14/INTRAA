@@ -301,6 +301,7 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
     private void editar(SolicitudBean bean) {
         try {
             bean.setObjeto(getSolicitudRemoto().consultar(bean.getObjeto().getId()));
+            bean.getObjeto().setListaSolicitudHistoricos(getSolicitudHistoricoRemoto().listarPorIdSolicitud(bean.getObjeto().getId()));
             //Adjuntos
             List<SolicitudAdjunto> listaAdjuntos = getSolicitudRemoto().consultarAdjuntos(bean.getObjeto().getId());
             List<SolicitudAdjunto> adjuntosOriginales = new ArrayList();
@@ -352,7 +353,7 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
             //Crear histórico
             bean.getObjeto().setSolicitudHistorico(generarInformacionHistorico(bean.getObjeto(), SolicitudHistorico.TIPO_HISTORICO_ACTUALIZACION));
             bean.auditoriaGuardar(bean.getObjeto().getSolicitudHistorico());
-            getSolicitudHistoricoRemoto().actualizar(bean.getObjeto().getSolicitudHistorico());
+            getSolicitudHistoricoRemoto().insertar(bean.getObjeto().getSolicitudHistorico());
             //ADJUNTOS
             List<SolicitudAdjunto> adjuntosOriginales = getSolicitudRemoto().consultarAdjuntos(bean.getObjeto().getId());
             List<SolicitudAdjunto> adjuntosNuevos = bean.getListaAdjuntos();
@@ -394,6 +395,7 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
     private void gestionar(SolicitudBean bean) {
         try {
             bean.setObjeto(getSolicitudRemoto().consultar(bean.getObjeto().getId()));
+            bean.getObjeto().setListaSolicitudHistoricos(getSolicitudHistoricoRemoto().listarPorIdSolicitud(bean.getObjeto().getId()));
             //CARGAR JEFE(S)
             HashMap<Integer, Persona> hashJefes = new HashMap();
             List<Persona> listaPersonasJefes;
@@ -434,6 +436,7 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
             bean.setListaAdjuntos(listaAdjuntos);
             solicitud.setListaSolicitudAdjuntos(listaAdjuntos);
             bean.setObjeto(solicitud);
+            bean.getObjeto().setListaSolicitudHistoricos(getSolicitudHistoricoRemoto().listarPorIdSolicitud(bean.getObjeto().getId()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -469,7 +472,13 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
             //Generar histórico
             bean.getObjeto().setSolicitudHistorico(generarInformacionHistorico(bean.getObjeto(), SolicitudHistorico.TIPO_HISTORICO_ACTUALIZACION));
             bean.auditoriaGuardar(bean.getObjeto().getSolicitudHistorico());
-            getSolicitudHistoricoRemoto().actualizar(bean.getObjeto().getSolicitudHistorico());
+            getSolicitudHistoricoRemoto().insertar(bean.getObjeto().getSolicitudHistorico());
+            for (SolicitudHistorico historico : bean.getObjeto().getListaSolicitudHistoricos()) {
+                if(historico.getId() == null) {                    
+                    bean.auditoriaGuardar(historico);
+                    getSolicitudHistoricoRemoto().insertar(historico);
+                }
+            }
             //Adjuntos
             List<SolicitudAdjunto> adjuntosOriginales = getSolicitudRemoto().consultarAdjuntos(bean.getObjeto().getId());
             List<SolicitudAdjunto> adjuntosNuevos = bean.getListaAdjuntos();
@@ -581,6 +590,7 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
             }
             bean.setHashSistemas(hashSistemas);
             bean.setListaSistemas(listaSistemas);
+            bean.setSprints(getGpSprintRemoto().listarTodos());
         } catch (Exception ex) {
         }
     }

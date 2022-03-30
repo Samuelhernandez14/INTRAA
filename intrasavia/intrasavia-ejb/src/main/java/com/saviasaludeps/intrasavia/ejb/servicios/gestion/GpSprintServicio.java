@@ -94,7 +94,7 @@ public class GpSprintServicio extends GenericoServicio implements GpSprintRemoto
                             break;
                         case "persona.id":
                             strQuery += "AND s.estado = " + e.getValue() + " ";
-                            break;
+                            break;                        
                     }
                 }
             }
@@ -271,5 +271,30 @@ public class GpSprintServicio extends GenericoServicio implements GpSprintRemoto
         entidad.setTerminalModifica(negocio.getTerminalModifica());
         entidad.setFechaHoraModifica(negocio.getFechaHoraModifica());
         return entidad;
+    }
+
+    @Override
+    public List<GpSprint> listarTodos() throws Exception {
+        List<GpSprint> listResult = new ArrayList<>();
+        try {
+            String strQuery = " FROM GpSprints s "
+                    + "ORDER BY s.fechaHoraCrea DESC ";
+
+            Query query = getEntityManager().createQuery(strQuery);
+
+            List<GpSprints> list = query
+                    .getResultList();
+            for (GpSprints per : list) {
+                GpSprint sprint = castEntidadNegocio(per);
+                listResult.add(sprint);
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
     }
 }

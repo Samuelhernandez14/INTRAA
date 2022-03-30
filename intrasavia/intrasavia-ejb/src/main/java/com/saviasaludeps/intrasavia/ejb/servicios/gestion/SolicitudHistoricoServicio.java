@@ -259,5 +259,32 @@ public class SolicitudHistoricoServicio extends GenericoServicio implements Soli
         return entidad;
     }
 
+    @Override
+    public List<SolicitudHistorico> listarPorIdSolicitud(int idSolicitud) throws Exception {
+        List<SolicitudHistorico> listResult = new ArrayList();
+        try {
+            
+            String strQuery = "FROM GpSolicitudHistoricos s "
+                    + "WHERE s.gpSolicitudesId.id =  " + idSolicitud;
+      
+            strQuery += "ORDER BY s.fechaHoraCrea ASC";
+                   
+            Query query = getEntityManager().createQuery(strQuery);
+     
+            List<GpSolicitudHistoricos> list = query.getResultList();
+            for (GpSolicitudHistoricos per : list) {
+                listResult.add(castEntidadNegocio(per));
+            }
+          
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+
 
 }

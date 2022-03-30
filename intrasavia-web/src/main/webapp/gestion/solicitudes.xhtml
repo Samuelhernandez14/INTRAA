@@ -85,6 +85,16 @@
                         <h:outputText style="#{solicitudBean.estiloTachado(obj.personaAsignada.maeEstado)}" value="#{obj.personaAsignada.nombreCompleto}" title="#{obj.personaAsignada.nombreCompleto}"/>
                     </p:column>
 
+                    <p:column headerText="Sprint" filterBy="#{obj.gpSprintId.id}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{solicitudBean.sprints}" var="sprint" itemValue="#{sprint.id}" itemLabel="#{sprint.nombre}" itemDescription="#{sprint.descripcion}"  />
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.gpSprintNombre}" title="#{obj.gpSprintNombre}"/>
+                    </p:column>
+                    
                     <p:column headerText="Prioridad" filterBy="#{obj.prioridad}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
@@ -137,6 +147,7 @@
                 </p:confirmDialog>
             </h:form>
 
+            <!-- Ver -->
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true">
                 <h:form id="frmVer">
                     <p:scrollPanel mode="native" style="height:500px">
@@ -324,6 +335,7 @@
                 </h:form>
             </p:dialog>
 
+            <!-- Crear -->
             <p:dialog header="Crear" widgetVar="dialogoCrear" class="modalCrudMediano" appendTo="@(body)" modal="true">
                 <h:form id="frmCrear">
                     <p:scrollPanel mode="native" style="height:500px">
@@ -576,6 +588,21 @@
                         <p:panel id="pProcesos" header="Procesos afectados *" style="margin-bottom:10px;" collapsed="true" toggleable="true">
                             <p:inputTextarea id="procesoAfectadosCreacion" class="txtInputArea" label="Procesos Afectados" value="#{solicitudBean.objeto.procesosAfectados}" maxlength="1024" cols="100"/>
                         </p:panel>
+                        <p:panel id="pHistorico" style="" class="tblModal" header="Adjuntos" collapsed="false" toggleable="true">
+                            <p:dataTable id="tablaHistoricos" var="historico" value="#{solicitudBean.objeto.listaSolicitudHistoricos}" widgetVar="tablaWidgetHistoricos" scrollable="true" emptyMessage="No se encontraron registros">
+                                <p:column headerText="Tipo">
+                                    <h:outputText value="#{historico.tipoStr}"/>
+                                </p:column>
+                                <p:column headerText="Descripicion" colspan="2">
+                                    <h:outputText value="#{historico.descripcion}"/>
+                                </p:column>
+                                <p:column headerText="F.H. Crea">
+                                    <h:outputText value="#{historico.fechaHoraCrea}">
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>
+                            </p:dataTable>
+                        </p:panel>
                         <p:panel id="pAdjuntos" style="" class="tblModal" header="Adjuntos" collapsed="false" toggleable="true">
                             <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{solicitudBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros">
                                 <p:column headerText="Nombre">
@@ -769,6 +796,21 @@
                                 </p:column>
                             </p:row>
                         </p:panelGrid>
+                        <p:panel id="pHistorico" style="" class="tblModal" header="Adjuntos" collapsed="false" toggleable="true">
+                            <p:dataTable id="tablaHistoricos" var="historico" value="#{solicitudBean.objeto.listaSolicitudHistoricos}" widgetVar="tablaWidgetHistoricos" scrollable="true" emptyMessage="No se encontraron registros">
+                                <p:column headerText="Tipo">
+                                    <h:outputText value="#{historico.tipoStr}"/>
+                                </p:column>
+                                <p:column headerText="Descripicion" colspan="2">
+                                    <h:outputText value="#{historico.descripcion}"/>
+                                </p:column>
+                                <p:column headerText="F.H. Crea">
+                                    <h:outputText value="#{historico.fechaHoraCrea}">
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>
+                            </p:dataTable>
+                        </p:panel>
                         <p:panel id="pAdjuntos" header="Adjuntos" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                             <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{solicitudBean.listaAdjuntos}" widgetVar="tablaWidgetAdjuntos" scrollable="true" emptyMessage="No se encontraron archivos">
                                 <p:column headerText="Nombre">
@@ -857,7 +899,7 @@
                                         <p:outputLabel value="Prioridad"/>
                                     </p:column>
                                     <p:column>
-                                        <p:outputLabel value="#{solicitudBean.objeto.prioridad}"/>
+                                        <p:outputLabel value="#{solicitudBean.objeto.prioridadStr}"/>
                                     </p:column>
                                 </p:row>
                                 <p:row>
@@ -871,7 +913,7 @@
                                         <p:outputLabel value="Tipo"/>
                                     </p:column>
                                     <p:column>
-                                        <p:outputLabel value="#{solicitudBean.objeto.tipo}"/>
+                                        <p:outputLabel value="#{solicitudBean.objeto.tipoStr}"/>
                                     </p:column>
                                 </p:row>
                                 <p:row>                        
@@ -898,6 +940,24 @@
                         </p:panel>
                         <p:panel id="pProcesos" header="Procesos afectados " style="margin-bottom:10px;" collapsed="false" toggleable="true">
                             <p:inputTextarea id="procesoAfectadosModificacion" class="txtInputArea" label="Procesos Afectados" value="#{solicitudBean.objeto.procesosAfectados}" maxlength="1024"  cols="100" readonly="true" />
+                        </p:panel>
+                        <p:panel id="pHistorico" style="" class="tblModal" header="Adjuntos" collapsed="false" toggleable="true">
+                            <p:dataTable id="tablaHistoricos" var="historico" value="#{solicitudBean.objeto.listaSolicitudHistoricos}" widgetVar="tablaWidgetHistoricos" scrollable="true" emptyMessage="No se encontraron registros">
+                                <p:column headerText="Tipo">
+                                    <h:outputText value="#{historico.tipoStr}"/>
+                                </p:column>
+                                <p:column headerText="Descripicion" colspan="2">
+                                    <h:outputText value="#{historico.descripcion}"/>
+                                </p:column>
+                                <p:column headerText="F.H. Crea">
+                                    <h:outputText value="#{historico.fechaHoraCrea}">
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>
+                            </p:dataTable>
+                            <div>
+                                <p:commandButton immediate="true" action="#{solicitudBean.ventanaComentario()}" icon="ui-icon-comment" />
+                            </div>
                         </p:panel>
                         <p:panel id="pAdjuntos" style="" class="tblModal" header="Adjuntos" collapsed="false" toggleable="true">
                             <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{solicitudBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros">
@@ -991,6 +1051,40 @@
                         </p:panelGrid>
                     </h:form>
                 </p:scrollPanel>
+            </p:dialog>
+            
+            <!-- Comentario -->
+            <p:dialog  header="Comentario" widgetVar="dialogoComentario" appendTo="@(body)" modal="true" style="width: 90%;max-height: 90%" dynamic="true">
+                <h:form id="frmComentario">
+                    <p:scrollPanel mode="native" style="max-height: 550px">
+                        <p:panel id="pDescripcion" header="Descripción" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                            <p:panelGrid id="panelDecripcion">
+                                <p:row>
+                                    <p:column styleClass="ui-widget-header">
+                                        <p:outputLabel value="Descripcion" for="descripcionComentario" />
+                                    </p:column>
+                                    <p:column colspan="3">
+                                        <p:inputTextarea id="descripcionComentario" rows="3" cols="100" label="Descripción" value="#{solicitudBean.objetoHistorico.descripcion}"  required="true" requiredMessage="Descripción: Este campo es obligatorio.">
+                                        </p:inputTextarea>
+                                    </p:column>
+                                </p:row>
+                            </p:panelGrid>
+                        </p:panel>
+                        <p:panelGrid  style="width:100%;margin:0px">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column colspan="4" style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center;">
+                                            <p:commandButton value="Agregar" type="button" onclick="guardarComentarioRemote()" validateClient="true"/>
+                                            <p:remoteCommand name="guardarComentarioRemote" action="#{solicitudBean.agregarComentario()}" />
+                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoComentario').hide()" immediate="true" style="margin-left: 5px;"/>
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                    </p:scrollPanel>
+                </h:form>
             </p:dialog>
         </center>
     </ui:define>
