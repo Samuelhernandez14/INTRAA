@@ -588,7 +588,7 @@
                         <p:panel id="pProcesos" header="Procesos afectados *" style="margin-bottom:10px;" collapsed="true" toggleable="true">
                             <p:inputTextarea id="procesoAfectadosCreacion" class="txtInputArea" label="Procesos Afectados" value="#{solicitudBean.objeto.procesosAfectados}" maxlength="1024" cols="100"/>
                         </p:panel>
-                        <p:panel id="pHistorico" style="" class="tblModal" header="Adjuntos" collapsed="false" toggleable="true">
+                        <p:panel id="pHistorico" style="" class="tblModal" header="Historicos" collapsed="false" toggleable="true">
                             <p:dataTable id="tablaHistoricos" var="historico" value="#{solicitudBean.objeto.listaSolicitudHistoricos}" widgetVar="tablaWidgetHistoricos" scrollable="true" emptyMessage="No se encontraron registros">
                                 <p:column headerText="Tipo">
                                     <h:outputText value="#{historico.tipoStr}"/>
@@ -796,7 +796,7 @@
                                 </p:column>
                             </p:row>
                         </p:panelGrid>
-                        <p:panel id="pHistorico" style="" class="tblModal" header="Adjuntos" collapsed="false" toggleable="true">
+                        <p:panel id="pHistorico" style="" class="tblModal" header="Historicos" collapsed="false" toggleable="true">
                             <p:dataTable id="tablaHistoricos" var="historico" value="#{solicitudBean.objeto.listaSolicitudHistoricos}" widgetVar="tablaWidgetHistoricos" scrollable="true" emptyMessage="No se encontraron registros">
                                 <p:column headerText="Tipo">
                                     <h:outputText value="#{historico.tipoStr}"/>
@@ -941,7 +941,10 @@
                         <p:panel id="pProcesos" header="Procesos afectados " style="margin-bottom:10px;" collapsed="false" toggleable="true">
                             <p:inputTextarea id="procesoAfectadosModificacion" class="txtInputArea" label="Procesos Afectados" value="#{solicitudBean.objeto.procesosAfectados}" maxlength="1024"  cols="100" readonly="true" />
                         </p:panel>
-                        <p:panel id="pHistorico" style="" class="tblModal" header="Adjuntos" collapsed="false" toggleable="true">
+                        <p:panel id="pHistorico" style="" class="tblModal" header="Historicos" collapsed="false" toggleable="true">
+                            <div align="right">
+                                <p:commandButton immediate="true" action="#{solicitudBean.ventanaComentario()}" icon="ui-icon-comment" value="Comentario" title="Agregar Comentario"/>
+                            </div>
                             <p:dataTable id="tablaHistoricos" var="historico" value="#{solicitudBean.objeto.listaSolicitudHistoricos}" widgetVar="tablaWidgetHistoricos" scrollable="true" emptyMessage="No se encontraron registros">
                                 <p:column headerText="Tipo">
                                     <h:outputText value="#{historico.tipoStr}"/>
@@ -955,9 +958,7 @@
                                     </h:outputText>
                                 </p:column>
                             </p:dataTable>
-                            <div>
-                                <p:commandButton immediate="true" action="#{solicitudBean.ventanaComentario()}" icon="ui-icon-comment" />
-                            </div>
+                            
                         </p:panel>
                         <p:panel id="pAdjuntos" style="" class="tblModal" header="Adjuntos" collapsed="false" toggleable="true">
                             <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{solicitudBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros">

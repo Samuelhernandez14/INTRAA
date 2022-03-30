@@ -458,11 +458,11 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
 
     private void modificarGestion(SolicitudBean bean) {
         try {
-            if (bean.getObjeto().getMaeEstado() == Solicitud.ESTADO_MAE_AUTORIZADO) {
+            /*if (bean.getObjeto().getMaeEstado() == Solicitud.ESTADO_MAE_AUTORIZADO) {
                 bean.addError("Debes cambiar el estado AUTORIZADO para poder gestionar esta solicitud");
                 return;
             }
-            /*if (bean.getObjeto().getMaeEstado() == Solicitud.ESTADO_MAE_CREADO) {
+            if (bean.getObjeto().getMaeEstado() == Solicitud.ESTADO_MAE_CREADO) {
                 bean.addError("No se puede reversar el estado de la solicitud");
                 return;
             }*/
