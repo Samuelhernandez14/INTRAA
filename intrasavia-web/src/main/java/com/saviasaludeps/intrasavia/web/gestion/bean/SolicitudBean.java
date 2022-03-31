@@ -67,8 +67,8 @@ public class SolicitudBean extends Url {
     private HashMap<Integer, Persona> hashPersonasSistema;
     private SolicitudAdjunto adjunto;
     private List<SolicitudAdjunto> listaAdjuntos;
-    private final static int ESTADO_MAE_AUTORIZADO = 128;
-    private final static int ESTADO_MAE_CANCELADO = 418;
+    public final static int ESTADO_MAE_AUTORIZADO = 128;
+    public final static int ESTADO_MAE_CANCELADO = 418;
 
     //Variables para sprint
     private ParamConsulta paramConsulta2;
@@ -291,8 +291,7 @@ public class SolicitudBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getSolicitudServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVer:panelVer");
-        RequestContext.getCurrentInstance().update("frmVer:pAdjuntos");
+        RequestContext.getCurrentInstance().update("frmVer");
         RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
         procesoFinal();
     }
@@ -370,6 +369,7 @@ public class SolicitudBean extends Url {
         getSolicitudServicio().Accion(this);
         if (!super.isError()) {
             RequestContext.getCurrentInstance().execute("PF('dialogoGestionar').hide();");
+            RequestContext.getCurrentInstance().update("frmSolicitudes");
         }
         procesoFinal();
     }
@@ -417,6 +417,7 @@ public class SolicitudBean extends Url {
                 case Url.ACCION_GUARDAR:
                     RequestContext.getCurrentInstance().update("frmSolicitudes");
                 case Url.ACCION_MODIFICAR:
+                    break;
                 case Url.ACCION_BORRAR:
                     RequestContext.getCurrentInstance().update("frmSolicitudes");
                     break;

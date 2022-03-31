@@ -28,7 +28,7 @@
                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                              rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
                              widgetVar="tablaWidget"
-                             rowKey="#{obj.id}" reflow="true" draggableRows="true">
+                             rowKey="#{obj.id}" reflow="true">
 
 
                     <p:column headerText="Id" filterBy="#{obj.id}" style="text-align: center">
@@ -97,8 +97,8 @@
             
             <!-- Crear -->
             <p:dialog header="Crear" widgetVar="dialogoCrear" width="90%" appendTo="@(body)" modal="true" dynamic="true">
-                <p:scrollPanel mode="native" style="height: 500px">
-                    <h:form id="frmCrear">
+                <h:form id="frmCrear">    
+                    <p:scrollPanel mode="native" style="height: 500px">                    
                         <p:panel id="pCrearSprint" header="Sprint" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                             <p:panelGrid id="panelCrearSprint" style="width:100%;margin:10px 0px">                                
                                 <p:row>
@@ -180,10 +180,8 @@
                                         <p:outputLabel value="Versión Despliegue" for="versionDespliegue"/>
                                     </p:column>
                                     <p:column>
-                                        <p:calendar id="versionDespliegue" label="Versión Despliegue" inputStyle="width: 99%"
-                                                    navigator="true" pattern="yyyy-MM-dd"  value="#{gpSprintBean.objeto.versionDespliegue}" 
-                                                    size="7" maxlength="10">
-                                        </p:calendar>
+                                        <p:inputText id="versionDespliegue" class="txtInputText" label="Versión Despliegue" value="#{gpSprintBean.objeto.versionDespliegue}" style="width: 40%">
+                                        </p:inputText>
                                     </p:column>
                                 </p:row>
                             </p:panelGrid>
@@ -229,14 +227,14 @@
                             <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
                             <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
                         </p:confirmDialog>
-                    </h:form>
-                </p:scrollPanel>                
+                    </p:scrollPanel>
+                </h:form>
             </p:dialog>
             
             <!-- Ver -->
             <p:dialog header="Ver" widgetVar="dialogoVer" width="90%" appendTo="@(body)" modal="true" dynamic="true">
-                <p:scrollPanel mode="native" style="height: 500px">
-                    <h:form id="frmVer">
+                <h:form id="frmVer">
+                    <p:scrollPanel mode="native" style="height: 500px">
                         <p:panel id="pVerSprint" header="Sprint" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                             <p:panelGrid id="panelVerSprint" style="width:100%;margin:10px 0px">                                
                                 <p:row>
@@ -311,7 +309,7 @@
                                         <p:outputLabel value="Version Despliegue" />
                                     </p:column>
                                     <p:column>
-                                        <p:outputLabel value="#{gpSprintBean.objeto.versionDespliegue}" style="width: 99%"/>
+                                        <p:outputLabel value="#{gpSprintBean.objeto.versionDespliegue}" style="width: 40%"/>
                                     </p:column>
                                 </p:row>
                             </p:panelGrid>
@@ -343,14 +341,14 @@
                                 </p:row>
                             </f:facet>
                         </p:panelGrid>
-                    </h:form>
-                </p:scrollPanel>                
+                    </p:scrollPanel>
+                </h:form>
             </p:dialog>
             
             <!-- Editar -->
             <p:dialog header="Editar" widgetVar="dialogoEditar" width="90%" appendTo="@(body)" modal="true" dynamic="true">
-                <p:scrollPanel mode="native" style="height: 500px">
-                    <h:form id="frmEditar">
+                <h:form id="frmEditar">
+                    <p:scrollPanel mode="native" style="height: 500px">
                         <p:panel id="pEditarSprint" header="Sprint" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                             <p:panelGrid id="panelEditarSprint" style="width:100%;margin:10px 0px">                                
                                 <p:row>
@@ -435,10 +433,8 @@
                                         <p:outputLabel value="Versión Despliegue" for="versionDespliegue"/>
                                     </p:column>
                                     <p:column>
-                                        <p:calendar id="versionDespliegue" label="Versión Despliegue" inputStyle="width: 99%"
-                                                    navigator="true" pattern="yyyy-MM-dd"  value="#{gpSprintBean.objeto.versionDespliegue}" 
-                                                    size="7" maxlength="10">
-                                        </p:calendar>
+                                        <p:inputText id="versionDespliegue" class="txtInputText" label="Versión Despliegue" value="#{gpSprintBean.objeto.versionDespliegue}" style="width: 40%">
+                                        </p:inputText>
                                     </p:column>
                                 </p:row>
                             </p:panelGrid>
@@ -479,9 +475,9 @@
                                     </p:column>
                                 </p:row>
                             </f:facet>
-                        </p:panelGrid>
-                    </h:form>
-                </p:scrollPanel>                
+                        </p:panelGrid>                    
+                    </p:scrollPanel>
+                </h:form>
             </p:dialog>
             
             <!-- Lista Solicitudes -->

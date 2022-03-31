@@ -299,6 +299,21 @@
                                 </p:column>
                             </p:row>
                         </p:panelGrid>
+                        <p:panel id="pHistorico" style="" class="tblModal" header="Historicos" collapsed="false" toggleable="true">
+                            <p:dataTable id="tablaHistoricos" var="historico" value="#{solicitudBean.objeto.listaSolicitudHistoricos}" widgetVar="tablaWidgetHistoricos" scrollable="true" emptyMessage="No se encontraron registros">
+                                <p:column headerText="Tipo">
+                                    <h:outputText value="#{historico.tipoStr}"/>
+                                </p:column>
+                                <p:column headerText="Descripicion" colspan="2">
+                                    <h:outputText value="#{historico.descripcion}"/>
+                                </p:column>
+                                <p:column headerText="F.H. Crea">
+                                    <h:outputText value="#{historico.fechaHoraCrea}">
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>
+                            </p:dataTable>
+                        </p:panel>
                         <p:panel id="pAdjuntos" header="Adjuntos" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                             <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{solicitudBean.listaAdjuntos}" widgetVar="tablaWidgetAdjuntos" scrollable="true" emptyMessage="No se encontraron archivos">
                                 <p:column headerText="Nombre">
@@ -917,13 +932,16 @@
                                     </p:column>
                                 </p:row>
                                 <p:row>                        
-                                    <p:column styleClass="ui-widget-header">
-                                        <p:outputLabel value="Estado"/>
-                                    </p:column>
-                                    <p:column colspan="3">
-                                        <p:outputLabel value="#{solicitudBean.obtenerEstadoSolicitud(solicitudBean.objeto.maeEstado)}"/>
-                                    </p:column>                             
-                                </p:row>
+                                <p:column styleClass="ui-widget-header">
+                                    <p:outputLabel value="Estado" for="estadoGestionar"/>
+                                </p:column>
+                                <p:column colspan="3">
+                                    <p:selectOneMenu id="estadoGestionar" label="Estado" value="#{solicitudBean.objeto.maeEstado}"  effect="fold" editable="fase" required="true" requiredMessage="Estado: Este campo es obligatorio." disabled="#{solicitudBean.habilitarEdicionEstado()}">  
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                        <f:selectItems value="#{solicitudBean.listaTipoEstadoSolicitud}" var="tipoSolicitud" itemValue="#{tipoSolicitud.id}" itemLabel="#{tipoSolicitud.nombre}" itemDescription="#{tipoSolicitud.descripcion}"/>
+                                    </p:selectOneMenu>
+                                </p:column>                             
+                            </p:row>
                             </p:panelGrid>
                         </p:panel>
                         <p:panel id="pQue" header="Que *" style="margin-bottom:10px;" collapsed="false" toggleable="true">

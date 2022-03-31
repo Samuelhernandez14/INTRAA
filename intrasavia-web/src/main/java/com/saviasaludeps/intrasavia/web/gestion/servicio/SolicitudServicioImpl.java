@@ -35,6 +35,9 @@ import org.apache.poi.util.IOUtils;
  * @author raul-palacios
  */
 public class SolicitudServicioImpl extends AccionesBO implements SolicitudServicioIface {
+    
+    public final static int ESTADO_MAE_AUTORIZADO = 128;
+    public final static int ESTADO_MAE_CANCELADO = 418;
 
     private PersonaRemoto getPersonaRemoto() throws Exception {
         return (PersonaRemoto) RemotoEJB.getEJBRemoto("PersonaServicio", PersonaRemoto.class.getName());
@@ -191,6 +194,7 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
             bean.setListaAdjuntos(listaAdjuntos);
             solicitud.setListaSolicitudAdjuntos(listaAdjuntos);
             bean.setObjeto(solicitud);
+            bean.getObjeto().setListaSolicitudHistoricos(getSolicitudHistoricoRemoto().listarPorIdSolicitud(bean.getObjeto().getId()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -449,7 +453,7 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
             //Crear histórico
             bean.getObjeto().setSolicitudHistorico(generarInformacionHistorico(bean.getObjeto(), SolicitudHistorico.TIPO_HISTORICO_ACTUALIZACION));
             bean.auditoriaGuardar(bean.getObjeto().getSolicitudHistorico());
-            getSolicitudHistoricoRemoto().actualizar(bean.getObjeto().getSolicitudHistorico());
+            getSolicitudHistoricoRemoto().insertar(bean.getObjeto().getSolicitudHistorico());            
             bean.addMensaje("Se actualizó un registro de manera exitosa");
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -600,6 +604,12 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
         historico.setSolicitud(new Solicitud(sol.getId()));
         historico.setPersona(new Persona(sol.getPersonaSolicitante().getId()));
         historico.setMaeEstado(sol.getMaeEstado());
+        if (historico.getMaeEstado() == ESTADO_MAE_AUTORIZADO) {
+            historico.setDescripcion("Autorizado por "+sol.getPersonaSistema().getNombreCompleto());
+        }
+        if (historico.getMaeEstado() == ESTADO_MAE_CANCELADO) {
+            historico.setDescripcion("Rechazado por "+sol.getPersonaSistema().getNombreCompleto());
+        }
         historico.setTipo(tipo);
         return historico;
     }

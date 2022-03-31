@@ -37,14 +37,16 @@ public class SolicitudHistorico extends Auditoria implements Serializable {
 
     public void setTipo(int tipo) {
         this.tipo = tipo;
-        switch(tipo) {
-            case TIPO_HISTORICO_CREACION:
-                this.descripcion = "Se creo la solicitud";
-                break;
-            case TIPO_HISTORICO_ACTUALIZACION:
-                this.descripcion = "Se actualizo la solicitud";
-                break;            
-        }
+        if (getDescripcion() == null || getDescripcion().equals("")) {
+            switch(tipo) {
+                case TIPO_HISTORICO_CREACION:
+                    this.descripcion = "Se creo la solicitud";
+                    break;
+                case TIPO_HISTORICO_ACTUALIZACION:
+                    this.descripcion = "Se actualizo la solicitud";
+                    break;            
+            }
+        }            
     }
 
     public int getMaeEstado() {
