@@ -7,7 +7,6 @@ package com.saviasaludeps.intrasavia.negocio.aseguramiento;
 
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegPortabilidad;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReportePortabilidad;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import java.util.List;
 
@@ -35,8 +34,6 @@ public interface PortabilidadRemoto {
     List<AsegPortabilidad> consultarPorAfiliado(int id) throws Exception;
 
     AsegAfiliado consultarAfiliado(Integer tipodocumento, String numeroDocumento) throws Exception;
-
-    ReportePortabilidad reportePortabilidad(String id);
 
     AsegPortabilidad consultarPorAfiliadoIdPortabilidad(int idAfiliado, int idPortabilidad) throws Exception;
 }

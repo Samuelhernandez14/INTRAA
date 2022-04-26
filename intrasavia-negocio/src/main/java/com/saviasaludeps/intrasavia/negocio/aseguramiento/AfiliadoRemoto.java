@@ -7,8 +7,6 @@ package com.saviasaludeps.intrasavia.negocio.aseguramiento;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReporteAfiliacion;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReporteEncuesta016;
 import java.util.Date;
 import java.util.List;
 
@@ -109,30 +107,12 @@ public interface AfiliadoRemoto {
     AsegAfiliado consultar(String primerApellido, String primerNombre, Date fechaNacimiento) throws Exception;
 
     /**
-     * Metodo que trae los datos para el reporte 016
-     *
-     * @param id
-     * @return
-     * @throws java.lang.Exception
-     */
-    ReporteEncuesta016 reporte016(String id) throws Exception;
-
-    /**
      * Actualiza el afiliado cuando se cancela una portabilidad.
      *
      * @param obj
      * @throws Exception
      */
     void actualizarAfiliadoPortabilidad(AsegAfiliado obj) throws Exception;
-
-    /**
-     * Metodo que trae los datos para el reporte afiliacion
-     *
-     * @param id
-     * @return
-     * @throws Exception
-     */
-    List<ReporteAfiliacion> reporteAfiliacion(String id) throws Exception;
 
     /**
      * Método que permite consultar un afiliado por su numero de contrato (

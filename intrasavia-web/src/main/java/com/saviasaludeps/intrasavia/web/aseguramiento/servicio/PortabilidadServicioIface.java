@@ -45,10 +45,4 @@ public interface PortabilidadServicioIface {
      */
     AsegAfiliado consultarAfiliado(int tipoDocumento, String numeroDocumento) throws Exception;  
   
-    
-    /**
-     * 
-     * @param bean 
-     */
-    public void reportePortabilidad(PortabilidadBean bean);
 }

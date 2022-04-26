@@ -11,7 +11,6 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegPortabilidad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
-import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReportePortabilidad;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.PortabilidadServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Direccion;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -82,14 +81,10 @@ public class PortabilidadBean extends Url {
     public final static int LIMITE_HABILITACION_ESTADO_TERMINADO = 10;
     public final static int LIMITE_HABILITACION_ESTADO_APROBADO = 4;
     public final static int LIMITE_HABILITACION_ESTADO_PRORROGA = 3;
-    //Objetos para reporte portabilidad
-    private ReportePortabilidad reporte;
-    private List<ReportePortabilidad> listaReportesPortabilidad;
 
     public PortabilidadBean() {
         this.objeto = new AsegPortabilidad();
         objeto.setAsegAfiliado(new AsegAfiliado());
-        this.reporte = new ReportePortabilidad();
         Modulo mod = super.validarModulo(Modulo.ID_ASEGURAMIENTO_GESTION_PORTABILIDAD);
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
@@ -492,13 +487,6 @@ public class PortabilidadBean extends Url {
         procesoFinal();
     }
 
-    public void generarCertificado(int id) {
-        getObjeto().setId(id);
-        super.setAccion(ACCION_ADICIONAL_1);
-        getPortabilidadServicio().Accion(this);
-        procesoFinal();
-    }
-
     public void consultarAfiliado() {
         try {
             getObjeto().setAsegAfiliado(
@@ -719,55 +707,7 @@ public class PortabilidadBean extends Url {
         }
         generarMensajes();
     }
-
-    public ReportePortabilidad getReporte() {
-        return reporte;
-    }
-
-    public void setReporte(ReportePortabilidad reporte) {
-        this.reporte = reporte;
-    }
-
-    public List<ReportePortabilidad> getListaReportesPortabilidad() {
-        return listaReportesPortabilidad;
-    }
-
-    public void setListaReportesPortabilidad(List<ReportePortabilidad> listaReportesPortabilidad) {
-        this.listaReportesPortabilidad = listaReportesPortabilidad;
-    }
-
-    public StreamedContent generarReporte(String id) {
-        StreamedContent streamedContent2 = null;
-        try {
-            getReporte().setId(id);
-            super.setAccion(ACCION_ADICIONAL_3);
-            getPortabilidadServicio().Accion(this);
-            getReporte().setStrUsuarioImprime(getConexion().getUsuario().getNombre());
-            if(getReporte().getId() != null){
-                listaReportesPortabilidad = new ArrayList();
-                listaReportesPortabilidad.add(getReporte());
-                //Estrucutra de JasperReport
-                InputStream is = getClass().getResourceAsStream("/reportes/certificado_portabilidad.jasper");
-                JRBeanCollectionDataSource beanColDataSource = new JRBeanCollectionDataSource(listaReportesPortabilidad);
-                Map parameters = new HashMap();
-                parameters.put(JRParameter.REPORT_LOCALE, new Locale("es", "CO"));
-                byte[] bytes = JasperRunManager.runReportToPdf(is, parameters, beanColDataSource);
-                InputStream stream = new ByteArrayInputStream(bytes);
-                stream.mark(0); //remember to this position!
-                streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", "Reporte.pdf");
-            }else{
-                this.addError("Error no hay datos para generar el formulario");
-                generarMensajes();
-            }
-        } catch (JRException ex) {
-            streamedContent2 = null;
-            this.addError("Error Reporte: "+ ex.toString() + ex.getMessage());
-            System.out.println("Error Stream: " + ex.toString() + ex.getMessage());
-            generarMensajes();
-        }
-        return streamedContent2;
-    }
-
+    
     /**
      * Método para la auto-completación de la ubicación a partir de un texto
      * ingresado
