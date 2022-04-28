@@ -9,18 +9,12 @@ import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.reporteador.BaseDatos;
 import java.util.List;
 
+
 /**
  *
- * @author rpalacic
+ * @author sgiraldov
  */
 public interface BaseDatosRemoto {
-    
-//    /**
-//     * Método para consultar todos los registros
-//     * @return 
-//     * @throws java.lang.Exception 
-//     */
-//    List<BaseDatos> consultarTodos() throws Exception;
     
     /**
      * Consulta de cantidad de registros en una lista
@@ -75,5 +69,6 @@ public interface BaseDatosRemoto {
      * @throws Exception 
      */
     List<BaseDatos> consultarTodas() throws Exception;
+
     
 }

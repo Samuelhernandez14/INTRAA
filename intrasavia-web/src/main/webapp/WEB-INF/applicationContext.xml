@@ -31,13 +31,6 @@
     <bean id="zonaServicio" class="com.saviasaludeps.intrasavia.web.registro.servicio.ZonaServicioImpl">
     </bean>
     
-    <bean id="baseDatosServicio" class="com.saviasaludeps.intrasavia.web.reporteador.servicio.BaseDatosServicioImpl">
-    </bean>
-    <bean id="informeServicio" class="com.saviasaludeps.intrasavia.web.reporteador.servicio.InformeServicioImpl">
-    </bean>
-    <bean id="visualizacionServicio" class="com.saviasaludeps.intrasavia.web.reporteador.servicio.VisualizacionServicioImpl">
-    </bean>
-    
     <bean id="proveedorServicio" class="com.saviasaludeps.intrasavia.web.registro.servicio.ProveedorServicioImpl">
     </bean>
     <bean id="areaServicio" class="com.saviasaludeps.intrasavia.web.registro.servicio.AreaServicioImpl">
@@ -67,15 +60,6 @@
     <bean id="feFacturaServicio" class="com.saviasaludeps.intrasavia.web.facturacion.servicio.FeFacturaServicioImpl">
     </bean>
     
-    <bean id="contratoServicio" class="com.saviasaludeps.intrasavia.web.contrato.servicio.ContratoServicioImpl">
-    </bean>
-    
-    <bean id="recursoServicio" class="com.saviasaludeps.intrasavia.web.interno.servicio.RecursoServicioImpl">
-    </bean>
-	
-    <bean id="tutelaServicio" class="com.saviasaludeps.intrasavia.web.tutela.servicio.TutelaServicioImpl">
-    </bean>
-    
     <bean id="recobroServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.RecobroServicioImpl">
     </bean>
     <bean id="afiliadoServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.AfiliadoServicioImpl">
@@ -85,9 +69,6 @@
     </bean>
     
     <bean id="cuentaMedicaServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.CuentaMedicaServicioImpl">
-    </bean>
-    
-    <bean id="pqrsfServicio" class="com.saviasaludeps.intrasavia.web.pqrsf.servicio.PqrsfServicioImpl">
     </bean>
     
     <bean id="ordenServicio" class="com.saviasaludeps.intrasavia.web.financiero.servicio.OrdenServicioImpl">
@@ -142,13 +123,6 @@
     </bean>
     
     <bean id="solicitudAutorizacionServicio" class="com.saviasaludeps.intrasavia.web.externo.servicio.SolicitudAutorizacionServicioImpl">
-        
-    </bean>
-    
-    <bean id="gsZonaServicio" class="com.saviasaludeps.intrasavia.web.solicitud.servicio.GsZonaServicioImpl">
-    </bean>
-    
-    <bean id="gsSolicitudServicio" class="com.saviasaludeps.intrasavia.web.solicitud.servicio.GsSolicitudServicioImpl">
     </bean>
     
     <bean id="diagnosticoServicio" class="com.saviasaludeps.intrasavia.web.funcion.servicio.DiagnosticoServicioImpl">

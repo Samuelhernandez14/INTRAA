@@ -144,36 +144,6 @@
     </managed-bean>
     
     <managed-bean>
-        <managed-bean-name>baseDatosBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.reporteador.bean.BaseDatosBean</managed-bean-class>
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>baseDatosServicio</property-name>
-            <value>#{baseDatosServicio}</value>
-        </managed-property>
-    </managed-bean>
-    
-    <managed-bean>
-        <managed-bean-name>informeBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.reporteador.bean.InformeBean</managed-bean-class>
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>informeServicio</property-name>
-            <value>#{informeServicio}</value>
-        </managed-property>
-    </managed-bean>
-    
-    <managed-bean>
-        <managed-bean-name>visualizacionBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.reporteador.bean.VisualizacionBean</managed-bean-class>
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>visualizacionServicio</property-name>
-            <value>#{visualizacionServicio}</value>
-        </managed-property>
-    </managed-bean>
-    
-    <managed-bean>
         <managed-bean-name>proveedorBean</managed-bean-name>
         <managed-bean-class>com.saviasaludeps.intrasavia.web.registro.bean.ProveedorBean</managed-bean-class>
         <managed-bean-scope>view</managed-bean-scope>
@@ -355,16 +325,6 @@
     </managed-bean>
     
     <managed-bean>
-        <managed-bean-name>pqrsfBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.pqrsf.bean.PqrsfBean</managed-bean-class>
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>pqrsfServicio</property-name>
-            <value>#{pqrsfServicio}</value>
-        </managed-property>
-    </managed-bean>
-    
-    <managed-bean>
         <managed-bean-name>actividadBean</managed-bean-name>
         <managed-bean-class>com.saviasaludeps.intrasavia.web.gestion.bean.ActividadBean</managed-bean-class>
         <managed-bean-scope>view</managed-bean-scope>
@@ -431,36 +391,6 @@
         <managed-property>
             <property-name>feFacturaServicio</property-name>
             <value>#{feFacturaServicio}</value>
-        </managed-property>
-    </managed-bean>
-    
-    <managed-bean>
-        <managed-bean-name>contratoBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.contrato.bean.ContratoBean</managed-bean-class>
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>contratoServicio</property-name>
-            <value>#{contratoServicio}</value>
-        </managed-property>
-    </managed-bean>
-    
-    <managed-bean>
-        <managed-bean-name>recursoBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.interno.bean.RecursoBean</managed-bean-class>
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>recursoServicio</property-name>
-            <value>#{recursoServicio}</value>
-        </managed-property>
-    </managed-bean>
-    
-    <managed-bean>
-        <managed-bean-name>tutelaBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.tutela.bean.TutelaBean</managed-bean-class>
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>tutelaServicio</property-name>
-            <value>#{tutelaServicio}</value>
         </managed-property>
     </managed-bean>
     
@@ -571,26 +501,6 @@
         <managed-property>
             <property-name>solicitudAfiliacionServicio</property-name>
             <value>#{solicitudAfiliacionServicio}</value>
-        </managed-property>
-    </managed-bean>
-    
-    <managed-bean>
-        <managed-bean-name>gsZonaBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.solicitud.bean.GsZonaBean</managed-bean-class>
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>gsZonaServicio</property-name>
-            <value>#{gsZonaServicio}</value>
-        </managed-property>
-    </managed-bean>
-    
-    <managed-bean>
-        <managed-bean-name>gsSolicitudBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.solicitud.bean.GsSolicitudBean</managed-bean-class>
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>gsSolicitudServicio</property-name>
-            <value>#{gsSolicitudServicio}</value>
         </managed-property>
     </managed-bean>
     

@@ -11,7 +11,6 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAdjunto;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAfiliado;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
-import com.saviasaludeps.intrasavia.web.contrato.bean.ContratoBean;
 import com.saviasaludeps.intrasavia.web.externo.servicio.SolicitudAutorizacionServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.io.IOException;
@@ -524,7 +523,7 @@ public class SolicitudAutorizacionBean extends Url {
             mostrarBorrarDocumento = true;
 
         } catch (IOException ex) {
-            Logger.getLogger(ContratoBean.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(SolicitudAutorizacionBean.class.getName()).log(Level.SEVERE, null, ex);
         }
     }
 
@@ -543,7 +542,7 @@ public class SolicitudAutorizacionBean extends Url {
             this.objeto.getListaGsAdjuntos().add(adjuntoHistClin);
             mostrarBorrarHistoriaClini = true;
         } catch (IOException ex) {
-            Logger.getLogger(ContratoBean.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(SolicitudAutorizacionBean.class.getName()).log(Level.SEVERE, null, ex);
         }
     }
 
@@ -562,7 +561,7 @@ public class SolicitudAutorizacionBean extends Url {
             this.objeto.getListaGsAdjuntos().add(adjuntoFormula);
             mostrarBorrarFormula = true;
         } catch (IOException ex) {
-            Logger.getLogger(ContratoBean.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(SolicitudAutorizacionBean.class.getName()).log(Level.SEVERE, null, ex);
         }
     }
 
