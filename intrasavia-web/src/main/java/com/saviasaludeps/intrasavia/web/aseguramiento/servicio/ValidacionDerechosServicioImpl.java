@@ -312,6 +312,7 @@ public class ValidacionDerechosServicioImpl extends AccionesBO implements Valida
                 mensaje = "No se puede crear una Validación de Derechos si existe una en proceso.";
             }
         } catch (Exception ex) {
+            Logger.getLogger(ReportesServicioImpl.class.getName()).log(Level.SEVERE, "[validarValidacionDerechosEnProceso] Error en ejecución de consulta.", ex);
         }
         
         return mensaje ;

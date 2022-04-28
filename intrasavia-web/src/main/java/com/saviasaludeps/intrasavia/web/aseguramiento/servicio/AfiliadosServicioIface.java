@@ -56,6 +56,18 @@ public interface AfiliadosServicioIface {
     public void guardarAnexosNovedades(AfiliadosBean bean);
     
     /**
+     * Genera el reporte de derechos y deberes
+     * @param bean 
+     */
+    public void reporte016(AfiliadosBean bean);
+    
+    /**
+     * Genera el reporte formulario afiliacion
+     * @param bean 
+     */
+    public void reporteAfiliacion(AfiliadosBean bean);
+    
+    /**
      * 
      * @param bean 
      */

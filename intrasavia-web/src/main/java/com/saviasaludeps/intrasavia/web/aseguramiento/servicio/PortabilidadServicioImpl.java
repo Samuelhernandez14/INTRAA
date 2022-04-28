@@ -9,6 +9,7 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegPortabilidad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReportePortabilidad;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AfiliadoRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.PortabilidadRemoto;
@@ -74,7 +75,14 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
                     break;
                 case Url.ACCION_BORRAR:
                     borrar(bean);
-                    break;               
+                    break;
+                case Url.ACCION_ADICIONAL_1:
+                    generarCertificado(bean);
+                    break;
+                case Url.ACCION_ADICIONAL_3:
+                    reportePortabilidad(bean);
+                    break;
+                
             }
             cargas(bean);
         }
@@ -229,6 +237,14 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
             bean.addError(e.getMessage());
         }
     }
+    
+    private void generarCertificado(PortabilidadBean bean) {
+        try {
+            
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
 
     private void cargas(PortabilidadBean bean) {
         try {
@@ -332,6 +348,7 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
             //Ubicaciones
             bean.setHashUbicaciones(getUbicacionRemoto().consultarMunicipios());
             bean.setListaUbicaciones(getUbicacionRemoto().consultarTodosMunicipios());
+//            bean.setListCntPrestadorSedes(getPrestadoresRemoto().consultarListaSedes(PortabilidadBean.IDENTIFICADOR_DIVIPOLA_POR_DEFECTO));
             
             //Tipo
             bean.setHashTipoPortabilidad(new LinkedHashMap());
@@ -355,6 +372,19 @@ public class PortabilidadServicioImpl extends AccionesBO implements Portabilidad
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
-    }  
+    }
+
+    @Override
+    public void reportePortabilidad(PortabilidadBean bean) {
+        try {
+            ReportePortabilidad reporte = getPortabilidadRemoto().reportePortabilidad(bean.getReporte().getId());
+            bean.setReporte(reporte);
+        } catch (Exception ex) {
+            //Logger.getLogger(AfiliadosServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+            System.out.println("Exception: "+ex);
+        }
+    }
+
+    
 
 }

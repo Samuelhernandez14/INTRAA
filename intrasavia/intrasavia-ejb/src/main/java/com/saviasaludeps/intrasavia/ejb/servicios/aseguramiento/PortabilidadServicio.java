@@ -10,6 +10,7 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegPortabilidad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestador;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReportePortabilidad;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados;
 import com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidades;
@@ -496,6 +497,71 @@ public class PortabilidadServicio extends GenericoServicio implements Portabilid
         per.setTerminalModifica(obj.getTerminalModifica());
         per.setUsuarioModifica(obj.getUsuarioModifica());
         return per;
+    }
+
+    @Override
+    public ReportePortabilidad reportePortabilidad(String id) {
+        ReportePortabilidad reporte = new ReportePortabilidad();
+        try {
+
+            String strQuery = "SELECT "
+                    + "af.primerNombre, "
+                    + "af.segundoNombre, "
+                    + "af.primerApellido, "
+                    + "af.segundoApellido, "
+                    + "af.idAfiliado, "
+                    + "af.genero, "
+                    + "af.numeroDocumento, "
+                    + "DATE_FORMAT(af.fechaNacimiento, '%d-%m-%Y'), "
+                    + "DATE_FORMAT(af.fechaSisben, '%d-%m-%Y'), "
+                    + "ub.nombre, "
+                    + "po.estadoPortabilidad, "
+                    + "ips.nombreRazonSocial, "
+                    + "sdr.nombreSede, "
+                    + "DATE_FORMAT(po.periodoInicial, '%d-%m-%Y'), "
+                    + "DATE_FORMAT(po.periodoFinal, '%d-%m-%Y') "
+                    + "FROM AsegPortabilidades po "
+                    + "INNER JOIN po.asegAfiliadosId af "
+                    + "INNER JOIN po.ubicacionesId ub "
+                    + "INNER JOIN po.cntPrestadorSedesId sdr "
+                    + "INNER JOIN sdr.cntPrestadoresId ips "
+                    + "WHERE po.id = " + id + " ";
+
+            Query query = getEntityManager().createQuery(strQuery);
+            List<Object[]> lista = query.getResultList();
+            if (lista.size() > 0) {
+                Object[] objeto = lista.get(0);
+                reporte.setId(id);
+                String nombreCompleto = objeto[0].toString() + " ";
+                if (objeto[1] != null) {
+                    nombreCompleto = nombreCompleto + objeto[1].toString() + " ";
+                }
+                nombreCompleto = nombreCompleto + objeto[2].toString() + " " + objeto[3].toString();
+                reporte.setStrAfiliado(nombreCompleto);
+                reporte.setStrIdentificacion(objeto[6].toString());
+                reporte.setStrGenero(objeto[5].toString());
+                reporte.setStrFechaNacimiento(objeto[7].toString());
+                String fechaSisben = " ";
+                if (objeto[8] != null) {
+                    fechaSisben = objeto[8].toString();
+                }
+                reporte.setStrFechaSisben(fechaSisben);
+                reporte.setStrMunicipioAfiliacion(objeto[9].toString());
+                reporte.setStrEstadoAfiliacion(objeto[10].toString());
+                reporte.setStrIpsPortabilidad(objeto[11].toString());
+                reporte.setStrSedeIpsPortabilidad(objeto[12].toString());
+                reporte.setStrFechaInicial(objeto[13].toString());
+                reporte.setStrFechaFinal(objeto[14].toString());
+            }
+
+        } catch (NoResultException e) {
+            reporte = new ReportePortabilidad();
+        } catch (Exception e) {
+            System.out.println(e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return reporte;
     }
 
     public static AsegAfiliado castEntidadNegocioLargo(AsegAfiliados per) {

@@ -17,6 +17,8 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRegistroNovedad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTabulacionEncuesta;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTraslado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReporteAfiliacion;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReporteEncuesta016;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.AfiliadosServicioIface;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.AfiliadosServicioImpl;
@@ -38,6 +40,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -48,6 +51,10 @@ import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import javax.faces.context.ExternalContext;
 import javax.faces.context.FacesContext;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JRParameter;
+import net.sf.jasperreports.engine.JasperRunManager;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.io.FilenameUtils;
 import org.primefaces.context.RequestContext;
 import org.primefaces.event.FileUploadEvent;
@@ -215,6 +222,14 @@ public class AfiliadosBean extends Url {
 
 //    private List<AsegRadicadoNovedad> listaRadicadoAfiliado;
     private AsegRadicadoNovedad objetoRadicado;
+
+    //Objetos reporte 016
+    private ReporteEncuesta016 reporte;
+    private List<ReporteEncuesta016> listaReporte016;
+    
+    //Objetos reporte afiliciacion
+    private ReporteAfiliacion reporteAfiliacion;
+    private List<ReporteAfiliacion> listaReporteAfiliacion;
     
     //2020-10-28 jyperez Ajustes Adición Homónimos
     private List<String> registrosHomonimos;
@@ -237,6 +252,7 @@ public class AfiliadosBean extends Url {
         this.objetoRadicado = new AsegRadicadoNovedad();
 //        listaRadicadoAfiliado = new ArrayList<>();
         listaArchivos = new ArrayList<>();
+        this.reporte = new ReporteEncuesta016();
         Modulo mod = super.validarModulo(Modulo.ID_ASEGURAMIENTO_GESTION_AFILIADOS);
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
@@ -2536,6 +2552,103 @@ public class AfiliadosBean extends Url {
         this.objetoRadicado = objetoRadicado;
     }
 
+    public ReporteEncuesta016 getReporte() {
+        return reporte;
+    }
+
+    public void setReporte(ReporteEncuesta016 reporte) {
+        this.reporte = reporte;
+    }
+
+    public List<ReporteEncuesta016> getListaReporte016() {
+        return listaReporte016;
+    }
+
+    public void setListaReporte016(List<ReporteEncuesta016> listaReporte016) {
+        this.listaReporte016 = listaReporte016;
+    }
+
+    public StreamedContent generarReporte016() {
+        StreamedContent streamedContent2 = null;
+        try {
+            getReporte().setId(""+this.getObjeto().getId());
+            super.setAccion(ACCION_ADICIONAL_3);
+            getAfiliadosServicio().Accion(this);
+            if(getReporte().getId() != null && getReporte().getStrDocumento() != null){
+                listaReporte016 = new ArrayList();
+                listaReporte016.add(getReporte());
+                //Estructura de JasperReport
+                InputStream is = getClass().getResourceAsStream("/reportes/encuesta_derechos_deberes.jasper");
+                JRBeanCollectionDataSource beanColDataSource = new JRBeanCollectionDataSource(listaReporte016);
+                Map parameters = new HashMap();
+                parameters.put(JRParameter.REPORT_LOCALE, new Locale("es", "CO"));
+                byte[] bytes = JasperRunManager.runReportToPdf(is, parameters, beanColDataSource);
+                InputStream stream = new ByteArrayInputStream(bytes);
+                stream.mark(0); //remember to this position!
+                streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", "Reporte.pdf");
+            }else{
+                this.addError("El usuario no cuenta con  Registro de Entrega de Carta de Deberes y Derechos");
+                generarMensajes();
+            }
+            
+        } catch (JRException ex) {
+            streamedContent2 = null;
+            this.addError("Error Reporte: "+ ex.toString() + ex.getMessage());
+            System.out.println("Error Stream: " + ex.toString() + ex.getMessage());
+            generarMensajes();
+        }
+        return streamedContent2;
+    }
+
+    public ReporteAfiliacion getReporteAfiliacion() {
+        return reporteAfiliacion;
+    }
+
+    public void setReporteAfiliacion(ReporteAfiliacion reporteAfiliacion) {
+        this.reporteAfiliacion = reporteAfiliacion;
+    }
+
+    public List<ReporteAfiliacion> getListaReporteAfiliacion() {
+        return listaReporteAfiliacion;
+    }
+
+    public void setListaReporteAfiliacion(List<ReporteAfiliacion> listaReporteAfiliacion) {
+        this.listaReporteAfiliacion = listaReporteAfiliacion;
+    }
+    
+    
+    public StreamedContent generarReporteFormularioAfiliciacion() {
+        StreamedContent streamedContent2 = null;
+        try {
+            reporteAfiliacion = new ReporteAfiliacion();
+            getReporteAfiliacion().setId(""+this.getObjeto().getId());
+            listaReporteAfiliacion = new ArrayList();
+            super.setAccion(ACCION_ADICIONAL_4);
+            getAfiliadosServicio().Accion(this);
+            
+            if(listaReporteAfiliacion.size() > 0){
+                //Estructura de JasperReport
+                InputStream is = getClass().getResourceAsStream("/reportes/formulario_afiliacion.jasper");
+                JRBeanCollectionDataSource beanColDataSource = new JRBeanCollectionDataSource(listaReporteAfiliacion);
+                Map parameters = new HashMap();
+                parameters.put(JRParameter.REPORT_LOCALE, new Locale("es", "CO"));
+                byte[] bytes = JasperRunManager.runReportToPdf(is, parameters, beanColDataSource);
+                InputStream stream = new ByteArrayInputStream(bytes);
+                stream.mark(0); //remember to this position!
+                streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", "Reporte.pdf");
+            }else{
+                addError("No se encontraron datos para generer el reporte para afiliado");
+                generarMensajes();
+            }
+            
+            
+        } catch (JRException ex) {
+            streamedContent2 = null;
+            System.out.println("Error Stream: " + ex.toString() + ex.getMessage());
+        }
+        return streamedContent2;
+    }
+
     /**
      * @return the habilitarCategoriaIBC
      */
@@ -2607,6 +2720,13 @@ public class AfiliadosBean extends Url {
      */
     public void setParamConsultaHistorial(ParamConsulta paramConsultaHistorial) {
         this.paramConsultaHistorial = paramConsultaHistorial;
+    }
+    
+    public void verReportes(int _id) {
+        getObjeto().setId(_id);
+        RequestContext.getCurrentInstance().update("frmCrearReporte");
+        RequestContext.getCurrentInstance().execute("PF('dialogoCrearReporte').show()");
+        procesoFinal();
     }
 
     /**

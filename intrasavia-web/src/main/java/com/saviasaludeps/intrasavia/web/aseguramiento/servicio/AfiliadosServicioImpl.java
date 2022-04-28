@@ -13,6 +13,8 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegAfiliado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTabulacionEncuesta;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegTraslado;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReporteAfiliacion;
+import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReporteEncuesta016;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.aseguramiento.AdjuntoRemoto;
 import com.saviasaludeps.intrasavia.web.aseguramiento.bean.AfiliadosBean;
@@ -133,6 +135,12 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
 
                             break;
                     }
+                    break;
+                case Url.ACCION_ADICIONAL_3:
+                    reporte016(bean);
+                    break;
+                case Url.ACCION_ADICIONAL_4:
+                    reporteAfiliacion(bean);
                     break;
                 default:
                     break;
@@ -734,6 +742,16 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
     }
 
     @Override
+    public void reporte016(AfiliadosBean bean) {
+        try {
+            ReporteEncuesta016 reporte = getAfiliadoRemoto().reporte016(bean.getReporte().getId());
+            bean.setReporte(reporte);
+        } catch (Exception ex) {
+//            Logger.getLogger(AfiliadosServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+
+    @Override
     public void guardarAnexosNovedades(AfiliadosBean bean) {
         throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
     }
@@ -823,6 +841,16 @@ public class AfiliadosServicioImpl extends AccionesBO implements AfiliadosServic
             mensaje = "Ocurrió un error consultando afliado Existente. Mensaje: " + ex.getMessage();
         }
         return mensaje;
+    }
+
+    @Override
+    public void reporteAfiliacion(AfiliadosBean bean) {
+        try {
+            List<ReporteAfiliacion> listaReportes = getAfiliadoRemoto().reporteAfiliacion(bean.getReporteAfiliacion().getId());
+            bean.setListaReporteAfiliacion(listaReportes);
+        } catch (Exception ex) {
+            bean.addError(ex.getMessage());
+        }
     }
 
     private void copiarDatosAfiliadoCF(AfiliadosBean bean, AsegAfiliado afiliado) {
