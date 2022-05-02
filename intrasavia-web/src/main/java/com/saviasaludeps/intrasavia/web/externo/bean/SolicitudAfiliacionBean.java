@@ -25,7 +25,7 @@ import javax.faces.bean.ViewScoped;
 import javax.faces.context.FacesContext;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.commons.io.FilenameUtils;
-import org.primefaces.context.RequestContext;
+import org.primefaces.PrimeFaces;
 import org.primefaces.event.FileUploadEvent;
 
 /**
@@ -88,15 +88,14 @@ public class SolicitudAfiliacionBean extends Url {
         this.objeto = new GsSolicitud();
         this.objeto.setGsAfiliado(new GsAfiliado());
         this.fechaMaxima = new Date();
-        //this.objeto.setDepartamentoResidencia( String.valueOf(IDENTIFICADOR_DEPARTMENTO_POR_DEFECTO) );
     }
     
     @PostConstruct
     public void postConstruct() {
         getSolicitudAfiliacionServicio().cargaInicial(this);
         if (super.isError()) {
-          RequestContext.getCurrentInstance().update("frmSolicitudAfiliado");
-          RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
+            PrimeFaces.current().ajax().update("frmSolicitudAfiliado");
+            PrimeFaces.current().ajax().update("frmBusquedaAfiliado");
         }
         procesoFinal();
     }
@@ -299,10 +298,10 @@ public class SolicitudAfiliacionBean extends Url {
             switch (getAccion()) {
                 case ACCION_BUSCAR_AFILLIADO_SERVICE:
                 case ACCION_GUARDAR_AFILIADO_SERVICE:
-                    RequestContext.getCurrentInstance().update("frmSolicitudAfiliado");
-                    RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
-                    RequestContext.getCurrentInstance().execute("abrirMensaje('mensajeRadi');");
-                    RequestContext.getCurrentInstance().update("frmSolicitudAfiliado:txtMensaje");
+                    PrimeFaces.current().ajax().update("frmSolicitudAfiliado");
+                    PrimeFaces.current().ajax().update("frmBusquedaAfiliado");
+                    PrimeFaces.current().executeScript("abrirMensaje('mensajeRadi');");
+                    PrimeFaces.current().ajax().update("frmSolicitudAfiliado:txtMensaje");
                     break;
                 case Url.ACCION_LISTAR:
                     break;
@@ -325,8 +324,8 @@ public class SolicitudAfiliacionBean extends Url {
         limpiarFormularioDatosInsertar();
         super.setAccion(ACCION_BUSCAR_AFILLIADO_SERVICE);
         getSolicitudAfiliacionServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmSolicitudAfiliado");
-        RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
+        PrimeFaces.current().ajax().update("frmSolicitudAfiliado");
+        PrimeFaces.current().ajax().update("frmBusquedaAfiliado");
         procesoFinal();
     }
     
@@ -377,7 +376,7 @@ public class SolicitudAfiliacionBean extends Url {
                     + this.getMensajes().get(0).substring(this.getMensajes().get(0).indexOf(":") + 1,
                             this.getMensajes().get(0).length());
         } else {
-            RequestContext.getCurrentInstance().execute("cerrarMensaje('mensajeRadi');");
+            PrimeFaces.current().executeScript("cerrarMensaje('mensajeRadi');");
         }
         limpiarFormularioBusqueda();
         limpiarFormulario();
@@ -397,10 +396,8 @@ public class SolicitudAfiliacionBean extends Url {
         this.getObjeto().getGsAfiliado().setDocumentoTipo(null);
         this.getObjeto().getGsAfiliado().setFechaNacimiento(null);
         this.setHabilitarSeccionResultados(false);
-        RequestContext.getCurrentInstance().update("frmSolicitudAfiliado");
-        RequestContext.getCurrentInstance().reset("frmSolicitudAfiliado");
-        RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
-        RequestContext.getCurrentInstance().reset("frmBusquedaAfiliado");
+        PrimeFaces.current().ajax().update("frmSolicitudAfiliado");
+        PrimeFaces.current().ajax().update("frmBusquedaAfiliado");
     }
 
     public void limpiarFormulario() {
@@ -413,14 +410,10 @@ public class SolicitudAfiliacionBean extends Url {
         this.setNotificacionCorreo(false);
         this.setNotificacionSMS(false);
         this.getObjeto().setListaGsAdjuntos(new ArrayList<>());
-        RequestContext.getCurrentInstance().update("frmSolicitudAfiliado");
-        RequestContext.getCurrentInstance().reset("frmSolicitudAfiliado");
-        RequestContext.getCurrentInstance().update("frmSolicitudAfiliado:panelDatosEncontradosAfiliado");
-        RequestContext.getCurrentInstance().reset("frmSolicitudAfiliado:panelDatosEncontradosAfiliado");
-        RequestContext.getCurrentInstance().update("frmSolicitudAfiliado:panelDatosDireccion");
-        RequestContext.getCurrentInstance().reset("frmSolicitudAfiliado:panelDatosDireccion");
-        RequestContext.getCurrentInstance().update("frmSolicitudAfiliado:panelDatosEncontradosAfiliado2");
-        RequestContext.getCurrentInstance().reset("frmSolicitudAfiliado:panelDatosEncontradosAfiliado2");
+        PrimeFaces.current().ajax().update("frmSolicitudAfiliado");
+        PrimeFaces.current().ajax().update("frmSolicitudAfiliado:panelDatosEncontradosAfiliado");
+        PrimeFaces.current().ajax().update("frmSolicitudAfiliado:panelDatosDireccion");
+        PrimeFaces.current().ajax().update("frmSolicitudAfiliado:panelDatosEncontradosAfiliado2");
     }
     
     public void limpiarDatosEncontrados(){
@@ -555,8 +548,7 @@ public class SolicitudAfiliacionBean extends Url {
         } else {
             cambiarEstadoCamposSinDireccion(false);
         }
-        RequestContext.getCurrentInstance().update("frmSolicitudAfiliado:contentPanelDireccion");
-        RequestContext.getCurrentInstance().reset("frmSolicitudAfiliado:contentPanelDireccion");
+        PrimeFaces.current().ajax().update("frmSolicitudAfiliado:contentPanelDireccion");
     }
     
     private void cambiarEstadoCamposSinDireccion(boolean tipoHabilitacion){
@@ -596,7 +588,7 @@ public class SolicitudAfiliacionBean extends Url {
     public void handleFileUploadDocumento(FileUploadEvent event) throws IOException {
         try {
               borrarAdjunto(GsAdjunto.TIPO_ADJUNTO_DOCUMENTO, 1);
-              InputStream input = event.getFile().getInputstream();
+              InputStream input = event.getFile().getInputStream();
               String nombreAdjunto = FilenameUtils.getName(event.getFile().getFileName());
               int indiceExtension = nombreAdjunto.lastIndexOf(".");
               String extension = nombreAdjunto.substring(indiceExtension, nombreAdjunto.length());
@@ -619,7 +611,7 @@ public class SolicitudAfiliacionBean extends Url {
      public void handleFileUploadDocumentoCertificador1(FileUploadEvent event) throws IOException {
         try {
               borrarAdjunto(GsAdjunto.TIPO_ADJUNTO_CERTIFICADO, 1);
-              InputStream input = event.getFile().getInputstream();
+              InputStream input = event.getFile().getInputStream();
               String nombreAdjunto = FilenameUtils.getName(event.getFile().getFileName());
               int indiceExtension = nombreAdjunto.lastIndexOf(".");
               String extension = nombreAdjunto.substring(indiceExtension, nombreAdjunto.length());
@@ -641,7 +633,7 @@ public class SolicitudAfiliacionBean extends Url {
      public void handleFileUploadDocumentoCertificador2(FileUploadEvent event) throws IOException {
         try {
               borrarAdjunto(GsAdjunto.TIPO_ADJUNTO_CERTIFICADO, 2);
-              InputStream input = event.getFile().getInputstream();
+              InputStream input = event.getFile().getInputStream();
               String nombreAdjunto = FilenameUtils.getName(event.getFile().getFileName());
               int indiceExtension = nombreAdjunto.lastIndexOf(".");
               String extension = nombreAdjunto.substring(indiceExtension, nombreAdjunto.length());
@@ -663,7 +655,7 @@ public class SolicitudAfiliacionBean extends Url {
     public void handleFileUploadDocumentoCertificador3(FileUploadEvent event) throws IOException {
         try {
             borrarAdjunto(GsAdjunto.TIPO_ADJUNTO_CERTIFICADO, 3);
-            InputStream input = event.getFile().getInputstream();
+            InputStream input = event.getFile().getInputStream();
             String nombreAdjunto = FilenameUtils.getName(event.getFile().getFileName());
             int indiceExtension = nombreAdjunto.lastIndexOf(".");
             String extension = nombreAdjunto.substring(indiceExtension, nombreAdjunto.length());

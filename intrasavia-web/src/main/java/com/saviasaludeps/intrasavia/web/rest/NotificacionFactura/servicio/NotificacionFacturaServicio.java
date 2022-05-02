@@ -52,6 +52,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.ws.rs.core.MediaType;
 import javax.ws.rs.core.Response;
+import org.primefaces.shaded.json.JSONException;
 
 /**
  *
@@ -344,7 +345,7 @@ public class NotificacionFacturaServicio {
             Logger.getLogger("Error consumoToken : "+NotificacionFacturaServicio.class.getName()).log(Level.SEVERE, null, ex);
         } catch (IOException ex) {
             Logger.getLogger("Error consumoToken : "+NotificacionFacturaServicio.class.getName()).log(Level.SEVERE, null, ex);
-        } catch (JsonSyntaxException | org.primefaces.json.JSONException ex) {
+        } catch (JsonSyntaxException | JSONException ex) {
             Logger.getLogger("Error consumoToken : "+NotificacionFacturaServicio.class.getName()).log(Level.SEVERE, null, ex);
         }
         return respuesta;
@@ -406,7 +407,7 @@ public class NotificacionFacturaServicio {
             System.err.println("ERROR: " + ex.getMessage());
         } catch (IOException ex) {
             System.err.println("ERROR: " + ex.getMessage());
-        } catch (JsonSyntaxException | org.primefaces.json.JSONException ex) {
+        } catch (JsonSyntaxException | JSONException ex) {
             System.err.println("ERROR: " + ex.toString());
         }
         return response;

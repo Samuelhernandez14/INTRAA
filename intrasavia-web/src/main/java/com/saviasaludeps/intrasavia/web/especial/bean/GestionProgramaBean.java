@@ -12,6 +12,7 @@ import com.saviasaludeps.intrasavia.dominio.especial.PeIpsPrograma;
 import com.saviasaludeps.intrasavia.dominio.especial.PePrograma;
 import com.saviasaludeps.intrasavia.dominio.especial.PeUsuariosPrograma;
 import com.saviasaludeps.intrasavia.web.especial.servicio.GestionProgramaServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -20,7 +21,8 @@ import java.util.Map;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import org.primefaces.context.RequestContext;
+import org.primefaces.PrimeFaces;
+import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 
@@ -59,12 +61,12 @@ public class GestionProgramaBean extends Url {
                 private List<PePrograma> programas;
 
                 @Override
-                public List<PePrograma> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<PePrograma> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     programas = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
@@ -190,17 +192,16 @@ public class GestionProgramaBean extends Url {
         getObjeto().setId(id);
         super.setAccion(ACCION_VER);
         getGestionProgramaServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVer");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        PrimeFaces.current().ajax().update("frmVer");
+        PrimeFaces.current().executeScript("PF('dialogoVer').show()");
         procesoFinal();
     }
 
     public void crear() {
         super.setAccion(ACCION_CREAR);
         getGestionProgramaServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmCrear");
-        RequestContext.getCurrentInstance().update("frmCrear");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
+        PrimeFaces.current().ajax().update("frmCrear");
+        PrimeFaces.current().executeScript("PF('dialogoCrear').show()");
         procesoFinal();
     }
 
@@ -208,7 +209,7 @@ public class GestionProgramaBean extends Url {
         super.setAccion(ACCION_GUARDAR);
         getGestionProgramaServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoCrear').hide();");
         }
         procesoFinal();
     }
@@ -217,9 +218,8 @@ public class GestionProgramaBean extends Url {
         getObjeto().setId(id);
         super.setAccion(ACCION_EDITAR);
         getGestionProgramaServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmEditar");
-        RequestContext.getCurrentInstance().update("frmEditar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
+        PrimeFaces.current().ajax().update("frmEditar");
+        PrimeFaces.current().executeScript("PF('dialogoEditar').show()");
         procesoFinal();
     }
 
@@ -227,7 +227,7 @@ public class GestionProgramaBean extends Url {
         super.setAccion(ACCION_MODIFICAR);
         getGestionProgramaServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoEditar').hide();");
         }
         procesoFinal();
     }
@@ -250,7 +250,7 @@ public class GestionProgramaBean extends Url {
             case Url.ACCION_MODIFICAR:
             case Url.ACCION_BORRAR:
                 crearLog(getObjeto().toString());
-                RequestContext.getCurrentInstance().update("frmGestion");
+                PrimeFaces.current().ajax().update("frmGestion");
                 break;
             case Url.ACCION_LISTAR:
                 crearLog(getObjeto().toString());
@@ -298,9 +298,8 @@ public class GestionProgramaBean extends Url {
         super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_CREAR);
         getGestionProgramaServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmCrearUsuario");
-        RequestContext.getCurrentInstance().update("frmCrearUsuario");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrearUsuario').show()");
+        PrimeFaces.current().ajax().update("frmCrearUsuario");
+        PrimeFaces.current().executeScript("PF('dialogoCrearUsuario').show()");
         procesoFinal();
     }
     
@@ -309,10 +308,10 @@ public class GestionProgramaBean extends Url {
         super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_GUARDAR);
         getGestionProgramaServicio().Accion(this);        
-        RequestContext.getCurrentInstance().update("frmCrear");
-        RequestContext.getCurrentInstance().update("frmEditar");
+        PrimeFaces.current().ajax().update("frmCrear");
+        PrimeFaces.current().ajax().update("frmEditar");
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrearUsuario').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoCrearUsuario').hide();");
         }
         procesoFinal();
     }
@@ -325,14 +324,13 @@ public class GestionProgramaBean extends Url {
             }
         }
         getObjeto().getPeUsuariosProgramaList().remove(borrarObj);
-        RequestContext.getCurrentInstance().update("frmCrear");
+        PrimeFaces.current().ajax().update("frmCrear");
         
     }
     
     public void editarUsuario() {
-        RequestContext.getCurrentInstance().reset("frmEditarUsuario");
-        RequestContext.getCurrentInstance().update("frmEditarUsuario");
-        RequestContext.getCurrentInstance().execute("PF('dialogoEditarUsuario').show()");
+        PrimeFaces.current().ajax().update("frmEditarUsuario");
+        PrimeFaces.current().executeScript("PF('dialogoEditarUsuario').show()");
         procesoFinal();
     }
     
@@ -340,9 +338,9 @@ public class GestionProgramaBean extends Url {
         super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_MODIFICAR);
         getGestionProgramaServicio().Accion(this);        
-        RequestContext.getCurrentInstance().update("frmEditar");
+        PrimeFaces.current().ajax().update("frmEditar");
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoEditarUsuario').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoEditarUsuario').hide();");
         }
         procesoFinal();
     }
@@ -353,7 +351,7 @@ public class GestionProgramaBean extends Url {
         super.setAccion(ACCION_ADICIONAL_3);
         super.setDoAccion(ACCION_BORRAR);
         getGestionProgramaServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmEditar");
+        PrimeFaces.current().ajax().update("frmEditar");
         procesoFinal();
     }
     
@@ -384,9 +382,8 @@ public class GestionProgramaBean extends Url {
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_CREAR);
         getGestionProgramaServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmCrearIps");
-        RequestContext.getCurrentInstance().update("frmCrearIps");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrearIps').show()");
+        PrimeFaces.current().ajax().update("frmCrearIps");
+        PrimeFaces.current().executeScript("PF('dialogoCrearIps').show()");
         procesoFinal();
     }
     
@@ -394,10 +391,10 @@ public class GestionProgramaBean extends Url {
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_GUARDAR);
         getGestionProgramaServicio().Accion(this);        
-        RequestContext.getCurrentInstance().update("frmCrear");
-        RequestContext.getCurrentInstance().update("frmEditar");
+        PrimeFaces.current().ajax().update("frmCrear");
+        PrimeFaces.current().ajax().update("frmEditar");
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrearIps').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoCrearIps').hide();");
         }
         procesoFinal();
     }
@@ -410,13 +407,12 @@ public class GestionProgramaBean extends Url {
             }
         }
         getObjeto().getPeIpsProgramaList().remove(borrarObj);
-        RequestContext.getCurrentInstance().update("frmCrear");     
+        PrimeFaces.current().ajax().update("frmCrear");     
     }
     
     public void editarIps() {
-        RequestContext.getCurrentInstance().reset("frmEditarIps");
-        RequestContext.getCurrentInstance().update("frmEditarIps");
-        RequestContext.getCurrentInstance().execute("PF('dialogoEditarIps').show()");
+        PrimeFaces.current().ajax().update("frmEditarIps");
+        PrimeFaces.current().executeScript("PF('dialogoEditarIps').show()");
         procesoFinal();
     }
     
@@ -424,9 +420,9 @@ public class GestionProgramaBean extends Url {
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_MODIFICAR);
         getGestionProgramaServicio().Accion(this);        
-        RequestContext.getCurrentInstance().update("frmEditar");
+        PrimeFaces.current().ajax().update("frmEditar");
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoEditarIps').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoEditarIps').hide();");
         }
         procesoFinal();
     }
@@ -437,7 +433,7 @@ public class GestionProgramaBean extends Url {
         super.setAccion(ACCION_ADICIONAL_4);
         super.setDoAccion(ACCION_BORRAR);
         getGestionProgramaServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmEditar");
+        PrimeFaces.current().ajax().update("frmEditar");
         procesoFinal();
     }
 }

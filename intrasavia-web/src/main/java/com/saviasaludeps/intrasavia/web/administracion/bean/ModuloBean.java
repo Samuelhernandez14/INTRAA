@@ -15,16 +15,18 @@ import java.util.List;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import org.primefaces.context.RequestContext;
 import org.primefaces.model.TreeNode;
 import com.saviasaludeps.intrasavia.web.administracion.servicio.ModuloServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import java.io.IOException;
 import java.util.Map;
 import org.apache.commons.io.FilenameUtils;
+import org.primefaces.PrimeFaces;
 import org.primefaces.event.FileUploadEvent;
+import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
-import org.primefaces.model.UploadedFile;
+import org.primefaces.model.file.UploadedFile;
 
 /**
  *
@@ -221,8 +223,8 @@ public class ModuloBean extends Url {
         super.setAccion(ACCION_VER);
         getModuloServicio().Accion(this);
         generarMensajes();
-        RequestContext.getCurrentInstance().update("frmVer:panelVer");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        PrimeFaces.current().ajax().update("frmVer:panelVer");
+        PrimeFaces.current().executeScript("PF('dialogoVer').show()");
         procesoFinal();
     }
 
@@ -231,9 +233,8 @@ public class ModuloBean extends Url {
         super.setAccion(ACCION_EDITAR);
         getModuloServicio().Accion(this);
         generarMensajes();
-        RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
+        PrimeFaces.current().ajax().update("frmEditar:panelEditar");
+        PrimeFaces.current().executeScript("PF('dialogoEditar').show()");
         procesoFinal();
     }
 
@@ -241,7 +242,7 @@ public class ModuloBean extends Url {
         super.setAccion(ACCION_MODIFICAR);
         getModuloServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoEditar').hide();");
         }
         refrescarVista();
         procesoFinal();
@@ -249,7 +250,7 @@ public class ModuloBean extends Url {
 
     public void refrescarVista() {
         getLista();
-        RequestContext.getCurrentInstance().update("frmModulos");
+        PrimeFaces.current().ajax().update("frmModulos");
     }
 
     private void procesoFinal() {
@@ -288,14 +289,14 @@ public class ModuloBean extends Url {
             private List<ModuloVersion> moduloVersiones;
 
             @Override
-            public List<ModuloVersion> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+            public List<ModuloVersion> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                 //usamos el mismo getParamConsulta pero validamos si debemos cambiarlo
-                filtros.put("id", String.valueOf(getObjetoModVer().getModulo().getId()));
+                filtros.put("id", new FilterMeta("id", String.valueOf(getObjetoModVer().getModulo().getId())));
                 getParamConsulta().setPrimerRegistro(primerRegistro);
                 getParamConsulta().setRegistrosPagina(registrosPagina);
                 getParamConsulta().setOrden(orden);
                 getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                getParamConsulta().setFiltros(filtros);
+                getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                 refrescarModVersion();
                 moduloVersiones = getListModuloVersion();
                 setRowCount(getParamConsulta().getCantidadRegistros());
@@ -318,9 +319,8 @@ public class ModuloBean extends Url {
                 return null;
             }
         };
-        RequestContext.getCurrentInstance().reset("frmVersion");
-        RequestContext.getCurrentInstance().update("frmVersion");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVersion').show()");
+        PrimeFaces.current().ajax().update("frmVersion");
+        PrimeFaces.current().executeScript("PF('dialogoVersion').show()");
         procesoFinal();
     }
 
@@ -331,8 +331,7 @@ public class ModuloBean extends Url {
         int moduloId = getObjetoModVer().getModulo().getId();
         setObjetoModVer(new ModuloVersion());
         getObjetoModVer().setModulo(new Modulo(moduloId));
-        RequestContext.getCurrentInstance().reset("frmVersion");
-        RequestContext.getCurrentInstance().update("frmVersion");
+        PrimeFaces.current().ajax().update("frmVersion");
         procesoFinal();
     }
 
@@ -340,7 +339,7 @@ public class ModuloBean extends Url {
         super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_LISTAR);
         getModuloServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVersion");
+        PrimeFaces.current().ajax().update("frmVersion");
     }
 
     public void crearManual(int id, String nombre) {
@@ -353,14 +352,14 @@ public class ModuloBean extends Url {
             private List<ModuloManual> moduloManuales;
 
             @Override
-            public List<ModuloManual> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+            public List<ModuloManual> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                 //usamos el mismo getParamConsulta pero validamos si debemos cambiarlo
-                filtros.put("id", String.valueOf(getObjetoModMan().getModulo().getId()));
+                filtros.put("id", new FilterMeta("id", String.valueOf(getObjetoModMan().getModulo().getId())));
                 getParamConsultaManual().setPrimerRegistro(primerRegistro);
                 getParamConsultaManual().setRegistrosPagina(registrosPagina);
                 getParamConsultaManual().setOrden(orden);
                 getParamConsultaManual().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                getParamConsultaManual().setFiltros(filtros);
+                getParamConsultaManual().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                 refrescarModManual();
                 moduloManuales = getListModuloManual();
                 setRowCount(getParamConsultaManual().getCantidadRegistros());
@@ -383,9 +382,8 @@ public class ModuloBean extends Url {
                 return null;
             }
         };
-        RequestContext.getCurrentInstance().reset("frmManual");
-        RequestContext.getCurrentInstance().update("frmManual");
-        RequestContext.getCurrentInstance().execute("PF('dialogoManual').show()");
+        PrimeFaces.current().ajax().update("frmManual");
+        PrimeFaces.current().executeScript("PF('dialogoManual').show()");
         procesoFinal();
     }
     
@@ -393,13 +391,12 @@ public class ModuloBean extends Url {
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_LISTAR);
         getModuloServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmManual");
+        PrimeFaces.current().ajax().update("frmManual");
     }
 
     public void cargarArchivoDocumento(FileUploadEvent event) throws IOException {
-        archivoManual = event.getFile();
         try {
-            getObjetoModMan().setAdjuntoStream(archivoManual.getInputstream());
+            getObjetoModMan().setAdjuntoStream(event.getFile().getInputStream());
             String nombreAdjunto = FilenameUtils.getName(event.getFile().getFileName());
             nombreDocumento = "Adjunto: ".concat(nombreAdjunto);
             int indiceExtension = nombreAdjunto.lastIndexOf(".");
@@ -407,7 +404,7 @@ public class ModuloBean extends Url {
             getObjetoModMan().setNombre(nombreAdjunto);
             mostrarBorrarDocumento = true;
 
-        } catch (IOException ex) {
+        } catch (Exception ex) {
             this.addError(ex.toString());
             generarMensajes();
         }
@@ -434,8 +431,7 @@ public class ModuloBean extends Url {
         getObjetoModMan().setModulo(modulo);
         getObjetoModMan().setActual(true);
         borrarArchivo();
-        RequestContext.getCurrentInstance().reset("frmManual");
-        RequestContext.getCurrentInstance().update("frmManual");
+        PrimeFaces.current().ajax().update("frmManual");
         procesoFinal();
     }
     
@@ -448,8 +444,7 @@ public class ModuloBean extends Url {
         getObjetoModMan().setModulo(new Modulo(manual.getModulo().getId()));
         getObjetoModMan().getModulo().setNombre(manual.getModulo().getNombre());
         getObjetoModMan().setActual(true);
-        RequestContext.getCurrentInstance().reset("frmManual");
-        RequestContext.getCurrentInstance().update("frmManual");
+        PrimeFaces.current().ajax().update("frmManual");
         procesoFinal();
     }
 }

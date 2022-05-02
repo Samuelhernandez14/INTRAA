@@ -32,11 +32,11 @@ import javax.faces.context.ExternalContext;
 import javax.faces.context.FacesContext;
 import javax.faces.event.MethodExpressionActionListener;
 import org.apache.commons.lang3.time.DateUtils;
+import org.primefaces.PrimeFaces;
 import org.primefaces.component.commandbutton.CommandButton;
 import org.primefaces.component.dashboard.Dashboard;
 import org.primefaces.component.graphicimage.GraphicImage;
 import org.primefaces.component.panel.Panel;
-import org.primefaces.context.RequestContext;
 import org.primefaces.event.CloseEvent;
 import org.primefaces.event.DashboardReorderEvent;
 import org.primefaces.event.FileUploadEvent;
@@ -45,7 +45,7 @@ import org.primefaces.model.DashboardColumn;
 import org.primefaces.model.DashboardModel;
 import org.primefaces.model.DefaultDashboardColumn;
 import org.primefaces.model.DefaultDashboardModel;
-import org.primefaces.model.UploadedFile;
+import org.primefaces.model.file.UploadedFile;
 
 @ManagedBean
 @ViewScoped
@@ -376,8 +376,8 @@ public class KanbanBean extends Url {
         if (getObjeto().getPersona() != null) {
             getObjeto().setPersona(getObjeto().getPersona());
         }
-        RequestContext.getCurrentInstance().update("frmVer");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        PrimeFaces.current().ajax().update("frmVer");
+        PrimeFaces.current().executeScript("PF('dialogoVer').show()");
         procesoFinal();
     }
 
@@ -387,9 +387,8 @@ public class KanbanBean extends Url {
         getObjeto().setRecurrencia(Tarea.RECURRENCIA_NO_RECURRENTE);
         this.setTareaSwitch(true);
         getObjeto().setRecurrencia(Tarea.RECURRENCIA_NO_RECURRENTE);
-        RequestContext.getCurrentInstance().reset("frmCrear");
-        RequestContext.getCurrentInstance().update("frmCrear");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
+        PrimeFaces.current().ajax().update("frmCrear");
+        PrimeFaces.current().executeScript("PF('dialogoCrear').show()");
         procesoFinal();
     }
 
@@ -404,9 +403,8 @@ public class KanbanBean extends Url {
         if (getObjeto().getPersona() != null) {
             getObjeto().setPersona(getObjeto().getPersona());
         }
-        RequestContext.getCurrentInstance().reset("frmGestionar");
-        RequestContext.getCurrentInstance().update("frmGestionar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoGestionar').show()");
+        PrimeFaces.current().ajax().update("frmGestionar");
+        PrimeFaces.current().executeScript("PF('dialogoGestionar').show()");
         procesoFinal();
     }
 
@@ -414,7 +412,7 @@ public class KanbanBean extends Url {
         super.setAccion(ACCION_GUARDAR);
         getKanbanServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoCrear').hide();");
         }
         procesoFinal();
     }
@@ -424,7 +422,7 @@ public class KanbanBean extends Url {
         super.setAccion(Url.ACCION_MODIFICAR);
         getKanbanServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoEditar').hide();");
         }
         procesoFinal();
     }
@@ -434,7 +432,7 @@ public class KanbanBean extends Url {
         super.setDoAccion(ACCION_MODIFICAR);
         getKanbanServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoGestionar').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoGestionar').hide();");
         }
         refrescar();
         procesoFinal();
@@ -508,20 +506,17 @@ public class KanbanBean extends Url {
     --------ASIGNACIONES---
     ------------------------*/
     public void editarAsignado() {
-        listaPersonas = new ArrayList<Persona>();
+        listaPersonas = new ArrayList<>();
         areasSeleccionadas = null;
         personasSeleccionadas = null;
-        RequestContext.getCurrentInstance().reset("frmAsignar");
-        RequestContext.getCurrentInstance().update("frmAsignar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoAsignar').show()");
+        PrimeFaces.current().ajax().update("frmAsignar");
+        PrimeFaces.current().executeScript("PF('dialogoAsignar').show()");
     }
 
     public void modificarAsignado() {
-        RequestContext.getCurrentInstance().reset("frmCrear:textoAsignado");
-        RequestContext.getCurrentInstance().update("frmCrear:textoAsignado");
-        RequestContext.getCurrentInstance().reset("frmCrear:confirmarAsignado");
-        RequestContext.getCurrentInstance().update("frmCrear:confirmarAsignado");
-        RequestContext.getCurrentInstance().execute("PF('dialogoAsignar').hide()");
+        PrimeFaces.current().ajax().update("frmCrear:textoAsignado");
+        PrimeFaces.current().ajax().update("frmCrear:confirmarAsignado");
+        PrimeFaces.current().executeScript("PF('dialogoAsignar').hide()");
     }
 
     public void editarAsignadoLista(int id) {
@@ -529,12 +524,11 @@ public class KanbanBean extends Url {
         super.setAccion(ACCION_ADICIONAL_3);
         super.setDoAccion(ACCION_EDITAR);
         getKanbanServicio().Accion(this);
-        listaPersonas = new ArrayList<Persona>();
+        listaPersonas = new ArrayList<>();
         areasSeleccionadas = null;
         personasSeleccionadas = null;
-        RequestContext.getCurrentInstance().reset("frmReasignar");
-        RequestContext.getCurrentInstance().update("frmReasignar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoReasignar').show()");
+        PrimeFaces.current().ajax().update("frmReasignar");
+        PrimeFaces.current().executeScript("PF('dialogoReasignar').show()");
     }
 
     public void modificarAsignadoLista() {
@@ -542,7 +536,7 @@ public class KanbanBean extends Url {
         super.setDoAccion(ACCION_MODIFICAR);
         getKanbanServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoReasignar').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoReasignar').hide();");
         }
         procesoFinal();
     }
@@ -554,7 +548,7 @@ public class KanbanBean extends Url {
         String ruta = PropApl.getInstance().get(PropApl.RUTA_ADJUNTOS_GESTION);
         UploadedFile archivoCarga = event.getFile();
         String nombre = archivoCarga.getFileName();
-        InputStream inputStream = archivoCarga.getInputstream();
+        InputStream inputStream = archivoCarga.getInputStream();
         int idInsertar = 1;
         for (Adjunto adj : listaAdjuntos) {
             if (adj.getIdInsertar() != null && adj.getIdInsertar() >= idInsertar) {
@@ -577,8 +571,8 @@ public class KanbanBean extends Url {
                 }
             }
         }
-        RequestContext.getCurrentInstance().update("frmCrear:tablaAdjuntos");
-        RequestContext.getCurrentInstance().update("frmGestionar:tablaAdjuntos");
+        PrimeFaces.current().ajax().update("frmCrear:tablaAdjuntos");
+        PrimeFaces.current().ajax().update("frmGestionar:tablaAdjuntos");
     }
 
     public void borrarAdjunto(int id) {
@@ -589,7 +583,7 @@ public class KanbanBean extends Url {
                 break;
             }
         }
-        RequestContext.getCurrentInstance().update("frmGestionar:tablaAdjuntos");
+        PrimeFaces.current().ajax().update("frmGestionar:tablaAdjuntos");
     }
 
     public void descargarAdjunto(Adjunto adj) {
@@ -642,9 +636,8 @@ public class KanbanBean extends Url {
     public void adicionarActividad(int tipo) {
         actividad = new Actividad();
         actividad.setTipo(tipo);
-        RequestContext.getCurrentInstance().reset("frmCrearActividad");
-        RequestContext.getCurrentInstance().update("frmCrearActividad");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrearActividad').show()");
+        PrimeFaces.current().ajax().update("frmCrearActividad");
+        PrimeFaces.current().executeScript("PF('dialogoCrearActividad').show()");
     }
 
     public void guardarActividad() {
@@ -658,8 +651,8 @@ public class KanbanBean extends Url {
         actividad.setPersona(getConexion().getUsuario().getPersona());
         auditoriaGuardar(actividad);
         listaActividades.add(actividad);
-        RequestContext.getCurrentInstance().update("frmGestionar:tablaActividades");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrearActividad').hide()");
+        PrimeFaces.current().ajax().update("frmGestionar:tablaActividades");
+        PrimeFaces.current().executeScript("PF('dialogoCrearActividad').hide()");
     }
 
     public void retirarActividad(int id) {
@@ -670,8 +663,8 @@ public class KanbanBean extends Url {
                 break;
             }
         }
-        RequestContext.getCurrentInstance().update("frmCrear:tablaActividades");
-        RequestContext.getCurrentInstance().update("frmGestionar:tablaActividades");
+        PrimeFaces.current().ajax().update("frmCrear:tablaActividades");
+        PrimeFaces.current().ajax().update("frmGestionar:tablaActividades");
     }
 
     public void borrarActividad(int id) {
@@ -682,7 +675,7 @@ public class KanbanBean extends Url {
                 break;
             }
         }
-        RequestContext.getCurrentInstance().update("frmGestionar:tablaActividades");
+        PrimeFaces.current().ajax().update("frmGestionar:tablaActividades");
     }
 
     /*----------------------
@@ -824,7 +817,7 @@ public class KanbanBean extends Url {
 
     public void refrescarKanban() {
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().update("frmKanban:kanban:kanbanTareas");
+            PrimeFaces.current().ajax().update("frmKanban:kanban:kanbanTareas");
         }
         generarMensajes();
     }

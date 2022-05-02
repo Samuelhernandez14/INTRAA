@@ -13,6 +13,7 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.recobrostutela.RecobroTutela;
 import com.saviasaludeps.intrasavia.web.recobrostutela.servicio.RecobrosTutelaServicioIface;
 import com.saviasaludeps.intrasavia.web.recobrostutela.servicio.RecobrosTutelaServicioImpl;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.ConfigGetIdPerfil;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.HashMap;
@@ -20,8 +21,9 @@ import java.util.List;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import org.primefaces.context.RequestContext;
 import java.util.Map;
+import org.primefaces.PrimeFaces;
+import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 
@@ -97,12 +99,12 @@ public class RecobrosTutelaBean extends Url {
                 private List<RecobroTutela> lista;
                 @Override
                 
-                public List<RecobroTutela> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<RecobroTutela> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     lista = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
@@ -557,16 +559,16 @@ public class RecobrosTutelaBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getRecobrosTutelaServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVer:panelVer");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        PrimeFaces.current().ajax().update("frmVer:panelVer");
+        PrimeFaces.current().executeScript("PF('dialogoVer').show()");
         procesoFinal();
     }
 
     public void crear() {
         super.setAccion(ACCION_CREAR);
         getRecobrosTutelaServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
+        PrimeFaces.current().ajax().update("frmCrear:panelCrear");
+        PrimeFaces.current().executeScript("PF('dialogoCrear').show()");
         procesoFinal();
     }
 
@@ -575,7 +577,7 @@ public class RecobrosTutelaBean extends Url {
         this.getObjeto().setIdEstado(RecobroTutela.ESTADO_NO_EVALUADO);
         getRecobrosTutelaServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoCrear').hide();");
         }
         procesoFinal();
         refrescar();
@@ -586,8 +588,8 @@ public class RecobrosTutelaBean extends Url {
         super.setAccion(ACCION_EDITAR);
         getRecobrosTutelaServicio().Accion(this);
         habilitarCamposEdicionSegunPerfil();
-        RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
+        PrimeFaces.current().ajax().update("frmEditar:panelEditar");
+        PrimeFaces.current().executeScript("PF('dialogoEditar').show()");
         procesoFinal();
     }
 
@@ -595,7 +597,7 @@ public class RecobrosTutelaBean extends Url {
         super.setAccion(ACCION_MODIFICAR);
         getRecobrosTutelaServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoEditar').hide();");
         }
         procesoFinal();
     }
@@ -619,7 +621,7 @@ public class RecobrosTutelaBean extends Url {
                 case Url.ACCION_GUARDAR:
                 case Url.ACCION_MODIFICAR:
                 case Url.ACCION_BORRAR:
-                    RequestContext.getCurrentInstance().update("frmRecobrosTutela");
+                    PrimeFaces.current().ajax().update("frmRecobrosTutela");
                     break;
                 case Url.ACCION_LISTAR:
                     break;

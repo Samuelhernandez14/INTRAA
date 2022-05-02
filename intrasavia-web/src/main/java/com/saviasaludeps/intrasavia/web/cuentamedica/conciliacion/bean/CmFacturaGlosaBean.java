@@ -14,6 +14,7 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmGlosaRes
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteRespuestaGlosa;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmFacturaGlosaServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -43,9 +44,10 @@ import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellStyle;
 import org.apache.poi.ss.usermodel.IndexedColors;
 import org.apache.poi.ss.usermodel.Row;
-import org.primefaces.context.RequestContext;
+import org.primefaces.PrimeFaces;
 import org.primefaces.event.RowEditEvent;
 import org.primefaces.model.DefaultStreamedContent;
+import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import org.primefaces.model.StreamedContent;
@@ -123,12 +125,12 @@ public final class CmFacturaGlosaBean extends Url {
             lazyRegistro = new LazyDataModel<CmFactura>() {
                 private List<CmFactura> lista;
                 @Override
-                public List<CmFactura> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<CmFactura> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     lista = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
@@ -455,8 +457,8 @@ public final class CmFacturaGlosaBean extends Url {
         getCmFacturaGlosaServicio().Accion(this);
         inicializarTableDetalles( );
         inicializarTablaGlosaRespuesta( );
-        RequestContext.getCurrentInstance().update("frmVer");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        PrimeFaces.current().ajax().update("frmVer");
+        PrimeFaces.current().executeScript("PF('dialogoVer').show()");
         procesoFinal();
     }
     
@@ -481,11 +483,11 @@ public final class CmFacturaGlosaBean extends Url {
         }
        
         if (!this.isError()) {
-            RequestContext.getCurrentInstance().update("frmGestionarGlosas");
-            RequestContext.getCurrentInstance().execute("PF('dialogoGestionarGlosas').show()");
+            PrimeFaces.current().ajax().update("frmGestionarGlosas");
+            PrimeFaces.current().executeScript("PF('dialogoGestionarGlosas').show()");
             procesoFinal();
         } else {
-           RequestContext.getCurrentInstance().update("frmGestionarGlosas");
+           PrimeFaces.current().ajax().update("frmGestionarGlosas");
            procesoFinal();
         }
     }
@@ -496,18 +498,16 @@ public final class CmFacturaGlosaBean extends Url {
         super.setDoAccion(ACCION_VER_RESPUESTA_GLOSA);
         getCmFacturaGlosaServicio().Accion(this);
         inicializarTablaGlosaRespuestaDetalles( _idGlosaRespuesta );
-        RequestContext.getCurrentInstance().reset("frmVerGlosaRespuesas");
-        RequestContext.getCurrentInstance().update("frmVerGlosaRespuesas");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVerGlosaRespuestaDetalles').show()");
+        PrimeFaces.current().ajax().update("frmVerGlosaRespuesas");
+        PrimeFaces.current().executeScript("PF('dialogoVerGlosaRespuestaDetalles').show()");
         procesoFinal();
     }
      
     public void verReponderGlosa( ) {
         this.getObjeto().getCmGlosaRespuestaDetalle().setTipoEstadoRespuesta(0);
         this.getObjeto().getCmGlosaRespuestaDetalle().setObservacion("");
-        RequestContext.getCurrentInstance().reset("frmReponderGlosa");
-        RequestContext.getCurrentInstance().update("frmReponderGlosa");
-        RequestContext.getCurrentInstance().execute("PF('dialogoRegistrarGlosa').show()");
+        PrimeFaces.current().ajax().update("frmReponderGlosa");
+        PrimeFaces.current().executeScript("PF('dialogoRegistrarGlosa').show()");
     }
     
     private void actualizaBloqueoFactura( boolean bloquear) {
@@ -608,13 +608,11 @@ public final class CmFacturaGlosaBean extends Url {
          }
 
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoRegistrarGlosa').hide();");
-            RequestContext.getCurrentInstance().execute("PF('dialogoGestionarGlosas').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoRegistrarGlosa').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoGestionarGlosas').hide();");
         } else {
-            RequestContext.getCurrentInstance().reset("frmGestionarGlosas");
-            RequestContext.getCurrentInstance().update("frmGestionarGlosas");
-            RequestContext.getCurrentInstance().reset("frmReponderGlosa");
-            RequestContext.getCurrentInstance().update("frmReponderGlosa");
+            PrimeFaces.current().ajax().update("frmGestionarGlosas");
+            PrimeFaces.current().ajax().update("frmReponderGlosa");
             procesoFinal();
         }
 
@@ -632,14 +630,12 @@ public final class CmFacturaGlosaBean extends Url {
     
     public void refrescarLimpiarFormulario(){
         limpiarFormularioResponderGlosa();
-        RequestContext.getCurrentInstance().reset("frmRespuestaGlosas");
-        RequestContext.getCurrentInstance().update("frmRespuestaGlosas");
+        PrimeFaces.current().ajax().update("frmRespuestaGlosas");
     }
     
     public void refrescarLimpiarFormularioCalculoMasivo(){
         limpiarFormularioResponderGlosa();
-        RequestContext.getCurrentInstance().reset("frmGestionarGlosas:panelFormularioCalculoRespuestas");
-        RequestContext.getCurrentInstance().update("frmGestionarGlosas:panelFormularioCalculoRespuestas");
+        PrimeFaces.current().ajax().update("frmGestionarGlosas:panelFormularioCalculoRespuestas");
     }
     
     public void conversionPorcentaje(int tipoCampo ){
@@ -732,7 +728,7 @@ public final class CmFacturaGlosaBean extends Url {
                 case Url.ACCION_MODIFICAR:
                 case Url.ACCION_BORRAR:
                     crearLog(descLog);
-                    RequestContext.getCurrentInstance().update("frmGlosas");
+                    PrimeFaces.current().ajax().update("frmGlosas");
                     break;
                 case Url.ACCION_LISTAR:
                     crearLog(getObjeto().toString());
@@ -744,13 +740,13 @@ public final class CmFacturaGlosaBean extends Url {
                             break;
                         case Url.ACCION_GUARDAR:
                             crearLog("Guardar Respuesta Glosa", descLog);
-                             RequestContext.getCurrentInstance().update("frmGlosas");
+                             PrimeFaces.current().ajax().update("frmGlosas");
                             break;
                     }
                     break;
                  case Url.ACCION_ADICIONAL_2:
                       crearLog("Bloqueo-Desbloqueo Factura",descLog);
-                      RequestContext.getCurrentInstance().update("frmGlosas");
+                      PrimeFaces.current().ajax().update("frmGlosas");
                     break;
             }
         }
@@ -767,12 +763,12 @@ public final class CmFacturaGlosaBean extends Url {
          lazyDetalles = new LazyDataModel<CmDetalle>() {
                 private List<CmDetalle> lista;
                 @Override
-                public List<CmDetalle> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<CmDetalle> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsultaServicios().setPrimerRegistro(primerRegistro);
                     getParamConsultaServicios().setRegistrosPagina(registrosPagina);
                     getParamConsultaServicios().setOrden(orden);
                     getParamConsultaServicios().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsultaServicios().setFiltros(filtros);
+                    getParamConsultaServicios().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                    
                     refrescarDetalles(); 
                     lista = getRegistrosDetalles();
@@ -806,12 +802,12 @@ public final class CmFacturaGlosaBean extends Url {
              private List<CmGlosaRespuesta> lista;
 
              @Override
-             public List<CmGlosaRespuesta> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+             public List<CmGlosaRespuesta> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                  getParamConsultaRespuestaGlosa().setPrimerRegistro(primerRegistro);
                  getParamConsultaRespuestaGlosa().setRegistrosPagina(registrosPagina);
                  getParamConsultaRespuestaGlosa().setOrden(orden);
                  getParamConsultaRespuestaGlosa().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                 getParamConsultaRespuestaGlosa().setFiltros(filtros);
+                 getParamConsultaRespuestaGlosa().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                  refrescarGlosaRespuesta();
                  lista = getRegistrosGlosaRespuesta();
                  setRowCount(getParamConsultaRespuestaGlosa().getCantidadRegistros());
@@ -843,12 +839,12 @@ public final class CmFacturaGlosaBean extends Url {
          lazyGlosaRespuestaDetalle = new LazyDataModel<CmGlosaRespuestaDetalle>() {
                 private List<CmGlosaRespuestaDetalle> lista;
                 @Override
-                public List<CmGlosaRespuestaDetalle> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<CmGlosaRespuestaDetalle> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsultaDestallesGlosa().setPrimerRegistro(primerRegistro);
                     getParamConsultaDestallesGlosa().setRegistrosPagina(registrosPagina);
                     getParamConsultaDestallesGlosa().setOrden(orden);
                     getParamConsultaDestallesGlosa().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsultaDestallesGlosa().setFiltros(filtros);
+                    getParamConsultaDestallesGlosa().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescarGlosaRespuestaDetalle();
                     lista = getRegistrosGlosaRespuestaDetalle();
                     setRowCount(getParamConsultaDestallesGlosa().getCantidadRegistros());
@@ -874,25 +870,23 @@ public final class CmFacturaGlosaBean extends Url {
     }
     
     public void habilitarBusquedaUsuarioMultiple(){
-        RequestContext.getCurrentInstance().reset("frmGlosas");
-        RequestContext.getCurrentInstance().update("frmGlosas"); 
+        PrimeFaces.current().ajax().update("frmGlosas"); 
     }
       
     public void mostrarMensaje(String mensaje) {
         setMensaje(mensaje);
-        RequestContext.getCurrentInstance().reset("frmObservacion");
-        RequestContext.getCurrentInstance().update("frmObservacion");
-        RequestContext.getCurrentInstance().execute("PF('dlgMsg').show();");
+        PrimeFaces.current().ajax().update("frmObservacion");
+        PrimeFaces.current().executeScript("PF('dlgMsg').show();");
     }
     
     public void actualizarPanelMostrarMensaje( ) {
-        RequestContext.getCurrentInstance().update("frmObservacion");
+        PrimeFaces.current().ajax().update("frmObservacion");
     }
     
     public void mostrarFaceMensajeGeneral(){   
        if( getMensajeFaceGeneral() != null &&  ! getMensajeFaceGeneral().isEmpty()){
             this.addMensaje(getMensajeFaceGeneral());
-            RequestContext.getCurrentInstance().update("frmGestionarGlosas");
+            PrimeFaces.current().ajax().update("frmGestionarGlosas");
             generarMensajes();
             setMensajeFaceGeneral("");
        }
@@ -902,8 +896,7 @@ public final class CmFacturaGlosaBean extends Url {
         getRegistrosDetalles().clear();
         getRegistrosDetallesFiltrados().clear();
         actualizaBloqueoFactura( false );
-        RequestContext.getCurrentInstance().reset("frmGestionarGlosas:tablaDetalles");
-        RequestContext.getCurrentInstance().update("frmGestionarGlosas:tablaDetalles");
+        PrimeFaces.current().ajax().update("frmGestionarGlosas:tablaDetalles");
         if (super.getMensajes() != null && (super.getMensajes().size() > 0 || super.isError())) {
               super.setDoAccion(ACCION_GUARDAR);
               procesoFinal();
@@ -958,7 +951,7 @@ public final class CmFacturaGlosaBean extends Url {
          } 
         
         if ( super.isError() ) {
-               RequestContext.getCurrentInstance().update("frmGestionarGlosas");
+               PrimeFaces.current().ajax().update("frmGestionarGlosas");
         }
         
        actualizarSumatoriaValores();
@@ -1084,12 +1077,10 @@ public final class CmFacturaGlosaBean extends Url {
                 );
 
             }
-
-            RequestContext.getCurrentInstance().reset("frmGestionarGlosas:pDetallesSumatoria");
-            RequestContext.getCurrentInstance().update("frmGestionarGlosas:pDetallesSumatoria");
+            PrimeFaces.current().ajax().update("frmGestionarGlosas:pDetallesSumatoria");
         } else {
             generarMensajes();
-            RequestContext.getCurrentInstance().update("frmGestionarGlosas");
+            PrimeFaces.current().ajax().update("frmGestionarGlosas");
         }  
     }
     
@@ -1145,13 +1136,13 @@ public final class CmFacturaGlosaBean extends Url {
             }
             actualizarSumatoriaValores();
             limpiarFormularioResponderGlosa();
-            RequestContext.getCurrentInstance().update("frmGestionarGlosas:tablaDetalles");
-            RequestContext.getCurrentInstance().execute("PF('tablaWidgetDetalles').filter();");
-            RequestContext.getCurrentInstance().update("frmGestionarGlosas:pDetallesSumatoria");
+            PrimeFaces.current().ajax().update("frmGestionarGlosas:tablaDetalles");
+            PrimeFaces.current().executeScript("PF('tablaWidgetDetalles').filter();");
+            PrimeFaces.current().ajax().update("frmGestionarGlosas:pDetallesSumatoria");
             
         }else{
              generarMensajes();
-             RequestContext.getCurrentInstance().update("frmGestionarGlosas");
+             PrimeFaces.current().ajax().update("frmGestionarGlosas");
         }
     }
     
@@ -1205,7 +1196,7 @@ public final class CmFacturaGlosaBean extends Url {
             );
         }
         refrescarLimpiarFormularioCalculoMasivo();
-        RequestContext.getCurrentInstance().update("frmGestionarGlosas:panelFormularioCalculoRespuestas");         
+        PrimeFaces.current().ajax().update("frmGestionarGlosas:panelFormularioCalculoRespuestas");         
  
    }
     
@@ -1378,14 +1369,13 @@ public final class CmFacturaGlosaBean extends Url {
     }
     
     public void actualizarPanelObservacion(){
-      RequestContext.getCurrentInstance().update("frmObservacionDetalle");
+      PrimeFaces.current().ajax().update("frmObservacionDetalle");
     }
     
     public void registrarObservacion(){ 
        setDetalleEditadoActual(new CmDetalle());
-       RequestContext.getCurrentInstance().reset("frmObservacionDetalle");
-       RequestContext.getCurrentInstance().update("frmObservacionDetalle");
-       RequestContext.getCurrentInstance().execute("PF('dlgObservacionDetalle').hide()");
+       PrimeFaces.current().ajax().update("frmObservacionDetalle");
+       PrimeFaces.current().executeScript("PF('dlgObservacionDetalle').hide()");
     }
     
     public void guardarValoresAuditoria(){

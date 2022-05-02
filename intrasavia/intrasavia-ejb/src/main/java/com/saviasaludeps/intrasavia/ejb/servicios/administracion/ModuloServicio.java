@@ -378,7 +378,7 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto {
         obj.setActivo(per.getActivo());
         obj.setPrivilegios(per.getPrivilegios());
         obj.setOrden(per.getOrden());
-        obj.setUrl(per.getUrl());
+        obj.setUrl("/intrasavia"+per.getUrl());
         obj.setIcono(per.getIcono());
         obj.setVersion(per.getVersion());
         obj.setFechaVersion(per.getFechaVersion());

@@ -10,6 +10,7 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsAfiliado;
 import com.saviasaludeps.intrasavia.dominio.solicitud.GsSolicitud;
 import com.saviasaludeps.intrasavia.web.externo.servicio.SolicitudConsultaServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.Date;
 import java.util.HashMap;
@@ -18,7 +19,8 @@ import java.util.Map;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import org.primefaces.context.RequestContext;
+import org.primefaces.PrimeFaces;
+import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 
@@ -64,12 +66,12 @@ public class SolicitudConsultaBean extends Url {
                 private List<GsSolicitud> vendedores;
 
                 @Override
-                public List<GsSolicitud> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<GsSolicitud> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     vendedores = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
@@ -95,7 +97,7 @@ public class SolicitudConsultaBean extends Url {
             
         
         if (super.isError()) {
-          RequestContext.getCurrentInstance().update("frmBusquedaSolicitud");
+            PrimeFaces.current().ajax().update("frmBusquedaSolicitud");
         }
         procesoFinal();
     }
@@ -191,10 +193,8 @@ public class SolicitudConsultaBean extends Url {
         if (!super.isError()) {
             switch (getAccion()) {
                 case ACCION_BUSCAR_SOLICITUDES_SERVICE:
-                    RequestContext.getCurrentInstance().update("frmBusquedaSolicitud");
-                    RequestContext.getCurrentInstance().reset("frmBusquedaSolicitud");
-                    RequestContext.getCurrentInstance().update("frmSolicitudConsultar");
-                    RequestContext.getCurrentInstance().reset("frmSolicitudConsultar");
+                    PrimeFaces.current().ajax().update("frmBusquedaSolicitud");
+                    PrimeFaces.current().ajax().update("frmSolicitudConsultar");
                     break;
                 case Url.ACCION_LISTAR:
                     break;
@@ -213,8 +213,7 @@ public class SolicitudConsultaBean extends Url {
               this.setMostrarTablaSolicitudes(true);
         }
         
-        RequestContext.getCurrentInstance().update("frmSolicitudConsultar");
-        RequestContext.getCurrentInstance().reset("frmSolicitudConsultar");
+        PrimeFaces.current().ajax().update("frmSolicitudConsultar");
         procesoFinal();
     }
     
@@ -233,10 +232,8 @@ public class SolicitudConsultaBean extends Url {
         this.getObjeto().getGsAfiliado().setFechaNacimiento(null);
         this.setHabilitarSeccionResultados(false);
         this.setMostrarTablaSolicitudes(false);
-        RequestContext.getCurrentInstance().update("frmBusquedaSolicitud");
-        RequestContext.getCurrentInstance().reset("frmBusquedaSolicitud");
-        RequestContext.getCurrentInstance().update("frmSolicitudConsultar");
-        RequestContext.getCurrentInstance().reset("frmSolicitudConsultar");
+        PrimeFaces.current().ajax().update("frmBusquedaSolicitud");
+        PrimeFaces.current().ajax().update("frmSolicitudConsultar");
     }
 
     public HashMap<Integer, Ubicacion> getUbicacionesRecursiva() {

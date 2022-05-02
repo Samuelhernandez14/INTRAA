@@ -24,9 +24,9 @@ import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import org.apache.commons.io.FilenameUtils;
-import org.primefaces.context.RequestContext;
+import org.primefaces.PrimeFaces;
 import org.primefaces.event.FileUploadEvent;
-import org.primefaces.model.UploadedFile;
+import org.primefaces.model.file.UploadedFile;
 
 /**
  *
@@ -91,8 +91,8 @@ public class SolicitudAutorizacionBean extends Url {
     public void postConstruct() {
         getSolicitudAutorizacionServicio().cargaInicial(this);
         if (super.isError()) {
-            RequestContext.getCurrentInstance().update("frmSolicitudAutorizacion");
-            RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
+            PrimeFaces.current().ajax().update("frmSolicitudAutorizacion");
+            PrimeFaces.current().ajax().update("frmBusquedaAfiliado");
         }
         mostrarBorrarDocumento = false;
         mostrarBorrarFormula = false;
@@ -286,8 +286,6 @@ public class SolicitudAutorizacionBean extends Url {
         super.setAccion(ACCION_BUSCAR_AFILLIADO_SERVICE);
         getSolicitudAutorizacionServicio().Accion(this);
         limpiarFormularioDatosInsertar();
-//        RequestContext.getCurrentInstance().update("frmSolicitudAutorizacion");
-//        RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
         procesoFinal();
     }
 
@@ -311,7 +309,7 @@ public class SolicitudAutorizacionBean extends Url {
         if (!super.isError()) {
             mensajeRadicado = "La solicitud se radicó exitosamente con el número: " + this.getMensajes().get(0).substring(this.getMensajes().get(0).indexOf(":") + 1, this.getMensajes().get(0).length());
         } else {
-            RequestContext.getCurrentInstance().execute("cerrarMensaje('mensajeRadi');");
+            PrimeFaces.current().executeScript("cerrarMensaje('mensajeRadi');");
         }
         limpiarFormulario();
         procesoFinal();
@@ -321,8 +319,8 @@ public class SolicitudAutorizacionBean extends Url {
         if (!super.isError()) {
             switch (getAccion()) {
                 case ACCION_BUSCAR_AFILLIADO_SERVICE:
-                    RequestContext.getCurrentInstance().update("frmSolicitudAutorizacion");
-                    RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
+                    PrimeFaces.current().ajax().update("frmSolicitudAutorizacion");
+                    PrimeFaces.current().ajax().update("frmBusquedaAfiliado");
                     break;
                 case Url.ACCION_LISTAR:
                     break;
@@ -334,8 +332,8 @@ public class SolicitudAutorizacionBean extends Url {
                     mostrarBorrarDocumento = false;
                     mostrarBorrarFormula = false;
                     mostrarBorrarHistoriaClini = false;
-                    RequestContext.getCurrentInstance().execute("abrirMensaje('mensajeRadi');");
-                    RequestContext.getCurrentInstance().update("frmSolicitudAutorizacion:txtMensaje");
+                    PrimeFaces.current().executeScript("abrirMensaje('mensajeRadi');");
+                    PrimeFaces.current().ajax().update("frmSolicitudAutorizacion:txtMensaje");
                     break;
             }
         }
@@ -355,10 +353,8 @@ public class SolicitudAutorizacionBean extends Url {
         this.getObjeto().getGsAfiliado().setDocumentoTipo("");
         this.getObjeto().getGsAfiliado().setFechaNacimiento(null);
         this.setHabilitarSeccionResultados(false);
-        RequestContext.getCurrentInstance().update("frmSolicitudAutorizacion");
-        RequestContext.getCurrentInstance().reset("frmSolicitudAutorizacion");
-        RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
-        RequestContext.getCurrentInstance().reset("frmBusquedaAfiliado");
+        PrimeFaces.current().ajax().update("frmSolicitudAutorizacion");
+        PrimeFaces.current().ajax().update("frmBusquedaAfiliado");
     }
 
     public void limpiarFormulario() {
@@ -368,10 +364,8 @@ public class SolicitudAutorizacionBean extends Url {
         limpiarDatosEncontrados();
         limpiarFormularioDatosInsertar();
         this.setHabilitarSeccionResultados(false);
-        RequestContext.getCurrentInstance().update("frmSolicitudAutorizacion");
-        RequestContext.getCurrentInstance().reset("frmSolicitudAutorizacion");
-        RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
-        RequestContext.getCurrentInstance().reset("frmBusquedaAfiliado");
+        PrimeFaces.current().ajax().update("frmSolicitudAutorizacion");
+        PrimeFaces.current().ajax().update("frmBusquedaAfiliado");
     }
 
     public void limpiarDatosEncontrados() {
@@ -512,7 +506,7 @@ public class SolicitudAutorizacionBean extends Url {
         archivoDocumento = event.getFile();
         try {
             GsAdjunto adjuntoDocumento = new GsAdjunto();
-            adjuntoDocumento.setAdjuntoStream(archivoDocumento.getInputstream());
+            adjuntoDocumento.setAdjuntoStream(event.getFile().getInputStream());
             String nombreAdjunto = FilenameUtils.getName(event.getFile().getFileName());
             nombreDocumento = "Adjunto: ".concat(nombreAdjunto);
             adjuntoDocumento.setNombre(nombreAdjunto);
@@ -532,7 +526,7 @@ public class SolicitudAutorizacionBean extends Url {
         archivoHistoriaClini = event.getFile();
         try {
             GsAdjunto adjuntoHistClin = new GsAdjunto();
-            adjuntoHistClin.setAdjuntoStream(archivoHistoriaClini.getInputstream());
+            adjuntoHistClin.setAdjuntoStream(event.getFile().getInputStream());
             String nombreAdjunto = FilenameUtils.getName(event.getFile().getFileName());
             nombreHistoriaClini = "Adjunto: ".concat(nombreAdjunto);
             adjuntoHistClin.setNombre(nombreAdjunto);
@@ -551,7 +545,7 @@ public class SolicitudAutorizacionBean extends Url {
         archivoFormula = event.getFile();
         try {
             GsAdjunto adjuntoFormula = new GsAdjunto();
-            adjuntoFormula.setAdjuntoStream(archivoFormula.getInputstream());
+            adjuntoFormula.setAdjuntoStream(event.getFile().getInputStream());
             String nombreAdjunto = FilenameUtils.getName(event.getFile().getFileName());
             nombreFormula = "Adjunto: ".concat(nombreAdjunto);
             adjuntoFormula.setNombre(nombreAdjunto);

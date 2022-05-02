@@ -13,10 +13,12 @@ import java.util.List;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import org.primefaces.context.RequestContext;
 import com.saviasaludeps.intrasavia.web.administracion.servicio.LogServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import java.util.Calendar;
 import java.util.Map;
+import org.primefaces.PrimeFaces;
+import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 
@@ -47,12 +49,12 @@ public class LogBean extends Url{
 
                 private List<Log> logs;
                 @Override
-                public List<Log> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<Log> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     logs = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
@@ -129,8 +131,8 @@ public class LogBean extends Url{
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getLogServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVer:panelVer");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        PrimeFaces.current().ajax().update("frmVer:panelVer");
+        PrimeFaces.current().executeScript("PF('dialogoVer').show()");
         procesoFinal();
     }
     
@@ -144,10 +146,9 @@ public class LogBean extends Url{
                 case Url.ACCION_LISTAR:
                     break;
             }
-
         }
         generarMensajes();
-        RequestContext.getCurrentInstance().update("frmLogs");
+        PrimeFaces.current().ajax().update("frmLogs");
     }
     
 }

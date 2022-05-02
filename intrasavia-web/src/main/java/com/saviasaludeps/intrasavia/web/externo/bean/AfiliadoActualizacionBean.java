@@ -19,7 +19,7 @@ import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import javax.faces.context.FacesContext;
 import javax.servlet.http.HttpServletRequest;
-import org.primefaces.context.RequestContext;
+import org.primefaces.PrimeFaces;
 
 /**
  *
@@ -67,8 +67,8 @@ public class AfiliadoActualizacionBean extends Url {
     public void postConstruct() {
         getAfiliadoActualizacionServicio().cargaInicial(this);
         if (super.isError()) {
-          RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion");
-          RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
+            PrimeFaces.current().ajax().update("frmAfiliadoActualizacion");
+            PrimeFaces.current().ajax().update("frmBusquedaAfiliado");
         }
         procesoFinal();
     }
@@ -154,8 +154,8 @@ public class AfiliadoActualizacionBean extends Url {
         if (!super.isError()) {
             switch (getAccion()) {
                 case ACCION_BUSCAR_AFILLIADO_SERVICE:
-                    RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion");
-                    RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
+                    PrimeFaces.current().ajax().update("frmAfiliadoActualizacion");
+                    PrimeFaces.current().ajax().update("frmBusquedaAfiliado");
                     break;
                 case Url.ACCION_LISTAR:
                     break;
@@ -168,8 +168,8 @@ public class AfiliadoActualizacionBean extends Url {
         super.setAccion(ACCION_BUSCAR_AFILLIADO_SERVICE);
         getAfiliadoActualizacionServicio().Accion(this);
         limpiarFormularioDatosInsertar();
-        RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion");
-        RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
+        PrimeFaces.current().ajax().update("frmAfiliadoActualizacion");
+        PrimeFaces.current().ajax().update("frmBusquedaAfiliado");
         procesoFinal();
     }
     
@@ -220,10 +220,8 @@ public class AfiliadoActualizacionBean extends Url {
         this.getObjeto().setTipoDocumento("");
         this.getObjeto().setFechaNacimiento(null);
         this.setHabilitarSeccionResultados(false);
-        RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion");
-        RequestContext.getCurrentInstance().reset("frmAfiliadoActualizacion");
-        RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
-        RequestContext.getCurrentInstance().reset("frmBusquedaAfiliado");
+        PrimeFaces.current().ajax().update("frmAfiliadoActualizacion");
+        PrimeFaces.current().ajax().update("frmBusquedaAfiliado");
     }
 
     public void limpiarFormulario() {
@@ -233,10 +231,8 @@ public class AfiliadoActualizacionBean extends Url {
         limpiarDatosEncontrados();
         limpiarFormularioDatosInsertar();
         this.setHabilitarSeccionResultados(false);
-        RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion");
-        RequestContext.getCurrentInstance().reset("frmAfiliadoActualizacion");
-        RequestContext.getCurrentInstance().update("frmBusquedaAfiliado");
-        RequestContext.getCurrentInstance().reset("frmBusquedaAfiliado");
+        PrimeFaces.current().ajax().update("frmAfiliadoActualizacion");
+        PrimeFaces.current().ajax().update("frmBusquedaAfiliado");
     }
     
     public void limpiarDatosEncontrados(){
@@ -329,8 +325,7 @@ public class AfiliadoActualizacionBean extends Url {
         } else {
             cambiarEstadoCamposSinDireccion(false);
         }
-        RequestContext.getCurrentInstance().update("frmAfiliadoActualizacion:contentPanelDireccion");
-        RequestContext.getCurrentInstance().reset("frmAfiliadoActualizacion:contentPanelDireccion");
+        PrimeFaces.current().ajax().update("frmAfiliadoActualizacion:contentPanelDireccion");
     }
     
     private void cambiarEstadoCamposSinDireccion(boolean tipoHabilitacion){

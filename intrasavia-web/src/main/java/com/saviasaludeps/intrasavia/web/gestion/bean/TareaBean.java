@@ -9,6 +9,7 @@ import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.web.gestion.servicio.TareaServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.io.File;
@@ -26,13 +27,14 @@ import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import javax.faces.context.ExternalContext;
 import javax.faces.context.FacesContext;
-import org.primefaces.context.RequestContext;
 import org.primefaces.event.FileUploadEvent;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
-import org.primefaces.model.UploadedFile;
 import java.util.Calendar;
+import org.primefaces.PrimeFaces;
 import org.primefaces.event.UnselectEvent;
+import org.primefaces.model.FilterMeta;
+import org.primefaces.model.file.UploadedFile;
 
 /**
  *
@@ -89,12 +91,12 @@ public class TareaBean extends Url {
                 private List<Tarea> tareas;
 
                 @Override
-                public List<Tarea> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<Tarea> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     tareas = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
@@ -154,8 +156,8 @@ public class TareaBean extends Url {
         if (getObjeto().getPersona() != null) {
             getObjeto().setPersona(getObjeto().getPersona());
         }
-        RequestContext.getCurrentInstance().update("frmVer");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        PrimeFaces.current().ajax().update("frmVer");
+        PrimeFaces.current().executeScript("PF('dialogoVer').show()");
         procesoFinal();
     }
 
@@ -165,9 +167,8 @@ public class TareaBean extends Url {
         getTareaServicio().Accion(this);
         this.setTareaSwitch(true);
         getObjeto().setRecurrencia(Tarea.RECURRENCIA_NO_RECURRENTE);
-        RequestContext.getCurrentInstance().reset("frmCrear");
-        RequestContext.getCurrentInstance().update("frmCrear");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
+        PrimeFaces.current().ajax().update("frmCrear");
+        PrimeFaces.current().executeScript("PF('dialogoCrear').show()");
         procesoFinal();
     }
 
@@ -175,7 +176,7 @@ public class TareaBean extends Url {
         super.setAccion(ACCION_GUARDAR);
         getTareaServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoCrear').hide();");
         }
         procesoFinal();
     }
@@ -188,9 +189,8 @@ public class TareaBean extends Url {
             getObjeto().setProyecto(getHashProyectos().get(getObjeto().getProyecto().getId()));
         }
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().reset("frmEditar");
-            RequestContext.getCurrentInstance().update("frmEditar");
-            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
+            PrimeFaces.current().ajax().update("frmEditar");
+            PrimeFaces.current().executeScript("PF('dialogoEditar').show()");
         }
         procesoFinal();
     }
@@ -205,9 +205,8 @@ public class TareaBean extends Url {
         if (getObjeto().getPersona() != null) {
             getObjeto().setPersona(getObjeto().getPersona());
         }
-        RequestContext.getCurrentInstance().reset("frmEditarPlantilla");
-        RequestContext.getCurrentInstance().update("frmEditarPlantilla");
-        RequestContext.getCurrentInstance().execute("PF('dialogoEditarPlantilla').show()");
+        PrimeFaces.current().ajax().update("frmEditarPlantilla");
+        PrimeFaces.current().executeScript("PF('dialogoEditarPlantilla').show()");
         procesoFinal();
     }
 
@@ -215,7 +214,7 @@ public class TareaBean extends Url {
         super.setAccion(ACCION_MODIFICAR);
         getTareaServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoEditar').hide();");
         }
         procesoFinal();
     }
@@ -225,9 +224,8 @@ public class TareaBean extends Url {
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_EDITAR);
         getTareaServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmGestionar");
-        RequestContext.getCurrentInstance().update("frmGestionar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoGestionar').show()");
+        PrimeFaces.current().ajax().update("frmGestionar");
+        PrimeFaces.current().executeScript("PF('dialogoGestionar').show()");
         procesoFinal();
     }
 
@@ -236,7 +234,7 @@ public class TareaBean extends Url {
         super.setDoAccion(ACCION_MODIFICAR);
         getTareaServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoGestionar').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoGestionar').hide();");
         }
         procesoFinal();
     }
@@ -255,12 +253,12 @@ public class TareaBean extends Url {
                 case Url.ACCION_EDITAR:
                     break;
                 case Url.ACCION_GUARDAR:
-                    RequestContext.getCurrentInstance().update("frmTareas");
+                    PrimeFaces.current().ajax().update("frmTareas");
                 case Url.ACCION_MODIFICAR:
                 case Url.ACCION_BORRAR:
                 case Url.ACCION_LISTAR:
                     crearLog(getObjeto().toString());
-                    RequestContext.getCurrentInstance().update("frmTareas");
+                    PrimeFaces.current().ajax().update("frmTareas");
                     break;
                 case Url.ACCION_ADICIONAL_1:
                     break;
@@ -271,13 +269,13 @@ public class TareaBean extends Url {
                             break;
                         case Url.ACCION_MODIFICAR:
                             crearLog("Guardar Gestión", getObjeto().toString());
-                            RequestContext.getCurrentInstance().update("frmTareas");
+                            PrimeFaces.current().ajax().update("frmTareas");
                             break;
                     }
                     break;
                 case Url.ACCION_ADICIONAL_3:
                     crearLog("Reasignar Gestión", getObjeto().toString());
-                    RequestContext.getCurrentInstance().update("frmTareas");
+                    PrimeFaces.current().ajax().update("frmTareas");
                     break;
             }
         }
@@ -343,20 +341,17 @@ public class TareaBean extends Url {
     --------ASIGNACIONES---
     ------------------------*/
     public void editarAsignado() {
-        listaPersonas = new ArrayList<Persona>();
+        listaPersonas = new ArrayList<>();
         areasSeleccionadas = null;
         personasSeleccionadas = null;
-        RequestContext.getCurrentInstance().reset("frmAsignar");
-        RequestContext.getCurrentInstance().update("frmAsignar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoAsignar').show()");
+        PrimeFaces.current().ajax().update("frmAsignar");
+        PrimeFaces.current().executeScript("PF('dialogoAsignar').show()");
     }
 
     public void modificarAsignado() {
-        RequestContext.getCurrentInstance().reset("frmCrear:textoAsignado");
-        RequestContext.getCurrentInstance().update("frmCrear:textoAsignado");
-        RequestContext.getCurrentInstance().reset("frmCrear:confirmarAsignado");
-        RequestContext.getCurrentInstance().update("frmCrear:confirmarAsignado");
-        RequestContext.getCurrentInstance().execute("PF('dialogoAsignar').hide()");
+        PrimeFaces.current().ajax().update("frmCrear:textoAsignado");
+        PrimeFaces.current().ajax().update("frmCrear:confirmarAsignado");
+        PrimeFaces.current().executeScript("PF('dialogoAsignar').hide()");
     }
     
     public void editarAsignadoLista(int id) {
@@ -364,12 +359,11 @@ public class TareaBean extends Url {
         super.setAccion(ACCION_ADICIONAL_3);
         super.setDoAccion(ACCION_EDITAR);
         getTareaServicio().Accion(this);
-        listaPersonas = new ArrayList<Persona>();
+        listaPersonas = new ArrayList<>();
         areasSeleccionadas = null;
         personasSeleccionadas = null;
-        RequestContext.getCurrentInstance().reset("frmReasignar");
-        RequestContext.getCurrentInstance().update("frmReasignar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoReasignar').show()");
+        PrimeFaces.current().ajax().update("frmReasignar");
+        PrimeFaces.current().executeScript("PF('dialogoReasignar').show()");
     }
 
     public void modificarAsignadoLista() {
@@ -377,7 +371,7 @@ public class TareaBean extends Url {
         super.setDoAccion(ACCION_MODIFICAR);
         getTareaServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoReasignar').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoReasignar').hide();");
         }
         procesoFinal();
     }
@@ -389,7 +383,7 @@ public class TareaBean extends Url {
         String ruta = PropApl.getInstance().get(PropApl.RUTA_ADJUNTOS_GESTION);
         UploadedFile archivoCarga = event.getFile();
         String nombre = archivoCarga.getFileName();
-        InputStream inputStream = archivoCarga.getInputstream();
+        InputStream inputStream = archivoCarga.getInputStream();
         int idInsertar = 1;
         for (Adjunto adj : listaAdjuntos) {
             if (adj.getIdInsertar() != null && adj.getIdInsertar() >= idInsertar) {
@@ -412,8 +406,8 @@ public class TareaBean extends Url {
                 }
             }
         }
-        RequestContext.getCurrentInstance().update("frmCrear:tablaAdjuntos");
-        RequestContext.getCurrentInstance().update("frmEditar:tablaAdjuntos");
+        PrimeFaces.current().ajax().update("frmCrear:tablaAdjuntos");
+        PrimeFaces.current().ajax().update("frmEditar:tablaAdjuntos");
     }
 
     public void borrarAdjunto(int id) {
@@ -424,7 +418,7 @@ public class TareaBean extends Url {
                 break;
             }
         }
-        RequestContext.getCurrentInstance().update("frmEditar:tablaAdjuntos");
+        PrimeFaces.current().ajax().update("frmEditar:tablaAdjuntos");
     }
 
     public void descargarAdjunto(Adjunto adj) {
@@ -477,9 +471,8 @@ public class TareaBean extends Url {
     public void adicionarActividad(int tipo) {
         actividad = new Actividad();
         actividad.setTipo(tipo);
-        RequestContext.getCurrentInstance().reset("frmCrearActividad");
-        RequestContext.getCurrentInstance().update("frmCrearActividad");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrearActividad').show()");
+        PrimeFaces.current().ajax().update("frmCrearActividad");
+        PrimeFaces.current().executeScript("PF('dialogoCrearActividad').show()");
     }
 
     public void guardarActividad() {
@@ -496,9 +489,9 @@ public class TareaBean extends Url {
         actividad.setPersona(getConexion().getUsuario().getPersona());
         auditoriaGuardar(actividad);
         listaActividades.add(actividad);
-        RequestContext.getCurrentInstance().update("frmEditar:tablaActividades");
-        RequestContext.getCurrentInstance().update("frmGestionar:tablaActividades");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrearActividad').hide()");
+        PrimeFaces.current().ajax().update("frmEditar:tablaActividades");
+        PrimeFaces.current().ajax().update("frmGestionar:tablaActividades");
+        PrimeFaces.current().executeScript("PF('dialogoCrearActividad').hide()");
     }
 
     public void retirarActividad(int id) {
@@ -509,8 +502,8 @@ public class TareaBean extends Url {
                 break;
             }
         }
-        RequestContext.getCurrentInstance().update("frmCrear:tablaActividades");
-        RequestContext.getCurrentInstance().update("frmEditar:tablaActividades");
+        PrimeFaces.current().ajax().update("frmCrear:tablaActividades");
+        PrimeFaces.current().ajax().update("frmEditar:tablaActividades");
     }
 
     public void borrarActividad(int id) {
@@ -521,7 +514,7 @@ public class TareaBean extends Url {
                 break;
             }
         }
-        RequestContext.getCurrentInstance().update("frmEditar:tablaActividades");
+        PrimeFaces.current().ajax().update("frmEditar:tablaActividades");
     }
 
     public String crearEnlaces(String content) {
@@ -649,7 +642,7 @@ public class TareaBean extends Url {
         if (tareaSwitch) {
             getObjeto().setRecurrencia(0);
         }
-        RequestContext.getCurrentInstance().update("frmCrear:panelTarea");
+        PrimeFaces.current().ajax().update("frmCrear:panelTarea");
     }
 
     /*----------------------

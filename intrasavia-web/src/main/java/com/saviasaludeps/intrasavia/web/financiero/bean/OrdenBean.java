@@ -14,6 +14,7 @@ import com.saviasaludeps.intrasavia.dominio.registro.Area;
 //import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
 import com.saviasaludeps.intrasavia.web.financiero.servicio.OrdenServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
@@ -28,7 +29,6 @@ import java.util.Objects;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import org.primefaces.context.RequestContext;
 import org.primefaces.model.DefaultStreamedContent;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
@@ -39,6 +39,8 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JRParameter;
 import net.sf.jasperreports.engine.JasperRunManager;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.primefaces.PrimeFaces;
+import org.primefaces.model.FilterMeta;
 /**
  *
  * @author rpalacic (SystemTech Integral)
@@ -83,12 +85,12 @@ public class OrdenBean extends Url implements Serializable{
                 private List<Orden> vendedores;
 
                 @Override
-                public List<Orden> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<Orden> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     vendedores = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
@@ -337,9 +339,9 @@ public class OrdenBean extends Url implements Serializable{
         super.setAccion(ACCION_VER);
         getOrdenServicio().Accion(this);
         listaDetalles = objeto.getListaOrdenDetalles();
-        RequestContext.getCurrentInstance().update("frmVer");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
-//        RequestContext.getCurrentInstance().update("frmVer:detalles");
+        PrimeFaces.current().ajax().update("frmVer");
+        PrimeFaces.current().ajax().update("PF('dialogoVer').show()");
+//        PrimeFaces.current().ajax().update("frmVer:detalles");
         procesoFinal();
     }
     
@@ -385,9 +387,9 @@ public class OrdenBean extends Url implements Serializable{
         getOrdenServicio().Accion(this);
         getObjeto().setEstado(Orden.ESTADO_SOLICITADO);
         inicialEncabezadoCrear();
-        RequestContext.getCurrentInstance().update("frmCrear");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
-//        RequestContext.getCurrentInstance().update("frmCrear:detalles");
+        PrimeFaces.current().ajax().update("frmCrear");
+        PrimeFaces.current().ajax().update("PF('dialogoCrear').show()");
+//        PrimeFaces.current().ajax().update("frmCrear:detalles");
         procesoFinal();
     }
 
@@ -397,7 +399,7 @@ public class OrdenBean extends Url implements Serializable{
         super.setAccion(ACCION_GUARDAR);
         getOrdenServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
+            PrimeFaces.current().ajax().update("PF('dialogoCrear').hide();");
         }
         procesoFinal();
     }
@@ -416,13 +418,13 @@ public class OrdenBean extends Url implements Serializable{
                 getObjeto().setProveedor(getHashProveedores().get(getObjeto().getProveedor().getId()));
             }
             inicialEncabezadoEditar();
-            RequestContext.getCurrentInstance().update("frmEditar");
-            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
+            PrimeFaces.current().ajax().update("frmEditar");
+            PrimeFaces.current().ajax().update("PF('dialogoEditar').show()");
         } else {
             addError("Este registro no se puede editar");
         }
         procesoFinal();
-//        RequestContext.getCurrentInstance().update("frmEditar:detalles");
+//        PrimeFaces.current().ajax().update("frmEditar:detalles");
     }
 
     public void modificar() {
@@ -459,7 +461,7 @@ public class OrdenBean extends Url implements Serializable{
             addError("Este registro no se puede editar");
         }
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
+            PrimeFaces.current().ajax().update("PF('dialogoEditar').hide();");
         }
         procesoFinal();
     }
@@ -473,9 +475,8 @@ public class OrdenBean extends Url implements Serializable{
 
     public void crearDetalle() {
         detalle = new OrdenDetalle();
-        RequestContext.getCurrentInstance().reset("frmCrearDetalle:panelCrearDetalle");
-        RequestContext.getCurrentInstance().update("frmCrearDetalle:panelCrearDetalle");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrearDetalle').show()");
+        PrimeFaces.current().ajax().update("frmCrearDetalle:panelCrearDetalle");
+        PrimeFaces.current().ajax().update("PF('dialogoCrearDetalle').show()");
     }
 
     public void adicionarDetalle() {
@@ -490,9 +491,9 @@ public class OrdenBean extends Url implements Serializable{
             super.addError("No es posible adicionar detalle");
         }
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrearDetalle').hide();");
-            RequestContext.getCurrentInstance().update("frmCrear:detalles");
-            RequestContext.getCurrentInstance().update("frmEditar:detalles");
+            PrimeFaces.current().ajax().update("PF('dialogoCrearDetalle').hide();");
+            PrimeFaces.current().ajax().update("frmCrear:detalles");
+            PrimeFaces.current().ajax().update("frmEditar:detalles");
         }
     }
 
@@ -504,9 +505,9 @@ public class OrdenBean extends Url implements Serializable{
             super.addError("No es posible borrar detalle");
         }
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrearDetalle').hide();");
-            RequestContext.getCurrentInstance().update("frmCrear:detalles");
-            RequestContext.getCurrentInstance().update("frmEditar:detalles");
+            PrimeFaces.current().ajax().update("PF('dialogoCrearDetalle').hide();");
+            PrimeFaces.current().ajax().update("frmCrear:detalles");
+            PrimeFaces.current().ajax().update("frmEditar:detalles");
         }
     }
 
@@ -546,16 +547,16 @@ public class OrdenBean extends Url implements Serializable{
     }
 
     private void refrescarValores() {
-        RequestContext.getCurrentInstance().update("frmCrear:detalles");
-        RequestContext.getCurrentInstance().update("frmCrear:valorSinIva");
-        RequestContext.getCurrentInstance().update("frmCrear:valorSubtotalGeneral");
-        RequestContext.getCurrentInstance().update("frmCrear:valorIva");
-        RequestContext.getCurrentInstance().update("frmCrear:valorTotal");
-        RequestContext.getCurrentInstance().update("frmEditar:detalles");
-        RequestContext.getCurrentInstance().update("frmEditar:valorSinIva");
-        RequestContext.getCurrentInstance().update("frmEditar:valorSubtotalGeneral");
-        RequestContext.getCurrentInstance().update("frmEditar:valorIva");
-        RequestContext.getCurrentInstance().update("frmEditar:valorTotal");
+        PrimeFaces.current().ajax().update("frmCrear:detalles");
+        PrimeFaces.current().ajax().update("frmCrear:valorSinIva");
+        PrimeFaces.current().ajax().update("frmCrear:valorSubtotalGeneral");
+        PrimeFaces.current().ajax().update("frmCrear:valorIva");
+        PrimeFaces.current().ajax().update("frmCrear:valorTotal");
+        PrimeFaces.current().ajax().update("frmEditar:detalles");
+        PrimeFaces.current().ajax().update("frmEditar:valorSinIva");
+        PrimeFaces.current().ajax().update("frmEditar:valorSubtotalGeneral");
+        PrimeFaces.current().ajax().update("frmEditar:valorIva");
+        PrimeFaces.current().ajax().update("frmEditar:valorTotal");
     }
 
     public boolean isPermisoEditar(Orden ord) {
@@ -608,7 +609,7 @@ public class OrdenBean extends Url implements Serializable{
                 case Url.ACCION_GUARDAR:
                 case Url.ACCION_MODIFICAR:
                 case Url.ACCION_BORRAR:
-                    RequestContext.getCurrentInstance().update("frmOrdenes");
+                    PrimeFaces.current().ajax().update("frmOrdenes");
                     break;
                 case Url.ACCION_LISTAR:
                     break;

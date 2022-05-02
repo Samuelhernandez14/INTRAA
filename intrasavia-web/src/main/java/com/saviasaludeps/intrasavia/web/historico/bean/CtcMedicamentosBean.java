@@ -13,6 +13,7 @@ import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
 import com.saviasaludeps.intrasavia.web.historico.servicio.CtcMedicamentosServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.web.utilidades.Util;
 import java.util.HashMap;
@@ -21,9 +22,11 @@ import java.util.Map;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import org.primefaces.context.RequestContext;
+import org.primefaces.PrimeFaces;
+import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
+import org.springframework.web.servlet.support.RequestContext;
 
 /**
  *
@@ -64,12 +67,12 @@ public class CtcMedicamentosBean extends Url {
                 private List<CtCtcMedicamento> vendedores;
 
                 @Override
-                public List<CtCtcMedicamento> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<CtCtcMedicamento> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     vendedores = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
@@ -277,7 +280,7 @@ public class CtcMedicamentosBean extends Url {
                 case Url.ACCION_GUARDAR:
                 case Url.ACCION_MODIFICAR:
                 case Url.ACCION_BORRAR:
-                    RequestContext.getCurrentInstance().update("frmCtcs");
+                    PrimeFaces.current().ajax().update("frmCtcs");
                     break;
                 case Url.ACCION_LISTAR:
                     break;

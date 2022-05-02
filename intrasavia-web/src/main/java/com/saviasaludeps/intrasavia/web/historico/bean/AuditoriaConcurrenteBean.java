@@ -19,6 +19,7 @@ import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
 import com.saviasaludeps.intrasavia.web.historico.servicio.AuditoriaConcurrenteServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.HashMap;
 import java.util.List;
@@ -26,10 +27,12 @@ import java.util.Map;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import org.primefaces.context.RequestContext;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import com.saviasaludeps.intrasavia.web.utilidades.Util;
+import org.primefaces.PrimeFaces;
+import org.primefaces.model.FilterMeta;
+import org.springframework.web.servlet.support.RequestContext;
 
 /**
  *
@@ -76,12 +79,12 @@ public class AuditoriaConcurrenteBean extends Url {
                 private List<AcAuditoria> vendedores;
 
                 @Override
-                public List<AcAuditoria> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<AcAuditoria> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     vendedores = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
@@ -325,16 +328,16 @@ public class AuditoriaConcurrenteBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getAuditoriaConcurrenteServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVer");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        PrimeFaces.current().ajax().update("frmVer");
+        PrimeFaces.current().executeScript("PF('dialogoVer').show()");
         procesoFinal();
     }
     public void verPlan(int _id) {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getAuditoriaConcurrenteServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVerPlan");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVerPlan').show()");
+        PrimeFaces.current().ajax().update("frmVerPlan");
+        PrimeFaces.current().executeScript("PF('dialogoVerPlan').show()");
         procesoFinal();
     }
     
@@ -342,8 +345,8 @@ public class AuditoriaConcurrenteBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getAuditoriaConcurrenteServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVerPortabilidades");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVerPortabilidades').show()");
+        PrimeFaces.current().ajax().update("frmVerPortabilidades");
+        PrimeFaces.current().executeScript("PF('dialogoVerPortabilidades').show()");
         procesoFinal();
     }
     
@@ -351,9 +354,8 @@ public class AuditoriaConcurrenteBean extends Url {
     public void crear() {
         super.setAccion(ACCION_CREAR);
         getAuditoriaConcurrenteServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
-        RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
+        PrimeFaces.current().ajax().update("frmCrear:panelCrear");
+        PrimeFaces.current().executeScript("PF('dialogoCrear').show()");
         procesoFinal();
     }
 
@@ -361,7 +363,7 @@ public class AuditoriaConcurrenteBean extends Url {
         super.setAccion(ACCION_GUARDAR);
         getAuditoriaConcurrenteServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoCrear').hide();");
         }
         procesoFinal();
     }
@@ -370,9 +372,8 @@ public class AuditoriaConcurrenteBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_EDITAR);
         getAuditoriaConcurrenteServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
+        PrimeFaces.current().ajax().update("frmEditar:panelEditar");
+        PrimeFaces.current().executeScript("PF('dialogoEditar').show()");
         procesoFinal();
     }
 
@@ -380,7 +381,7 @@ public class AuditoriaConcurrenteBean extends Url {
         super.setAccion(ACCION_MODIFICAR);
         getAuditoriaConcurrenteServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoEditar').hide();");
         }
         procesoFinal();
     }
@@ -399,7 +400,7 @@ public class AuditoriaConcurrenteBean extends Url {
                 case Url.ACCION_GUARDAR:
                 case Url.ACCION_MODIFICAR:
                 case Url.ACCION_BORRAR:
-                    RequestContext.getCurrentInstance().update("frmAuditorias");
+                    PrimeFaces.current().ajax().update("frmAuditorias");
                     break;
                 case Url.ACCION_LISTAR:
                     break;

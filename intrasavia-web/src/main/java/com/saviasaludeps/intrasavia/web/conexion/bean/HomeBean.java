@@ -30,8 +30,6 @@ import java.io.FileInputStream;
 import java.io.InputStream;
 import java.util.Objects;
 import javax.annotation.PostConstruct;
-import javax.servlet.http.HttpServletRequest;
-import org.primefaces.context.RequestContext;
 import org.primefaces.model.DefaultStreamedContent;
 import org.primefaces.model.StreamedContent;
 

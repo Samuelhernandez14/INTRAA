@@ -22,26 +22,24 @@ import java.util.Map;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import org.primefaces.context.RequestContext;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import com.saviasaludeps.intrasavia.web.historico.servicio.ContratoIpsServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_ADICIONAL_1;
 import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_ADICIONAL_3;
 import com.saviasaludeps.intrasavia.web.utilidades.Util;
 import java.io.ByteArrayInputStream;
-import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import javax.faces.context.ExternalContext;
-import javax.faces.context.FacesContext;
+import org.primefaces.PrimeFaces;
 import org.primefaces.model.DefaultStreamedContent;
+import org.primefaces.model.FilterMeta;
 import org.primefaces.model.StreamedContent;
+import org.springframework.web.servlet.support.RequestContext;
 
 /**
  *
@@ -87,12 +85,12 @@ public class ContratoIpsBean extends Url {
                 private List<CoContratoIps> vendedores;
 
                 @Override
-                public List<CoContratoIps> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<CoContratoIps> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     vendedores = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
@@ -295,8 +293,8 @@ public class ContratoIpsBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getcontratoIpsServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVer");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        PrimeFaces.current().ajax().update("frmVer");
+        PrimeFaces.current().executeScript("PF('dialogoVer').show()");
         procesoFinal();
     }
 
@@ -306,8 +304,8 @@ public class ContratoIpsBean extends Url {
         super.setAccion(ACCION_ADICIONAL_1);
         getcontratoIpsServicio().Accion(this);
         if (this.objeto.getCoContratosIpsDetalleList() != null && this.objeto.getCoContratosIpsDetalleList().size() > 0) {
-            RequestContext.getCurrentInstance().update("frmVerServiciosDetalle");
-            RequestContext.getCurrentInstance().execute("PF('dialogoVerServiciosDetalle').show()");
+            PrimeFaces.current().ajax().update("frmVerServiciosDetalle");
+            PrimeFaces.current().executeScript("PF('dialogoVerServiciosDetalle').show()");
         } else {
             addMensaje("No hay información de los detalle servicios");
         }
@@ -320,8 +318,8 @@ public class ContratoIpsBean extends Url {
         super.setAccion(ACCION_ADICIONAL_2);
         getcontratoIpsServicio().Accion(this);
         if (this.objeto.getCoContratoIpsServicioHabilitadoList() != null && this.objeto.getCoContratoIpsServicioHabilitadoList().size() > 0) {
-            RequestContext.getCurrentInstance().update("frmVerServicios");
-            RequestContext.getCurrentInstance().execute("PF('dialogoVerServicios').show()");
+            PrimeFaces.current().ajax().update("frmVerServicios");
+            PrimeFaces.current().executeScript("PF('dialogoVerServicios').show()");
         } else {
             addMensaje("No hay información de los servicios");
         }
@@ -333,8 +331,8 @@ public class ContratoIpsBean extends Url {
         super.setAccion(ACCION_ADICIONAL_3);
         getcontratoIpsServicio().Accion(this);
         if (this.objeto.getCoContratoIpsCoberturaList() != null && this.objeto.getCoContratoIpsCoberturaList().size() > 0) {
-            RequestContext.getCurrentInstance().update("frmVerCobertura");
-            RequestContext.getCurrentInstance().execute("PF('dialogoVerCobertura').show()");
+            PrimeFaces.current().ajax().update("frmVerCobertura");
+            PrimeFaces.current().executeScript("PF('dialogoVerCobertura').show()");
         } else {
             addMensaje("No hay información de cobertura");
         }
@@ -346,8 +344,8 @@ public class ContratoIpsBean extends Url {
         super.setAccion(ACCION_ADICIONAL_4);
         getcontratoIpsServicio().Accion(this);
         if (this.objeto.getIpsSede() != null && this.objeto.getIpsSede().getIdIps() != null && this.objeto.getIpsSede().getIdIps().getNit() != null) {
-            RequestContext.getCurrentInstance().update("frmVerIPS");
-            RequestContext.getCurrentInstance().execute("PF('dialogoVerIPS').show()");
+            PrimeFaces.current().ajax().update("frmVerIPS");
+            PrimeFaces.current().executeScript("PF('dialogoVerIPS').show()");
         } else {
             addMensaje("No hay información de la IPS");
         }
@@ -359,8 +357,8 @@ public class ContratoIpsBean extends Url {
         super.setAccion(ACCION_ADICIONAL_5);
         getcontratoIpsServicio().Accion(this);
         if (this.objeto.getCoContratoIpsAnexoList() != null && this.objeto.getCoContratoIpsAnexoList().size() > 0) {
-            RequestContext.getCurrentInstance().update("frmVerArchivosAnexos");
-            RequestContext.getCurrentInstance().execute("PF('dialogoVerArchivosAnexos').show()");
+            PrimeFaces.current().ajax().update("frmVerArchivosAnexos");
+            PrimeFaces.current().executeScript("PF('dialogoVerArchivosAnexos').show()");
         } else {
             addMensaje("No hay información archivos anexos");
         } 
@@ -372,8 +370,8 @@ public class ContratoIpsBean extends Url {
         super.setAccion(ACCION_ADICIONAL_6);
         getcontratoIpsServicio().Accion(this);
         if (this.objeto.getCoContratoIpsCoberturaList() != null && this.objeto.getCoContratoIpsCoberturaList().size() > 0) {
-            RequestContext.getCurrentInstance().update("frmVerMunicipios");
-            RequestContext.getCurrentInstance().execute("PF('dialogoVerCoberturaMunicipios').show()");
+            PrimeFaces.current().ajax().update("frmVerMunicipios");
+            PrimeFaces.current().executeScript("PF('dialogoVerCoberturaMunicipios').show()");
         } else {
             addMensaje("No hay información cobertura por municipios");
         }
@@ -389,8 +387,8 @@ public class ContratoIpsBean extends Url {
     public void verExtraer() {
         super.setAccion(ACCION_ADICIONAL_8);
         getcontratoIpsServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmExtracciones");
-        RequestContext.getCurrentInstance().execute("PF('dialogoExtracciones').show()");
+        PrimeFaces.current().ajax().update("frmExtracciones");
+        PrimeFaces.current().executeScript("PF('dialogoExtracciones').show()");
         procesoFinal();
     }
     
@@ -429,9 +427,8 @@ public class ContratoIpsBean extends Url {
     public void crear() {
         super.setAccion(ACCION_CREAR);
         getcontratoIpsServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
-        RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
+        PrimeFaces.current().ajax().update("frmCrear:panelCrear");
+        PrimeFaces.current().executeScript("PF('dialogoCrear').show()");
         procesoFinal();
     }
 
@@ -439,7 +436,7 @@ public class ContratoIpsBean extends Url {
         super.setAccion(ACCION_GUARDAR);
         getcontratoIpsServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoCrear').hide();");
         }
         procesoFinal();
     }
@@ -448,9 +445,8 @@ public class ContratoIpsBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_EDITAR);
         getcontratoIpsServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
+        PrimeFaces.current().ajax().update("frmEditar:panelEditar");
+        PrimeFaces.current().executeScript("PF('dialogoEditar').show()");
         procesoFinal();
     }
 
@@ -458,7 +454,7 @@ public class ContratoIpsBean extends Url {
         super.setAccion(ACCION_MODIFICAR);
         getcontratoIpsServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoEditar').hide();");
         }
         procesoFinal();
     }
@@ -477,7 +473,7 @@ public class ContratoIpsBean extends Url {
                 case Url.ACCION_GUARDAR:
                 case Url.ACCION_MODIFICAR:
                 case Url.ACCION_BORRAR:
-                    RequestContext.getCurrentInstance().update("frmContrato");
+                    PrimeFaces.current().ajax().update("frmContrato");
                     break;
                 case Url.ACCION_LISTAR:
                     break;

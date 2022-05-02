@@ -8,14 +8,16 @@ package com.saviasaludeps.intrasavia.web.interno.bean;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.interno.SomosUsuario;
 import com.saviasaludeps.intrasavia.web.interno.servicio.SomosUsuarioServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import org.primefaces.context.RequestContext;
 import java.util.Map;
+import org.primefaces.PrimeFaces;
+import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 
@@ -48,12 +50,12 @@ public class SomosUsuarioBean extends Url {
                 private List<SomosUsuario> lista;
 
                 @Override
-                public List<SomosUsuario> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<SomosUsuario> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     lista = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
@@ -143,8 +145,8 @@ public class SomosUsuarioBean extends Url {
         getObjeto().setId(id);
         super.setAccion(ACCION_VER);
         getSomosUsuarioServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVer:panelVer");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        PrimeFaces.current().ajax().update("frmVer:panelVer");
+        PrimeFaces.current().executeScript("PF('dialogoVer').show()");
         procesoFinal();
     }
 
@@ -152,8 +154,8 @@ public class SomosUsuarioBean extends Url {
         getObjeto().setId(id);
         super.setAccion(ACCION_ADICIONAL_1);
         getSomosUsuarioServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVerOperaciones");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVerOperaciones').show()");
+        PrimeFaces.current().ajax().update("frmVerOperaciones");
+        PrimeFaces.current().executeScript("PF('dialogoVerOperaciones').show()");
         procesoFinal();
     }
     
@@ -161,8 +163,8 @@ public class SomosUsuarioBean extends Url {
         getObjeto().setId(id);
         super.setAccion(ACCION_ADICIONAL_2);
         getSomosUsuarioServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVerAccesos");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVerAccesos').show()");
+        PrimeFaces.current().ajax().update("frmVerAccesos");
+        PrimeFaces.current().executeScript("PF('dialogoVerAccesos').show()");
         procesoFinal();
     }
 
@@ -181,7 +183,7 @@ public class SomosUsuarioBean extends Url {
                 case Url.ACCION_CREAR:
                 case Url.ACCION_EDITAR:
                     crearLog(getObjeto().toString());
-                    RequestContext.getCurrentInstance().update("frmSomosUsuarios");
+                    PrimeFaces.current().ajax().update("frmSomosUsuarios");
                     break;
             }
         }

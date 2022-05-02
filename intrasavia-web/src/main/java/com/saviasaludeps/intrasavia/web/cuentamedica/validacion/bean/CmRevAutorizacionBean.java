@@ -15,10 +15,12 @@ import java.util.Map;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import org.primefaces.context.RequestContext;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import com.saviasaludeps.intrasavia.web.cuentamedica.validacion.servicio.CmRevAutorizacionServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
+import org.primefaces.PrimeFaces;
+import org.primefaces.model.FilterMeta;
 
 /**
  *
@@ -47,12 +49,12 @@ public class CmRevAutorizacionBean extends Url implements Serializable {
                 private List<CmRevAutorizacion> vendedores;
 
                 @Override
-                public List<CmRevAutorizacion> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<CmRevAutorizacion> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     vendedores = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
@@ -140,8 +142,8 @@ public class CmRevAutorizacionBean extends Url implements Serializable {
         getObjeto().setId(id);
         super.setAccion(ACCION_VER);
         getCmRevAutorizacionServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVer");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        PrimeFaces.current().ajax().update("frmVer");
+        PrimeFaces.current().executeScript("PF('dialogoVer').show()");
         procesoFinal();
     }
 
@@ -150,8 +152,8 @@ public class CmRevAutorizacionBean extends Url implements Serializable {
         super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_CREAR);
         getCmRevAutorizacionServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmEntregar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoEntregar').show()");
+        PrimeFaces.current().ajax().update("frmEntregar");
+        PrimeFaces.current().executeScript("PF('dialogoEntregar').show()");
         procesoFinal();
     }
 
@@ -164,7 +166,7 @@ public class CmRevAutorizacionBean extends Url implements Serializable {
             addError("Ha superado la cantidad de entregas permitida");
         }
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoEntregar').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoEntregar').hide();");
         }
         procesoFinal();
     }
@@ -185,7 +187,7 @@ public class CmRevAutorizacionBean extends Url implements Serializable {
                 case Url.ACCION_BORRAR:
                 case Url.ACCION_ADICIONAL_1:
                 case Url.ACCION_ADICIONAL_2:
-                    RequestContext.getCurrentInstance().update("frmAutorizaciones");
+                    PrimeFaces.current().ajax().update("frmAutorizaciones");
                     break;
                 case Url.ACCION_LISTAR:
                     break;

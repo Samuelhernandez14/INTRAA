@@ -17,7 +17,7 @@ import java.util.List;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import org.primefaces.context.RequestContext;
+import org.primefaces.PrimeFaces;
 
 /**
  *
@@ -49,7 +49,7 @@ public class ConfiguracionBean extends Url {
     @PostConstruct
     public void postConstruct() {
         getConfiguracionServicio().cargaInial(this);       
-        RequestContext.getCurrentInstance().execute("validarUsuario()");
+        PrimeFaces.current().executeScript("validarUsuario()");
     }
 
     public ConfiguracionServicioIface getConfiguracionServicio() {
@@ -125,7 +125,7 @@ public class ConfiguracionBean extends Url {
             switch (getAccion()) {
                 case Url.ACCION_MODIFICAR:
                     crearLog(getObjeto().toString());
-                    RequestContext.getCurrentInstance().update("frmPersonas");
+                    PrimeFaces.current().ajax().update("frmPersonas");
                     break;
             }
         }

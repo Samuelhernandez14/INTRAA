@@ -11,6 +11,7 @@ import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliadoAnexo;
 
 import com.saviasaludeps.intrasavia.dominio.historico.Contrato;
 import com.saviasaludeps.intrasavia.web.historico.servicio.RelacionContratoServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.web.utilidades.Util;
 import java.util.List;
@@ -18,7 +19,8 @@ import java.util.Map;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import org.primefaces.context.RequestContext;
+import org.primefaces.PrimeFaces;
+import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 
@@ -53,12 +55,12 @@ public class RelacionContratoBean extends Url {
                 private List<Contrato> contratos;
 
                 @Override
-                public List<Contrato> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<Contrato> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     contratos = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
@@ -137,9 +139,7 @@ public class RelacionContratoBean extends Url {
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
         getRelacionContratoServicio().Accion(this);
-    }
-
-  
+    }  
 
     private void procesoFinal() {
         if (!super.isError()) {
@@ -149,7 +149,7 @@ public class RelacionContratoBean extends Url {
                 case Url.ACCION_MODIFICAR:
                 case Url.ACCION_BORRAR:
                 case Url.ACCION_LISTAR:
-                    RequestContext.getCurrentInstance().update("frmRelacionContratos");
+                    PrimeFaces.current().ajax().update("frmRelacionContratos");
                     break;
             }
 

@@ -30,7 +30,6 @@ import java.io.FileInputStream;
 import java.io.InputStream;
 import javax.annotation.PostConstruct;
 import javax.servlet.http.HttpServletRequest;
-import org.primefaces.context.RequestContext;
 import org.primefaces.model.DefaultStreamedContent;
 import org.primefaces.model.StreamedContent;
 
@@ -181,8 +180,8 @@ public class LoginBean extends Url {
     }
 
     public void restaurarEditar() {
-        RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
+//        RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
+//        RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
     }
 
     /**
@@ -201,7 +200,6 @@ public class LoginBean extends Url {
         try {
             getConexionServicio().restaurarContrasena(getObjeto());
             addMensaje("La contraseña del usuario ha sido enviado a su correo electronico");
-            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
             crearLog("Restauración de Contraseña", "El usuario '" + getObjeto().getUsuario() + "' reseteo la contraseña de manera exitosa desde la IP '" + ip + "'.");
 //            crearLogRestaurarContrasena(
 //                    usu.getUsuario() + " - " + usu.getNombre(),

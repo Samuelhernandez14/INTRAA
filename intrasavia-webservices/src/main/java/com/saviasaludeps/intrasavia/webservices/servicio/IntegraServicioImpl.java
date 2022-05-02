@@ -33,10 +33,9 @@ import java.net.HttpURLConnection;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.text.SimpleDateFormat;
+import java.util.Base64;
 import java.util.Date;
 import javax.ws.rs.core.MediaType;
-import org.primefaces.json.JSONException;
-import sun.misc.BASE64Decoder;
 
 /**
  *
@@ -64,7 +63,7 @@ public class IntegraServicioImpl implements IntegraServicioIface {
         WsConexion conexion;
         try {
             String[] partes = cadenaAutentecacion.split("\\s+");
-            byte[] bytes = new BASE64Decoder().decodeBuffer(partes[1]);
+            byte[] bytes =  Base64.getDecoder().decode(partes[1]);
             String decodificado = new String(bytes);
             String usuario = decodificado.split(":")[0];
             String contrasena = decodificado.split(":")[1];
@@ -513,8 +512,6 @@ public class IntegraServicioImpl implements IntegraServicioIface {
             System.err.println("ERROR: " + ex.getMessage());
         } catch (IOException ex) {
             System.err.println("ERROR: " + ex.getMessage());
-        } catch (JsonSyntaxException | JSONException ex) {
-            System.err.println("ERROR: " + ex.toString());
         }
         return respuesta;
     }

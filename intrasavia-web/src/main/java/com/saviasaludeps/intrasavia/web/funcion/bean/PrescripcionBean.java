@@ -13,7 +13,7 @@ import java.io.Serializable;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import org.primefaces.context.RequestContext;
+import org.primefaces.PrimeFaces;
 
 /**
  *
@@ -71,7 +71,7 @@ public class PrescripcionBean extends Url implements Serializable {
             crearLog(getObjeto().toString());
             switch (getAccion()) {
                 case Url.ACCION_EDITAR:
-                    RequestContext.getCurrentInstance().update("frmPrescripcion");
+                    PrimeFaces.current().ajax().update("frmPrescripcion");
                     break;
             }
 

@@ -11,10 +11,12 @@ import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import com.saviasaludeps.intrasavia.web.funcion.servicio.DiagnosticoServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.PostConstruct;
-import org.primefaces.context.RequestContext;
+import org.primefaces.PrimeFaces;
+import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 
@@ -44,12 +46,12 @@ public class DiagnosticoBean extends Url {
                 private List<Diagnostico> diagnosticos;
 
                 @Override
-                public List<Diagnostico> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<Diagnostico> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     listar();
                     diagnosticos = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
@@ -90,8 +92,8 @@ public class DiagnosticoBean extends Url {
     
     public void editar(Diagnostico diagnostico) {
         setObjeto(diagnostico);
-        RequestContext.getCurrentInstance().update("dlgEditar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show();");
+        PrimeFaces.current().executeScript("dlgEditar");
+        PrimeFaces.current().ajax().update("PF('dialogoEditar').show();");
     }
     
     public void actualizar() {
@@ -145,8 +147,8 @@ public class DiagnosticoBean extends Url {
             crearLog(getObjeto().toString());
             switch (getAccion()) {
                 case Url.ACCION_EDITAR:
-                    RequestContext.getCurrentInstance().update("frmDiagnostico");
-                    RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
+                    PrimeFaces.current().executeScript("frmDiagnostico");
+                    PrimeFaces.current().ajax().update("PF('dialogoEditar').hide();");
                     break;                
             }
 

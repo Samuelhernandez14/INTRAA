@@ -10,6 +10,7 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegCarga;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegDetalleCarga;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.CargaMasivaServicioIface;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.CargaMasivaServicioImpl;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -23,13 +24,14 @@ import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import org.apache.commons.io.FilenameUtils;
-import org.primefaces.context.RequestContext;
+import org.primefaces.PrimeFaces;
 import org.primefaces.event.FileUploadEvent;
 import org.primefaces.model.DefaultStreamedContent;
+import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import org.primefaces.model.StreamedContent;
-import org.primefaces.model.UploadedFile;
+import org.primefaces.model.file.UploadedFile;
 
 @ManagedBean
 @ViewScoped
@@ -70,12 +72,12 @@ public class CargaMasivaBean extends Url {
                 private List<AsegCarga> listaCargas;
 
                 @Override
-                public List<AsegCarga> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<AsegCarga> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     listaCargas = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
@@ -157,8 +159,8 @@ public class CargaMasivaBean extends Url {
         getObjeto().setId(id);
         super.setAccion(ACCION_VER);
         getCargaMasivaServicio().Accion(this);
-        /*RequestContext.getCurrentInstance().update("frmVer:panelVer");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        /*PrimeFaces.current().ajax().update("frmVer:panelVer");
+        PrimeFaces.current().executeScript("PF('dialogoVer').show()");
         */
         procesoFinal();
     }
@@ -167,9 +169,8 @@ public class CargaMasivaBean extends Url {
         super.setAccion(ACCION_CREAR);
         getCargaMasivaServicio().Accion(this);
         this.objeto.setTipo(TIPO_ARCHIVO_AFILIADOS);
-        RequestContext.getCurrentInstance().reset("frmCrearAdjunto:panelCrearAdjunto");
-        RequestContext.getCurrentInstance().update("frmCrearAdjunto:panelCrearAdjunto");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrearAdjunto').show()");
+        PrimeFaces.current().ajax().update("frmCrearAdjunto:panelCrearAdjunto");
+        PrimeFaces.current().executeScript("PF('dialogoCrearAdjunto').show()");
         procesoFinal();
     }
 
@@ -177,7 +178,7 @@ public class CargaMasivaBean extends Url {
         if (this.objeto.getAdjuntoStream() != null) {
             super.setAccion(ACCION_GUARDAR);
             getCargaMasivaServicio().Accion(this);
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrearAdjunto').hide()");
+            PrimeFaces.current().executeScript("PF('dialogoCrearAdjunto').hide()");
             procesoFinal();
         }else {
             this.addError("No se ha cargado el archivo.");
@@ -221,13 +222,13 @@ public class CargaMasivaBean extends Url {
             case Url.ACCION_MODIFICAR:
             case Url.ACCION_BORRAR:
                 crearLog(getObjeto().toString());
-                RequestContext.getCurrentInstance().update("frmCargaMasiva");
+                PrimeFaces.current().ajax().update("frmCargaMasiva");
                 break;
             case Url.ACCION_LISTAR:
                 crearLog(getObjeto().toString());
                 break;
             case Url.ACCION_ADICIONAL_2:
-                RequestContext.getCurrentInstance().update("frmCargaMasiva");
+                PrimeFaces.current().ajax().update("frmCargaMasiva");
                 break;
         }
         generarMensajes();
@@ -275,11 +276,8 @@ public class CargaMasivaBean extends Url {
     public void cargarAdjunto(FileUploadEvent event) throws IOException {
         try {
             if (this.objeto.getTipo() != 0 ) {
-                UploadedFile archivo = event.getFile();
-                this.objeto.setAdjuntoStream(archivo.getInputstream());
+                this.objeto.setAdjuntoStream(event.getFile().getInputStream());
                 String nombreAdjunto = FilenameUtils.getName(event.getFile().getFileName());
-                //int indiceExtension = nombreAdjunto.lastIndexOf(".");
-                //String extension = nombreAdjunto.substring(indiceExtension, nombreAdjunto.length());
                 this.objeto.setNombre(nombreAdjunto);
                 // llamamos al guardar
                 this.guardar();
@@ -344,8 +342,7 @@ public class CargaMasivaBean extends Url {
             }else{
                 addError("No se encontraron datos para generar el archivo");
                 generarMensajes();
-                RequestContext.getCurrentInstance().reset("frmCrearAdjunto:panelCrearAdjunto");
-                RequestContext.getCurrentInstance().update("frmCrearAdjunto:panelCrearAdjunto");
+                PrimeFaces.current().ajax().update("frmCrearAdjunto:panelCrearAdjunto");
             }
         } catch (Exception ex) {
             streamedContent2 = null;

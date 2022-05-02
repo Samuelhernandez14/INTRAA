@@ -14,6 +14,7 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmSincroni
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteConciliacion;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CargaMasivaConciliacionServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -38,14 +39,15 @@ import net.sf.jasperreports.engine.JRParameter;
 import net.sf.jasperreports.engine.JasperRunManager;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.io.FilenameUtils;
-import org.primefaces.context.RequestContext;
+import org.primefaces.PrimeFaces;
 import org.primefaces.event.FileUploadEvent;
 import org.primefaces.event.RowEditEvent;
 import org.primefaces.model.DefaultStreamedContent;
+import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import org.primefaces.model.StreamedContent;
-import org.primefaces.model.UploadedFile;
+import org.primefaces.model.file.UploadedFile;
 
 @ManagedBean
 @ViewScoped
@@ -99,12 +101,12 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
                 private List<CmConciliacion> conciliaciones;
 
                 @Override
-                public List<CmConciliacion> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<CmConciliacion> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsultaListaConciliaciones().setPrimerRegistro(primerRegistro);
                     getParamConsultaListaConciliaciones().setRegistrosPagina(registrosPagina);
                     getParamConsultaListaConciliaciones().setOrden(orden);
                     getParamConsultaListaConciliaciones().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsultaListaConciliaciones().setFiltros(filtros);
+                    getParamConsultaListaConciliaciones().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     generarMensajes();
                     conciliaciones = getRegistros();
@@ -348,16 +350,15 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
     public void crear() {
         super.setAccion(ACCION_CREAR);
         getCargaMasivaConciliacionServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmCrearAdjunto:panelCrearAdjunto");
-        RequestContext.getCurrentInstance().update("frmCrearAdjunto:panelCrearAdjunto");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrearAdjunto').show()");
+        PrimeFaces.current().ajax().update("frmCrearAdjunto:panelCrearAdjunto");
+        PrimeFaces.current().executeScript("PF('dialogoCrearAdjunto').show()");
         procesoFinal();
     }
 
     public void guardar() {
         super.setAccion(ACCION_GUARDAR);
         getCargaMasivaConciliacionServicio().Accion(this);
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrearAdjunto').hide()");
+        PrimeFaces.current().executeScript("PF('dialogoCrearAdjunto').hide()");
         procesoFinal();
     }
 
@@ -408,7 +409,7 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
             super.setDoAccion(ACCION_BUSCAR_IPS);
             getCargaMasivaConciliacionServicio().Accion(this);
         } else {
-            RequestContext.getCurrentInstance().update("frmSubirCargaMasiva");
+            PrimeFaces.current().ajax().update("frmSubirCargaMasiva");
         }
         procesoFinal();
     }
@@ -425,19 +426,19 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
                 this.getObjeto().setNit("");
                 this.getObjeto().setRazonSocial("");
                 this.getObjeto().setMensajeExitoConcilicion("");
-                RequestContext.getCurrentInstance().update("frmConsultaCargaMasiva");
+                PrimeFaces.current().ajax().update("frmConsultaCargaMasiva");
                 break;
             case Url.ACCION_LISTAR:
                 crearLog("Ver Conciliaciones Masivas",getObjeto().toString());
                 break;
             case CargaMasivaConciliacionBean.ACCION_BUSCAR_IPS:
-                 RequestContext.getCurrentInstance().update("frmSubirCargaMasiva");
+                 PrimeFaces.current().ajax().update("frmSubirCargaMasiva");
                 break;
             case Url.ACCION_VER:
                 switch (this.getDoAccion()) {
                     case CargaMasivaConciliacionBean.ACCION_CARGAR_CONCILIACIONES:
                         crearLog("Cargar Archivo Conciliación",getObjeto().toString());
-                        RequestContext.getCurrentInstance().update("frmSubirCargaMasiva");
+                        PrimeFaces.current().ajax().update("frmSubirCargaMasiva");
                         break;
                 }
              break;              
@@ -446,17 +447,17 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
                 break; 
             case CargaMasivaConciliacionBean.ACCION_ADICIONAL_2:
                 crearLog("Ejecutar Registro Sincronizacion", getObjeto().toString());
-                RequestContext.getCurrentInstance().update("frmConsultaCargaMasiva");
+                PrimeFaces.current().ajax().update("frmConsultaCargaMasiva");
                 break;
             case CargaMasivaConciliacionBean.ACCION_ADICIONAL_3:
                 switch (this.getDoAccion()) {
                     case CargaMasivaConciliacionBean.ACCION_VER_ENCABEZADOS:
                         crearLog("Consulta encabezados ", getObjeto().toString());
-                        RequestContext.getCurrentInstance().update("frmVerSincronizacionEncabezado");
+                        PrimeFaces.current().ajax().update("frmVerSincronizacionEncabezado");
                         break;
                     case CargaMasivaConciliacionBean.ACCION_VER_CUENTAS_CONTABLES:
                         crearLog("Consulta Cuentas Contables ", getObjeto().toString());
-                        RequestContext.getCurrentInstance().update("frmVerSincronizacionEncabezado");
+                        PrimeFaces.current().ajax().update("frmVerSincronizacionEncabezado");
                         break;
                 }
                 break;
@@ -476,10 +477,9 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
                 validarCarga = false;
             }               
             if (!validarCarga) {
-                RequestContext.getCurrentInstance().update("frmSubirCargaMasiva:fileUploadConciliacion");
+                PrimeFaces.current().ajax().update("frmSubirCargaMasiva:fileUploadConciliacion");
             } else {
-                UploadedFile archivo = event.getFile();
-                getObjeto().setAdjuntoStream(archivo.getInputstream());
+                getObjeto().setAdjuntoStream(event.getFile().getInputStream());
                 getObjeto().setNombreArchivo(FilenameUtils.getName(event.getFile().getFileName()));
                 getFacturasEncontradas().clear();
                 setHayDescargaErrores(false);
@@ -489,7 +489,7 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
                 super.setDoAccion(ACCION_CARGAR_CONCILIACIONES);
                 getCargaMasivaConciliacionServicio().Accion(this);
                 if (!this.isError()) {
-                    RequestContext.getCurrentInstance().execute("PF('dialogoSubirCargaMasiva').hide()");
+                    PrimeFaces.current().executeScript("PF('dialogoSubirCargaMasiva').hide()");
                     verConciliacionMasiva();
                 } else {
                     if (getMensajeErrorFormatoConciliacion().length() > 0) {
@@ -513,7 +513,7 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
               actualizaBloqueoFacturas( false );
         }
    
-        RequestContext.getCurrentInstance().execute("PF('tablaWidgetDetallesResponder').unselectAllRows();");
+        PrimeFaces.current().executeScript("PF('tablaWidgetDetallesResponder').unselectAllRows();");
         getFacturasEncontradas().clear();
         this.getCmConciliacion().setValorFacturasPagadoEpsPrecalculado(null);
         this.getCmConciliacion().setValorFacturasAceptadoIpsPrecalculado(null);
@@ -529,10 +529,10 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
             this.getObjeto().setMensajeExitoConcilicion(mensajeExito);
             procesoFinal();
             this.setMensajeGeneral(mensajeExito);
-            RequestContext.getCurrentInstance().execute("PF('dialogoFinProcesoConciliacionMasiva').show()");
+            PrimeFaces.current().executeScript("PF('dialogoFinProcesoConciliacionMasiva').show()");
         }
-        RequestContext.getCurrentInstance().update("frmSubirCargaMasiva");
-        RequestContext.getCurrentInstance().update("frmConsultaCargaMasiva");
+        PrimeFaces.current().ajax().update("frmSubirCargaMasiva");
+        PrimeFaces.current().ajax().update("frmConsultaCargaMasiva");
     }
     
     public void asignacionValorPorcentaje(CmFactura factura) {
@@ -717,9 +717,8 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
         actualizaBloqueoFacturas(true);
         this.setDoAccion(ACCION_CARGAR_CONCILIACIONES);
         if (!this.isError()) {
-            RequestContext.getCurrentInstance().reset("frmResponderConciliaciones");
-            RequestContext.getCurrentInstance().update("frmResponderConciliaciones");
-            RequestContext.getCurrentInstance().execute("PF('dialogoGestionarConciliaciones').show()");
+            PrimeFaces.current().ajax().update("frmResponderConciliaciones");
+            PrimeFaces.current().executeScript("PF('dialogoGestionarConciliaciones').show()");
         }
         procesoFinal();
     }
@@ -727,9 +726,8 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
     public void verReponderConciliacionMasiva() {
         this.getCmConciliacion().setTipoEstadoRespuesta(0);
         this.getCmConciliacion().setObservacion("");
-        RequestContext.getCurrentInstance().reset("frmReponderConciliacionMasiva");
-        RequestContext.getCurrentInstance().update("frmReponderConciliacionMasiva");
-        RequestContext.getCurrentInstance().execute("PF('dialogoRegistrarConciliacionMasiva').show()");
+        PrimeFaces.current().ajax().update("frmReponderConciliacionMasiva");
+        PrimeFaces.current().executeScript("PF('dialogoRegistrarConciliacionMasiva').show()");
     }
     
     public void responderConciliacionMasiva() {    
@@ -805,12 +803,11 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
          }
      
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoRegistrarConciliacionMasiva').hide();");
-            RequestContext.getCurrentInstance().execute("PF('dialogoGestionarConciliaciones').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoRegistrarConciliacionMasiva').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoGestionarConciliaciones').hide();");
         } else {
-            RequestContext.getCurrentInstance().execute("PF('dialogoRegistrarConciliacionMasiva').hide();");
-            RequestContext.getCurrentInstance().reset("frmResponderConciliaciones");
-            RequestContext.getCurrentInstance().update("frmResponderConciliaciones");
+            PrimeFaces.current().executeScript("PF('dialogoRegistrarConciliacionMasiva').hide();");
+            PrimeFaces.current().ajax().update("frmResponderConciliaciones");
             procesoFinal();
         }   
     }
@@ -849,8 +846,7 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
                 );
             }
         }
-        RequestContext.getCurrentInstance().reset("frmResponderConciliaciones:panelgFacturaSumatoria");
-        RequestContext.getCurrentInstance().update("frmResponderConciliaciones:panelgFacturaSumatoria");
+        PrimeFaces.current().ajax().update("frmResponderConciliaciones:panelgFacturaSumatoria");
     }
     
     private void actualizaBloqueoFacturas(boolean bloquear) {
@@ -972,8 +968,8 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
         setObjeto(new CargaMasivaConciliacion());
         setListaIps(new HashMap<>());
         hayDescargaErrores = false;
-        RequestContext.getCurrentInstance().update("frmSubirCargaMasiva");
-        RequestContext.getCurrentInstance().execute("PF('dialogoSubirCargaMasiva').show()");
+        PrimeFaces.current().ajax().update("frmSubirCargaMasiva");
+        PrimeFaces.current().executeScript("PF('dialogoSubirCargaMasiva').show()");
     }
     
     public void ejecutartRegistroSincronizacion(int idConciliacionMasiva){
@@ -1022,9 +1018,8 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
         inicializarTablaSincronizacionEncabezado();
         getCargaMasivaConciliacionServicio().Accion(this);
         if (!this.isError()) {
-            RequestContext.getCurrentInstance().reset("frmVerSincronizacionEncabezado:tablaRegistrosEncabezado");
-            RequestContext.getCurrentInstance().update("frmVerSincronizacionEncabezado");
-            RequestContext.getCurrentInstance().execute("PF('dialogoVerSincronizacionEncabezado').show()");
+            PrimeFaces.current().ajax().update("frmVerSincronizacionEncabezado");
+            PrimeFaces.current().executeScript("PF('dialogoVerSincronizacionEncabezado').show()");
         }
         procesoFinal();
     }
@@ -1038,8 +1033,8 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
         inicializarTablaSincronizacionDetalles();
         getCargaMasivaConciliacionServicio().Accion(this);
         if (!this.isError()) {
-            RequestContext.getCurrentInstance().update("frmVerCuentasContables");
-            RequestContext.getCurrentInstance().execute("PF('dialogoVerCuentasContables').show()");
+            PrimeFaces.current().ajax().update("frmVerCuentasContables");
+            PrimeFaces.current().executeScript("PF('dialogoVerCuentasContables').show()");
         }
         procesoFinal();
     }
@@ -1048,12 +1043,12 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
         lazySincEncabezado = new LazyDataModel<CmSincronizacionEncabezado>() {
             private List<CmSincronizacionEncabezado> lista;
             @Override
-            public List<CmSincronizacionEncabezado> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+            public List<CmSincronizacionEncabezado> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                 getParamConsultaSincEncabezado().setPrimerRegistro(primerRegistro);
                 getParamConsultaSincEncabezado().setRegistrosPagina(registrosPagina);
                 getParamConsultaSincEncabezado().setOrden(orden);
                 getParamConsultaSincEncabezado().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                getParamConsultaSincEncabezado().setFiltros(filtros);
+                getParamConsultaSincEncabezado().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                 refrescarSincEncabezado();
                 lista = getRegistrosSincEncabezado();
                 setRowCount(getParamConsultaSincEncabezado().getCantidadRegistros());
@@ -1083,12 +1078,12 @@ public class CargaMasivaConciliacionBean extends Url implements Cloneable{
             private List<CmSincronizacionDetalle> lista;
 
             @Override
-            public List<CmSincronizacionDetalle> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+            public List<CmSincronizacionDetalle> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                 getParamConsultaSincDetalle().setPrimerRegistro(primerRegistro);
                 getParamConsultaSincDetalle().setRegistrosPagina(registrosPagina);
                 getParamConsultaSincDetalle().setOrden(orden);
                 getParamConsultaSincDetalle().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                getParamConsultaSincDetalle().setFiltros(filtros);
+                getParamConsultaSincDetalle().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                 refrescarSincDetalle();
                 lista = getRegistrosSincDetalle();
                 setRowCount(getParamConsultaSincDetalle().getCantidadRegistros());

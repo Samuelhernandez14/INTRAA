@@ -14,13 +14,16 @@ import java.util.List;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import org.primefaces.context.RequestContext;
 import com.saviasaludeps.intrasavia.web.registro.servicio.ProveedorServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import org.primefaces.PrimeFaces;
+import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
+import org.springframework.web.servlet.support.RequestContext;
 
 /**
  *
@@ -53,12 +56,12 @@ public class ProveedorBean extends Url {
 
                 private List<Proveedor> lista;
                 @Override
-                public List<Proveedor> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<Proveedor> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     lista = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
@@ -176,17 +179,16 @@ public class ProveedorBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getProveedorServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVer:panelVer");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        PrimeFaces.current().ajax().update("frmVer:panelVer");
+        PrimeFaces.current().executeScript("PF('dialogoVer').show()");
         procesoFinal();
     }
 
     public void crear() {
         super.setAccion(ACCION_CREAR);
         getProveedorServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
-        RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
+        PrimeFaces.current().ajax().update("frmCrear:panelCrear");
+        PrimeFaces.current().executeScript("PF('dialogoCrear').show()");
         procesoFinal();
     }
 
@@ -194,7 +196,7 @@ public class ProveedorBean extends Url {
         super.setAccion(ACCION_GUARDAR);
         getProveedorServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoCrear').hide();");
         }
         procesoFinal();
     }
@@ -203,9 +205,8 @@ public class ProveedorBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_EDITAR);
         getProveedorServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
+        PrimeFaces.current().ajax().update("frmEditar:panelEditar");
+        PrimeFaces.current().executeScript("PF('dialogoEditar').show()");
         procesoFinal();
     }
 
@@ -213,7 +214,7 @@ public class ProveedorBean extends Url {
         super.setAccion(ACCION_MODIFICAR);
         getProveedorServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoEditar').hide();");
         }
         procesoFinal();
     }
@@ -240,7 +241,7 @@ public class ProveedorBean extends Url {
                 case Url.ACCION_CREAR:
                 case Url.ACCION_EDITAR:
                     crearLog(getObjeto().toString());
-                    RequestContext.getCurrentInstance().update("frmProveedores");
+                    PrimeFaces.current().ajax().update("frmProveedores");
                     break;
             }
 //            refrescar();

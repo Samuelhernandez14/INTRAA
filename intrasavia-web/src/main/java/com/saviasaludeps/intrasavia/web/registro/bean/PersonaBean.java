@@ -14,6 +14,7 @@ import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.web.registro.servicio.PersonaServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -22,8 +23,9 @@ import java.util.Map;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import org.primefaces.context.RequestContext;
+import org.primefaces.PrimeFaces;
 import org.primefaces.event.SelectEvent;
+import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 
@@ -73,12 +75,12 @@ public class PersonaBean extends Url {
 
                 private List<Persona> personaes;
                 @Override
-                public List<Persona> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<Persona> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     personaes = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
@@ -381,17 +383,16 @@ public class PersonaBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getPersonaServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVer");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        PrimeFaces.current().ajax().update("frmVer");
+        PrimeFaces.current().executeScript("PF('dialogoVer').show()");
         procesoFinal();
     }
 
     public void crear() {
         super.setAccion(ACCION_CREAR);
         getPersonaServicio().Accion(this);        
-        RequestContext.getCurrentInstance().reset("frmCrear");
-        RequestContext.getCurrentInstance().update("frmCrear");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
+        PrimeFaces.current().ajax().update("frmCrear");
+        PrimeFaces.current().executeScript("PF('dialogoCrear').show()");
         procesoFinal();
     }
 
@@ -399,7 +400,7 @@ public class PersonaBean extends Url {
         super.setAccion(ACCION_GUARDAR);
         getPersonaServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoCrear').hide();");
         }
         procesoFinal();
     }
@@ -411,9 +412,8 @@ public class PersonaBean extends Url {
         if (getObjeto().getArea() != null) {
             getObjeto().setArea(getHashAreas().get(getObjeto().getArea().getId()));
         }
-        RequestContext.getCurrentInstance().reset("frmEditar");
-        RequestContext.getCurrentInstance().update("frmEditar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
+        PrimeFaces.current().ajax().update("frmEditar");
+        PrimeFaces.current().executeScript("PF('dialogoEditar').show()");
         procesoFinal();
     }
 
@@ -421,7 +421,7 @@ public class PersonaBean extends Url {
         super.setAccion(ACCION_MODIFICAR);
         getPersonaServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoEditar').hide();");
         }
         procesoFinal();
     }
@@ -443,7 +443,7 @@ public class PersonaBean extends Url {
                 case Url.ACCION_MODIFICAR:
                 case Url.ACCION_BORRAR:
                     crearLog(getObjeto().toString());
-                    RequestContext.getCurrentInstance().update("frmPersonas");
+                    PrimeFaces.current().ajax().update("frmPersonas");
                     break;
                 case Url.ACCION_LISTAR:
                     crearLog(getObjeto().toString());
@@ -469,9 +469,8 @@ public class PersonaBean extends Url {
         consultarUsuario();
         getPersonaServicio().Accion(this);
         objeto.setUsuarioAsignado(false);
-        RequestContext.getCurrentInstance().reset("frmUsuarioCrear");
-        RequestContext.getCurrentInstance().update("frmUsuarioCrear");
-        RequestContext.getCurrentInstance().execute("PF('dialogoUsuarioCrear').show()");
+        PrimeFaces.current().ajax().update("frmUsuarioCrear");
+        PrimeFaces.current().executeScript("PF('dialogoUsuarioCrear').show()");
         procesoFinal();
     }
     
@@ -481,9 +480,8 @@ public class PersonaBean extends Url {
         consultarUsuario();
         getPersonaServicio().Accion(this);
         objeto.setUsuarioAsignado(false);
-        RequestContext.getCurrentInstance().reset("frmUsuarioEditar");
-        RequestContext.getCurrentInstance().update("frmUsuarioEditar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoUsuarioEditar').show()");
+        PrimeFaces.current().ajax().update("frmUsuarioEditar");
+        PrimeFaces.current().executeScript("PF('dialogoUsuarioEditar').show()");
         procesoFinal();
     }
     
@@ -503,13 +501,13 @@ public class PersonaBean extends Url {
             private List<Usuario> usuarios;
 
             @Override
-            public List<Usuario> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+            public List<Usuario> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                 //usamos el mismo getParamConsulta pero validamos si debemos cambiarlo
                 getParamConsultaUsuarios().setPrimerRegistro(primerRegistro);
                 getParamConsultaUsuarios().setRegistrosPagina(registrosPagina);
                 getParamConsultaUsuarios().setOrden(orden);
                 getParamConsultaUsuarios().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                getParamConsultaUsuarios().setFiltros(filtros);
+                getParamConsultaUsuarios().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                 refrescarUsuario();
                 usuarios = getListaUsuarios();
                 setRowCount(getParamConsultaUsuarios().getCantidadRegistros());
@@ -545,9 +543,9 @@ public class PersonaBean extends Url {
             return;
         }
         this.paramConsultaUsuarios.setFiltros(new HashMap<String, Object>());
-        RequestContext.getCurrentInstance().update("frmCrear:pnlUsuario");
-        RequestContext.getCurrentInstance().update("frmUsuarioCrear:tablaRegistros");
-        RequestContext.getCurrentInstance().execute("PF('dialogoUsuarioCrear').hide();");
+        PrimeFaces.current().ajax().update("frmCrear:pnlUsuario");
+        PrimeFaces.current().ajax().update("frmUsuarioCrear:tablaRegistros");
+        PrimeFaces.current().executeScript("PF('dialogoUsuarioCrear').hide();");
     }
     
     public void onRowSelectEditar(SelectEvent event) {
@@ -561,17 +559,17 @@ public class PersonaBean extends Url {
             return;
         }
         setParamConsultaUsuarios(new ParamConsulta());
-        RequestContext.getCurrentInstance().execute("PF('tablaWidget').clearFilters();");
-        RequestContext.getCurrentInstance().execute("PF('dialogoUsuarioEditar').hide();");
-        RequestContext.getCurrentInstance().update("frmEditar:pnlUsuario");
+        PrimeFaces.current().executeScript("PF('tablaWidget').clearFilters();");
+        PrimeFaces.current().executeScript("PF('dialogoUsuarioEditar').hide();");
+        PrimeFaces.current().ajax().update("frmEditar:pnlUsuario");
     }
     
     public void crearUsuario(){
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_CREAR);
         getPersonaServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmUsuario");
-        RequestContext.getCurrentInstance().execute("PF('dialogoUsuarioNuevo').show()");
+        PrimeFaces.current().ajax().update("frmUsuario");
+        PrimeFaces.current().executeScript("PF('dialogoUsuarioNuevo').show()");
         procesoFinal();
     }
     
@@ -580,7 +578,7 @@ public class PersonaBean extends Url {
         super.setDoAccion(ACCION_GUARDAR);
         getPersonaServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoUsuarioNuevo').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoUsuarioNuevo').hide();");
         }
         procesoFinal();
     }

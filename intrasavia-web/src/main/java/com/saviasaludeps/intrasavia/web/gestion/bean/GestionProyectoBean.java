@@ -5,25 +5,9 @@
  */
 package com.saviasaludeps.intrasavia.web.gestion.bean;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
-import com.saviasaludeps.intrasavia.dominio.contrato.Contrato;
-import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
-import com.saviasaludeps.intrasavia.dominio.registro.Area;
-import com.saviasaludeps.intrasavia.dominio.registro.Persona;
-import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
-import com.saviasaludeps.intrasavia.web.gestion.servicio.GestionProyectoServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.TimeZone;
-import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import org.primefaces.context.RequestContext;
-import org.primefaces.model.timeline.TimelineEvent;
-import org.primefaces.model.timeline.TimelineModel;
 
 /**
  *
@@ -250,8 +234,8 @@ public class GestionProyectoBean extends Url {
 //        getObjeto().setId(_id);
 //        super.setAccion(ACCION_VER);
 //        getGestionProyectoServicio().Accion(this);
-//        RequestContext.getCurrentInstance().update("frmVer:panelVer");
-//        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+//        PrimeFaces.current().ajax().update("frmVer:panelVer");
+//        PrimeFaces.current().executeScript("PF('dialogoVer').show()");
 //        procesoFinal();
 //    }
 //
@@ -259,8 +243,8 @@ public class GestionProyectoBean extends Url {
 //        super.setAccion(ACCION_CREAR);
 //        getGestionProyectoServicio().Accion(this);
 //        RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
-//        RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
-//        RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
+//        PrimeFaces.current().ajax().update("frmCrear:panelCrear");
+//        PrimeFaces.current().executeScript("PF('dialogoCrear').show()");
 //        procesoFinal();
 //    }
 //
@@ -268,7 +252,7 @@ public class GestionProyectoBean extends Url {
 //        super.setAccion(ACCION_GUARDAR);
 //        getGestionProyectoServicio().Accion(this);
 //        if (!super.isError()) {
-//            RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
+//            PrimeFaces.current().executeScript("PF('dialogoCrear').hide();");
 //        }
 //        procesoFinal();
 //    }
@@ -287,8 +271,8 @@ public class GestionProyectoBean extends Url {
 //            getObjeto().setPersona(getHashPersonas().get(getObjeto().getPersona().getId()));
 //        }
 //        RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
-//        RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
-//        RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
+//        PrimeFaces.current().ajax().update("frmEditar:panelEditar");
+//        PrimeFaces.current().executeScript("PF('dialogoEditar').show()");
 //        procesoFinal();
 //    }
 //
@@ -296,7 +280,7 @@ public class GestionProyectoBean extends Url {
 //        super.setAccion(ACCION_MODIFICAR);
 //        getGestionProyectoServicio().Accion(this);
 //        if (!super.isError()) {
-//            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
+//            PrimeFaces.current().executeScript("PF('dialogoEditar').hide();");
 //        }
 //        procesoFinal();
 //    }
@@ -315,7 +299,7 @@ public class GestionProyectoBean extends Url {
 //                case Url.ACCION_GUARDAR:
 //                case Url.ACCION_MODIFICAR:
 //                case Url.ACCION_BORRAR:
-//                    RequestContext.getCurrentInstance().update("frmProyectos");
+//                    PrimeFaces.current().ajax().update("frmProyectos");
 //                    break;
 //                case Url.ACCION_LISTAR:
 //                    break;

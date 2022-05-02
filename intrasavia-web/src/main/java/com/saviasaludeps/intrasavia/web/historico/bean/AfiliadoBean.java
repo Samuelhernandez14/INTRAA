@@ -15,6 +15,7 @@ import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
 import com.saviasaludeps.intrasavia.web.historico.servicio.AfiliadoServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.web.utilidades.Util;
 import java.io.ByteArrayInputStream;
@@ -29,11 +30,13 @@ import java.util.Map;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import org.primefaces.context.RequestContext;
+import org.primefaces.PrimeFaces;
 import org.primefaces.model.DefaultStreamedContent;
+import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import org.primefaces.model.StreamedContent;
+import org.springframework.web.servlet.support.RequestContext;
 
 /**
  *
@@ -77,12 +80,12 @@ public class AfiliadoBean extends Url {
                 private List<AfAfiliado> vendedores;
 
                 @Override
-                public List<AfAfiliado> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<AfAfiliado> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     vendedores = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
@@ -294,8 +297,8 @@ public class AfiliadoBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getAfiliadoServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVer");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        PrimeFaces.current().ajax().update("frmVer");
+        PrimeFaces.current().executeScript("PF('dialogoVer').show()");
         procesoFinal();
     }
     
@@ -304,8 +307,8 @@ public class AfiliadoBean extends Url {
         super.setAccion(ACCION_ADICIONAL_1);
         getAfiliadoServicio().Accion(this);
         if (this.objeto.getAfAfiliadosAnexosList() != null && this.objeto.getAfAfiliadosAnexosList().size() > 0) {
-            RequestContext.getCurrentInstance().update("frmVerArchivosAnexos");
-            RequestContext.getCurrentInstance().execute("PF('dialogoVerArchivosAnexos').show()");
+            PrimeFaces.current().ajax().update("frmVerArchivosAnexos");
+            PrimeFaces.current().executeScript("PF('dialogoVerArchivosAnexos').show()");
         } else {
             addMensaje("No hay información archivos anexos");
         } 
@@ -317,8 +320,8 @@ public class AfiliadoBean extends Url {
         super.setAccion(ACCION_ADICIONAL_2);
         getAfiliadoServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().update("frmVerHistorialNovedades");
-            RequestContext.getCurrentInstance().execute("PF('dialogoHistoarialNovedades').show()");
+            PrimeFaces.current().ajax().update("frmVerHistorialNovedades");
+            PrimeFaces.current().executeScript("PF('dialogoHistoarialNovedades').show()");
         }
         procesoFinal();
     }
@@ -343,9 +346,8 @@ public class AfiliadoBean extends Url {
     public void crear() {
         super.setAccion(ACCION_CREAR);
         getAfiliadoServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
-        RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
+        PrimeFaces.current().ajax().update("frmCrear:panelCrear");
+        PrimeFaces.current().executeScript("PF('dialogoCrear').show()");
         procesoFinal();
     }
 
@@ -353,7 +355,7 @@ public class AfiliadoBean extends Url {
         super.setAccion(ACCION_GUARDAR);
         getAfiliadoServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoCrear').hide();");
         }
         procesoFinal();
     }
@@ -362,9 +364,8 @@ public class AfiliadoBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_EDITAR);
         getAfiliadoServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
+        PrimeFaces.current().ajax().update("frmEditar:panelEditar");
+        PrimeFaces.current().executeScript("PF('dialogoEditar').show()");
         procesoFinal();
     }
 
@@ -372,7 +373,7 @@ public class AfiliadoBean extends Url {
         super.setAccion(ACCION_MODIFICAR);
         getAfiliadoServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoEditar').hide();");
         }
         procesoFinal();
     }
@@ -391,7 +392,7 @@ public class AfiliadoBean extends Url {
                 case Url.ACCION_GUARDAR:
                 case Url.ACCION_MODIFICAR:
                 case Url.ACCION_BORRAR:
-                    RequestContext.getCurrentInstance().update("frmAfiliados");
+                    PrimeFaces.current().ajax().update("frmAfiliados");
                     break;
                 case Url.ACCION_LISTAR:
                     break;

@@ -18,6 +18,7 @@ import com.saviasaludeps.intrasavia.dominio.especial.PeIpsPrograma;
 import com.saviasaludeps.intrasavia.dominio.especial.PePrograma;
 import com.saviasaludeps.intrasavia.dominio.especial.PeUsuariosPrograma;
 import com.saviasaludeps.intrasavia.web.especial.servicio.GestionAfiliadosPEServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.io.File;
 import java.io.FileInputStream;
@@ -34,11 +35,12 @@ import javax.faces.bean.ViewScoped;
 import javax.faces.context.ExternalContext;
 import javax.faces.context.FacesContext;
 import org.apache.commons.io.FilenameUtils;
-import org.primefaces.context.RequestContext;
+import org.primefaces.PrimeFaces;
 import org.primefaces.event.FileUploadEvent;
+import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
-import org.primefaces.model.UploadedFile;
+import org.primefaces.model.file.UploadedFile;
 
 /**
  *
@@ -112,12 +114,12 @@ public class GestionAfiliadosPEBean extends Url {
                 private List<PeAfiliadosPrograma> listAfiliadosProgramas;
 
                 @Override
-                public List<PeAfiliadosPrograma> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<PeAfiliadosPrograma> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     listAfiliadosProgramas = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
@@ -470,11 +472,9 @@ public class GestionAfiliadosPEBean extends Url {
         getObjeto().setId(id);
         super.setAccion(ACCION_VER);
         getAfiliadosPEServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmVerAfiliado");
-        RequestContext.getCurrentInstance().update("frmVerAfiliado");
-        RequestContext.getCurrentInstance().reset("frmVer");
-        RequestContext.getCurrentInstance().update("frmVer");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        PrimeFaces.current().ajax().update("frmVerAfiliado");
+        PrimeFaces.current().ajax().update("frmVer");
+        PrimeFaces.current().executeScript("PF('dialogoVer').show()");
         procesoFinal();
     }
 
@@ -483,11 +483,9 @@ public class GestionAfiliadosPEBean extends Url {
         super.setDoAccion(ACCION_CREAR);
         getAfiliadosPEServicio().Accion(this);
         cambiarCausas();
-        RequestContext.getCurrentInstance().reset("frmCrear");
-        RequestContext.getCurrentInstance().update("frmCrear");
-        RequestContext.getCurrentInstance().reset("frmAfiliado");
-        RequestContext.getCurrentInstance().update("frmAfiliado");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
+        PrimeFaces.current().ajax().update("frmCrear");
+        PrimeFaces.current().ajax().update("frmAfiliado");
+        PrimeFaces.current().executeScript("PF('dialogoCrear').show()");
         procesoFinal();
     }
 
@@ -498,8 +496,8 @@ public class GestionAfiliadosPEBean extends Url {
         getAfiliadosPEServicio().Accion(this);
 
         if (!mensajeConfirma.isEmpty()) {
-            RequestContext.getCurrentInstance().update("frmConfirmaPA");
-            RequestContext.getCurrentInstance().execute("PF('dialogoProgAfil').show()");
+            PrimeFaces.current().ajax().update("frmConfirmaPA");
+            PrimeFaces.current().executeScript("PF('dialogoProgAfil').show()");
         }
     }
 
@@ -508,7 +506,7 @@ public class GestionAfiliadosPEBean extends Url {
         super.setDoAccion(ACCION_GUARDAR);
         getAfiliadosPEServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide()");
+            PrimeFaces.current().executeScript("PF('dialogoCrear').hide()");
         }
         procesoFinal();
     }
@@ -518,11 +516,9 @@ public class GestionAfiliadosPEBean extends Url {
         super.setAccion(ACCION_EDITAR);
         getAfiliadosPEServicio().Accion(this);
         cambiarCausas();
-        RequestContext.getCurrentInstance().reset("frmEditarAfiliado");
-        RequestContext.getCurrentInstance().update("frmEditarAfiliado");
-        RequestContext.getCurrentInstance().reset("frmEditar");
-        RequestContext.getCurrentInstance().update("frmEditar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
+        PrimeFaces.current().ajax().update("frmEditarAfiliado");
+        PrimeFaces.current().ajax().update("frmEditar");
+        PrimeFaces.current().executeScript("PF('dialogoEditar').show()");
         procesoFinal();
     }
 
@@ -530,7 +526,7 @@ public class GestionAfiliadosPEBean extends Url {
         super.setAccion(ACCION_MODIFICAR);
         getAfiliadosPEServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoEditar').hide();");
         }
         procesoFinal();
     }
@@ -539,7 +535,7 @@ public class GestionAfiliadosPEBean extends Url {
         getObjeto().setId(id);
         super.setAccion(ACCION_BORRAR);
         getAfiliadosPEServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmGestion");
+        PrimeFaces.current().ajax().update("frmGestion");
         procesoFinal();
     }
 
@@ -599,14 +595,14 @@ public class GestionAfiliadosPEBean extends Url {
             if (getObjeto().getAsegAfiliado() == null) {
                 this.addError("No se encontro ningún afiliado");
                 getObjeto().setAsegAfiliado(new AsegAfiliado());
-                RequestContext.getCurrentInstance().update("frmAfiliado:panelAfiliado");
+                PrimeFaces.current().ajax().update("frmAfiliado:panelAfiliado");
                 generarMensajes();
             } else if (getObjeto().getAsegAfiliado().getId() != null && getObjeto().getAsegAfiliado().getMaeEstadoAfiliacion() != IDENTIFICADOR_ESTADO_ACTIVO_AFILIACION) {
                 setEstadoAfiliado(hashEstadosAfiliacion.get(getObjeto().getAsegAfiliado().getMaeEstadoAfiliacion()).getNombre());
-                RequestContext.getCurrentInstance().update("frmConfirma");
-                RequestContext.getCurrentInstance().execute("PF('dialogoConfirma').show()");
+                PrimeFaces.current().ajax().update("frmConfirma");
+                PrimeFaces.current().executeScript("PF('dialogoConfirma').show()");
             } else if (getObjeto().getAsegAfiliado() != null && getObjeto().getAsegAfiliado().getMaeEstadoAfiliacion() == IDENTIFICADOR_ESTADO_ACTIVO_AFILIACION) {
-                RequestContext.getCurrentInstance().update("frmAfiliado:panelAfiliado");
+                PrimeFaces.current().ajax().update("frmAfiliado:panelAfiliado");
             }
         } catch (Exception ex) {
             getObjeto().setAsegAfiliado(new AsegAfiliado());
@@ -618,28 +614,28 @@ public class GestionAfiliadosPEBean extends Url {
         super.setAccion(ACCION_CREAR);
         super.setDoAccion(ACCION_LISTAR);
         getAfiliadosPEServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmCrear:SomResponsable");
-        RequestContext.getCurrentInstance().update("frmCrear:SomIps");
+        PrimeFaces.current().ajax().update("frmCrear:SomResponsable");
+        PrimeFaces.current().ajax().update("frmCrear:SomIps");
     }
 
     public void continuar() {
-        RequestContext.getCurrentInstance().execute("PF('dialogoConfirma').hide()");
-        RequestContext.getCurrentInstance().update("frmAfiliado:panelAfiliado");
+        PrimeFaces.current().executeScript("PF('dialogoConfirma').hide()");
+        PrimeFaces.current().ajax().update("frmAfiliado:panelAfiliado");
     }
 
     public void cancelar() {
         getObjeto().setAsegAfiliado(new AsegAfiliado());
-        RequestContext.getCurrentInstance().execute("PF('dialogoConfirma').hide()");
-        RequestContext.getCurrentInstance().update("frmAfiliado:panelAfiliado");
+        PrimeFaces.current().executeScript("PF('dialogoConfirma').hide()");
+        PrimeFaces.current().ajax().update("frmAfiliado:panelAfiliado");
     }
 
     public void agregarAfiliado() {
-        RequestContext.getCurrentInstance().update("frmAfiliado:panelAfiliado");
+        PrimeFaces.current().ajax().update("frmAfiliado:panelAfiliado");
     }
 
     public void quitarAfiliado() {
         getObjeto().setAsegAfiliado(new AsegAfiliado());
-        RequestContext.getCurrentInstance().update("frmAfiliado:panelAfiliado");
+        PrimeFaces.current().ajax().update("frmAfiliado:panelAfiliado");
     }
 
     public List<Maestro> completarDx(String query) {
@@ -835,14 +831,14 @@ public class GestionAfiliadosPEBean extends Url {
 
             peAdjuntos.remove(borrarObj);
 
-            objectoAdjunto.setAdjuntoStream(archivoAdjunto.getInputstream());
+            objectoAdjunto.setAdjuntoStream(event.getFile().getInputStream());
             String nombreAdjunto = FilenameUtils.getName(event.getFile().getFileName());
             int indiceExtension = nombreAdjunto.lastIndexOf(".");
             objectoAdjunto.setExtensión(nombreAdjunto.substring(indiceExtension, nombreAdjunto.length()));
             objectoAdjunto.setNombre(nombreAdjunto.substring(0, indiceExtension));
             peAdjuntos.add(objectoAdjunto);
             objectoAdjunto = new PeAdjunto();
-            RequestContext.getCurrentInstance().update("frmAdjunto");
+            PrimeFaces.current().ajax().update("frmAdjunto");
         } catch (IOException ex) {
             this.addError(ex.toString());
             generarMensajes();
@@ -859,7 +855,7 @@ public class GestionAfiliadosPEBean extends Url {
         }
 
         peAdjuntos.remove(borraObjecto);
-        RequestContext.getCurrentInstance().update("frmAdjunto");
+        PrimeFaces.current().ajax().update("frmAdjunto");
     }
 
     public void abrirAdjuntos() {
@@ -867,16 +863,15 @@ public class GestionAfiliadosPEBean extends Url {
         super.setDoAccion(ACCION_CREAR);
         getAfiliadosPEServicio().Accion(this);
         setPeAdjuntos(new ArrayList<>());
-        RequestContext.getCurrentInstance().reset("frmAdjunto");
-        RequestContext.getCurrentInstance().update("frmAdjunto");
-        RequestContext.getCurrentInstance().execute("PF('dialogoAdjuntos').show()");
+        PrimeFaces.current().ajax().update("frmAdjunto");
+        PrimeFaces.current().executeScript("PF('dialogoAdjuntos').show()");
     }
 
     public void guardarAdjunto() {
         super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_GUARDAR);
         getAfiliadosPEServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmAdjunto");
+        PrimeFaces.current().ajax().update("frmAdjunto");
         procesoFinal();
         setPeAdjuntos(new ArrayList<>());
     }
@@ -915,28 +910,25 @@ public class GestionAfiliadosPEBean extends Url {
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_CREAR);
         getAfiliadosPEServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmGestionAfiliado");
-        RequestContext.getCurrentInstance().update("frmGestionAfiliado");
-        RequestContext.getCurrentInstance().reset("frmGestionPrograma");
-        RequestContext.getCurrentInstance().update("frmGestionPrograma");
-        RequestContext.getCurrentInstance().execute("PF('dialogoGestiones').show()");
+        PrimeFaces.current().ajax().update("frmGestionAfiliado");
+        PrimeFaces.current().ajax().update("frmGestionPrograma");
+        PrimeFaces.current().executeScript("PF('dialogoGestiones').show()");
     }
 
     public void crearGestion() {
         setObjetoGestion(new PeGestion());
-        RequestContext.getCurrentInstance().reset("frmGestiones");
-        RequestContext.getCurrentInstance().update("frmGestiones");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrearGestion').show()");
+        PrimeFaces.current().ajax().update("frmGestiones");
+        PrimeFaces.current().executeScript("PF('dialogoCrearGestion').show()");
     }
 
     public void guardarGestiones() {
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_GUARDAR);
         getAfiliadosPEServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmGestionAfiliado");
-        RequestContext.getCurrentInstance().update("frmGestionPrograma");
+        PrimeFaces.current().ajax().update("frmGestionAfiliado");
+        PrimeFaces.current().ajax().update("frmGestionPrograma");
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrearGestion').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoCrearGestion').hide();");
         }
         procesoFinal();
     }
@@ -954,15 +946,19 @@ public class GestionAfiliadosPEBean extends Url {
     private void procesoFinal() {
         switch (getAccion()) {
             case Url.ACCION_VER:
+                break;
             case Url.ACCION_CREAR:
+                break;
             case Url.ACCION_EDITAR:
                 crearLog(getObjeto().toString());
                 break;
             case Url.ACCION_GUARDAR:
+                break;
             case Url.ACCION_MODIFICAR:
+                break;
             case Url.ACCION_BORRAR:
                 crearLog(getObjeto().toString());
-                RequestContext.getCurrentInstance().update("frmGestion");
+                PrimeFaces.current().ajax().update("frmGestion");
                 break;
             case Url.ACCION_LISTAR:
                 crearLog(getObjeto().toString());

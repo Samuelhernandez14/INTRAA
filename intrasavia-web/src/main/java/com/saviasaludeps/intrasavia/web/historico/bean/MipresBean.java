@@ -18,6 +18,7 @@ import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
 import com.saviasaludeps.intrasavia.web.historico.servicio.MipresServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.web.utilidades.Util;
 import java.util.HashMap;
@@ -26,7 +27,8 @@ import java.util.Map;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import org.primefaces.context.RequestContext;
+import org.primefaces.PrimeFaces;
+import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 
@@ -74,12 +76,12 @@ public class MipresBean extends Url {
                 private List<CtMipresPrescripcionObj> vendedores;
 
                 @Override
-                public List<CtMipresPrescripcionObj> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<CtMipresPrescripcionObj> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     vendedores = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
@@ -316,23 +318,23 @@ public class MipresBean extends Url {
         super.setAccion(ACCION_VER);
         getMipresServicio().Accion(this);
         if(getObjeto().getTecnologica().equals("Nutricionales")) {
-            RequestContext.getCurrentInstance().update("frmVerNutricionales");
-            RequestContext.getCurrentInstance().execute("PF('dialogoVerNutricionales').show()");
+            PrimeFaces.current().ajax().update("frmVerNutricionales");
+            PrimeFaces.current().executeScript("PF('dialogoVerNutricionales').show()");
         } else if (getObjeto().getTecnologica().equals("Dispositivos")) {
-            RequestContext.getCurrentInstance().update("frmVerDispositivos");
-            RequestContext.getCurrentInstance().execute("PF('dialogoVerDispositivos').show()");
+            PrimeFaces.current().ajax().update("frmVerDispositivos");
+            PrimeFaces.current().executeScript("PF('dialogoVerDispositivos').show()");
         } else if (getObjeto().getTecnologica().equals("Medicamentos")) {
-            RequestContext.getCurrentInstance().update("frmVerMedicamentos");
-            RequestContext.getCurrentInstance().execute("PF('dialogoVerMedicamentos').show()");
+            PrimeFaces.current().ajax().update("frmVerMedicamentos");
+            PrimeFaces.current().executeScript("PF('dialogoVerMedicamentos').show()");
         } else if (getObjeto().getTecnologica().equals("Procedimientos")) {
-            RequestContext.getCurrentInstance().update("frmVer");
-            RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+            PrimeFaces.current().ajax().update("frmVer");
+            PrimeFaces.current().executeScript("PF('dialogoVer').show()");
         } else if (getObjeto().getTecnologica().equals("Complementarios")) {
-            RequestContext.getCurrentInstance().update("frmVerComplementarios");
-            RequestContext.getCurrentInstance().execute("PF('dialogoVerComplementarios').show()");
+            PrimeFaces.current().ajax().update("frmVerComplementarios");
+            PrimeFaces.current().executeScript("PF('dialogoVerComplementarios').show()");
         }else {
-            RequestContext.getCurrentInstance().update("frmVer");
-            RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+            PrimeFaces.current().ajax().update("frmVer");
+            PrimeFaces.current().executeScript("PF('dialogoVer').show()");
         }
         procesoFinal();
     }
@@ -341,8 +343,8 @@ public class MipresBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getMipresServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVerPlan");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVerPlan').show()");
+        PrimeFaces.current().ajax().update("frmVerPlan");
+        PrimeFaces.current().executeScript("PF('dialogoVerPlan').show()");
         procesoFinal();
     }
 
@@ -350,17 +352,16 @@ public class MipresBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getMipresServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVerPortabilidades");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVerPortabilidades').show()");
+        PrimeFaces.current().ajax().update("frmVerPortabilidades");
+        PrimeFaces.current().executeScript("PF('dialogoVerPortabilidades').show()");
         procesoFinal();
     }
 
     public void crear() {
         super.setAccion(ACCION_CREAR);
         getMipresServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
-        RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
+        PrimeFaces.current().ajax().update("frmCrear:panelCrear");
+        PrimeFaces.current().executeScript("PF('dialogoCrear').show()");
         procesoFinal();
     }
 
@@ -368,7 +369,7 @@ public class MipresBean extends Url {
         super.setAccion(ACCION_GUARDAR);
         getMipresServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoCrear').hide();");
         }
         procesoFinal();
     }
@@ -377,9 +378,8 @@ public class MipresBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_EDITAR);
         getMipresServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
+        PrimeFaces.current().ajax().update("frmEditar:panelEditar");
+        PrimeFaces.current().executeScript("PF('dialogoEditar').show()");
         procesoFinal();
     }
 
@@ -387,7 +387,7 @@ public class MipresBean extends Url {
         super.setAccion(ACCION_MODIFICAR);
         getMipresServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoEditar').hide();");
         }
         procesoFinal();
     }
@@ -406,7 +406,7 @@ public class MipresBean extends Url {
                 case Url.ACCION_GUARDAR:
                 case Url.ACCION_MODIFICAR:
                 case Url.ACCION_BORRAR:
-                    RequestContext.getCurrentInstance().update("frmMipress");
+                    PrimeFaces.current().ajax().update("frmMipress");
                     break;
                 case Url.ACCION_LISTAR:
                     break;

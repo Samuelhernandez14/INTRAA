@@ -16,10 +16,10 @@ import javax.faces.component.UIForm;
 import javax.faces.component.html.HtmlOutputText;
 import javax.faces.component.html.HtmlPanelGrid;
 import javax.faces.context.FacesContext;
+import org.primefaces.PrimeFaces;
 import org.primefaces.component.commandbutton.CommandButton;
 import org.primefaces.component.dialog.Dialog;
 import org.primefaces.component.graphicimage.GraphicImage;
-import org.primefaces.context.RequestContext;
 
 /**
  *
@@ -132,7 +132,7 @@ public class Util {
             form.getChildren().add(button);
             dialog.getChildren().add(form);
 
-            RequestContext.getCurrentInstance().execute("PF('dialogoMensaje').show()");
+            PrimeFaces.current().executeScript("PF('dialogoMensaje').show()");
             UIComponent panelGroup = fc.getViewRoot().findComponent(contenedor);
             panelGroup.getChildren().add(dialog);
         } catch (Exception e) {

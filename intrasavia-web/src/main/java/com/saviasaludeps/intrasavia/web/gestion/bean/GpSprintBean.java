@@ -10,6 +10,7 @@ import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.gestion.GpSprint;
 import com.saviasaludeps.intrasavia.dominio.gestion.Solicitud;
 import com.saviasaludeps.intrasavia.web.gestion.servicio.GpSprintServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.ArrayList;
 import java.util.List;
@@ -17,8 +18,9 @@ import java.util.Map;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import org.primefaces.context.RequestContext;
+import org.primefaces.PrimeFaces;
 import org.primefaces.event.SelectEvent;
+import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 
@@ -53,12 +55,12 @@ public class GpSprintBean extends Url {
                 private List<GpSprint> sprints;
 
                 @Override
-                public List<GpSprint> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<GpSprint> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     sprints = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
@@ -86,13 +88,13 @@ public class GpSprintBean extends Url {
                 private List<Solicitud> solicitudes;
 
                 @Override
-                public List<Solicitud> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<Solicitud> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     setParamConsulta2(new ParamConsulta());
                     getParamConsulta2().setPrimerRegistro(primerRegistro);
                     getParamConsulta2().setRegistrosPagina(registrosPagina);
                     getParamConsulta2().setOrden(orden);
                     getParamConsulta2().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta2().setFiltros(filtros);
+                    getParamConsulta2().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescarSolicitudes();
                     solicitudes = getListaSolicitudes();
                     setRowCount(getParamConsulta2().getCantidadRegistros());
@@ -236,8 +238,8 @@ public class GpSprintBean extends Url {
     }
     
     public void consultarSolicitudes() {
-        //RequestContext.getCurrentInstance().update("frmSolicitudLista");
-        RequestContext.getCurrentInstance().execute("PF('dialogoSolicitudLista').show()");
+        //PrimeFaces.current().ajax().update("frmSolicitudLista");
+        PrimeFaces.current().executeScript("PF('dialogoSolicitudLista').show()");
     }
     
     public void refrescarSolicitudes() {
@@ -250,9 +252,9 @@ public class GpSprintBean extends Url {
             getObjeto().setGpSolicitudesList(new ArrayList());
         }
         getObjeto().getGpSolicitudesList().add(soliciud);
-        RequestContext.getCurrentInstance().update("frmCrear:pCrearSprintSolicitudes");
-        RequestContext.getCurrentInstance().update("frmEditar:pEditarSprintSolicitudes");
-        RequestContext.getCurrentInstance().execute("PF('dialogoSolicitudLista').hide()");         
+        PrimeFaces.current().ajax().update("frmCrear:pCrearSprintSolicitudes");
+        PrimeFaces.current().ajax().update("frmEditar:pEditarSprintSolicitudes");
+        PrimeFaces.current().executeScript("PF('dialogoSolicitudLista').hide()");         
     }
     
     public void borrarSolicitud(int idSolicitud) {
@@ -269,8 +271,8 @@ public class GpSprintBean extends Url {
         });
         if(!isError()) {
             getObjeto().setGpSolicitudesList(newList);
-            RequestContext.getCurrentInstance().update("frmCrear:pCrearSprintSolicitudes");
-            RequestContext.getCurrentInstance().update("frmEditar:pEditarSprintSolicitudes");
+            PrimeFaces.current().ajax().update("frmCrear:pCrearSprintSolicitudes");
+            PrimeFaces.current().ajax().update("frmEditar:pEditarSprintSolicitudes");
         } else {
             generarMensajes();
         }
@@ -282,38 +284,38 @@ public class GpSprintBean extends Url {
             //crearLog(getObjeto().toString());
             switch (getAccion()) {
                 case Url.ACCION_CREAR:
-                    RequestContext.getCurrentInstance().update("frmCrear");
-                    RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
+                    PrimeFaces.current().ajax().update("frmCrear");
+                    PrimeFaces.current().executeScript("PF('dialogoCrear').show()");
                     break;
                 case Url.ACCION_GUARDAR:
-                    RequestContext.getCurrentInstance().update("frmSprints");
-                    RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide()");
+                    PrimeFaces.current().ajax().update("frmSprints");
+                    PrimeFaces.current().executeScript("PF('dialogoCrear').hide()");
                     break;
                 case Url.ACCION_EDITAR:
-                    RequestContext.getCurrentInstance().update("frmEditar");
-                    RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
+                    PrimeFaces.current().ajax().update("frmEditar");
+                    PrimeFaces.current().executeScript("PF('dialogoEditar').show()");
                     break;
                 case Url.ACCION_MODIFICAR:
-                    RequestContext.getCurrentInstance().update("frmSprints");
-                    RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide()");
+                    PrimeFaces.current().ajax().update("frmSprints");
+                    PrimeFaces.current().executeScript("PF('dialogoEditar').hide()");
                     break;
                 case Url.ACCION_VER:
-                    RequestContext.getCurrentInstance().update("frmVer");
-                    RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+                    PrimeFaces.current().ajax().update("frmVer");
+                    PrimeFaces.current().executeScript("PF('dialogoVer').show()");
                     break;
                 case Url.ACCION_BORRAR:
-                    RequestContext.getCurrentInstance().update("frmSprints");
+                    PrimeFaces.current().ajax().update("frmSprints");
                     break;
                 case Url.ACCION_LISTAR:
-                    RequestContext.getCurrentInstance().update("frmSprints");
+                    PrimeFaces.current().ajax().update("frmSprints");
                     break;
                 case Url.ACCION_ADICIONAL_2:
-                    RequestContext.getCurrentInstance().update("frmSprints");
+                    PrimeFaces.current().ajax().update("frmSprints");
                     break;
             }
         } else {
             if (getAccion() == Url.ACCION_LISTAR) {
-                RequestContext.getCurrentInstance().update("frmSprints");
+                PrimeFaces.current().ajax().update("frmSprints");
             }
         }
         generarMensajes();

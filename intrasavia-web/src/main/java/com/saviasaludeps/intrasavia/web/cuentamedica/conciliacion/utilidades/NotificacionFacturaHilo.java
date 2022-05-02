@@ -36,6 +36,7 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.ws.rs.core.Response;
+import org.primefaces.shaded.json.JSONException;
 
 /**
  *
@@ -288,7 +289,7 @@ public class NotificacionFacturaHilo extends Thread {
             getBuildErrores().append(prefijoError);
             getBuildErrores().append(ex.getMessage());
             Logger.getLogger(prefijoError + NotificacionFacturaHilo.class.getName()).log(Level.SEVERE, null, ex);
-        } catch (JsonSyntaxException | org.primefaces.json.JSONException ex) {
+        } catch (JsonSyntaxException | JSONException ex) {
             getBuildErrores().append(" ->");
             getBuildErrores().append(prefijoError);
             getBuildErrores().append(ex.getMessage());

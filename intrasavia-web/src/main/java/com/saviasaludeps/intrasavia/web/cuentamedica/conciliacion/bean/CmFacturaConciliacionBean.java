@@ -16,6 +16,7 @@ import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteCon
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.ReporteRespuestaGlosa;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmFacturaConciliacionServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_ADICIONAL_3;
 import java.io.ByteArrayInputStream;
@@ -45,12 +46,13 @@ import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellStyle;
 import org.apache.poi.ss.usermodel.IndexedColors;
 import org.apache.poi.ss.usermodel.Row;
-import org.primefaces.context.RequestContext;
+import org.primefaces.PrimeFaces;
 import org.primefaces.event.RowEditEvent;
 import org.primefaces.event.SelectEvent;
 import org.primefaces.event.ToggleSelectEvent;
 import org.primefaces.event.UnselectEvent;
 import org.primefaces.model.DefaultStreamedContent;
+import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import org.primefaces.model.StreamedContent;
@@ -139,12 +141,12 @@ public final class CmFacturaConciliacionBean extends Url {
                 private List<CmFactura> lista;
 
                 @Override
-                public List<CmFactura> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<CmFactura> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     lista = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
@@ -468,7 +470,7 @@ public final class CmFacturaConciliacionBean extends Url {
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
         getCmFacturaConciliacionServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmConciliaciones");        
+        PrimeFaces.current().ajax().update("frmConciliaciones");        
     }
     
     public void refrescarGlosaRespuesta() {
@@ -505,8 +507,8 @@ public final class CmFacturaConciliacionBean extends Url {
         getCmFacturaConciliacionServicio().Accion(this);
         inicializarTableDetalles(_id);
         inicializarTablaGlosaRespuesta( _id );
-        RequestContext.getCurrentInstance().update("frmVer");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        PrimeFaces.current().ajax().update("frmVer");
+        PrimeFaces.current().executeScript("PF('dialogoVer').show()");
         procesoFinal();
     }
     
@@ -516,9 +518,8 @@ public final class CmFacturaConciliacionBean extends Url {
         super.setDoAccion(ACCION_VER_RESPUESTA_GLOSA);
         getCmFacturaConciliacionServicio().Accion(this);
         inicializarTablaGlosaRespuestaDetalles( _idGlosaRespuesta);
-        RequestContext.getCurrentInstance().reset("frmVerGlosaRespuesas");
-        RequestContext.getCurrentInstance().update("frmVerGlosaRespuesas");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVerGlosaRespuestaDetalles').show()");
+        PrimeFaces.current().ajax().update("frmVerGlosaRespuesas");
+        PrimeFaces.current().executeScript("PF('dialogoVerGlosaRespuestaDetalles').show()");
         procesoFinal();
     }
     
@@ -601,9 +602,8 @@ public final class CmFacturaConciliacionBean extends Url {
                         
             if (!this.isError()) {              
                 getHashFacturasSelecionadas().clear();
-                RequestContext.getCurrentInstance().reset("frmResponderConciliaciones");
-                RequestContext.getCurrentInstance().update("frmResponderConciliaciones");
-                RequestContext.getCurrentInstance().execute("PF('dialogoGestionarConciliaciones').show()");
+                PrimeFaces.current().ajax().update("frmResponderConciliaciones");
+                PrimeFaces.current().executeScript("PF('dialogoGestionarConciliaciones').show()");
             }
    
         }
@@ -628,8 +628,8 @@ public final class CmFacturaConciliacionBean extends Url {
             inicializarTableDetallesSinPaginar();
             actualizarSumatoriaValores();
             actualizaBloqueoFactura(true);
-            RequestContext.getCurrentInstance().update("frmVerConciliacionIndividual");
-            RequestContext.getCurrentInstance().execute("PF('dialogoVerConciliacionIndividual').show()");
+            PrimeFaces.current().ajax().update("frmVerConciliacionIndividual");
+            PrimeFaces.current().executeScript("PF('dialogoVerConciliacionIndividual').show()");
         }
         
         procesoFinal();
@@ -638,17 +638,15 @@ public final class CmFacturaConciliacionBean extends Url {
     public void verReponderConciliacionIndividual( ) {
         this.getObjeto().getCmGlosaRespuestaDetalle().setTipoEstadoRespuesta(0);
         this.getObjeto().getCmGlosaRespuestaDetalle().setObservacion("");
-        RequestContext.getCurrentInstance().reset("frmReponderConciliacion");
-        RequestContext.getCurrentInstance().update("frmReponderConciliacion");
-        RequestContext.getCurrentInstance().execute("PF('dialogoRegistrarConciliacion').show()");
+        PrimeFaces.current().ajax().update("frmReponderConciliacion");
+        PrimeFaces.current().executeScript("PF('dialogoRegistrarConciliacion').show()");
     }
     
      public void verReponderConciliacionMasiva( ) {
         this.getCmConciliacion().setTipoEstadoRespuesta(0);
         this.getCmConciliacion().setObservacion("");
-        RequestContext.getCurrentInstance().reset("frmReponderConciliacionMasiva");
-        RequestContext.getCurrentInstance().update("frmReponderConciliacionMasiva");
-        RequestContext.getCurrentInstance().execute("PF('dialogoRegistrarConciliacionMasiva').show()");
+        PrimeFaces.current().ajax().update("frmReponderConciliacionMasiva");
+        PrimeFaces.current().executeScript("PF('dialogoRegistrarConciliacionMasiva').show()");
     }
     
     private void procesoFinal() {
@@ -671,7 +669,7 @@ public final class CmFacturaConciliacionBean extends Url {
                 case Url.ACCION_MODIFICAR:
                 case Url.ACCION_BORRAR:
                     crearLog(descLog);
-                    RequestContext.getCurrentInstance().update("frmConciliaciones");
+                    PrimeFaces.current().ajax().update("frmConciliaciones");
                     break;
                 case Url.ACCION_LISTAR:
                     crearLog(getObjeto().toString());
@@ -686,7 +684,7 @@ public final class CmFacturaConciliacionBean extends Url {
                             descLog = descLog.length() > 2045 ? descLog.substring(0, 2040) : descLog;
                             crearLog("Crear Conciliación Masiva", descLog);
                             setFacturasAfectadasLog("");
-                            RequestContext.getCurrentInstance().update("frmConciliaciones");
+                            PrimeFaces.current().ajax().update("frmConciliaciones");
                             break;
                     }
                     break;
@@ -695,7 +693,7 @@ public final class CmFacturaConciliacionBean extends Url {
                     switch (getDoAccion()) {
                         case ACCION_GUARDAR_CONCILIACION_IN:
                               crearLog("Crear Conciliación Individual", descLog);
-                              RequestContext.getCurrentInstance().update("frmConciliaciones");
+                              PrimeFaces.current().ajax().update("frmConciliaciones");
                             break;
                     }
                     break;
@@ -709,12 +707,12 @@ public final class CmFacturaConciliacionBean extends Url {
          lazyDetalles = new LazyDataModel<CmDetalle>() {
                 private List<CmDetalle> lista;
                 @Override
-                public List<CmDetalle> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<CmDetalle> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsultaServicios().setPrimerRegistro(primerRegistro);
                     getParamConsultaServicios().setRegistrosPagina(registrosPagina);
                     getParamConsultaServicios().setOrden(orden);
                     getParamConsultaServicios().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsultaServicios().setFiltros(filtros);
+                    getParamConsultaServicios().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescarDetalles();
                     lista = getRegistrosDetalles();
                     setRowCount(getParamConsultaServicios().getCantidadRegistros());
@@ -746,12 +744,12 @@ public final class CmFacturaConciliacionBean extends Url {
              private List<CmGlosaRespuesta> lista;
 
              @Override
-             public List<CmGlosaRespuesta> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+             public List<CmGlosaRespuesta> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                  getParamConsultaRespuestaGlosa().setPrimerRegistro(primerRegistro);
                  getParamConsultaRespuestaGlosa().setRegistrosPagina(registrosPagina);
                  getParamConsultaRespuestaGlosa().setOrden(orden);
                  getParamConsultaRespuestaGlosa().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                 getParamConsultaRespuestaGlosa().setFiltros(filtros);
+                 getParamConsultaRespuestaGlosa().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                  refrescarGlosaRespuesta();
                  lista = getRegistrosGlosaRespuesta();
                  setRowCount(getParamConsultaRespuestaGlosa().getCantidadRegistros());
@@ -782,12 +780,12 @@ public final class CmFacturaConciliacionBean extends Url {
          lazyGlosaRespuestaDetalle = new LazyDataModel<CmGlosaRespuestaDetalle>() {
                 private List<CmGlosaRespuestaDetalle> lista;
                 @Override
-                public List<CmGlosaRespuestaDetalle> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<CmGlosaRespuestaDetalle> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsultaDestallesGlosa().setPrimerRegistro(primerRegistro);
                     getParamConsultaDestallesGlosa().setRegistrosPagina(registrosPagina);
                     getParamConsultaDestallesGlosa().setOrden(orden);
                     getParamConsultaDestallesGlosa().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsultaDestallesGlosa().setFiltros(filtros);
+                    getParamConsultaDestallesGlosa().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescarGlosaRespuestaDetalle();
                     lista = getRegistrosGlosaRespuestaDetalle();
                     setRowCount(getParamConsultaDestallesGlosa().getCantidadRegistros());
@@ -889,36 +887,33 @@ public final class CmFacturaConciliacionBean extends Url {
          }
      
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoRegistrarConciliacionMasiva').hide();");
-            RequestContext.getCurrentInstance().execute("PF('dialogoGestionarConciliaciones').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoRegistrarConciliacionMasiva').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoGestionarConciliaciones').hide();");
         } else {
-            RequestContext.getCurrentInstance().execute("PF('dialogoRegistrarConciliacionMasiva').hide();");
-            RequestContext.getCurrentInstance().reset("frmResponderConciliaciones");
-            RequestContext.getCurrentInstance().update("frmResponderConciliaciones");
+            PrimeFaces.current().executeScript("PF('dialogoRegistrarConciliacionMasiva').hide();");
+            PrimeFaces.current().ajax().update("frmResponderConciliaciones");
             procesoFinal();
         }
    
     }
     
     public void habilitarBusquedaUsuarioMultiple(){
-        RequestContext.getCurrentInstance().reset("frmConciliaciones");
-        RequestContext.getCurrentInstance().update("frmConciliaciones"); 
+        PrimeFaces.current().ajax().update("frmConciliaciones"); 
     }
     
     public void mostrarMensajeGeneral(String mensaje) {
         setMensajeGeneral(mensaje);
-        RequestContext.getCurrentInstance().reset("frmObservacion");
-        RequestContext.getCurrentInstance().update("frmObservacion");
-        RequestContext.getCurrentInstance().execute("PF('dlgMsg').show();");
+        PrimeFaces.current().ajax().update("frmObservacion");
+        PrimeFaces.current().executeScript("PF('dlgMsg').show();");
     }
     
     public void actualizarPanelMostrarMensaje( ) {
-        RequestContext.getCurrentInstance().update("frmObservacion");
+        PrimeFaces.current().ajax().update("frmObservacion");
     }
     
     public void cerrarVentanaConciliacionMasiva(){
         actualizaBloqueoFacturas( false );
-        RequestContext.getCurrentInstance().execute("PF('tablaWidgetFacturas').unselectAllRows();");
+        PrimeFaces.current().executeScript("PF('tablaWidgetFacturas').unselectAllRows();");
       
         for(CmFactura factura :  getRegistrosFacturaSelected()){
             factura.setPorcentajePagadoEPS(null);
@@ -997,8 +992,7 @@ public final class CmFacturaConciliacionBean extends Url {
     
     public void refrescarPantallaResponpuestaConcilicionIndividual() {
         limpiarFormularioRepuestaIndividual();
-        RequestContext.getCurrentInstance().reset("frmVerConciliacionIndividual");
-        RequestContext.getCurrentInstance().update("frmVerConciliacionIndividual");
+        PrimeFaces.current().ajax().update("frmVerConciliacionIndividual");
     }
      
     public void responderConciliacionIndividual() {
@@ -1053,12 +1047,11 @@ public final class CmFacturaConciliacionBean extends Url {
          }
 
         if (!super.isError()) { 
-            RequestContext.getCurrentInstance().execute("PF('dialogoRegistrarConciliacion').hide();");
-            RequestContext.getCurrentInstance().execute("PF('dialogoVerConciliacionIndividual').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoRegistrarConciliacion').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoVerConciliacionIndividual').hide();");
         } else {
-            RequestContext.getCurrentInstance().reset("frmVerConciliacionIndividual");
-            RequestContext.getCurrentInstance().update("frmVerConciliacionIndividual");
-            RequestContext.getCurrentInstance().update("frmReponderConciliacion");
+            PrimeFaces.current().ajax().update("frmVerConciliacionIndividual");
+            PrimeFaces.current().ajax().update("frmReponderConciliacion");
             procesoFinal();
         }
 
@@ -1272,14 +1265,13 @@ public final class CmFacturaConciliacionBean extends Url {
     public void cerrarVentanaConciliarRespuestaIndividual() {
         actualizaBloqueoFactura(false);
         setSeleccionarTodosDetalles(false);
-        RequestContext.getCurrentInstance().execute("PF('tablaWidgetDetallesConciliacionIndividual').unselectAllRows();");
+        PrimeFaces.current().executeScript("PF('tablaWidgetDetallesConciliacionIndividual').unselectAllRows();");
         if( getMensajeFaceGeneral() != null &&  !getMensajeFaceGeneral().isEmpty()){
             this.addMensaje(getMensajeFaceGeneral());
-            RequestContext.getCurrentInstance().reset("frmConciliaciones");
-            RequestContext.getCurrentInstance().update("frmConciliaciones");
+            PrimeFaces.current().ajax().update("frmConciliaciones");
             generarMensajes();
         }else{
-             RequestContext.getCurrentInstance().update("frmVerConciliacionIndividual");
+             PrimeFaces.current().ajax().update("frmVerConciliacionIndividual");
         }
     }
      
@@ -1287,8 +1279,7 @@ public final class CmFacturaConciliacionBean extends Url {
         getRegistrosDetalles().clear();
         getRegistrosDetallesFiltrados().clear();
         actualizaBloqueoFactura( false );
-        RequestContext.getCurrentInstance().reset("frmVerConciliacionIndividual:tablaDetalles");
-        RequestContext.getCurrentInstance().update("frmVerConciliacionIndividual:tablaDetalles");
+        PrimeFaces.current().ajax().update("frmVerConciliacionIndividual:tablaDetalles");
         if (super.getMensajes() != null && (super.getMensajes().size() > 0 || super.isError())) {
               super.setDoAccion(ACCION_GUARDAR);
               procesoFinal();
@@ -1354,14 +1345,12 @@ public final class CmFacturaConciliacionBean extends Url {
     
     public void refrescarPantallaResponderConciliacion() {
         limpiarFormularioResponderConciliacion();
-        RequestContext.getCurrentInstance().reset("frmResponderConciliaciones");
-        RequestContext.getCurrentInstance().update("frmResponderConciliaciones");
+        PrimeFaces.current().ajax().update("frmResponderConciliaciones");
     }
     
     public void refrescarLimpiarFormularioCalculoMasivo(){
         limpiarFormularioResponderGlosa();
-        RequestContext.getCurrentInstance().reset("frmVerConciliacionIndividual:panelFormularioCalculoRespuestas");
-        RequestContext.getCurrentInstance().update("frmVerConciliacionIndividual:panelFormularioCalculoRespuestas");
+        PrimeFaces.current().ajax().update("frmVerConciliacionIndividual:panelFormularioCalculoRespuestas");
     }
      
     public void limpiarFormularioResponderGlosa(){
@@ -1434,13 +1423,13 @@ public final class CmFacturaConciliacionBean extends Url {
             }
             actualizarSumatoriaValores();
             limpiarFormularioResponderGlosa();
-            RequestContext.getCurrentInstance().update("frmVerConciliacionIndividual:tablaDetalles");
-            RequestContext.getCurrentInstance().execute("PF('tablaWidgetDetalles').filter();");
-            RequestContext.getCurrentInstance().update("frmVerConciliacionIndividual:pDetallesSumatoria");
+            PrimeFaces.current().ajax().update("frmVerConciliacionIndividual:tablaDetalles");
+            PrimeFaces.current().executeScript("PF('tablaWidgetDetalles').filter();");
+            PrimeFaces.current().ajax().update("frmVerConciliacionIndividual:pDetallesSumatoria");
             
         }else{
              generarMensajes();
-             RequestContext.getCurrentInstance().update("frmVerConciliacionIndividual");
+             PrimeFaces.current().ajax().update("frmVerConciliacionIndividual");
         }
     }
      
@@ -1500,11 +1489,9 @@ public final class CmFacturaConciliacionBean extends Url {
 
             }
 
-            RequestContext.getCurrentInstance().reset("frmVerConciliacionIndividual:pDetallesSumatoria");
-            RequestContext.getCurrentInstance().update("frmVerConciliacionIndividual:pDetallesSumatoria");
+            PrimeFaces.current().ajax().update("frmVerConciliacionIndividual:pDetallesSumatoria");
         } else {
-            RequestContext.getCurrentInstance().reset("frmVerConciliacionIndividual");
-            RequestContext.getCurrentInstance().update("frmVerConciliacionIndividual");
+            PrimeFaces.current().ajax().update("frmVerConciliacionIndividual");
             generarMensajes();
         }  
     }
@@ -1559,7 +1546,7 @@ public final class CmFacturaConciliacionBean extends Url {
             );
         }
         refrescarLimpiarFormularioCalculoMasivo();
-        RequestContext.getCurrentInstance().update("frmVerConciliacionIndividual:panelFormularioCalculoRespuestas");         
+        PrimeFaces.current().ajax().update("frmVerConciliacionIndividual:panelFormularioCalculoRespuestas");         
  
    }
     
@@ -1610,7 +1597,7 @@ public final class CmFacturaConciliacionBean extends Url {
          } 
         
         if ( super.isError() ) {
-               RequestContext.getCurrentInstance().update("frmVerConciliacionIndividual");
+               PrimeFaces.current().ajax().update("frmVerConciliacionIndividual");
         }
         
        actualizarSumatoriaValores();
@@ -1816,9 +1803,7 @@ public final class CmFacturaConciliacionBean extends Url {
             }
             
         }
-
-        RequestContext.getCurrentInstance().reset("frmResponderConciliaciones:panelgFacturaSumatoria");
-        RequestContext.getCurrentInstance().update("frmResponderConciliaciones:panelgFacturaSumatoria");
+        PrimeFaces.current().ajax().update("frmResponderConciliaciones:panelgFacturaSumatoria");
     }
     
     public void aplicarCalculoGrupoFacturas() {
@@ -1877,12 +1862,12 @@ public final class CmFacturaConciliacionBean extends Url {
             }
             actualizarSumatoriaValoresConciliacionMasiva();
             limpiarFormularioRespuestaMasiva();
-            RequestContext.getCurrentInstance().update("frmResponderConciliaciones:tablaRegistros");
-            RequestContext.getCurrentInstance().execute("PF('tablaWidgetDetallesResponder').filter();");
-            RequestContext.getCurrentInstance().update("frmResponderConciliaciones:panelFormularioCalculoRespuestas");
+            PrimeFaces.current().ajax().update("frmResponderConciliaciones:tablaRegistros");
+            PrimeFaces.current().executeScript("PF('tablaWidgetDetallesResponder').filter();");
+            PrimeFaces.current().ajax().update("frmResponderConciliaciones:panelFormularioCalculoRespuestas");
         } else {
              generarMensajes();
-             RequestContext.getCurrentInstance().update("frmResponderConciliaciones");
+             PrimeFaces.current().ajax().update("frmResponderConciliaciones");
         }
 
     }
@@ -2055,13 +2040,12 @@ public final class CmFacturaConciliacionBean extends Url {
     }
     
     public void actualizarPanelObservacion(){
-      RequestContext.getCurrentInstance().update("frmObservacionDetalle");
+      PrimeFaces.current().ajax().update("frmObservacionDetalle");
     }
     
     public void registrarObservacion(){ 
        setDetalleEditadoActual(new CmDetalle());
-       RequestContext.getCurrentInstance().reset("frmObservacionDetalle");
-       RequestContext.getCurrentInstance().update("frmObservacionDetalle");
-       RequestContext.getCurrentInstance().execute("PF('dlgObservacionDetalle').hide()");
+       PrimeFaces.current().ajax().update("frmObservacionDetalle");
+       PrimeFaces.current().executeScript("PF('dlgObservacionDetalle').hide()");
     }
 }

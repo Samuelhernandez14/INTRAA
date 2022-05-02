@@ -14,10 +14,12 @@ import java.util.List;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import org.primefaces.context.RequestContext;
 import org.primefaces.event.RowEditEvent;
 import com.saviasaludeps.intrasavia.web.administracion.servicio.PerfilServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import java.util.Map;
+import org.primefaces.PrimeFaces;
+import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 
@@ -50,12 +52,12 @@ public class PerfilBean extends Url {
 
                 private List<Perfil> lista;
                 @Override
-                public List<Perfil> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<Perfil> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     lista = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
@@ -147,17 +149,16 @@ public class PerfilBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getPerfilServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVer:panelVer");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        PrimeFaces.current().ajax().update("frmVer:panelVer");
+        PrimeFaces.current().executeScript("PF('dialogoVer').show()");
         procesoFinal();
     }
 
     public void crear() {
         super.setAccion(ACCION_CREAR);
         getPerfilServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
-        RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
+        PrimeFaces.current().ajax().update("frmCrear:panelCrear");
+        PrimeFaces.current().executeScript("PF('dialogoCrear').show()");
         procesoFinal();
     }
 
@@ -165,7 +166,7 @@ public class PerfilBean extends Url {
         super.setAccion(ACCION_GUARDAR);
         getPerfilServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoCrear').hide();");
         }
         procesoFinal();
     }
@@ -174,9 +175,8 @@ public class PerfilBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_EDITAR);
         getPerfilServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
+        PrimeFaces.current().ajax().update("frmEditar:panelEditar");
+        PrimeFaces.current().executeScript("PF('dialogoEditar').show()");
         procesoFinal();
     }
 
@@ -184,7 +184,7 @@ public class PerfilBean extends Url {
         super.setAccion(ACCION_MODIFICAR);
         getPerfilServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoEditar').hide();");
         }
         procesoFinal();
     }
@@ -211,7 +211,7 @@ public class PerfilBean extends Url {
                 case Url.ACCION_CREAR:
                 case Url.ACCION_EDITAR:
                     crearLog(getObjeto().toString());
-                    RequestContext.getCurrentInstance().update("frmPerfiles");
+                    PrimeFaces.current().ajax().update("frmPerfiles");
                     break;
                 case Url.ACCION_ADICIONAL_1:
                     if(getDoAccion()==ACCION_MODIFICAR){
@@ -227,8 +227,8 @@ public class PerfilBean extends Url {
     public void editarPermisos(Perfil obj) {
         setObjeto(obj);
         getPerfilServicio().consultarListaPermisos(this);
-        RequestContext.getCurrentInstance().update("frmEditarPermisos:panelEditarPermisos");
-        RequestContext.getCurrentInstance().execute("PF('dialogoEditarPermisos').show()");
+        PrimeFaces.current().ajax().update("frmEditarPermisos:panelEditarPermisos");
+        PrimeFaces.current().executeScript("PF('dialogoEditarPermisos').show()");
         procesoFinal();
     }
     

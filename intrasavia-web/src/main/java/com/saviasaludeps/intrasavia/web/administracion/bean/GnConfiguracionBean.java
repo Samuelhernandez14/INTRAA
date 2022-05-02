@@ -8,18 +8,20 @@ package com.saviasaludeps.intrasavia.web.administracion.bean;
 import com.saviasaludeps.intrasavia.dominio.administracion.GnConfiguracionObj;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.web.administracion.servicio.GnConfiguracionServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.PropApl;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.List;
 import java.util.Map;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import org.primefaces.context.RequestContext;
+import org.primefaces.PrimeFaces;
 import org.primefaces.event.RowEditEvent;
+import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
+import org.springframework.web.servlet.support.RequestContext;
+
 
 /**
  *
@@ -46,12 +48,12 @@ public class GnConfiguracionBean extends Url {
                 private List<GnConfiguracionObj> gnConfiguraciones;
 
                 @Override
-                public List<GnConfiguracionObj> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<GnConfiguracionObj> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     gnConfiguraciones = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
@@ -137,7 +139,7 @@ public class GnConfiguracionBean extends Url {
         getGnConfiguracionServicio().Accion(this);
         setObjeto(new GnConfiguracionObj());
         refrescar();
-        RequestContext.getCurrentInstance().update("frmConfiguracion");        
+        PrimeFaces.current().ajax().update("frmConfiguracion");        
         procesoFinal();
     }
     

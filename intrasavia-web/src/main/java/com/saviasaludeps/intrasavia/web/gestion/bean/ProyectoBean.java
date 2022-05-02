@@ -13,6 +13,7 @@ import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
 import com.saviasaludeps.intrasavia.web.gestion.servicio.ProyectoServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -21,7 +22,8 @@ import java.util.Map;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import org.primefaces.context.RequestContext;
+import org.primefaces.PrimeFaces;
+import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 
@@ -66,12 +68,12 @@ public class ProyectoBean extends Url {
                 private List<Proyecto> vendedores;
 
                 @Override
-                public List<Proyecto> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<Proyecto> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     vendedores = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
@@ -238,17 +240,16 @@ public class ProyectoBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getProyectoServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVer");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        PrimeFaces.current().ajax().update("frmVer");
+        PrimeFaces.current().executeScript("PF('dialogoVer').show()");
         procesoFinal();
     }
 
     public void crear() {
         super.setAccion(ACCION_CREAR);
         getProyectoServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmCrear");
-        RequestContext.getCurrentInstance().update("frmCrear");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
+        PrimeFaces.current().ajax().update("frmCrear");
+        PrimeFaces.current().executeScript("PF('dialogoCrear').show()");
         procesoFinal();
     }
 
@@ -257,7 +258,7 @@ public class ProyectoBean extends Url {
         super.setAccion(ACCION_GUARDAR);
         getProyectoServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoCrear').hide();");
         }
         procesoFinal();
     }
@@ -290,17 +291,15 @@ public class ProyectoBean extends Url {
                 }
             }
         }
-        RequestContext.getCurrentInstance().reset("frmEditar");
-        RequestContext.getCurrentInstance().update("frmEditar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
+        PrimeFaces.current().ajax().update("frmEditar");
+        PrimeFaces.current().executeScript("PF('dialogoEditar').show()");
         procesoFinal();
     }
 
     public void adicionarAgrupador() {
         agrupador = new Agrupador();
-        RequestContext.getCurrentInstance().reset("frmCrearAgrupador");
-        RequestContext.getCurrentInstance().update("frmCrearAgrupador");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrearAgrupador').show()");
+        PrimeFaces.current().ajax().update("frmCrearAgrupador");
+        PrimeFaces.current().executeScript("PF('dialogoCrearAgrupador').show()");
     }
 
     public void guardarAgrupador() {
@@ -312,9 +311,9 @@ public class ProyectoBean extends Url {
         }
         agrupador.setIdInsertar(idInsertar);
         listaAgrupadores.add(agrupador);
-        RequestContext.getCurrentInstance().update("frmCrear:tablaAgrupadores");
-        RequestContext.getCurrentInstance().update("frmEditar:tablaAgrupadores");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrearAgrupador').hide()");
+        PrimeFaces.current().ajax().update("frmCrear:tablaAgrupadores");
+        PrimeFaces.current().ajax().update("frmEditar:tablaAgrupadores");
+        PrimeFaces.current().executeScript("PF('dialogoCrearAgrupador').hide()");
     }
 
     public void retirarAgrupador(int id) {
@@ -325,8 +324,8 @@ public class ProyectoBean extends Url {
                 break;
             }
         }
-        RequestContext.getCurrentInstance().update("frmCrear:tablaAgrupadores");
-        RequestContext.getCurrentInstance().update("frmEditar:tablaAgrupadores");
+        PrimeFaces.current().ajax().update("frmCrear:tablaAgrupadores");
+        PrimeFaces.current().ajax().update("frmEditar:tablaAgrupadores");
     }
 
     public void editarAgrupador(int id) {
@@ -337,9 +336,8 @@ public class ProyectoBean extends Url {
                 break;
             }
         }
-        RequestContext.getCurrentInstance().reset("frmEditarAgrupador");
-        RequestContext.getCurrentInstance().update("frmEditarAgrupador");
-        RequestContext.getCurrentInstance().execute("PF('dialogoEditarAgrupador').show()");
+        PrimeFaces.current().ajax().update("frmEditarAgrupador");
+        PrimeFaces.current().executeScript("PF('dialogoEditarAgrupador').show()");
     }
 
     public void modificarAgrupador() {
@@ -351,8 +349,8 @@ public class ProyectoBean extends Url {
 //            }
 //        }
         agrupador.setIdInsertar(0);
-        RequestContext.getCurrentInstance().update("frmEditar:tablaAgrupadores");
-        RequestContext.getCurrentInstance().execute("PF('dialogoEditarAgrupador').hide()");
+        PrimeFaces.current().ajax().update("frmEditar:tablaAgrupadores");
+        PrimeFaces.current().executeScript("PF('dialogoEditarAgrupador').hide()");
     }
 
     public void borrarAgrupador(int id) {
@@ -363,14 +361,14 @@ public class ProyectoBean extends Url {
                 break;
             }
         }
-        RequestContext.getCurrentInstance().update("frmEditar:tablaAgrupadores");
+        PrimeFaces.current().ajax().update("frmEditar:tablaAgrupadores");
     }
 
     public void modificar() {
         super.setAccion(ACCION_MODIFICAR);
         getProyectoServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoEditar').hide();");
         }
         procesoFinal();
     }
@@ -393,7 +391,7 @@ public class ProyectoBean extends Url {
                 case Url.ACCION_BORRAR:
                 case Url.ACCION_LISTAR:
                     crearLog(getObjeto().toString());
-                    RequestContext.getCurrentInstance().update("frmProyectos");
+                    PrimeFaces.current().ajax().update("frmProyectos");
                     break;
                 case Url.ACCION_ADICIONAL_1:                    
                     break;

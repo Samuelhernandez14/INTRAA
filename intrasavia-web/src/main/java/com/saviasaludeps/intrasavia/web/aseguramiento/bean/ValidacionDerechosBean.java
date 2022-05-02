@@ -9,6 +9,7 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegValidacionDerecho;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.ValidacionDerechosServicioIface;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.ValidacionDerechosServicioImpl;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -25,13 +26,14 @@ import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import org.apache.commons.io.FilenameUtils;
-import org.primefaces.context.RequestContext;
+import org.primefaces.PrimeFaces;
 import org.primefaces.event.FileUploadEvent;
 import org.primefaces.model.DefaultStreamedContent;
+import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import org.primefaces.model.StreamedContent;
-import org.primefaces.model.UploadedFile;
+import org.primefaces.model.file.UploadedFile;
 
 @ManagedBean
 @ViewScoped
@@ -67,12 +69,12 @@ public class ValidacionDerechosBean extends Url {
                 private List<AsegValidacionDerecho> listaValidacionDerechos;
 
                 @Override
-                public List<AsegValidacionDerecho> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<AsegValidacionDerecho> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     listaValidacionDerechos = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
@@ -154,8 +156,8 @@ public class ValidacionDerechosBean extends Url {
         getObjeto().setId(id);
         super.setAccion(ACCION_VER);
         getValidacionDerechosServicio().Accion(this);
-        /*RequestContext.getCurrentInstance().update("frmVer:panelVer");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        /*PrimeFaces.current().ajax().update("frmVer:panelVer");
+        PrimeFaces.current().executeScript("PF('dialogoVer').show()");
         */
         procesoFinal();
     }
@@ -164,9 +166,8 @@ public class ValidacionDerechosBean extends Url {
         this.requeridoReporte = true;
         super.setAccion(ACCION_CREAR);
         getValidacionDerechosServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmCrearValidacionDerechos:panelCrearValidacionDerechos");
-        RequestContext.getCurrentInstance().update("frmCrearValidacionDerechos:panelCrearValidacionDerechos");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrearValidacionDerechos').show()");
+        PrimeFaces.current().ajax().update("frmCrearValidacionDerechos:panelCrearValidacionDerechos");
+        PrimeFaces.current().executeScript("PF('dialogoCrearValidacionDerechos').show()");
         procesoFinal();
     }
 
@@ -175,10 +176,10 @@ public class ValidacionDerechosBean extends Url {
             super.setAccion(ACCION_GUARDAR);
             getValidacionDerechosServicio().Accion(this);
             if (!super.isError()) {
-                RequestContext.getCurrentInstance().execute("PF('dialogoCrearValidacionDerechos').hide()");
+                PrimeFaces.current().executeScript("PF('dialogoCrearValidacionDerechos').hide()");
             } else {
-                RequestContext.getCurrentInstance().update("frmCrearValidacionDerechos:panelCrearValidacionDerechos");
-                RequestContext.getCurrentInstance().execute("PF('dialogoCrearValidacionDerechos').show()");
+                PrimeFaces.current().ajax().update("frmCrearValidacionDerechos:panelCrearValidacionDerechos");
+                PrimeFaces.current().executeScript("PF('dialogoCrearValidacionDerechos').show()");
             }
             procesoFinal();
         }else {
@@ -219,13 +220,13 @@ public class ValidacionDerechosBean extends Url {
             case Url.ACCION_MODIFICAR:
             case Url.ACCION_BORRAR:
                 crearLog(getObjeto().toString());
-                RequestContext.getCurrentInstance().update("frmValidacionDerechos");
+                PrimeFaces.current().ajax().update("frmValidacionDerechos");
                 break;
             case Url.ACCION_LISTAR:
                 crearLog(getObjeto().toString());
                 break;
             case Url.ACCION_ADICIONAL_2:
-                RequestContext.getCurrentInstance().update("frmValidacionDerechos");
+                PrimeFaces.current().ajax().update("frmValidacionDerechos");
                 break;
         }
         generarMensajes();
@@ -271,8 +272,7 @@ public class ValidacionDerechosBean extends Url {
     
     public void cargarAdjunto(FileUploadEvent event) throws IOException {
         try {
-            UploadedFile archivo = event.getFile();
-            this.objeto.setAdjuntoStream(archivo.getInputstream());
+            this.objeto.setAdjuntoStream(event.getFile().getInputStream());
             String nombreAdjunto = FilenameUtils.getName(event.getFile().getFileName());
             int indiceExtension = nombreAdjunto.lastIndexOf(".");
             this.objeto.setArchivo(nombreAdjunto.substring(0,indiceExtension));

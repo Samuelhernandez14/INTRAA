@@ -12,7 +12,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import org.primefaces.context.RequestContext;
+import org.primefaces.PrimeFaces;
 
 /**
  *
@@ -69,7 +69,7 @@ public class HabilitarContratoBean extends Url {
             crearLog(getObjeto().toString());
             switch (getAccion()) {
                 case Url.ACCION_EDITAR:
-                    RequestContext.getCurrentInstance().update("frmHabilitar");
+                    PrimeFaces.current().executeScript("frmHabilitar");
                     break;
             }
 

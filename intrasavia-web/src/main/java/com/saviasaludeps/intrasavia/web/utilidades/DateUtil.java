@@ -4,6 +4,8 @@ import java.util.Calendar;
 import java.util.Date;
 
 public class DateUtil {
+    
+    
      public static Date removerTiempo(Date date) {
         Calendar cal = Calendar.getInstance();
         cal.setTime(date);

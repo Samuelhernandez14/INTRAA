@@ -5,6 +5,10 @@
         <param-value>/WEB-INF/applicationContext.xml</param-value>
     </context-param>
     <context-param>
+        <param-name>contextConfigLocation</param-name>
+        <param-value>/WEB-INF/applicationContext.xml</param-value>
+    </context-param>
+    <context-param>
         <param-name>javax.faces.PROJECT_STAGE</param-name>
         <param-value>Development</param-value>
     </context-param>
@@ -60,10 +64,6 @@
     </filter-mapping>
     <filter-mapping>
         <filter-name>SessionValidator</filter-name>
-        <url-pattern>/contrato/*</url-pattern>
-    </filter-mapping>
-    <filter-mapping>
-        <filter-name>SessionValidator</filter-name>
         <url-pattern>/cuenta_medica/*</url-pattern>
     </filter-mapping>
     <filter-mapping>
@@ -108,10 +108,6 @@
     </filter-mapping>
     <filter-mapping>
         <filter-name>SessionValidator</filter-name>
-        <url-pattern>/solicitud/*</url-pattern>
-    </filter-mapping>
-    <filter-mapping>
-        <filter-name>SessionValidator</filter-name>
         <url-pattern>/tutela/*</url-pattern>
     </filter-mapping>
     <filter-mapping>
@@ -138,9 +134,5 @@
     <context-param>
         <param-name>com.sun.faces.writeStateAtFormEnd</param-name>
         <param-value>false</param-value>
-    </context-param>
-    <context-param>
-        <param-name>javax.faces.PROJECT_STAGE</param-name>
-        <param-value>Development</param-value>
     </context-param>
 </web-app>

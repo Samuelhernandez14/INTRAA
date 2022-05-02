@@ -13,6 +13,7 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegPortabilidad;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.CntPrestadorSede;
 import com.saviasaludeps.intrasavia.dominio.aseguramiento.ReportePortabilidad;
 import com.saviasaludeps.intrasavia.web.aseguramiento.servicio.PortabilidadServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Direccion;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.io.ByteArrayInputStream;
@@ -38,8 +39,9 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JRParameter;
 import net.sf.jasperreports.engine.JasperRunManager;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
-import org.primefaces.context.RequestContext;
+import org.primefaces.PrimeFaces;
 import org.primefaces.model.DefaultStreamedContent;
+import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import org.primefaces.model.StreamedContent;
@@ -100,12 +102,12 @@ public class PortabilidadBean extends Url {
                 private List<AsegPortabilidad> portabilidades;
 
                 @Override
-                public List<AsegPortabilidad> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<AsegPortabilidad> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     portabilidades = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
@@ -336,19 +338,16 @@ public class PortabilidadBean extends Url {
         getObjeto().setId(id);
         super.setAccion(ACCION_VER);
         getPortabilidadServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVer:panelVer");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        PrimeFaces.current().ajax().update("frmVer:panelVer");
+        PrimeFaces.current().executeScript("PF('dialogoVer').show()");
         procesoFinal();
     }
 
     public void crear() {
         super.setAccion(ACCION_CREAR);
         getPortabilidadServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmAfiliado:panelAfiliado");
-        RequestContext.getCurrentInstance().reset("frmAfiliado:panelAfiliado");
-        RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
-        RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
+        PrimeFaces.current().ajax().update("frmCrear:panelCrear");
+        PrimeFaces.current().executeScript("PF('dialogoCrear').show()");
         procesoFinal();
     }
 
@@ -411,7 +410,7 @@ public class PortabilidadBean extends Url {
             super.setAccion(ACCION_GUARDAR);
             getPortabilidadServicio().Accion(this);
             if (!super.isError()) {
-                RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
+                PrimeFaces.current().executeScript("PF('dialogoCrear').hide();");
             }
         }
         procesoFinal();
@@ -429,9 +428,8 @@ public class PortabilidadBean extends Url {
             }
         }
         getObjeto().setEstadoInicialPortab(getObjeto().getEstadoPortabilidad());
-        RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
+        PrimeFaces.current().ajax().update("frmEditar:panelEditar");
+        PrimeFaces.current().executeScript("PF('dialogoEditar').show()");
         procesoFinal();
     }
 
@@ -478,7 +476,7 @@ public class PortabilidadBean extends Url {
             super.setAccion(ACCION_MODIFICAR);
             getPortabilidadServicio().Accion(this);
             if (!super.isError()) {
-                RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
+                PrimeFaces.current().executeScript("PF('dialogoEditar').hide();");
             }
         }
 
@@ -508,14 +506,14 @@ public class PortabilidadBean extends Url {
             getObjeto().setAsegAfiliado(new AsegAfiliado());
             addError(ex.getMessage());
         }
-        RequestContext.getCurrentInstance().update("frmAfiliado:panelAfiliado");
+        PrimeFaces.current().ajax().update("frmAfiliado:panelAfiliado");
         generarMensajes();
     }
 
     public void crearDireccion() {
         direccion = new Direccion();
-        RequestContext.getCurrentInstance().update("frmDireccion");
-        RequestContext.getCurrentInstance().execute("PF('dialogoDireccion').show()");
+        PrimeFaces.current().ajax().update("frmDireccion");
+        PrimeFaces.current().executeScript("PF('dialogoDireccion').show()");
     }
 
     public void retornarDireccion() {
@@ -527,8 +525,8 @@ public class PortabilidadBean extends Url {
             }
         }
         this.objeto.setDireccion(direccion.getDireccion());
-        RequestContext.getCurrentInstance().update("frmCrear:txtDireccion");
-        RequestContext.getCurrentInstance().execute("PF('dialogoDireccion').hide()");
+        PrimeFaces.current().ajax().update("frmCrear:txtDireccion");
+        PrimeFaces.current().executeScript("PF('dialogoDireccion').hide()");
     }
 
     /**
@@ -683,8 +681,8 @@ public class PortabilidadBean extends Url {
         getObjeto().setFechaSolicitudCancelacion(null);
         getObjeto().setFechaCancelacion(null);
         getObjeto().setObservacionCancelacion(null);
-        RequestContext.getCurrentInstance().update("frmCrear");
-        RequestContext.getCurrentInstance().update("frmEditar");
+        PrimeFaces.current().ajax().update("frmCrear");
+        PrimeFaces.current().ajax().update("frmEditar");
     }
     
     /**
@@ -711,7 +709,7 @@ public class PortabilidadBean extends Url {
             case Url.ACCION_MODIFICAR:
             case Url.ACCION_BORRAR:
                 crearLog(getObjeto().toString());
-                RequestContext.getCurrentInstance().update("frmPortabilidad");
+                PrimeFaces.current().ajax().update("frmPortabilidad");
                 break;
             case Url.ACCION_LISTAR:
                 crearLog(getObjeto().toString());

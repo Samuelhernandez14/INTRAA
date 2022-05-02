@@ -18,12 +18,14 @@ import java.util.Map;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import org.primefaces.context.RequestContext;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.CmEnviosGlosasServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import java.util.ArrayList;
 import java.util.Date;
+import org.primefaces.PrimeFaces;
+import org.primefaces.model.FilterMeta;
 
 @ManagedBean
 @ViewScoped
@@ -59,12 +61,12 @@ public class CmEnviosGlosaBean extends Url {
                 private List<CmReintento> respuestaReintentos;
 
                 @Override
-                public List<CmReintento> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<CmReintento> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     respuestaReintentos = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
@@ -262,8 +264,8 @@ public class CmEnviosGlosaBean extends Url {
         getObjeto().setId(id);
         super.setAccion(ACCION_VER);
         getCmReintentosGlosasServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVer");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        PrimeFaces.current().ajax().update("frmVer");
+        PrimeFaces.current().executeScript("PF('dialogoVer').show()");
         procesoFinal();
     }
     
@@ -280,8 +282,8 @@ public class CmEnviosGlosaBean extends Url {
         getCmReintentosGlosasServicio().Accion(this);
         this.addMensaje("La solicitud de reintento se ha realizado");
         generarMensajes();
-        RequestContext.getCurrentInstance().update("frmReintentos");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVer').hide()");
+        PrimeFaces.current().ajax().update("frmReintentos");
+        PrimeFaces.current().executeScript("PF('dialogoVer').hide()");
     }
     
     public void verReintentos(Integer idCmRadicado){
@@ -292,8 +294,8 @@ public class CmEnviosGlosaBean extends Url {
         super.setDoAccion(ACCION_BUSCAR_REINTENTOS);
         getCmReintentosGlosasServicio().Accion(this);
         if (!this.isError()) {
-            RequestContext.getCurrentInstance().update("frmVerReintento");
-            RequestContext.getCurrentInstance().execute("PF('dialogoVerReintento').show()");
+            PrimeFaces.current().ajax().update("frmVerReintento");
+            PrimeFaces.current().executeScript("PF('dialogoVerReintento').show()");
         }
         procesoFinal();
     }
@@ -302,9 +304,8 @@ public class CmEnviosGlosaBean extends Url {
         this.setTituloJsonMensaje(tituloJsonMensaje);
         this.setJsonContenido(mensajeJson);
         this.setFechaEnvio(fechaEnvio);
-        RequestContext.getCurrentInstance().reset("frmVerJson");
-        RequestContext.getCurrentInstance().update("frmVerJson");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVerJson').show()");
+        PrimeFaces.current().ajax().update("frmVerJson");
+        PrimeFaces.current().executeScript("PF('dialogoVerJson').show()");
     }
     
     public void verPaquetesEnviados(Integer idSincronizacion){
@@ -314,8 +315,8 @@ public class CmEnviosGlosaBean extends Url {
         super.setDoAccion(ACCION_BUSCAR_PAQUETES_REINTENTO);
         getCmReintentosGlosasServicio().Accion(this);
         if (!this.isError()) {
-            RequestContext.getCurrentInstance().update("frmVerPaquetes");
-            RequestContext.getCurrentInstance().execute("PF('dialogoVerPaquetes').show()");
+            PrimeFaces.current().ajax().update("frmVerPaquetes");
+            PrimeFaces.current().executeScript("PF('dialogoVerPaquetes').show()");
         }
         procesoFinal();
     }

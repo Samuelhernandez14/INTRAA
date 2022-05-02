@@ -6,7 +6,6 @@
 package com.saviasaludeps.intrasavia.web.historico.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
-import com.saviasaludeps.intrasavia.web.gestion.bean.*;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.contrato.Contrato;
 import com.saviasaludeps.intrasavia.dominio.historico.CrAccion;
@@ -17,6 +16,7 @@ import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
 import com.saviasaludeps.intrasavia.web.historico.servicio.CentroReguladorServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_ADICIONAL_1;
 import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_ADICIONAL_2;
@@ -34,8 +34,9 @@ import java.util.Map;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import org.primefaces.context.RequestContext;
+import org.primefaces.PrimeFaces;
 import org.primefaces.model.DefaultStreamedContent;
+import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import org.primefaces.model.StreamedContent;
@@ -85,12 +86,12 @@ public class CentroReguladorBean extends Url {
                 private List<CrContactoDatoClinico> vendedores;
 
                 @Override
-                public List<CrContactoDatoClinico> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<CrContactoDatoClinico> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     vendedores = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
@@ -319,8 +320,8 @@ public class CentroReguladorBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_VER);
         getCentroReguladorServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmVer");
-        RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+        PrimeFaces.current().ajax().update("frmVer");
+        PrimeFaces.current().executeScript("PF('dialogoVer').show()");
         procesoFinal();
     }
     
@@ -329,8 +330,8 @@ public class CentroReguladorBean extends Url {
         super.setAccion(ACCION_ADICIONAL_2);
         getCentroReguladorServicio().Accion(this);
         if (this.objeto.getContacto().getCrContactosAnexosList() != null && this.objeto.getContacto().getCrContactosAnexosList().size() > 0) {
-            RequestContext.getCurrentInstance().update("frmVerArchivosAnexos");
-            RequestContext.getCurrentInstance().execute("PF('dialogoVerArchivosAnexos').show()");
+            PrimeFaces.current().ajax().update("frmVerArchivosAnexos");
+            PrimeFaces.current().executeScript("PF('dialogoVerArchivosAnexos').show()");
         } else {
             addMensaje("No hay información archivos anexos");
         } 
@@ -343,8 +344,8 @@ public class CentroReguladorBean extends Url {
         super.setAccion(ACCION_ADICIONAL_1);
         getCentroReguladorServicio().Accion(this);
         if(null != this.objeto.getContacto().getCrAccionesList() && this.objeto.getContacto().getCrAccionesList().size() >0 ){
-            RequestContext.getCurrentInstance().update("frmVerBitacora");
-            RequestContext.getCurrentInstance().execute("PF('dialogoVerBitacora').show()");
+            PrimeFaces.current().ajax().update("frmVerBitacora");
+            PrimeFaces.current().executeScript("PF('dialogoVerBitacora').show()");
         }else{
             addMensaje("No hay información de las bitácoras");
         }
@@ -357,9 +358,8 @@ public class CentroReguladorBean extends Url {
     public void crear() {
         super.setAccion(ACCION_CREAR);
         getCentroReguladorServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmCrear:panelCrear");
-        RequestContext.getCurrentInstance().update("frmCrear:panelCrear");
-        RequestContext.getCurrentInstance().execute("PF('dialogoCrear').show()");
+        PrimeFaces.current().ajax().update("frmCrear:panelCrear");
+        PrimeFaces.current().executeScript("PF('dialogoCrear').show()");
         procesoFinal();
     }
 
@@ -367,7 +367,7 @@ public class CentroReguladorBean extends Url {
         super.setAccion(ACCION_GUARDAR);
         getCentroReguladorServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoCrear').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoCrear').hide();");
         }
         procesoFinal();
     }
@@ -376,9 +376,8 @@ public class CentroReguladorBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_EDITAR);
         getCentroReguladorServicio().Accion(this);
-        RequestContext.getCurrentInstance().reset("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().update("frmEditar:panelEditar");
-        RequestContext.getCurrentInstance().execute("PF('dialogoEditar').show()");
+        PrimeFaces.current().ajax().update("frmEditar:panelEditar");
+        PrimeFaces.current().executeScript("PF('dialogoEditar').show()");
         procesoFinal();
     }
 
@@ -386,7 +385,7 @@ public class CentroReguladorBean extends Url {
         super.setAccion(ACCION_MODIFICAR);
         getCentroReguladorServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().execute("PF('dialogoEditar').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoEditar').hide();");
         }
         procesoFinal();
     }
@@ -407,8 +406,8 @@ public class CentroReguladorBean extends Url {
     public void verExtraer() {
         super.setAccion(ACCION_ADICIONAL_4);
         getCentroReguladorServicio().Accion(this);
-        RequestContext.getCurrentInstance().update("frmExtracciones");
-        RequestContext.getCurrentInstance().execute("PF('dialogoExtracciones').show()");
+        PrimeFaces.current().ajax().update("frmExtracciones");
+        PrimeFaces.current().executeScript("PF('dialogoExtracciones').show()");
         procesoFinal();
     }
     
@@ -454,7 +453,7 @@ public class CentroReguladorBean extends Url {
                 case Url.ACCION_GUARDAR:
                 case Url.ACCION_MODIFICAR:
                 case Url.ACCION_BORRAR:
-                    RequestContext.getCurrentInstance().update("frmCentroRegulador");
+                    PrimeFaces.current().ajax().update("frmCentroRegulador");
                     break;
                 case Url.ACCION_LISTAR:
                     break;

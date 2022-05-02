@@ -13,7 +13,7 @@ import javax.faces.bean.ViewScoped;
 import com.saviasaludeps.intrasavia.web.funcion.servicio.TecnologiaServicioIface;
 import java.io.Serializable;
 import javax.annotation.PostConstruct;
-import org.primefaces.context.RequestContext;
+import org.primefaces.PrimeFaces;
 
 /**
  *
@@ -61,7 +61,7 @@ public class TecnologiaBean extends Url implements Serializable {
         if (this.objeto.getCodigoPropio() == null || this.objeto.getCodigoPropio().trim().isEmpty()) {
             addError("El campo código propio es obligatorio");
             validado = false;
-            RequestContext.getCurrentInstance().execute("cambiarEstilo('lblCodPro','txtCodPro',true);");
+            PrimeFaces.current().executeScript("cambiarEstilo('lblCodPro','txtCodPro',true);");
         }
 
         if (this.objeto.getNivelComplejidadServicio() != null
@@ -70,7 +70,7 @@ public class TecnologiaBean extends Url implements Serializable {
                     || this.objeto.getCodigoServicio().isEmpty()) {
                 addError("El campo código servicio es obligatorio");
                 validado = false;
-                RequestContext.getCurrentInstance().execute("cambiarEstilo('lblCodSer','txtCodSer',true);");
+                PrimeFaces.current().executeScript("cambiarEstilo('lblCodSer','txtCodSer',true);");
             }
         }
 
@@ -78,7 +78,7 @@ public class TecnologiaBean extends Url implements Serializable {
             if (this.objeto.getCantidadMaximaTope() == null) {
                 addError("El campo cantidad máxima tope es obligatorio");
                 validado = false;
-                RequestContext.getCurrentInstance().execute("cambiarEstilo('lblMaxTope','ipnMaxTope',true);");
+                PrimeFaces.current().executeScript("cambiarEstilo('lblMaxTope','ipnMaxTope',true);");
             }
         }
         
@@ -86,7 +86,7 @@ public class TecnologiaBean extends Url implements Serializable {
             if (this.objeto.getEdadDadaInf() == null || this.objeto.getEdadDadaInf().trim().isEmpty()) {
                 addError("El campo 'edad dada en' es obligatorio");
                 validado = false;
-                RequestContext.getCurrentInstance().execute("cambiarEstilo('lblEdadDadaInf','somEdadDadaInf',true);");
+                PrimeFaces.current().executeScript("cambiarEstilo('lblEdadDadaInf','somEdadDadaInf',true);");
             }
         }
         
@@ -94,7 +94,7 @@ public class TecnologiaBean extends Url implements Serializable {
             if (this.objeto.getEdadDadaSup()== null || this.objeto.getEdadDadaSup().trim().isEmpty()) {
                 addError("El campo 'edad dada en' es obligatorio");
                 validado = false;
-                RequestContext.getCurrentInstance().execute("cambiarEstilo('lblEdadDadaSup','somEdadDadaSup',true);");
+                PrimeFaces.current().executeScript("cambiarEstilo('lblEdadDadaSup','somEdadDadaSup',true);");
             }
         }
 
@@ -111,12 +111,12 @@ public class TecnologiaBean extends Url implements Serializable {
 
     public void limpiarFormulario() {
         setObjeto(new Tecnologia());
-        RequestContext.getCurrentInstance().execute("cambiarEstilo('lblCodPro','txtCodPro',false);");
-        RequestContext.getCurrentInstance().execute("cambiarEstilo('lblCodSer','txtCodSer',false);");
-        RequestContext.getCurrentInstance().execute("cambiarEstilo('lblMaxTope','ipnMaxTope',false);");
-        RequestContext.getCurrentInstance().execute("cambiarEstilo('lblEdadInf','txtEdadInf',false);");
-        RequestContext.getCurrentInstance().execute("cambiarEstilo('lblEdadSup','txtEdadSup',false);");
-        RequestContext.getCurrentInstance().execute("cambiarEstilo('lblGenero','somGenero',false);");
+        PrimeFaces.current().executeScript("cambiarEstilo('lblCodPro','txtCodPro',false);");
+        PrimeFaces.current().executeScript("cambiarEstilo('lblCodSer','txtCodSer',false);");
+        PrimeFaces.current().executeScript("cambiarEstilo('lblMaxTope','ipnMaxTope',false);");
+        PrimeFaces.current().executeScript("cambiarEstilo('lblEdadInf','txtEdadInf',false);");
+        PrimeFaces.current().executeScript("cambiarEstilo('lblEdadSup','txtEdadSup',false);");
+        PrimeFaces.current().executeScript("cambiarEstilo('lblGenero','somGenero',false);");
     }
 
     private void procesoFinal() {
@@ -124,7 +124,7 @@ public class TecnologiaBean extends Url implements Serializable {
             crearLog(getObjeto().toString());
             switch (getAccion()) {
                 case Url.ACCION_EDITAR:
-                    RequestContext.getCurrentInstance().update("frmTecnologias");
+                    PrimeFaces.current().ajax().update("frmTecnologias");
                     break;
             }
 

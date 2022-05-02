@@ -9,6 +9,7 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.cuentamedica.conciliacion.CmInforme;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.servicio.ReporteCuentasMedicasServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -26,8 +27,9 @@ import java.util.logging.Logger;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import org.primefaces.context.RequestContext;
+import org.primefaces.PrimeFaces;
 import org.primefaces.model.DefaultStreamedContent;
+import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import org.primefaces.model.StreamedContent;
@@ -118,12 +120,12 @@ public final class ReporteCuentasMedicasBean extends Url {
                 private List<CmInforme> informes;
 
                 @Override
-                public List<CmInforme> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<CmInforme> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsultaUtilitario().setPrimerRegistro(primerRegistro);
                     getParamConsultaUtilitario().setRegistrosPagina(registrosPagina);
                     getParamConsultaUtilitario().setOrden(orden);
                     getParamConsultaUtilitario().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsultaUtilitario().setFiltros(filtros);
+                    getParamConsultaUtilitario().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     generarMensajes();
                     informes = getRegistros();
@@ -170,15 +172,15 @@ public final class ReporteCuentasMedicasBean extends Url {
         switch (getAccion()) {
             case Url.ACCION_VER:
                   crearLog("Reporte C Medicas",getObjeto().toString());
-                  RequestContext.getCurrentInstance().update("frmConsultaInformes");
+                  PrimeFaces.current().ajax().update("frmConsultaInformes");
                 break;
             case Url.ACCION_CREAR:
                 crearLog("Crear Reporte CM",getObjeto().toString());
-                RequestContext.getCurrentInstance().update("frmConsultaInformes");
+                PrimeFaces.current().ajax().update("frmConsultaInformes");
                 break;
             case Url.ACCION_LISTAR:
                 crearLog("Listar Reportes CM",getObjeto().toString());
-                RequestContext.getCurrentInstance().update("frmConsultaInformes");
+                PrimeFaces.current().ajax().update("frmConsultaInformes");
                 break;
         }
         generarMensajes();
@@ -189,8 +191,7 @@ public final class ReporteCuentasMedicasBean extends Url {
         CmInforme informe = new CmInforme();
         informe.setTipo(this.getObjeto().getTipo());
         this.setObjeto(informe);
-        RequestContext.getCurrentInstance().update("frmGenerarReporte:panelBuscarReportes");
-        RequestContext.getCurrentInstance().reset("frmGenerarReporte:panelBuscarReportes");
+        PrimeFaces.current().ajax().update("frmGenerarReporte:panelBuscarReportes");
     }
     
     public void generarReporte(){
@@ -199,22 +200,20 @@ public final class ReporteCuentasMedicasBean extends Url {
             getReporteCuentasMedicasServicio().Accion(this);
         }
         if( !this.isError()){
-            RequestContext.getCurrentInstance().execute("PF('dialogoGenerarReporte').hide()");
+            PrimeFaces.current().executeScript("PF('dialogoGenerarReporte').hide()");
         }
         procesoFinal();
     }
     
     public void limpiarFormularioBusqueda(){
         this.setObjeto(new CmInforme());
-        RequestContext.getCurrentInstance().update("frmGenerarReporte:panelBuscarReportes");
-        RequestContext.getCurrentInstance().reset("frmGenerarReporte:panelBuscarReportes");
+        PrimeFaces.current().ajax().update("frmGenerarReporte:panelBuscarReportes");
     }
     
     public void verMensajeGeneral( String mensajeGeneral ){
         this.setMensajeGeneral(mensajeGeneral);
-        RequestContext.getCurrentInstance().update("frmGeneral");
-        RequestContext.getCurrentInstance().reset("frmGeneral");
-        RequestContext.getCurrentInstance().execute("PF('dlgGeneral').show()");
+        PrimeFaces.current().ajax().update("frmGeneral");
+        PrimeFaces.current().executeScript("PF('dlgGeneral').show()");
     }
     
     public boolean validar(){
@@ -295,9 +294,8 @@ public final class ReporteCuentasMedicasBean extends Url {
     
     public void verGeneracionInforme(){
         this.setObjeto(new CmInforme());
-        RequestContext.getCurrentInstance().reset("frmGenerarReporte");
-        RequestContext.getCurrentInstance().update("frmGenerarReporte");
-        RequestContext.getCurrentInstance().execute("PF('dialogoGenerarReporte').show()");
+        PrimeFaces.current().ajax().update("frmGenerarReporte");
+        PrimeFaces.current().executeScript("PF('dialogoGenerarReporte').show()");
         procesoFinal(); 
     }
     

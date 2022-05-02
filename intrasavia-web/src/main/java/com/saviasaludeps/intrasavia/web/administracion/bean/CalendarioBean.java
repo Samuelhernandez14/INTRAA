@@ -7,19 +7,21 @@ package com.saviasaludeps.intrasavia.web.administracion.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.DiaHabil;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
+import com.saviasaludeps.intrasavia.utilidades.DateUtils;
 import com.saviasaludeps.intrasavia.web.administracion.servicio.CalendarioServicioIface;
 import com.saviasaludeps.intrasavia.web.administracion.servicio.CalendarioServicioImpl;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import org.primefaces.context.RequestContext;
+import org.primefaces.PrimeFaces;
 import org.primefaces.event.SelectEvent;
 import org.primefaces.model.DefaultScheduleEvent;
 import org.primefaces.model.LazyScheduleModel;
@@ -62,12 +64,12 @@ public class CalendarioBean extends Url {
     public void init() {
         lazyEventModel = new LazyScheduleModel() {
             @Override
-            public void loadEvents(Date start, Date end) {
+            public void loadEvents(LocalDateTime start, LocalDateTime end) {
                 getParamConsulta().setParametroConsulta1(start);
                 getParamConsulta().setParametroConsulta2(end);
                 refrescar();
                 for (DiaHabil obj : getRegistros()) {
-                    DefaultScheduleEvent event = new DefaultScheduleEvent("", obj.getFecha(), obj.getFecha(), true);
+                    DefaultScheduleEvent event = new DefaultScheduleEvent("", DateUtils.asLocalDateTime(obj.getFecha()), DateUtils.asLocalDateTime(obj.getFecha()), true);
                     event.setStyleClass("myclass");
                     addEvent(event);
                 }
@@ -117,7 +119,7 @@ public class CalendarioBean extends Url {
 
     public void onEventSelect(SelectEvent selectEvent) {
         ScheduleEvent event = (ScheduleEvent) selectEvent.getObject();
-        Date date = event.getStartDate();
+        LocalDateTime date = event.getStartDate();
         try {
             DateFormat formatoFecha = new SimpleDateFormat("yyyy/MM/dd");
             Date fechaActual = formatoFecha.parse(formatoFecha.format(new Date()));
@@ -141,7 +143,7 @@ public class CalendarioBean extends Url {
         } catch (Exception e) {
             addError(e.getMessage());
         }
-        RequestContext.getCurrentInstance().update("frmCalendario");
+        PrimeFaces.current().ajax().update("frmCalendario");
         generarMensajes();
     }
     
@@ -165,7 +167,7 @@ public class CalendarioBean extends Url {
                 getCalendarioServicio().Accion(this);                
             }
             setSelectedDate(fechaSeleccionada);
-            RequestContext.getCurrentInstance().update("frmCalendario");
+            PrimeFaces.current().ajax().update("frmCalendario");
         } catch (ParseException e) {
             addError(e.getMessage());
         } catch (Exception e) {

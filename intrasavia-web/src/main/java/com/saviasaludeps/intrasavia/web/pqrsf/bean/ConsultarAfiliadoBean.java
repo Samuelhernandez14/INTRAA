@@ -13,6 +13,7 @@ import com.saviasaludeps.intrasavia.dominio.aseguramiento.AsegRegistroNovedad;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.pqrsf.Afiliado;
 import com.saviasaludeps.intrasavia.web.pqrsf.servicio.ConsultarAfiliadoServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -21,7 +22,8 @@ import java.util.Map;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import org.primefaces.context.RequestContext;
+import org.primefaces.PrimeFaces;
+import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 
@@ -550,12 +552,12 @@ public final class ConsultarAfiliadoBean extends Url {
           lazyAfiliado = new LazyDataModel<Afiliado>() {
                 private List<Afiliado> vendedores;
                 @Override
-                public List<Afiliado> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+                public List<Afiliado> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
                     getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                    getParamConsulta().setFiltros(filtros);
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     vendedores = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
@@ -658,8 +660,8 @@ public final class ConsultarAfiliadoBean extends Url {
                         int idAfiliado = this.getRegistros().get(0).getId();
                         verAfiliado(idAfiliado);
                     } else {
-                        RequestContext.getCurrentInstance().update("frmVerAfiliadosEncontrados");
-                        RequestContext.getCurrentInstance().execute("PF('dialogoAfiliadosEncontrados').show()");
+                        PrimeFaces.current().ajax().update("frmVerAfiliadosEncontrados");
+                        PrimeFaces.current().executeScript("PF('dialogoAfiliadosEncontrados').show()");
                     }
                 } else {
                     this.addMensaje("No se encontraron afiliados con los criterios usados.");
@@ -680,8 +682,8 @@ public final class ConsultarAfiliadoBean extends Url {
         super.setDoAccion(ACCION_VER_AFILIADO);
         getConsultarAfiliadoServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().update("frmVer");
-            RequestContext.getCurrentInstance().execute("PF('dialogoVer').show()");
+            PrimeFaces.current().ajax().update("frmVer");
+            PrimeFaces.current().executeScript("PF('dialogoVer').show()");
         }
         procesoFinal();
     }
@@ -693,12 +695,12 @@ public final class ConsultarAfiliadoBean extends Url {
                 case Url.ACCION_GUARDAR:
                 case Url.ACCION_MODIFICAR:
                 case Url.ACCION_BORRAR:
-                   RequestContext.getCurrentInstance().update("frmConsultarAfiliado");
+                   PrimeFaces.current().ajax().update("frmConsultarAfiliado");
                     break;
                 case Url.ACCION_VER:
                     switch (this.getDoAccion()) {
                         case ConsultarAfiliadoBean.ACCION_BUSCAR_AFILIADOS:
-                            RequestContext.getCurrentInstance().update("frmConsultarAfiliado");
+                            PrimeFaces.current().ajax().update("frmConsultarAfiliado");
                             acciones = "Consultar afiliado";
                             break;
                             case ConsultarAfiliadoBean.ACCION_VER_AFILIADO:
@@ -720,7 +722,7 @@ public final class ConsultarAfiliadoBean extends Url {
 
      public void limpiarFormulario() {
         setObjeto(new Afiliado());
-        RequestContext.getCurrentInstance().update("frmConsultarAfiliado");
+        PrimeFaces.current().ajax().update("frmConsultarAfiliado");
     }
      
      
@@ -730,8 +732,8 @@ public final class ConsultarAfiliadoBean extends Url {
         inicializarTablaHistorialAfiliados(_id);
         getConsultarAfiliadoServicio().Accion(this);
         if (!super.isError()) {
-            RequestContext.getCurrentInstance().update("frmHistorial");
-            RequestContext.getCurrentInstance().execute("PF('dialogoHistorial').show()");
+            PrimeFaces.current().ajax().update("frmHistorial");
+            PrimeFaces.current().executeScript("PF('dialogoHistorial').show()");
         }
         procesoFinal();
     }
@@ -744,13 +746,13 @@ public final class ConsultarAfiliadoBean extends Url {
             private List<AsegRegistroNovedad> novedades;
 
             @Override
-            public List<AsegRegistroNovedad> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, Object> filtros) {
+            public List<AsegRegistroNovedad> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                 //usamos el mismo getParamConsulta pero validamos si debemos cambiarlo
                 getParamConsultaHistorial().setPrimerRegistro(primerRegistro);
                 getParamConsultaHistorial().setRegistrosPagina(registrosPagina);
                 getParamConsultaHistorial().setOrden(orden);
                 getParamConsultaHistorial().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                getParamConsultaHistorial().setFiltros(filtros);
+                getParamConsultaHistorial().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                 refrescarHistorial();
                 novedades = getListaHistorialNovedad();
                 setRowCount(getParamConsultaHistorial().getCantidadRegistros());
