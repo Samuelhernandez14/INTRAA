@@ -463,16 +463,6 @@
             <value>#{agrupadorServicio}</value>
         </managed-property>
     </managed-bean>
-        
-    <managed-bean>
-        <managed-bean-name>cmRevAutorizacionBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.cuentamedica.validacion.bean.CmRevAutorizacionBean</managed-bean-class>
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>cmRevAutorizacionServicio</property-name>
-            <value>#{cmRevAutorizacionServicio}</value>
-        </managed-property>
-    </managed-bean>
     
     <managed-bean>
         <managed-bean-name>solicitudBean</managed-bean-name>
@@ -533,25 +523,6 @@
             <value>#{portabilidadServicio}</value>
         </managed-property>
     </managed-bean>
-    <managed-bean>
-        <managed-bean-name>cmFacturaConciliacionBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean.CmFacturaConciliacionBean</managed-bean-class>
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>cmFacturaConciliacionServicio</property-name>
-            <value>#{cmFacturaConciliacionServicio}</value>
-        </managed-property>
-    </managed-bean>
-    
-    <managed-bean>
-        <managed-bean-name>cmFacturaGlosaBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean.CmFacturaGlosaBean</managed-bean-class>
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>cmFacturaGlosaServicio</property-name>
-            <value>#{cmFacturaGlosaServicio}</value>
-        </managed-property>
-    </managed-bean>
 
     <managed-bean>
         <managed-bean-name>tecnologiaBean</managed-bean-name>
@@ -580,16 +551,6 @@
         <managed-property>
             <property-name>habilitarContratoServicio</property-name>
             <value>#{habilitarContratoServicio}</value>
-        </managed-property>
-    </managed-bean>
-    
-    <managed-bean>
-        <managed-bean-name>cmEnviosGlosaBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean.CmEnviosGlosaBean</managed-bean-class>    
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>cmReintentosGlosasServicio</property-name>
-            <value>#{cmReintentosGlosasServicio}</value>
         </managed-property>
     </managed-bean>
     
