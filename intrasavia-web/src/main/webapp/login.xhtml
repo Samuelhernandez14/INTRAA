@@ -13,12 +13,13 @@
             <link rel="icon" type="image/x-icon" href="/intrasavia/resources/images/icono.png"/>
             <title>IntraSavia</title>
         </f:facet>
-    </h:head>
+    </h:head>   
+    <p:growl id="mensajeGeneral" showSummary="false" showDetail="true" sticky="false">
+        <p:autoUpdate />
+    </p:growl>
     <h:body style=" background-color: #FFFFFF; background-size: 100%; ">
         <f:view>
-            <h:form id="login">
-                <p:growl showDetail="true" sticky="false"/>
-
+            <h:form id="login">                
                 <div style="bottom:10px; width:100%;" align="right">
                     <p:commandLink onclick="PrimeFaces.monitorDownload();" immediate="true" ajax="false" title="Ayuda" rendered="#{loginBean.mostrarIcono}">
                         <p:graphicImage value="/resources/images/ayuda.png" />

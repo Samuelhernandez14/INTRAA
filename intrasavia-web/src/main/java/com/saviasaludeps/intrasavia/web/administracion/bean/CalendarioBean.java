@@ -65,8 +65,8 @@ public class CalendarioBean extends Url {
         lazyEventModel = new LazyScheduleModel() {
             @Override
             public void loadEvents(LocalDateTime start, LocalDateTime end) {
-                getParamConsulta().setParametroConsulta1(start);
-                getParamConsulta().setParametroConsulta2(end);
+                getParamConsulta().setParametroConsulta1(DateUtils.asDate(start));
+                getParamConsulta().setParametroConsulta2(DateUtils.asDate(end));
                 refrescar();
                 for (DiaHabil obj : getRegistros()) {
                     DefaultScheduleEvent event = new DefaultScheduleEvent("", DateUtils.asLocalDateTime(obj.getFecha()), DateUtils.asLocalDateTime(obj.getFecha()), true);
@@ -120,59 +120,45 @@ public class CalendarioBean extends Url {
     public void onEventSelect(SelectEvent selectEvent) {
         ScheduleEvent event = (ScheduleEvent) selectEvent.getObject();
         LocalDateTime date = event.getStartDate();
-        try {
-            DateFormat formatoFecha = new SimpleDateFormat("yyyy/MM/dd");
-            Date fechaActual = formatoFecha.parse(formatoFecha.format(new Date()));
-            Date fechaSeleccionada = formatoFecha.parse(formatoFecha.format(date));
-            if (fechaSeleccionada.before(fechaActual)) {
-                addError("La fecha no está disponible");
-                setObjeto(new DiaHabil());
-            } else {
-                DiaHabil obj = new DiaHabil();
-                obj.setFecha(fechaSeleccionada);
-                Calendar cal = Calendar.getInstance();
-                cal.setTime((Date) obj.getFecha());
-                obj.setAgno(cal.get(Calendar.YEAR));
-                obj.setHabil(false);
-                setObjeto(obj);
-                super.setAccion(ACCION_MODIFICAR);
-                getCalendarioServicio().Accion(this);
-            }
-        } catch (ParseException e) {
-            addError(e.getMessage());
-        } catch (Exception e) {
-            addError(e.getMessage());
+        Date fechaActual = new Date();
+        Date fechaSeleccionada = DateUtils.asDate(date);
+        if (fechaSeleccionada.before(fechaActual)) {
+            addError("No es posible cambiar días anteriores al actual");
+            setObjeto(new DiaHabil());
+        } else {
+            DiaHabil obj = new DiaHabil();
+            obj.setFecha(fechaSeleccionada);
+            Calendar cal = Calendar.getInstance();
+            cal.setTime((Date) obj.getFecha());
+            obj.setAgno(cal.get(Calendar.YEAR));
+            obj.setHabil(false);
+            setObjeto(obj);
+            super.setAccion(ACCION_MODIFICAR);
+            getCalendarioServicio().Accion(this);
         }
         PrimeFaces.current().ajax().update("frmCalendario");
         generarMensajes();
     }
     
     public void onDateSelect(SelectEvent selectEvent) {
-        try {
-            DateFormat formatoFecha = new SimpleDateFormat("yyyy/MM/dd");
-            Date fechaActual = formatoFecha.parse(formatoFecha.format(new Date()));
-            Date fechaSeleccionada = formatoFecha.parse(formatoFecha.format((Date) selectEvent.getObject()));
-            if (fechaSeleccionada.before(fechaActual)) {
-                setObjeto(new DiaHabil());
-                throw new Exception("No es posible cambiar días anteriores al actual");                
-            } else {
-                DiaHabil obj = new DiaHabil();
-                obj.setFecha(fechaSeleccionada);
-                Calendar cal = Calendar.getInstance();
-                cal.setTime((Date) obj.getFecha());
-                obj.setAgno(cal.get(Calendar.YEAR));
-                obj.setHabil(false);
-                setObjeto(obj);
-                super.setAccion(ACCION_MODIFICAR);
-                getCalendarioServicio().Accion(this);                
-            }
-            setSelectedDate(fechaSeleccionada);
-            PrimeFaces.current().ajax().update("frmCalendario");
-        } catch (ParseException e) {
-            addError(e.getMessage());
-        } catch (Exception e) {
-            addError(e.getMessage());
-        }        
+        LocalDateTime date = (LocalDateTime) selectEvent.getObject();
+        Date fechaActual = new Date();
+        Date fechaSeleccionada = DateUtils.asDate(date);
+        if (fechaSeleccionada.before(fechaActual)) {
+            addError("No es posible cambiar días anteriores al actual");
+            setObjeto(new DiaHabil());
+        } else {
+            DiaHabil obj = new DiaHabil();
+            obj.setFecha(fechaSeleccionada);
+            Calendar cal = Calendar.getInstance();
+            cal.setTime((Date) obj.getFecha());
+            obj.setAgno(cal.get(Calendar.YEAR));
+            obj.setHabil(false);
+            setObjeto(obj);
+            super.setAccion(ACCION_MODIFICAR);
+            getCalendarioServicio().Accion(this);
+        }
+        PrimeFaces.current().ajax().update("frmCalendario");
         generarMensajes();
     }
 

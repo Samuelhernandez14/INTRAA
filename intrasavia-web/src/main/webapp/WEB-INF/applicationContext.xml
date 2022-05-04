@@ -164,6 +164,9 @@
     <bean id="gpSprintServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.GpSprintServicioImpl">
     </bean>
     
+    <bean id="contratoServicio" class="com.saviasaludeps.intrasavia.web.contrato.servicio.ContratoServicioImpl">
+    </bean>
+    
     <!--bean id="propertyConfigurer"
           class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer"
           p:location="/WEB-INF/jdbc.properties" />

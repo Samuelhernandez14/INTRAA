@@ -653,5 +653,16 @@
             <value>#{gpSprintServicio}</value>
         </managed-property>
     </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>contratoBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.contrato.bean.ContratoBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>contratoServicio</property-name>
+            <value>#{contratoServicio}</value>
+        </managed-property>
+    </managed-bean>
+
 
 </faces-config>

@@ -114,6 +114,7 @@ public class CalendarioServicio extends GenericoServicio implements CalendarioRe
         DiasHabiles _per = new DiasHabiles();
         _per.setId(_obj.getId());
         _per.setAgno(_obj.getAgno());
+        _obj.setHabil(_per.getHabil());
         _per.setFecha(_obj.getFecha());
         _per.setHabil(_obj.isHabil());
         //Auditoria

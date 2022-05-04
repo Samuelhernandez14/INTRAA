@@ -136,6 +136,7 @@ public class ModuloServicioImpl extends AccionesBO implements ModuloServicioIfac
             case Url.ACCION_VER:
                 break;
             case Url.ACCION_CREAR:
+                break;
             case Url.ACCION_EDITAR:
                 bean.setModulosPadres(padres());
                 break;

@@ -13,6 +13,7 @@ import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.negocio.administracion.LogRemoto;
 import java.io.IOException;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -24,7 +25,7 @@ import javax.servlet.http.HttpSession;
  *
  * @author raul-palacios
  */
-public class Url {
+public class Url implements Serializable {
 
     public static final char ACCION_LISTAR = 'L';
     public static final char ACCION_VER = 'V';
@@ -351,7 +352,7 @@ public class Url {
 
     protected void genMensaje(String encabezado) {
         if (encabezado != null && !encabezado.trim().equals("")) {
-            FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "MENSAJE", encabezado));
+            FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, "ERROR", encabezado));
         } else {
             FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, "MENSAJE", "No identificado"));
         }

@@ -51,8 +51,8 @@
 
                     <p:column style="text-align: center;" headerText="Acciones">
                         <p:commandButton title="Editar" actionListener="#{moduloBean.editar(obj.id)}" icon="ui-icon-pencil"/>
-                        <p:commandButton title="Versión" rendered="#{moduloBean.accionAdicional1 and obj.tipo != 'O'}" actionListener="#{moduloBean.crearVersion(obj.id)}" icon="ui-icon-tag"/>
-                        <p:commandButton title="Manual" rendered="#{moduloBean.accionAdicional2 and obj.tipo != 'M'}" actionListener="#{moduloBean.crearManual(obj.id, obj.nombre)}" icon="ui-icon-bookmark"/>
+                        <p:commandButton title="Versión" rendered="#{moduloBean.accionAdicional1 and obj.tipo != 'O'.charAt(0)}" actionListener="#{moduloBean.crearVersion(obj.id)}" icon="ui-icon-tag"/>
+                        <p:commandButton title="Manual" rendered="#{moduloBean.accionAdicional2 and obj.tipo != 'M'.charAt(0)}" actionListener="#{moduloBean.crearManual(obj.id, obj.nombre)}" icon="ui-icon-bookmark"/>
                     </p:column>
                 </p:treeTable>
             </h:form>
@@ -62,7 +62,7 @@
                 <h:form id="frmEditar">
                     <p:panelGrid id="panelEditar">
 
-                        <p:row rendered="#{moduloBean.objeto.tipo != 'A'}">
+                        <p:row rendered="#{moduloBean.objeto.tipo != 'A'.charAt(0)}">
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Padre" for="padre"/>
                             </p:column>
@@ -84,17 +84,17 @@
                             </p:column>
                         </p:row>
 
-                        <p:row rendered="#{moduloBean.objeto.tipo != 'A'}">
+                        <p:row rendered="#{moduloBean.objeto.tipo != 'A'.charAt(0)}">
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Icono" for="icono" />
                             </p:column>
                             <p:column>
-                                <p:inputText id="icono" label="Icono" size="50" value="#{moduloBean.objeto.icono}" maxlength="32" style="width: 200px" disabled="#{moduloBean.objeto.tipo != 'O'}" required="false">
+                                <p:inputText id="icono" label="Icono" size="50" value="#{moduloBean.objeto.icono}" maxlength="32" style="width: 200px" disabled="#{moduloBean.objeto.tipo != 'O'.charAt(0)}" required="false">
                                 </p:inputText>
                             </p:column>
                         </p:row>
 
-                        <p:row rendered="#{moduloBean.objeto.tipo != 'A'}">
+                        <p:row rendered="#{moduloBean.objeto.tipo != 'A'.charAt(0)}">
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Activo" for="activo"/>
                             </p:column>
@@ -115,7 +115,7 @@
                             </p:column>
                         </p:row>
 
-                        <p:row rendered="#{moduloBean.objeto.tipo != 'A'}">
+                        <p:row rendered="#{moduloBean.objeto.tipo != 'A'.charAt(0)}">
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Orden" for="orden"/>
                             </p:column>
@@ -126,7 +126,7 @@
                             </p:column>
                         </p:row>
 
-                        <p:row rendered="#{moduloBean.objeto.tipo != 'A'}">
+                        <p:row rendered="#{moduloBean.objeto.tipo != 'A'.charAt(0)}">
                             <p:column styleClass="ui-widget-header">
                                 <p:outputLabel value="Privilegios"/>
                             </p:column>
@@ -282,7 +282,7 @@
                                     <p:fileUpload id="adjuntomanual" label="Adjunto Manual" mode="advanced"
                                                   skinSimple="true"
                                                   value="#{moduloBean.archivoManual}"
-                                                  fileUploadListener="#{moduloBean.cargarArchivoDocumento}"
+                                                  listener="#{moduloBean.cargarArchivoDocumento}"
                                                   multiple="false"
                                                   auto="true"
                                                   invalidFileMessage="Tipo inválido de archivo"
