@@ -41,15 +41,16 @@
                     </p:column>
                     <p:column headerText="Nombre Comercial" sortBy="#{obj.nombreComercial}" filterBy="#{obj.nombreComercial}">
                         <f:facet name="filter">
-                            <p:inputText label="Nombre Comercial" maxlength="16" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                            <p:inputText label="Nombre Comercial" maxlength="128" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
                         <h:outputText value="#{obj.nombreComercial}" />
                     </p:column>
                     <p:column headerText="Ubicación" filterBy="#{obj.ubicacion.id}">
                         <f:facet name="filter">
-                            <p:autoComplete onchange="PF('tablaWidget').filter()" dropdown="false" completeMethod="#{proveedorBean.completarUbicacion}"
-                                            var="ubica" itemLabel="#{proveedorBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterProveedor" forceSelection="true" style="width: 95%;"> 
-                            </p:autoComplete>
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" filter="true" style="width: 90%">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{proveedorBean.listaUbicaciones}" var="ubica" itemValue="#{ubica.id}" itemLabel="#{ubica.nombre}" itemDescription="#{ubica.descripcion}"/>
+                            </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{proveedorBean.getUbicacionRecursiva(obj.ubicacion.id)}"/>
                     </p:column>
@@ -206,7 +207,7 @@
                                 <p:outputLabel value="Tipo Documento" style="font-weight:bold" for="tipoDocumento"/>
                             </p:column>
                             <p:column>
-                                <p:selectOneMenu id="tipoDocumento" label="Tipo Documento" value="#{proveedorBean.objeto.maeTipoDocumento}" effect="fold" editable="fase" required="true">
+                                <p:selectOneMenu id="tipoDocumento" label="Tipo Documento" value="#{proveedorBean.objeto.maeTipoDocumento}" effect="fold" editable="fase" required="true" requiredMessage="Tipo Documento : Este campo es obligatorio">
                                     <f:selectItem itemLabel=" -- -- " itemValue="#{null}" />
                                     <f:selectItems value="#{proveedorBean.listaTiposDocumento}" var="tr" itemLabel="#{tr.nombre}" itemValue="#{tr.id}" />
                                 </p:selectOneMenu>
@@ -215,7 +216,7 @@
                                 <p:outputLabel value="Documento" style="font-weight:bold" for="documento"/>
                             </p:column>
                             <p:column>
-                                <p:inputText id="documento" label="Documento" value="#{proveedorBean.objeto.documento}" size="16" maxlength="16" required="true">
+                                <p:inputText id="documento" label="Documento" value="#{proveedorBean.objeto.documento}" size="16" maxlength="16" required="true" requiredMessage="Documento : Este campo es obligatorio">
                                 </p:inputText>
                             </p:column>
                         </p:row>
@@ -224,7 +225,7 @@
                                 <p:outputLabel value="Razón Social" style="font-weight:bold" for="razonSocial"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:inputText id="razonSocial" label="Razón Social" value="#{proveedorBean.objeto.razonSocial}" size="100" maxlength="256" required="true">
+                                <p:inputText id="razonSocial" label="Razón Social" value="#{proveedorBean.objeto.razonSocial}" size="100" maxlength="256" required="true" requiredMessage="Razón Social: Este campo es obligatorio">
                                 </p:inputText>
                             </p:column>
                         </p:row>
@@ -233,7 +234,7 @@
                                 <p:outputLabel value="Nombre Comercial" style="font-weight:bold" for="nombreComercial"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:inputText id="nombreComercial" label="Nombre Comercial" value="#{proveedorBean.objeto.nombreComercial}" size="80" maxlength="128" required="true">
+                                <p:inputText id="nombreComercial" label="Nombre Comercial" value="#{proveedorBean.objeto.nombreComercial}" size="80" maxlength="128" required="true" requiredMessage="Nombre comercial: Este campo es obligatorio">
                                 </p:inputText>
                             </p:column>
                         </p:row>
@@ -243,7 +244,7 @@
                             </p:column>
                             <p:column colspan="3">
                                 <p:autoComplete id="ubicacion" dropdown="false" value="#{proveedorBean.objeto.ubicacion}" completeMethod="#{proveedorBean.completarUbicacion}"
-                                                var="ubicacion" itemLabel="#{proveedorBean.getUbicacionRecursiva(ubicacion.id)}" itemValue="#{ubicacion}" converter="ubicacionConverterProveedor" forceSelection="true" size="80"> 
+                                                var="ubicacion" itemLabel="#{proveedorBean.getUbicacionRecursiva(ubicacion.id)}" itemValue="#{ubicacion}" forceSelection="true" size="80" required="true" requiredMessage="Ubicación: Este campo es obligatorio"> 
                                 </p:autoComplete>
                             </p:column>
                         </p:row>

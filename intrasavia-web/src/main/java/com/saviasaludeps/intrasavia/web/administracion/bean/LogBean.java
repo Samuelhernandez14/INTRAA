@@ -16,6 +16,7 @@ import javax.faces.bean.ViewScoped;
 import com.saviasaludeps.intrasavia.web.administracion.servicio.LogServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.Map;
 import org.primefaces.PrimeFaces;
 import org.primefaces.model.FilterMeta;
@@ -28,7 +29,15 @@ import org.primefaces.model.SortOrder;
  */
 @ManagedBean
 @ViewScoped
-public class LogBean extends Url{
+public class LogBean extends Url {
+    
+    private LogServicioIface logServicio;
+    private Log objeto;
+    private List<Log> registros;
+    private LazyDataModel<Log> lazyLog;
+    
+    private Date fechaInicio;
+    private Date fechaFin;
     
     public LogBean() {
         this.objeto = new Log();
@@ -39,8 +48,10 @@ public class LogBean extends Url{
         Calendar calFin = (Calendar)cal.clone();
         calFin.set(cal.get(Calendar.YEAR), cal.get(Calendar.MONTH)+1, cal.get(Calendar.DAY_OF_MONTH), 23, 59, 59);
         calFin.add(Calendar.MONTH, -1);
-        super.getParamConsulta().setParametroConsulta1(calIni.getTime());
-        super.getParamConsulta().setParametroConsulta2(calFin.getTime());
+        fechaInicio = calIni.getTime();
+        fechaFin = calFin.getTime();
+        super.getParamConsulta().setParametroConsulta1(fechaInicio);
+        super.getParamConsulta().setParametroConsulta2(fechaFin);
         if (_mod == null) {
             super.redireccionar("/intrasavia/home.faces");
         } else {
@@ -50,6 +61,8 @@ public class LogBean extends Url{
                 private List<Log> logs;
                 @Override
                 public List<Log> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
+                    getParamConsulta().setParametroConsulta1(fechaInicio);
+                    getParamConsulta().setParametroConsulta2(fechaFin);
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
@@ -81,10 +94,7 @@ public class LogBean extends Url{
         }
     }
     
-    private LogServicioIface logServicio;
-    private Log objeto;
-    private List<Log> registros;
-    private LazyDataModel<Log> lazyLog;
+    
     
     public Log getObjeto() {
         return objeto;
@@ -115,6 +125,24 @@ public class LogBean extends Url{
     public void setLogServicio(LogServicioIface logServicio) {
         this.logServicio = logServicio;
     }
+
+    public Date getFechaInicio() {
+        return fechaInicio;
+    }
+
+    public void setFechaInicio(Date fechaInicio) {
+        this.fechaInicio = fechaInicio;
+    }
+
+    public Date getFechaFin() {
+        return fechaFin;
+    }
+
+    public void setFechaFin(Date fechaFin) {
+        this.fechaFin = fechaFin;
+    }
+    
+    
     
     @PostConstruct
     public void postConstruct() {

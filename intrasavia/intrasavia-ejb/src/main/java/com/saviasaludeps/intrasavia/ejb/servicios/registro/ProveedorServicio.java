@@ -51,8 +51,7 @@ public class ProveedorServicio extends GenericoServicio implements ProveedorLoca
                             strQuery += "AND p.nombreComercial LIKE '%" + e.getValue() + "%' ";
                             break;
                         case "ubicacion.id":
-                            Ubicacion ubi = (Ubicacion) e.getValue();
-                            strQuery += "AND p.ubicacionesId.id = " + ubi.getId() + " ";
+                            strQuery += "AND p.ubicacionesId.id = " + e.getValue() + " ";
                             break;
                     }
                 }
@@ -89,8 +88,7 @@ public class ProveedorServicio extends GenericoServicio implements ProveedorLoca
                             strQuery += "AND p.nombreComercial LIKE '%" + e.getValue() + "%' ";
                             break;
                         case "ubicacion.id":
-                            Ubicacion ubi = (Ubicacion) e.getValue();
-                            strQuery += "AND p.ubicacionesId.id = " + ubi.getId() + " ";
+                            strQuery += "AND p.ubicacionesId.id = " + e.getValue() + " ";
                             break;
                     }
                 }

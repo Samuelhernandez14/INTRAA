@@ -26,7 +26,7 @@
                              emptyMessage="No se encontraron registros">
                     <p:column headerText="Tipo" filterBy="#{obj.tipo}">
                         <f:facet name="filter">
-                            <p:selectOneMenu onchange="PF('tablaWidget').filter()">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                 <f:selectItems value="#{maestroBean.tipos}" />
                             </p:selectOneMenu>
@@ -40,6 +40,9 @@
                         <h:outputText value="#{obj.nombre}" title="#{obj.descripcion}"/>
                     </p:column>
                     <p:column headerText="Valor" filterBy="#{obj.valor}">
+                        <f:facet name="filter">
+                            <p:inputText label="Valor" maxlength="32" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
                         <h:outputText value="#{obj.valor}" title="#{obj.valor}"/>
                     </p:column>
                     <p:column headerText="Activo" filterBy="#{obj.activo}">

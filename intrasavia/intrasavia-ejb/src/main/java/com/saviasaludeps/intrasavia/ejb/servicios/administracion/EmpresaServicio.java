@@ -44,11 +44,10 @@ public class EmpresaServicio extends GenericoServicio implements EmpresaRemoto {
                             strQuery += "AND e.razonSocial LIKE '" + (String) e.getValue() + "%' ";
                             break;
                         case "nombreComercial":
-                            strQuery += "AND e.nombreComercial LIKE '" + (String) e.getValue() + "%' ";
+                            strQuery += "AND e.nombreComercial LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "ciudad.id":
-                            Ubicacion ubi = (Ubicacion) e.getValue();
-                            strQuery += "AND e.ubicacionesId.id = " + ubi.getId() + " ";
+                            strQuery += "AND e.ubicacionesId.id = " + e.getValue() + " ";
                             break;
                         case "activa":
                             strQuery += "AND e.activa = " + (String) e.getValue() + " ";
@@ -87,11 +86,10 @@ public class EmpresaServicio extends GenericoServicio implements EmpresaRemoto {
                             strQuery += "AND e.razonSocial LIKE '" + (String) e.getValue() + "%' ";
                             break;
                         case "nombreComercial":
-                            strQuery += "AND e.nombreComercial LIKE '" + (String) e.getValue() + "%' ";
+                            strQuery += "AND e.nombreComercial LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "ciudad.id":
-                            Ubicacion ubi = (Ubicacion) e.getValue();
-                            strQuery += "AND e.ubicacionesId.id = " + ubi.getId() + " ";
+                            strQuery += "AND e.ubicacionesId.id = " + e.getValue() + " ";
                             break;
                         case "activa":
                             strQuery += "AND e.activa = " + (String) e.getValue() + " ";

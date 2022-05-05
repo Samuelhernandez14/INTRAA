@@ -352,7 +352,7 @@ public class Url implements Serializable {
 
     protected void genMensaje(String encabezado) {
         if (encabezado != null && !encabezado.trim().equals("")) {
-            FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, "ERROR", encabezado));
+            FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "MENSAJE", encabezado));
         } else {
             FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, "MENSAJE", "No identificado"));
         }

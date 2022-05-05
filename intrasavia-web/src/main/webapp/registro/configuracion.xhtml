@@ -24,7 +24,7 @@
                                 <p:outputLabel value="Tipo Documento" for="tipoDocumento" />
                             </p:column>
                             <p:column>
-                                <p:selectOneMenu id="tipoDocumento" label="Tipo Documento" required="true" value="#{configuracionBean.objeto.maeTipoDocumento}" effect="fold" editable="fase" style="width: 170px;">
+                                <p:selectOneMenu id="tipoDocumento" label="Tipo Documento" required="true" value="#{configuracionBean.objeto.maeTipoDocumento}" effect="fold" editable="fase" style="width: 170px;" filter="true">
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                     <f:selectItems value="#{configuracionBean.listaTiposDocumento}" var="tipDoc" itemValue="#{tipDoc.id}" itemLabel="#{tipDoc.nombre}" itemDescription="#{tipDoc.descripcion}" />
                                 </p:selectOneMenu>

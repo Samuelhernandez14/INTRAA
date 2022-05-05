@@ -15,13 +15,13 @@
                         <p:spacer width="30"/>                        
                         <p:outputLabel value="Desde"/>
                         <p:spacer width="5"/>
-                        <p:calendar id="fInicial" value="#{logBean.paramConsulta.parametroConsulta1}" style="width: 115px;" pattern="yyyy-MM-dd HH:mm">
+                        <p:calendar id="fInicial" value="#{logBean.fechaInicio}" style="width: 115px;" pattern="yyyy-MM-dd HH:mm">
                             <p:ajax event="dateSelect" update="tablaRegistros"/>
                         </p:calendar>
                         <p:spacer width="10"/>                        
                         <p:outputLabel value="Hasta"/>
                         <p:spacer width="5"/>
-                        <p:calendar id="fFinal" value="#{logBean.paramConsulta.parametroConsulta2}" style="width: 115px;" pattern="yyyy-MM-dd HH:mm">
+                        <p:calendar id="fFinal" value="#{logBean.fechaFin}" style="width: 115px;" pattern="yyyy-MM-dd HH:mm">
                             <p:ajax event="dateSelect" update="tablaRegistros"/>
                         </p:calendar>
                     </f:facet>
@@ -29,13 +29,12 @@
                         <p:commandButton rendered="#{logBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{logBean.refrescar()}" icon="ui-icon-refresh"/>
                     </f:facet>
                 </p:toolbar>
-                <p:dataTable var="obj" value="#{logBean.lazyLog}" paginator="true" rows="#{logBean.tamanoPagina}"
-                             emptyMessage="No se encontraron registros"
+                <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="obj" value="#{logBean.lazyLog}" rowKey="#{obj.id}"
+                             rows="#{logBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
                              currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                             rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
-                             widgetVar="tablaWidget"
-                             rowKey="#{obj.id}" reflow="true">
+                             rowsPerPageTemplate="5,10,30,50,100" 
+                             emptyMessage="No se encontraron registros">
                     <p:column headerText="Usuario" sortBy="#{obj.usuario}" filterBy="#{obj.usuario}" filterMatchMode="contains">
                         <f:facet name="filter">
                             <p:inputText style="width: 90%;" onchange="PF('tablaWidget').filter()"/>
@@ -160,7 +159,6 @@
                     </h:panelGrid>
                 </h:form>
             </p:dialog>
-
         </center>
     </ui:define>
 </ui:composition>

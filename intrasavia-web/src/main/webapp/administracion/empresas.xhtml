@@ -44,9 +44,10 @@
                     </p:column>
                     <p:column headerText="Ubicación" filterBy="#{obj.ciudad.id}">
                         <f:facet name="filter">
-                            <p:autoComplete onchange="PF('tablaWidget').filter()" dropdown="false" completeMethod="#{empresaBean.completarUbicacion}"
-                                            var="ubica" itemLabel="#{empresaBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterEmpresa" forceSelection="true" style="width: 95%;"> 
-                            </p:autoComplete>
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" filter="true" style="width: 90%">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{empresaBean.ubicaciones}" var="ubica" itemValue="#{ubica.id}" itemLabel="#{ubica.nombre}" itemDescription="#{ubica.descripcion}"/>
+                            </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{empresaBean.getUbicacionRecursiva(obj.ciudad.id)}"/>
                     </p:column>
@@ -208,7 +209,7 @@
                             </p:column>
                             <p:column colspan="3">
                                 <p:autoComplete id="ciudad" dropdown="false" value="#{empresaBean.objeto.ciudad}" completeMethod="#{empresaBean.completarUbicacion}"
-                                                var="ubica" itemLabel="#{empresaBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterEmpresa" forceSelection="true" size="60"> 
+                                                var="ubica" itemLabel="#{empresaBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterEmpresa" forceSelection="true" size="60" required="true" requiredMessage="Ubicacion: Este campo es obligatorio"> 
                                 </p:autoComplete>
                             </p:column>
                         </p:row>
