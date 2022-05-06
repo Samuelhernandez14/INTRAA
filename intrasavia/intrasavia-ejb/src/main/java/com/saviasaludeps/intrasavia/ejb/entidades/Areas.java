@@ -104,8 +104,6 @@ public class Areas implements Serializable {
     private List<Personas> personasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "areasId")
     private List<GpProyectos> gpProyectosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "areasId")
-    private List<Proyectos> proyectosList;
 
     public Areas() {
     }
@@ -259,15 +257,6 @@ public class Areas implements Serializable {
 
     public void setGpProyectosList(List<GpProyectos> gpProyectosList) {
         this.gpProyectosList = gpProyectosList;
-    }
-
-    @XmlTransient
-    public List<Proyectos> getProyectosList() {
-        return proyectosList;
-    }
-
-    public void setProyectosList(List<Proyectos> proyectosList) {
-        this.proyectosList = proyectosList;
     }
 
     @Override
