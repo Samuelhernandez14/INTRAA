@@ -203,7 +203,7 @@
             <p:dialog header="Editar Permisos" widgetVar="dialogoEditarPermisos" appendTo="@(body)" modal="true" width="900px" height="500px" resizable="false">
                 <h:form id="frmEditarPermisos">
                     <p:panelGrid id="panelEditarPermisos" columns="1">
-                        <p:dataTable id="tablaPermisos" var="permiso" value="#{perfilBean.permisos}" editable="true" widgetVar="tablaPermisosWidget" rowStyleClass="#{permiso.modulo.tipo == 'M' ? 'modulo' : null}">
+                        <p:dataTable id="tablaPermisos" var="permiso" value="#{perfilBean.permisos}" editable="true" widgetVar="tablaPermisosWidget" rowStyleClass="#{(permiso.modulo.tipoModulo)? 'modulo' : null}">
 
                             <f:facet name="header"> #{perfilBean.objeto.nombre} </f:facet>
                             <p:ajax event="rowEdit" listener="#{perfilBean.modificarPermiso}"/>

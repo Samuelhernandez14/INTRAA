@@ -361,6 +361,10 @@ public class Modulo extends Auditoria {
     public char getTipo() {
         return tipo;
     }
+    
+    public boolean isTipoModulo() {
+        return (tipo == 'M');
+    }
 
     public String getTipoStr() {
         switch (tipo) {

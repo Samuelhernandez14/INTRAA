@@ -129,7 +129,7 @@
                             <h:outputText value="Acciones"/>
                         </f:facet>    
                         <p:commandButton title="Ver" rendered="#{solicitudBean.accionVer}" actionListener="#{solicitudBean.ver(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton title="Editar" rendered="#{solicitudBean.accionEditar}" actionListener="#{solicitudBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                        <p:commandButton title="Editar"  actionListener="#{solicitudBean.editar(obj.id)}" icon="ui-icon-pencil"/>
                         <p:commandButton title="Autorizar" rendered="#{solicitudBean.isAccionAutorizar(obj.personaDirectivo.id ,obj.maeEstado)}"
                                          actionListener="#{solicitudBean.autorizar(obj.id)}" icon="ui-icon-alert"/>
                         <p:commandButton title="Gestionar" rendered="#{solicitudBean.isAccionGestionar(obj.personaAsignada.id, obj.personaSistema.id ,obj.maeEstado)}"
@@ -466,7 +466,7 @@
                             <p:fileUpload id="anexo" label="Agregar archivo" uploadLabel="Subir" cancelLabel="Cancelar"
                                           fileLimitMessage="Máximo número de archivos excedido"
                                           invalidFileMessage="Tipo de archivo Iinválido"
-                                          fileUploadListener="#{solicitudBean.adicionarAdjunto}"
+                                          listener="#{solicitudBean.adicionarAdjunto}"
                                           mode="advanced"
                                           update="tablaAdjuntos"
                                           dragDropSupport="true" auto="true" multiple="true"
@@ -643,7 +643,7 @@
                             <p:fileUpload id="anexo" label="Agregar archivo" uploadLabel="Subir" cancelLabel="Cancelar"
                                           fileLimitMessage="Máximo número de archivos excedido"
                                           invalidFileMessage="Tipo de archivo Iinválido"
-                                          fileUploadListener="#{solicitudBean.adicionarAdjunto}"
+                                          listener="#{solicitudBean.adicionarAdjunto}"
                                           mode="advanced"
                                           update="tablaAdjuntos"
                                           dragDropSupport="true" auto="true" multiple="true"
@@ -1003,7 +1003,7 @@
                             <p:fileUpload id="anexo" label="Agregar archivo" uploadLabel="Subir" cancelLabel="Cancelar"
                                           fileLimitMessage="Máximo número de archivos excedido"
                                           invalidFileMessage="Tipo de archivo Iinválido"
-                                          fileUploadListener="#{solicitudBean.adicionarAdjunto}"
+                                          listener="#{solicitudBean.adicionarAdjunto}"
                                           mode="advanced"
                                           update="tablaAdjuntos"
                                           dragDropSupport="true" auto="true" multiple="true"
