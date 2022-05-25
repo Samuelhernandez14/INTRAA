@@ -69,7 +69,7 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
 
     @Override
     public void Accion(SolicitudBean bean) {
-        //if (super.ValidarSesion(bean)) {
+        if (super.ValidarSesion(bean)) {
             switch (bean.getAccion()) {
                 case Url.ACCION_LISTAR:
                     listar(bean);
@@ -159,9 +159,9 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
                     break;
             }
             cargas(bean);
-        /*} else {
+        } else {
             System.err.println("Sesion inactiva");
-        }*/
+        }
     }
 
     private void listar(SolicitudBean bean) {
