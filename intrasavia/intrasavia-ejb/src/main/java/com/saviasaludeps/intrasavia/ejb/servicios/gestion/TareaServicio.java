@@ -17,7 +17,7 @@ import com.saviasaludeps.intrasavia.ejb.entidades.GpAdjuntos;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpAgrupadores;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpProyectos;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpTareas;
-import com.saviasaludeps.intrasavia.ejb.entidades.Personas;
+import com.saviasaludeps.intrasavia.ejb.entidades.IntPersonas;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.gestion.TareaRemoto;
 import java.util.ArrayList;
@@ -655,11 +655,10 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
     public static GpTareas castNegocioEntidad(Tarea obj) {
         GpTareas per = new GpTareas();
         per.setId(obj.getId());
-        //per.setProyectosId(new Proyectos(obj.getProyecto().getId()));
         if (obj.getPersona() != null) {
-            per.setPersonasId(new Personas(obj.getPersona().getId()));
+            per.setPersonasId(new IntPersonas(obj.getPersona().getId()));
         }
-        per.setPersonasIdCrea(new Personas(obj.getPersonaCrea().getId()));
+        per.setPersonasIdCrea(new IntPersonas(obj.getPersonaCrea().getId()));
         per.setRecurrencia(obj.getRecurrencia());
         per.setRecurrenciaDuracionTarea(obj.getRecurrenciaDuracionTarea());
         per.setNombre(obj.getNombre());

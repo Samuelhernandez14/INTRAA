@@ -30,35 +30,35 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rcorrea
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "gp_tareas")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "GpTareas.findAll", query = "SELECT g FROM GpTareas g")
-    , @NamedQuery(name = "GpTareas.findById", query = "SELECT g FROM GpTareas g WHERE g.id = :id")
-    , @NamedQuery(name = "GpTareas.findByGpTareaPlantillasId", query = "SELECT g FROM GpTareas g WHERE g.gpTareaPlantillasId = :gpTareaPlantillasId")
-    , @NamedQuery(name = "GpTareas.findByTipoElemento", query = "SELECT g FROM GpTareas g WHERE g.tipoElemento = :tipoElemento")
-    , @NamedQuery(name = "GpTareas.findByEstado", query = "SELECT g FROM GpTareas g WHERE g.estado = :estado")
-    , @NamedQuery(name = "GpTareas.findByNombre", query = "SELECT g FROM GpTareas g WHERE g.nombre = :nombre")
-    , @NamedQuery(name = "GpTareas.findByDescripcion", query = "SELECT g FROM GpTareas g WHERE g.descripcion = :descripcion")
-    , @NamedQuery(name = "GpTareas.findByRecurrencia", query = "SELECT g FROM GpTareas g WHERE g.recurrencia = :recurrencia")
-    , @NamedQuery(name = "GpTareas.findByRecurrenciaDuracionTarea", query = "SELECT g FROM GpTareas g WHERE g.recurrenciaDuracionTarea = :recurrenciaDuracionTarea")
-    , @NamedQuery(name = "GpTareas.findByFechaInicio", query = "SELECT g FROM GpTareas g WHERE g.fechaInicio = :fechaInicio")
-    , @NamedQuery(name = "GpTareas.findByFechaFin", query = "SELECT g FROM GpTareas g WHERE g.fechaFin = :fechaFin")
-    , @NamedQuery(name = "GpTareas.findByFechaInicioReal", query = "SELECT g FROM GpTareas g WHERE g.fechaInicioReal = :fechaInicioReal")
-    , @NamedQuery(name = "GpTareas.findByFechaFinReal", query = "SELECT g FROM GpTareas g WHERE g.fechaFinReal = :fechaFinReal")
-    , @NamedQuery(name = "GpTareas.findByMaeEstado", query = "SELECT g FROM GpTareas g WHERE g.maeEstado = :maeEstado")
-    , @NamedQuery(name = "GpTareas.findByPriorizacion", query = "SELECT g FROM GpTareas g WHERE g.priorizacion = :priorizacion")
-    , @NamedQuery(name = "GpTareas.findByAvance", query = "SELECT g FROM GpTareas g WHERE g.avance = :avance")
-    , @NamedQuery(name = "GpTareas.findByFechaLanzamiento", query = "SELECT g FROM GpTareas g WHERE g.fechaLanzamiento = :fechaLanzamiento")
-    , @NamedQuery(name = "GpTareas.findByUsuarioCrea", query = "SELECT g FROM GpTareas g WHERE g.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "GpTareas.findByTerminalCrea", query = "SELECT g FROM GpTareas g WHERE g.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "GpTareas.findByFechaHoraCrea", query = "SELECT g FROM GpTareas g WHERE g.fechaHoraCrea = :fechaHoraCrea")
-    , @NamedQuery(name = "GpTareas.findByUsuarioModifica", query = "SELECT g FROM GpTareas g WHERE g.usuarioModifica = :usuarioModifica")
-    , @NamedQuery(name = "GpTareas.findByTerminalModifica", query = "SELECT g FROM GpTareas g WHERE g.terminalModifica = :terminalModifica")
-    , @NamedQuery(name = "GpTareas.findByFechaHoraModifica", query = "SELECT g FROM GpTareas g WHERE g.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "GpTareas.findAll", query = "SELECT g FROM GpTareas g"),
+    @NamedQuery(name = "GpTareas.findById", query = "SELECT g FROM GpTareas g WHERE g.id = :id"),
+    @NamedQuery(name = "GpTareas.findByGpTareaPlantillasId", query = "SELECT g FROM GpTareas g WHERE g.gpTareaPlantillasId = :gpTareaPlantillasId"),
+    @NamedQuery(name = "GpTareas.findByTipoElemento", query = "SELECT g FROM GpTareas g WHERE g.tipoElemento = :tipoElemento"),
+    @NamedQuery(name = "GpTareas.findByEstado", query = "SELECT g FROM GpTareas g WHERE g.estado = :estado"),
+    @NamedQuery(name = "GpTareas.findByNombre", query = "SELECT g FROM GpTareas g WHERE g.nombre = :nombre"),
+    @NamedQuery(name = "GpTareas.findByDescripcion", query = "SELECT g FROM GpTareas g WHERE g.descripcion = :descripcion"),
+    @NamedQuery(name = "GpTareas.findByRecurrencia", query = "SELECT g FROM GpTareas g WHERE g.recurrencia = :recurrencia"),
+    @NamedQuery(name = "GpTareas.findByRecurrenciaDuracionTarea", query = "SELECT g FROM GpTareas g WHERE g.recurrenciaDuracionTarea = :recurrenciaDuracionTarea"),
+    @NamedQuery(name = "GpTareas.findByFechaInicio", query = "SELECT g FROM GpTareas g WHERE g.fechaInicio = :fechaInicio"),
+    @NamedQuery(name = "GpTareas.findByFechaFin", query = "SELECT g FROM GpTareas g WHERE g.fechaFin = :fechaFin"),
+    @NamedQuery(name = "GpTareas.findByFechaInicioReal", query = "SELECT g FROM GpTareas g WHERE g.fechaInicioReal = :fechaInicioReal"),
+    @NamedQuery(name = "GpTareas.findByFechaFinReal", query = "SELECT g FROM GpTareas g WHERE g.fechaFinReal = :fechaFinReal"),
+    @NamedQuery(name = "GpTareas.findByMaeEstado", query = "SELECT g FROM GpTareas g WHERE g.maeEstado = :maeEstado"),
+    @NamedQuery(name = "GpTareas.findByPriorizacion", query = "SELECT g FROM GpTareas g WHERE g.priorizacion = :priorizacion"),
+    @NamedQuery(name = "GpTareas.findByAvance", query = "SELECT g FROM GpTareas g WHERE g.avance = :avance"),
+    @NamedQuery(name = "GpTareas.findByFechaLanzamiento", query = "SELECT g FROM GpTareas g WHERE g.fechaLanzamiento = :fechaLanzamiento"),
+    @NamedQuery(name = "GpTareas.findByUsuarioCrea", query = "SELECT g FROM GpTareas g WHERE g.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "GpTareas.findByTerminalCrea", query = "SELECT g FROM GpTareas g WHERE g.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "GpTareas.findByFechaHoraCrea", query = "SELECT g FROM GpTareas g WHERE g.fechaHoraCrea = :fechaHoraCrea"),
+    @NamedQuery(name = "GpTareas.findByUsuarioModifica", query = "SELECT g FROM GpTareas g WHERE g.usuarioModifica = :usuarioModifica"),
+    @NamedQuery(name = "GpTareas.findByTerminalModifica", query = "SELECT g FROM GpTareas g WHERE g.terminalModifica = :terminalModifica"),
+    @NamedQuery(name = "GpTareas.findByFechaHoraModifica", query = "SELECT g FROM GpTareas g WHERE g.fechaHoraModifica = :fechaHoraModifica")})
 public class GpTareas implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -147,24 +147,24 @@ public class GpTareas implements Serializable {
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpTareasId")
+    private List<GpItems> gpItemsList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpTareasId")
+    private List<GpActividades> gpActividadesList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpTareasId")
     private List<GpAdjuntos> gpAdjuntosList;
     @JoinColumn(name = "gp_agrupadores_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private GpAgrupadores gpAgrupadoresId;
     @JoinColumn(name = "personas_id", referencedColumnName = "id")
     @ManyToOne
-    private Personas personasId;
+    private IntPersonas personasId;
     @JoinColumn(name = "personas_id_crea", referencedColumnName = "id")
     @ManyToOne
-    private Personas personasIdCrea;
+    private IntPersonas personasIdCrea;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpTareasPadreId")
     private List<GpTareaDependencias> gpTareaDependenciasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpTareasHijoId")
     private List<GpTareaDependencias> gpTareaDependenciasList1;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpTareasId")
-    private List<GpItems> gpItemsList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpTareasId")
-    private List<GpActividades> gpActividadesList;
 
     public GpTareas() {
     }
@@ -366,6 +366,24 @@ public class GpTareas implements Serializable {
     }
 
     @XmlTransient
+    public List<GpItems> getGpItemsList() {
+        return gpItemsList;
+    }
+
+    public void setGpItemsList(List<GpItems> gpItemsList) {
+        this.gpItemsList = gpItemsList;
+    }
+
+    @XmlTransient
+    public List<GpActividades> getGpActividadesList() {
+        return gpActividadesList;
+    }
+
+    public void setGpActividadesList(List<GpActividades> gpActividadesList) {
+        this.gpActividadesList = gpActividadesList;
+    }
+
+    @XmlTransient
     public List<GpAdjuntos> getGpAdjuntosList() {
         return gpAdjuntosList;
     }
@@ -382,19 +400,19 @@ public class GpTareas implements Serializable {
         this.gpAgrupadoresId = gpAgrupadoresId;
     }
 
-    public Personas getPersonasId() {
+    public IntPersonas getPersonasId() {
         return personasId;
     }
 
-    public void setPersonasId(Personas personasId) {
+    public void setPersonasId(IntPersonas personasId) {
         this.personasId = personasId;
     }
 
-    public Personas getPersonasIdCrea() {
+    public IntPersonas getPersonasIdCrea() {
         return personasIdCrea;
     }
 
-    public void setPersonasIdCrea(Personas personasIdCrea) {
+    public void setPersonasIdCrea(IntPersonas personasIdCrea) {
         this.personasIdCrea = personasIdCrea;
     }
 
@@ -414,24 +432,6 @@ public class GpTareas implements Serializable {
 
     public void setGpTareaDependenciasList1(List<GpTareaDependencias> gpTareaDependenciasList1) {
         this.gpTareaDependenciasList1 = gpTareaDependenciasList1;
-    }
-
-    @XmlTransient
-    public List<GpItems> getGpItemsList() {
-        return gpItemsList;
-    }
-
-    public void setGpItemsList(List<GpItems> gpItemsList) {
-        this.gpItemsList = gpItemsList;
-    }
-
-    @XmlTransient
-    public List<GpActividades> getGpActividadesList() {
-        return gpActividadesList;
-    }
-
-    public void setGpActividadesList(List<GpActividades> gpActividadesList) {
-        this.gpActividadesList = gpActividadesList;
     }
 
     @Override

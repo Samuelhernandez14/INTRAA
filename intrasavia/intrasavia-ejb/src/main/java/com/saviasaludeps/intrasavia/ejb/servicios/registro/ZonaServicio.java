@@ -8,11 +8,10 @@ package com.saviasaludeps.intrasavia.ejb.servicios.registro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.registro.Sede;
-import com.saviasaludeps.intrasavia.ejb.entidades.Empresas;
-import com.saviasaludeps.intrasavia.ejb.entidades.Sedes;
-import com.saviasaludeps.intrasavia.ejb.entidades.Zonas;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.dominio.registro.Zona;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnEmpresas;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnZonas;
 import com.saviasaludeps.intrasavia.negocio.registro.ZonaRemoto;
 import java.util.ArrayList;
 import java.util.List;
@@ -36,8 +35,8 @@ public class ZonaServicio extends GenericoServicio implements ZonaLocal, ZonaRem
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
         int cant = 0;
         try {
-            String strQuery = "SELECT COUNT(z) FROM Zonas z "
-                    + "WHERE z.empresasId.id = :empresa_id ";
+            String strQuery = "SELECT COUNT(z) FROM GnZonas z "
+                    + "WHERE z.gnEmpresasId.id = :empresa_id ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
@@ -70,8 +69,8 @@ public class ZonaServicio extends GenericoServicio implements ZonaLocal, ZonaRem
     public List<Zona> consultarLista(ParamConsulta paramConsulta) throws Exception {
         List<Zona> listResult = new ArrayList();
         try {
-            String strQuery = "FROM Zonas z "
-                    + "WHERE z.empresasId.id = :empresa_id ";
+            String strQuery = "FROM GnZonas z "
+                    + "WHERE z.gnEmpresasId.id = :empresa_id ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
@@ -94,12 +93,12 @@ public class ZonaServicio extends GenericoServicio implements ZonaLocal, ZonaRem
             } else {
                 strQuery += "z.nombre ASC";
             }
-            List<Zonas> list = getEntityManager().createQuery(strQuery)
+            List<GnZonas> list = getEntityManager().createQuery(strQuery)
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     .setParameter("empresa_id", paramConsulta.getEmpresaId())
                     .getResultList();
-            for (Zonas per : list) {
+            for (GnZonas per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {
@@ -116,7 +115,7 @@ public class ZonaServicio extends GenericoServicio implements ZonaLocal, ZonaRem
     public Zona consultar(int id) throws Exception {
         Zona objRes = null;
         try {
-            objRes = castEntidadNegocio((Zonas) getEntityManager().find(Zonas.class, id));
+            objRes = castEntidadNegocio((GnZonas) getEntityManager().find(GnZonas.class, id));
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -160,7 +159,7 @@ public class ZonaServicio extends GenericoServicio implements ZonaLocal, ZonaRem
     public Zona eliminar(int id) throws Exception {
         Zona obj = null;
         try {
-            Zonas ent = getEntityManager().find(Zonas.class, id);
+            GnZonas ent = getEntityManager().find(GnZonas.class, id);
             if (ent != null) {
                 obj = castEntidadNegocio(ent);
                 getEntityManager().remove(ent);
@@ -179,13 +178,13 @@ public class ZonaServicio extends GenericoServicio implements ZonaLocal, ZonaRem
     public List<Zona> consultarTodas(int empresaId) throws Exception {
         List<Zona> listResult = new ArrayList();
         try {
-            String strQuery = "FROM Zonas z "
-                    + "WHERE z.empresasId.id = :empresa_id "
+            String strQuery = "FROM GnZonas z "
+                    + "WHERE z.gnEmpresasId.id = :empresa_id "
                     + "ORDER BY z.nombre ASC";
-            List<Zonas> list = getEntityManager().createQuery(strQuery)
+            List<GnZonas> list = getEntityManager().createQuery(strQuery)
                     .setParameter("empresa_id", empresaId)
                     .getResultList();
-            for (Zonas per : list) {
+            for (GnZonas per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {
@@ -202,15 +201,15 @@ public class ZonaServicio extends GenericoServicio implements ZonaLocal, ZonaRem
     public List<Zona> consultarTodasPorSede(int empresaId, int sedeId) throws Exception {
         List<Zona> listResult = new ArrayList();
         try {
-            String strQuery = "FROM Zonas z "
-                    + "WHERE z.empresasId.id = :empresa_id "
+            String strQuery = "FROM GnZonas z "
+                    + "WHERE z.gnEmpresasId.id = :empresa_id "
                     + "AND z.sedesId.id = :sede_id "
                     + "ORDER BY z.nombre ASC";
-            List<Zonas> list = getEntityManager().createQuery(strQuery)
+            List<GnZonas> list = getEntityManager().createQuery(strQuery)
                     .setParameter("empresa_id", empresaId)
                     .setParameter("sede_id", sedeId)
                     .getResultList();
-            for (Zonas per : list) {
+            for (GnZonas per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {
@@ -224,8 +223,8 @@ public class ZonaServicio extends GenericoServicio implements ZonaLocal, ZonaRem
     }
     
     @Override
-    public List<Zonas> consultarPorAlerta(EntityManager em, int alertaId) throws Exception {
-        List<Zonas> listResult = new ArrayList();
+    public List<GnZonas> consultarPorAlerta(EntityManager em, int alertaId) throws Exception {
+        List<GnZonas> listResult = new ArrayList();
         try {
             String strQuery = "SELECT z FROM AlertasRelaciones a "
                     + "INNER JOIN a.zonasId z "
@@ -245,10 +244,9 @@ public class ZonaServicio extends GenericoServicio implements ZonaLocal, ZonaRem
         return listResult;
     }
 
-    public static Zona castEntidadNegocio(Zonas per){
+    public static Zona castEntidadNegocio(GnZonas per){
         Zona obj = new Zona();
-        obj.setEmpresa(new Empresa(per.getEmpresasId().getId()));
-        obj.setSede(new Sede(per.getSedesId().getId(), per.getSedesId().getNombre(), per.getSedesId().getDescripcion()));
+        obj.setEmpresa(new Empresa(per.getGnEmpresasId().getId()));
         obj.setId(per.getId());
         obj.setNombre(per.getNombre());
         obj.setDescripcion(per.getDescripcion());
@@ -261,10 +259,9 @@ public class ZonaServicio extends GenericoServicio implements ZonaLocal, ZonaRem
         obj.setFechaHoraModifica(per.getFechaHoraModifica());
         return obj;
     }    
-    public static Zonas castNegocioEntidad(Zona obj){
-        Zonas per = new Zonas();
-        per.setEmpresasId(new Empresas(obj.getEmpresa().getId()));
-        per.setSedesId(new Sedes(obj.getSede().getId()));
+    public static GnZonas castNegocioEntidad(Zona obj){
+        GnZonas per = new GnZonas();
+        per.setGnEmpresasId(new GnEmpresas(obj.getEmpresa().getId()));
         per.setId(obj.getId());
         per.setNombre(obj.getNombre());
         per.setDescripcion(obj.getDescripcion());

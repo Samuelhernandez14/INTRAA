@@ -26,21 +26,21 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author rcorrea
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "gp_adjuntos")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "GpAdjuntos.findAll", query = "SELECT g FROM GpAdjuntos g")
-    , @NamedQuery(name = "GpAdjuntos.findById", query = "SELECT g FROM GpAdjuntos g WHERE g.id = :id")
-    , @NamedQuery(name = "GpAdjuntos.findByTipo", query = "SELECT g FROM GpAdjuntos g WHERE g.tipo = :tipo")
-    , @NamedQuery(name = "GpAdjuntos.findByNombre", query = "SELECT g FROM GpAdjuntos g WHERE g.nombre = :nombre")
-    , @NamedQuery(name = "GpAdjuntos.findByRuta", query = "SELECT g FROM GpAdjuntos g WHERE g.ruta = :ruta")
-    , @NamedQuery(name = "GpAdjuntos.findByArchivo", query = "SELECT g FROM GpAdjuntos g WHERE g.archivo = :archivo")
-    , @NamedQuery(name = "GpAdjuntos.findByUsuarioCrea", query = "SELECT g FROM GpAdjuntos g WHERE g.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "GpAdjuntos.findByTerminalCrea", query = "SELECT g FROM GpAdjuntos g WHERE g.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "GpAdjuntos.findByFechaHoraCrea", query = "SELECT g FROM GpAdjuntos g WHERE g.fechaHoraCrea = :fechaHoraCrea")})
+    @NamedQuery(name = "GpAdjuntos.findAll", query = "SELECT g FROM GpAdjuntos g"),
+    @NamedQuery(name = "GpAdjuntos.findById", query = "SELECT g FROM GpAdjuntos g WHERE g.id = :id"),
+    @NamedQuery(name = "GpAdjuntos.findByTipo", query = "SELECT g FROM GpAdjuntos g WHERE g.tipo = :tipo"),
+    @NamedQuery(name = "GpAdjuntos.findByNombre", query = "SELECT g FROM GpAdjuntos g WHERE g.nombre = :nombre"),
+    @NamedQuery(name = "GpAdjuntos.findByRuta", query = "SELECT g FROM GpAdjuntos g WHERE g.ruta = :ruta"),
+    @NamedQuery(name = "GpAdjuntos.findByArchivo", query = "SELECT g FROM GpAdjuntos g WHERE g.archivo = :archivo"),
+    @NamedQuery(name = "GpAdjuntos.findByUsuarioCrea", query = "SELECT g FROM GpAdjuntos g WHERE g.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "GpAdjuntos.findByTerminalCrea", query = "SELECT g FROM GpAdjuntos g WHERE g.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "GpAdjuntos.findByFechaHoraCrea", query = "SELECT g FROM GpAdjuntos g WHERE g.fechaHoraCrea = :fechaHoraCrea")})
 public class GpAdjuntos implements Serializable {
 
     private static final long serialVersionUID = 1L;

@@ -7,12 +7,12 @@ package com.saviasaludeps.intrasavia.ejb.servicios.registro;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
-import com.saviasaludeps.intrasavia.ejb.entidades.Empresas;
-import com.saviasaludeps.intrasavia.ejb.entidades.Areas;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
-import com.saviasaludeps.intrasavia.ejb.entidades.Personas;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnEmpresas;
+import com.saviasaludeps.intrasavia.ejb.entidades.IntAreas;
+import com.saviasaludeps.intrasavia.ejb.entidades.IntPersonas;
 import com.saviasaludeps.intrasavia.negocio.registro.AreaRemoto;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -37,7 +37,7 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
         int cant = 0;
         try {
-            String strQuery = "SELECT COUNT(a) FROM Areas a "
+            String strQuery = "SELECT COUNT(a) FROM IntAreas a "
                     + "WHERE a.empresasId.id = :empresa_id ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -71,7 +71,7 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
     public List<Area> consultarLista(ParamConsulta paramConsulta) throws Exception {
         List<Area> listResult = new ArrayList();
         try {
-            String strQuery = "FROM Areas a "
+            String strQuery = "FROM IntAreas a "
                     + "WHERE a.empresasId.id = :empresa_id ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -95,12 +95,12 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
             } else {
                 strQuery += "a.nombre ASC";
             }
-            List<Areas> list = getEntityManager().createQuery(strQuery)
+            List<IntAreas> list = getEntityManager().createQuery(strQuery)
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     .setParameter("empresa_id", paramConsulta.getEmpresaId())
                     .getResultList();
-            for (Areas per : list) {
+            for (IntAreas per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {
@@ -117,7 +117,7 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
     public Area consultar(int id) throws Exception {
         Area objRes = null;
         try {
-            objRes = castEntidadNegocio((Areas) getEntityManager().find(Areas.class, id));
+            objRes = castEntidadNegocio((IntAreas) getEntityManager().find(IntAreas.class, id));
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -138,12 +138,12 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
                     + "WHERE (a.empresasId.id = :empresa_id) "
                     + "AND (p.personasId.id = :persona_id "
                     + "OR p.personasIdCrea.id = :persona_id_crea) ";
-            List<Areas> list = getEntityManager().createQuery(strQuery)
+            List<IntAreas> list = getEntityManager().createQuery(strQuery)
                 .setParameter("persona_id_crea", personaId)
                 .setParameter("persona_id", personaId)
                 .setParameter("empresa_id", empresaId)
                 .getResultList();
-            for (Areas per : list) {
+            for (IntAreas per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {
@@ -175,7 +175,7 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
     @Override
     public void actualizar(Area obj) throws Exception {
         try {
-            String hql = "UPDATE Areas SET "
+            String hql = "UPDATE IntAreas SET "
                     + "empresasId.id = :empresasId, "
                     + "maeTipoArea = :maeTipoArea, "
                     + "nombre = :nombre, "
@@ -225,7 +225,7 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
     public Area eliminar(int id) throws Exception {
         Area obj = null;
         try {
-            Areas ent = getEntityManager().find(Areas.class, id);
+            IntAreas ent = getEntityManager().find(IntAreas.class, id);
             if (ent != null) {
                 obj = castEntidadNegocio(ent);
                 getEntityManager().remove(ent);
@@ -244,14 +244,14 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
     public List<Area> consultarTodas(int empresaId) throws Exception {
         List<Area> listResult = new ArrayList();
         try {
-            String strQuery = "FROM Areas a "
+            String strQuery = "FROM IntAreas a "
                     + "WHERE a.empresasId.id = :empresa_id "
                     + "ORDER BY a.nombre ASC";
-            List<Areas> list = getEntityManager().createQuery(strQuery)
+            List<IntAreas> list = getEntityManager().createQuery(strQuery)
                     .setParameter("empresa_id", empresaId)
                     .getResultList();
             
-            for (Areas per : list) {
+            for (IntAreas per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {
@@ -266,26 +266,26 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
 
     @Override
     public HashMap<Integer, Area> consultarHashTodos(int empresaId) throws Exception {
-        HashMap<Integer, Area> hashAreas = new HashMap();
-        String strQuery = "FROM Areas a "
+        HashMap<Integer, Area> hashIntAreas = new HashMap();
+        String strQuery = "FROM IntAreas a "
                 + "WHERE a.empresasId.id = :empresa_id "
                 + "ORDER BY a.nombre ASC";
         try {
-            List<Areas> list = getEntityManager().createQuery(strQuery)
+            List<IntAreas> list = getEntityManager().createQuery(strQuery)
                     .setParameter("empresa_id", empresaId)
                     .getResultList();
-            for (Areas per : list) {
+            for (IntAreas per : list) {
                 Area area = castEntidadNegocio(per);
-                hashAreas.put(area.getId(), area);
+                hashIntAreas.put(area.getId(), area);
             }
         } catch (NoResultException e) {
-            hashAreas = new HashMap();
+            hashIntAreas = new HashMap();
         } catch (Exception e) {
             Exception(CONSULTAR_TODOS, e);
         } finally {
             cerrarEntityManager();
         }
-        return hashAreas;
+        return hashIntAreas;
     }
     
     @Override
@@ -316,7 +316,7 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
                 strQuery +=") ";
             }
             strQuery += "ORDER BY ar.nombre ASC";
-            Query query = em.createNativeQuery(strQuery,Areas.class);
+            Query query = em.createNativeQuery(strQuery,IntAreas.class);
             query.setParameter("empresa_id",empresaId);
             if (areaId!=null){
                 query.setParameter("area_id",areaId);
@@ -329,8 +329,8 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
                 query.setParameter("persona_proyecto_crea",personaId);
                 query.setParameter("persona_tarea_crea",personaId);
             }
-             List<Areas> list = query.getResultList();
-            for (Areas per : list) {
+             List<IntAreas> list = query.getResultList();
+            for (IntAreas per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {
@@ -343,7 +343,7 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
         return listResult;
     }
 
-    public static Area castEntidadNegocio(Areas per) {
+    public static Area castEntidadNegocio(IntAreas per) {
         Area obj = new Area();
         obj.setId(per.getId());
         obj.setEmpresa(new Empresa(per.getEmpresasId().getId()));
@@ -373,18 +373,18 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
         return obj;
     }
 
-    public static Areas castNegocioEntidad(Area obj) {
-        Areas per = new Areas();
+    public static IntAreas castNegocioEntidad(Area obj) {
+        IntAreas per = new IntAreas();
         per.setId(obj.getId());
-        per.setEmpresasId(new Empresas(obj.getEmpresa().getId()));
+        per.setEmpresasId(new GnEmpresas(obj.getEmpresa().getId()));
         per.setMaeTipoArea(obj.getMaeTipoArea());
         per.setNombre(obj.getNombre());
         per.setDescripcion(obj.getDescripcion());
         if (obj.getArea() != null) {
-            per.setAreasId(new Areas(obj.getArea().getId()));
+            per.setAreasId(new IntAreas(obj.getArea().getId()));
         }
         if (obj.getPersona() != null) {
-            per.setPersonasId(new Personas(obj.getPersona().getId()));
+            per.setPersonasId(new IntPersonas(obj.getPersona().getId()));
         }
         //Auditoria
         per.setUsuarioCrea(obj.getUsuarioCrea());

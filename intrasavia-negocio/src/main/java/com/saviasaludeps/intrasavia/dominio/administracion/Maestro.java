@@ -6,9 +6,8 @@
 package com.saviasaludeps.intrasavia.dominio.administracion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
-import java.util.Map;
+import java.util.List;
 
 /**
  *
@@ -78,7 +77,7 @@ public class Maestro extends Auditoria {
     private String nombre = "";
     private String descripcion = "";
     private boolean activo = true;
-    private MaestroAccion maestroAccion;
+    private List<MaestroAccion> maestroAcciones;
 
     public Maestro() {
     }
@@ -330,20 +329,30 @@ public class Maestro extends Auditoria {
         this.activo = activo;
     }
 
-    public MaestroAccion getMaestroAccion() {
-        if (maestroAccion == null) {
-            maestroAccion = new MaestroAccion();
-        }
-        return maestroAccion;
+    public List<MaestroAccion> getMaestroAcciones() {
+        return maestroAcciones;
     }
 
-    public void setMaestroAccion(MaestroAccion maestroAccion) {
-        this.maestroAccion = maestroAccion;
+    public void setMaestroAcciones(List<MaestroAccion> maestroAcciones) {
+        this.maestroAcciones = maestroAcciones;
+    }
+    
+    public boolean contieneAccion(int id) {
+        boolean contiene = false;
+        if (maestroAcciones != null) {
+            for (MaestroAccion accion : maestroAcciones) {
+                if (accion.getId() == id) {
+                    contiene = true;
+                    break;
+                }
+            }
+        }
+        return contiene;
     }
 
     @Override
     public String toString() {
-        return "Maestro{" + "id=" + id + ", tipo=" + getTipoStr() + ", valor=" + valor + ", nombre=" + nombre + ", descripcion=" + descripcion + ", activo=" + getActivoStr() + ", maestroAccion=" + maestroAccion + '}';
+        return "Maestro{" + "id=" + id + ", tipo=" + getTipoStr() + ", valor=" + valor + ", nombre=" + nombre + ", descripcion=" + descripcion + ", activo=" + getActivoStr() + '}';
     }
 
 }

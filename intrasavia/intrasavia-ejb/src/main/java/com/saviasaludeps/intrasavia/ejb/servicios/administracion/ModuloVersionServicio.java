@@ -8,8 +8,8 @@ package com.saviasaludeps.intrasavia.ejb.servicios.administracion;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.ModuloVersion;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
-import com.saviasaludeps.intrasavia.ejb.entidades.ModuloVersiones;
-import com.saviasaludeps.intrasavia.ejb.entidades.Modulos;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnModuloVersiones;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnModulos;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.administracion.ModuloVersionRemoto;
 import java.util.ArrayList;
@@ -32,13 +32,13 @@ public class ModuloVersionServicio extends GenericoServicio implements ModuloVer
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws java.lang.Exception {
         int cant = 0;
 
-        String strQuery = "SELECT COUNT(mv) FROM ModuloVersiones mv WHERE 1 = 1";
+        String strQuery = "SELECT COUNT(mv) FROM GnModuloVersiones mv WHERE 1 = 1";
         try {
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "id":
-                            strQuery += " AND mv.modulosId.id = " + (String) e.getValue() + " ";
+                            strQuery += " AND mv.gnModulosId.id = " + (String) e.getValue() + " ";
                             break;
                         case "version":
                             strQuery += " AND mv.version LIKE '%" + (String) e.getValue() + "%' ";
@@ -76,14 +76,14 @@ public class ModuloVersionServicio extends GenericoServicio implements ModuloVer
     public List<ModuloVersion> consultarLista(ParamConsulta paramConsulta) throws java.lang.Exception {
         List<ModuloVersion> listResult = new ArrayList<>();
 
-        String strQuery = "SELECT mv FROM ModuloVersiones mv WHERE 1 = 1 ";
+        String strQuery = "SELECT mv FROM GnModuloVersiones mv WHERE 1 = 1 ";
         try {
 
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "id":
-                            strQuery += " AND mv.modulosId.id = " + (String) e.getValue() + " ";
+                            strQuery += " AND mv.gnModulosId.id = " + (String) e.getValue() + " ";
                             break;
                         case "version":
                             strQuery += " AND mv.version LIKE '%" + (String) e.getValue() + "%' ";
@@ -112,12 +112,12 @@ public class ModuloVersionServicio extends GenericoServicio implements ModuloVer
                 strQuery += "mv.fechaVersion DESC, mv.fechaHoraCrea DESC";
             }
 
-            List<ModuloVersiones> list = getEntityManager().createQuery(strQuery)
+            List<GnModuloVersiones> list = getEntityManager().createQuery(strQuery)
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     .getResultList();
 
-            for (ModuloVersiones item : list) {
+            for (GnModuloVersiones item : list) {
                 listResult.add(castEntidadNegocio(item));
             }
 
@@ -136,13 +136,13 @@ public class ModuloVersionServicio extends GenericoServicio implements ModuloVer
     public List<ModuloVersion> consultarTodos() throws java.lang.Exception {
         List<ModuloVersion> listResult = new ArrayList<>();
 
-        String sql = "FROM ModuloVersiones ";
+        String sql = "FROM GnModuloVersiones ";
 
         try {
             Query query = getEntityManager().createQuery(sql);
-            List<ModuloVersiones> list = query.getResultList();
+            List<GnModuloVersiones> list = query.getResultList();
 
-            for (ModuloVersiones item : list) {
+            for (GnModuloVersiones item : list) {
                 listResult.add(castEntidadNegocio(item));
             }
         } catch (NoResultException e) {
@@ -161,7 +161,7 @@ public class ModuloVersionServicio extends GenericoServicio implements ModuloVer
         ModuloVersion objResult = new ModuloVersion();
 
         try {
-            objResult = castEntidadNegocio(getEntityManager().find(ModuloVersiones.class, id));
+            objResult = castEntidadNegocio(getEntityManager().find(GnModuloVersiones.class, id));
         } catch (NoResultException e) {
             objResult = null;
         } catch (Exception e) {
@@ -177,14 +177,14 @@ public class ModuloVersionServicio extends GenericoServicio implements ModuloVer
     public List<ModuloVersion> consultarByModulo(int id) throws Exception {
         List<ModuloVersion> listResult = new ArrayList<>();
 
-        String sql = "FROM ModuloVersiones mv WHERE mv.modulosId.id = :id ORDER BY mv.fechaVersion DESC, mv.fechaHoraCrea DESC";
+        String sql = "FROM GnModuloVersiones mv WHERE mv.gnModulosId.id = :id ORDER BY mv.fechaVersion DESC, mv.fechaHoraCrea DESC";
 
         try {
             Query query = getEntityManager().createQuery(sql);
             query.setParameter("id", id);
-            List<ModuloVersiones> list = query.getResultList();
+            List<GnModuloVersiones> list = query.getResultList();
 
-            for (ModuloVersiones item : list) {
+            for (GnModuloVersiones item : list) {
                 listResult.add(castEntidadNegocio(item));
             }
         } catch (NoResultException e) {
@@ -202,14 +202,14 @@ public class ModuloVersionServicio extends GenericoServicio implements ModuloVer
     public ModuloVersion consultarActualByModulo(int id) throws Exception {
         ModuloVersion ObjectResult = new ModuloVersion();
 
-        String sql = "FROM ModuloVersiones mv WHERE mv.modulosId.id = :id ORDER BY mv.fechaVersion DESC, mv.fechaHoraCrea DESC";
+        String sql = "FROM GnModuloVersiones mv WHERE mv.gnModulosId.id = :id ORDER BY mv.fechaVersion DESC, mv.fechaHoraCrea DESC";
 
         try {
             Query query = getEntityManager().createQuery(sql);
             query.setParameter("id", id);
-            List<ModuloVersiones> list = query.setMaxResults(1).getResultList();
+            List<GnModuloVersiones> list = query.setMaxResults(1).getResultList();
 
-            for (ModuloVersiones item : list) {
+            for (GnModuloVersiones item : list) {
                 ObjectResult  = castEntidadNegocio(item);
             }
         } catch (NoResultException e) {
@@ -240,15 +240,15 @@ public class ModuloVersionServicio extends GenericoServicio implements ModuloVer
         return id;
     }
 
-    public static ModuloVersion castEntidadNegocio(ModuloVersiones per) {
+    public static ModuloVersion castEntidadNegocio(GnModuloVersiones per) {
         ModuloVersion obj = new ModuloVersion();
         obj.setDescripcion(per.getDescripcion());
         obj.setFechaHoraCrea(per.getFechaHoraCrea());
         obj.setFechaVersion(per.getFechaVersion());
         obj.setId(per.getId());
-        if (per.getModulosId() != null) {
-            obj.setModulo(new Modulo(per.getModulosId().getId()));
-            obj.getModulo().setNombre(per.getModulosId().getNombre());
+        if (per.getGnModulosId() != null) {
+            obj.setModulo(new Modulo(per.getGnModulosId().getId()));
+            obj.getModulo().setNombre(per.getGnModulosId().getNombre());
         }
         obj.setTerminalCrea(per.getTerminalCrea());
         obj.setUsuarioCrea(per.getUsuarioCrea());
@@ -256,13 +256,13 @@ public class ModuloVersionServicio extends GenericoServicio implements ModuloVer
         return obj;
     }
 
-    public static ModuloVersiones castNegocioEntidad(ModuloVersion obj) {
-        ModuloVersiones per = new ModuloVersiones();
+    public static GnModuloVersiones castNegocioEntidad(ModuloVersion obj) {
+        GnModuloVersiones per = new GnModuloVersiones();
         per.setDescripcion(obj.getDescripcion());
         per.setFechaHoraCrea(obj.getFechaHoraCrea());
         per.setFechaVersion(obj.getFechaVersion());
         per.setId(obj.getId());
-        per.setModulosId(obj.getModulo() != null ? new Modulos(obj.getModulo().getId()) : null);
+        per.setGnModulosId(obj.getModulo() != null ? new GnModulos(obj.getModulo().getId()) : null);
         per.setTerminalCrea(obj.getTerminalCrea());
         per.setUsuarioCrea(obj.getUsuarioCrea());
         per.setVersion(obj.getVersion());

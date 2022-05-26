@@ -7,7 +7,7 @@ package com.saviasaludeps.intrasavia.ejb.servicios.administracion;
 
 
 import com.saviasaludeps.intrasavia.dominio.administracion.MaestroAccion;
-import com.saviasaludeps.intrasavia.ejb.entidades.MaestroAcciones;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnMaestroAcciones;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroAccionRemoto;
 import java.util.ArrayList;
@@ -32,7 +32,7 @@ public class MaestroAccionServicio extends GenericoServicio implements MaestroAc
     public MaestroAccion consultar(int id) throws Exception {
         MaestroAccion objRes = null;
         try {
-            objRes = castEntidadNegocio((MaestroAcciones) getEntityManager().find(MaestroAcciones.class, id));
+            objRes = castEntidadNegocio((GnMaestroAcciones) getEntityManager().find(GnMaestroAcciones.class, id));
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -76,7 +76,7 @@ public class MaestroAccionServicio extends GenericoServicio implements MaestroAc
     public MaestroAccion eliminar(int id) throws Exception {
         MaestroAccion obj = null;
         try {
-            MaestroAcciones ent = getEntityManager().find(MaestroAcciones.class, id);
+            GnMaestroAcciones ent = getEntityManager().find(GnMaestroAcciones.class, id);
             if (ent != null) {
                 obj = castEntidadNegocio(ent);
                 getEntityManager().remove(ent);
@@ -96,15 +96,15 @@ public class MaestroAccionServicio extends GenericoServicio implements MaestroAc
         List<MaestroAccion> listResult = new ArrayList();
         try {
             
-            String strQuery = "FROM MaestroAcciones mc "
+            String strQuery = "FROM GnMaestroAcciones mc "
                     + "WHERE 1 = 1";
         
             strQuery += "ORDER BY mc.id DESC";
                    
             Query query = getEntityManager().createQuery(strQuery);
             
-            List<MaestroAcciones> list = query.getResultList();
-            for (MaestroAcciones per : list) {
+            List<GnMaestroAcciones> list = query.getResultList();
+            for (GnMaestroAcciones per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
           
@@ -123,7 +123,7 @@ public class MaestroAccionServicio extends GenericoServicio implements MaestroAc
         List<MaestroAccion> listResult = new ArrayList();
         try {
             
-            String strQuery = "FROM MaestroAcciones mc "
+            String strQuery = "FROM GnMaestroAcciones mc "
                     + "WHERE mc.maestrosTipo = :tipoMaestro ";
         
             strQuery += "ORDER BY mc.id DESC";
@@ -131,8 +131,8 @@ public class MaestroAccionServicio extends GenericoServicio implements MaestroAc
             Query query = getEntityManager().createQuery(strQuery).
                     setParameter("tipoMaestro", String.valueOf(tipoMaestro));
             
-            List<MaestroAcciones> list = query.getResultList();
-            for (MaestroAcciones per : list) {
+            List<GnMaestroAcciones> list = query.getResultList();
+            for (GnMaestroAcciones per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
           
@@ -152,7 +152,7 @@ public class MaestroAccionServicio extends GenericoServicio implements MaestroAc
         List<MaestroAccion> listResult = new ArrayList();
         try {
             
-           String strQuery = "FROM MaestroAcciones mc "
+           String strQuery = "FROM GnMaestroAcciones mc "
                     + "WHERE mc.grupoId = :idGrupo ";
         
             strQuery += "ORDER BY mc.id DESC";
@@ -160,8 +160,8 @@ public class MaestroAccionServicio extends GenericoServicio implements MaestroAc
             Query query = getEntityManager().createQuery(strQuery).
                     setParameter("idGrupo", idGrupo);;
             
-            List<MaestroAcciones> list = query.getResultList();
-            for (MaestroAcciones per : list) {
+            List<GnMaestroAcciones> list = query.getResultList();
+            for (GnMaestroAcciones per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
           
@@ -175,7 +175,7 @@ public class MaestroAccionServicio extends GenericoServicio implements MaestroAc
         return listResult;
     }
 
-    public static MaestroAccion castEntidadNegocio(MaestroAcciones per) {
+    public static MaestroAccion castEntidadNegocio(GnMaestroAcciones per) {
         MaestroAccion obj = new MaestroAccion();
         obj.setId(per.getId());
         obj.setMaestrosTipo(per.getMaestrosTipo());
@@ -185,8 +185,8 @@ public class MaestroAccionServicio extends GenericoServicio implements MaestroAc
         return obj;
     }
     
-    public static MaestroAcciones castNegocioEntidad(MaestroAccion obj) {
-        MaestroAcciones per = new MaestroAcciones();
+    public static GnMaestroAcciones castNegocioEntidad(MaestroAccion obj) {
+        GnMaestroAcciones per = new GnMaestroAcciones();
         per.setId(obj.getId());
         per.setMaestrosTipo(obj.getMaestrosTipo());
         per.setGrupoId(obj.getIdGrupo());

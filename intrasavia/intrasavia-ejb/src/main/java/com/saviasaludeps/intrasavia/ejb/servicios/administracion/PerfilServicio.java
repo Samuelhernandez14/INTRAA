@@ -7,8 +7,8 @@ package com.saviasaludeps.intrasavia.ejb.servicios.administracion;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Perfil;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnPerfiles;
 import com.saviasaludeps.intrasavia.negocio.administracion.PerfilRemoto;
-import com.saviasaludeps.intrasavia.ejb.entidades.Perfiles;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import java.util.ArrayList;
 import java.util.List;
@@ -29,7 +29,7 @@ public class PerfilServicio extends GenericoServicio implements PerfilRemoto {
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
         int cant = 0;
         try {
-            String strQuery = "SELECT COUNT(p) FROM Perfiles p "
+            String strQuery = "SELECT COUNT(p) FROM GnPerfiles p "
                     + "WHERE 1 = 1 ";
 //                    + "WHERE p.empresasId.id = :empresa_id ";
             if (paramConsulta.getFiltros() != null) {
@@ -45,7 +45,6 @@ public class PerfilServicio extends GenericoServicio implements PerfilRemoto {
                 }
             }
             cant = (int) (long) getEntityManager().createQuery(strQuery)
-                    //                    .setParameter("empresa_id", paramConsulta.getEmpresaId())
                     .getSingleResult();
         } catch (NoResultException e) {
             cant = 0;
@@ -61,9 +60,8 @@ public class PerfilServicio extends GenericoServicio implements PerfilRemoto {
     public List<Perfil> consultarLista(ParamConsulta paramConsulta) throws Exception {
         List<Perfil> listResult = new ArrayList();
         try {
-            String strQuery = "FROM Perfiles p "
+            String strQuery = "FROM GnPerfiles p "
                     + "WHERE 1 = 1 ";
-//                    + "WHERE p.empresasId.id = :empresa_id ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
@@ -83,12 +81,11 @@ public class PerfilServicio extends GenericoServicio implements PerfilRemoto {
             } else {
                 strQuery += "p.nombre ASC ";
             }
-            List<Perfiles> list = getEntityManager().createQuery(strQuery)
+            List<GnPerfiles> list = getEntityManager().createQuery(strQuery)
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
-                    //                    .setParameter("empresa_id", paramConsulta.getEmpresaId())
                     .getResultList();
-            for (Perfiles per : list) {
+            for (GnPerfiles per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {
@@ -105,7 +102,7 @@ public class PerfilServicio extends GenericoServicio implements PerfilRemoto {
     public Perfil consultar(int id) throws Exception {
         Perfil objRes = null;
         try {
-            objRes = castEntidadNegocio((Perfiles) getEntityManager().find(Perfiles.class, id));
+            objRes = castEntidadNegocio((GnPerfiles) getEntityManager().find(GnPerfiles.class, id));
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -149,7 +146,7 @@ public class PerfilServicio extends GenericoServicio implements PerfilRemoto {
     public Perfil eliminar(int id) throws Exception {
         Perfil obj = null;
         try {
-            Perfiles per = getEntityManager().find(Perfiles.class, id);
+            GnPerfiles per = getEntityManager().find(GnPerfiles.class, id);
             if (per != null) {
                 obj = castEntidadNegocio(per);
                 getEntityManager().remove(per);
@@ -167,11 +164,11 @@ public class PerfilServicio extends GenericoServicio implements PerfilRemoto {
     @Override
     public List<Perfil> consultarTodos() throws Exception {
         List<Perfil> listResult = new ArrayList();
-        String strQuery = "FROM Perfiles";
+        String strQuery = "FROM GnPerfiles";
         try {
             javax.persistence.Query query = getEntityManager().createQuery(strQuery);
-            List<Perfiles> list = query.getResultList();
-            for (Perfiles obj : list) {
+            List<GnPerfiles> list = query.getResultList();
+            for (GnPerfiles obj : list) {
                 listResult.add(castEntidadNegocio(obj));
             }
         } catch (NoResultException e) {
@@ -184,7 +181,7 @@ public class PerfilServicio extends GenericoServicio implements PerfilRemoto {
         return listResult;
     }
 
-    public static Perfil castEntidadNegocio(Perfiles per) {
+    public static Perfil castEntidadNegocio(GnPerfiles per) {
         Perfil obj = new Perfil();
         if (per != null) {
             obj.setId(per.getId());
@@ -204,8 +201,8 @@ public class PerfilServicio extends GenericoServicio implements PerfilRemoto {
         return obj;
     }
 
-    public static Perfiles castNegocioEntidad(Perfil obj) {
-        Perfiles per = new Perfiles();
+    public static GnPerfiles castNegocioEntidad(Perfil obj) {
+        GnPerfiles per = new GnPerfiles();
         per.setId(obj.getId());
         per.setNombre(obj.getNombre());
         per.setDescripcion(obj.getDescripcion());

@@ -12,7 +12,7 @@ import com.saviasaludeps.intrasavia.dominio.gestion.SolicitudHistorico;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpSolicitudHistoricos;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpSolicitudes;
-import com.saviasaludeps.intrasavia.ejb.entidades.Personas;
+import com.saviasaludeps.intrasavia.ejb.entidades.IntPersonas;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.gestion.SolicitudHistoricoRemoto;
 import java.util.ArrayList;
@@ -248,7 +248,7 @@ public class SolicitudHistoricoServicio extends GenericoServicio implements Soli
     public static GpSolicitudHistoricos castNegocioEntidad(SolicitudHistorico negocio) {
         GpSolicitudHistoricos entidad = new GpSolicitudHistoricos();
         entidad.setId( negocio.getId() );
-        entidad.setPersonasId(new Personas(negocio.getPersona().getId()));
+        entidad.setPersonasId(new IntPersonas(negocio.getPersona().getId()));
         entidad.setGpSolicitudesId(new GpSolicitudes(negocio.getSolicitud().getId()));
         entidad.setTipo(negocio.getTipo());
         entidad.setMaeEstado(negocio.getMaeEstado());

@@ -30,30 +30,30 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rcorrea
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "gp_solicitudes")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "GpSolicitudes.findAll", query = "SELECT g FROM GpSolicitudes g")
-    , @NamedQuery(name = "GpSolicitudes.findById", query = "SELECT g FROM GpSolicitudes g WHERE g.id = :id")
-    , @NamedQuery(name = "GpSolicitudes.findByNombre", query = "SELECT g FROM GpSolicitudes g WHERE g.nombre = :nombre")
-    , @NamedQuery(name = "GpSolicitudes.findByTipo", query = "SELECT g FROM GpSolicitudes g WHERE g.tipo = :tipo")
-    , @NamedQuery(name = "GpSolicitudes.findByQue", query = "SELECT g FROM GpSolicitudes g WHERE g.que = :que")
-    , @NamedQuery(name = "GpSolicitudes.findByPara", query = "SELECT g FROM GpSolicitudes g WHERE g.para = :para")
-    , @NamedQuery(name = "GpSolicitudes.findByComo", query = "SELECT g FROM GpSolicitudes g WHERE g.como = :como")
-    , @NamedQuery(name = "GpSolicitudes.findByCriteriosAceptacion", query = "SELECT g FROM GpSolicitudes g WHERE g.criteriosAceptacion = :criteriosAceptacion")
-    , @NamedQuery(name = "GpSolicitudes.findByProcesosAfectados", query = "SELECT g FROM GpSolicitudes g WHERE g.procesosAfectados = :procesosAfectados")
-    , @NamedQuery(name = "GpSolicitudes.findByPrioridad", query = "SELECT g FROM GpSolicitudes g WHERE g.prioridad = :prioridad")
-    , @NamedQuery(name = "GpSolicitudes.findByMaeEstado", query = "SELECT g FROM GpSolicitudes g WHERE g.maeEstado = :maeEstado")
-    , @NamedQuery(name = "GpSolicitudes.findByOrden", query = "SELECT g FROM GpSolicitudes g WHERE g.orden = :orden")
-    , @NamedQuery(name = "GpSolicitudes.findByUsuarioCrear", query = "SELECT g FROM GpSolicitudes g WHERE g.usuarioCrear = :usuarioCrear")
-    , @NamedQuery(name = "GpSolicitudes.findByTerminalCrea", query = "SELECT g FROM GpSolicitudes g WHERE g.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "GpSolicitudes.findByFechaHoraCrea", query = "SELECT g FROM GpSolicitudes g WHERE g.fechaHoraCrea = :fechaHoraCrea")
-    , @NamedQuery(name = "GpSolicitudes.findByUsuarioModifica", query = "SELECT g FROM GpSolicitudes g WHERE g.usuarioModifica = :usuarioModifica")
-    , @NamedQuery(name = "GpSolicitudes.findByTerminalModifica", query = "SELECT g FROM GpSolicitudes g WHERE g.terminalModifica = :terminalModifica")
-    , @NamedQuery(name = "GpSolicitudes.findByFechaHoraModifica", query = "SELECT g FROM GpSolicitudes g WHERE g.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "GpSolicitudes.findAll", query = "SELECT g FROM GpSolicitudes g"),
+    @NamedQuery(name = "GpSolicitudes.findById", query = "SELECT g FROM GpSolicitudes g WHERE g.id = :id"),
+    @NamedQuery(name = "GpSolicitudes.findByNombre", query = "SELECT g FROM GpSolicitudes g WHERE g.nombre = :nombre"),
+    @NamedQuery(name = "GpSolicitudes.findByTipo", query = "SELECT g FROM GpSolicitudes g WHERE g.tipo = :tipo"),
+    @NamedQuery(name = "GpSolicitudes.findByQue", query = "SELECT g FROM GpSolicitudes g WHERE g.que = :que"),
+    @NamedQuery(name = "GpSolicitudes.findByPara", query = "SELECT g FROM GpSolicitudes g WHERE g.para = :para"),
+    @NamedQuery(name = "GpSolicitudes.findByComo", query = "SELECT g FROM GpSolicitudes g WHERE g.como = :como"),
+    @NamedQuery(name = "GpSolicitudes.findByCriteriosAceptacion", query = "SELECT g FROM GpSolicitudes g WHERE g.criteriosAceptacion = :criteriosAceptacion"),
+    @NamedQuery(name = "GpSolicitudes.findByProcesosAfectados", query = "SELECT g FROM GpSolicitudes g WHERE g.procesosAfectados = :procesosAfectados"),
+    @NamedQuery(name = "GpSolicitudes.findByPrioridad", query = "SELECT g FROM GpSolicitudes g WHERE g.prioridad = :prioridad"),
+    @NamedQuery(name = "GpSolicitudes.findByMaeEstado", query = "SELECT g FROM GpSolicitudes g WHERE g.maeEstado = :maeEstado"),
+    @NamedQuery(name = "GpSolicitudes.findByOrden", query = "SELECT g FROM GpSolicitudes g WHERE g.orden = :orden"),
+    @NamedQuery(name = "GpSolicitudes.findByUsuarioCrear", query = "SELECT g FROM GpSolicitudes g WHERE g.usuarioCrear = :usuarioCrear"),
+    @NamedQuery(name = "GpSolicitudes.findByTerminalCrea", query = "SELECT g FROM GpSolicitudes g WHERE g.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "GpSolicitudes.findByFechaHoraCrea", query = "SELECT g FROM GpSolicitudes g WHERE g.fechaHoraCrea = :fechaHoraCrea"),
+    @NamedQuery(name = "GpSolicitudes.findByUsuarioModifica", query = "SELECT g FROM GpSolicitudes g WHERE g.usuarioModifica = :usuarioModifica"),
+    @NamedQuery(name = "GpSolicitudes.findByTerminalModifica", query = "SELECT g FROM GpSolicitudes g WHERE g.terminalModifica = :terminalModifica"),
+    @NamedQuery(name = "GpSolicitudes.findByFechaHoraModifica", query = "SELECT g FROM GpSolicitudes g WHERE g.fechaHoraModifica = :fechaHoraModifica")})
 public class GpSolicitudes implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -132,27 +132,29 @@ public class GpSolicitudes implements Serializable {
     private List<GpSolicitudAdjuntos> gpSolicitudAdjuntosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpSolicitudesId")
     private List<GpSolicitudHistoricos> gpSolicitudHistoricosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpSolicitudesId")
+    private List<GpSolicitudComentartios> gpSolicitudComentartiosList;
     @JoinColumn(name = "gp_sprints_id", referencedColumnName = "id")
     @ManyToOne
     private GpSprints gpSprintsId;
     @JoinColumn(name = "asignado_personas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
-    private Personas asignadoPersonasId;
+    private IntPersonas asignadoPersonasId;
     @JoinColumn(name = "solicitante_personas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
-    private Personas solicitantePersonasId;
+    private IntPersonas solicitantePersonasId;
     @JoinColumn(name = "sistema_personas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
-    private Personas sistemaPersonasId;
+    private IntPersonas sistemaPersonasId;
     @JoinColumn(name = "directivo_personas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
-    private Personas directivoPersonasId;
+    private IntPersonas directivoPersonasId;
     @JoinColumn(name = "sistema_modulos_id", referencedColumnName = "id")
     @ManyToOne
-    private SistemaModulos sistemaModulosId;
+    private IntSistemaModulos sistemaModulosId;
     @JoinColumn(name = "sistemas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
-    private Sistemas sistemasId;
+    private IntSistemas sistemasId;
 
     public GpSolicitudes() {
     }
@@ -330,6 +332,15 @@ public class GpSolicitudes implements Serializable {
         this.gpSolicitudHistoricosList = gpSolicitudHistoricosList;
     }
 
+    @XmlTransient
+    public List<GpSolicitudComentartios> getGpSolicitudComentartiosList() {
+        return gpSolicitudComentartiosList;
+    }
+
+    public void setGpSolicitudComentartiosList(List<GpSolicitudComentartios> gpSolicitudComentartiosList) {
+        this.gpSolicitudComentartiosList = gpSolicitudComentartiosList;
+    }
+
     public GpSprints getGpSprintsId() {
         return gpSprintsId;
     }
@@ -338,51 +349,51 @@ public class GpSolicitudes implements Serializable {
         this.gpSprintsId = gpSprintsId;
     }
 
-    public Personas getAsignadoPersonasId() {
+    public IntPersonas getAsignadoPersonasId() {
         return asignadoPersonasId;
     }
 
-    public void setAsignadoPersonasId(Personas asignadoPersonasId) {
+    public void setAsignadoPersonasId(IntPersonas asignadoPersonasId) {
         this.asignadoPersonasId = asignadoPersonasId;
     }
 
-    public Personas getSolicitantePersonasId() {
+    public IntPersonas getSolicitantePersonasId() {
         return solicitantePersonasId;
     }
 
-    public void setSolicitantePersonasId(Personas solicitantePersonasId) {
+    public void setSolicitantePersonasId(IntPersonas solicitantePersonasId) {
         this.solicitantePersonasId = solicitantePersonasId;
     }
 
-    public Personas getSistemaPersonasId() {
+    public IntPersonas getSistemaPersonasId() {
         return sistemaPersonasId;
     }
 
-    public void setSistemaPersonasId(Personas sistemaPersonasId) {
+    public void setSistemaPersonasId(IntPersonas sistemaPersonasId) {
         this.sistemaPersonasId = sistemaPersonasId;
     }
 
-    public Personas getDirectivoPersonasId() {
+    public IntPersonas getDirectivoPersonasId() {
         return directivoPersonasId;
     }
 
-    public void setDirectivoPersonasId(Personas directivoPersonasId) {
+    public void setDirectivoPersonasId(IntPersonas directivoPersonasId) {
         this.directivoPersonasId = directivoPersonasId;
     }
 
-    public SistemaModulos getSistemaModulosId() {
+    public IntSistemaModulos getSistemaModulosId() {
         return sistemaModulosId;
     }
 
-    public void setSistemaModulosId(SistemaModulos sistemaModulosId) {
+    public void setSistemaModulosId(IntSistemaModulos sistemaModulosId) {
         this.sistemaModulosId = sistemaModulosId;
     }
 
-    public Sistemas getSistemasId() {
+    public IntSistemas getSistemasId() {
         return sistemasId;
     }
 
-    public void setSistemasId(Sistemas sistemasId) {
+    public void setSistemasId(IntSistemas sistemasId) {
         this.sistemasId = sistemasId;
     }
 

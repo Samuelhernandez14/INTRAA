@@ -29,20 +29,20 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rcorrea
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "gp_solicitud_historicos")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "GpSolicitudHistoricos.findAll", query = "SELECT g FROM GpSolicitudHistoricos g")
-    , @NamedQuery(name = "GpSolicitudHistoricos.findById", query = "SELECT g FROM GpSolicitudHistoricos g WHERE g.id = :id")
-    , @NamedQuery(name = "GpSolicitudHistoricos.findByTipo", query = "SELECT g FROM GpSolicitudHistoricos g WHERE g.tipo = :tipo")
-    , @NamedQuery(name = "GpSolicitudHistoricos.findByMaeEstado", query = "SELECT g FROM GpSolicitudHistoricos g WHERE g.maeEstado = :maeEstado")
-    , @NamedQuery(name = "GpSolicitudHistoricos.findByDescripcion", query = "SELECT g FROM GpSolicitudHistoricos g WHERE g.descripcion = :descripcion")
-    , @NamedQuery(name = "GpSolicitudHistoricos.findByUsuarioCrea", query = "SELECT g FROM GpSolicitudHistoricos g WHERE g.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "GpSolicitudHistoricos.findByTerminalCrea", query = "SELECT g FROM GpSolicitudHistoricos g WHERE g.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "GpSolicitudHistoricos.findByFechaHoraCrea", query = "SELECT g FROM GpSolicitudHistoricos g WHERE g.fechaHoraCrea = :fechaHoraCrea")})
+    @NamedQuery(name = "GpSolicitudHistoricos.findAll", query = "SELECT g FROM GpSolicitudHistoricos g"),
+    @NamedQuery(name = "GpSolicitudHistoricos.findById", query = "SELECT g FROM GpSolicitudHistoricos g WHERE g.id = :id"),
+    @NamedQuery(name = "GpSolicitudHistoricos.findByTipo", query = "SELECT g FROM GpSolicitudHistoricos g WHERE g.tipo = :tipo"),
+    @NamedQuery(name = "GpSolicitudHistoricos.findByMaeEstado", query = "SELECT g FROM GpSolicitudHistoricos g WHERE g.maeEstado = :maeEstado"),
+    @NamedQuery(name = "GpSolicitudHistoricos.findByDescripcion", query = "SELECT g FROM GpSolicitudHistoricos g WHERE g.descripcion = :descripcion"),
+    @NamedQuery(name = "GpSolicitudHistoricos.findByUsuarioCrea", query = "SELECT g FROM GpSolicitudHistoricos g WHERE g.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "GpSolicitudHistoricos.findByTerminalCrea", query = "SELECT g FROM GpSolicitudHistoricos g WHERE g.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "GpSolicitudHistoricos.findByFechaHoraCrea", query = "SELECT g FROM GpSolicitudHistoricos g WHERE g.fechaHoraCrea = :fechaHoraCrea")})
 public class GpSolicitudHistoricos implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -86,7 +86,7 @@ public class GpSolicitudHistoricos implements Serializable {
     private GpSolicitudes gpSolicitudesId;
     @JoinColumn(name = "personas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
-    private Personas personasId;
+    private IntPersonas personasId;
 
     public GpSolicitudHistoricos() {
     }
@@ -178,11 +178,11 @@ public class GpSolicitudHistoricos implements Serializable {
         this.gpSolicitudesId = gpSolicitudesId;
     }
 
-    public Personas getPersonasId() {
+    public IntPersonas getPersonasId() {
         return personasId;
     }
 
-    public void setPersonasId(Personas personasId) {
+    public void setPersonasId(IntPersonas personasId) {
         this.personasId = personasId;
     }
 

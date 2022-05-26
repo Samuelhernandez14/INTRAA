@@ -9,8 +9,8 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.negocio.administracion.EmpresaRemoto;
-import com.saviasaludeps.intrasavia.ejb.entidades.Empresas;
-import com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnEmpresas;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnUbicaciones;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import java.util.ArrayList;
 import java.util.List;
@@ -32,7 +32,7 @@ public class EmpresaServicio extends GenericoServicio implements EmpresaRemoto {
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
         int cant = 0;
         try {
-            String strQuery = "SELECT COUNT(e) FROM Empresas e "
+            String strQuery = "SELECT COUNT(e) FROM GnEmpresas e "
                     + "WHERE 1 = 1 ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -74,7 +74,7 @@ public class EmpresaServicio extends GenericoServicio implements EmpresaRemoto {
     public List<Empresa> consultarLista(ParamConsulta paramConsulta) throws Exception {
         List<Empresa> listResult = new ArrayList();
         try {
-            String strQuery = "FROM Empresas e "
+            String strQuery = "FROM GnEmpresas e "
                     + "WHERE 1 = 1 ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -107,11 +107,11 @@ public class EmpresaServicio extends GenericoServicio implements EmpresaRemoto {
             } else {
                 strQuery += "e.nit ASC ";
             }
-            List<Empresas> list = getEntityManager().createQuery(strQuery)
+            List<GnEmpresas> list = getEntityManager().createQuery(strQuery)
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     .getResultList();
-            for (Empresas per : list) {
+            for (GnEmpresas per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {
@@ -128,7 +128,7 @@ public class EmpresaServicio extends GenericoServicio implements EmpresaRemoto {
     public Empresa consultar(int id) throws Exception {
         Empresa objRes = null;
         try {
-            objRes = castEntidadNegocio((Empresas) getEntityManager().find(Empresas.class, id));
+            objRes = castEntidadNegocio((GnEmpresas) getEntityManager().find(GnEmpresas.class, id));
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -172,7 +172,7 @@ public class EmpresaServicio extends GenericoServicio implements EmpresaRemoto {
     public Empresa eliminar(int id) throws Exception {
         Empresa obj = null;
         try {
-            Empresas ent = getEntityManager().find(Empresas.class, id);
+            GnEmpresas ent = getEntityManager().find(GnEmpresas.class, id);
             if (ent != null) {
                 obj = castEntidadNegocio(ent);
                 getEntityManager().remove(ent);
@@ -190,11 +190,11 @@ public class EmpresaServicio extends GenericoServicio implements EmpresaRemoto {
     @Override
     public List<Empresa> consultarActivas() throws Exception {
         List<Empresa> listResult = new ArrayList();
-        String strQuery = "FROM Empresas WHERE activa = 1";
+        String strQuery = "FROM GnEmpresas WHERE activa = 1";
         try {
             Query query = getEntityManager().createQuery(strQuery);
-            List<Empresas> list = query.getResultList();
-            for (Empresas obj : list) {
+            List<GnEmpresas> list = query.getResultList();
+            for (GnEmpresas obj : list) {
                 listResult.add(castEntidadNegocio(obj));
             }
         } catch (NoResultException e) {
@@ -207,7 +207,7 @@ public class EmpresaServicio extends GenericoServicio implements EmpresaRemoto {
         return listResult;
     }
 
-    public static Empresa castEntidadNegocio(Empresas per) {
+    public static Empresa castEntidadNegocio(GnEmpresas per) {
         Empresa obj = new Empresa();
             obj.setId(per.getId());
             obj.setNit(per.getNit());
@@ -216,7 +216,7 @@ public class EmpresaServicio extends GenericoServicio implements EmpresaRemoto {
         obj.setActiva(per.getActiva());
         obj.setDescripcion(per.getDescripcion());
         obj.setAdministradora(per.getAdministradora());
-        obj.setCiudad(new Ubicacion(per.getUbicacionesId().getId()));
+        obj.setCiudad(new Ubicacion(per.getGnUbicacionesId().getId()));
         obj.setReceptorUsuario(per.getReceptorUsuario());
         obj.setReceptorContrasena(per.getReceptorContrasena());
         obj.setCodigoHabilitacion(per.getCodigoHabilitacion());
@@ -230,8 +230,8 @@ public class EmpresaServicio extends GenericoServicio implements EmpresaRemoto {
         return obj;
     }
 
-    public static Empresas castNegocioEntidad(Empresa obj) {
-        Empresas per = new Empresas();
+    public static GnEmpresas castNegocioEntidad(Empresa obj) {
+        GnEmpresas per = new GnEmpresas();
         per.setId(obj.getId());
         per.setNit(obj.getNit());
         per.setRazonSocial(obj.getRazonSocial());
@@ -243,7 +243,7 @@ public class EmpresaServicio extends GenericoServicio implements EmpresaRemoto {
         per.setReceptorContrasena(obj.getReceptorContrasena());
         per.setCodigoHabilitacion(obj.getCodigoHabilitacion());
         //Ubicación
-        per.setUbicacionesId(new Ubicaciones(obj.getCiudad().getId()));
+        per.setGnUbicacionesId(new GnUbicaciones(obj.getCiudad().getId()));
         //Auditoría
         per.setUsuarioCrea(obj.getUsuarioCrea());
         per.setTerminalCrea(obj.getTerminalCrea());

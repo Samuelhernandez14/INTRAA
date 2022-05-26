@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.registro;
 
-import com.saviasaludeps.intrasavia.ejb.entidades.Zonas;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnZonas;
 import java.util.List;
 import javax.ejb.Local;
 import javax.persistence.EntityManager;
@@ -24,6 +24,6 @@ public interface ZonaLocal {
      * @return
      * @throws Exception 
      */
-    List<Zonas> consultarPorAlerta(EntityManager em, int alertaId) throws Exception;
+    List<GnZonas> consultarPorAlerta(EntityManager em, int alertaId) throws Exception;
     
 }

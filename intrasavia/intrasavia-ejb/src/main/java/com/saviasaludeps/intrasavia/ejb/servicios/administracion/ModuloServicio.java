@@ -11,9 +11,9 @@ import com.saviasaludeps.intrasavia.dominio.administracion.RolPerfil;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.administracion.UsuarioRol;
 import com.saviasaludeps.intrasavia.ejb.dto.administracion.permisosMap;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnModulos;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnPermisos;
 import com.saviasaludeps.intrasavia.negocio.administracion.ModuloRemoto;
-import com.saviasaludeps.intrasavia.ejb.entidades.Modulos;
-import com.saviasaludeps.intrasavia.ejb.entidades.Permisos;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -35,11 +35,11 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto {
     @Override
     public List<Modulo> consultarTodos() throws Exception {
         List<Modulo> listResult = new ArrayList();
-        String strQuery = "FROM Modulos";
+        String strQuery = "FROM GnModulos";
         try {
             Query query = getEntityManager().createQuery(strQuery);
-            List<Modulos> list = query.getResultList();
-            for (Modulos obj : list) {
+            List<GnModulos> list = query.getResultList();
+            for (GnModulos obj : list) {
                 listResult.add(castEntidadNegocio(obj));
             }
         } catch (NoResultException e) {
@@ -56,7 +56,7 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto {
     public Modulo consultar(int id) throws Exception {
         Modulo objRes = null;
         try {
-            objRes = castEntidadNegocio((Modulos) getEntityManager().find(Modulos.class, id));
+            objRes = castEntidadNegocio((GnModulos) getEntityManager().find(GnModulos.class, id));
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -100,7 +100,7 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto {
     public Modulo eliminar(int id) throws Exception {
         Modulo obj = null;
         try {
-            Modulos ent = getEntityManager().find(Modulos.class, id);
+            GnModulos ent = getEntityManager().find(GnModulos.class, id);
             if (ent != null) {
                 obj = castEntidadNegocio(ent);
                 getEntityManager().remove(ent);
@@ -118,13 +118,13 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto {
     @Override
     public List<Modulo> consultarPorTipo(char _tipo) throws Exception {
         List<Modulo> listResult = new ArrayList();
-        String strQuery = "FROM Modulos e"
+        String strQuery = "FROM GnModulos e"
                 + " WHERE e.tipo = '" + _tipo + "'"
                 + " ORDER BY e.orden";
         try {
             Query query = getEntityManager().createQuery(strQuery);
-            List<Modulos> list = query.getResultList();
-            for (Modulos obj : list) {
+            List<GnModulos> list = query.getResultList();
+            for (GnModulos obj : list) {
                 listResult.add(castEntidadNegocio(obj));
             }
         } catch (NoResultException e) {
@@ -142,30 +142,13 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto {
         List<Modulo> list = new ArrayList();
         Map<Integer, permisosMap> permisosMap = new LinkedHashMap();
         try {
-//            String perfiles = "";
-//            if (usuario.getListaRoles() != null && !usuario.getListaRoles().isEmpty()) {
-//                for (UsuarioRol usuRol : usuario.getListaRoles()) {
-//                    if (usuRol.getRol() != null && usuRol.getRol().getRolesPerfilesList() != null) {
-//                        for (RolPerfil rolPerfil : usuRol.getRol().getRolesPerfilesList()) {
-//                            perfiles += "," + rolPerfil.getPerfiles().getId();
-//                        }
-//                    }
-//                }
-//            }
-//            if (usuario.getRol() != null && usuario.getRol().getRolesPerfilesList() != null) {
-//                for (RolPerfil rolPerfil : usuario.getRol().getRolesPerfilesList()) {
-//                    perfiles += "," + rolPerfil.getPerfiles().getId();
-//                }
-//            }
             LinkedHashMap<Integer, Integer> hashPerfiles = new LinkedHashMap();
             String perfiles = "";
-//            String perfilesAnt = "";
             if (usuario.getListaRoles() != null && !usuario.getListaRoles().isEmpty()) {
                 for (UsuarioRol usuRol : usuario.getListaRoles()) {
                     if (usuRol.getRol() != null && usuRol.getRol().getRolesPerfilesList() != null) {
                         for (RolPerfil rolPerfil : usuRol.getRol().getRolesPerfilesList()) {
                             hashPerfiles.put(rolPerfil.getPerfiles().getId(), rolPerfil.getPerfiles().getId());
-//                            perfilesAnt += "," + rolPerfil.getPerfiles().getId();
                         }
                     }
                 }
@@ -173,7 +156,6 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto {
             if (usuario.getRol() != null && usuario.getRol().getRolesPerfilesList() != null) {
                 for (RolPerfil rolPerfil : usuario.getRol().getRolesPerfilesList()) {
                     hashPerfiles.put(rolPerfil.getPerfiles().getId(), rolPerfil.getPerfiles().getId());
-//                    perfilesAnt += "," + rolPerfil.getPerfiles().getId();
                 }
             }
             hashPerfiles.put(usuario.getPerfil().getId(), usuario.getPerfil().getId());
@@ -186,19 +168,17 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto {
                     perfiles += "," + entry.getKey();
                 }
             }
-//            perfilesAnt = usuario.getPerfil().getId() + perfilesAnt;
             String strQuery = "FROM Permisos AS p "
                     + "INNER JOIN p.modulos AS m "
                     + "WHERE p.perfiles.id IN (" + perfiles + ") "
-//                    + "WHERE p.perfiles.id IN (" + perfilesAnt + ") "
                     + "AND m.activo = :modulo_activo "
                     + "ORDER BY m.tipo, m.nombre, m.orden";
             Query query = getEntityManager().createQuery(strQuery)
                     .setParameter("modulo_activo", true);
             List<Object> listObjs = query.getResultList();
             for (Object list1 : listObjs) {
-                Permiso per = PermisoServicio.castEntidadNegocio((Permisos) ((Object[]) list1)[0]);
-                Modulo _mod = castEntidadNegocio((Modulos) ((Object[]) list1)[1]);
+                Permiso per = PermisoServicio.castEntidadNegocio((GnPermisos) ((Object[]) list1)[0]);
+                Modulo _mod = castEntidadNegocio((GnModulos) ((Object[]) list1)[1]);
                 if (permisosMap.containsKey(_mod.getId())) {
                     permisosMap value = permisosMap.get(_mod.getId());
                     permisosMap.put(_mod.getId(), new permisosMap(value.getPrivilegios() + per.getPrivilegios(), _mod));
@@ -224,7 +204,7 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto {
         Modulo _modPadre = new Modulo();
         try {
             _modPadre = consultar(1);
-            _modPadre.setModulosHijos(consultaRecursivaModulosPorPadre(_modPadre));
+            _modPadre.setModulosHijos(consultaRecursivaGnModulosPorPadre(_modPadre));
         } catch (NoResultException e) {
             throw e;
         } catch (Exception e) {
@@ -238,7 +218,7 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto {
         Modulo _modPadre = new Modulo();
         try {
             _modPadre = consultar(1);
-            _modPadre.setModulosHijos(consultaRecursivaModulosPorPadreYPermisos(_modPadre, usuario));
+            _modPadre.setModulosHijos(consultaRecursivaGnModulosPorPadreYPermisos(_modPadre, usuario));
         } catch (NoResultException e) {
             throw e;
         } catch (Exception e) {
@@ -256,19 +236,17 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto {
      * @return
      * @throws java.lang.Exception
      */
-    private List<Modulo> consultaRecursivaModulosPorPadreYPermisos(Modulo moduloPadre, Usuario usuario) throws java.lang.Exception {
+    private List<Modulo> consultaRecursivaGnModulosPorPadreYPermisos(Modulo moduloPadre, Usuario usuario) throws java.lang.Exception {
         List<Modulo> listaElement = new ArrayList<>();
         Map<Integer, permisosMap> permisosMap = new LinkedHashMap();
         try {
             LinkedHashMap<Integer, Integer> hashPerfiles = new LinkedHashMap();
             String perfiles = "";
-//            String perfilesAnt = "";
             if (usuario.getListaRoles() != null && !usuario.getListaRoles().isEmpty()) {
                 for (UsuarioRol usuRol : usuario.getListaRoles()) {
                     if (usuRol.getRol() != null && usuRol.getRol().getRolesPerfilesList() != null) {
                         for (RolPerfil rolPerfil : usuRol.getRol().getRolesPerfilesList()) {
                             hashPerfiles.put(rolPerfil.getPerfiles().getId(), rolPerfil.getPerfiles().getId());
-//                            perfilesAnt += "," + rolPerfil.getPerfiles().getId();
                         }
                     }
                 }
@@ -276,7 +254,6 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto {
             if (usuario.getRol() != null && usuario.getRol().getRolesPerfilesList() != null) {
                 for (RolPerfil rolPerfil : usuario.getRol().getRolesPerfilesList()) {
                     hashPerfiles.put(rolPerfil.getPerfiles().getId(), rolPerfil.getPerfiles().getId());
-//                    perfilesAnt += "," + rolPerfil.getPerfiles().getId();
                 }
             }
             hashPerfiles.put(usuario.getPerfil().getId(), usuario.getPerfil().getId());
@@ -289,21 +266,19 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto {
                     perfiles += "," + entry.getKey();
                 }
             }
-//            perfilesAnt = usuario.getPerfil().getId() + perfilesAnt;
             String strQuery = "FROM Permisos p "
                     + "INNER JOIN p.modulos m "
                     + "WHERE p.perfiles.id IN (" + perfiles + ") "
-//                    + "WHERE p.perfiles.id IN (" + perfilesAnt + ") "
                     + "AND m.modulosId.id = " + moduloPadre.getId() + " "
                     + "AND m.activo = 1 "
                     + "ORDER BY m.orden, m.nombre";
             Query query = getEntityManager().createQuery(strQuery);
             List<Object> list = query.getResultList();
             for (Object list1 : list) {
-                Permisos _permit = (Permisos) ((Object[]) list1)[0];
-                Modulo _mod = castEntidadNegocio((Modulos) ((Object[]) list1)[1]);
+                GnPermisos _permit = (GnPermisos) ((Object[]) list1)[0];
+                Modulo _mod = castEntidadNegocio((GnModulos) ((Object[]) list1)[1]);
                 if (_mod.getTipo() == Modulo.TIPO_MODULO) {
-                    _mod.setModulosHijos(consultaRecursivaModulosPorPadreYPermisos(_mod, usuario));
+                    _mod.setModulosHijos(consultaRecursivaGnModulosPorPadreYPermisos(_mod, usuario));
                 }
                 if (permisosMap.containsKey(_mod.getId())) {
                     permisosMap value = permisosMap.get(_mod.getId());
@@ -317,7 +292,7 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto {
                 permisosMap value = entry.getValue();
                 if (value.getPrivilegios().contains("L")) {
                     if (value.getMod().getTipo() == Modulo.TIPO_MODULO) {
-                        value.getMod().setModulosHijos(consultaRecursivaModulosPorPadreYPermisos(value.getMod(), usuario));
+                        value.getMod().setModulosHijos(consultaRecursivaGnModulosPorPadreYPermisos(value.getMod(), usuario));
                     }
                     listaElement.add(value.getMod());
                 }
@@ -342,7 +317,7 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto {
      * @return
      * @throws java.lang.Exception
      */
-    private List<Modulo> consultaRecursivaModulosPorPadre(Modulo moduloPadre) throws java.lang.Exception {
+    private List<Modulo> consultaRecursivaGnModulosPorPadre(Modulo moduloPadre) throws java.lang.Exception {
         List<Modulo> listaElement = new ArrayList<>();
         try {
             String strQuery = "SELECT DISTINCT m "
@@ -351,11 +326,11 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto {
                     + "WHERE m.modulosId.id = " + moduloPadre.getId() + " "
                     + "ORDER BY m.orden, m.nombre";
             Query query = getEntityManager().createQuery(strQuery);
-            List<Modulos> list = query.getResultList();
-            for (Modulos per : list) {
+            List<GnModulos> list = query.getResultList();
+            for (GnModulos per : list) {
                 Modulo _mod = castEntidadNegocio(per);
                 if (_mod.getTipo() == Modulo.TIPO_MODULO) {
-                    _mod.setModulosHijos(consultaRecursivaModulosPorPadre(_mod));
+                    _mod.setModulosHijos(consultaRecursivaGnModulosPorPadre(_mod));
                 }
                 listaElement.add(_mod);
             }
@@ -368,9 +343,9 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto {
         return listaElement;
     }
 
-    public static Modulo castEntidadNegocio(Modulos per) {
+    public static Modulo castEntidadNegocio(GnModulos per) {
         Modulo obj = new Modulo();
-        obj.setModuloPadre(per.getModulosId() != null ? castEntidadNegocio(per.getModulosId()) : null);
+        obj.setModuloPadre(per.getGnModulosId() != null ? castEntidadNegocio(per.getGnModulosId()) : null);
         obj.setId(per.getId());
         obj.setTipo(per.getTipo() != null ? per.getTipo().charAt(0) : 0);
         obj.setNombre(per.getNombre());
@@ -403,9 +378,9 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto {
         return obj;
     }
 
-    public static Modulos castNegocioEntidad(Modulo obj) {
-        Modulos per = new Modulos();
-        per.setModulosId((obj.getModuloPadre() != null) ? castNegocioEntidad(obj.getModuloPadre()) : null);
+    public static GnModulos castNegocioEntidad(Modulo obj) {
+        GnModulos per = new GnModulos();
+        per.setGnModulosId((obj.getModuloPadre() != null) ? castNegocioEntidad(obj.getModuloPadre()) : null);
         per.setId(obj.getId());
         per.setTipo(String.valueOf(obj.getTipo()));
         per.setNombre(obj.getNombre());

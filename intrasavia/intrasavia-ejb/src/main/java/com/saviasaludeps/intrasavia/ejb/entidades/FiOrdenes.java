@@ -31,46 +31,46 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rcorrea
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "fi_ordenes")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "FiOrdenes.findAll", query = "SELECT f FROM FiOrdenes f")
-    , @NamedQuery(name = "FiOrdenes.findById", query = "SELECT f FROM FiOrdenes f WHERE f.id = :id")
-    , @NamedQuery(name = "FiOrdenes.findByMaeTipoOrden", query = "SELECT f FROM FiOrdenes f WHERE f.maeTipoOrden = :maeTipoOrden")
-    , @NamedQuery(name = "FiOrdenes.findByFechaOrden", query = "SELECT f FROM FiOrdenes f WHERE f.fechaOrden = :fechaOrden")
-    , @NamedQuery(name = "FiOrdenes.findByMaeActaTipo", query = "SELECT f FROM FiOrdenes f WHERE f.maeActaTipo = :maeActaTipo")
-    , @NamedQuery(name = "FiOrdenes.findByActaNumero", query = "SELECT f FROM FiOrdenes f WHERE f.actaNumero = :actaNumero")
-    , @NamedQuery(name = "FiOrdenes.findByActaFecha", query = "SELECT f FROM FiOrdenes f WHERE f.actaFecha = :actaFecha")
-    , @NamedQuery(name = "FiOrdenes.findByObjeto", query = "SELECT f FROM FiOrdenes f WHERE f.objeto = :objeto")
-    , @NamedQuery(name = "FiOrdenes.findByObservacion", query = "SELECT f FROM FiOrdenes f WHERE f.observacion = :observacion")
-    , @NamedQuery(name = "FiOrdenes.findBySubTotalSinIva", query = "SELECT f FROM FiOrdenes f WHERE f.subTotalSinIva = :subTotalSinIva")
-    , @NamedQuery(name = "FiOrdenes.findByValorDescuento", query = "SELECT f FROM FiOrdenes f WHERE f.valorDescuento = :valorDescuento")
-    , @NamedQuery(name = "FiOrdenes.findByValorAdicional", query = "SELECT f FROM FiOrdenes f WHERE f.valorAdicional = :valorAdicional")
-    , @NamedQuery(name = "FiOrdenes.findBySubTotal", query = "SELECT f FROM FiOrdenes f WHERE f.subTotal = :subTotal")
-    , @NamedQuery(name = "FiOrdenes.findByPorcentajeImpuestoConsumo", query = "SELECT f FROM FiOrdenes f WHERE f.porcentajeImpuestoConsumo = :porcentajeImpuestoConsumo")
-    , @NamedQuery(name = "FiOrdenes.findByValorImpuestoConsumo", query = "SELECT f FROM FiOrdenes f WHERE f.valorImpuestoConsumo = :valorImpuestoConsumo")
-    , @NamedQuery(name = "FiOrdenes.findByPorcentajeRetefuente", query = "SELECT f FROM FiOrdenes f WHERE f.porcentajeRetefuente = :porcentajeRetefuente")
-    , @NamedQuery(name = "FiOrdenes.findByValorRetefuente", query = "SELECT f FROM FiOrdenes f WHERE f.valorRetefuente = :valorRetefuente")
-    , @NamedQuery(name = "FiOrdenes.findByValorIva", query = "SELECT f FROM FiOrdenes f WHERE f.valorIva = :valorIva")
-    , @NamedQuery(name = "FiOrdenes.findByTotal", query = "SELECT f FROM FiOrdenes f WHERE f.total = :total")
-    , @NamedQuery(name = "FiOrdenes.findByAnticipo", query = "SELECT f FROM FiOrdenes f WHERE f.anticipo = :anticipo")
-    , @NamedQuery(name = "FiOrdenes.findByPlazo", query = "SELECT f FROM FiOrdenes f WHERE f.plazo = :plazo")
-    , @NamedQuery(name = "FiOrdenes.findBySolicito", query = "SELECT f FROM FiOrdenes f WHERE f.solicito = :solicito")
-    , @NamedQuery(name = "FiOrdenes.findByReviso", query = "SELECT f FROM FiOrdenes f WHERE f.reviso = :reviso")
-    , @NamedQuery(name = "FiOrdenes.findByAprobo", query = "SELECT f FROM FiOrdenes f WHERE f.aprobo = :aprobo")
-    , @NamedQuery(name = "FiOrdenes.findByEstado", query = "SELECT f FROM FiOrdenes f WHERE f.estado = :estado")
-    , @NamedQuery(name = "FiOrdenes.findByFechaHoraSolicita", query = "SELECT f FROM FiOrdenes f WHERE f.fechaHoraSolicita = :fechaHoraSolicita")
-    , @NamedQuery(name = "FiOrdenes.findByFechaHoraRevisa", query = "SELECT f FROM FiOrdenes f WHERE f.fechaHoraRevisa = :fechaHoraRevisa")
-    , @NamedQuery(name = "FiOrdenes.findByFechaHoraAprueba", query = "SELECT f FROM FiOrdenes f WHERE f.fechaHoraAprueba = :fechaHoraAprueba")
-    , @NamedQuery(name = "FiOrdenes.findByUsuarioCrea", query = "SELECT f FROM FiOrdenes f WHERE f.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "FiOrdenes.findByTerminalCrea", query = "SELECT f FROM FiOrdenes f WHERE f.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "FiOrdenes.findByFechaHoraCrea", query = "SELECT f FROM FiOrdenes f WHERE f.fechaHoraCrea = :fechaHoraCrea")
-    , @NamedQuery(name = "FiOrdenes.findByUsuarioModifica", query = "SELECT f FROM FiOrdenes f WHERE f.usuarioModifica = :usuarioModifica")
-    , @NamedQuery(name = "FiOrdenes.findByTerminalModifica", query = "SELECT f FROM FiOrdenes f WHERE f.terminalModifica = :terminalModifica")
-    , @NamedQuery(name = "FiOrdenes.findByFechaHoraModifica", query = "SELECT f FROM FiOrdenes f WHERE f.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "FiOrdenes.findAll", query = "SELECT f FROM FiOrdenes f"),
+    @NamedQuery(name = "FiOrdenes.findById", query = "SELECT f FROM FiOrdenes f WHERE f.id = :id"),
+    @NamedQuery(name = "FiOrdenes.findByMaeTipoOrden", query = "SELECT f FROM FiOrdenes f WHERE f.maeTipoOrden = :maeTipoOrden"),
+    @NamedQuery(name = "FiOrdenes.findByFechaOrden", query = "SELECT f FROM FiOrdenes f WHERE f.fechaOrden = :fechaOrden"),
+    @NamedQuery(name = "FiOrdenes.findByMaeActaTipo", query = "SELECT f FROM FiOrdenes f WHERE f.maeActaTipo = :maeActaTipo"),
+    @NamedQuery(name = "FiOrdenes.findByActaNumero", query = "SELECT f FROM FiOrdenes f WHERE f.actaNumero = :actaNumero"),
+    @NamedQuery(name = "FiOrdenes.findByActaFecha", query = "SELECT f FROM FiOrdenes f WHERE f.actaFecha = :actaFecha"),
+    @NamedQuery(name = "FiOrdenes.findByObjeto", query = "SELECT f FROM FiOrdenes f WHERE f.objeto = :objeto"),
+    @NamedQuery(name = "FiOrdenes.findByObservacion", query = "SELECT f FROM FiOrdenes f WHERE f.observacion = :observacion"),
+    @NamedQuery(name = "FiOrdenes.findBySubTotalSinIva", query = "SELECT f FROM FiOrdenes f WHERE f.subTotalSinIva = :subTotalSinIva"),
+    @NamedQuery(name = "FiOrdenes.findByValorDescuento", query = "SELECT f FROM FiOrdenes f WHERE f.valorDescuento = :valorDescuento"),
+    @NamedQuery(name = "FiOrdenes.findByValorAdicional", query = "SELECT f FROM FiOrdenes f WHERE f.valorAdicional = :valorAdicional"),
+    @NamedQuery(name = "FiOrdenes.findBySubTotal", query = "SELECT f FROM FiOrdenes f WHERE f.subTotal = :subTotal"),
+    @NamedQuery(name = "FiOrdenes.findByPorcentajeImpuestoConsumo", query = "SELECT f FROM FiOrdenes f WHERE f.porcentajeImpuestoConsumo = :porcentajeImpuestoConsumo"),
+    @NamedQuery(name = "FiOrdenes.findByValorImpuestoConsumo", query = "SELECT f FROM FiOrdenes f WHERE f.valorImpuestoConsumo = :valorImpuestoConsumo"),
+    @NamedQuery(name = "FiOrdenes.findByPorcentajeRetefuente", query = "SELECT f FROM FiOrdenes f WHERE f.porcentajeRetefuente = :porcentajeRetefuente"),
+    @NamedQuery(name = "FiOrdenes.findByValorRetefuente", query = "SELECT f FROM FiOrdenes f WHERE f.valorRetefuente = :valorRetefuente"),
+    @NamedQuery(name = "FiOrdenes.findByValorIva", query = "SELECT f FROM FiOrdenes f WHERE f.valorIva = :valorIva"),
+    @NamedQuery(name = "FiOrdenes.findByTotal", query = "SELECT f FROM FiOrdenes f WHERE f.total = :total"),
+    @NamedQuery(name = "FiOrdenes.findByAnticipo", query = "SELECT f FROM FiOrdenes f WHERE f.anticipo = :anticipo"),
+    @NamedQuery(name = "FiOrdenes.findByPlazo", query = "SELECT f FROM FiOrdenes f WHERE f.plazo = :plazo"),
+    @NamedQuery(name = "FiOrdenes.findBySolicito", query = "SELECT f FROM FiOrdenes f WHERE f.solicito = :solicito"),
+    @NamedQuery(name = "FiOrdenes.findByReviso", query = "SELECT f FROM FiOrdenes f WHERE f.reviso = :reviso"),
+    @NamedQuery(name = "FiOrdenes.findByAprobo", query = "SELECT f FROM FiOrdenes f WHERE f.aprobo = :aprobo"),
+    @NamedQuery(name = "FiOrdenes.findByEstado", query = "SELECT f FROM FiOrdenes f WHERE f.estado = :estado"),
+    @NamedQuery(name = "FiOrdenes.findByFechaHoraSolicita", query = "SELECT f FROM FiOrdenes f WHERE f.fechaHoraSolicita = :fechaHoraSolicita"),
+    @NamedQuery(name = "FiOrdenes.findByFechaHoraRevisa", query = "SELECT f FROM FiOrdenes f WHERE f.fechaHoraRevisa = :fechaHoraRevisa"),
+    @NamedQuery(name = "FiOrdenes.findByFechaHoraAprueba", query = "SELECT f FROM FiOrdenes f WHERE f.fechaHoraAprueba = :fechaHoraAprueba"),
+    @NamedQuery(name = "FiOrdenes.findByUsuarioCrea", query = "SELECT f FROM FiOrdenes f WHERE f.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "FiOrdenes.findByTerminalCrea", query = "SELECT f FROM FiOrdenes f WHERE f.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "FiOrdenes.findByFechaHoraCrea", query = "SELECT f FROM FiOrdenes f WHERE f.fechaHoraCrea = :fechaHoraCrea"),
+    @NamedQuery(name = "FiOrdenes.findByUsuarioModifica", query = "SELECT f FROM FiOrdenes f WHERE f.usuarioModifica = :usuarioModifica"),
+    @NamedQuery(name = "FiOrdenes.findByTerminalModifica", query = "SELECT f FROM FiOrdenes f WHERE f.terminalModifica = :terminalModifica"),
+    @NamedQuery(name = "FiOrdenes.findByFechaHoraModifica", query = "SELECT f FROM FiOrdenes f WHERE f.fechaHoraModifica = :fechaHoraModifica")})
 public class FiOrdenes implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -199,26 +199,26 @@ public class FiOrdenes implements Serializable {
     private Date fechaHoraModifica;
     @JoinColumn(name = "areas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
-    private Areas areasId;
+    private IntAreas areasId;
     @JoinColumn(name = "empresas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
-    private Empresas empresasId;
+    private GnEmpresas empresasId;
     @JoinColumn(name = "solicita_id", referencedColumnName = "id")
     @ManyToOne
-    private Personas solicitaId;
+    private IntPersonas solicitaId;
     @JoinColumn(name = "revisa_id", referencedColumnName = "id")
     @ManyToOne
-    private Personas revisaId;
+    private IntPersonas revisaId;
     @JoinColumn(name = "aprueba_id", referencedColumnName = "id")
     @ManyToOne
-    private Personas apruebaId;
+    private IntPersonas apruebaId;
     @JoinColumn(name = "proveedores_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
-    private Proveedores proveedoresId;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "fiOrdenesId")
-    private List<FiOrdenDetalles> fiOrdenDetallesList;
+    private IntProveedores proveedoresId;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "fiOrdenesId")
     private List<FiAdjuntos> fiAdjuntosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "fiOrdenesId")
+    private List<FiOrdenDetalles> fiOrdenDetallesList;
 
     public FiOrdenes() {
     }
@@ -513,61 +513,52 @@ public class FiOrdenes implements Serializable {
         this.fechaHoraModifica = fechaHoraModifica;
     }
 
-    public Areas getAreasId() {
+    public IntAreas getAreasId() {
         return areasId;
     }
 
-    public void setAreasId(Areas areasId) {
+    public void setAreasId(IntAreas areasId) {
         this.areasId = areasId;
     }
 
-    public Empresas getEmpresasId() {
+    public GnEmpresas getEmpresasId() {
         return empresasId;
     }
 
-    public void setEmpresasId(Empresas empresasId) {
+    public void setEmpresasId(GnEmpresas empresasId) {
         this.empresasId = empresasId;
     }
 
-    public Personas getSolicitaId() {
+    public IntPersonas getSolicitaId() {
         return solicitaId;
     }
 
-    public void setSolicitaId(Personas solicitaId) {
+    public void setSolicitaId(IntPersonas solicitaId) {
         this.solicitaId = solicitaId;
     }
 
-    public Personas getRevisaId() {
+    public IntPersonas getRevisaId() {
         return revisaId;
     }
 
-    public void setRevisaId(Personas revisaId) {
+    public void setRevisaId(IntPersonas revisaId) {
         this.revisaId = revisaId;
     }
 
-    public Personas getApruebaId() {
+    public IntPersonas getApruebaId() {
         return apruebaId;
     }
 
-    public void setApruebaId(Personas apruebaId) {
+    public void setApruebaId(IntPersonas apruebaId) {
         this.apruebaId = apruebaId;
     }
 
-    public Proveedores getProveedoresId() {
+    public IntProveedores getProveedoresId() {
         return proveedoresId;
     }
 
-    public void setProveedoresId(Proveedores proveedoresId) {
+    public void setProveedoresId(IntProveedores proveedoresId) {
         this.proveedoresId = proveedoresId;
-    }
-
-    @XmlTransient
-    public List<FiOrdenDetalles> getFiOrdenDetallesList() {
-        return fiOrdenDetallesList;
-    }
-
-    public void setFiOrdenDetallesList(List<FiOrdenDetalles> fiOrdenDetallesList) {
-        this.fiOrdenDetallesList = fiOrdenDetallesList;
     }
 
     @XmlTransient
@@ -577,6 +568,15 @@ public class FiOrdenes implements Serializable {
 
     public void setFiAdjuntosList(List<FiAdjuntos> fiAdjuntosList) {
         this.fiAdjuntosList = fiAdjuntosList;
+    }
+
+    @XmlTransient
+    public List<FiOrdenDetalles> getFiOrdenDetallesList() {
+        return fiOrdenDetallesList;
+    }
+
+    public void setFiOrdenDetallesList(List<FiOrdenDetalles> fiOrdenDetallesList) {
+        this.fiOrdenDetallesList = fiOrdenDetallesList;
     }
 
     @Override

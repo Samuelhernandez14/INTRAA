@@ -7,8 +7,8 @@ package com.saviasaludeps.intrasavia.ejb.servicios.administracion;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.historico.HistDescarga;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnUsuarios;
 import com.saviasaludeps.intrasavia.ejb.entidades.HistDescargas;
-import com.saviasaludeps.intrasavia.ejb.entidades.Usuarios;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.administracion.HistDescargasRemoto;
 import java.util.ArrayList;
@@ -71,7 +71,7 @@ public class HistDescargasServicio extends GenericoServicio implements HistDesca
         try {
             String strQuery = "FROM HistDescargas h "
                     + "WHERE h.tipo = '" + paramConsulta.getParametroConsulta3() + "' "
-                    + "AND h.usuariosId = '" + paramConsulta.getUsuarioId() + "' ";
+                    + "AND h.gnUsuariosId = '" + paramConsulta.getUsuarioId() + "' ";
             List<HistDescargas> list = getEntityManager().createQuery(strQuery)
                     .getResultList();
             for (HistDescargas per : list) {
@@ -305,12 +305,18 @@ public class HistDescargasServicio extends GenericoServicio implements HistDesca
         obj.setTipo(ent.getTipo());
         obj.setEstado(ent.getEstado());
         String estado = "Finalizado";
-        if (ent.getEstado() == 1) {
-            estado = "En proceso";
-        } else if (ent.getEstado() == 2) {
-            estado = "Fallo";
-        } else if (ent.getEstado() == 3) {
-            estado = "Cancelado";
+        switch (ent.getEstado()) {
+            case 1:
+                estado = "En proceso";
+                break;
+            case 2:
+                estado = "Fallo";
+                break;
+            case 3:
+                estado = "Cancelado";
+                break;
+            default:
+                break;
         }
         obj.setUsuariosId(new Usuario(ent.getUsuariosId().getId()));
         obj.setEstadoStr(estado);
@@ -328,7 +334,7 @@ public class HistDescargasServicio extends GenericoServicio implements HistDesca
     public static HistDescargas castNegocioEntidad(HistDescarga obj) {
         HistDescargas per = new HistDescargas();
         per.setId(obj.getId());
-        per.setUsuariosId(new Usuarios(obj.getUsuariosId().getId()));
+        per.setUsuariosId(new GnUsuarios(obj.getUsuariosId().getId()));
         per.setTipo(obj.getTipo());
         per.setEstado(obj.getEstado());
         per.setFechaHoraInicio(obj.getFechaHoraInicio());
@@ -347,7 +353,7 @@ public class HistDescargasServicio extends GenericoServicio implements HistDesca
         try {
             String strQuery = "FROM HistDescargas h "
                     + "WHERE h.tipo = '" + paramConsulta.getParametroConsulta3() + "' "
-                    + "AND h.usuariosId = '" + paramConsulta.getUsuarioId() + "' "
+                    + "AND h.gnUsuariosId = '" + paramConsulta.getUsuarioId() + "' "
                     + "AND h.estado = 1 ";
             List<HistDescargas> list = getEntityManager().createQuery(strQuery)
                     .getResultList();

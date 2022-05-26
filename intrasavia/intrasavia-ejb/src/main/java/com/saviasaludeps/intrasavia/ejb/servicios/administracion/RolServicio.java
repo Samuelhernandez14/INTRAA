@@ -9,10 +9,10 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Perfil;
 import com.saviasaludeps.intrasavia.dominio.administracion.Rol;
 import com.saviasaludeps.intrasavia.dominio.administracion.RolPerfil;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
-import com.saviasaludeps.intrasavia.ejb.entidades.Perfiles;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnPerfiles;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnRoles;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnRolesPerfiles;
 import com.saviasaludeps.intrasavia.negocio.administracion.RolRemoto;
-import com.saviasaludeps.intrasavia.ejb.entidades.Roles;
-import com.saviasaludeps.intrasavia.ejb.entidades.RolesPerfiles;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -35,7 +35,7 @@ public class RolServicio extends GenericoServicio implements RolRemoto {
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
         int cant = 0;
         try {
-            String strQuery = "SELECT COUNT(r) FROM Roles r "
+            String strQuery = "SELECT COUNT(r) FROM GnRoles r "
                     + "WHERE 1 = 1 ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -77,7 +77,7 @@ public class RolServicio extends GenericoServicio implements RolRemoto {
     public List<Rol> consultarLista(ParamConsulta paramConsulta) throws Exception {
         List<Rol> listResult = new ArrayList();
         try {
-            String strQuery = "FROM Roles r "
+            String strQuery = "FROM GnRoles r "
                     + "WHERE 1 = 1 ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -111,11 +111,11 @@ public class RolServicio extends GenericoServicio implements RolRemoto {
 
                 strQuery += "r.id ASC ";
             }
-            List<Roles> list = getEntityManager().createQuery(strQuery)
+            List<GnRoles> list = getEntityManager().createQuery(strQuery)
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     .getResultList();
-            for (Roles obj : list) {
+            for (GnRoles obj : list) {
                 Rol rol = castEntidadNegocio(obj);
                 listResult.add(rol);
             }
@@ -133,7 +133,7 @@ public class RolServicio extends GenericoServicio implements RolRemoto {
     public Rol consultar(int id) throws Exception {
         Rol objRes = null;
         try {
-            objRes = castEntidadNegocio((Roles) getEntityManager().find(Roles.class, id));
+            objRes = castEntidadNegocio((GnRoles) getEntityManager().find(GnRoles.class, id));
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -148,14 +148,14 @@ public class RolServicio extends GenericoServicio implements RolRemoto {
     public int insertar(Rol rol) throws Exception {
         int id = 0;
         try {
-            Roles roles = castNegocioEntidad(rol);
+            GnRoles roles = castNegocioEntidad(rol);
             id = (int) getEntityManager().merge(roles).getId();
             rol.setId(id);
             roles.setId(id);
             for (RolPerfil rolPerfil : rol.getRolesPerfilesList()) {
-                RolesPerfiles perfilEntity = new RolesPerfiles();
-                perfilEntity.setRolesId(new Roles(id));
-                perfilEntity.setPerfilesId(new Perfiles(rolPerfil.getPerfiles().getId()));
+                GnRolesPerfiles perfilEntity = new GnRolesPerfiles();
+                perfilEntity.setGnRolesId(new GnRoles(id));
+                perfilEntity.setGnPerfilesId(new GnPerfiles(rolPerfil.getPerfiles().getId()));
                 getEntityManager().merge(perfilEntity);
             }
         } catch (NoResultException e) {
@@ -171,14 +171,14 @@ public class RolServicio extends GenericoServicio implements RolRemoto {
     @Override
     public void actualizar(Rol rol) throws Exception {
         try {
-            Roles roles = castNegocioEntidad(rol);
+            GnRoles roles = castNegocioEntidad(rol);
             for (RolPerfil rolPerfil : rol.getRolesPerfilesList()) {
-                RolesPerfiles perfilEntity = new RolesPerfiles();
-                perfilEntity.setRolesId(new Roles(roles.getId()));
-                perfilEntity.setPerfilesId(new Perfiles(rolPerfil.getPerfiles().getId()));
-                roles.getRolesPerfilesList().add(perfilEntity);
+                GnRolesPerfiles perfilEntity = new GnRolesPerfiles();
+                perfilEntity.setGnRolesId(new GnRoles(roles.getId()));
+                perfilEntity.setGnPerfilesId(new GnPerfiles(rolPerfil.getPerfiles().getId()));
+                roles.getGnRolesPerfilesList().add(perfilEntity);
             }
-            Query q = getEntityManager().createQuery("DELETE RolesPerfiles WHERE rolesId = " + roles.getId());
+            Query q = getEntityManager().createQuery("DELETE GnRolesPerfiles WHERE rolesId = " + roles.getId());
             q.executeUpdate();
             getEntityManager().merge(roles);
         } catch (NoResultException e) {
@@ -194,7 +194,7 @@ public class RolServicio extends GenericoServicio implements RolRemoto {
     public Rol eliminar(int id) throws Exception {
         Rol obj = null;
         try {
-            Roles ent = getEntityManager().find(Roles.class, id);
+            GnRoles ent = getEntityManager().find(GnRoles.class, id);
             if (ent != null) {
                 obj = castEntidadNegocio(ent);
                 getEntityManager().remove(ent);
@@ -212,12 +212,12 @@ public class RolServicio extends GenericoServicio implements RolRemoto {
     @Override
     public Rol consultarPorRol(String usuario) throws Exception {
         Rol obj = null;
-        String strQuery = "FROM Roles"
+        String strQuery = "FROM GnRoles"
                 + " WHERE usuario = :usuario";
         try {
             Query query = getEntityManager().createQuery(strQuery);
             query.setParameter("usuario", usuario);
-            obj = castEntidadNegocio((Roles) query.getSingleResult());
+            obj = castEntidadNegocio((GnRoles) query.getSingleResult());
         } catch (NoResultException e) {
             obj = null;
         } catch (Exception e) {
@@ -230,8 +230,8 @@ public class RolServicio extends GenericoServicio implements RolRemoto {
 
     @Override
     public HashMap<Integer, Rol> consultarHashTodos(int empresaId) throws Exception {
-        HashMap<Integer, Rol> hashRoles = new HashMap();
-        String strQuery = "FROM Roles u"
+        HashMap<Integer, Rol> hashGnRoles = new HashMap();
+        String strQuery = "FROM GnRoles u"
                 + " LEFT JOIN u.perfilesId p"
                 + " WHERE u.empresasId.id = :empresa_id";
         try {
@@ -239,27 +239,27 @@ public class RolServicio extends GenericoServicio implements RolRemoto {
             query.setParameter("empresa_id", empresaId);
             List<Object> list = query.getResultList();
             for (Object obj : list) {
-                Rol usu = RolServicio.castEntidadNegocio((Roles) ((Object[]) obj)[0]);
-                hashRoles.put(usu.getId(), usu);
+                Rol usu = RolServicio.castEntidadNegocio((GnRoles) ((Object[]) obj)[0]);
+                hashGnRoles.put(usu.getId(), usu);
             }
         } catch (NoResultException e) {
-            hashRoles = new HashMap();
+            hashGnRoles = new HashMap();
         } catch (Exception e) {
             Exception(CONSULTAR_TODOS, e);
         } finally {
             cerrarEntityManager();
         }
-        return hashRoles;
+        return hashGnRoles;
     }
     
     @Override
     public List<Rol> consultarTodos() throws Exception{
         List<Rol> listResult = new ArrayList();
-        String strQuery = "FROM Roles WHERE activo = true";
+        String strQuery = "FROM GnRoles WHERE activo = true";
         try{
             Query query = getEntityManager().createQuery(strQuery);
-            List<Roles> list = query.getResultList();
-            for (Roles obj : list) {
+            List<GnRoles> list = query.getResultList();
+            for (GnRoles obj : list) {
                 listResult.add(castEntidadNegocioLista(obj));
             }
         } catch (NoResultException e) {
@@ -272,7 +272,7 @@ public class RolServicio extends GenericoServicio implements RolRemoto {
         return listResult;
     }
 
-    public static Rol castEntidadNegocio(Roles ent) {
+    public static Rol castEntidadNegocio(GnRoles ent) {
         Rol obj = new Rol();
         obj.setId(ent.getId());
         obj.setNombre(ent.getNombre());
@@ -280,10 +280,10 @@ public class RolServicio extends GenericoServicio implements RolRemoto {
         obj.setActivo(ent.getActivo());
         //Perfiles
         obj.setRolesPerfilesList(new ArrayList<>());
-        for (RolesPerfiles rolPerfil : ent.getRolesPerfilesList()) {
+        for (GnRolesPerfiles rolPerfil : ent.getGnRolesPerfilesList()) {
             RolPerfil perfilEntity = new RolPerfil();
-            perfilEntity.setRolesId(new Rol(rolPerfil.getRolesId().getId()));
-            perfilEntity.setPerfiles(castEntidadNegocio(rolPerfil.getPerfilesId()));
+            perfilEntity.setRolesId(new Rol(rolPerfil.getGnRolesId().getId()));
+            perfilEntity.setPerfiles(castEntidadNegocioPerfil(rolPerfil.getGnPerfilesId()));
             obj.getRolesPerfilesList().add(perfilEntity);
         }
         //Auditoría
@@ -296,13 +296,13 @@ public class RolServicio extends GenericoServicio implements RolRemoto {
         return obj;
     }
     
-    public static Rol castEntidadNegocioLista(Roles ent) {
+    public static Rol castEntidadNegocioLista(GnRoles ent) {
         Rol obj = new Rol();
         obj.setId(ent.getId());
         obj.setNombre(ent.getNombre());
         obj.setDescripcion(ent.getDescripcion());
         obj.setActivo(ent.getActivo());
-        obj.setRolesPerfilesList(castEntidadNegocio(ent.getRolesPerfilesList()));
+        obj.setRolesPerfilesList(castEntidadNegocioList(ent.getGnRolesPerfilesList()));
         //Auditoría
         obj.setUsuarioCrea(ent.getUsuarioCrea());
         obj.setTerminalCrea(ent.getTerminalCrea());
@@ -313,26 +313,26 @@ public class RolServicio extends GenericoServicio implements RolRemoto {
         return obj;
     }
     
-    public static List<RolPerfil> castEntidadNegocio(List<RolesPerfiles> rolesPerfilesList) {
+    public static List<RolPerfil> castEntidadNegocioList(List<GnRolesPerfiles> rolesPerfilesList) {
         List<RolPerfil>  objLista = new ArrayList<>();
-        for (RolesPerfiles rolesPerfiles : rolesPerfilesList) {
+        for (GnRolesPerfiles rolesPerfiles : rolesPerfilesList) {
             RolPerfil  obj = new RolPerfil();
             obj.setId(rolesPerfiles.getId());
-            obj.setPerfiles(new Perfil(rolesPerfiles.getPerfilesId().getId()));
+            obj.setPerfiles(new Perfil(rolesPerfiles.getGnPerfilesId().getId()));
             objLista.add(obj);
         }
         return objLista;
     }
 
-    public static Perfil castEntidadNegocio(Perfiles ent) {
+    public static Perfil castEntidadNegocioPerfil(GnPerfiles ent) {
         Perfil obj = new Perfil();
         obj.setId(ent.getId());
         obj.setNombre(ent.getNombre());
         return obj;
     }
 
-    public static Roles castNegocioEntidad(Rol obj) {
-        Roles ent = new Roles();
+    public static GnRoles castNegocioEntidad(Rol obj) {
+        GnRoles ent = new GnRoles();
         ent.setId(obj.getId());
         ent.setNombre(obj.getNombre());
         ent.setDescripcion(obj.getDescripcion());
@@ -344,7 +344,7 @@ public class RolServicio extends GenericoServicio implements RolRemoto {
         ent.setUsuarioModifica(obj.getUsuarioModifica());
         ent.setTerminalModifica(obj.getTerminalModifica());
         ent.setFechaHoraModifica(obj.getFechaHoraModifica());
-        ent.setRolesPerfilesList(new ArrayList<>());
+        ent.setGnRolesPerfilesList(new ArrayList<>());
         return ent;
     }
 

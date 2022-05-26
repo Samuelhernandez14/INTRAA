@@ -7,8 +7,8 @@ package com.saviasaludeps.intrasavia.ejb.servicios.administracion;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnUbicaciones;
 import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
-import com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -31,7 +31,7 @@ public class UbicacionServicio extends GenericoServicio implements UbicacionRemo
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
         int cant = 0;
         try {
-            String strQuery = "SELECT COUNT(u) FROM Ubicaciones u "
+            String strQuery = "SELECT COUNT(u) FROM GnUbicaciones u "
                     + "WHERE 1 = 1 ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -43,7 +43,7 @@ public class UbicacionServicio extends GenericoServicio implements UbicacionRemo
                             strQuery += "AND u.nombre LIKE '" + (String) e.getValue() + "%' ";
                             break;
                         case "ubicacionPadre.nombre":
-                            strQuery += "AND u.ubicacionesId.nombre LIKE '" + (String) e.getValue() + "%' ";
+                            strQuery += "AND u.gnUbicacionesId.nombre LIKE '" + (String) e.getValue() + "%' ";
                             break;
                     }
                 }
@@ -64,7 +64,7 @@ public class UbicacionServicio extends GenericoServicio implements UbicacionRemo
     public List<Ubicacion> consultarLista(ParamConsulta paramConsulta) throws Exception {
         List<Ubicacion> listResult = new ArrayList();
         try {
-            String strQuery = "FROM Ubicaciones u "
+            String strQuery = "FROM GnUbicaciones u "
                     + "WHERE 1 = 1 ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -76,7 +76,7 @@ public class UbicacionServicio extends GenericoServicio implements UbicacionRemo
                             strQuery += "AND u.nombre LIKE '" + (String) e.getValue() + "%' ";
                             break;
                         case "ubicacionPadre.nombre":
-                            strQuery += "AND u.ubicacionesId.nombre LIKE '" + (String) e.getValue() + "%' ";
+                            strQuery += "AND u.gnUbicacionesId.nombre LIKE '" + (String) e.getValue() + "%' ";
                             break;
                     }
                 }
@@ -88,11 +88,11 @@ public class UbicacionServicio extends GenericoServicio implements UbicacionRemo
             } else {
                 strQuery += "u.nombre ASC ";
             }
-            List<Ubicaciones> list = getEntityManager().createQuery(strQuery)
+            List<GnUbicaciones> list = getEntityManager().createQuery(strQuery)
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     .getResultList();
-            for (Ubicaciones per : list) {
+            for (GnUbicaciones per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {
@@ -109,7 +109,7 @@ public class UbicacionServicio extends GenericoServicio implements UbicacionRemo
     public Ubicacion consultar(int id) throws Exception {
         Ubicacion objRes = null;
         try {
-            objRes = castEntidadNegocio((Ubicaciones) getEntityManager().find(Ubicaciones.class, id));
+            objRes = castEntidadNegocio((GnUbicaciones) getEntityManager().find(GnUbicaciones.class, id));
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -121,10 +121,10 @@ public class UbicacionServicio extends GenericoServicio implements UbicacionRemo
     }
     
     @Override
-    public com.saviasaludeps.intrasavia.dominio.aseguramiento.Ubicacion consultarPorId(int id) throws Exception {
-        com.saviasaludeps.intrasavia.dominio.aseguramiento.Ubicacion objRes = null;
+    public Ubicacion consultarPorId(int id) throws Exception {
+        Ubicacion objRes = null;
         try {
-            objRes = castEntidadNegocioAseg((Ubicaciones) getEntityManager().find(Ubicaciones.class, id));
+            objRes = castEntidadNegocioAseg((GnUbicaciones) getEntityManager().find(GnUbicaciones.class, id));
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -137,16 +137,16 @@ public class UbicacionServicio extends GenericoServicio implements UbicacionRemo
     
 
     @Override
-    public HashMap<Integer, com.saviasaludeps.intrasavia.dominio.aseguramiento.Ubicacion> consultarMunicipiosAseg() throws Exception {
-        HashMap<Integer, com.saviasaludeps.intrasavia.dominio.aseguramiento.Ubicacion> listCiudades = new HashMap();
-        String strQuery = "FROM Ubicaciones"
+    public HashMap<Integer, Ubicacion> consultarMunicipiosAseg() throws Exception {
+        HashMap<Integer, Ubicacion> listCiudades = new HashMap();
+        String strQuery = "FROM GnUbicaciones"
                 + " WHERE tipo = "+Ubicacion.TIPO_MUNICIPIO
                 + " ORDER BY nombre ";
         try {
             Query query = getEntityManager().createQuery(strQuery);
-            List<Ubicaciones> list = query.getResultList();
-            for (Ubicaciones obj : list) {
-                com.saviasaludeps.intrasavia.dominio.aseguramiento.Ubicacion _municipio = castEntidadNegocioAseg(obj);
+            List<GnUbicaciones> list = query.getResultList();
+            for (GnUbicaciones obj : list) {
+                Ubicacion _municipio = castEntidadNegocioAseg(obj);
                 listCiudades.put(_municipio.getId(),_municipio);
             }
         } catch (NoResultException e) {
@@ -192,7 +192,7 @@ public class UbicacionServicio extends GenericoServicio implements UbicacionRemo
     public Ubicacion eliminar(int id) throws Exception {
         Ubicacion obj = null;
         try {
-            Ubicaciones ent = getEntityManager().find(Ubicaciones.class, id);
+            GnUbicaciones ent = getEntityManager().find(GnUbicaciones.class, id);
             if (ent != null) {
                 obj = castEntidadNegocio(ent);
                 getEntityManager().remove(ent);
@@ -210,11 +210,11 @@ public class UbicacionServicio extends GenericoServicio implements UbicacionRemo
     @Override
     public List<Ubicacion> consultarActivas() throws Exception {
         List<Ubicacion> listResult = new ArrayList();
-        String strQuery = "FROM Ubicaciones WHERE activo = 1";
+        String strQuery = "FROM GnUbicaciones WHERE activo = 1";
         try {
             Query query = getEntityManager().createQuery(strQuery);
-            List<Ubicaciones> list = query.getResultList();
-            for (Ubicaciones obj : list) {
+            List<GnUbicaciones> list = query.getResultList();
+            for (GnUbicaciones obj : list) {
                 listResult.add(castEntidadNegocio(obj));
             }
         } catch (NoResultException e) {
@@ -230,13 +230,13 @@ public class UbicacionServicio extends GenericoServicio implements UbicacionRemo
     @Override
     public List<Ubicacion> consultarPorTipo(int tipo) throws Exception {
         List<Ubicacion> listResult = new ArrayList();
-        String strQuery = "FROM Ubicaciones"
+        String strQuery = "FROM GnUbicaciones"
                 + " WHERE tipo = " + tipo
                 + " ORDER BY nombre ";
         try {
             Query query = getEntityManager().createQuery(strQuery);
-            List<Ubicaciones> list = query.getResultList();
-            for (Ubicaciones obj : list) {
+            List<GnUbicaciones> list = query.getResultList();
+            for (GnUbicaciones obj : list) {
                 listResult.add(castEntidadNegocio(obj));
             }
         } catch (NoResultException e) {
@@ -252,7 +252,7 @@ public class UbicacionServicio extends GenericoServicio implements UbicacionRemo
     @Override
     public Ubicacion consultarPadre(int idHijo) throws Exception {
         Ubicacion per = null;
-        String strQuery = "FROM Ubicaciones hijo"
+        String strQuery = "FROM GnUbicaciones hijo"
                 + " INNER JOIN hijo.ubicaciones padre"
                 + " WHERE hijo.id = " + idHijo;
         try {
@@ -271,13 +271,13 @@ public class UbicacionServicio extends GenericoServicio implements UbicacionRemo
     @Override
     public List<Ubicacion> consultarHijos(int idPadre) throws Exception {
         List<Ubicacion> listResult = new ArrayList();
-        String strQuery = "FROM Ubicaciones"
+        String strQuery = "FROM GnUbicaciones"
                 + " WHERE ubicaciones.id = " + idPadre
                 + " ORDER BY nombre ";
         try {
             Query query = getEntityManager().createQuery(strQuery);
-            List<Ubicaciones> list = query.getResultList();
-            for (Ubicaciones obj : list) {
+            List<GnUbicaciones> list = query.getResultList();
+            for (GnUbicaciones obj : list) {
                 listResult.add(castEntidadNegocio(obj));
             }
         } catch (NoResultException e) {
@@ -293,13 +293,13 @@ public class UbicacionServicio extends GenericoServicio implements UbicacionRemo
     @Override
     public HashMap<Integer, Ubicacion> consultarMunicipios() throws Exception {
         HashMap<Integer, Ubicacion> listCiudades = new HashMap();
-        String strQuery = "FROM Ubicaciones"
+        String strQuery = "FROM GnUbicaciones"
                 + " WHERE tipo = "+Ubicacion.TIPO_MUNICIPIO
                 + " ORDER BY nombre ";
         try {
             Query query = getEntityManager().createQuery(strQuery);
-            List<Ubicaciones> list = query.getResultList();
-            for (Ubicaciones obj : list) {
+            List<GnUbicaciones> list = query.getResultList();
+            for (GnUbicaciones obj : list) {
                 Ubicacion _municipio = castEntidadNegocio(obj);
 //                if(_municipio.getUbicacionPadre()!=null){
 //                    Ubicacion _departamento = consultarPadre(_municipio.getUbicacionPadre().getId());
@@ -324,13 +324,13 @@ public class UbicacionServicio extends GenericoServicio implements UbicacionRemo
     @Override
     public List<Ubicacion> consultarTodosMunicipios() throws Exception {
         List<Ubicacion> listResult = new ArrayList();
-        String strQuery = "SELECT u FROM Ubicaciones u"
+        String strQuery = "SELECT u FROM GnUbicaciones u"
                     + " WHERE u.tipo = "+Ubicacion.TIPO_MUNICIPIO 
                     + " ORDER BY nombre ";
         try {
             Query query = getEntityManager().createQuery(strQuery);
-            List<Ubicaciones> list = query.getResultList();
-            for (Ubicaciones obj : list) {
+            List<GnUbicaciones> list = query.getResultList();
+            for (GnUbicaciones obj : list) {
                 listResult.add(castEntidadNegocio(obj));
             }
         } catch (NoResultException e) {
@@ -347,14 +347,14 @@ public class UbicacionServicio extends GenericoServicio implements UbicacionRemo
     @Override
     public HashMap<Integer, Ubicacion> consultarMunicipiosSegunIdPadre(int idPadre) throws Exception {
         HashMap<Integer, Ubicacion> listCiudades = new HashMap();
-        String strQuery = "FROM Ubicaciones u"
+        String strQuery = "FROM GnUbicaciones u"
                 + " WHERE u.tipo = "+Ubicacion.TIPO_MUNICIPIO
                 + " AND u.ubicacionesId.id = " + idPadre
                 + " ORDER BY u.nombre ";
         try {
             Query query = getEntityManager().createQuery(strQuery);
-            List<Ubicaciones> list = query.getResultList();
-            for (Ubicaciones obj : list) {
+            List<GnUbicaciones> list = query.getResultList();
+            for (GnUbicaciones obj : list) {
                 Ubicacion _municipio = castEntidadNegocio(obj);
                 listCiudades.put(_municipio.getId(),_municipio);
             }
@@ -377,13 +377,13 @@ public class UbicacionServicio extends GenericoServicio implements UbicacionRemo
     @Override
     public List<Ubicacion> consultarHijosSegunIdPadre(int idPadre) throws Exception {
         List<Ubicacion> listResult = new ArrayList();
-        String strQuery = "FROM Ubicaciones u"
+        String strQuery = "FROM GnUbicaciones u"
                 + " WHERE u.ubicacionesId.id = " + idPadre
                 + " ORDER BY nombre ";
         try {
             Query query = getEntityManager().createQuery(strQuery);
-            List<Ubicaciones> list = query.getResultList();
-            for (Ubicaciones obj : list) {
+            List<GnUbicaciones> list = query.getResultList();
+            for (GnUbicaciones obj : list) {
                 listResult.add(castEntidadNegocio(obj));
             }
         } catch (NoResultException e) {
@@ -399,15 +399,15 @@ public class UbicacionServicio extends GenericoServicio implements UbicacionRemo
     @Override
     public Ubicacion consultarMunicipiosPorPrefijo(String departamentoPrefijo, String municipioPrefijo) throws Exception {
         Ubicacion municipio = null;
-        String strQuery = "FROM Ubicaciones u"
+        String strQuery = "FROM GnUbicaciones u"
                 + " WHERE u.tipo = "+Ubicacion.TIPO_MUNICIPIO
                 + " AND u.prefijo = '" + municipioPrefijo + "'"
                 + " AND u.ubicacionesId.prefijo = '" + departamentoPrefijo + "'"
                 + " ORDER BY u.nombre ";
         try {
             Query query = getEntityManager().createQuery(strQuery);
-            List<Ubicaciones> list = query.getResultList();
-            for (Ubicaciones obj : list) {
+            List<GnUbicaciones> list = query.getResultList();
+            for (GnUbicaciones obj : list) {
                 municipio = castEntidadNegocio(obj);
                 break;
             }
@@ -421,10 +421,10 @@ public class UbicacionServicio extends GenericoServicio implements UbicacionRemo
         return municipio;
     }
 
-    public static Ubicacion castEntidadNegocio(Ubicaciones per) {
+    public static Ubicacion castEntidadNegocio(GnUbicaciones per) {
         Ubicacion obj = new Ubicacion();
         obj.setId(per.getId());
-        Ubicaciones padre = (Ubicaciones) per.getUbicacionesId();
+        GnUbicaciones padre = (GnUbicaciones) per.getGnUbicacionesId();
         try {
             if (padre != null && padre.getId() != null && padre.getId() != 0) {
                 obj.setUbicacionPadre(castEntidadNegocio(padre));
@@ -446,10 +446,10 @@ public class UbicacionServicio extends GenericoServicio implements UbicacionRemo
         return obj;
     }
     
-    public static com.saviasaludeps.intrasavia.dominio.aseguramiento.Ubicacion castEntidadNegocioAseg(Ubicaciones per) {
-        com.saviasaludeps.intrasavia.dominio.aseguramiento.Ubicacion obj = new com.saviasaludeps.intrasavia.dominio.aseguramiento.Ubicacion();
+    public static Ubicacion castEntidadNegocioAseg(GnUbicaciones per) {
+        Ubicacion obj = new Ubicacion();
         obj.setId(per.getId());
-        Ubicaciones padre = (Ubicaciones) per.getUbicacionesId();
+        GnUbicaciones padre = (GnUbicaciones) per.getGnUbicacionesId();
         try {
             if (padre != null && padre.getId() != null && padre.getId() != 0) {
                 obj.setUbicacionPadre(castEntidadNegocioAseg(padre));
@@ -471,10 +471,10 @@ public class UbicacionServicio extends GenericoServicio implements UbicacionRemo
         return obj;
     }
 
-    public static Ubicaciones castNegocioEntidad(Ubicacion obj) {
-        Ubicaciones per = new Ubicaciones();
+    public static GnUbicaciones castNegocioEntidad(Ubicacion obj) {
+        GnUbicaciones per = new GnUbicaciones();
         per.setId(obj.getId());
-        per.setUbicacionesId(obj.getUbicacionPadre() != null ? castNegocioEntidad(obj.getUbicacionPadre()) : null);
+        per.setGnUbicacionesId(obj.getUbicacionPadre() != null ? castNegocioEntidad(obj.getUbicacionPadre()) : null);
         per.setTipo(obj.getTipo());
         per.setNombre(obj.getNombre());
         per.setDescripcion(obj.getDescripcion());
@@ -498,15 +498,15 @@ public class UbicacionServicio extends GenericoServicio implements UbicacionRemo
     @Override
     public HashMap<Integer, Ubicacion> consultarMunicipiosSegunIdPadreCobertura(int idPadre) throws Exception {
         HashMap<Integer, Ubicacion> listCiudades = new HashMap();
-        String strQuery = "FROM Ubicaciones u"
+        String strQuery = "FROM GnUbicaciones u"
                 + " WHERE u.tipo = "+Ubicacion.TIPO_MUNICIPIO
                 + " AND u.ubicacionesId.id = " + idPadre
                 + " AND u.cobertura = 1"
                 + " ORDER BY u.nombre ";
         try {
             Query query = getEntityManager().createQuery(strQuery);
-            List<Ubicaciones> list = query.getResultList();
-            for (Ubicaciones obj : list) {
+            List<GnUbicaciones> list = query.getResultList();
+            for (GnUbicaciones obj : list) {
                 Ubicacion _municipio = castEntidadNegocio(obj);
                 listCiudades.put(_municipio.getId(),_municipio);
             }
@@ -529,14 +529,14 @@ public class UbicacionServicio extends GenericoServicio implements UbicacionRemo
     @Override
     public List<Ubicacion> consultarHijosSegunIdPadreCobertura(int idPadre) throws Exception {
         List<Ubicacion> listResult = new ArrayList();
-        String strQuery = "FROM Ubicaciones u"
+        String strQuery = "FROM GnUbicaciones u"
                 + " WHERE u.ubicacionesId.id = " + idPadre
                 + " AND u.cobertura = 1"
                 + " ORDER BY u.nombre ";
         try {
             Query query = getEntityManager().createQuery(strQuery);
-            List<Ubicaciones> list = query.getResultList();
-            for (Ubicaciones obj : list) {
+            List<GnUbicaciones> list = query.getResultList();
+            for (GnUbicaciones obj : list) {
                 listResult.add(castEntidadNegocio(obj));
             }
         } catch (NoResultException e) {

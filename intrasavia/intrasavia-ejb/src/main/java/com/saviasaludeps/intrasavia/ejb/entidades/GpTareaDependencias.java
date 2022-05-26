@@ -26,22 +26,22 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author rcorrea
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "gp_tarea_dependencias")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "GpTareaDependencias.findAll", query = "SELECT g FROM GpTareaDependencias g")
-    , @NamedQuery(name = "GpTareaDependencias.findById", query = "SELECT g FROM GpTareaDependencias g WHERE g.id = :id")
-    , @NamedQuery(name = "GpTareaDependencias.findByBloqueante", query = "SELECT g FROM GpTareaDependencias g WHERE g.bloqueante = :bloqueante")
-    , @NamedQuery(name = "GpTareaDependencias.findByDependenciaHorizontal", query = "SELECT g FROM GpTareaDependencias g WHERE g.dependenciaHorizontal = :dependenciaHorizontal")
-    , @NamedQuery(name = "GpTareaDependencias.findByUsuarioCrea", query = "SELECT g FROM GpTareaDependencias g WHERE g.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "GpTareaDependencias.findByTerminalCrea", query = "SELECT g FROM GpTareaDependencias g WHERE g.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "GpTareaDependencias.findByFechaHoraCrea", query = "SELECT g FROM GpTareaDependencias g WHERE g.fechaHoraCrea = :fechaHoraCrea")
-    , @NamedQuery(name = "GpTareaDependencias.findByUsuarioModifica", query = "SELECT g FROM GpTareaDependencias g WHERE g.usuarioModifica = :usuarioModifica")
-    , @NamedQuery(name = "GpTareaDependencias.findByTerminalModifica", query = "SELECT g FROM GpTareaDependencias g WHERE g.terminalModifica = :terminalModifica")
-    , @NamedQuery(name = "GpTareaDependencias.findByFechaHoraModifica", query = "SELECT g FROM GpTareaDependencias g WHERE g.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "GpTareaDependencias.findAll", query = "SELECT g FROM GpTareaDependencias g"),
+    @NamedQuery(name = "GpTareaDependencias.findById", query = "SELECT g FROM GpTareaDependencias g WHERE g.id = :id"),
+    @NamedQuery(name = "GpTareaDependencias.findByBloqueante", query = "SELECT g FROM GpTareaDependencias g WHERE g.bloqueante = :bloqueante"),
+    @NamedQuery(name = "GpTareaDependencias.findByDependenciaHorizontal", query = "SELECT g FROM GpTareaDependencias g WHERE g.dependenciaHorizontal = :dependenciaHorizontal"),
+    @NamedQuery(name = "GpTareaDependencias.findByUsuarioCrea", query = "SELECT g FROM GpTareaDependencias g WHERE g.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "GpTareaDependencias.findByTerminalCrea", query = "SELECT g FROM GpTareaDependencias g WHERE g.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "GpTareaDependencias.findByFechaHoraCrea", query = "SELECT g FROM GpTareaDependencias g WHERE g.fechaHoraCrea = :fechaHoraCrea"),
+    @NamedQuery(name = "GpTareaDependencias.findByUsuarioModifica", query = "SELECT g FROM GpTareaDependencias g WHERE g.usuarioModifica = :usuarioModifica"),
+    @NamedQuery(name = "GpTareaDependencias.findByTerminalModifica", query = "SELECT g FROM GpTareaDependencias g WHERE g.terminalModifica = :terminalModifica"),
+    @NamedQuery(name = "GpTareaDependencias.findByFechaHoraModifica", query = "SELECT g FROM GpTareaDependencias g WHERE g.fechaHoraModifica = :fechaHoraModifica")})
 public class GpTareaDependencias implements Serializable {
 
     private static final long serialVersionUID = 1L;

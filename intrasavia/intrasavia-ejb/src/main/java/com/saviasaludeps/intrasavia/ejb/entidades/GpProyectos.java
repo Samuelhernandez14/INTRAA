@@ -30,30 +30,30 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rcorrea
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "gp_proyectos")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "GpProyectos.findAll", query = "SELECT g FROM GpProyectos g")
-    , @NamedQuery(name = "GpProyectos.findById", query = "SELECT g FROM GpProyectos g WHERE g.id = :id")
-    , @NamedQuery(name = "GpProyectos.findByTipoGenerico", query = "SELECT g FROM GpProyectos g WHERE g.tipoGenerico = :tipoGenerico")
-    , @NamedQuery(name = "GpProyectos.findByNombre", query = "SELECT g FROM GpProyectos g WHERE g.nombre = :nombre")
-    , @NamedQuery(name = "GpProyectos.findByDescripcion", query = "SELECT g FROM GpProyectos g WHERE g.descripcion = :descripcion")
-    , @NamedQuery(name = "GpProyectos.findByFechaInicio", query = "SELECT g FROM GpProyectos g WHERE g.fechaInicio = :fechaInicio")
-    , @NamedQuery(name = "GpProyectos.findByFechaFin", query = "SELECT g FROM GpProyectos g WHERE g.fechaFin = :fechaFin")
-    , @NamedQuery(name = "GpProyectos.findByFechaInicioReal", query = "SELECT g FROM GpProyectos g WHERE g.fechaInicioReal = :fechaInicioReal")
-    , @NamedQuery(name = "GpProyectos.findByFechaFinReal", query = "SELECT g FROM GpProyectos g WHERE g.fechaFinReal = :fechaFinReal")
-    , @NamedQuery(name = "GpProyectos.findByAvance", query = "SELECT g FROM GpProyectos g WHERE g.avance = :avance")
-    , @NamedQuery(name = "GpProyectos.findByCosto", query = "SELECT g FROM GpProyectos g WHERE g.costo = :costo")
-    , @NamedQuery(name = "GpProyectos.findByEstado", query = "SELECT g FROM GpProyectos g WHERE g.estado = :estado")
-    , @NamedQuery(name = "GpProyectos.findByUsuarioCrea", query = "SELECT g FROM GpProyectos g WHERE g.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "GpProyectos.findByTerminalCrea", query = "SELECT g FROM GpProyectos g WHERE g.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "GpProyectos.findByFechaHoraCrea", query = "SELECT g FROM GpProyectos g WHERE g.fechaHoraCrea = :fechaHoraCrea")
-    , @NamedQuery(name = "GpProyectos.findByUsuarioModifica", query = "SELECT g FROM GpProyectos g WHERE g.usuarioModifica = :usuarioModifica")
-    , @NamedQuery(name = "GpProyectos.findByTerminalModifica", query = "SELECT g FROM GpProyectos g WHERE g.terminalModifica = :terminalModifica")
-    , @NamedQuery(name = "GpProyectos.findByFechaHoraModifica", query = "SELECT g FROM GpProyectos g WHERE g.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "GpProyectos.findAll", query = "SELECT g FROM GpProyectos g"),
+    @NamedQuery(name = "GpProyectos.findById", query = "SELECT g FROM GpProyectos g WHERE g.id = :id"),
+    @NamedQuery(name = "GpProyectos.findByTipoGenerico", query = "SELECT g FROM GpProyectos g WHERE g.tipoGenerico = :tipoGenerico"),
+    @NamedQuery(name = "GpProyectos.findByNombre", query = "SELECT g FROM GpProyectos g WHERE g.nombre = :nombre"),
+    @NamedQuery(name = "GpProyectos.findByDescripcion", query = "SELECT g FROM GpProyectos g WHERE g.descripcion = :descripcion"),
+    @NamedQuery(name = "GpProyectos.findByFechaInicio", query = "SELECT g FROM GpProyectos g WHERE g.fechaInicio = :fechaInicio"),
+    @NamedQuery(name = "GpProyectos.findByFechaFin", query = "SELECT g FROM GpProyectos g WHERE g.fechaFin = :fechaFin"),
+    @NamedQuery(name = "GpProyectos.findByFechaInicioReal", query = "SELECT g FROM GpProyectos g WHERE g.fechaInicioReal = :fechaInicioReal"),
+    @NamedQuery(name = "GpProyectos.findByFechaFinReal", query = "SELECT g FROM GpProyectos g WHERE g.fechaFinReal = :fechaFinReal"),
+    @NamedQuery(name = "GpProyectos.findByAvance", query = "SELECT g FROM GpProyectos g WHERE g.avance = :avance"),
+    @NamedQuery(name = "GpProyectos.findByCosto", query = "SELECT g FROM GpProyectos g WHERE g.costo = :costo"),
+    @NamedQuery(name = "GpProyectos.findByEstado", query = "SELECT g FROM GpProyectos g WHERE g.estado = :estado"),
+    @NamedQuery(name = "GpProyectos.findByUsuarioCrea", query = "SELECT g FROM GpProyectos g WHERE g.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "GpProyectos.findByTerminalCrea", query = "SELECT g FROM GpProyectos g WHERE g.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "GpProyectos.findByFechaHoraCrea", query = "SELECT g FROM GpProyectos g WHERE g.fechaHoraCrea = :fechaHoraCrea"),
+    @NamedQuery(name = "GpProyectos.findByUsuarioModifica", query = "SELECT g FROM GpProyectos g WHERE g.usuarioModifica = :usuarioModifica"),
+    @NamedQuery(name = "GpProyectos.findByTerminalModifica", query = "SELECT g FROM GpProyectos g WHERE g.terminalModifica = :terminalModifica"),
+    @NamedQuery(name = "GpProyectos.findByFechaHoraModifica", query = "SELECT g FROM GpProyectos g WHERE g.fechaHoraModifica = :fechaHoraModifica")})
 public class GpProyectos implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -127,29 +127,29 @@ public class GpProyectos implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
+    @OneToMany(mappedBy = "gpProyectosId")
+    private List<GpAgrupadores> gpAgrupadoresList;
     @JoinColumn(name = "areas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
-    private Areas areasId;
+    private IntAreas areasId;
     @JoinColumn(name = "empresas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
-    private Empresas empresasId;
+    private GnEmpresas empresasId;
     @JoinColumn(name = "pc_contratos_id", referencedColumnName = "id")
     @ManyToOne
     private PcContratos pcContratosId;
     @JoinColumn(name = "personas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
-    private Personas personasId;
+    private IntPersonas personasId;
     @JoinColumn(name = "personas_id_crea", referencedColumnName = "id")
     @ManyToOne
-    private Personas personasIdCrea;
+    private IntPersonas personasIdCrea;
     @JoinColumn(name = "proveedores_id", referencedColumnName = "id")
     @ManyToOne
-    private Proveedores proveedoresId;
+    private IntProveedores proveedoresId;
     @JoinColumn(name = "sistemas_id", referencedColumnName = "id")
     @ManyToOne
-    private Sistemas sistemasId;
-    @OneToMany(mappedBy = "gpProyectosId")
-    private List<GpAgrupadores> gpAgrupadoresList;
+    private IntSistemas sistemasId;
 
     public GpProyectos() {
     }
@@ -308,19 +308,28 @@ public class GpProyectos implements Serializable {
         this.fechaHoraModifica = fechaHoraModifica;
     }
 
-    public Areas getAreasId() {
+    @XmlTransient
+    public List<GpAgrupadores> getGpAgrupadoresList() {
+        return gpAgrupadoresList;
+    }
+
+    public void setGpAgrupadoresList(List<GpAgrupadores> gpAgrupadoresList) {
+        this.gpAgrupadoresList = gpAgrupadoresList;
+    }
+
+    public IntAreas getAreasId() {
         return areasId;
     }
 
-    public void setAreasId(Areas areasId) {
+    public void setAreasId(IntAreas areasId) {
         this.areasId = areasId;
     }
 
-    public Empresas getEmpresasId() {
+    public GnEmpresas getEmpresasId() {
         return empresasId;
     }
 
-    public void setEmpresasId(Empresas empresasId) {
+    public void setEmpresasId(GnEmpresas empresasId) {
         this.empresasId = empresasId;
     }
 
@@ -332,45 +341,36 @@ public class GpProyectos implements Serializable {
         this.pcContratosId = pcContratosId;
     }
 
-    public Personas getPersonasId() {
+    public IntPersonas getPersonasId() {
         return personasId;
     }
 
-    public void setPersonasId(Personas personasId) {
+    public void setPersonasId(IntPersonas personasId) {
         this.personasId = personasId;
     }
 
-    public Personas getPersonasIdCrea() {
+    public IntPersonas getPersonasIdCrea() {
         return personasIdCrea;
     }
 
-    public void setPersonasIdCrea(Personas personasIdCrea) {
+    public void setPersonasIdCrea(IntPersonas personasIdCrea) {
         this.personasIdCrea = personasIdCrea;
     }
 
-    public Proveedores getProveedoresId() {
+    public IntProveedores getProveedoresId() {
         return proveedoresId;
     }
 
-    public void setProveedoresId(Proveedores proveedoresId) {
+    public void setProveedoresId(IntProveedores proveedoresId) {
         this.proveedoresId = proveedoresId;
     }
 
-    public Sistemas getSistemasId() {
+    public IntSistemas getSistemasId() {
         return sistemasId;
     }
 
-    public void setSistemasId(Sistemas sistemasId) {
+    public void setSistemasId(IntSistemas sistemasId) {
         this.sistemasId = sistemasId;
-    }
-
-    @XmlTransient
-    public List<GpAgrupadores> getGpAgrupadoresList() {
-        return gpAgrupadoresList;
-    }
-
-    public void setGpAgrupadoresList(List<GpAgrupadores> gpAgrupadoresList) {
-        this.gpAgrupadoresList = gpAgrupadoresList;
     }
 
     @Override

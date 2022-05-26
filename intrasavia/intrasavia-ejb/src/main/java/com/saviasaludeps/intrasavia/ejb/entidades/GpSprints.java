@@ -27,29 +27,29 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rcorrea
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "gp_sprints")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "GpSprints.findAll", query = "SELECT g FROM GpSprints g")
-    , @NamedQuery(name = "GpSprints.findById", query = "SELECT g FROM GpSprints g WHERE g.id = :id")
-    , @NamedQuery(name = "GpSprints.findByNombre", query = "SELECT g FROM GpSprints g WHERE g.nombre = :nombre")
-    , @NamedQuery(name = "GpSprints.findByDescripcion", query = "SELECT g FROM GpSprints g WHERE g.descripcion = :descripcion")
-    , @NamedQuery(name = "GpSprints.findByEstado", query = "SELECT g FROM GpSprints g WHERE g.estado = :estado")
-    , @NamedQuery(name = "GpSprints.findByFechaInicio", query = "SELECT g FROM GpSprints g WHERE g.fechaInicio = :fechaInicio")
-    , @NamedQuery(name = "GpSprints.findByFechaFinal", query = "SELECT g FROM GpSprints g WHERE g.fechaFinal = :fechaFinal")
-    , @NamedQuery(name = "GpSprints.findByFechaInicioReal", query = "SELECT g FROM GpSprints g WHERE g.fechaInicioReal = :fechaInicioReal")
-    , @NamedQuery(name = "GpSprints.findByFechaFinReal", query = "SELECT g FROM GpSprints g WHERE g.fechaFinReal = :fechaFinReal")
-    , @NamedQuery(name = "GpSprints.findByFechaDespliegue", query = "SELECT g FROM GpSprints g WHERE g.fechaDespliegue = :fechaDespliegue")
-    , @NamedQuery(name = "GpSprints.findByVersionDespliegue", query = "SELECT g FROM GpSprints g WHERE g.versionDespliegue = :versionDespliegue")
-    , @NamedQuery(name = "GpSprints.findByUsuarioCrea", query = "SELECT g FROM GpSprints g WHERE g.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "GpSprints.findByTerminalCrea", query = "SELECT g FROM GpSprints g WHERE g.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "GpSprints.findByFechaHoraCrea", query = "SELECT g FROM GpSprints g WHERE g.fechaHoraCrea = :fechaHoraCrea")
-    , @NamedQuery(name = "GpSprints.findByUsuarioModifica", query = "SELECT g FROM GpSprints g WHERE g.usuarioModifica = :usuarioModifica")
-    , @NamedQuery(name = "GpSprints.findByTerminalModifica", query = "SELECT g FROM GpSprints g WHERE g.terminalModifica = :terminalModifica")
-    , @NamedQuery(name = "GpSprints.findByFechaHoraModifica", query = "SELECT g FROM GpSprints g WHERE g.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "GpSprints.findAll", query = "SELECT g FROM GpSprints g"),
+    @NamedQuery(name = "GpSprints.findById", query = "SELECT g FROM GpSprints g WHERE g.id = :id"),
+    @NamedQuery(name = "GpSprints.findByNombre", query = "SELECT g FROM GpSprints g WHERE g.nombre = :nombre"),
+    @NamedQuery(name = "GpSprints.findByDescripcion", query = "SELECT g FROM GpSprints g WHERE g.descripcion = :descripcion"),
+    @NamedQuery(name = "GpSprints.findByEstado", query = "SELECT g FROM GpSprints g WHERE g.estado = :estado"),
+    @NamedQuery(name = "GpSprints.findByFechaInicio", query = "SELECT g FROM GpSprints g WHERE g.fechaInicio = :fechaInicio"),
+    @NamedQuery(name = "GpSprints.findByFechaFinal", query = "SELECT g FROM GpSprints g WHERE g.fechaFinal = :fechaFinal"),
+    @NamedQuery(name = "GpSprints.findByFechaInicioReal", query = "SELECT g FROM GpSprints g WHERE g.fechaInicioReal = :fechaInicioReal"),
+    @NamedQuery(name = "GpSprints.findByFechaFinReal", query = "SELECT g FROM GpSprints g WHERE g.fechaFinReal = :fechaFinReal"),
+    @NamedQuery(name = "GpSprints.findByFechaDespliegue", query = "SELECT g FROM GpSprints g WHERE g.fechaDespliegue = :fechaDespliegue"),
+    @NamedQuery(name = "GpSprints.findByVersionDespliegue", query = "SELECT g FROM GpSprints g WHERE g.versionDespliegue = :versionDespliegue"),
+    @NamedQuery(name = "GpSprints.findByUsuarioCrea", query = "SELECT g FROM GpSprints g WHERE g.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "GpSprints.findByTerminalCrea", query = "SELECT g FROM GpSprints g WHERE g.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "GpSprints.findByFechaHoraCrea", query = "SELECT g FROM GpSprints g WHERE g.fechaHoraCrea = :fechaHoraCrea"),
+    @NamedQuery(name = "GpSprints.findByUsuarioModifica", query = "SELECT g FROM GpSprints g WHERE g.usuarioModifica = :usuarioModifica"),
+    @NamedQuery(name = "GpSprints.findByTerminalModifica", query = "SELECT g FROM GpSprints g WHERE g.terminalModifica = :terminalModifica"),
+    @NamedQuery(name = "GpSprints.findByFechaHoraModifica", query = "SELECT g FROM GpSprints g WHERE g.fechaHoraModifica = :fechaHoraModifica")})
 public class GpSprints implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -124,9 +124,10 @@ public class GpSprints implements Serializable {
         this.id = id;
     }
 
-    public GpSprints(Integer id, String nombre, Date fechaInicio, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public GpSprints(Integer id, String nombre, int estado, Date fechaInicio, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.nombre = nombre;
+        this.estado = estado;
         this.fechaInicio = fechaInicio;
         this.usuarioCrea = usuarioCrea;
         this.terminalCrea = terminalCrea;
@@ -156,7 +157,7 @@ public class GpSprints implements Serializable {
     public void setDescripcion(String descripcion) {
         this.descripcion = descripcion;
     }
-    
+
     public int getEstado() {
         return estado;
     }

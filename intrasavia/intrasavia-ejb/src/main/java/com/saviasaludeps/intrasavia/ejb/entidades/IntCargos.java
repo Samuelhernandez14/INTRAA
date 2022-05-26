@@ -20,15 +20,15 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author rcorrea
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "int_cargos")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "IntCargos.findAll", query = "SELECT i FROM IntCargos i")
-    , @NamedQuery(name = "IntCargos.findById", query = "SELECT i FROM IntCargos i WHERE i.id = :id")
-    , @NamedQuery(name = "IntCargos.findByMaeCargo", query = "SELECT i FROM IntCargos i WHERE i.maeCargo = :maeCargo")})
+    @NamedQuery(name = "IntCargos.findAll", query = "SELECT i FROM IntCargos i"),
+    @NamedQuery(name = "IntCargos.findById", query = "SELECT i FROM IntCargos i WHERE i.id = :id"),
+    @NamedQuery(name = "IntCargos.findByMaeCargo", query = "SELECT i FROM IntCargos i WHERE i.maeCargo = :maeCargo")})
 public class IntCargos implements Serializable {
 
     private static final long serialVersionUID = 1L;

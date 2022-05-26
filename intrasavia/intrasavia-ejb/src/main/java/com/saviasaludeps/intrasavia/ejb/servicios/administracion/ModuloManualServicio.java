@@ -8,8 +8,8 @@ package com.saviasaludeps.intrasavia.ejb.servicios.administracion;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.ModuloManual;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
-import com.saviasaludeps.intrasavia.ejb.entidades.ModuloManuales;
-import com.saviasaludeps.intrasavia.ejb.entidades.Modulos;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnModuloManuales;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnModulos;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.administracion.ModuloManualRemoto;
 import java.util.ArrayList;
@@ -32,13 +32,13 @@ public class ModuloManualServicio extends GenericoServicio implements ModuloManu
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws java.lang.Exception {
         int cant = 0;
 
-        String strQuery = "SELECT COUNT(mm) FROM ModuloManuales mm WHERE 1 = 1";
+        String strQuery = "SELECT COUNT(mm) FROM GnModuloManuales mm WHERE 1 = 1";
         try {
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "id":
-                            strQuery += " AND mm.modulosId.id = " + (String) e.getValue() + " ";
+                            strQuery += " AND mm.gnModulosId.id = " + (String) e.getValue() + " ";
                             break;
                         case "nombre":
                             strQuery += " AND mm.nombre = " + (String) e.getValue() + " ";
@@ -85,14 +85,14 @@ public class ModuloManualServicio extends GenericoServicio implements ModuloManu
     public List<ModuloManual> consultarLista(ParamConsulta paramConsulta) throws java.lang.Exception {
         List<ModuloManual> listResult = new ArrayList<>();
 
-        String strQuery = "SELECT mm FROM ModuloManuales mm WHERE 1 = 1 ";
+        String strQuery = "SELECT mm FROM GnModuloManuales mm WHERE 1 = 1 ";
         try {
 
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "id":
-                            strQuery += " AND mm.modulosId.id = " + (String) e.getValue() + " ";
+                            strQuery += " AND mm.gnModulosId.id = " + (String) e.getValue() + " ";
                             break;
                         case "nombre":
                             strQuery += " AND mm.nombre = " + (String) e.getValue() + " ";
@@ -130,12 +130,12 @@ public class ModuloManualServicio extends GenericoServicio implements ModuloManu
                 strQuery += "mm.fechaVersion DESC, mm.fechaHoraCrea DESC";
             }
 
-            List<ModuloManuales> list = getEntityManager().createQuery(strQuery)
+            List<GnModuloManuales> list = getEntityManager().createQuery(strQuery)
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     .getResultList();
 
-            for (ModuloManuales item : list) {
+            for (GnModuloManuales item : list) {
                 listResult.add(castEntidadNegocio(item));
             }
 
@@ -155,7 +155,7 @@ public class ModuloManualServicio extends GenericoServicio implements ModuloManu
         ModuloManual objResult = new ModuloManual();
 
         try {
-            objResult = castEntidadNegocio(getEntityManager().find(ModuloManuales.class, id));
+            objResult = castEntidadNegocio(getEntityManager().find(GnModuloManuales.class, id));
         } catch (NoResultException e) {
             objResult = null;
         } catch (Exception e) {
@@ -171,15 +171,15 @@ public class ModuloManualServicio extends GenericoServicio implements ModuloManu
     public ModuloManual consultarXModulo(int id, boolean actual) throws Exception {
         ModuloManual ObjectResult = new ModuloManual();
 
-        String sql = "FROM ModuloManuales mm WHERE mm.modulosId.id = :id AND mm.actual = :actual ";
+        String sql = "FROM GnModuloManuales mm WHERE mm.gnModulosId.id = :id AND mm.actual = :actual ";
 
         try {
             Query query = getEntityManager().createQuery(sql);
             query.setParameter("id", id);
             query.setParameter("actual", actual);
-            List<ModuloManuales> list = query.setMaxResults(1).getResultList();
+            List<GnModuloManuales> list = query.setMaxResults(1).getResultList();
 
-            for (ModuloManuales item : list) {
+            for (GnModuloManuales item : list) {
                 ObjectResult  = castEntidadNegocio(item);
             }
         } catch (NoResultException e) {
@@ -213,7 +213,7 @@ public class ModuloManualServicio extends GenericoServicio implements ModuloManu
     @Override
     public void actualizarActual(int id, boolean actual) throws Exception {
         try {
-            String sql = "UPDATE ModuloManuales SET actual = :actual WHERE id = :id";
+            String sql = "UPDATE GnModuloManuales SET actual = :actual WHERE id = :id";
             Query query = getEntityManager().createQuery(sql);
             query.setParameter("actual", actual);
             query.setParameter("id", id);            
@@ -230,7 +230,7 @@ public class ModuloManualServicio extends GenericoServicio implements ModuloManu
     @Override
     public void actualizarXModulo(int modulos_id) throws Exception {
         try {
-            String sql = "UPDATE ModuloManuales SET actual = :actual WHERE modulosId.id = :id";
+            String sql = "UPDATE GnModuloManuales SET actual = :actual WHERE gnModulosId.id = :id";
             Query query = getEntityManager().createQuery(sql);
             query.setParameter("actual", Boolean.FALSE);
             query.setParameter("id", modulos_id);            
@@ -244,7 +244,7 @@ public class ModuloManualServicio extends GenericoServicio implements ModuloManu
         }
     }
 
-    public static ModuloManual castEntidadNegocio(ModuloManuales per) {
+    public static ModuloManual castEntidadNegocio(GnModuloManuales per) {
         ModuloManual obj = new ModuloManual();
         obj.setActual(per.getActual());
         obj.setArchivo(per.getArchivo());
@@ -252,9 +252,9 @@ public class ModuloManualServicio extends GenericoServicio implements ModuloManu
         obj.setFechaHoraCrea(per.getFechaHoraCrea());
         obj.setFechaVersion(per.getFechaVersion());
         obj.setId(per.getId());
-        if (per.getModulosId() != null) {
-            obj.setModulo(new Modulo(per.getModulosId().getId()));
-            obj.getModulo().setNombre(per.getModulosId().getNombre());
+        if (per.getGnModulosId() != null) {
+            obj.setModulo(new Modulo(per.getGnModulosId().getId()));
+            obj.getModulo().setNombre(per.getGnModulosId().getNombre());
         }
         obj.setNombre(per.getNombre());
         obj.setRuta(per.getRuta());
@@ -265,8 +265,8 @@ public class ModuloManualServicio extends GenericoServicio implements ModuloManu
         return obj;
     }
 
-    public static ModuloManuales castNegocioEntidad(ModuloManual obj) {
-        ModuloManuales per = new ModuloManuales();
+    public static GnModuloManuales castNegocioEntidad(ModuloManual obj) {
+        GnModuloManuales per = new GnModuloManuales();
         per.setActual(obj.isActual());
         per.setArchivo(obj.getArchivo());
         per.setDescripcion(obj.getDescripcion());
@@ -274,8 +274,8 @@ public class ModuloManualServicio extends GenericoServicio implements ModuloManu
         per.setFechaVersion(obj.getFechaVersion());
         per.setId(obj.getId());
         if (obj.getModulo() != null) {
-            per.setModulosId(new Modulos(obj.getModulo().getId()));
-            per.getModulosId().setNombre(obj.getModulo().getNombre());
+            per.setGnModulosId(new GnModulos(obj.getModulo().getId()));
+            per.getGnModulosId().setNombre(obj.getModulo().getNombre());
         }
         per.setNombre(obj.getNombre());
         per.setRuta(obj.getRuta());

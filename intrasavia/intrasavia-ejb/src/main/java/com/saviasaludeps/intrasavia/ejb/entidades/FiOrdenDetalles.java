@@ -27,25 +27,25 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author rcorrea
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "fi_orden_detalles")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "FiOrdenDetalles.findAll", query = "SELECT f FROM FiOrdenDetalles f")
-    , @NamedQuery(name = "FiOrdenDetalles.findById", query = "SELECT f FROM FiOrdenDetalles f WHERE f.id = :id")
-    , @NamedQuery(name = "FiOrdenDetalles.findByDescripcion", query = "SELECT f FROM FiOrdenDetalles f WHERE f.descripcion = :descripcion")
-    , @NamedQuery(name = "FiOrdenDetalles.findByMaeUnidadMedida", query = "SELECT f FROM FiOrdenDetalles f WHERE f.maeUnidadMedida = :maeUnidadMedida")
-    , @NamedQuery(name = "FiOrdenDetalles.findByCantidad", query = "SELECT f FROM FiOrdenDetalles f WHERE f.cantidad = :cantidad")
-    , @NamedQuery(name = "FiOrdenDetalles.findByValorUnitario", query = "SELECT f FROM FiOrdenDetalles f WHERE f.valorUnitario = :valorUnitario")
-    , @NamedQuery(name = "FiOrdenDetalles.findBySubTotal", query = "SELECT f FROM FiOrdenDetalles f WHERE f.subTotal = :subTotal")
-    , @NamedQuery(name = "FiOrdenDetalles.findByPorcentajeIva", query = "SELECT f FROM FiOrdenDetalles f WHERE f.porcentajeIva = :porcentajeIva")
-    , @NamedQuery(name = "FiOrdenDetalles.findByValorIva", query = "SELECT f FROM FiOrdenDetalles f WHERE f.valorIva = :valorIva")
-    , @NamedQuery(name = "FiOrdenDetalles.findByTotal", query = "SELECT f FROM FiOrdenDetalles f WHERE f.total = :total")
-    , @NamedQuery(name = "FiOrdenDetalles.findByUsuarioCrea", query = "SELECT f FROM FiOrdenDetalles f WHERE f.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "FiOrdenDetalles.findByTerminalCrea", query = "SELECT f FROM FiOrdenDetalles f WHERE f.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "FiOrdenDetalles.findByFechaHoraCrea", query = "SELECT f FROM FiOrdenDetalles f WHERE f.fechaHoraCrea = :fechaHoraCrea")})
+    @NamedQuery(name = "FiOrdenDetalles.findAll", query = "SELECT f FROM FiOrdenDetalles f"),
+    @NamedQuery(name = "FiOrdenDetalles.findById", query = "SELECT f FROM FiOrdenDetalles f WHERE f.id = :id"),
+    @NamedQuery(name = "FiOrdenDetalles.findByDescripcion", query = "SELECT f FROM FiOrdenDetalles f WHERE f.descripcion = :descripcion"),
+    @NamedQuery(name = "FiOrdenDetalles.findByMaeUnidadMedida", query = "SELECT f FROM FiOrdenDetalles f WHERE f.maeUnidadMedida = :maeUnidadMedida"),
+    @NamedQuery(name = "FiOrdenDetalles.findByCantidad", query = "SELECT f FROM FiOrdenDetalles f WHERE f.cantidad = :cantidad"),
+    @NamedQuery(name = "FiOrdenDetalles.findByValorUnitario", query = "SELECT f FROM FiOrdenDetalles f WHERE f.valorUnitario = :valorUnitario"),
+    @NamedQuery(name = "FiOrdenDetalles.findBySubTotal", query = "SELECT f FROM FiOrdenDetalles f WHERE f.subTotal = :subTotal"),
+    @NamedQuery(name = "FiOrdenDetalles.findByPorcentajeIva", query = "SELECT f FROM FiOrdenDetalles f WHERE f.porcentajeIva = :porcentajeIva"),
+    @NamedQuery(name = "FiOrdenDetalles.findByValorIva", query = "SELECT f FROM FiOrdenDetalles f WHERE f.valorIva = :valorIva"),
+    @NamedQuery(name = "FiOrdenDetalles.findByTotal", query = "SELECT f FROM FiOrdenDetalles f WHERE f.total = :total"),
+    @NamedQuery(name = "FiOrdenDetalles.findByUsuarioCrea", query = "SELECT f FROM FiOrdenDetalles f WHERE f.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "FiOrdenDetalles.findByTerminalCrea", query = "SELECT f FROM FiOrdenDetalles f WHERE f.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "FiOrdenDetalles.findByFechaHoraCrea", query = "SELECT f FROM FiOrdenDetalles f WHERE f.fechaHoraCrea = :fechaHoraCrea")})
 public class FiOrdenDetalles implements Serializable {
 
     private static final long serialVersionUID = 1L;

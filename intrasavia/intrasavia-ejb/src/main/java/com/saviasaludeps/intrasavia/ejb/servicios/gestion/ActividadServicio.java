@@ -15,7 +15,7 @@ import com.saviasaludeps.intrasavia.ejb.entidades.GpActividades;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpAgrupadores;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpProyectos;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpTareas;
-import com.saviasaludeps.intrasavia.ejb.entidades.Personas;
+import com.saviasaludeps.intrasavia.ejb.entidades.IntPersonas;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.gestion.ActividadRemoto;
 import java.util.ArrayList;
@@ -392,7 +392,7 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
         per.setId(obj.getId());
         per.setGpTareasId(new GpTareas(obj.getTarea().getId()));
         //per.setTareasId(new Tareas(obj.getTarea().getId()));
-        per.setPersonasId(new Personas(obj.getPersona().getId()));
+        per.setPersonasId(new IntPersonas(obj.getPersona().getId()));
         per.setFechaHora(obj.getFechaHora());
         per.setTiempo(obj.getTiempo());
         per.setTipo(obj.getTipo());

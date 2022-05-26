@@ -6,8 +6,8 @@ package com.saviasaludeps.intrasavia.ejb.servicios.administracion;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Log;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnLogs;
 import com.saviasaludeps.intrasavia.negocio.administracion.LogRemoto;
-import com.saviasaludeps.intrasavia.ejb.entidades.Logs;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import java.util.ArrayList;
 import java.util.Date;
@@ -31,7 +31,7 @@ public class LogServicio extends GenericoServicio implements LogRemoto {
     public int consultarCantidadTodos(ParamConsulta paramConsulta) throws Exception {
         int cant = 0;
         try {
-            String strQuery = "SELECT COUNT(l) FROM Logs l "
+            String strQuery = "SELECT COUNT(l) FROM GnLogs l "
                     + "WHERE fechaHora BETWEEN :fh_inicio AND :fh_fin ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -73,7 +73,7 @@ public class LogServicio extends GenericoServicio implements LogRemoto {
         List<Log> listResult = new ArrayList();
         try {
             //Armado de HQL
-            String strQuery = "FROM Logs "
+            String strQuery = "FROM GnLogs "
                     + "WHERE fechaHora BETWEEN :fh_inicio AND :fh_fin ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -102,13 +102,13 @@ public class LogServicio extends GenericoServicio implements LogRemoto {
             } else {
                 strQuery += "ORDER BY fechaHora DESC ";
             }
-            List<Logs> list = getEntityManager().createQuery(strQuery)
+            List<GnLogs> list = getEntityManager().createQuery(strQuery)
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     .setParameter("fh_inicio", ((Date)paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP)
                     .setParameter("fh_fin", ((Date)paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP)
                     .getResultList();
-            for (Logs obj : list) {
+            for (GnLogs obj : list) {
                 listResult.add(castEntidadNegocio(obj));
             }
         } catch (NoResultException e) {
@@ -125,7 +125,7 @@ public class LogServicio extends GenericoServicio implements LogRemoto {
     public Log consultar(int id) throws Exception {
         Log objRes = null;
         try {
-            objRes = castEntidadNegocio((Logs) getEntityManager().find(Logs.class, id));
+            objRes = castEntidadNegocio((GnLogs) getEntityManager().find(GnLogs.class, id));
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -152,7 +152,7 @@ public class LogServicio extends GenericoServicio implements LogRemoto {
         return _id;
     }
     
-    public static Log castEntidadNegocio(Logs _per) {
+    public static Log castEntidadNegocio(GnLogs _per) {
         Log _obj = new Log();
         _obj.setId(_per.getId());
         _obj.setAccion(_per.getAccion());
@@ -169,8 +169,8 @@ public class LogServicio extends GenericoServicio implements LogRemoto {
         return _obj;
     }
 
-    public static Logs castNegocioEntidad(Log _obj) {
-        Logs _per = new Logs();
+    public static GnLogs castNegocioEntidad(Log _obj) {
+        GnLogs _per = new GnLogs();
         _per.setId(_obj.getId());
         _per.setAccion(_obj.getAccion());
         _per.setFechaHora(_obj.getFechaHora());
@@ -189,17 +189,17 @@ public class LogServicio extends GenericoServicio implements LogRemoto {
     @Override
     public List<Log> consultarUltimos(String empresa, int cant) {
         List<Log> lista = new ArrayList();
-        String strQuery = "FROM Logs "
+        String strQuery = "FROM GnLogs "
                 + "WHERE empresaEjecucion = :empresa_ejecucion "
                 + "ORDER BY fechaHora DESC";
         try {
             Query query = getEntityManager().createQuery(strQuery);
-            List<Logs> list = query
+            List<GnLogs> list = query
                     .setFirstResult(0)
                     .setMaxResults(cant)
                     .setParameter("empresa_ejecucion", empresa)
                     .getResultList();
-            for (Logs obj : list) {
+            for (GnLogs obj : list) {
                 lista.add(castEntidadNegocio(obj));
             }
         } catch (Exception e) {

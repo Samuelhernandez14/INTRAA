@@ -26,24 +26,24 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author rcorrea
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "gp_actividades")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "GpActividades.findAll", query = "SELECT g FROM GpActividades g")
-    , @NamedQuery(name = "GpActividades.findById", query = "SELECT g FROM GpActividades g WHERE g.id = :id")
-    , @NamedQuery(name = "GpActividades.findByTipo", query = "SELECT g FROM GpActividades g WHERE g.tipo = :tipo")
-    , @NamedQuery(name = "GpActividades.findByFechaHora", query = "SELECT g FROM GpActividades g WHERE g.fechaHora = :fechaHora")
-    , @NamedQuery(name = "GpActividades.findByTiempo", query = "SELECT g FROM GpActividades g WHERE g.tiempo = :tiempo")
-    , @NamedQuery(name = "GpActividades.findByDescripcion", query = "SELECT g FROM GpActividades g WHERE g.descripcion = :descripcion")
-    , @NamedQuery(name = "GpActividades.findByUsuarioCrea", query = "SELECT g FROM GpActividades g WHERE g.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "GpActividades.findByTerminalCrea", query = "SELECT g FROM GpActividades g WHERE g.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "GpActividades.findByFechaHoraCrea", query = "SELECT g FROM GpActividades g WHERE g.fechaHoraCrea = :fechaHoraCrea")
-    , @NamedQuery(name = "GpActividades.findByUsuarioModifica", query = "SELECT g FROM GpActividades g WHERE g.usuarioModifica = :usuarioModifica")
-    , @NamedQuery(name = "GpActividades.findByTerminalModifica", query = "SELECT g FROM GpActividades g WHERE g.terminalModifica = :terminalModifica")
-    , @NamedQuery(name = "GpActividades.findByFechaHoraModifica", query = "SELECT g FROM GpActividades g WHERE g.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "GpActividades.findAll", query = "SELECT g FROM GpActividades g"),
+    @NamedQuery(name = "GpActividades.findById", query = "SELECT g FROM GpActividades g WHERE g.id = :id"),
+    @NamedQuery(name = "GpActividades.findByTipo", query = "SELECT g FROM GpActividades g WHERE g.tipo = :tipo"),
+    @NamedQuery(name = "GpActividades.findByFechaHora", query = "SELECT g FROM GpActividades g WHERE g.fechaHora = :fechaHora"),
+    @NamedQuery(name = "GpActividades.findByTiempo", query = "SELECT g FROM GpActividades g WHERE g.tiempo = :tiempo"),
+    @NamedQuery(name = "GpActividades.findByDescripcion", query = "SELECT g FROM GpActividades g WHERE g.descripcion = :descripcion"),
+    @NamedQuery(name = "GpActividades.findByUsuarioCrea", query = "SELECT g FROM GpActividades g WHERE g.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "GpActividades.findByTerminalCrea", query = "SELECT g FROM GpActividades g WHERE g.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "GpActividades.findByFechaHoraCrea", query = "SELECT g FROM GpActividades g WHERE g.fechaHoraCrea = :fechaHoraCrea"),
+    @NamedQuery(name = "GpActividades.findByUsuarioModifica", query = "SELECT g FROM GpActividades g WHERE g.usuarioModifica = :usuarioModifica"),
+    @NamedQuery(name = "GpActividades.findByTerminalModifica", query = "SELECT g FROM GpActividades g WHERE g.terminalModifica = :terminalModifica"),
+    @NamedQuery(name = "GpActividades.findByFechaHoraModifica", query = "SELECT g FROM GpActividades g WHERE g.fechaHoraModifica = :fechaHoraModifica")})
 public class GpActividades implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -97,7 +97,7 @@ public class GpActividades implements Serializable {
     private GpTareas gpTareasId;
     @JoinColumn(name = "personas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
-    private Personas personasId;
+    private IntPersonas personasId;
 
     public GpActividades() {
     }
@@ -212,11 +212,11 @@ public class GpActividades implements Serializable {
         this.gpTareasId = gpTareasId;
     }
 
-    public Personas getPersonasId() {
+    public IntPersonas getPersonasId() {
         return personasId;
     }
 
-    public void setPersonasId(Personas personasId) {
+    public void setPersonasId(IntPersonas personasId) {
         this.personasId = personasId;
     }
 

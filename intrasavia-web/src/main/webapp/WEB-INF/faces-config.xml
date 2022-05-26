@@ -375,26 +375,6 @@
     </managed-bean>
     
     <managed-bean>
-        <managed-bean-name>feProveedorBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.facturacion.bean.FeProveedorBean</managed-bean-class>
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>feProveedorServicio</property-name>
-            <value>#{feProveedorServicio}</value>
-        </managed-property>
-    </managed-bean>
-    
-    <managed-bean>
-        <managed-bean-name>feFacturaBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.facturacion.bean.FeFacturaBean</managed-bean-class>
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>feFacturaServicio</property-name>
-            <value>#{feFacturaServicio}</value>
-        </managed-property>
-    </managed-bean>
-    
-    <managed-bean>
         <managed-bean-name>ordenBean</managed-bean-name>
         <managed-bean-class>com.saviasaludeps.intrasavia.web.financiero.bean.OrdenBean</managed-bean-class>
         <managed-bean-scope>view</managed-bean-scope>
@@ -411,36 +391,6 @@
         <managed-property>
             <property-name>rolServicio</property-name>
             <value>#{rolServicio}</value>
-        </managed-property>
-    </managed-bean>
-    
-    <managed-bean>
-        <managed-bean-name>recobrosTutelaBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.recobrostutela.bean.RecobrosTutelaBean</managed-bean-class>
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>recobrosTutelaServicio</property-name>
-            <value>#{recobrosTutelaServicio}</value>
-        </managed-property>
-    </managed-bean>
-    
-    <managed-bean>
-        <managed-bean-name>afiliadoActualizacionBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.externo.bean.AfiliadoActualizacionBean</managed-bean-class>
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>afiliadoActualizacionServicio</property-name>
-            <value>#{afiliadoActualizacionServicio}</value>
-        </managed-property>
-    </managed-bean>
-    
-    <managed-bean>
-        <managed-bean-name>somosUsuarioBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.interno.bean.SomosUsuarioBean</managed-bean-class>
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>somosUsuarioServicio</property-name>
-            <value>#{somosUsuarioServicio}</value>
         </managed-property>
     </managed-bean>
     
@@ -475,126 +425,6 @@
     </managed-bean>
     
     <managed-bean>
-        <managed-bean-name>diagnosticoBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.funcion.bean.DiagnosticoBean</managed-bean-class>
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>diagnosticoServicio</property-name>
-            <value>#{diagnosticoServicio}</value>
-        </managed-property>
-    </managed-bean>
-    
-    <managed-bean>
-        <managed-bean-name>solicitudAfiliacionBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.externo.bean.SolicitudAfiliacionBean</managed-bean-class>
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>solicitudAfiliacionServicio</property-name>
-            <value>#{solicitudAfiliacionServicio}</value>
-        </managed-property>
-    </managed-bean>
-    
-    <managed-bean>
-        <managed-bean-name>solicitudAutorizacionBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.externo.bean.SolicitudAutorizacionBean</managed-bean-class>
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>solicitudAutorizacionServicio</property-name>
-            <value>#{solicitudAutorizacionServicio}</value>
-        </managed-property>
-    </managed-bean>
-    
-    <managed-bean>
-        <managed-bean-name>solicitudConsultaBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.externo.bean.SolicitudConsultaBean</managed-bean-class>
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>solicitudConsultaServicio</property-name>
-            <value>#{solicitudConsultaServicio}</value>
-        </managed-property>
-    </managed-bean>
-    
-    <managed-bean>
-        <managed-bean-name>portabilidadBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.aseguramiento.bean.PortabilidadBean</managed-bean-class>
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>portabilidadServicio</property-name>
-            <value>#{portabilidadServicio}</value>
-        </managed-property>
-    </managed-bean>
-
-    <managed-bean>
-        <managed-bean-name>tecnologiaBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.funcion.bean.TecnologiaBean</managed-bean-class>
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>tecnologiaServicio</property-name>
-            <value>#{tecnologiaServicio}</value>
-        </managed-property>
-    </managed-bean>
-    
-    <managed-bean>
-        <managed-bean-name>fechaContratoBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.funcion.bean.FechaContratoBean</managed-bean-class>
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>fechaContratoServicio</property-name>
-            <value>#{fechaContratoServicio}</value>
-        </managed-property>
-    </managed-bean>
-    
-    <managed-bean>
-        <managed-bean-name>habilitarContratoBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.funcion.bean.HabilitarContratoBean</managed-bean-class>
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>habilitarContratoServicio</property-name>
-            <value>#{habilitarContratoServicio}</value>
-        </managed-property>
-    </managed-bean>
-    
-    <managed-bean>
-        <managed-bean-name>prescripcionBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.funcion.bean.PrescripcionBean</managed-bean-class>
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>restaurarPrescripcionServicio</property-name>
-            <value>#{restaurarPrescripcionServicio}</value>
-        </managed-property>
-    </managed-bean>
-    
-    <managed-bean>
-        <managed-bean-name>cargaMasivaConciliacionBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean.CargaMasivaConciliacionBean</managed-bean-class>
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>cargaMasivaConciliacionServicio</property-name>
-            <value>#{cargaMasivaConciliacionServicio}</value>
-        </managed-property>
-    </managed-bean>
-    
-    <managed-bean>
-        <managed-bean-name>consultarAfiliadoBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.pqrsf.bean.ConsultarAfiliadoBean</managed-bean-class>
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>consultarAfiliadoServicio</property-name>
-            <value>#{consultarAfiliadoServicio}</value>
-        </managed-property>
-    </managed-bean>
-    
-    <managed-bean>
-        <managed-bean-name>reporteCuentasMedicasBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.cuentamedica.conciliacion.bean.ReporteCuentasMedicasBean</managed-bean-class>
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>reporteCuentasMedicasServicio</property-name>
-            <value>#{reporteCuentasMedicasServicio}</value>
-        </managed-property>
-    </managed-bean>
-    
-    <managed-bean>
         <managed-bean-name>configuracionBean</managed-bean-name>
         <managed-bean-class>com.saviasaludeps.intrasavia.web.registro.bean.ConfiguracionBean</managed-bean-class>
         <managed-bean-scope>view</managed-bean-scope>
@@ -611,36 +441,6 @@
         <managed-property>
             <property-name>gnConfiguracionServicio</property-name>
             <value>#{gnConfiguracionServicio}</value>
-        </managed-property>
-    </managed-bean>
-    
-    <managed-bean>
-        <managed-bean-name>gestionProgramaBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.especial.bean.GestionProgramaBean</managed-bean-class>
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>gestionProgramaServicio</property-name>
-            <value>#{gestionProgramaServicio}</value>
-        </managed-property>
-    </managed-bean>
-    
-    <managed-bean>
-        <managed-bean-name>gestionAfiliadosPEBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.especial.bean.GestionAfiliadosPEBean</managed-bean-class>
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>afiliadosPEServicio</property-name>
-            <value>#{afiliadosPEServicio}</value>
-        </managed-property>
-    </managed-bean>
-    
-    <managed-bean>
-        <managed-bean-name>gestionCargaMasivaBean</managed-bean-name>
-        <managed-bean-class>com.saviasaludeps.intrasavia.web.especial.bean.GestionCargaMasivaBean</managed-bean-class>
-        <managed-bean-scope>view</managed-bean-scope>
-        <managed-property>
-            <property-name>gestionarCargaMasivaServicio</property-name>
-            <value>#{gestionarCargaMasivaServicio}</value>
         </managed-property>
     </managed-bean>
     
@@ -663,6 +463,5 @@
             <value>#{contratoServicio}</value>
         </managed-property>
     </managed-bean>
-
 
 </faces-config>

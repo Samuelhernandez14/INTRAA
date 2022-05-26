@@ -30,22 +30,22 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rcorrea
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "pc_contrato_obligaciones")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "PcContratoObligaciones.findAll", query = "SELECT p FROM PcContratoObligaciones p")
-    , @NamedQuery(name = "PcContratoObligaciones.findById", query = "SELECT p FROM PcContratoObligaciones p WHERE p.id = :id")
-    , @NamedQuery(name = "PcContratoObligaciones.findByNombre", query = "SELECT p FROM PcContratoObligaciones p WHERE p.nombre = :nombre")
-    , @NamedQuery(name = "PcContratoObligaciones.findByDescripcion", query = "SELECT p FROM PcContratoObligaciones p WHERE p.descripcion = :descripcion")
-    , @NamedQuery(name = "PcContratoObligaciones.findByUsuarioCrea", query = "SELECT p FROM PcContratoObligaciones p WHERE p.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "PcContratoObligaciones.findByTerminalCrea", query = "SELECT p FROM PcContratoObligaciones p WHERE p.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "PcContratoObligaciones.findByFechaHoraCrea", query = "SELECT p FROM PcContratoObligaciones p WHERE p.fechaHoraCrea = :fechaHoraCrea")
-    , @NamedQuery(name = "PcContratoObligaciones.findByUsuarioModifica", query = "SELECT p FROM PcContratoObligaciones p WHERE p.usuarioModifica = :usuarioModifica")
-    , @NamedQuery(name = "PcContratoObligaciones.findByTerminalModifica", query = "SELECT p FROM PcContratoObligaciones p WHERE p.terminalModifica = :terminalModifica")
-    , @NamedQuery(name = "PcContratoObligaciones.findByFechaHoraModifica", query = "SELECT p FROM PcContratoObligaciones p WHERE p.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "PcContratoObligaciones.findAll", query = "SELECT p FROM PcContratoObligaciones p"),
+    @NamedQuery(name = "PcContratoObligaciones.findById", query = "SELECT p FROM PcContratoObligaciones p WHERE p.id = :id"),
+    @NamedQuery(name = "PcContratoObligaciones.findByNombre", query = "SELECT p FROM PcContratoObligaciones p WHERE p.nombre = :nombre"),
+    @NamedQuery(name = "PcContratoObligaciones.findByDescripcion", query = "SELECT p FROM PcContratoObligaciones p WHERE p.descripcion = :descripcion"),
+    @NamedQuery(name = "PcContratoObligaciones.findByUsuarioCrea", query = "SELECT p FROM PcContratoObligaciones p WHERE p.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "PcContratoObligaciones.findByTerminalCrea", query = "SELECT p FROM PcContratoObligaciones p WHERE p.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "PcContratoObligaciones.findByFechaHoraCrea", query = "SELECT p FROM PcContratoObligaciones p WHERE p.fechaHoraCrea = :fechaHoraCrea"),
+    @NamedQuery(name = "PcContratoObligaciones.findByUsuarioModifica", query = "SELECT p FROM PcContratoObligaciones p WHERE p.usuarioModifica = :usuarioModifica"),
+    @NamedQuery(name = "PcContratoObligaciones.findByTerminalModifica", query = "SELECT p FROM PcContratoObligaciones p WHERE p.terminalModifica = :terminalModifica"),
+    @NamedQuery(name = "PcContratoObligaciones.findByFechaHoraModifica", query = "SELECT p FROM PcContratoObligaciones p WHERE p.fechaHoraModifica = :fechaHoraModifica")})
 public class PcContratoObligaciones implements Serializable {
 
     private static final long serialVersionUID = 1L;

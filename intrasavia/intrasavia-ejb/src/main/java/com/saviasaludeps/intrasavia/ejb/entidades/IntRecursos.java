@@ -30,23 +30,23 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rcorrea
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "int_recursos")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "IntRecursos.findAll", query = "SELECT i FROM IntRecursos i")
-    , @NamedQuery(name = "IntRecursos.findById", query = "SELECT i FROM IntRecursos i WHERE i.id = :id")
-    , @NamedQuery(name = "IntRecursos.findByUsuario", query = "SELECT i FROM IntRecursos i WHERE i.usuario = :usuario")
-    , @NamedQuery(name = "IntRecursos.findByActivo", query = "SELECT i FROM IntRecursos i WHERE i.activo = :activo")
-    , @NamedQuery(name = "IntRecursos.findByFechaInicio", query = "SELECT i FROM IntRecursos i WHERE i.fechaInicio = :fechaInicio")
-    , @NamedQuery(name = "IntRecursos.findByUsuarioCrea", query = "SELECT i FROM IntRecursos i WHERE i.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "IntRecursos.findByTerminalCrea", query = "SELECT i FROM IntRecursos i WHERE i.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "IntRecursos.findByFechaHoraCrea", query = "SELECT i FROM IntRecursos i WHERE i.fechaHoraCrea = :fechaHoraCrea")
-    , @NamedQuery(name = "IntRecursos.findByUsuarioModifica", query = "SELECT i FROM IntRecursos i WHERE i.usuarioModifica = :usuarioModifica")
-    , @NamedQuery(name = "IntRecursos.findByTerminalModifica", query = "SELECT i FROM IntRecursos i WHERE i.terminalModifica = :terminalModifica")
-    , @NamedQuery(name = "IntRecursos.findByFechaHoraModifica", query = "SELECT i FROM IntRecursos i WHERE i.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "IntRecursos.findAll", query = "SELECT i FROM IntRecursos i"),
+    @NamedQuery(name = "IntRecursos.findById", query = "SELECT i FROM IntRecursos i WHERE i.id = :id"),
+    @NamedQuery(name = "IntRecursos.findByUsuario", query = "SELECT i FROM IntRecursos i WHERE i.usuario = :usuario"),
+    @NamedQuery(name = "IntRecursos.findByActivo", query = "SELECT i FROM IntRecursos i WHERE i.activo = :activo"),
+    @NamedQuery(name = "IntRecursos.findByFechaInicio", query = "SELECT i FROM IntRecursos i WHERE i.fechaInicio = :fechaInicio"),
+    @NamedQuery(name = "IntRecursos.findByUsuarioCrea", query = "SELECT i FROM IntRecursos i WHERE i.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "IntRecursos.findByTerminalCrea", query = "SELECT i FROM IntRecursos i WHERE i.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "IntRecursos.findByFechaHoraCrea", query = "SELECT i FROM IntRecursos i WHERE i.fechaHoraCrea = :fechaHoraCrea"),
+    @NamedQuery(name = "IntRecursos.findByUsuarioModifica", query = "SELECT i FROM IntRecursos i WHERE i.usuarioModifica = :usuarioModifica"),
+    @NamedQuery(name = "IntRecursos.findByTerminalModifica", query = "SELECT i FROM IntRecursos i WHERE i.terminalModifica = :terminalModifica"),
+    @NamedQuery(name = "IntRecursos.findByFechaHoraModifica", query = "SELECT i FROM IntRecursos i WHERE i.fechaHoraModifica = :fechaHoraModifica")})
 public class IntRecursos implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -97,10 +97,10 @@ public class IntRecursos implements Serializable {
     private List<IntTareas> intTareasList;
     @JoinColumn(name = "personas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
-    private Personas personasId;
+    private IntPersonas personasId;
     @JoinColumn(name = "sistemas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
-    private Sistemas sistemasId;
+    private IntSistemas sistemasId;
 
     public IntRecursos() {
     }
@@ -216,19 +216,19 @@ public class IntRecursos implements Serializable {
         this.intTareasList = intTareasList;
     }
 
-    public Personas getPersonasId() {
+    public IntPersonas getPersonasId() {
         return personasId;
     }
 
-    public void setPersonasId(Personas personasId) {
+    public void setPersonasId(IntPersonas personasId) {
         this.personasId = personasId;
     }
 
-    public Sistemas getSistemasId() {
+    public IntSistemas getSistemasId() {
         return sistemasId;
     }
 
-    public void setSistemasId(Sistemas sistemasId) {
+    public void setSistemasId(IntSistemas sistemasId) {
         this.sistemasId = sistemasId;
     }
 

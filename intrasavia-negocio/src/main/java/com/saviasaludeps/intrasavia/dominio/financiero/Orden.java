@@ -10,7 +10,6 @@ import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
 
 /**

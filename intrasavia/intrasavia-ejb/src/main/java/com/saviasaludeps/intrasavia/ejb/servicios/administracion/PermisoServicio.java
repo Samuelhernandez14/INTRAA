@@ -8,11 +8,11 @@ package com.saviasaludeps.intrasavia.ejb.servicios.administracion;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Perfil;
 import com.saviasaludeps.intrasavia.dominio.administracion.Permiso;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnModulos;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnPerfiles;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnPermisos;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnPermisosPK;
 import com.saviasaludeps.intrasavia.negocio.administracion.PermisoRemoto;
-import com.saviasaludeps.intrasavia.ejb.entidades.Modulos;
-import com.saviasaludeps.intrasavia.ejb.entidades.Perfiles;
-import com.saviasaludeps.intrasavia.ejb.entidades.Permisos;
-import com.saviasaludeps.intrasavia.ejb.entidades.PermisosPK;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import java.util.ArrayList;
 import java.util.List;
@@ -31,10 +31,10 @@ public class PermisoServicio extends GenericoServicio implements PermisoRemoto {
 
     @Override
     public Permiso consultar(int idModulo, int idPerfil) throws Exception {
-        PermisosPK pk = new PermisosPK(idModulo, idPerfil);
+        GnPermisosPK pk = new GnPermisosPK(idModulo, idPerfil);
         Permiso objRes = null;
         try {
-            objRes = castEntidadNegocio((Permisos) getEntityManager().find(Permisos.class, pk));
+            objRes = castEntidadNegocio((GnPermisos) getEntityManager().find(GnPermisos.class, pk));
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -48,7 +48,6 @@ public class PermisoServicio extends GenericoServicio implements PermisoRemoto {
     @Override
     public void insertar(Permiso obj) throws Exception {
         try {
-//            PermisosPK pk = new PermisosPK(obj.getModulo().getId(), obj.getPerfil().getId());
             getEntityManager().merge(castNegocioEntidad(obj));
         } catch (NoResultException e) {
         } catch (Exception e) {
@@ -75,8 +74,8 @@ public class PermisoServicio extends GenericoServicio implements PermisoRemoto {
     public Permiso eliminar(int idModulo, int idPerfil) throws Exception {
         Permiso obj = null;
         try {
-            PermisosPK pk = new PermisosPK(idModulo, idPerfil);
-            Permisos ent = getEntityManager().find(Permisos.class, pk);
+            GnPermisosPK pk = new GnPermisosPK(idModulo, idPerfil);
+            GnPermisos ent = getEntityManager().find(GnPermisos.class, pk);
             if (ent != null) {
                 obj = castEntidadNegocio(ent);
                 getEntityManager().remove(ent);
@@ -91,91 +90,91 @@ public class PermisoServicio extends GenericoServicio implements PermisoRemoto {
         return obj;
     }
 
-    private List<Permiso> permisosModulos = new ArrayList();
+    private List<Permiso> permisosGnModulos = new ArrayList();
 
     @Override
     public List<Permiso> consultarPermisosModulos(int idPerfil) throws Exception {
-        Perfiles _per = (Perfiles) getEntityManager().find(Perfiles.class, idPerfil);
-        Modulos _modPadre = (Modulos) getEntityManager().find(Modulos.class, 1);
-        permisosModulos = new ArrayList();
+        GnPerfiles _per = (GnPerfiles) getEntityManager().find(GnPerfiles.class, idPerfil);
+        GnModulos _modPadre = (GnModulos) getEntityManager().find(GnModulos.class, 1);
+        permisosGnModulos = new ArrayList();
         try {
             if (_modPadre.getActivo()) {
-                consultarPermisosModulos(_per, _modPadre);
+                consultarGnPermisosGnModulos(_per, _modPadre);
             }
         } catch (Exception e) {
             Exception(CONSULTAR, e);
         } finally {
             cerrarEntityManager();
         }
-        return permisosModulos;
+        return permisosGnModulos;
     }
 
-    private void consultarPermisosModulos(Perfiles _per, Modulos _modPadre) throws Exception {
+    private void consultarGnPermisosGnModulos(GnPerfiles _per, GnModulos _modPadre) throws Exception {
         if (_modPadre == null) {
-            _modPadre = (Modulos) getEntityManager().find(Modulos.class, 1);
-            permisosModulos = new ArrayList();
+            _modPadre = (GnModulos) getEntityManager().find(GnModulos.class, 1);
+            permisosGnModulos = new ArrayList();
         }
-        String strQuery1 = "FROM Modulos m "
-                + "WHERE m.modulosId.id = " + _modPadre.getId() + " "
+        String strQuery1 = "FROM GnModulos m "
+                + "WHERE m.gnModulosId.id = " + _modPadre.getId() + " "
                 + "AND m.activo = 1 "
                 + "ORDER BY m.orden";
         Query query1 = getEntityManager().createQuery(strQuery1);
-        List<Modulos> list1 = query1.getResultList();
-        for (Modulos _mod : list1) {
+        List<GnModulos> list1 = query1.getResultList();
+        for (GnModulos _mod : list1) {
             if (_mod.getActivo()) {
-                String strQuery2 = "FROM Permisos p "
-                        + "WHERE p.perfiles.id = " + _per.getId() + " "
-                        + "AND p.modulos.id = " + _mod.getId();
+                String strQuery2 = "FROM GnPermisos p "
+                        + "WHERE p.gnPerfiles.id = " + _per.getId() + " "
+                        + "AND p.gnModulos.id = " + _mod.getId();
                 Query query2 = getEntityManager().createQuery(strQuery2);
-                List<Permisos> list2 = query2.getResultList();
-                Permisos _permiso = new Permisos();
+                List<GnPermisos> list2 = query2.getResultList();
+                GnPermisos _permiso = new GnPermisos();
                 if (list2.size() > 0) {
                     _permiso = list2.get(0);
                 } else {
                     _permiso.setPrivilegios("");
                 }
                 _mod.setNombre(_mod.getNombre());
-                _permiso.setModulos(_mod);
-                _permiso.setPerfiles(_per);
+                _permiso.setGnModulos(_mod);
+                _permiso.setGnPerfiles(_per);
                 Permiso objetoPermiso = castEntidadNegocio(_permiso);
                 objetoPermiso.setModulo(ModuloServicio.castEntidadNegocio(_mod));
-                permisosModulos.add(objetoPermiso);
-                consultarPermisosModulos(_per, _mod);
+                permisosGnModulos.add(objetoPermiso);
+                consultarGnPermisosGnModulos(_per, _mod);
             }
         }
     }
 
-    public static Permiso castEntidadNegocio(Permisos _per) {
+    public static Permiso castEntidadNegocio(GnPermisos _per) {
         Permiso _obj = new Permiso();
         //Modulo Padre
         Modulo _mod = new Modulo();
-        _mod.setId(_per.getModulos().getId());
-        _mod.setNombre(_per.getModulos().getNombre());
-        _mod.setDescripcion(_per.getModulos().getDescripcion());
-        _mod.setTipo(_per.getModulos().getTipo().charAt(0));
-        _mod.setPrivilegios(_per.getModulos().getPrivilegios());
+        _mod.setId(_per.getGnModulos().getId());
+        _mod.setNombre(_per.getGnModulos().getNombre());
+        _mod.setDescripcion(_per.getGnModulos().getDescripcion());
+        _mod.setTipo(_per.getGnModulos().getTipo().charAt(0));
+        _mod.setPrivilegios(_per.getGnModulos().getPrivilegios());
         _obj.setModulo(_mod);
         //Perfil Padre
-        _obj.setPerfil(new Perfil(_per.getPerfiles().getId()));
+        _obj.setPerfil(new Perfil(_per.getGnPerfiles().getId()));
         //Privilegios
         _obj.setPrivilegios(_per.getPrivilegios());
         privilegiosABoolean(_obj, _per.getPrivilegios());
         return _obj;
     }
 
-    public static Permisos castNegocioEntidad(Permiso _obj) {
-        Permisos _per = new Permisos();
+    public static GnPermisos castNegocioEntidad(Permiso _obj) {
+        GnPermisos _per = new GnPermisos();
         //Id
-        PermisosPK _perId = new PermisosPK(_obj.getPerfil().getId(), _obj.getModulo().getId());
-        _per.setPermisosPK(_perId);
+        GnPermisosPK _perId = new GnPermisosPK(_obj.getPerfil().getId(), _obj.getModulo().getId());
+        _per.setGnPermisosPK(_perId);
         //Modulo Padre
-        Modulos _mod = new Modulos();
+        GnModulos _mod = new GnModulos();
         _mod.setId(_obj.getModulo().getId());
-        _per.setModulos(_mod);
+        _per.setGnModulos(_mod);
         //Perfil Padre
-        Perfiles _perf = new Perfiles();
+        GnPerfiles _perf = new GnPerfiles();
         _perf.setId(_obj.getPerfil().getId());
-        _per.setPerfiles(_perf);
+        _per.setGnPerfiles(_perf);
         //Privilegios 
         String privilegios = privilegiosAString(_obj);
         privilegios = privilegios.length() <= 0 ? " " : privilegios;

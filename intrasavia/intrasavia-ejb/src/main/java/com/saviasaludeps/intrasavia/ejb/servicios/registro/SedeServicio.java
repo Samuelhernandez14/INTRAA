@@ -9,9 +9,9 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.registro.Sede;
-import com.saviasaludeps.intrasavia.ejb.entidades.Empresas;
-import com.saviasaludeps.intrasavia.ejb.entidades.Sedes;
-import com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnEmpresas;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnSedes;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnUbicaciones;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.registro.SedeRemoto;
 import java.util.ArrayList;
@@ -34,8 +34,8 @@ public class SedeServicio extends GenericoServicio implements SedeRemoto {
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
         int cant = 0;
         try {
-            String strQuery = "SELECT COUNT(s) FROM Sedes s "
-                    + "WHERE s.empresasId.id = :empresa_id ";
+            String strQuery = "SELECT COUNT(s) FROM GnSedes s "
+                    + "WHERE s.gnEmpresasId.id = :empresa_id ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
@@ -44,7 +44,7 @@ public class SedeServicio extends GenericoServicio implements SedeRemoto {
                             break;
                         case "ubicacion.id":
                             Ubicacion ubi = (Ubicacion) e.getValue();
-                            strQuery += "AND s.ubicacionesId.id = " + ubi.getId() + " ";
+                            strQuery += "AND s.gnUbicacionesId.id = " + ubi.getId() + " ";
                             break;
                     }
                 }
@@ -66,8 +66,8 @@ public class SedeServicio extends GenericoServicio implements SedeRemoto {
     public List<Sede> consultarLista(ParamConsulta paramConsulta) throws Exception {
         List<Sede> listResult = new ArrayList();
         try {
-            String strQuery = "FROM Sedes s "
-                    + "WHERE s.empresasId.id = :empresa_id ";
+            String strQuery = "FROM GnSedes s "
+                    + "WHERE s.gnEmpresasId.id = :empresa_id ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
@@ -76,7 +76,7 @@ public class SedeServicio extends GenericoServicio implements SedeRemoto {
                             break;
                         case "ubicacion.id":
                             Ubicacion ubi = (Ubicacion) e.getValue();
-                            strQuery += "AND s.ubicacionesId.id = " + ubi.getId() + " ";
+                            strQuery += "AND s.gnUbicacionesId.id = " + ubi.getId() + " ";
                             break;
                     }
                 }
@@ -88,12 +88,12 @@ public class SedeServicio extends GenericoServicio implements SedeRemoto {
             } else {
                 strQuery += "s.nombre ASC";
             }
-            List<Sedes> list = getEntityManager().createQuery(strQuery)
+            List<GnSedes> list = getEntityManager().createQuery(strQuery)
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     .setParameter("empresa_id", paramConsulta.getEmpresaId())
                     .getResultList();
-            for (Sedes per : list) {
+            for (GnSedes per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {
@@ -110,7 +110,7 @@ public class SedeServicio extends GenericoServicio implements SedeRemoto {
     public Sede consultar(int id) throws Exception {
         Sede objRes = null;
         try {
-            objRes = castEntidadNegocio((Sedes) getEntityManager().find(Sedes.class, id));
+            objRes = castEntidadNegocio((GnSedes) getEntityManager().find(GnSedes.class, id));
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -154,7 +154,7 @@ public class SedeServicio extends GenericoServicio implements SedeRemoto {
     public Sede eliminar(int id) throws Exception {
         Sede obj = null;
         try {
-            Sedes ent = getEntityManager().find(Sedes.class, id);
+            GnSedes ent = getEntityManager().find(GnSedes.class, id);
             if (ent != null) {
                 obj = castEntidadNegocio(ent);
                 getEntityManager().remove(ent);
@@ -173,13 +173,13 @@ public class SedeServicio extends GenericoServicio implements SedeRemoto {
     public List<Sede> consultarTodas(Integer empresaId) throws Exception {
         List<Sede> listResult = new ArrayList();
         try {
-            String strQuery = "FROM Sedes s "
-                    + "WHERE s.empresasId.id = :empresa_id ";
+            String strQuery = "FROM GnSedes s "
+                    + "WHERE s.gnEmpresasId.id = :empresa_id ";
             strQuery += "ORDER BY s.nombre ASC";
-            List<Sedes> list = getEntityManager().createQuery(strQuery)
+            List<GnSedes> list = getEntityManager().createQuery(strQuery)
                     .setParameter("empresa_id", empresaId)
                     .getResultList();
-            for (Sedes per : list) {
+            for (GnSedes per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {
@@ -196,13 +196,13 @@ public class SedeServicio extends GenericoServicio implements SedeRemoto {
     public HashMap<Integer, Sede> consultarTodasHash(Integer empresaId) throws Exception {
         HashMap<Integer, Sede> hashResult = new HashMap();
         try {
-            String strQuery = "FROM Sedes s "
-                    + "WHERE s.empresasId.id = :empresa_id ";
+            String strQuery = "FROM GnSedes s "
+                    + "WHERE s.gnEmpresasId.id = :empresa_id ";
             strQuery += "ORDER BY s.nombre ASC";
-            List<Sedes> list = getEntityManager().createQuery(strQuery)
+            List<GnSedes> list = getEntityManager().createQuery(strQuery)
                     .setParameter("empresa_id", empresaId)
                     .getResultList();
-            for (Sedes per : list) {
+            for (GnSedes per : list) {
                 Sede obj = castEntidadNegocio(per);
                 hashResult.put(obj.getId(), obj);
             }
@@ -216,15 +216,15 @@ public class SedeServicio extends GenericoServicio implements SedeRemoto {
         return hashResult;
     }
 
-    public static Sede castEntidadNegocio(Sedes per){
+    public static Sede castEntidadNegocio(GnSedes per){
         Sede obj = new Sede();
-        obj.setEmpresa(new Empresa(per.getEmpresasId().getId()));
+        obj.setEmpresa(new Empresa(per.getGnEmpresasId().getId()));
         obj.setId(per.getId());
         obj.setNombre(per.getNombre());
         obj.setDescripcion(per.getDescripcion());
         obj.setDireccion(per.getDireccion());
         obj.setTelefono(per.getTelefono());
-        obj.setUbicacion(new Ubicacion(per.getUbicacionesId().getId()));
+        obj.setUbicacion(new Ubicacion(per.getGnUbicacionesId().getId()));
         //Auditoría
         obj.setUsuarioCrea(per.getUsuarioCrea());
         obj.setTerminalCrea(per.getTerminalCrea());
@@ -234,15 +234,15 @@ public class SedeServicio extends GenericoServicio implements SedeRemoto {
         obj.setFechaHoraModifica(per.getFechaHoraModifica());
         return obj;
     }    
-    public static Sedes castNegocioEntidad(Sede obj){
-        Sedes per = new Sedes();
-        per.setEmpresasId(new Empresas(obj.getEmpresa().getId()));
+    public static GnSedes castNegocioEntidad(Sede obj){
+        GnSedes per = new GnSedes();
+        per.setGnEmpresasId(new GnEmpresas(obj.getEmpresa().getId()));
         per.setId(obj.getId());
         per.setNombre(obj.getNombre());
         per.setDescripcion(obj.getDescripcion());
         per.setDireccion(obj.getDireccion());
         per.setTelefono(obj.getTelefono());
-        per.setUbicacionesId(new Ubicaciones(obj.getUbicacion().getId()));
+        per.setGnUbicacionesId(new GnUbicaciones(obj.getUbicacion().getId()));
         //Auditoria
         per.setUsuarioCrea(obj.getUsuarioCrea());
         per.setTerminalCrea(obj.getTerminalCrea());

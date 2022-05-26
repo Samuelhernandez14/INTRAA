@@ -26,21 +26,21 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author rcorrea
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "fi_adjuntos")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "FiAdjuntos.findAll", query = "SELECT f FROM FiAdjuntos f")
-    , @NamedQuery(name = "FiAdjuntos.findById", query = "SELECT f FROM FiAdjuntos f WHERE f.id = :id")
-    , @NamedQuery(name = "FiAdjuntos.findByMaeTipo", query = "SELECT f FROM FiAdjuntos f WHERE f.maeTipo = :maeTipo")
-    , @NamedQuery(name = "FiAdjuntos.findByNombre", query = "SELECT f FROM FiAdjuntos f WHERE f.nombre = :nombre")
-    , @NamedQuery(name = "FiAdjuntos.findByRuta", query = "SELECT f FROM FiAdjuntos f WHERE f.ruta = :ruta")
-    , @NamedQuery(name = "FiAdjuntos.findByArchivo", query = "SELECT f FROM FiAdjuntos f WHERE f.archivo = :archivo")
-    , @NamedQuery(name = "FiAdjuntos.findByUsuarioCrea", query = "SELECT f FROM FiAdjuntos f WHERE f.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "FiAdjuntos.findByTerminalCrea", query = "SELECT f FROM FiAdjuntos f WHERE f.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "FiAdjuntos.findByFechaHoraCrea", query = "SELECT f FROM FiAdjuntos f WHERE f.fechaHoraCrea = :fechaHoraCrea")})
+    @NamedQuery(name = "FiAdjuntos.findAll", query = "SELECT f FROM FiAdjuntos f"),
+    @NamedQuery(name = "FiAdjuntos.findById", query = "SELECT f FROM FiAdjuntos f WHERE f.id = :id"),
+    @NamedQuery(name = "FiAdjuntos.findByMaeTipo", query = "SELECT f FROM FiAdjuntos f WHERE f.maeTipo = :maeTipo"),
+    @NamedQuery(name = "FiAdjuntos.findByNombre", query = "SELECT f FROM FiAdjuntos f WHERE f.nombre = :nombre"),
+    @NamedQuery(name = "FiAdjuntos.findByRuta", query = "SELECT f FROM FiAdjuntos f WHERE f.ruta = :ruta"),
+    @NamedQuery(name = "FiAdjuntos.findByArchivo", query = "SELECT f FROM FiAdjuntos f WHERE f.archivo = :archivo"),
+    @NamedQuery(name = "FiAdjuntos.findByUsuarioCrea", query = "SELECT f FROM FiAdjuntos f WHERE f.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "FiAdjuntos.findByTerminalCrea", query = "SELECT f FROM FiAdjuntos f WHERE f.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "FiAdjuntos.findByFechaHoraCrea", query = "SELECT f FROM FiAdjuntos f WHERE f.fechaHoraCrea = :fechaHoraCrea")})
 public class FiAdjuntos implements Serializable {
 
     private static final long serialVersionUID = 1L;

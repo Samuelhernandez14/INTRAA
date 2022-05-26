@@ -13,8 +13,8 @@ import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Sistema;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpSolicitudAdjuntos;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpSolicitudes;
-import com.saviasaludeps.intrasavia.ejb.entidades.Personas;
-import com.saviasaludeps.intrasavia.ejb.entidades.Sistemas;
+import com.saviasaludeps.intrasavia.ejb.entidades.IntPersonas;
+import com.saviasaludeps.intrasavia.ejb.entidades.IntSistemas;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.ejb.utilidades.Util;
 import com.saviasaludeps.intrasavia.negocio.gestion.SolicitudRemoto;
@@ -488,11 +488,11 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
     public static GpSolicitudes castNegocioEntidad(Solicitud obj) {
         GpSolicitudes per = new GpSolicitudes();
         per.setId(obj.getId());
-        per.setSolicitantePersonasId(new Personas(obj.getPersonaSolicitante().getId()));
-        per.setDirectivoPersonasId(new Personas(obj.getPersonaDirectivo().getId()));
-        per.setSistemasId(new Sistemas(obj.getSistemas().getId()));
-        per.setSistemaPersonasId(new Personas(obj.getPersonaSistema().getId()));
-        per.setAsignadoPersonasId(new Personas(obj.getPersonaAsignada().getId()));
+        per.setSolicitantePersonasId(new IntPersonas(obj.getPersonaSolicitante().getId()));
+        per.setDirectivoPersonasId(new IntPersonas(obj.getPersonaDirectivo().getId()));
+        per.setSistemasId(new IntSistemas(obj.getSistemas().getId()));
+        per.setSistemaPersonasId(new IntPersonas(obj.getPersonaSistema().getId()));
+        per.setAsignadoPersonasId(new IntPersonas(obj.getPersonaAsignada().getId()));
         per.setNombre(obj.getNombre());
         per.setTipo(obj.getTipo());
         per.setQue(obj.getQue());

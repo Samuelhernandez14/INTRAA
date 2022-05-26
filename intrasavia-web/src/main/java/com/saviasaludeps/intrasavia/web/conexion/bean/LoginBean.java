@@ -29,10 +29,7 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.InputStream;
 import javax.annotation.PostConstruct;
-import javax.faces.application.FacesMessage;
 import javax.servlet.http.HttpServletRequest;
-import org.primefaces.PrimeFaces;
-import org.primefaces.context.PrimeFacesContext;
 import org.primefaces.model.DefaultStreamedContent;
 import org.primefaces.model.StreamedContent;
 

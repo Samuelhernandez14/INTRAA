@@ -6,13 +6,12 @@
 package com.saviasaludeps.intrasavia.ejb.servicios.registro;
 
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
-import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
-import com.saviasaludeps.intrasavia.ejb.entidades.Sistemas;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.dominio.registro.Sistema;
-import com.saviasaludeps.intrasavia.ejb.entidades.Empresas;
-import com.saviasaludeps.intrasavia.ejb.entidades.Personas;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnEmpresas;
+import com.saviasaludeps.intrasavia.ejb.entidades.IntPersonas;
+import com.saviasaludeps.intrasavia.ejb.entidades.IntSistemas;
 import com.saviasaludeps.intrasavia.negocio.registro.SistemaRemoto;
 import java.util.ArrayList;
 import java.util.List;
@@ -36,7 +35,7 @@ public class SistemaServicio extends GenericoServicio implements SistemaLocal, S
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
         int cant = 0;
         try {
-            String strQuery = "SELECT COUNT(s) FROM Sistemas s "
+            String strQuery = "SELECT COUNT(s) FROM IntSistemas s "
                     + "WHERE s.empresasId.id = :empresaid ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -70,7 +69,7 @@ public class SistemaServicio extends GenericoServicio implements SistemaLocal, S
     public List<Sistema> consultarLista(ParamConsulta paramConsulta) throws Exception {
         List<Sistema> listResult = new ArrayList();
         try {
-            String strQuery = "FROM Sistemas s "
+            String strQuery = "FROM IntSistemas s "
                     + "WHERE s.empresasId.id = :empresaid ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -94,12 +93,12 @@ public class SistemaServicio extends GenericoServicio implements SistemaLocal, S
             } else {
                 strQuery += "s.fechaHoraCrea DESC";
             }
-            List<Sistemas> list = getEntityManager().createQuery(strQuery)
+            List<IntSistemas> list = getEntityManager().createQuery(strQuery)
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     .setParameter("empresaid", paramConsulta.getEmpresaId())
                     .getResultList();
-            for (Sistemas per : list) {
+            for (IntSistemas per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {
@@ -116,8 +115,7 @@ public class SistemaServicio extends GenericoServicio implements SistemaLocal, S
     public Sistema consultar(int id) throws Exception {
         Sistema objRes = null;
         try {
-            Object pp = getEntityManager().find(Sistemas.class, id);
-            objRes = castEntidadNegocio((Sistemas) getEntityManager().find(Sistemas.class, id));
+            objRes = castEntidadNegocio((IntSistemas) getEntityManager().find(IntSistemas.class, id));
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -148,7 +146,7 @@ public class SistemaServicio extends GenericoServicio implements SistemaLocal, S
     public void actualizar(Sistema obj) throws Exception {
         try {
 //            getEntityManager().merge(castNegocioEntidad(obj));
-            String hql = "UPDATE Sistemas SET "
+            String hql = "UPDATE IntSistemas SET "
                     + "maeTipoSistema = :maeTipoSistema, "
                     + "nombre = :nombre, "
                     + "descripcion = :descripcion, "
@@ -180,7 +178,7 @@ public class SistemaServicio extends GenericoServicio implements SistemaLocal, S
     public Sistema eliminar(int id) throws Exception {
         Sistema obj = null;
         try {
-            Sistemas ent = getEntityManager().find(Sistemas.class, id);
+            IntSistemas ent = getEntityManager().find(IntSistemas.class, id);
             if (ent != null) {
                 obj = castEntidadNegocio(ent);
                 getEntityManager().remove(ent);
@@ -199,13 +197,13 @@ public class SistemaServicio extends GenericoServicio implements SistemaLocal, S
     public List<Sistema> consultarTodos(int empresaId) throws Exception {
         List<Sistema> listResult = new ArrayList();
         try {
-            String strQuery = "FROM Sistemas p "
+            String strQuery = "FROM IntSistemas p "
                     + "WHERE p.empresasId.id = :empresaid "
                     + "ORDER BY p.nombre ASC";
-            List<Sistemas> list = getEntityManager().createQuery(strQuery)
+            List<IntSistemas> list = getEntityManager().createQuery(strQuery)
                     .setParameter("empresaid", empresaId)
                     .getResultList();
-            for (Sistemas per : list) {
+            for (IntSistemas per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {
@@ -218,7 +216,7 @@ public class SistemaServicio extends GenericoServicio implements SistemaLocal, S
         return listResult;
     }
 
-    public static Sistema castEntidadNegocio(Sistemas per) {
+    public static Sistema castEntidadNegocio(IntSistemas per) {
         Sistema obj = new Sistema();
         obj.setId(per.getId());
         obj.setMaeTipoSistema(per.getMaeTipoSistema());
@@ -230,12 +228,6 @@ public class SistemaServicio extends GenericoServicio implements SistemaLocal, S
             persona.setApellidos(per.getPersonasId().getApellidos());
             persona.setNombreCompleto(per.getPersonasId().getNombreCompleto());
             persona.setMaeEstado(per.getPersonasId().getMaeEstado());
-//            if (per.getPersonasId().getAreasId() != null) {
-//                Area area = new Area(per.getPersonasId().getId());
-//                area.setNombre(per.getPersonasId().getAreasId().getNombre());
-//                area.setId(per.getPersonasId().getAreasId().getId());
-//                persona.setArea(area);
-//            }
             obj.setPersona(persona);
         }
 
@@ -249,15 +241,15 @@ public class SistemaServicio extends GenericoServicio implements SistemaLocal, S
         return obj;
     }
 
-    public static Sistemas castNegocioEntidad(Sistema obj) {
-        Sistemas per = new Sistemas();
+    public static IntSistemas castNegocioEntidad(Sistema obj) {
+        IntSistemas per = new IntSistemas();
         per.setId(obj.getId());
-        per.setEmpresasId(new Empresas(obj.getEmpresa().getId()));
+        per.setEmpresasId(new GnEmpresas(obj.getEmpresa().getId()));
         per.setMaeTipoSistema(obj.getMaeTipoSistema());
         per.setNombre(obj.getNombre());
         per.setDescripcion(obj.getDescripcion());
         if (obj.getPersona() != null) {
-            per.setPersonasId(new Personas(obj.getPersona().getId()));
+            per.setPersonasId(new IntPersonas(obj.getPersona().getId()));
         }
         //Auditoria
         per.setUsuarioCrea(obj.getUsuarioCrea());

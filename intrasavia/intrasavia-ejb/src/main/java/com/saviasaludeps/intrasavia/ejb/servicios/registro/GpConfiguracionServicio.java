@@ -7,7 +7,7 @@ package com.saviasaludeps.intrasavia.ejb.servicios.registro;
 
 import com.saviasaludeps.intrasavia.dominio.registro.GpConfiguracion;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
-import com.saviasaludeps.intrasavia.ejb.entidades.Personas;
+import com.saviasaludeps.intrasavia.ejb.entidades.IntPersonas;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.registro.GpConfiguracionRemoto;
 import javax.ejb.Local;
@@ -105,7 +105,7 @@ public class GpConfiguracionServicio  extends GenericoServicio implements GpConf
         per.setFechaHoraCrea(obj.getFechaHoraCrea());
         per.setFechaHoraModifica(obj.getFechaHoraModifica());
         per.setId(obj.getId());
-        per.setPersonasId(new Personas(obj.getPersona().getId()));
+        per.setPersonasId(new IntPersonas(obj.getPersona().getId()));
         per.setProyectoAsignacion(obj.isProyectoAsignacion());
         per.setProyectoGestion(obj.isProyectoGestion());
         per.setReporteDiario(obj.isReporteDiario());

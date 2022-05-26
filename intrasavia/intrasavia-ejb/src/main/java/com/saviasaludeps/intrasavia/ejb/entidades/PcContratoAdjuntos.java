@@ -26,19 +26,19 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author rcorrea
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "pc_contrato_adjuntos")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "PcContratoAdjuntos.findAll", query = "SELECT p FROM PcContratoAdjuntos p")
-    , @NamedQuery(name = "PcContratoAdjuntos.findById", query = "SELECT p FROM PcContratoAdjuntos p WHERE p.id = :id")
-    , @NamedQuery(name = "PcContratoAdjuntos.findByTipoAdjunto", query = "SELECT p FROM PcContratoAdjuntos p WHERE p.tipoAdjunto = :tipoAdjunto")
-    , @NamedQuery(name = "PcContratoAdjuntos.findByAdjunto", query = "SELECT p FROM PcContratoAdjuntos p WHERE p.adjunto = :adjunto")
-    , @NamedQuery(name = "PcContratoAdjuntos.findByUsuarioCrea", query = "SELECT p FROM PcContratoAdjuntos p WHERE p.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "PcContratoAdjuntos.findByTerminalCrea", query = "SELECT p FROM PcContratoAdjuntos p WHERE p.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "PcContratoAdjuntos.findByFechaHoraCrea", query = "SELECT p FROM PcContratoAdjuntos p WHERE p.fechaHoraCrea = :fechaHoraCrea")})
+    @NamedQuery(name = "PcContratoAdjuntos.findAll", query = "SELECT p FROM PcContratoAdjuntos p"),
+    @NamedQuery(name = "PcContratoAdjuntos.findById", query = "SELECT p FROM PcContratoAdjuntos p WHERE p.id = :id"),
+    @NamedQuery(name = "PcContratoAdjuntos.findByTipoAdjunto", query = "SELECT p FROM PcContratoAdjuntos p WHERE p.tipoAdjunto = :tipoAdjunto"),
+    @NamedQuery(name = "PcContratoAdjuntos.findByAdjunto", query = "SELECT p FROM PcContratoAdjuntos p WHERE p.adjunto = :adjunto"),
+    @NamedQuery(name = "PcContratoAdjuntos.findByUsuarioCrea", query = "SELECT p FROM PcContratoAdjuntos p WHERE p.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "PcContratoAdjuntos.findByTerminalCrea", query = "SELECT p FROM PcContratoAdjuntos p WHERE p.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "PcContratoAdjuntos.findByFechaHoraCrea", query = "SELECT p FROM PcContratoAdjuntos p WHERE p.fechaHoraCrea = :fechaHoraCrea")})
 public class PcContratoAdjuntos implements Serializable {
 
     private static final long serialVersionUID = 1L;

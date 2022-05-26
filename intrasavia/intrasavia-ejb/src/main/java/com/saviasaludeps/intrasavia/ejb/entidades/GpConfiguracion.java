@@ -26,27 +26,27 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author rcorrea
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "gp_configuracion")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "GpConfiguracion.findAll", query = "SELECT g FROM GpConfiguracion g")
-    , @NamedQuery(name = "GpConfiguracion.findById", query = "SELECT g FROM GpConfiguracion g WHERE g.id = :id")
-    , @NamedQuery(name = "GpConfiguracion.findByProyectoAsignacion", query = "SELECT g FROM GpConfiguracion g WHERE g.proyectoAsignacion = :proyectoAsignacion")
-    , @NamedQuery(name = "GpConfiguracion.findByProyectoGestion", query = "SELECT g FROM GpConfiguracion g WHERE g.proyectoGestion = :proyectoGestion")
-    , @NamedQuery(name = "GpConfiguracion.findByTareaAsignacion", query = "SELECT g FROM GpConfiguracion g WHERE g.tareaAsignacion = :tareaAsignacion")
-    , @NamedQuery(name = "GpConfiguracion.findByTareaVence", query = "SELECT g FROM GpConfiguracion g WHERE g.tareaVence = :tareaVence")
-    , @NamedQuery(name = "GpConfiguracion.findByTareaVencida", query = "SELECT g FROM GpConfiguracion g WHERE g.tareaVencida = :tareaVencida")
-    , @NamedQuery(name = "GpConfiguracion.findByTareaGestion", query = "SELECT g FROM GpConfiguracion g WHERE g.tareaGestion = :tareaGestion")
-    , @NamedQuery(name = "GpConfiguracion.findByReporteDiario", query = "SELECT g FROM GpConfiguracion g WHERE g.reporteDiario = :reporteDiario")
-    , @NamedQuery(name = "GpConfiguracion.findByUsuarioCrea", query = "SELECT g FROM GpConfiguracion g WHERE g.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "GpConfiguracion.findByTerminalCrea", query = "SELECT g FROM GpConfiguracion g WHERE g.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "GpConfiguracion.findByFechaHoraCrea", query = "SELECT g FROM GpConfiguracion g WHERE g.fechaHoraCrea = :fechaHoraCrea")
-    , @NamedQuery(name = "GpConfiguracion.findByUsuarioModifica", query = "SELECT g FROM GpConfiguracion g WHERE g.usuarioModifica = :usuarioModifica")
-    , @NamedQuery(name = "GpConfiguracion.findByTerminalModifica", query = "SELECT g FROM GpConfiguracion g WHERE g.terminalModifica = :terminalModifica")
-    , @NamedQuery(name = "GpConfiguracion.findByFechaHoraModifica", query = "SELECT g FROM GpConfiguracion g WHERE g.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "GpConfiguracion.findAll", query = "SELECT g FROM GpConfiguracion g"),
+    @NamedQuery(name = "GpConfiguracion.findById", query = "SELECT g FROM GpConfiguracion g WHERE g.id = :id"),
+    @NamedQuery(name = "GpConfiguracion.findByProyectoAsignacion", query = "SELECT g FROM GpConfiguracion g WHERE g.proyectoAsignacion = :proyectoAsignacion"),
+    @NamedQuery(name = "GpConfiguracion.findByProyectoGestion", query = "SELECT g FROM GpConfiguracion g WHERE g.proyectoGestion = :proyectoGestion"),
+    @NamedQuery(name = "GpConfiguracion.findByTareaAsignacion", query = "SELECT g FROM GpConfiguracion g WHERE g.tareaAsignacion = :tareaAsignacion"),
+    @NamedQuery(name = "GpConfiguracion.findByTareaVence", query = "SELECT g FROM GpConfiguracion g WHERE g.tareaVence = :tareaVence"),
+    @NamedQuery(name = "GpConfiguracion.findByTareaVencida", query = "SELECT g FROM GpConfiguracion g WHERE g.tareaVencida = :tareaVencida"),
+    @NamedQuery(name = "GpConfiguracion.findByTareaGestion", query = "SELECT g FROM GpConfiguracion g WHERE g.tareaGestion = :tareaGestion"),
+    @NamedQuery(name = "GpConfiguracion.findByReporteDiario", query = "SELECT g FROM GpConfiguracion g WHERE g.reporteDiario = :reporteDiario"),
+    @NamedQuery(name = "GpConfiguracion.findByUsuarioCrea", query = "SELECT g FROM GpConfiguracion g WHERE g.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "GpConfiguracion.findByTerminalCrea", query = "SELECT g FROM GpConfiguracion g WHERE g.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "GpConfiguracion.findByFechaHoraCrea", query = "SELECT g FROM GpConfiguracion g WHERE g.fechaHoraCrea = :fechaHoraCrea"),
+    @NamedQuery(name = "GpConfiguracion.findByUsuarioModifica", query = "SELECT g FROM GpConfiguracion g WHERE g.usuarioModifica = :usuarioModifica"),
+    @NamedQuery(name = "GpConfiguracion.findByTerminalModifica", query = "SELECT g FROM GpConfiguracion g WHERE g.terminalModifica = :terminalModifica"),
+    @NamedQuery(name = "GpConfiguracion.findByFechaHoraModifica", query = "SELECT g FROM GpConfiguracion g WHERE g.fechaHoraModifica = :fechaHoraModifica")})
 public class GpConfiguracion implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -109,7 +109,7 @@ public class GpConfiguracion implements Serializable {
     private Date fechaHoraModifica;
     @JoinColumn(name = "personas_id", referencedColumnName = "id")
     @ManyToOne
-    private Personas personasId;
+    private IntPersonas personasId;
 
     public GpConfiguracion() {
     }
@@ -244,11 +244,11 @@ public class GpConfiguracion implements Serializable {
         this.fechaHoraModifica = fechaHoraModifica;
     }
 
-    public Personas getPersonasId() {
+    public IntPersonas getPersonasId() {
         return personasId;
     }
 
-    public void setPersonasId(Personas personasId) {
+    public void setPersonasId(IntPersonas personasId) {
         this.personasId = personasId;
     }
 

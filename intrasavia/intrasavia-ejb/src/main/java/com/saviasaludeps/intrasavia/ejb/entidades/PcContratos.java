@@ -31,28 +31,28 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rcorrea
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "pc_contratos")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "PcContratos.findAll", query = "SELECT p FROM PcContratos p")
-    , @NamedQuery(name = "PcContratos.findById", query = "SELECT p FROM PcContratos p WHERE p.id = :id")
-    , @NamedQuery(name = "PcContratos.findByNumero", query = "SELECT p FROM PcContratos p WHERE p.numero = :numero")
-    , @NamedQuery(name = "PcContratos.findByTipoContrato", query = "SELECT p FROM PcContratos p WHERE p.tipoContrato = :tipoContrato")
-    , @NamedQuery(name = "PcContratos.findByObjeto", query = "SELECT p FROM PcContratos p WHERE p.objeto = :objeto")
-    , @NamedQuery(name = "PcContratos.findByFechaInicio", query = "SELECT p FROM PcContratos p WHERE p.fechaInicio = :fechaInicio")
-    , @NamedQuery(name = "PcContratos.findByFechaFin", query = "SELECT p FROM PcContratos p WHERE p.fechaFin = :fechaFin")
-    , @NamedQuery(name = "PcContratos.findByValorTotal", query = "SELECT p FROM PcContratos p WHERE p.valorTotal = :valorTotal")
-    , @NamedQuery(name = "PcContratos.findByDescripcion", query = "SELECT p FROM PcContratos p WHERE p.descripcion = :descripcion")
-    , @NamedQuery(name = "PcContratos.findByEstado", query = "SELECT p FROM PcContratos p WHERE p.estado = :estado")
-    , @NamedQuery(name = "PcContratos.findByUsuarioCrea", query = "SELECT p FROM PcContratos p WHERE p.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "PcContratos.findByTerminalCrea", query = "SELECT p FROM PcContratos p WHERE p.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "PcContratos.findByFechaHoraCrea", query = "SELECT p FROM PcContratos p WHERE p.fechaHoraCrea = :fechaHoraCrea")
-    , @NamedQuery(name = "PcContratos.findByUsuarioModifica", query = "SELECT p FROM PcContratos p WHERE p.usuarioModifica = :usuarioModifica")
-    , @NamedQuery(name = "PcContratos.findByTerminalModifica", query = "SELECT p FROM PcContratos p WHERE p.terminalModifica = :terminalModifica")
-    , @NamedQuery(name = "PcContratos.findByFechaHoraModifica", query = "SELECT p FROM PcContratos p WHERE p.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "PcContratos.findAll", query = "SELECT p FROM PcContratos p"),
+    @NamedQuery(name = "PcContratos.findById", query = "SELECT p FROM PcContratos p WHERE p.id = :id"),
+    @NamedQuery(name = "PcContratos.findByNumero", query = "SELECT p FROM PcContratos p WHERE p.numero = :numero"),
+    @NamedQuery(name = "PcContratos.findByTipoContrato", query = "SELECT p FROM PcContratos p WHERE p.tipoContrato = :tipoContrato"),
+    @NamedQuery(name = "PcContratos.findByObjeto", query = "SELECT p FROM PcContratos p WHERE p.objeto = :objeto"),
+    @NamedQuery(name = "PcContratos.findByFechaInicio", query = "SELECT p FROM PcContratos p WHERE p.fechaInicio = :fechaInicio"),
+    @NamedQuery(name = "PcContratos.findByFechaFin", query = "SELECT p FROM PcContratos p WHERE p.fechaFin = :fechaFin"),
+    @NamedQuery(name = "PcContratos.findByValorTotal", query = "SELECT p FROM PcContratos p WHERE p.valorTotal = :valorTotal"),
+    @NamedQuery(name = "PcContratos.findByDescripcion", query = "SELECT p FROM PcContratos p WHERE p.descripcion = :descripcion"),
+    @NamedQuery(name = "PcContratos.findByEstado", query = "SELECT p FROM PcContratos p WHERE p.estado = :estado"),
+    @NamedQuery(name = "PcContratos.findByUsuarioCrea", query = "SELECT p FROM PcContratos p WHERE p.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "PcContratos.findByTerminalCrea", query = "SELECT p FROM PcContratos p WHERE p.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "PcContratos.findByFechaHoraCrea", query = "SELECT p FROM PcContratos p WHERE p.fechaHoraCrea = :fechaHoraCrea"),
+    @NamedQuery(name = "PcContratos.findByUsuarioModifica", query = "SELECT p FROM PcContratos p WHERE p.usuarioModifica = :usuarioModifica"),
+    @NamedQuery(name = "PcContratos.findByTerminalModifica", query = "SELECT p FROM PcContratos p WHERE p.terminalModifica = :terminalModifica"),
+    @NamedQuery(name = "PcContratos.findByFechaHoraModifica", query = "SELECT p FROM PcContratos p WHERE p.fechaHoraModifica = :fechaHoraModifica")})
 public class PcContratos implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -125,28 +125,26 @@ public class PcContratos implements Serializable {
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId")
     private List<PcContratoHistoricos> pcContratoHistoricosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId")
+    private List<PcContratoAdjuntos> pcContratoAdjuntosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId")
     private List<PcContratoSupervisiones> pcContratoSupervisionesList;
     @OneToMany(mappedBy = "pcContratosId")
     private List<GpProyectos> gpProyectosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId")
-    private List<PcContratoPagos> pcContratoPagosList;
-    @OneToMany(mappedBy = "pcContratosId")
-    private List<Proyectos> proyectosList;
-    @JoinColumn(name = "empresas_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
-    private Empresas empresasId;
-    @JoinColumn(name = "proveedores_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
-    private Proveedores proveedoresId;
-    @JoinColumn(name = "personas_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
-    private Personas personasId;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId")
-    private List<PcContratoAdjuntos> pcContratoAdjuntosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId")
     private List<PcContratoObligaciones> pcContratoObligacionesList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId")
+    private List<PcContratoPagos> pcContratoPagosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId")
     private List<PcContratoSupervisores> pcContratoSupervisoresList;
+    @JoinColumn(name = "empresas_id", referencedColumnName = "id")
+    @ManyToOne(optional = false)
+    private GnEmpresas empresasId;
+    @JoinColumn(name = "proveedores_id", referencedColumnName = "id")
+    @ManyToOne(optional = false)
+    private IntProveedores proveedoresId;
+    @JoinColumn(name = "personas_id", referencedColumnName = "id")
+    @ManyToOne(optional = false)
+    private IntPersonas personasId;
 
     public PcContratos() {
     }
@@ -299,6 +297,15 @@ public class PcContratos implements Serializable {
     }
 
     @XmlTransient
+    public List<PcContratoAdjuntos> getPcContratoAdjuntosList() {
+        return pcContratoAdjuntosList;
+    }
+
+    public void setPcContratoAdjuntosList(List<PcContratoAdjuntos> pcContratoAdjuntosList) {
+        this.pcContratoAdjuntosList = pcContratoAdjuntosList;
+    }
+
+    @XmlTransient
     public List<PcContratoSupervisiones> getPcContratoSupervisionesList() {
         return pcContratoSupervisionesList;
     }
@@ -317,57 +324,6 @@ public class PcContratos implements Serializable {
     }
 
     @XmlTransient
-    public List<PcContratoPagos> getPcContratoPagosList() {
-        return pcContratoPagosList;
-    }
-
-    public void setPcContratoPagosList(List<PcContratoPagos> pcContratoPagosList) {
-        this.pcContratoPagosList = pcContratoPagosList;
-    }
-
-    @XmlTransient
-    public List<Proyectos> getProyectosList() {
-        return proyectosList;
-    }
-
-    public void setProyectosList(List<Proyectos> proyectosList) {
-        this.proyectosList = proyectosList;
-    }
-
-    public Empresas getEmpresasId() {
-        return empresasId;
-    }
-
-    public void setEmpresasId(Empresas empresasId) {
-        this.empresasId = empresasId;
-    }
-
-    public Proveedores getProveedoresId() {
-        return proveedoresId;
-    }
-
-    public void setProveedoresId(Proveedores proveedoresId) {
-        this.proveedoresId = proveedoresId;
-    }
-
-    public Personas getPersonasId() {
-        return personasId;
-    }
-
-    public void setPersonasId(Personas personasId) {
-        this.personasId = personasId;
-    }
-
-    @XmlTransient
-    public List<PcContratoAdjuntos> getPcContratoAdjuntosList() {
-        return pcContratoAdjuntosList;
-    }
-
-    public void setPcContratoAdjuntosList(List<PcContratoAdjuntos> pcContratoAdjuntosList) {
-        this.pcContratoAdjuntosList = pcContratoAdjuntosList;
-    }
-
-    @XmlTransient
     public List<PcContratoObligaciones> getPcContratoObligacionesList() {
         return pcContratoObligacionesList;
     }
@@ -377,12 +333,45 @@ public class PcContratos implements Serializable {
     }
 
     @XmlTransient
+    public List<PcContratoPagos> getPcContratoPagosList() {
+        return pcContratoPagosList;
+    }
+
+    public void setPcContratoPagosList(List<PcContratoPagos> pcContratoPagosList) {
+        this.pcContratoPagosList = pcContratoPagosList;
+    }
+
+    @XmlTransient
     public List<PcContratoSupervisores> getPcContratoSupervisoresList() {
         return pcContratoSupervisoresList;
     }
 
     public void setPcContratoSupervisoresList(List<PcContratoSupervisores> pcContratoSupervisoresList) {
         this.pcContratoSupervisoresList = pcContratoSupervisoresList;
+    }
+
+    public GnEmpresas getEmpresasId() {
+        return empresasId;
+    }
+
+    public void setEmpresasId(GnEmpresas empresasId) {
+        this.empresasId = empresasId;
+    }
+
+    public IntProveedores getProveedoresId() {
+        return proveedoresId;
+    }
+
+    public void setProveedoresId(IntProveedores proveedoresId) {
+        this.proveedoresId = proveedoresId;
+    }
+
+    public IntPersonas getPersonasId() {
+        return personasId;
+    }
+
+    public void setPersonasId(IntPersonas personasId) {
+        this.personasId = personasId;
     }
 
     @Override

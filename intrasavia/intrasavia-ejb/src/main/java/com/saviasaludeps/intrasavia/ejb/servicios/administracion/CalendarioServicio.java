@@ -7,7 +7,7 @@ package com.saviasaludeps.intrasavia.ejb.servicios.administracion;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.DiaHabil;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
-import com.saviasaludeps.intrasavia.ejb.entidades.DiasHabiles;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnDiasHabiles;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.administracion.CalendarioRemoto;
 import java.util.ArrayList;
@@ -31,14 +31,14 @@ public class CalendarioServicio extends GenericoServicio implements CalendarioRe
     @Override
     public List<DiaHabil> consultarTodos(ParamConsulta paramConsulta) throws Exception {
         List<DiaHabil> listResult = new ArrayList();
-        String strQuery = "FROM DiasHabiles "
+        String strQuery = "FROM GnDiasHabiles "
                 + "WHERE fecha BETWEEN :fh_desde AND :fh_hasta";
         try {
-            List<DiasHabiles> list = getEntityManager().createQuery(strQuery)
+            List<GnDiasHabiles> list = getEntityManager().createQuery(strQuery)
                     .setParameter("fh_desde", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP)
                     .setParameter("fh_hasta", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP)
                     .getResultList();
-            for (DiasHabiles _obj : list) {
+            for (GnDiasHabiles _obj : list) {
                 listResult.add(castEntidadNegocio(_obj));
             }
         } catch (NoResultException e) {
@@ -54,11 +54,11 @@ public class CalendarioServicio extends GenericoServicio implements CalendarioRe
     @Override
     public boolean actualizar(DiaHabil _obj) throws Exception {
         boolean crear = true;
-        String strQuery = "FROM DiasHabiles WHERE fecha =:fecha";
+        String strQuery = "FROM GnDiasHabiles WHERE fecha =:fecha";
         try {
             Query query = getEntityManager().createQuery(strQuery);
             query.setParameter("fecha", _obj.getFecha());
-            List<DiasHabiles> list = query.getResultList();
+            List<GnDiasHabiles> list = query.getResultList();
             if (!list.isEmpty()) {
                 getEntityManager().remove(list.get(0));
                 crear = false;
@@ -81,9 +81,9 @@ public class CalendarioServicio extends GenericoServicio implements CalendarioRe
     public DiaHabil consultarDia(Date fecha) throws Exception {
         DiaHabil diaHabil = null;
         try {
-            TypedQuery<DiasHabiles> query = em.createNamedQuery("DiasHabiles.findByFecha", DiasHabiles.class);
+            TypedQuery<GnDiasHabiles> query = em.createNamedQuery("GnDiasHabiles.findByFecha", GnDiasHabiles.class);
             query.setParameter("fecha",fecha);
-            DiasHabiles dias = query.getSingleResult();
+            GnDiasHabiles dias = query.getSingleResult();
             if (dias!=null){
                 diaHabil= castEntidadNegocio(dias);
             }
@@ -97,7 +97,7 @@ public class CalendarioServicio extends GenericoServicio implements CalendarioRe
         return diaHabil;
     }
 
-    public static DiaHabil castEntidadNegocio(DiasHabiles _per) {
+    public static DiaHabil castEntidadNegocio(GnDiasHabiles _per) {
         DiaHabil _obj = new DiaHabil();
         _obj.setId(_per.getId());
         _obj.setAgno(_per.getAgno());
@@ -110,8 +110,8 @@ public class CalendarioServicio extends GenericoServicio implements CalendarioRe
         return _obj;
     }
 
-    public static DiasHabiles castNegocioEntidad(DiaHabil _obj) {
-        DiasHabiles _per = new DiasHabiles();
+    public static GnDiasHabiles castNegocioEntidad(DiaHabil _obj) {
+        GnDiasHabiles _per = new GnDiasHabiles();
         _per.setId(_obj.getId());
         _per.setAgno(_obj.getAgno());
         _obj.setHabil(_per.getHabil());

@@ -7,9 +7,10 @@ package com.saviasaludeps.intrasavia.ejb.servicios.administracion;
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.MaestroAccion;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
-import com.saviasaludeps.intrasavia.ejb.entidades.MaestroAcciones;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnMaestroAccionRelaciones;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnMaestroAcciones;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnMaestros;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
-import com.saviasaludeps.intrasavia.ejb.entidades.Maestros;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -33,7 +34,7 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
         int cant = 0;
         try {
-            String strQuery = "SELECT COUNT(m) FROM Maestros m "
+            String strQuery = "SELECT COUNT(m) FROM GnMaestros m "
                     + "WHERE 1 = 1 ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -69,7 +70,7 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     public List<Maestro> consultarLista(ParamConsulta paramConsulta) throws Exception {
         List<Maestro> listResult = new ArrayList();
         try {
-            String strQuery = "FROM Maestros m "
+            String strQuery = "FROM GnMaestros m "
                     + "WHERE 1 = 1 ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -96,11 +97,11 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
             } else {
                 strQuery += "m.nombre ASC ";
             }
-            List<Maestros> list = getEntityManager().createQuery(strQuery)
+            List<GnMaestros> list = getEntityManager().createQuery(strQuery)
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     .getResultList();
-            for (Maestros per : list) {
+            for (GnMaestros per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {
@@ -117,7 +118,7 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     public Maestro consultar(int id) throws Exception {
         Maestro objRes = null;
         try {
-            objRes = castEntidadNegocio((Maestros) getEntityManager().find(Maestros.class, id));
+            objRes = castEntidadNegocio((GnMaestros) getEntityManager().find(GnMaestros.class, id));
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -132,9 +133,9 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     public Maestro consultarPorValor(String valor) throws Exception {
         Maestro objRes = null;
         try {
-            String strQuery = "FROM Maestros m "
+            String strQuery = "FROM GnMaestros m "
                     + "WHERE m.valor ='" + valor + "'";
-            objRes = castEntidadNegocio((Maestros) getEntityManager().createQuery(strQuery).getSingleResult());
+            objRes = castEntidadNegocio((GnMaestros) getEntityManager().createQuery(strQuery).getSingleResult());
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -149,10 +150,10 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     public Maestro consultarPorValorTipo(String valor, String tipo) throws Exception {
         Maestro objRes = null;
         try {
-            String strQuery = "FROM Maestros m "
+            String strQuery = "FROM GnMaestros m "
                     + "WHERE m.valor ='" + valor 
                     + "' AND m.tipo='" + tipo + "'";
-            objRes = castEntidadNegocio((Maestros) getEntityManager().createQuery(strQuery).getSingleResult());
+            objRes = castEntidadNegocio((GnMaestros) getEntityManager().createQuery(strQuery).getSingleResult());
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -196,7 +197,7 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     public Maestro eliminar(int id) throws Exception {
         Maestro obj = null;
         try {
-            Maestros ent = getEntityManager().find(Maestros.class, id);
+            GnMaestros ent = getEntityManager().find(GnMaestros.class, id);
             if (ent != null) {
                 obj = castEntidadNegocio(ent);
                 getEntityManager().remove(ent);
@@ -214,13 +215,13 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     @Override
     public List<Maestro> consultarPorTipo(String tipo) throws Exception {
         List<Maestro> listResult = new ArrayList();
-        String strQuery = "FROM Maestros e "
+        String strQuery = "FROM GnMaestros e "
                 + "WHERE e.tipo = '" + tipo + "' "
                 + "AND e.activo = 1";
         try {
             Query query = getEntityManager().createQuery(strQuery);
-            List<Maestros> list = query.getResultList();
-            for (Maestros obj : list) {
+            List<GnMaestros> list = query.getResultList();
+            for (GnMaestros obj : list) {
                 listResult.add(castEntidadNegocio(obj));
             }
         } catch (NoResultException e) {
@@ -236,13 +237,13 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     @Override
     public HashMap<Integer, Maestro> consultarHashPorTipo(String tipo) throws Exception {
         HashMap<Integer, Maestro> hashResult = new HashMap();
-        String strQuery = "FROM Maestros e "
+        String strQuery = "FROM GnMaestros e "
                 + "WHERE e.tipo = '" + tipo + "' "
                 + "AND e.activo = 1";
         try {
             Query query = getEntityManager().createQuery(strQuery);
-            List<Maestros> list = query.getResultList();
-            for (Maestros per : list) {
+            List<GnMaestros> list = query.getResultList();
+            for (GnMaestros per : list) {
                 Maestro obj = castEntidadNegocio(per);
                 hashResult.put(obj.getId(), obj);
             }
@@ -258,13 +259,13 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
 
     public static HashMap<Integer, Maestro> consultarHashPorTipo(String tipo, EntityManager em) throws Exception {
         HashMap<Integer, Maestro> hashResult = new HashMap();
-        String strQuery = "FROM Maestros e "
+        String strQuery = "FROM GnMaestros e "
                 + "WHERE e.tipo = '" + tipo + "' "
                 + "AND e.activo = 1";
         try {
             Query query = em.createQuery(strQuery);
-            List<Maestros> list = query.getResultList();
-            for (Maestros per : list) {
+            List<GnMaestros> list = query.getResultList();
+            for (GnMaestros per : list) {
                 Maestro obj = castEntidadNegocio(per);
                 hashResult.put(obj.getId(), obj);
             }
@@ -280,13 +281,13 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     @Override
     public HashMap<String, Maestro> consultarHashPorTipoValor(String tipo) throws Exception {
         HashMap<String, Maestro> hashResult = new HashMap();
-        String strQuery = "FROM Maestros e "
+        String strQuery = "FROM GnMaestros e "
                 + "WHERE e.tipo = '" + tipo + "' "
                 + "AND e.activo = 1";
         try {
             Query query = getEntityManager().createQuery(strQuery);
-            List<Maestros> list = query.getResultList();
-            for (Maestros per : list) {
+            List<GnMaestros> list = query.getResultList();
+            for (GnMaestros per : list) {
                 Maestro obj = castEntidadNegocio(per);
                 hashResult.put(obj.getValor(), obj);
             }
@@ -303,11 +304,11 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     @Override
     public HashMap<Integer, Maestro> consultarHash() throws Exception {
         HashMap<Integer, Maestro> hashResult = new HashMap();
-        String strQuery = "FROM Maestros e ";
+        String strQuery = "FROM GnMaestros e ";
         try {
             Query query = getEntityManager().createQuery(strQuery);
-            List<Maestros> list = query.getResultList();
-            for (Maestros per : list) {
+            List<GnMaestros> list = query.getResultList();
+            for (GnMaestros per : list) {
                 Maestro obj = castEntidadNegocio(per);
                 hashResult.put(obj.getId(), obj);
             }
@@ -324,11 +325,11 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     @Override
     public HashMap<Integer, Maestro> consultarAnexosHash() throws Exception {
         HashMap<Integer, Maestro> hashResult = new HashMap();
-        String strQuery = "FROM Maestros e WHERE tipo <> '04' AND tipo <> '09'";
+        String strQuery = "FROM GnMaestros e WHERE tipo <> '04' AND tipo <> '09'";
         try {
             Query query = getEntityManager().createQuery(strQuery);
-            List<Maestros> list = query.getResultList();
-            for (Maestros per : list) {
+            List<GnMaestros> list = query.getResultList();
+            for (GnMaestros per : list) {
                 Maestro obj = castEntidadNegocio(per);
                 hashResult.put(obj.getId(), obj);
             }
@@ -345,11 +346,11 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     @Override
     public List<Maestro> consultarLista() throws Exception {
         List<Maestro> listResult = new ArrayList();
-        String strQuery = "FROM Maestros e ";
+        String strQuery = "FROM GnMaestros e ";
         try {
             Query query = getEntityManager().createQuery(strQuery);
-            List<Maestros> list = query.getResultList();
-            for (Maestros obj : list) {
+            List<GnMaestros> list = query.getResultList();
+            for (GnMaestros obj : list) {
                 listResult.add(castEntidadNegocio(obj));
             }
         } catch (NoResultException e) {
@@ -365,13 +366,13 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     @Override
     public List<MaestroAccion> consultarAcciones(String tipo) throws Exception {
         List<MaestroAccion> listResult = new ArrayList();
-        String strQuery = "FROM MaestroAcciones "
+        String strQuery = "FROM GnMaestroAcciones "
                 + "WHERE maestrosTipo = :tipo";
         try {
             Query query = getEntityManager().createQuery(strQuery)
                     .setParameter("tipo", tipo);
-            List<MaestroAcciones> list = query.getResultList();
-            for (MaestroAcciones per : list) {
+            List<GnMaestroAcciones> list = query.getResultList();
+            for (GnMaestroAcciones per : list) {
                 MaestroAccion obj = new MaestroAccion();
                 obj.setId(per.getId());
                 obj.setMaestrosTipo(per.getMaestrosTipo());
@@ -389,7 +390,7 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
         return listResult;
     }
 
-    public static Maestro castEntidadNegocio(Maestros per) {
+    public static Maestro castEntidadNegocio(GnMaestros per) {
         Maestro obj = new Maestro();
         obj.setId(per.getId());
         obj.setTipo(per.getTipo());
@@ -397,13 +398,8 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
         obj.setValor(per.getValor());
         obj.setDescripcion(per.getDescripcion());
         obj.setActivo(per.getActivo());
-        MaestroAccion ma = new MaestroAccion();
-        if (per.getMaestroAccionesId() != null) {
-            ma.setId(per.getMaestroAccionesId().getId());
-            ma.setMaestrosTipo(per.getMaestroAccionesId().getMaestrosTipo());
-            ma.setNombre(per.getMaestroAccionesId().getNombre());
-            ma.setDescripcion(per.getMaestroAccionesId().getDescripcion());
-            obj.setMaestroAccion(ma);
+        if (per.getGnMaestroAccionRelacionesList() != null) {
+            obj.setMaestroAcciones(castListEntidadNegocioAcciones(per.getGnMaestroAccionRelacionesList()));
         }
         //Auditoría
         obj.setUsuarioCrea(per.getUsuarioCrea());
@@ -415,17 +411,14 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
         return obj;
     }
 
-    public static Maestros castNegocioEntidad(Maestro obj) {
-        Maestros per = new Maestros();
+    public static GnMaestros castNegocioEntidad(Maestro obj) {
+        GnMaestros per = new GnMaestros();
         per.setId(obj.getId());
         per.setTipo(obj.getTipo());
         per.setNombre(obj.getNombre());
         per.setValor(obj.getValor());
         per.setDescripcion(obj.getDescripcion());
         per.setActivo(obj.isActivo());
-        if (obj.getMaestroAccion().getId() != null) {
-            per.setMaestroAccionesId(new MaestroAcciones(obj.getMaestroAccion().getId()));
-        }
         //Auditoría
         per.setUsuarioCrea(obj.getUsuarioCrea());
         per.setTerminalCrea(obj.getTerminalCrea());
@@ -434,6 +427,20 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
         per.setTerminalModifica(obj.getTerminalModifica());
         per.setFechaHoraModifica(obj.getFechaHoraModifica());
         return per;
+    }
+    
+    public static List<MaestroAccion> castListEntidadNegocioAcciones(List<GnMaestroAccionRelaciones> relaciones) {
+        List<MaestroAccion> negocioAcciones = new ArrayList<>();
+        for(GnMaestroAccionRelaciones relacion : relaciones) {
+            MaestroAccion accion = new MaestroAccion();
+            accion.setId(relacion.getGnMaestroAccionesId().getId());
+            accion.setIdGrupo(relacion.getGnMaestroAccionesId().getGrupoId());
+            accion.setNombre(relacion.getGnMaestroAccionesId().getNombre());
+            accion.setDescripcion(relacion.getGnMaestroAccionesId().getDescripcion());
+            accion.setMaestrosTipo(relacion.getGnMaestroAccionesId().getMaestrosTipo());
+            negocioAcciones.add(accion);
+        }
+        return negocioAcciones;
     }
 
 }

@@ -55,11 +55,6 @@
     <bean id="gestionProyectoServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.GestionProyectoServicioImpl">
     </bean>
     
-    <bean id="feProveedorServicio" class="com.saviasaludeps.intrasavia.web.facturacion.servicio.FeProveedorServicioImpl">
-    </bean>    
-    <bean id="feFacturaServicio" class="com.saviasaludeps.intrasavia.web.facturacion.servicio.FeFacturaServicioImpl">
-    </bean>
-    
     <bean id="recobroServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.RecobroServicioImpl">
     </bean>
     <bean id="afiliadoServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.AfiliadoServicioImpl">
@@ -98,15 +93,6 @@
     <bean id="rolServicio" class="com.saviasaludeps.intrasavia.web.administracion.servicio.RolServicioImpl">
     </bean>
     
-    <bean id="recobrosTutelaServicio" class="com.saviasaludeps.intrasavia.web.recobrostutela.servicio.RecobrosTutelaServicioImpl">
-    </bean>
-    
-    <bean id="afiliadoActualizacionServicio" class="com.saviasaludeps.intrasavia.web.externo.servicio.AfiliadoActualizacionServicioImpl">
-    </bean>
-    
-    <bean id="somosUsuarioServicio" class="com.saviasaludeps.intrasavia.web.interno.servicio.SomosUsuarioServicioImpl">
-    </bean>
-    
     <bean id="relacionContratoServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.RelacionContratoServicioImpl">
     </bean>
 
@@ -116,49 +102,10 @@
     <bean id="agrupadorServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.AgrupadorServicioImpl">
     </bean>
     
-    <bean id="solicitudAfiliacionServicio" class="com.saviasaludeps.intrasavia.web.externo.servicio.SolicitudAfiliacionServicioImpl">
-    </bean>
-    
-    <bean id="solicitudAutorizacionServicio" class="com.saviasaludeps.intrasavia.web.externo.servicio.SolicitudAutorizacionServicioImpl">
-    </bean>
-    
-    <bean id="diagnosticoServicio" class="com.saviasaludeps.intrasavia.web.funcion.servicio.DiagnosticoServicioImpl">
-    </bean>
-    
-    <bean id="solicitudConsultaServicio" class="com.saviasaludeps.intrasavia.web.externo.servicio.SolicitudConsultaServicioImpl">
-    </bean>
-    
-    <bean id="portabilidadServicio" class="com.saviasaludeps.intrasavia.web.aseguramiento.servicio.PortabilidadServicioImpl">
-    </bean>
-
-    <bean id="tecnologiaServicio" class="com.saviasaludeps.intrasavia.web.funcion.servicio.TecnologiaServicioImpl">
-    </bean>
-    
-    <bean id="fechaContratoServicio" class="com.saviasaludeps.intrasavia.web.funcion.servicio.FechaContratoServicioImpl">
-    </bean>
-    
-    <bean id="habilitarContratoServicio" class="com.saviasaludeps.intrasavia.web.funcion.servicio.HabilitarContratoServicioImpl">
-    </bean>
-    
-    <bean id="restaurarPrescripcionServicio" class="com.saviasaludeps.intrasavia.web.funcion.servicio.RestaurarPrescripcionServicioImpl">
-    </bean>
-    
-    <bean id="consultarAfiliadoServicio" class="com.saviasaludeps.intrasavia.web.pqrsf.servicio.ConsultarAfiliadoServicioImpl">
-    </bean>
-    
     <bean id="configuracionServicio" class="com.saviasaludeps.intrasavia.web.registro.servicio.ConfiguracionServicioImpl">
     </bean>
     
      <bean id="gnConfiguracionServicio" class="com.saviasaludeps.intrasavia.web.administracion.servicio.GnConfiguracionServicioImpl">
-    </bean>
-    
-    <bean id="gestionProgramaServicio" class="com.saviasaludeps.intrasavia.web.especial.servicio.GestionProgramaServicioImpl">
-    </bean>
-    
-    <bean id="afiliadosPEServicio" class="com.saviasaludeps.intrasavia.web.especial.servicio.GestionAfiliadosPEServicioImpl">
-    </bean>
-    
-    <bean id="gestionarCargaMasivaServicio" class="com.saviasaludeps.intrasavia.web.especial.servicio.GestionCargaMasivaImpl">
     </bean>
     
     <bean id="gpSprintServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.GpSprintServicioImpl">

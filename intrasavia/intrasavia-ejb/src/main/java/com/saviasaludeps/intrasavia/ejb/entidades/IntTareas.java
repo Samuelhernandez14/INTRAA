@@ -29,25 +29,25 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rcorrea
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "int_tareas")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "IntTareas.findAll", query = "SELECT i FROM IntTareas i")
-    , @NamedQuery(name = "IntTareas.findById", query = "SELECT i FROM IntTareas i WHERE i.id = :id")
-    , @NamedQuery(name = "IntTareas.findByEstado", query = "SELECT i FROM IntTareas i WHERE i.estado = :estado")
-    , @NamedQuery(name = "IntTareas.findByNotificaciones", query = "SELECT i FROM IntTareas i WHERE i.notificaciones = :notificaciones")
-    , @NamedQuery(name = "IntTareas.findByFechaHoraActividad", query = "SELECT i FROM IntTareas i WHERE i.fechaHoraActividad = :fechaHoraActividad")
-    , @NamedQuery(name = "IntTareas.findByFechaHoraMaxima", query = "SELECT i FROM IntTareas i WHERE i.fechaHoraMaxima = :fechaHoraMaxima")
-    , @NamedQuery(name = "IntTareas.findByAccion", query = "SELECT i FROM IntTareas i WHERE i.accion = :accion")
-    , @NamedQuery(name = "IntTareas.findByUsuarioCrea", query = "SELECT i FROM IntTareas i WHERE i.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "IntTareas.findByTerminalCrea", query = "SELECT i FROM IntTareas i WHERE i.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "IntTareas.findByFechaHoraCrea", query = "SELECT i FROM IntTareas i WHERE i.fechaHoraCrea = :fechaHoraCrea")
-    , @NamedQuery(name = "IntTareas.findByUsuarioModifica", query = "SELECT i FROM IntTareas i WHERE i.usuarioModifica = :usuarioModifica")
-    , @NamedQuery(name = "IntTareas.findByTerminalModifica", query = "SELECT i FROM IntTareas i WHERE i.terminalModifica = :terminalModifica")
-    , @NamedQuery(name = "IntTareas.findByFechaHoraModifica", query = "SELECT i FROM IntTareas i WHERE i.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "IntTareas.findAll", query = "SELECT i FROM IntTareas i"),
+    @NamedQuery(name = "IntTareas.findById", query = "SELECT i FROM IntTareas i WHERE i.id = :id"),
+    @NamedQuery(name = "IntTareas.findByEstado", query = "SELECT i FROM IntTareas i WHERE i.estado = :estado"),
+    @NamedQuery(name = "IntTareas.findByNotificaciones", query = "SELECT i FROM IntTareas i WHERE i.notificaciones = :notificaciones"),
+    @NamedQuery(name = "IntTareas.findByFechaHoraActividad", query = "SELECT i FROM IntTareas i WHERE i.fechaHoraActividad = :fechaHoraActividad"),
+    @NamedQuery(name = "IntTareas.findByFechaHoraMaxima", query = "SELECT i FROM IntTareas i WHERE i.fechaHoraMaxima = :fechaHoraMaxima"),
+    @NamedQuery(name = "IntTareas.findByAccion", query = "SELECT i FROM IntTareas i WHERE i.accion = :accion"),
+    @NamedQuery(name = "IntTareas.findByUsuarioCrea", query = "SELECT i FROM IntTareas i WHERE i.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "IntTareas.findByTerminalCrea", query = "SELECT i FROM IntTareas i WHERE i.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "IntTareas.findByFechaHoraCrea", query = "SELECT i FROM IntTareas i WHERE i.fechaHoraCrea = :fechaHoraCrea"),
+    @NamedQuery(name = "IntTareas.findByUsuarioModifica", query = "SELECT i FROM IntTareas i WHERE i.usuarioModifica = :usuarioModifica"),
+    @NamedQuery(name = "IntTareas.findByTerminalModifica", query = "SELECT i FROM IntTareas i WHERE i.terminalModifica = :terminalModifica"),
+    @NamedQuery(name = "IntTareas.findByFechaHoraModifica", query = "SELECT i FROM IntTareas i WHERE i.fechaHoraModifica = :fechaHoraModifica")})
 public class IntTareas implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -109,7 +109,7 @@ public class IntTareas implements Serializable {
     private IntRecursos intRecursosId;
     @JoinColumn(name = "personas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
-    private Personas personasId;
+    private IntPersonas personasId;
 
     public IntTareas() {
     }
@@ -243,11 +243,11 @@ public class IntTareas implements Serializable {
         this.intRecursosId = intRecursosId;
     }
 
-    public Personas getPersonasId() {
+    public IntPersonas getPersonasId() {
         return personasId;
     }
 
-    public void setPersonasId(Personas personasId) {
+    public void setPersonasId(IntPersonas personasId) {
         this.personasId = personasId;
     }
 

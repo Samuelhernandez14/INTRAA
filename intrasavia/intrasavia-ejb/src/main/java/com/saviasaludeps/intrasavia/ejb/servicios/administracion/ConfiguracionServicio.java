@@ -6,7 +6,7 @@ package com.saviasaludeps.intrasavia.ejb.servicios.administracion;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.GnConfiguracionObj;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
-import com.saviasaludeps.intrasavia.ejb.entidades.GnConfiguracion;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnConfiguraciones;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -30,7 +30,7 @@ public class ConfiguracionServicio extends GenericoServicio implements Configura
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
         int cant = 0;
         try {
-            String strQuery = "SELECT COUNT(m) FROM GnConfiguracion m "
+            String strQuery = "SELECT COUNT(m) FROM GnConfiguraciones m "
                     + "WHERE 1 = 1 ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -64,7 +64,7 @@ public class ConfiguracionServicio extends GenericoServicio implements Configura
     public List<GnConfiguracionObj> consultarLista(ParamConsulta paramConsulta) throws Exception {
         List<GnConfiguracionObj> listResult = new ArrayList();
         try {
-            String strQuery = "FROM GnConfiguracion m "
+            String strQuery = "FROM GnConfiguraciones m "
                     + "WHERE 1 = 1 ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -88,11 +88,11 @@ public class ConfiguracionServicio extends GenericoServicio implements Configura
             } else {
                 strQuery += "m.id ASC ";
             }
-            List<GnConfiguracion> list = getEntityManager().createQuery(strQuery)
+            List<GnConfiguraciones> list = getEntityManager().createQuery(strQuery)
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     .getResultList();
-            for (GnConfiguracion per : list) {
+            for (GnConfiguraciones per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {
@@ -109,7 +109,7 @@ public class ConfiguracionServicio extends GenericoServicio implements Configura
     public GnConfiguracionObj consultar(int id) throws Exception {
         GnConfiguracionObj objRes = null;
         try {
-            objRes = castEntidadNegocio((GnConfiguracion) getEntityManager().find(GnConfiguracion.class, id));
+            objRes = castEntidadNegocio((GnConfiguraciones) getEntityManager().find(GnConfiguraciones.class, id));
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -139,7 +139,7 @@ public class ConfiguracionServicio extends GenericoServicio implements Configura
     @Override
     public void actualizar(GnConfiguracionObj obj) throws Exception {
         try {
-            String sql = "UPDATE GnConfiguracion SET nombre = :nombre, valor = :valor WHERE id = :id ";
+            String sql = "UPDATE GnConfiguraciones SET nombre = :nombre, valor = :valor WHERE id = :id ";
             Query query = getEntityManager().createQuery(sql);
             query.setParameter("nombre", obj.getNombre());
             query.setParameter("valor", obj.getValor());
@@ -158,7 +158,7 @@ public class ConfiguracionServicio extends GenericoServicio implements Configura
     public int consultarIdNuevo() throws Exception {
         int cant = 0;
         try {
-            String strQuery = "SELECT MAX(m.id) + 1 FROM GnConfiguracion m ";
+            String strQuery = "SELECT MAX(m.id) + 1 FROM GnConfiguraciones m ";
 
             cant = (int) getEntityManager().createQuery(strQuery)
                     .getSingleResult();
@@ -172,54 +172,14 @@ public class ConfiguracionServicio extends GenericoServicio implements Configura
         return cant;
     }
 
-//    @Override
-//    public GnConfiguracionObj eliminar(int id) throws Exception {
-//        GnConfiguracionObj obj = null;
-//        try {
-//            GnConfiguracion ent = getEntityManager().find(GnConfiguracion.class, id);
-//            if (ent != null) {
-//                obj = castEntidadNegocio(ent);
-//                getEntityManager().remove(ent);
-//            }
-//        } catch (NoResultException e) {
-//            obj = null;
-//        } catch (Exception e) {
-//            Exception(ELIMINAR, e);
-//        } finally {
-//            cerrarEntityManager();
-//        }
-//        return obj;
-//    }
-//
-//    @Override
-//    public List<GnConfiguracionObj> consultarPorTipo(String tipo) throws Exception {
-//        List<GnConfiguracionObj> listResult = new ArrayList();
-//        String strQuery = "FROM GnConfiguracion e "
-//                + "WHERE e.tipo = '" + tipo + "' "
-//                + "AND e.activo = 1";
-//        try {
-//            Query query = getEntityManager().createQuery(strQuery);
-//            List<GnConfiguracion> list = query.getResultList();
-//            for (GnConfiguracion obj : list) {
-//                listResult.add(castEntidadNegocio(obj));
-//            }
-//        } catch (NoResultException e) {
-//            listResult = new ArrayList();
-//        } catch (Exception e) {
-//            Exception(CONSULTAR_TODOS, e);
-//        } finally {
-//            cerrarEntityManager();
-//        }
-//        return listResult;
-//    }
     @Override
     public HashMap<Integer, String> consultarHash() {
         HashMap<Integer, String> hashResult = new HashMap();
-        String strQuery = "FROM GnConfiguracion ";
+        String strQuery = "FROM GnConfiguraciones ";
         try {
             Query query = getEntityManager().createQuery(strQuery);
-            List<GnConfiguracion> list = query.getResultList();
-            for (GnConfiguracion per : list) {
+            List<GnConfiguraciones> list = query.getResultList();
+            for (GnConfiguraciones per : list) {
                 hashResult.put(per.getId(), per.getValor());
             }
         } catch (NoResultException e) {
@@ -232,112 +192,7 @@ public class ConfiguracionServicio extends GenericoServicio implements Configura
         return hashResult;
     }
 
-//    public static HashMap<Integer, GnConfiguracionObj> consultarHashPorTipo(String tipo, EntityManager em) throws Exception {
-//        HashMap<Integer, GnConfiguracionObj> hashResult = new HashMap();
-//        String strQuery = "FROM GnConfiguracion e "
-//                + "WHERE e.tipo = '" + tipo + "' "
-//                + "AND e.activo = 1";
-//        try {
-//            Query query = em.createQuery(strQuery);
-//            List<GnConfiguracion> list = query.getResultList();
-//            for (GnConfiguracion per : list) {
-//                GnConfiguracionObj obj = castEntidadNegocio(per);
-//                hashResult.put(obj.getId(), obj);
-//            }
-//        } catch (NoResultException e) {
-//            hashResult = new HashMap();
-//        } catch (Exception e) {
-//            hashResult = new HashMap();
-//        } finally {
-//        }
-//        return hashResult;
-//    }
-//    
-//    @Override
-//    public HashMap<String, GnConfiguracionObj> consultarHashPorTipoValor(String tipo) throws Exception {
-//        HashMap<String, GnConfiguracionObj> hashResult = new HashMap();
-//        String strQuery = "FROM GnConfiguracion e "
-//                + "WHERE e.tipo = '" + tipo + "' "
-//                + "AND e.activo = 1";
-//        try {
-//            Query query = getEntityManager().createQuery(strQuery);
-//            List<GnConfiguracion> list = query.getResultList();
-//            for (GnConfiguracion per : list) {
-//                GnConfiguracionObj obj = castEntidadNegocio(per);
-//                hashResult.put(obj.getValor(), obj);
-//            }
-//        } catch (NoResultException e) {
-//            hashResult = new HashMap();
-//        } catch (Exception e) {
-//            Exception(CONSULTAR_TODOS, e);
-//        } finally {
-//            cerrarEntityManager();
-//        }
-//        return hashResult;
-//    }
-//    
-//    @Override
-//    public HashMap<Integer, GnConfiguracionObj> consultarHash() throws Exception {
-//        HashMap<Integer, GnConfiguracionObj> hashResult = new HashMap();
-//        String strQuery = "FROM GnConfiguracion e ";
-//        try {
-//            Query query = getEntityManager().createQuery(strQuery);
-//            List<GnConfiguracion> list = query.getResultList();
-//            for (GnConfiguracion per : list) {
-//                GnConfiguracionObj obj = castEntidadNegocio(per);
-//                hashResult.put(obj.getId(), obj);
-//            }
-//        } catch (NoResultException e) {
-//            hashResult = new HashMap();
-//        } catch (Exception e) {
-//            Exception(CONSULTAR_TODOS, e);
-//        } finally {
-//            cerrarEntityManager();
-//        }
-//        return hashResult;
-//    }
-//    
-//    @Override
-//    public HashMap<Integer, GnConfiguracionObj> consultarAnexosHash() throws Exception {
-//        HashMap<Integer, GnConfiguracionObj> hashResult = new HashMap();
-//        String strQuery = "FROM GnConfiguracion e WHERE tipo <> '04' AND tipo <> '09'";
-//        try {
-//            Query query = getEntityManager().createQuery(strQuery);
-//            List<GnConfiguracion> list = query.getResultList();
-//            for (GnConfiguracion per : list) {
-//                GnConfiguracionObj obj = castEntidadNegocio(per);
-//                hashResult.put(obj.getId(), obj);
-//            }
-//        } catch (NoResultException e) {
-//            hashResult = new HashMap();
-//        } catch (Exception e) {
-//            Exception(CONSULTAR_TODOS, e);
-//        } finally {
-//            cerrarEntityManager();
-//        }
-//        return hashResult;
-//    }
-//    
-//    @Override
-//    public List<GnConfiguracionObj> consultarLista() throws Exception {
-//        List<GnConfiguracionObj> listResult = new ArrayList();
-//        String strQuery = "FROM GnConfiguracion e ";
-//        try {
-//            Query query = getEntityManager().createQuery(strQuery);
-//            List<GnConfiguracion> list = query.getResultList();
-//            for (GnConfiguracion obj : list) {
-//                listResult.add(castEntidadNegocio(obj));
-//            }
-//        } catch (NoResultException e) {
-//            listResult = new ArrayList();
-//        } catch (Exception e) {
-//            Exception(CONSULTAR_TODOS, e);
-//        } finally {
-//            cerrarEntityManager();
-//        }
-//        return listResult;
-//    }
-    public static GnConfiguracionObj castEntidadNegocio(GnConfiguracion ent) {
+    public static GnConfiguracionObj castEntidadNegocio(GnConfiguraciones ent) {
         GnConfiguracionObj obj = new GnConfiguracionObj();
         obj.setId(ent.getId());
         obj.setNombre(ent.getNombre());
@@ -345,8 +200,8 @@ public class ConfiguracionServicio extends GenericoServicio implements Configura
         return obj;
     }
 
-    public static GnConfiguracion castNegocioEntidad(GnConfiguracionObj obj) {
-        GnConfiguracion ent = new GnConfiguracion();
+    public static GnConfiguraciones castNegocioEntidad(GnConfiguracionObj obj) {
+        GnConfiguraciones ent = new GnConfiguraciones();
         ent.setId(obj.getId());
         ent.setNombre(obj.getNombre());
         ent.setValor(obj.getValor());

@@ -8,11 +8,11 @@ package com.saviasaludeps.intrasavia.ejb.servicios.registro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
-import com.saviasaludeps.intrasavia.ejb.entidades.Empresas;
-import com.saviasaludeps.intrasavia.ejb.entidades.Proveedores;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
-import com.saviasaludeps.intrasavia.ejb.entidades.Ubicaciones;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnEmpresas;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnUbicaciones;
+import com.saviasaludeps.intrasavia.ejb.entidades.IntProveedores;
 import com.saviasaludeps.intrasavia.negocio.registro.ProveedorRemoto;
 import java.util.ArrayList;
 import java.util.List;
@@ -36,7 +36,7 @@ public class ProveedorServicio extends GenericoServicio implements ProveedorLoca
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
         int cant = 0;
         try {
-            String strQuery = "SELECT COUNT(p) FROM Proveedores p "
+            String strQuery = "SELECT COUNT(p) FROM IntProveedores p "
                     + "WHERE p.empresasId.id = :empresa_id ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -73,7 +73,7 @@ public class ProveedorServicio extends GenericoServicio implements ProveedorLoca
     public List<Proveedor> consultarLista(ParamConsulta paramConsulta) throws Exception {
         List<Proveedor> listResult = new ArrayList();
         try {
-            String strQuery = "FROM Proveedores p "
+            String strQuery = "FROM IntProveedores p "
                     + "WHERE p.empresasId.id = :empresa_id ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -100,12 +100,12 @@ public class ProveedorServicio extends GenericoServicio implements ProveedorLoca
             } else {
                 strQuery += "p.razonSocial ASC";
             }
-            List<Proveedores> list = getEntityManager().createQuery(strQuery)
+            List<IntProveedores> list = getEntityManager().createQuery(strQuery)
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     .setParameter("empresa_id", paramConsulta.getEmpresaId())
                     .getResultList();
-            for (Proveedores per : list) {
+            for (IntProveedores per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {
@@ -122,7 +122,7 @@ public class ProveedorServicio extends GenericoServicio implements ProveedorLoca
     public Proveedor consultar(int id) throws Exception {
         Proveedor objRes = null;
         try {
-            objRes = castEntidadNegocio((Proveedores) getEntityManager().find(Proveedores.class, id));
+            objRes = castEntidadNegocio((IntProveedores) getEntityManager().find(IntProveedores.class, id));
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -153,7 +153,7 @@ public class ProveedorServicio extends GenericoServicio implements ProveedorLoca
     public void actualizar(Proveedor obj) throws Exception {
         try {
 //            getEntityManager().merge(castNegocioEntidad(obj));
-            String hql = "UPDATE Proveedores SET "
+            String hql = "UPDATE IntProveedores SET "
                     + "maeTipoDocumento = :maeTipoDocumento, "
                     + "documento = :documento, "
                     + "razonSocial = :razonSocial, "
@@ -203,7 +203,7 @@ public class ProveedorServicio extends GenericoServicio implements ProveedorLoca
     public Proveedor eliminar(int id) throws Exception {
         Proveedor obj = null;
         try {
-            Proveedores ent = getEntityManager().find(Proveedores.class, id);
+            IntProveedores ent = getEntityManager().find(IntProveedores.class, id);
             if (ent != null) {
                 obj = castEntidadNegocio(ent);
                 getEntityManager().remove(ent);
@@ -222,13 +222,13 @@ public class ProveedorServicio extends GenericoServicio implements ProveedorLoca
     public List<Proveedor> consultarTodas(int empresaId) throws Exception {
         List<Proveedor> listResult = new ArrayList();
         try {
-            String strQuery = "FROM Proveedores p "
+            String strQuery = "FROM IntProveedores p "
                     + "WHERE p.empresasId.id = :empresa_id "
                     + "ORDER BY p.razonSocial ASC";
-            List<Proveedores> list = getEntityManager().createQuery(strQuery)
+            List<IntProveedores> list = getEntityManager().createQuery(strQuery)
                     .setParameter("empresa_id", empresaId)
                     .getResultList();
-            for (Proveedores per : list) {
+            for (IntProveedores per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
         } catch (NoResultException e) {
@@ -241,7 +241,7 @@ public class ProveedorServicio extends GenericoServicio implements ProveedorLoca
         return listResult;
     }
 
-    public static Proveedor castEntidadNegocio(Proveedores per) {
+    public static Proveedor castEntidadNegocio(IntProveedores per) {
         Proveedor obj = new Proveedor();
         obj.setId(per.getId());
         obj.setEmpresa(new Empresa(per.getEmpresasId().getId()));
@@ -268,15 +268,15 @@ public class ProveedorServicio extends GenericoServicio implements ProveedorLoca
         return obj;
     }
 
-    public static Proveedores castNegocioEntidad(Proveedor obj) {
-        Proveedores per = new Proveedores();
+    public static IntProveedores castNegocioEntidad(Proveedor obj) {
+        IntProveedores per = new IntProveedores();
         per.setId(obj.getId());
-        per.setEmpresasId(new Empresas(obj.getEmpresa().getId()));
+        per.setEmpresasId(new GnEmpresas(obj.getEmpresa().getId()));
         per.setMaeTipoDocumento(obj.getMaeTipoDocumento());
         per.setDocumento(obj.getDocumento());
         per.setRazonSocial(obj.getRazonSocial());
         per.setNombreComercial(obj.getNombreComercial());
-        per.setUbicacionesId(new Ubicaciones(obj.getUbicacion().getId()));
+        per.setUbicacionesId(new GnUbicaciones(obj.getUbicacion().getId()));
         per.setTelefono(obj.getTelefono());
         per.setDireccion(obj.getDireccion());
         per.setMaeTipoDocumentoRepresentante(obj.getMaeTipoDocumentoRepresentante());

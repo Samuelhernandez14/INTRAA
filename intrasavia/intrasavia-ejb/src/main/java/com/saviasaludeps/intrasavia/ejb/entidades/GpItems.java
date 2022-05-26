@@ -26,24 +26,24 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author rcorrea
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "gp_items")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "GpItems.findAll", query = "SELECT g FROM GpItems g")
-    , @NamedQuery(name = "GpItems.findById", query = "SELECT g FROM GpItems g WHERE g.id = :id")
-    , @NamedQuery(name = "GpItems.findByNombre", query = "SELECT g FROM GpItems g WHERE g.nombre = :nombre")
-    , @NamedQuery(name = "GpItems.findByDescripcion", query = "SELECT g FROM GpItems g WHERE g.descripcion = :descripcion")
-    , @NamedQuery(name = "GpItems.findByCompletada", query = "SELECT g FROM GpItems g WHERE g.completada = :completada")
-    , @NamedQuery(name = "GpItems.findByValor", query = "SELECT g FROM GpItems g WHERE g.valor = :valor")
-    , @NamedQuery(name = "GpItems.findByUsuarioCrea", query = "SELECT g FROM GpItems g WHERE g.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "GpItems.findByTerminalCrea", query = "SELECT g FROM GpItems g WHERE g.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "GpItems.findByFechaHoraCrea", query = "SELECT g FROM GpItems g WHERE g.fechaHoraCrea = :fechaHoraCrea")
-    , @NamedQuery(name = "GpItems.findByUsuarioModifica", query = "SELECT g FROM GpItems g WHERE g.usuarioModifica = :usuarioModifica")
-    , @NamedQuery(name = "GpItems.findByTerminalModifica", query = "SELECT g FROM GpItems g WHERE g.terminalModifica = :terminalModifica")
-    , @NamedQuery(name = "GpItems.findByFechaHoraModifica", query = "SELECT g FROM GpItems g WHERE g.fechaHoraModifica = :fechaHoraModifica")})
+    @NamedQuery(name = "GpItems.findAll", query = "SELECT g FROM GpItems g"),
+    @NamedQuery(name = "GpItems.findById", query = "SELECT g FROM GpItems g WHERE g.id = :id"),
+    @NamedQuery(name = "GpItems.findByNombre", query = "SELECT g FROM GpItems g WHERE g.nombre = :nombre"),
+    @NamedQuery(name = "GpItems.findByDescripcion", query = "SELECT g FROM GpItems g WHERE g.descripcion = :descripcion"),
+    @NamedQuery(name = "GpItems.findByCompletada", query = "SELECT g FROM GpItems g WHERE g.completada = :completada"),
+    @NamedQuery(name = "GpItems.findByValor", query = "SELECT g FROM GpItems g WHERE g.valor = :valor"),
+    @NamedQuery(name = "GpItems.findByUsuarioCrea", query = "SELECT g FROM GpItems g WHERE g.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "GpItems.findByTerminalCrea", query = "SELECT g FROM GpItems g WHERE g.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "GpItems.findByFechaHoraCrea", query = "SELECT g FROM GpItems g WHERE g.fechaHoraCrea = :fechaHoraCrea"),
+    @NamedQuery(name = "GpItems.findByUsuarioModifica", query = "SELECT g FROM GpItems g WHERE g.usuarioModifica = :usuarioModifica"),
+    @NamedQuery(name = "GpItems.findByTerminalModifica", query = "SELECT g FROM GpItems g WHERE g.terminalModifica = :terminalModifica"),
+    @NamedQuery(name = "GpItems.findByFechaHoraModifica", query = "SELECT g FROM GpItems g WHERE g.fechaHoraModifica = :fechaHoraModifica")})
 public class GpItems implements Serializable {
 
     private static final long serialVersionUID = 1L;

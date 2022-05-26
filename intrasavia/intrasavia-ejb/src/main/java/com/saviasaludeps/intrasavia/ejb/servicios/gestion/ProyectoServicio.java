@@ -13,13 +13,13 @@ import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
-import com.saviasaludeps.intrasavia.ejb.entidades.Areas;
-import com.saviasaludeps.intrasavia.ejb.entidades.Empresas;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnEmpresas;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpProyectos;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpTareas;
+import com.saviasaludeps.intrasavia.ejb.entidades.IntAreas;
+import com.saviasaludeps.intrasavia.ejb.entidades.IntPersonas;
+import com.saviasaludeps.intrasavia.ejb.entidades.IntProveedores;
 import com.saviasaludeps.intrasavia.ejb.entidades.PcContratos;
-import com.saviasaludeps.intrasavia.ejb.entidades.Personas;
-import com.saviasaludeps.intrasavia.ejb.entidades.Proveedores;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.gestion.ProyectoRemoto;
 import java.math.BigDecimal;
@@ -586,17 +586,17 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
     public static GpProyectos castNegocioEntidad(Proyecto obj) {
         GpProyectos per = new GpProyectos();
         per.setId(obj.getId());
-        per.setEmpresasId(new Empresas(obj.getEmpresa().getId()));
+        per.setEmpresasId(new GnEmpresas(obj.getEmpresa().getId()));
         if (obj.getProveedor() != null) {
-            per.setProveedoresId(new Proveedores(obj.getProveedor().getId()));
+            per.setProveedoresId(new IntProveedores(obj.getProveedor().getId()));
         }
         if (obj.getContrato() != null) {
             per.setPcContratosId(new PcContratos(obj.getContrato().getId()));
         }
-        per.setAreasId(new Areas(obj.getArea().getId()));
-        per.setPersonasId(new Personas(obj.getPersona().getId()));
+        per.setAreasId(new IntAreas(obj.getArea().getId()));
+        per.setPersonasId(new IntPersonas(obj.getPersona().getId()));
         if (obj.getPersonaCrea() != null) {
-            per.setPersonasIdCrea(new Personas(obj.getPersonaCrea().getId()));
+            per.setPersonasIdCrea(new IntPersonas(obj.getPersonaCrea().getId()));
         }
         per.setNombre(obj.getNombre());
         per.setDescripcion(obj.getDescripcion());

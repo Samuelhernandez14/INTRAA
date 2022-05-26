@@ -11,11 +11,11 @@ import com.saviasaludeps.intrasavia.dominio.contrato.Contrato;
 import com.saviasaludeps.intrasavia.dominio.contrato.ContratoAdjunto;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnEmpresas;
+import com.saviasaludeps.intrasavia.ejb.entidades.IntPersonas;
+import com.saviasaludeps.intrasavia.ejb.entidades.IntProveedores;
 import com.saviasaludeps.intrasavia.ejb.entidades.PcContratos;
-import com.saviasaludeps.intrasavia.ejb.entidades.Empresas;
 import com.saviasaludeps.intrasavia.ejb.entidades.PcContratoAdjuntos;
-import com.saviasaludeps.intrasavia.ejb.entidades.Personas;
-import com.saviasaludeps.intrasavia.ejb.entidades.Proveedores;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.gestion.ContratoRemoto;
 import java.io.File;
@@ -236,9 +236,9 @@ public class ContratoServicio extends GenericoServicio implements ContratoLocal,
     public static PcContratos castNegocioEntidad(Contrato obj) {
         PcContratos per = new PcContratos();
         per.setId(obj.getId());
-        per.setEmpresasId(new Empresas(obj.getEmpresa().getId()));
-        per.setProveedoresId(new Proveedores(obj.getProveedor().getId()));
-        per.setPersonasId(new Personas(obj.getPersona().getId()));
+        per.setEmpresasId(new GnEmpresas(obj.getEmpresa().getId()));
+        per.setProveedoresId(new IntProveedores(obj.getProveedor().getId()));
+        per.setPersonasId(new IntPersonas(obj.getPersona().getId()));
         per.setNumero(obj.getNumero());
         per.setTipoContrato(obj.getTipoContrato());
         per.setObjeto(obj.getObjeto());

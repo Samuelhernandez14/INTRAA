@@ -26,18 +26,18 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author rcorrea
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "pc_contrato_supervisores")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "PcContratoSupervisores.findAll", query = "SELECT p FROM PcContratoSupervisores p")
-    , @NamedQuery(name = "PcContratoSupervisores.findById", query = "SELECT p FROM PcContratoSupervisores p WHERE p.id = :id")
-    , @NamedQuery(name = "PcContratoSupervisores.findByFecha", query = "SELECT p FROM PcContratoSupervisores p WHERE p.fecha = :fecha")
-    , @NamedQuery(name = "PcContratoSupervisores.findByUsuarioCrea", query = "SELECT p FROM PcContratoSupervisores p WHERE p.usuarioCrea = :usuarioCrea")
-    , @NamedQuery(name = "PcContratoSupervisores.findByTerminalCrea", query = "SELECT p FROM PcContratoSupervisores p WHERE p.terminalCrea = :terminalCrea")
-    , @NamedQuery(name = "PcContratoSupervisores.findByFechaHoraCrea", query = "SELECT p FROM PcContratoSupervisores p WHERE p.fechaHoraCrea = :fechaHoraCrea")})
+    @NamedQuery(name = "PcContratoSupervisores.findAll", query = "SELECT p FROM PcContratoSupervisores p"),
+    @NamedQuery(name = "PcContratoSupervisores.findById", query = "SELECT p FROM PcContratoSupervisores p WHERE p.id = :id"),
+    @NamedQuery(name = "PcContratoSupervisores.findByFecha", query = "SELECT p FROM PcContratoSupervisores p WHERE p.fecha = :fecha"),
+    @NamedQuery(name = "PcContratoSupervisores.findByUsuarioCrea", query = "SELECT p FROM PcContratoSupervisores p WHERE p.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "PcContratoSupervisores.findByTerminalCrea", query = "SELECT p FROM PcContratoSupervisores p WHERE p.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "PcContratoSupervisores.findByFechaHoraCrea", query = "SELECT p FROM PcContratoSupervisores p WHERE p.fechaHoraCrea = :fechaHoraCrea")})
 public class PcContratoSupervisores implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -71,7 +71,7 @@ public class PcContratoSupervisores implements Serializable {
     private PcContratos pcContratosId;
     @JoinColumn(name = "personas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
-    private Personas personasId;
+    private IntPersonas personasId;
 
     public PcContratoSupervisores() {
     }
@@ -136,11 +136,11 @@ public class PcContratoSupervisores implements Serializable {
         this.pcContratosId = pcContratosId;
     }
 
-    public Personas getPersonasId() {
+    public IntPersonas getPersonasId() {
         return personasId;
     }
 
-    public void setPersonasId(Personas personasId) {
+    public void setPersonasId(IntPersonas personasId) {
         this.personasId = personasId;
     }
 
