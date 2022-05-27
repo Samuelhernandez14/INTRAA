@@ -175,10 +175,10 @@ public class GnModulos implements Serializable {
     private Date fechaHoraModifica;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnModulosId")
     private List<GnModuloManuales> gnModuloManualesList;
-    @OneToMany(mappedBy = "gnModulosId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnModulosId")
     private List<GnModulos> gnModulosList;
     @JoinColumn(name = "gn_modulos_id", referencedColumnName = "id")
-    @ManyToOne
+    @ManyToOne(optional = false)
     private GnModulos gnModulosId;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnModulosId")
     private List<GnModuloVersiones> gnModuloVersionesList;

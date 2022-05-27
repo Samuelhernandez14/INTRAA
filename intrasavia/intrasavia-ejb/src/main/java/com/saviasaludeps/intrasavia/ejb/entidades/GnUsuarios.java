@@ -38,6 +38,10 @@ import javax.xml.bind.annotation.XmlTransient;
 @NamedQueries({
     @NamedQuery(name = "GnUsuarios.findAll", query = "SELECT g FROM GnUsuarios g"),
     @NamedQuery(name = "GnUsuarios.findById", query = "SELECT g FROM GnUsuarios g WHERE g.id = :id"),
+    @NamedQuery(name = "GnUsuarios.findByMaeTipoDocumentoId", query = "SELECT g FROM GnUsuarios g WHERE g.maeTipoDocumentoId = :maeTipoDocumentoId"),
+    @NamedQuery(name = "GnUsuarios.findByMaeTipoDocumentoCodigo", query = "SELECT g FROM GnUsuarios g WHERE g.maeTipoDocumentoCodigo = :maeTipoDocumentoCodigo"),
+    @NamedQuery(name = "GnUsuarios.findByMaeTipoDocumentoValor", query = "SELECT g FROM GnUsuarios g WHERE g.maeTipoDocumentoValor = :maeTipoDocumentoValor"),
+    @NamedQuery(name = "GnUsuarios.findByNumeroDocumento", query = "SELECT g FROM GnUsuarios g WHERE g.numeroDocumento = :numeroDocumento"),
     @NamedQuery(name = "GnUsuarios.findByNombre", query = "SELECT g FROM GnUsuarios g WHERE g.nombre = :nombre"),
     @NamedQuery(name = "GnUsuarios.findByUsuario", query = "SELECT g FROM GnUsuarios g WHERE g.usuario = :usuario"),
     @NamedQuery(name = "GnUsuarios.findByCorreoElectronico", query = "SELECT g FROM GnUsuarios g WHERE g.correoElectronico = :correoElectronico"),
@@ -64,6 +68,17 @@ public class GnUsuarios implements Serializable {
     @Basic(optional = false)
     @Column(name = "id")
     private Integer id;
+    @Column(name = "mae_tipo_documento_id")
+    private Integer maeTipoDocumentoId;
+    @Size(max = 16)
+    @Column(name = "mae_tipo_documento_codigo")
+    private String maeTipoDocumentoCodigo;
+    @Size(max = 128)
+    @Column(name = "mae_tipo_documento_valor")
+    private String maeTipoDocumentoValor;
+    @Size(max = 16)
+    @Column(name = "numero_documento")
+    private String numeroDocumento;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
@@ -133,6 +148,10 @@ public class GnUsuarios implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosIdResponsable")
+    private List<MsTikets> msTiketsList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosIdAsignado")
+    private List<MsTikets> msTiketsList1;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosId")
     private List<GnRolesUsuario> gnRolesUsuarioList;
     @OneToMany(mappedBy = "usuariosId")
@@ -142,10 +161,10 @@ public class GnUsuarios implements Serializable {
     @JoinColumn(name = "gn_empresas_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private GnEmpresas gnEmpresasId;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosId")
-    private List<MsUsuarioGrupos> msUsuarioGruposList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosIdResponsable")
     private List<MsSolicitudes> msSolicitudesList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosId")
+    private List<MsUsuarioSubgrupos> msUsuarioSubgruposList;
 
     public GnUsuarios() {
     }
@@ -173,6 +192,38 @@ public class GnUsuarios implements Serializable {
 
     public void setId(Integer id) {
         this.id = id;
+    }
+
+    public Integer getMaeTipoDocumentoId() {
+        return maeTipoDocumentoId;
+    }
+
+    public void setMaeTipoDocumentoId(Integer maeTipoDocumentoId) {
+        this.maeTipoDocumentoId = maeTipoDocumentoId;
+    }
+
+    public String getMaeTipoDocumentoCodigo() {
+        return maeTipoDocumentoCodigo;
+    }
+
+    public void setMaeTipoDocumentoCodigo(String maeTipoDocumentoCodigo) {
+        this.maeTipoDocumentoCodigo = maeTipoDocumentoCodigo;
+    }
+
+    public String getMaeTipoDocumentoValor() {
+        return maeTipoDocumentoValor;
+    }
+
+    public void setMaeTipoDocumentoValor(String maeTipoDocumentoValor) {
+        this.maeTipoDocumentoValor = maeTipoDocumentoValor;
+    }
+
+    public String getNumeroDocumento() {
+        return numeroDocumento;
+    }
+
+    public void setNumeroDocumento(String numeroDocumento) {
+        this.numeroDocumento = numeroDocumento;
     }
 
     public String getNombre() {
@@ -320,6 +371,24 @@ public class GnUsuarios implements Serializable {
     }
 
     @XmlTransient
+    public List<MsTikets> getMsTiketsList() {
+        return msTiketsList;
+    }
+
+    public void setMsTiketsList(List<MsTikets> msTiketsList) {
+        this.msTiketsList = msTiketsList;
+    }
+
+    @XmlTransient
+    public List<MsTikets> getMsTiketsList1() {
+        return msTiketsList1;
+    }
+
+    public void setMsTiketsList1(List<MsTikets> msTiketsList1) {
+        this.msTiketsList1 = msTiketsList1;
+    }
+
+    @XmlTransient
     public List<GnRolesUsuario> getGnRolesUsuarioList() {
         return gnRolesUsuarioList;
     }
@@ -355,21 +424,21 @@ public class GnUsuarios implements Serializable {
     }
 
     @XmlTransient
-    public List<MsUsuarioGrupos> getMsUsuarioGruposList() {
-        return msUsuarioGruposList;
-    }
-
-    public void setMsUsuarioGruposList(List<MsUsuarioGrupos> msUsuarioGruposList) {
-        this.msUsuarioGruposList = msUsuarioGruposList;
-    }
-
-    @XmlTransient
     public List<MsSolicitudes> getMsSolicitudesList() {
         return msSolicitudesList;
     }
 
     public void setMsSolicitudesList(List<MsSolicitudes> msSolicitudesList) {
         this.msSolicitudesList = msSolicitudesList;
+    }
+
+    @XmlTransient
+    public List<MsUsuarioSubgrupos> getMsUsuarioSubgruposList() {
+        return msUsuarioSubgruposList;
+    }
+
+    public void setMsUsuarioSubgruposList(List<MsUsuarioSubgrupos> msUsuarioSubgruposList) {
+        this.msUsuarioSubgruposList = msUsuarioSubgruposList;
     }
 
     @Override

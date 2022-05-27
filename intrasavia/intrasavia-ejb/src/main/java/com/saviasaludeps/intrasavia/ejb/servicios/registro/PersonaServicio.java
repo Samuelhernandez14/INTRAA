@@ -664,9 +664,9 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
         Persona obj = new Persona();
         obj.setId(per.getId());
         obj.setEmpresa(new Empresa(per.getEmpresasId().getId()));
-        obj.setMaeTipo(per.getMaeTipo());
-        obj.setMaeTipoDocumento(per.getMaeTipoDocumento());
-        obj.setMaeEstado(per.getMaeEstado());
+        obj.setMaeTipo(per.getMaeTipoId());
+        obj.setMaeTipoDocumento(per.getMaeTipoDocumentoId());
+        obj.setMaeEstado(per.getMaeEstadoId());
         obj.setDocumento(per.getDocumento());
         obj.setNombres(per.getNombres());
         obj.setApellidos(per.getApellidos());
@@ -712,8 +712,8 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
         }
         area.setPersona(new Persona(idPersonaArea));
         obj.setArea(area);
-        obj.setMaeCargo(per.getMaeCargo());
-        obj.setMaeSede(per.getMaeSede());
+        obj.setMaeCargo(per.getMaeCargoId());
+        obj.setMaeSede(per.getMaeSedeId());
         obj.setModContratos(per.getModContratos());
         obj.setModProyectos(per.getModProyectos());
         obj.setModSistemas(per.getModSistemas());
@@ -733,9 +733,9 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
         IntPersonas per = new IntPersonas();
         per.setId(obj.getId());
         per.setEmpresasId(new GnEmpresas(obj.getEmpresa().getId()));
-        per.setMaeTipo(obj.getMaeTipo());
-        per.setMaeTipoDocumento(obj.getMaeTipoDocumento());
-        per.setMaeEstado(obj.getMaeEstado());
+        per.setMaeTipoId(obj.getMaeTipo());
+        per.setMaeTipoDocumentoId(obj.getMaeTipoDocumento());
+        per.setMaeEstadoId(obj.getMaeEstado());
         per.setDocumento(obj.getDocumento());
         per.setNombres(obj.getNombres());
         per.setApellidos(obj.getApellidos());
@@ -750,8 +750,8 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
             }
         }
         per.setAreasId(new IntAreas(obj.getArea().getId()));
-        per.setMaeCargo(obj.getMaeCargo());
-        per.setMaeSede(obj.getMaeSede());
+        per.setMaeCargoId(obj.getMaeCargo());
+        per.setMaeSedeId(obj.getMaeSede());
         per.setModContratos(obj.isModContratos());
         per.setModProyectos(obj.isModProyectos());
         per.setModSistemas(obj.isModSistemas());

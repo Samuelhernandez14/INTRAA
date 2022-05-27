@@ -63,7 +63,9 @@ public class GnMaestros implements Serializable {
     @Size(min = 1, max = 512)
     @Column(name = "nombre")
     private String nombre;
-    @Size(max = 4)
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 4)
     @Column(name = "tipo")
     private String tipo;
     @Size(max = 16)
@@ -119,9 +121,10 @@ public class GnMaestros implements Serializable {
         this.id = id;
     }
 
-    public GnMaestros(Integer id, String nombre, boolean activo, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public GnMaestros(Integer id, String nombre, String tipo, boolean activo, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.nombre = nombre;
+        this.tipo = tipo;
         this.activo = activo;
         this.usuarioCrea = usuarioCrea;
         this.terminalCrea = terminalCrea;

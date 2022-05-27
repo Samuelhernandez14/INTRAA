@@ -29,28 +29,28 @@ import javax.xml.bind.annotation.XmlRootElement;
  * @author sgiraldov
  */
 @Entity
-@Table(name = "ms_usuario_grupos")
+@Table(name = "ms_usuario_subgrupos")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "MsUsuarioGrupos.findAll", query = "SELECT m FROM MsUsuarioGrupos m"),
-    @NamedQuery(name = "MsUsuarioGrupos.findById", query = "SELECT m FROM MsUsuarioGrupos m WHERE m.id = :id"),
-    @NamedQuery(name = "MsUsuarioGrupos.findByMaeGrupoId", query = "SELECT m FROM MsUsuarioGrupos m WHERE m.maeGrupoId = :maeGrupoId"),
-    @NamedQuery(name = "MsUsuarioGrupos.findByMaeGrupoCodigo", query = "SELECT m FROM MsUsuarioGrupos m WHERE m.maeGrupoCodigo = :maeGrupoCodigo"),
-    @NamedQuery(name = "MsUsuarioGrupos.findByMaeGrupoValor", query = "SELECT m FROM MsUsuarioGrupos m WHERE m.maeGrupoValor = :maeGrupoValor"),
-    @NamedQuery(name = "MsUsuarioGrupos.findByMaeSubGrupoId", query = "SELECT m FROM MsUsuarioGrupos m WHERE m.maeSubGrupoId = :maeSubGrupoId"),
-    @NamedQuery(name = "MsUsuarioGrupos.findByMaeSubGrupoCodigo", query = "SELECT m FROM MsUsuarioGrupos m WHERE m.maeSubGrupoCodigo = :maeSubGrupoCodigo"),
-    @NamedQuery(name = "MsUsuarioGrupos.findByMaeSubGrupoValor", query = "SELECT m FROM MsUsuarioGrupos m WHERE m.maeSubGrupoValor = :maeSubGrupoValor"),
-    @NamedQuery(name = "MsUsuarioGrupos.findByActivo", query = "SELECT m FROM MsUsuarioGrupos m WHERE m.activo = :activo"),
-    @NamedQuery(name = "MsUsuarioGrupos.findByUsuarioCrea", query = "SELECT m FROM MsUsuarioGrupos m WHERE m.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "MsUsuarioGrupos.findByTerminalCrea", query = "SELECT m FROM MsUsuarioGrupos m WHERE m.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "MsUsuarioGrupos.findByFechaHoraCrea", query = "SELECT m FROM MsUsuarioGrupos m WHERE m.fechaHoraCrea = :fechaHoraCrea"),
-    @NamedQuery(name = "MsUsuarioGrupos.findByUsuarioModifica", query = "SELECT m FROM MsUsuarioGrupos m WHERE m.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "MsUsuarioGrupos.findByTerminalModifica", query = "SELECT m FROM MsUsuarioGrupos m WHERE m.terminalModifica = :terminalModifica"),
-    @NamedQuery(name = "MsUsuarioGrupos.findByFechaHoraModifica", query = "SELECT m FROM MsUsuarioGrupos m WHERE m.fechaHoraModifica = :fechaHoraModifica"),
-    @NamedQuery(name = "MsUsuarioGrupos.findByUsuarioElimina", query = "SELECT m FROM MsUsuarioGrupos m WHERE m.usuarioElimina = :usuarioElimina"),
-    @NamedQuery(name = "MsUsuarioGrupos.findByTerminalElimina", query = "SELECT m FROM MsUsuarioGrupos m WHERE m.terminalElimina = :terminalElimina"),
-    @NamedQuery(name = "MsUsuarioGrupos.findByFechaHoraElimina", query = "SELECT m FROM MsUsuarioGrupos m WHERE m.fechaHoraElimina = :fechaHoraElimina")})
-public class MsUsuarioGrupos implements Serializable {
+    @NamedQuery(name = "MsUsuarioSubgrupos.findAll", query = "SELECT m FROM MsUsuarioSubgrupos m"),
+    @NamedQuery(name = "MsUsuarioSubgrupos.findById", query = "SELECT m FROM MsUsuarioSubgrupos m WHERE m.id = :id"),
+    @NamedQuery(name = "MsUsuarioSubgrupos.findByMaeGrupoId", query = "SELECT m FROM MsUsuarioSubgrupos m WHERE m.maeGrupoId = :maeGrupoId"),
+    @NamedQuery(name = "MsUsuarioSubgrupos.findByMaeGrupoCodigo", query = "SELECT m FROM MsUsuarioSubgrupos m WHERE m.maeGrupoCodigo = :maeGrupoCodigo"),
+    @NamedQuery(name = "MsUsuarioSubgrupos.findByMaeGrupoValor", query = "SELECT m FROM MsUsuarioSubgrupos m WHERE m.maeGrupoValor = :maeGrupoValor"),
+    @NamedQuery(name = "MsUsuarioSubgrupos.findByMaeSubGrupoId", query = "SELECT m FROM MsUsuarioSubgrupos m WHERE m.maeSubGrupoId = :maeSubGrupoId"),
+    @NamedQuery(name = "MsUsuarioSubgrupos.findByMaeSubGrupoCodigo", query = "SELECT m FROM MsUsuarioSubgrupos m WHERE m.maeSubGrupoCodigo = :maeSubGrupoCodigo"),
+    @NamedQuery(name = "MsUsuarioSubgrupos.findByMaeSubGrupoValor", query = "SELECT m FROM MsUsuarioSubgrupos m WHERE m.maeSubGrupoValor = :maeSubGrupoValor"),
+    @NamedQuery(name = "MsUsuarioSubgrupos.findByActivo", query = "SELECT m FROM MsUsuarioSubgrupos m WHERE m.activo = :activo"),
+    @NamedQuery(name = "MsUsuarioSubgrupos.findByUsuarioCrea", query = "SELECT m FROM MsUsuarioSubgrupos m WHERE m.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "MsUsuarioSubgrupos.findByTerminalCrea", query = "SELECT m FROM MsUsuarioSubgrupos m WHERE m.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "MsUsuarioSubgrupos.findByFechaHoraCrea", query = "SELECT m FROM MsUsuarioSubgrupos m WHERE m.fechaHoraCrea = :fechaHoraCrea"),
+    @NamedQuery(name = "MsUsuarioSubgrupos.findByUsuarioModifica", query = "SELECT m FROM MsUsuarioSubgrupos m WHERE m.usuarioModifica = :usuarioModifica"),
+    @NamedQuery(name = "MsUsuarioSubgrupos.findByTerminalModifica", query = "SELECT m FROM MsUsuarioSubgrupos m WHERE m.terminalModifica = :terminalModifica"),
+    @NamedQuery(name = "MsUsuarioSubgrupos.findByFechaHoraModifica", query = "SELECT m FROM MsUsuarioSubgrupos m WHERE m.fechaHoraModifica = :fechaHoraModifica"),
+    @NamedQuery(name = "MsUsuarioSubgrupos.findByUsuarioElimina", query = "SELECT m FROM MsUsuarioSubgrupos m WHERE m.usuarioElimina = :usuarioElimina"),
+    @NamedQuery(name = "MsUsuarioSubgrupos.findByTerminalElimina", query = "SELECT m FROM MsUsuarioSubgrupos m WHERE m.terminalElimina = :terminalElimina"),
+    @NamedQuery(name = "MsUsuarioSubgrupos.findByFechaHoraElimina", query = "SELECT m FROM MsUsuarioSubgrupos m WHERE m.fechaHoraElimina = :fechaHoraElimina")})
+public class MsUsuarioSubgrupos implements Serializable {
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -86,8 +86,10 @@ public class MsUsuarioGrupos implements Serializable {
     @Size(min = 1, max = 128)
     @Column(name = "mae_sub_grupo_valor")
     private String maeSubGrupoValor;
+    @Basic(optional = false)
+    @NotNull
     @Column(name = "activo")
-    private Boolean activo;
+    private boolean activo;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
@@ -124,18 +126,15 @@ public class MsUsuarioGrupos implements Serializable {
     @JoinColumn(name = "gn_usuarios_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private GnUsuarios gnUsuariosId;
-    @JoinColumn(name = "ms_categorias_id", referencedColumnName = "id")
-    @ManyToOne
-    private MsCategorias msCategoriasId;
 
-    public MsUsuarioGrupos() {
+    public MsUsuarioSubgrupos() {
     }
 
-    public MsUsuarioGrupos(Integer id) {
+    public MsUsuarioSubgrupos(Integer id) {
         this.id = id;
     }
 
-    public MsUsuarioGrupos(Integer id, int maeGrupoId, String maeGrupoCodigo, String maeGrupoValor, int maeSubGrupoId, String maeSubGrupoCodigo, String maeSubGrupoValor, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public MsUsuarioSubgrupos(Integer id, int maeGrupoId, String maeGrupoCodigo, String maeGrupoValor, int maeSubGrupoId, String maeSubGrupoCodigo, String maeSubGrupoValor, boolean activo, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.maeGrupoId = maeGrupoId;
         this.maeGrupoCodigo = maeGrupoCodigo;
@@ -143,6 +142,7 @@ public class MsUsuarioGrupos implements Serializable {
         this.maeSubGrupoId = maeSubGrupoId;
         this.maeSubGrupoCodigo = maeSubGrupoCodigo;
         this.maeSubGrupoValor = maeSubGrupoValor;
+        this.activo = activo;
         this.usuarioCrea = usuarioCrea;
         this.terminalCrea = terminalCrea;
         this.fechaHoraCrea = fechaHoraCrea;
@@ -204,11 +204,11 @@ public class MsUsuarioGrupos implements Serializable {
         this.maeSubGrupoValor = maeSubGrupoValor;
     }
 
-    public Boolean getActivo() {
+    public boolean getActivo() {
         return activo;
     }
 
-    public void setActivo(Boolean activo) {
+    public void setActivo(boolean activo) {
         this.activo = activo;
     }
 
@@ -292,14 +292,6 @@ public class MsUsuarioGrupos implements Serializable {
         this.gnUsuariosId = gnUsuariosId;
     }
 
-    public MsCategorias getMsCategoriasId() {
-        return msCategoriasId;
-    }
-
-    public void setMsCategoriasId(MsCategorias msCategoriasId) {
-        this.msCategoriasId = msCategoriasId;
-    }
-
     @Override
     public int hashCode() {
         int hash = 0;
@@ -310,10 +302,10 @@ public class MsUsuarioGrupos implements Serializable {
     @Override
     public boolean equals(Object object) {
         // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof MsUsuarioGrupos)) {
+        if (!(object instanceof MsUsuarioSubgrupos)) {
             return false;
         }
-        MsUsuarioGrupos other = (MsUsuarioGrupos) object;
+        MsUsuarioSubgrupos other = (MsUsuarioSubgrupos) object;
         if ((this.id == null && other.id != null) || (this.id != null && !this.id.equals(other.id))) {
             return false;
         }
@@ -322,7 +314,7 @@ public class MsUsuarioGrupos implements Serializable {
 
     @Override
     public String toString() {
-        return "com.saviasaludeps.intrasavia.ejb.entidades.MsUsuarioGrupos[ id=" + id + " ]";
+        return "com.saviasaludeps.intrasavia.ejb.entidades.MsUsuarioSubgrupos[ id=" + id + " ]";
     }
     
 }

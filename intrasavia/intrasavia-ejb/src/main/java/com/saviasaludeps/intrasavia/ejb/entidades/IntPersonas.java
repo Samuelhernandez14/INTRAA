@@ -39,16 +39,25 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "IntPersonas.findAll", query = "SELECT i FROM IntPersonas i"),
     @NamedQuery(name = "IntPersonas.findById", query = "SELECT i FROM IntPersonas i WHERE i.id = :id"),
     @NamedQuery(name = "IntPersonas.findByUsuarioAsignado", query = "SELECT i FROM IntPersonas i WHERE i.usuarioAsignado = :usuarioAsignado"),
-    @NamedQuery(name = "IntPersonas.findByMaeTipo", query = "SELECT i FROM IntPersonas i WHERE i.maeTipo = :maeTipo"),
-    @NamedQuery(name = "IntPersonas.findByMaeTipoDocumento", query = "SELECT i FROM IntPersonas i WHERE i.maeTipoDocumento = :maeTipoDocumento"),
+    @NamedQuery(name = "IntPersonas.findByMaeTipoId", query = "SELECT i FROM IntPersonas i WHERE i.maeTipoId = :maeTipoId"),
+    @NamedQuery(name = "IntPersonas.findByMaeTipoCodigo", query = "SELECT i FROM IntPersonas i WHERE i.maeTipoCodigo = :maeTipoCodigo"),
+    @NamedQuery(name = "IntPersonas.findByMaeTipoValor", query = "SELECT i FROM IntPersonas i WHERE i.maeTipoValor = :maeTipoValor"),
+    @NamedQuery(name = "IntPersonas.findByMaeTipoDocumentoId", query = "SELECT i FROM IntPersonas i WHERE i.maeTipoDocumentoId = :maeTipoDocumentoId"),
+    @NamedQuery(name = "IntPersonas.findByMaeTipoDocumentoCodigo", query = "SELECT i FROM IntPersonas i WHERE i.maeTipoDocumentoCodigo = :maeTipoDocumentoCodigo"),
+    @NamedQuery(name = "IntPersonas.findByMaeTipoDocumentoValor", query = "SELECT i FROM IntPersonas i WHERE i.maeTipoDocumentoValor = :maeTipoDocumentoValor"),
     @NamedQuery(name = "IntPersonas.findByDocumento", query = "SELECT i FROM IntPersonas i WHERE i.documento = :documento"),
     @NamedQuery(name = "IntPersonas.findByNombres", query = "SELECT i FROM IntPersonas i WHERE i.nombres = :nombres"),
     @NamedQuery(name = "IntPersonas.findByApellidos", query = "SELECT i FROM IntPersonas i WHERE i.apellidos = :apellidos"),
     @NamedQuery(name = "IntPersonas.findByNombreCompleto", query = "SELECT i FROM IntPersonas i WHERE i.nombreCompleto = :nombreCompleto"),
-    @NamedQuery(name = "IntPersonas.findByMaeEstado", query = "SELECT i FROM IntPersonas i WHERE i.maeEstado = :maeEstado"),
-    @NamedQuery(name = "IntPersonas.findByMaeCargo", query = "SELECT i FROM IntPersonas i WHERE i.maeCargo = :maeCargo"),
-    @NamedQuery(name = "IntPersonas.findByIntCargosId", query = "SELECT i FROM IntPersonas i WHERE i.intCargosId = :intCargosId"),
-    @NamedQuery(name = "IntPersonas.findByMaeSede", query = "SELECT i FROM IntPersonas i WHERE i.maeSede = :maeSede"),
+    @NamedQuery(name = "IntPersonas.findByMaeEstadoId", query = "SELECT i FROM IntPersonas i WHERE i.maeEstadoId = :maeEstadoId"),
+    @NamedQuery(name = "IntPersonas.findByMaeEstadoCodigo", query = "SELECT i FROM IntPersonas i WHERE i.maeEstadoCodigo = :maeEstadoCodigo"),
+    @NamedQuery(name = "IntPersonas.findByMaeEstadoValor", query = "SELECT i FROM IntPersonas i WHERE i.maeEstadoValor = :maeEstadoValor"),
+    @NamedQuery(name = "IntPersonas.findByMaeCargoId", query = "SELECT i FROM IntPersonas i WHERE i.maeCargoId = :maeCargoId"),
+    @NamedQuery(name = "IntPersonas.findByMaeCargoCodigo", query = "SELECT i FROM IntPersonas i WHERE i.maeCargoCodigo = :maeCargoCodigo"),
+    @NamedQuery(name = "IntPersonas.findByMaeCargoValor", query = "SELECT i FROM IntPersonas i WHERE i.maeCargoValor = :maeCargoValor"),
+    @NamedQuery(name = "IntPersonas.findByMaeSedeId", query = "SELECT i FROM IntPersonas i WHERE i.maeSedeId = :maeSedeId"),
+    @NamedQuery(name = "IntPersonas.findByMaeSedeCodigo", query = "SELECT i FROM IntPersonas i WHERE i.maeSedeCodigo = :maeSedeCodigo"),
+    @NamedQuery(name = "IntPersonas.findByMaeSedeValor", query = "SELECT i FROM IntPersonas i WHERE i.maeSedeValor = :maeSedeValor"),
     @NamedQuery(name = "IntPersonas.findByCorreoElectronico", query = "SELECT i FROM IntPersonas i WHERE i.correoElectronico = :correoElectronico"),
     @NamedQuery(name = "IntPersonas.findByTelefono", query = "SELECT i FROM IntPersonas i WHERE i.telefono = :telefono"),
     @NamedQuery(name = "IntPersonas.findByCelular", query = "SELECT i FROM IntPersonas i WHERE i.celular = :celular"),
@@ -58,7 +67,7 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "IntPersonas.findByModSolicitudesDesarrollo", query = "SELECT i FROM IntPersonas i WHERE i.modSolicitudesDesarrollo = :modSolicitudesDesarrollo"),
     @NamedQuery(name = "IntPersonas.findByModContratos", query = "SELECT i FROM IntPersonas i WHERE i.modContratos = :modContratos"),
     @NamedQuery(name = "IntPersonas.findByModSistemas", query = "SELECT i FROM IntPersonas i WHERE i.modSistemas = :modSistemas"),
-    @NamedQuery(name = "IntPersonas.findByModEvaluacionDesempeno", query = "SELECT i FROM IntPersonas i WHERE i.modEvaluacionDesempeno = :modEvaluacionDesempeno"),
+    @NamedQuery(name = "IntPersonas.findByModMesaServicio", query = "SELECT i FROM IntPersonas i WHERE i.modMesaServicio = :modMesaServicio"),
     @NamedQuery(name = "IntPersonas.findByUsuarioCrea", query = "SELECT i FROM IntPersonas i WHERE i.usuarioCrea = :usuarioCrea"),
     @NamedQuery(name = "IntPersonas.findByTerminalCrea", query = "SELECT i FROM IntPersonas i WHERE i.terminalCrea = :terminalCrea"),
     @NamedQuery(name = "IntPersonas.findByFechaHoraCrea", query = "SELECT i FROM IntPersonas i WHERE i.fechaHoraCrea = :fechaHoraCrea"),
@@ -79,12 +88,24 @@ public class IntPersonas implements Serializable {
     private boolean usuarioAsignado;
     @Basic(optional = false)
     @NotNull
-    @Column(name = "mae_tipo")
-    private int maeTipo;
+    @Column(name = "mae_tipo_id")
+    private int maeTipoId;
+    @Size(max = 16)
+    @Column(name = "mae_tipo_codigo")
+    private String maeTipoCodigo;
+    @Size(max = 128)
+    @Column(name = "mae_tipo_valor")
+    private String maeTipoValor;
     @Basic(optional = false)
     @NotNull
-    @Column(name = "mae_tipo_documento")
-    private int maeTipoDocumento;
+    @Column(name = "mae_tipo_documento_id")
+    private int maeTipoDocumentoId;
+    @Size(max = 16)
+    @Column(name = "mae_tipo_documento_codigo")
+    private String maeTipoDocumentoCodigo;
+    @Size(max = 128)
+    @Column(name = "mae_tipo_documento_valor")
+    private String maeTipoDocumentoValor;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 16)
@@ -105,16 +126,32 @@ public class IntPersonas implements Serializable {
     @Size(min = 1, max = 257)
     @Column(name = "nombre_completo")
     private String nombreCompleto;
-    @Column(name = "mae_estado")
-    private Integer maeEstado;
+    @Column(name = "mae_estado_id")
+    private Integer maeEstadoId;
+    @Size(max = 16)
+    @Column(name = "mae_estado_codigo")
+    private String maeEstadoCodigo;
+    @Size(max = 128)
+    @Column(name = "mae_estado_valor")
+    private String maeEstadoValor;
     @Basic(optional = false)
     @NotNull
-    @Column(name = "mae_cargo")
-    private int maeCargo;
-    @Column(name = "int_cargos_id")
-    private Integer intCargosId;
-    @Column(name = "mae_sede")
-    private Integer maeSede;
+    @Column(name = "mae_cargo_id")
+    private int maeCargoId;
+    @Size(max = 16)
+    @Column(name = "mae_cargo_codigo")
+    private String maeCargoCodigo;
+    @Size(max = 128)
+    @Column(name = "mae_cargo_valor")
+    private String maeCargoValor;
+    @Column(name = "mae_sede_id")
+    private Integer maeSedeId;
+    @Size(max = 16)
+    @Column(name = "mae_sede_codigo")
+    private String maeSedeCodigo;
+    @Size(max = 128)
+    @Column(name = "mae_sede_valor")
+    private String maeSedeValor;
     @Size(max = 128)
     @Column(name = "correo_electronico")
     private String correoElectronico;
@@ -148,8 +185,8 @@ public class IntPersonas implements Serializable {
     private boolean modSistemas;
     @Basic(optional = false)
     @NotNull
-    @Column(name = "mod_evaluacion_desempeno")
-    private boolean modEvaluacionDesempeno;
+    @Column(name = "mod_mesa_servicio")
+    private boolean modMesaServicio;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
@@ -227,6 +264,8 @@ public class IntPersonas implements Serializable {
     private List<IntRecursos> intRecursosList;
     @OneToMany(mappedBy = "personasId")
     private List<IntSistemaModulos> intSistemaModulosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "intPersonasIdSolicita")
+    private List<MsSolicitudes> msSolicitudesList;
     @OneToMany(mappedBy = "personasId")
     private List<IntAreas> intAreasList;
     @OneToMany(mappedBy = "personasId")
@@ -239,21 +278,21 @@ public class IntPersonas implements Serializable {
         this.id = id;
     }
 
-    public IntPersonas(Integer id, boolean usuarioAsignado, int maeTipo, int maeTipoDocumento, String documento, String nombres, String apellidos, String nombreCompleto, int maeCargo, boolean modProyectos, boolean modSolicitudesDesarrollo, boolean modContratos, boolean modSistemas, boolean modEvaluacionDesempeno, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public IntPersonas(Integer id, boolean usuarioAsignado, int maeTipoId, int maeTipoDocumentoId, String documento, String nombres, String apellidos, String nombreCompleto, int maeCargoId, boolean modProyectos, boolean modSolicitudesDesarrollo, boolean modContratos, boolean modSistemas, boolean modMesaServicio, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
         this.usuarioAsignado = usuarioAsignado;
-        this.maeTipo = maeTipo;
-        this.maeTipoDocumento = maeTipoDocumento;
+        this.maeTipoId = maeTipoId;
+        this.maeTipoDocumentoId = maeTipoDocumentoId;
         this.documento = documento;
         this.nombres = nombres;
         this.apellidos = apellidos;
         this.nombreCompleto = nombreCompleto;
-        this.maeCargo = maeCargo;
+        this.maeCargoId = maeCargoId;
         this.modProyectos = modProyectos;
         this.modSolicitudesDesarrollo = modSolicitudesDesarrollo;
         this.modContratos = modContratos;
         this.modSistemas = modSistemas;
-        this.modEvaluacionDesempeno = modEvaluacionDesempeno;
+        this.modMesaServicio = modMesaServicio;
         this.usuarioCrea = usuarioCrea;
         this.terminalCrea = terminalCrea;
         this.fechaHoraCrea = fechaHoraCrea;
@@ -275,20 +314,52 @@ public class IntPersonas implements Serializable {
         this.usuarioAsignado = usuarioAsignado;
     }
 
-    public int getMaeTipo() {
-        return maeTipo;
+    public int getMaeTipoId() {
+        return maeTipoId;
     }
 
-    public void setMaeTipo(int maeTipo) {
-        this.maeTipo = maeTipo;
+    public void setMaeTipoId(int maeTipoId) {
+        this.maeTipoId = maeTipoId;
     }
 
-    public int getMaeTipoDocumento() {
-        return maeTipoDocumento;
+    public String getMaeTipoCodigo() {
+        return maeTipoCodigo;
     }
 
-    public void setMaeTipoDocumento(int maeTipoDocumento) {
-        this.maeTipoDocumento = maeTipoDocumento;
+    public void setMaeTipoCodigo(String maeTipoCodigo) {
+        this.maeTipoCodigo = maeTipoCodigo;
+    }
+
+    public String getMaeTipoValor() {
+        return maeTipoValor;
+    }
+
+    public void setMaeTipoValor(String maeTipoValor) {
+        this.maeTipoValor = maeTipoValor;
+    }
+
+    public int getMaeTipoDocumentoId() {
+        return maeTipoDocumentoId;
+    }
+
+    public void setMaeTipoDocumentoId(int maeTipoDocumentoId) {
+        this.maeTipoDocumentoId = maeTipoDocumentoId;
+    }
+
+    public String getMaeTipoDocumentoCodigo() {
+        return maeTipoDocumentoCodigo;
+    }
+
+    public void setMaeTipoDocumentoCodigo(String maeTipoDocumentoCodigo) {
+        this.maeTipoDocumentoCodigo = maeTipoDocumentoCodigo;
+    }
+
+    public String getMaeTipoDocumentoValor() {
+        return maeTipoDocumentoValor;
+    }
+
+    public void setMaeTipoDocumentoValor(String maeTipoDocumentoValor) {
+        this.maeTipoDocumentoValor = maeTipoDocumentoValor;
     }
 
     public String getDocumento() {
@@ -323,36 +394,76 @@ public class IntPersonas implements Serializable {
         this.nombreCompleto = nombreCompleto;
     }
 
-    public Integer getMaeEstado() {
-        return maeEstado;
+    public Integer getMaeEstadoId() {
+        return maeEstadoId;
     }
 
-    public void setMaeEstado(Integer maeEstado) {
-        this.maeEstado = maeEstado;
+    public void setMaeEstadoId(Integer maeEstadoId) {
+        this.maeEstadoId = maeEstadoId;
     }
 
-    public int getMaeCargo() {
-        return maeCargo;
+    public String getMaeEstadoCodigo() {
+        return maeEstadoCodigo;
     }
 
-    public void setMaeCargo(int maeCargo) {
-        this.maeCargo = maeCargo;
+    public void setMaeEstadoCodigo(String maeEstadoCodigo) {
+        this.maeEstadoCodigo = maeEstadoCodigo;
     }
 
-    public Integer getIntCargosId() {
-        return intCargosId;
+    public String getMaeEstadoValor() {
+        return maeEstadoValor;
     }
 
-    public void setIntCargosId(Integer intCargosId) {
-        this.intCargosId = intCargosId;
+    public void setMaeEstadoValor(String maeEstadoValor) {
+        this.maeEstadoValor = maeEstadoValor;
     }
 
-    public Integer getMaeSede() {
-        return maeSede;
+    public int getMaeCargoId() {
+        return maeCargoId;
     }
 
-    public void setMaeSede(Integer maeSede) {
-        this.maeSede = maeSede;
+    public void setMaeCargoId(int maeCargoId) {
+        this.maeCargoId = maeCargoId;
+    }
+
+    public String getMaeCargoCodigo() {
+        return maeCargoCodigo;
+    }
+
+    public void setMaeCargoCodigo(String maeCargoCodigo) {
+        this.maeCargoCodigo = maeCargoCodigo;
+    }
+
+    public String getMaeCargoValor() {
+        return maeCargoValor;
+    }
+
+    public void setMaeCargoValor(String maeCargoValor) {
+        this.maeCargoValor = maeCargoValor;
+    }
+
+    public Integer getMaeSedeId() {
+        return maeSedeId;
+    }
+
+    public void setMaeSedeId(Integer maeSedeId) {
+        this.maeSedeId = maeSedeId;
+    }
+
+    public String getMaeSedeCodigo() {
+        return maeSedeCodigo;
+    }
+
+    public void setMaeSedeCodigo(String maeSedeCodigo) {
+        this.maeSedeCodigo = maeSedeCodigo;
+    }
+
+    public String getMaeSedeValor() {
+        return maeSedeValor;
+    }
+
+    public void setMaeSedeValor(String maeSedeValor) {
+        this.maeSedeValor = maeSedeValor;
     }
 
     public String getCorreoElectronico() {
@@ -427,12 +538,12 @@ public class IntPersonas implements Serializable {
         this.modSistemas = modSistemas;
     }
 
-    public boolean getModEvaluacionDesempeno() {
-        return modEvaluacionDesempeno;
+    public boolean getModMesaServicio() {
+        return modMesaServicio;
     }
 
-    public void setModEvaluacionDesempeno(boolean modEvaluacionDesempeno) {
-        this.modEvaluacionDesempeno = modEvaluacionDesempeno;
+    public void setModMesaServicio(boolean modMesaServicio) {
+        this.modMesaServicio = modMesaServicio;
     }
 
     public String getUsuarioCrea() {
@@ -703,6 +814,15 @@ public class IntPersonas implements Serializable {
 
     public void setIntSistemaModulosList(List<IntSistemaModulos> intSistemaModulosList) {
         this.intSistemaModulosList = intSistemaModulosList;
+    }
+
+    @XmlTransient
+    public List<MsSolicitudes> getMsSolicitudesList() {
+        return msSolicitudesList;
+    }
+
+    public void setMsSolicitudesList(List<MsSolicitudes> msSolicitudesList) {
+        this.msSolicitudesList = msSolicitudesList;
     }
 
     @XmlTransient

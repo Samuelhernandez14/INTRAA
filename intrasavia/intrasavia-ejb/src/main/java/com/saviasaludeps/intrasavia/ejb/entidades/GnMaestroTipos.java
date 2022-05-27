@@ -41,7 +41,7 @@ public class GnMaestroTipos implements Serializable {
     @Id
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 4)
+    @Size(min = 1, max = 5)
     @Column(name = "tipo")
     private String tipo;
     @Basic(optional = false)

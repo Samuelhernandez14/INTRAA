@@ -418,14 +418,14 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
             obj.setPersonaSolicitante(new Persona(
                     per.getSolicitantePersonasId().getId(),
                     per.getSolicitantePersonasId().getNombreCompleto(),
-                    per.getSolicitantePersonasId().getMaeEstado()
+                    per.getSolicitantePersonasId().getMaeEstadoId()
             ));
         }
         if (per.getDirectivoPersonasId() != null) {
             obj.setPersonaDirectivo(new Persona(
                     per.getDirectivoPersonasId().getId(),
                     per.getDirectivoPersonasId().getNombreCompleto(),
-                    per.getDirectivoPersonasId().getMaeEstado()
+                    per.getDirectivoPersonasId().getMaeEstadoId()
             ));
         }
         if (per.getSistemasId() != null) {
@@ -439,7 +439,7 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
                 obj.getSistemas().setPersona(new Persona(
                     per.getSistemasId().getPersonasId().getId(),
                     per.getSistemasId().getPersonasId().getNombreCompleto(),
-                    per.getSistemasId().getPersonasId().getMaeEstado()
+                    per.getSistemasId().getPersonasId().getMaeEstadoId()
                 ));
             }
             
@@ -448,14 +448,14 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
             obj.setPersonaSistema(new Persona(
                     per.getSistemaPersonasId().getId(),
                     per.getSistemaPersonasId().getNombreCompleto(),
-                    per.getSistemaPersonasId().getMaeEstado()
+                    per.getSistemaPersonasId().getMaeEstadoId()
             ));
         }
         if (per.getAsignadoPersonasId() != null) {
             obj.setPersonaAsignada(new Persona(
                     per.getAsignadoPersonasId().getId(),
                     per.getAsignadoPersonasId().getNombreCompleto(),
-                    per.getAsignadoPersonasId().getMaeEstado()
+                    per.getAsignadoPersonasId().getMaeEstadoId()
             ));
         }
         

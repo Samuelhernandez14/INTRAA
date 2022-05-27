@@ -227,7 +227,7 @@ public class SistemaServicio extends GenericoServicio implements SistemaLocal, S
             persona.setNombres(per.getPersonasId().getNombres());
             persona.setApellidos(per.getPersonasId().getApellidos());
             persona.setNombreCompleto(per.getPersonasId().getNombreCompleto());
-            persona.setMaeEstado(per.getPersonasId().getMaeEstado());
+            persona.setMaeEstado(per.getPersonasId().getMaeEstadoId());
             obj.setPersona(persona);
         }
 

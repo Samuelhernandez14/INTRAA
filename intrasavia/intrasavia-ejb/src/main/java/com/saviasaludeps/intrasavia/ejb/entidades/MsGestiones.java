@@ -29,18 +29,17 @@ import javax.xml.bind.annotation.XmlRootElement;
  * @author sgiraldov
  */
 @Entity
-@Table(name = "ms_solicitud_adjuntos")
+@Table(name = "ms_gestiones")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "MsSolicitudAdjuntos.findAll", query = "SELECT m FROM MsSolicitudAdjuntos m"),
-    @NamedQuery(name = "MsSolicitudAdjuntos.findById", query = "SELECT m FROM MsSolicitudAdjuntos m WHERE m.id = :id"),
-    @NamedQuery(name = "MsSolicitudAdjuntos.findByNombreArchivo", query = "SELECT m FROM MsSolicitudAdjuntos m WHERE m.nombreArchivo = :nombreArchivo"),
-    @NamedQuery(name = "MsSolicitudAdjuntos.findByRuta", query = "SELECT m FROM MsSolicitudAdjuntos m WHERE m.ruta = :ruta"),
-    @NamedQuery(name = "MsSolicitudAdjuntos.findByArchivo", query = "SELECT m FROM MsSolicitudAdjuntos m WHERE m.archivo = :archivo"),
-    @NamedQuery(name = "MsSolicitudAdjuntos.findByUsuarioCrea", query = "SELECT m FROM MsSolicitudAdjuntos m WHERE m.usuarioCrea = :usuarioCrea"),
-    @NamedQuery(name = "MsSolicitudAdjuntos.findByTerminalCrea", query = "SELECT m FROM MsSolicitudAdjuntos m WHERE m.terminalCrea = :terminalCrea"),
-    @NamedQuery(name = "MsSolicitudAdjuntos.findByFechaHoraCrea", query = "SELECT m FROM MsSolicitudAdjuntos m WHERE m.fechaHoraCrea = :fechaHoraCrea")})
-public class MsSolicitudAdjuntos implements Serializable {
+    @NamedQuery(name = "MsGestiones.findAll", query = "SELECT m FROM MsGestiones m"),
+    @NamedQuery(name = "MsGestiones.findById", query = "SELECT m FROM MsGestiones m WHERE m.id = :id"),
+    @NamedQuery(name = "MsGestiones.findByPublica", query = "SELECT m FROM MsGestiones m WHERE m.publica = :publica"),
+    @NamedQuery(name = "MsGestiones.findByDescripcion", query = "SELECT m FROM MsGestiones m WHERE m.descripcion = :descripcion"),
+    @NamedQuery(name = "MsGestiones.findByUsuarioCrea", query = "SELECT m FROM MsGestiones m WHERE m.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "MsGestiones.findByTerminalCrea", query = "SELECT m FROM MsGestiones m WHERE m.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "MsGestiones.findByFechaHoraCrea", query = "SELECT m FROM MsGestiones m WHERE m.fechaHoraCrea = :fechaHoraCrea")})
+public class MsGestiones implements Serializable {
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -50,19 +49,13 @@ public class MsSolicitudAdjuntos implements Serializable {
     private Integer id;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 256)
-    @Column(name = "nombre_archivo")
-    private String nombreArchivo;
+    @Column(name = "publica")
+    private boolean publica;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 512)
-    @Column(name = "ruta")
-    private String ruta;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 128)
-    @Column(name = "archivo")
-    private String archivo;
+    @Size(min = 1, max = 4096)
+    @Column(name = "descripcion")
+    private String descripcion;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
@@ -81,19 +74,21 @@ public class MsSolicitudAdjuntos implements Serializable {
     @JoinColumn(name = "ms_solicitudes_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private MsSolicitudes msSolicitudesId;
+    @JoinColumn(name = "ms_tikets_id", referencedColumnName = "id")
+    @ManyToOne
+    private MsTikets msTiketsId;
 
-    public MsSolicitudAdjuntos() {
+    public MsGestiones() {
     }
 
-    public MsSolicitudAdjuntos(Integer id) {
+    public MsGestiones(Integer id) {
         this.id = id;
     }
 
-    public MsSolicitudAdjuntos(Integer id, String nombreArchivo, String ruta, String archivo, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public MsGestiones(Integer id, boolean publica, String descripcion, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
-        this.nombreArchivo = nombreArchivo;
-        this.ruta = ruta;
-        this.archivo = archivo;
+        this.publica = publica;
+        this.descripcion = descripcion;
         this.usuarioCrea = usuarioCrea;
         this.terminalCrea = terminalCrea;
         this.fechaHoraCrea = fechaHoraCrea;
@@ -107,28 +102,20 @@ public class MsSolicitudAdjuntos implements Serializable {
         this.id = id;
     }
 
-    public String getNombreArchivo() {
-        return nombreArchivo;
+    public boolean getPublica() {
+        return publica;
     }
 
-    public void setNombreArchivo(String nombreArchivo) {
-        this.nombreArchivo = nombreArchivo;
+    public void setPublica(boolean publica) {
+        this.publica = publica;
     }
 
-    public String getRuta() {
-        return ruta;
+    public String getDescripcion() {
+        return descripcion;
     }
 
-    public void setRuta(String ruta) {
-        this.ruta = ruta;
-    }
-
-    public String getArchivo() {
-        return archivo;
-    }
-
-    public void setArchivo(String archivo) {
-        this.archivo = archivo;
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
     }
 
     public String getUsuarioCrea() {
@@ -163,6 +150,14 @@ public class MsSolicitudAdjuntos implements Serializable {
         this.msSolicitudesId = msSolicitudesId;
     }
 
+    public MsTikets getMsTiketsId() {
+        return msTiketsId;
+    }
+
+    public void setMsTiketsId(MsTikets msTiketsId) {
+        this.msTiketsId = msTiketsId;
+    }
+
     @Override
     public int hashCode() {
         int hash = 0;
@@ -173,10 +168,10 @@ public class MsSolicitudAdjuntos implements Serializable {
     @Override
     public boolean equals(Object object) {
         // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof MsSolicitudAdjuntos)) {
+        if (!(object instanceof MsGestiones)) {
             return false;
         }
-        MsSolicitudAdjuntos other = (MsSolicitudAdjuntos) object;
+        MsGestiones other = (MsGestiones) object;
         if ((this.id == null && other.id != null) || (this.id != null && !this.id.equals(other.id))) {
             return false;
         }
@@ -185,7 +180,7 @@ public class MsSolicitudAdjuntos implements Serializable {
 
     @Override
     public String toString() {
-        return "com.saviasaludeps.intrasavia.ejb.entidades.MsSolicitudAdjuntos[ id=" + id + " ]";
+        return "com.saviasaludeps.intrasavia.ejb.entidades.MsGestiones[ id=" + id + " ]";
     }
     
 }

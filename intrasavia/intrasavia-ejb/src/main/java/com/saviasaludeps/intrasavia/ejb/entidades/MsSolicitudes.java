@@ -38,14 +38,11 @@ import javax.xml.bind.annotation.XmlTransient;
 @NamedQueries({
     @NamedQuery(name = "MsSolicitudes.findAll", query = "SELECT m FROM MsSolicitudes m"),
     @NamedQuery(name = "MsSolicitudes.findById", query = "SELECT m FROM MsSolicitudes m WHERE m.id = :id"),
-    @NamedQuery(name = "MsSolicitudes.findByMaeTipoSolicitudId", query = "SELECT m FROM MsSolicitudes m WHERE m.maeTipoSolicitudId = :maeTipoSolicitudId"),
-    @NamedQuery(name = "MsSolicitudes.findByMaeTipoSolicitudNombre", query = "SELECT m FROM MsSolicitudes m WHERE m.maeTipoSolicitudNombre = :maeTipoSolicitudNombre"),
-    @NamedQuery(name = "MsSolicitudes.findByMaeTipoSolicitudValor", query = "SELECT m FROM MsSolicitudes m WHERE m.maeTipoSolicitudValor = :maeTipoSolicitudValor"),
-    @NamedQuery(name = "MsSolicitudes.findByResumen", query = "SELECT m FROM MsSolicitudes m WHERE m.resumen = :resumen"),
+    @NamedQuery(name = "MsSolicitudes.findByNombre", query = "SELECT m FROM MsSolicitudes m WHERE m.nombre = :nombre"),
     @NamedQuery(name = "MsSolicitudes.findByDescripcion", query = "SELECT m FROM MsSolicitudes m WHERE m.descripcion = :descripcion"),
-    @NamedQuery(name = "MsSolicitudes.findByMaeServicioId", query = "SELECT m FROM MsSolicitudes m WHERE m.maeServicioId = :maeServicioId"),
-    @NamedQuery(name = "MsSolicitudes.findByMaeServicioCodigo", query = "SELECT m FROM MsSolicitudes m WHERE m.maeServicioCodigo = :maeServicioCodigo"),
-    @NamedQuery(name = "MsSolicitudes.findByMaeServicioValor", query = "SELECT m FROM MsSolicitudes m WHERE m.maeServicioValor = :maeServicioValor"),
+    @NamedQuery(name = "MsSolicitudes.findByMaeEstadoId", query = "SELECT m FROM MsSolicitudes m WHERE m.maeEstadoId = :maeEstadoId"),
+    @NamedQuery(name = "MsSolicitudes.findByMaeEstadoCodigo", query = "SELECT m FROM MsSolicitudes m WHERE m.maeEstadoCodigo = :maeEstadoCodigo"),
+    @NamedQuery(name = "MsSolicitudes.findByMaeEstadoValor", query = "SELECT m FROM MsSolicitudes m WHERE m.maeEstadoValor = :maeEstadoValor"),
     @NamedQuery(name = "MsSolicitudes.findByUsuarioCrea", query = "SELECT m FROM MsSolicitudes m WHERE m.usuarioCrea = :usuarioCrea"),
     @NamedQuery(name = "MsSolicitudes.findByTerminalCrea", query = "SELECT m FROM MsSolicitudes m WHERE m.terminalCrea = :terminalCrea"),
     @NamedQuery(name = "MsSolicitudes.findByFechaHoraCrea", query = "SELECT m FROM MsSolicitudes m WHERE m.fechaHoraCrea = :fechaHoraCrea"),
@@ -62,40 +59,28 @@ public class MsSolicitudes implements Serializable {
     private Integer id;
     @Basic(optional = false)
     @NotNull
-    @Column(name = "mae_tipo_solicitud_id")
-    private int maeTipoSolicitudId;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 16)
-    @Column(name = "mae_tipo_solicitud_nombre")
-    private String maeTipoSolicitudNombre;
-    @Basic(optional = false)
-    @NotNull
     @Size(min = 1, max = 128)
-    @Column(name = "mae_tipo_solicitud_valor")
-    private String maeTipoSolicitudValor;
+    @Column(name = "nombre")
+    private String nombre;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 128)
-    @Column(name = "resumen")
-    private String resumen;
-    @Size(max = 2046)
+    @Size(min = 1, max = 4096)
     @Column(name = "descripcion")
     private String descripcion;
     @Basic(optional = false)
     @NotNull
-    @Column(name = "mae_servicio_id")
-    private int maeServicioId;
+    @Column(name = "mae_estado_id")
+    private int maeEstadoId;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 16)
-    @Column(name = "mae_servicio_codigo")
-    private String maeServicioCodigo;
+    @Column(name = "mae_estado_codigo")
+    private String maeEstadoCodigo;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
-    @Column(name = "mae_servicio_valor")
-    private String maeServicioValor;
+    @Column(name = "mae_estado_valor")
+    private String maeEstadoValor;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
@@ -121,15 +106,23 @@ public class MsSolicitudes implements Serializable {
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "msSolicitudesId")
-    private List<MsRequerimientos> msRequerimientosList;
+    private List<MsHistoricos> msHistoricosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "msSolicitudesId")
-    private List<MsSolicitudAdjuntos> msSolicitudAdjuntosList;
+    private List<MsTikets> msTiketsList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "msSolicitudesId")
+    private List<MsGestiones> msGestionesList;
     @JoinColumn(name = "gn_usuarios_id_responsable", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private GnUsuarios gnUsuariosIdResponsable;
-    @JoinColumn(name = "ms_solicitantes_id", referencedColumnName = "id")
+    @JoinColumn(name = "int_personas_id_solicita", referencedColumnName = "id")
     @ManyToOne(optional = false)
-    private MsSolicitantes msSolicitantesId;
+    private IntPersonas intPersonasIdSolicita;
+    @JoinColumn(name = "ms_categorias_id", referencedColumnName = "id")
+    @ManyToOne
+    private MsCategorias msCategoriasId;
+    @JoinColumn(name = "ms_servicios_id", referencedColumnName = "id")
+    @ManyToOne
+    private MsServicios msServiciosId;
 
     public MsSolicitudes() {
     }
@@ -138,15 +131,13 @@ public class MsSolicitudes implements Serializable {
         this.id = id;
     }
 
-    public MsSolicitudes(Integer id, int maeTipoSolicitudId, String maeTipoSolicitudNombre, String maeTipoSolicitudValor, String resumen, int maeServicioId, String maeServicioCodigo, String maeServicioValor, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public MsSolicitudes(Integer id, String nombre, String descripcion, int maeEstadoId, String maeEstadoCodigo, String maeEstadoValor, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
-        this.maeTipoSolicitudId = maeTipoSolicitudId;
-        this.maeTipoSolicitudNombre = maeTipoSolicitudNombre;
-        this.maeTipoSolicitudValor = maeTipoSolicitudValor;
-        this.resumen = resumen;
-        this.maeServicioId = maeServicioId;
-        this.maeServicioCodigo = maeServicioCodigo;
-        this.maeServicioValor = maeServicioValor;
+        this.nombre = nombre;
+        this.descripcion = descripcion;
+        this.maeEstadoId = maeEstadoId;
+        this.maeEstadoCodigo = maeEstadoCodigo;
+        this.maeEstadoValor = maeEstadoValor;
         this.usuarioCrea = usuarioCrea;
         this.terminalCrea = terminalCrea;
         this.fechaHoraCrea = fechaHoraCrea;
@@ -160,36 +151,12 @@ public class MsSolicitudes implements Serializable {
         this.id = id;
     }
 
-    public int getMaeTipoSolicitudId() {
-        return maeTipoSolicitudId;
+    public String getNombre() {
+        return nombre;
     }
 
-    public void setMaeTipoSolicitudId(int maeTipoSolicitudId) {
-        this.maeTipoSolicitudId = maeTipoSolicitudId;
-    }
-
-    public String getMaeTipoSolicitudNombre() {
-        return maeTipoSolicitudNombre;
-    }
-
-    public void setMaeTipoSolicitudNombre(String maeTipoSolicitudNombre) {
-        this.maeTipoSolicitudNombre = maeTipoSolicitudNombre;
-    }
-
-    public String getMaeTipoSolicitudValor() {
-        return maeTipoSolicitudValor;
-    }
-
-    public void setMaeTipoSolicitudValor(String maeTipoSolicitudValor) {
-        this.maeTipoSolicitudValor = maeTipoSolicitudValor;
-    }
-
-    public String getResumen() {
-        return resumen;
-    }
-
-    public void setResumen(String resumen) {
-        this.resumen = resumen;
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
     }
 
     public String getDescripcion() {
@@ -200,28 +167,28 @@ public class MsSolicitudes implements Serializable {
         this.descripcion = descripcion;
     }
 
-    public int getMaeServicioId() {
-        return maeServicioId;
+    public int getMaeEstadoId() {
+        return maeEstadoId;
     }
 
-    public void setMaeServicioId(int maeServicioId) {
-        this.maeServicioId = maeServicioId;
+    public void setMaeEstadoId(int maeEstadoId) {
+        this.maeEstadoId = maeEstadoId;
     }
 
-    public String getMaeServicioCodigo() {
-        return maeServicioCodigo;
+    public String getMaeEstadoCodigo() {
+        return maeEstadoCodigo;
     }
 
-    public void setMaeServicioCodigo(String maeServicioCodigo) {
-        this.maeServicioCodigo = maeServicioCodigo;
+    public void setMaeEstadoCodigo(String maeEstadoCodigo) {
+        this.maeEstadoCodigo = maeEstadoCodigo;
     }
 
-    public String getMaeServicioValor() {
-        return maeServicioValor;
+    public String getMaeEstadoValor() {
+        return maeEstadoValor;
     }
 
-    public void setMaeServicioValor(String maeServicioValor) {
-        this.maeServicioValor = maeServicioValor;
+    public void setMaeEstadoValor(String maeEstadoValor) {
+        this.maeEstadoValor = maeEstadoValor;
     }
 
     public String getUsuarioCrea() {
@@ -273,21 +240,30 @@ public class MsSolicitudes implements Serializable {
     }
 
     @XmlTransient
-    public List<MsRequerimientos> getMsRequerimientosList() {
-        return msRequerimientosList;
+    public List<MsHistoricos> getMsHistoricosList() {
+        return msHistoricosList;
     }
 
-    public void setMsRequerimientosList(List<MsRequerimientos> msRequerimientosList) {
-        this.msRequerimientosList = msRequerimientosList;
+    public void setMsHistoricosList(List<MsHistoricos> msHistoricosList) {
+        this.msHistoricosList = msHistoricosList;
     }
 
     @XmlTransient
-    public List<MsSolicitudAdjuntos> getMsSolicitudAdjuntosList() {
-        return msSolicitudAdjuntosList;
+    public List<MsTikets> getMsTiketsList() {
+        return msTiketsList;
     }
 
-    public void setMsSolicitudAdjuntosList(List<MsSolicitudAdjuntos> msSolicitudAdjuntosList) {
-        this.msSolicitudAdjuntosList = msSolicitudAdjuntosList;
+    public void setMsTiketsList(List<MsTikets> msTiketsList) {
+        this.msTiketsList = msTiketsList;
+    }
+
+    @XmlTransient
+    public List<MsGestiones> getMsGestionesList() {
+        return msGestionesList;
+    }
+
+    public void setMsGestionesList(List<MsGestiones> msGestionesList) {
+        this.msGestionesList = msGestionesList;
     }
 
     public GnUsuarios getGnUsuariosIdResponsable() {
@@ -298,12 +274,28 @@ public class MsSolicitudes implements Serializable {
         this.gnUsuariosIdResponsable = gnUsuariosIdResponsable;
     }
 
-    public MsSolicitantes getMsSolicitantesId() {
-        return msSolicitantesId;
+    public IntPersonas getIntPersonasIdSolicita() {
+        return intPersonasIdSolicita;
     }
 
-    public void setMsSolicitantesId(MsSolicitantes msSolicitantesId) {
-        this.msSolicitantesId = msSolicitantesId;
+    public void setIntPersonasIdSolicita(IntPersonas intPersonasIdSolicita) {
+        this.intPersonasIdSolicita = intPersonasIdSolicita;
+    }
+
+    public MsCategorias getMsCategoriasId() {
+        return msCategoriasId;
+    }
+
+    public void setMsCategoriasId(MsCategorias msCategoriasId) {
+        this.msCategoriasId = msCategoriasId;
+    }
+
+    public MsServicios getMsServiciosId() {
+        return msServiciosId;
+    }
+
+    public void setMsServiciosId(MsServicios msServiciosId) {
+        this.msServiciosId = msServiciosId;
     }
 
     @Override
