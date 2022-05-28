@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.ejb.servicios.administracion;
 
 
 import com.saviasaludeps.intrasavia.dominio.administracion.MaestroAccion;
+import com.saviasaludeps.intrasavia.dominio.administracion.MaestroTipo;
 import com.saviasaludeps.intrasavia.ejb.entidades.GnMaestroAcciones;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroAccionRemoto;
@@ -178,7 +179,7 @@ public class MaestroAccionServicio extends GenericoServicio implements MaestroAc
     public static MaestroAccion castEntidadNegocio(GnMaestroAcciones per) {
         MaestroAccion obj = new MaestroAccion();
         obj.setId(per.getId());
-        obj.setMaestrosTipo(per.getMaestrosTipo());
+        obj.setMaestrosTipo(new MaestroTipo(per.getMaestrosTipo()));
         obj.setIdGrupo(per.getGrupoId());
         obj.setNombre(per.getNombre());
         obj.setDescripcion(per.getDescripcion());
@@ -188,7 +189,7 @@ public class MaestroAccionServicio extends GenericoServicio implements MaestroAc
     public static GnMaestroAcciones castNegocioEntidad(MaestroAccion obj) {
         GnMaestroAcciones per = new GnMaestroAcciones();
         per.setId(obj.getId());
-        per.setMaestrosTipo(obj.getMaestrosTipo());
+        per.setMaestrosTipo(obj.getMaestrosTipo().getTipo());
         per.setGrupoId(obj.getIdGrupo());
         per.setNombre(obj.getNombre());
         per.setDescripcion(obj.getDescripcion());

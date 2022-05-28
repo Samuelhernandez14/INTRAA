@@ -17,10 +17,18 @@ public class MaestroAccion implements Serializable{
     public static final int TIPO_PRODUCTO_SERVICIO = 9;
 
     private Integer id;
-    private String maestrosTipo;
+    private MaestroTipo maestrosTipo;
     private String nombre;
     private String descripcion;
     private Integer idGrupo;
+    
+    public MaestroAccion() {
+        
+    }
+    
+    public MaestroAccion(int id) {
+        this.id = id;
+    }
 
     public Integer getId() {
         return id;
@@ -30,11 +38,11 @@ public class MaestroAccion implements Serializable{
         this.id = id;
     }
 
-    public String getMaestrosTipo() {
+    public MaestroTipo getMaestrosTipo() {
         return maestrosTipo;
     }
 
-    public void setMaestrosTipo(String maestrosTipo) {
+    public void setMaestrosTipo(MaestroTipo maestrosTipo) {
         this.maestrosTipo = maestrosTipo;
     }
 
@@ -60,8 +68,7 @@ public class MaestroAccion implements Serializable{
 
     public void setIdGrupo(Integer idGrupo) {
         this.idGrupo = idGrupo;
-    }
-    
+    }    
     
     
 }

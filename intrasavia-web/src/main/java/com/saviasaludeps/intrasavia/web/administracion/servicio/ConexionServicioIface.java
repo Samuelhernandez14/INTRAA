@@ -12,7 +12,6 @@ import com.saviasaludeps.intrasavia.dominio.administracion.ModuloManual;
 import com.saviasaludeps.intrasavia.dominio.administracion.ModuloVersion;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.web.conexion.bean.ContrasenaBean;
-import com.saviasaludeps.intrasavia.web.conexion.bean.LoginBean;
 import java.util.List;
 
 /**
@@ -72,7 +71,7 @@ public interface ConexionServicioIface {
     
     /**
      * Método para consultar la versión actual del sistema
-     * @param bean
+     * @return 
      * @throws Exception 
      */
     ModuloVersion consultarVersion() throws Exception;

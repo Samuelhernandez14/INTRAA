@@ -6,9 +6,12 @@ package com.saviasaludeps.intrasavia.ejb.servicios.administracion;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.MaestroAccion;
+import com.saviasaludeps.intrasavia.dominio.administracion.MaestroTipo;
+import com.saviasaludeps.intrasavia.dominio.administracion.Perfil;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.GnMaestroAccionRelaciones;
 import com.saviasaludeps.intrasavia.ejb.entidades.GnMaestroAcciones;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnMaestroTipos;
 import com.saviasaludeps.intrasavia.ejb.entidades.GnMaestros;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
@@ -18,7 +21,6 @@ import java.util.List;
 import java.util.Map;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
-import javax.persistence.EntityManager;
 import javax.persistence.NoResultException;
 import javax.persistence.Query;
 
@@ -34,12 +36,31 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
         int cant = 0;
         try {
-            String strQuery = "SELECT COUNT(m) FROM GnMaestros m "
-                    + "WHERE 1 = 1 ";
+            String strQuery = "SELECT COUNT(m) FROM GnMaestros m ";
+            Object objeto = paramConsulta.getParametroConsulta1();
+            if (objeto == null) {//Tiene permisos de verlos a todos
+                strQuery += "WHERE 1 = 1 ";
+            } else {//Solo puede ver los que tienen permisos asignados
+                strQuery += "INNER JOIN GnMaestroTipos t ON t.tipo = m.tipo ";
+                List<Perfil> listaPerfiles = (List<Perfil>) objeto;
+                String sqlPerfiles = null;
+                for (Perfil per : listaPerfiles) {
+                    if (sqlPerfiles == null) {
+                        sqlPerfiles = "t.gnPerfilesId.id = " + per.getId() + " ";
+                    } else {
+                        sqlPerfiles += "OR t.gnPerfilesId.id = " + per.getId() + " ";
+                    }
+                }
+                if (sqlPerfiles != null) {
+                    strQuery += "WHERE " + "(" + sqlPerfiles + ") ";
+                } else {
+                    strQuery += "WHERE 1 = 1 ";
+                }
+            }
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
-                        case "tipo":
+                        case "maestroTipo.tipo":
                             strQuery += "AND m.tipo = '" + (String) e.getValue() + "' ";
                             break;
                         case "nombre":
@@ -70,12 +91,31 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     public List<Maestro> consultarLista(ParamConsulta paramConsulta) throws Exception {
         List<Maestro> listResult = new ArrayList();
         try {
-            String strQuery = "FROM GnMaestros m "
-                    + "WHERE 1 = 1 ";
+            String strQuery = "SELECT m FROM GnMaestros m ";
+            Object objeto = paramConsulta.getParametroConsulta1();
+            if (objeto == null) {//Tiene permisos de verlos a todos
+                strQuery += "WHERE 1 = 1 ";
+            } else {//Solo puede ver los que tienen permisos asignados
+                strQuery += "INNER JOIN GnMaestroTipos t ON t.tipo = m.tipo ";
+                List<Perfil> listaPerfiles = (List<Perfil>) objeto;
+                String sqlPerfiles = null;
+                for (Perfil per : listaPerfiles) {
+                    if (sqlPerfiles == null) {
+                        sqlPerfiles = "t.gnPerfilesId.id = " + per.getId() + " ";
+                    } else {
+                        sqlPerfiles += "OR t.gnPerfilesId.id = " + per.getId() + " ";
+                    }
+                }
+                if (sqlPerfiles != null) {
+                    strQuery += "WHERE " + "(" + sqlPerfiles + ") ";
+                } else {
+                    strQuery += "WHERE 1 = 1 ";
+                }
+            }
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
-                        case "tipo":
+                        case "maestroTipo.tipo":
                             strQuery += "AND m.tipo = '" + (String) e.getValue() + "' ";
                             break;
                         case "nombre":
@@ -145,13 +185,13 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
         }
         return objRes;
     }
-    
-     @Override
+
+    @Override
     public Maestro consultarPorValorTipo(String valor, String tipo) throws Exception {
         Maestro objRes = null;
         try {
             String strQuery = "FROM GnMaestros m "
-                    + "WHERE m.valor ='" + valor 
+                    + "WHERE m.valor ='" + valor
                     + "' AND m.tipo='" + tipo + "'";
             objRes = castEntidadNegocio((GnMaestros) getEntityManager().createQuery(strQuery).getSingleResult());
         } catch (NoResultException e) {
@@ -217,7 +257,31 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
         List<Maestro> listResult = new ArrayList();
         String strQuery = "FROM GnMaestros e "
                 + "WHERE e.tipo = '" + tipo + "' "
-                + "AND e.activo = 1";
+                + "AND e.activo = 1 "
+                + "ORDER BY e.nombre ";
+        try {
+            Query query = getEntityManager().createQuery(strQuery);
+            List<GnMaestros> list = query.getResultList();
+            for (GnMaestros obj : list) {
+                listResult.add(castEntidadNegocio(obj));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+
+    @Override
+    public List<Maestro> consultarPorTipoHijo(String tipo) throws Exception {
+        List<Maestro> listResult = new ArrayList();
+        String strQuery = "SELECT m FROM GnMaestros m "
+                + "INNER JOIN GnMaestroTipos mth ON m.tipo.tipo = mth.gnMaestroTiposTipo.tipo "
+                + "WHERE mth.tipo = '" + tipo + "' "
+                + "ORDER BY m.nombre ";
         try {
             Query query = getEntityManager().createQuery(strQuery);
             List<GnMaestros> list = query.getResultList();
@@ -253,27 +317,6 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
             Exception(CONSULTAR_TODOS, e);
         } finally {
             cerrarEntityManager();
-        }
-        return hashResult;
-    }
-
-    public static HashMap<Integer, Maestro> consultarHashPorTipo(String tipo, EntityManager em) throws Exception {
-        HashMap<Integer, Maestro> hashResult = new HashMap();
-        String strQuery = "FROM GnMaestros e "
-                + "WHERE e.tipo = '" + tipo + "' "
-                + "AND e.activo = 1";
-        try {
-            Query query = em.createQuery(strQuery);
-            List<GnMaestros> list = query.getResultList();
-            for (GnMaestros per : list) {
-                Maestro obj = castEntidadNegocio(per);
-                hashResult.put(obj.getId(), obj);
-            }
-        } catch (NoResultException e) {
-            hashResult = new HashMap();
-        } catch (Exception e) {
-            hashResult = new HashMap();
-        } finally {
         }
         return hashResult;
     }
@@ -323,27 +366,6 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     }
 
     @Override
-    public HashMap<Integer, Maestro> consultarAnexosHash() throws Exception {
-        HashMap<Integer, Maestro> hashResult = new HashMap();
-        String strQuery = "FROM GnMaestros e WHERE tipo <> '04' AND tipo <> '09'";
-        try {
-            Query query = getEntityManager().createQuery(strQuery);
-            List<GnMaestros> list = query.getResultList();
-            for (GnMaestros per : list) {
-                Maestro obj = castEntidadNegocio(per);
-                hashResult.put(obj.getId(), obj);
-            }
-        } catch (NoResultException e) {
-            hashResult = new HashMap();
-        } catch (Exception e) {
-            Exception(CONSULTAR_TODOS, e);
-        } finally {
-            cerrarEntityManager();
-        }
-        return hashResult;
-    }
-
-    @Override
     public List<Maestro> consultarLista() throws Exception {
         List<Maestro> listResult = new ArrayList();
         String strQuery = "FROM GnMaestros e ";
@@ -364,10 +386,34 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     }
 
     @Override
-    public List<MaestroAccion> consultarAcciones(String tipo) throws Exception {
+    public List<Maestro> consultarPorTipoYOrdenPorId(String tipo) throws Exception {
+        List<Maestro> listResult = new ArrayList();
+        String strQuery = "FROM GnMaestros m "
+                + "WHERE m.tipo = '" + tipo + "' "
+                + "AND m.activo = 1 "
+                + "ORDER BY m.id ";
+        try {
+            Query query = getEntityManager().createQuery(strQuery);
+            List<GnMaestros> list = query.getResultList();
+            for (GnMaestros obj : list) {
+                listResult.add(castEntidadNegocio(obj));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+
+    @Override
+    public List<MaestroAccion> consultarAccionesPorTipo(String tipo) throws Exception {
         List<MaestroAccion> listResult = new ArrayList();
-        String strQuery = "FROM GnMaestroAcciones "
-                + "WHERE maestrosTipo = :tipo";
+        String strQuery = "FROM GnMaestroAcciones a "
+                + "WHERE a.maestrosTipo.tipo = :tipo "
+                + "AND a.maestrosTipo.activo = 1 ";
         try {
             Query query = getEntityManager().createQuery(strQuery)
                     .setParameter("tipo", tipo);
@@ -375,7 +421,11 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
             for (GnMaestroAcciones per : list) {
                 MaestroAccion obj = new MaestroAccion();
                 obj.setId(per.getId());
-                obj.setMaestrosTipo(per.getMaestrosTipo());
+                obj.setMaestrosTipo(
+                        new MaestroTipo(
+                                per.getMaestrosTipo()
+                        )
+                );
                 obj.setNombre(per.getNombre());
                 obj.setDescripcion(per.getDescripcion());
                 listResult.add(obj);
@@ -390,14 +440,86 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
         return listResult;
     }
 
+    @Override
+    public MaestroAccion consultarAcciones(int id) throws Exception {
+        MaestroAccion obj = null;
+        String strQuery = "FROM GnMaestroAcciones a "
+                + "WHERE a.id = " + id
+                + "AND a.maestrosTipo.activo = 1 ";
+        try {
+            Query query = getEntityManager().createQuery(strQuery);
+            GnMaestroAcciones per = (GnMaestroAcciones) query.getSingleResult();
+            if (per != null) {
+                obj = new MaestroAccion();
+                obj.setId(per.getId());
+                obj.setMaestrosTipo(new MaestroTipo(
+                        per.getMaestrosTipo()/*.getTipo,
+                        per.getMaestrosTipo().getNombre(),
+                        per.getMaestrosTipo().getActivo()*/
+                ));
+                obj.setIdGrupo(per.getGrupoId());
+                obj.setNombre(per.getNombre());
+                obj.setDescripcion(per.getDescripcion());
+            }
+        } catch (NoResultException e) {
+            obj = null;
+        } catch (Exception e) {
+            obj = null;
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return obj;
+    }
+
     public static Maestro castEntidadNegocio(GnMaestros per) {
         Maestro obj = new Maestro();
         obj.setId(per.getId());
-        obj.setTipo(per.getTipo());
+        obj.setTipo(per.getTipo());//.getTipo());
+        obj.setMaestroTipo(new MaestroTipo(
+                per.getTipo())/*.getTipo(),
+                per.getTipo().getNombre(),
+                per.getTipo().getActivo())*/
+        );
         obj.setNombre(per.getNombre());
         obj.setValor(per.getValor());
         obj.setDescripcion(per.getDescripcion());
         obj.setActivo(per.getActivo());
+        if (per.getTipo() != null) {
+            MaestroTipo tipo = new MaestroTipo(
+                    per.getTipo()/*.getTipo(),
+                    per.getTipo().getNombre(),
+                    per.getTipo().getActivo()*/
+            );
+            obj.setMaestroTipo(tipo);
+        }
+//        if (per.getGnMaestroAccionesId() != null) {
+//            MaestroAccion ma = new MaestroAccion();
+//            ma.setId(per.getGnMaestroAccionesId().getId());
+//            ma.setMaestrosTipo(
+//                    new MaestroTipo(
+//                            per.getGnMaestroAccionesId().getMaestrosTipo().getTipo(),
+//                            per.getGnMaestroAccionesId().getMaestrosTipo().getNombre(),
+//                            per.getGnMaestroAccionesId().getMaestrosTipo().getActivo()
+//                    )
+//            );
+//            ma.setNombre(per.getGnMaestroAccionesId().getNombre());
+//            ma.setDescripcion(per.getGnMaestroAccionesId().getDescripcion());
+//            obj.setMaestroAccion(ma);
+//        }
+        //2021-05-06 jyperez adicionamos la validación del objeto Maestro existente
+//        //objetos
+//        if (per.getGnMaestrosId() != null) {
+//            obj.setMaestro(new Maestro(
+//                    per.getGnMaestrosId().getId(),
+//                    per.getGnMaestrosId().getNombre(),
+//                    per.getGnMaestrosId().getTipo().getTipo(),
+//                    per.getGnMaestrosId().getValor(),
+//                    per.getGnMaestrosId().getDescripcion(),
+//                    per.getGnMaestrosId().getActivo()
+//            ));
+//        }
+        //Se recorre la lista de padres
         if (per.getGnMaestroAccionRelacionesList() != null) {
             obj.setMaestroAcciones(castListEntidadNegocioAcciones(per.getGnMaestroAccionRelacionesList()));
         }
@@ -414,11 +536,20 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     public static GnMaestros castNegocioEntidad(Maestro obj) {
         GnMaestros per = new GnMaestros();
         per.setId(obj.getId());
-        per.setTipo(obj.getTipo());
+        per.setTipo(obj.getTipo());//new GnMaestroTipos(obj.getTipo()));
         per.setNombre(obj.getNombre());
         per.setValor(obj.getValor());
         per.setDescripcion(obj.getDescripcion());
         per.setActivo(obj.isActivo());
+        if (obj.getMaestroTipo() != null && obj.getMaestroTipo().getTipo() != null) {
+            per.setTipo(obj.getMaestroTipo().getTipo());//new GnMaestroTipos(obj.getMaestroTipo().getTipo()));
+        }
+//        if (obj.getMaestro() != null && obj.getMaestro().getId() != null) {
+//            per.setGnMaestrosId(new GnMaestros(obj.getMaestro().getId()));
+//        }
+//        if (obj.getMaestroAccion() != null && obj.getMaestroAccion().getId() != null) {
+//            per.setGnMaestroAccionesId(new GnMaestroAcciones(obj.getMaestroAccion().getId()));
+//        }
         //Auditoría
         per.setUsuarioCrea(obj.getUsuarioCrea());
         per.setTerminalCrea(obj.getTerminalCrea());
@@ -429,6 +560,209 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
         return per;
     }
     
+    @Override
+    public HashMap<Integer, Maestro> consultarHashPorPadre(int idPadre) throws Exception {
+        HashMap<Integer, Maestro> hashResult = new HashMap();
+        String strQuery = "FROM GnMaestros m "
+                + "WHERE m.gnMaestrosId.id = " + idPadre;
+        try {
+            Query query = getEntityManager().createQuery(strQuery);
+            List<GnMaestros> list = query.getResultList();
+            for (GnMaestros per : list) {
+                Maestro obj = castEntidadNegocio(per);
+                hashResult.put(obj.getId(), obj);
+            }
+        } catch (NoResultException e) {
+            hashResult = new HashMap();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return hashResult;
+    }
+
+    @Override
+    public List<Maestro> consultarListaPorPadre(String tipo, int idPadre) throws Exception {
+        List<Maestro> listResult = new ArrayList();
+        String strQuery = "SELECT hijo "
+                + "FROM GnMaestroRelaciones AS relacion "
+                + "INNER JOIN relacion.gnMaestrosIdPadre AS padre "
+                + "INNER JOIN relacion.gnMaestrosIdHijo AS hijo "
+                + "WHERE hijo.tipo = '" + tipo + "' "
+                + "AND padre.id = " + idPadre + " "
+                + "AND hijo.activo = true";
+        try {
+            Query query = getEntityManager().createQuery(strQuery);
+            List<GnMaestros> list = query.getResultList();
+            for (GnMaestros obj : list) {
+                listResult.add(castEntidadNegocio(obj));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+    
+@Override
+    public List<Maestro> consultarListaPorPadre(String tipo, int idPadre1, int idPadre2) throws Exception {
+        List<Maestro> listResult = new ArrayList();
+        String strQuery = "SELECT hijo "
+                + "FROM GnMaestroRelaciones AS relacion "
+                + "INNER JOIN relacion.gnMaestrosIdPadre AS padre "
+                + "INNER JOIN relacion.gnMaestrosIdHijo AS hijo "
+                + "WHERE hijo.tipo = '" + tipo + "' "
+                + "AND hijo.activo = true "
+                + "AND padre.id = " + idPadre1 + " "
+                + "AND hijo.id IN ( SELECT gnMaestrosIdHijo.id FROM GnMaestroRelaciones AS relacion2 "
+                + "WHERE relacion2.gnMaestrosIdPadre.id = " + idPadre2 + " ) ";
+        try {
+            Query query = getEntityManager().createQuery(strQuery);
+            List<GnMaestros> list = query.getResultList();
+            for (GnMaestros obj : list) {
+                listResult.add(castEntidadNegocio(obj));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+    
+    @Override
+    public List<Maestro> consultarListaPorPadre(String tipo, int idPadre1, int idPadre2, int idPadre3) throws Exception {
+        List<Maestro> listResult = new ArrayList();
+        String strQuery = "SELECT hijo "
+                + "FROM GnMaestroRelaciones AS relacion "
+                + "INNER JOIN relacion.gnMaestrosIdPadre AS padre "
+                + "INNER JOIN relacion.gnMaestrosIdHijo AS hijo "
+                + "WHERE hijo.tipo = '" + tipo + "' "
+                + "AND hijo.activo = true "
+                + "AND padre.id = " + idPadre1 + " "
+                + "AND hijo.id IN ( SELECT gnMaestrosIdHijo.id FROM GnMaestroRelaciones AS relacion2 "
+                + "WHERE relacion2.gnMaestrosIdPadre.id = " + idPadre2 + " ) "
+                + "AND hijo.id IN ( SELECT gnMaestrosIdHijo.id FROM GnMaestroRelaciones AS relacion3 "
+                + "WHERE relacion3.gnMaestrosIdPadre.id = " + idPadre3 + " ) ";
+        try {
+            Query query = getEntityManager().createQuery(strQuery);
+            List<GnMaestros> list = query.getResultList();
+            for (GnMaestros obj : list) {
+                listResult.add(castEntidadNegocio(obj));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+    
+    @Override
+    public List<Maestro> consultarListaPorPadre(String tipo, String valorPadre) throws Exception {
+        List<Maestro> listResult = new ArrayList();
+        String strQuery = "SELECT hijo "
+                + "FROM GnMaestroRelaciones AS relacion "
+                + "INNER JOIN relacion.gnMaestrosIdPadre AS padre "
+                + "INNER JOIN relacion.gnMaestrosIdHijo AS hijo "
+                + "WHERE hijo.tipo.tipo = '" + tipo + "' "
+                + "AND padre.valor = '" + valorPadre + "' "
+                + "AND hijo.activo = true";
+        try {
+            Query query = getEntityManager().createQuery(strQuery);
+            List<GnMaestros> list = query.getResultList();
+            for (GnMaestros obj : list) {
+                listResult.add(castEntidadNegocio(obj));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+    
+    @Override
+    public boolean isRelacionPadreHijo(int idHijo, int idPadre) throws Exception {
+        boolean isRelacion;
+        String strQuery = "SELECT hijo "
+                + "FROM GnMaestroRelaciones AS relacion "
+                + "INNER JOIN relacion.gnMaestrosIdPadre AS padre "
+                + "INNER JOIN relacion.gnMaestrosIdHijo AS hijo "
+                + "WHERE hijo.id = " + idHijo + " "
+                + "AND padre.id = " + idPadre;
+        try {
+            Query query = getEntityManager().createQuery(strQuery);
+            isRelacion = !query.getResultList().isEmpty();
+        } catch (Exception e) {
+            isRelacion = false;
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return isRelacion;
+    }
+    
+    @Override
+    public boolean isRelacionPadreHijo(int idHijo, int idPadre1, int idPadre2) throws Exception {
+        boolean isRelacion;
+        String strQuery = "SELECT hijo "
+                + "FROM GnMaestroRelaciones AS relacion "
+                + "INNER JOIN relacion.gnMaestrosIdPadre AS padre "
+                + "INNER JOIN relacion.gnMaestrosIdHijo AS hijo "
+                + "WHERE hijo.id = " + idHijo + " "
+                + "AND padre.id = " + idPadre1 + " "
+                + "AND hijo.id IN ( SELECT gnMaestrosIdHijo.id FROM GnMaestroRelaciones AS relacion2 "
+                + "WHERE relacion2.gnMaestrosIdPadre.id = " + idPadre2 + " ) ";
+        try {
+            Query query = getEntityManager().createQuery(strQuery);
+            List<GnMaestros> list = query.getResultList();
+            isRelacion = !list.isEmpty();
+        } catch (Exception e) {
+            isRelacion = false;
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return isRelacion;
+    }
+    
+    @Override
+    public boolean isRelacionPadreHijo(int idHijo, int idPadre1, int idPadre2, int idPadre3) throws Exception {
+        boolean isRelacion;
+        String strQuery = "SELECT hijo "
+                + "FROM GnMaestroRelaciones AS relacion "
+                + "INNER JOIN relacion.gnMaestrosIdPadre AS padre "
+                + "INNER JOIN relacion.gnMaestrosIdHijo AS hijo "
+                + "WHERE hijo.id = " + idHijo + " "
+                + "AND padre.id = " + idPadre1 + " "
+                + "AND hijo.id IN ( SELECT gnMaestrosIdHijo.id FROM GnMaestroRelaciones AS relacion2 "
+                + "WHERE relacion2.gnMaestrosIdPadre.id = " + idPadre2 + " ) "
+                + "AND hijo.id IN ( SELECT gnMaestrosIdHijo.id FROM GnMaestroRelaciones AS relacion3 "
+                + "WHERE relacion3.gnMaestrosIdPadre.id = " + idPadre3 + " ) ";
+        try {
+            Query query = getEntityManager().createQuery(strQuery);
+            List<GnMaestros> list = query.getResultList();
+            isRelacion = !list.isEmpty();
+        } catch (Exception e) {
+            isRelacion = false;
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return isRelacion;
+    }
+    
     public static List<MaestroAccion> castListEntidadNegocioAcciones(List<GnMaestroAccionRelaciones> relaciones) {
         List<MaestroAccion> negocioAcciones = new ArrayList<>();
         for(GnMaestroAccionRelaciones relacion : relaciones) {
@@ -437,7 +771,7 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
             accion.setIdGrupo(relacion.getGnMaestroAccionesId().getGrupoId());
             accion.setNombre(relacion.getGnMaestroAccionesId().getNombre());
             accion.setDescripcion(relacion.getGnMaestroAccionesId().getDescripcion());
-            accion.setMaestrosTipo(relacion.getGnMaestroAccionesId().getMaestrosTipo());
+            accion.setMaestrosTipo(new MaestroTipo(relacion.getGnMaestroAccionesId().getMaestrosTipo()));//.getTipo()));
             negocioAcciones.add(accion);
         }
         return negocioAcciones;

@@ -76,10 +76,17 @@ public interface MaestroRemoto {
      * @throws Exception
      */
     List<Maestro> consultarPorTipo(String _tipo) throws Exception;
+    
+    /**
+     * Consulta lista de maestros segun el tipo de su Hijo
+     * @param tipo
+     * @return
+     * @throws Exception 
+     */
+    List<Maestro> consultarPorTipoHijo(String tipo) throws Exception;
 
     /**
      * Método para consultar los maestros activos por tipo
-     *
      * @param _tipo
      * @return (HashMap<Integer, Maestro>) Hash con los maestros cargados
      * @throws Exception
@@ -95,29 +102,11 @@ public interface MaestroRemoto {
     HashMap<String, Maestro> consultarHashPorTipoValor(String tipo) throws Exception;
 
     /**
-     * Consultar Acciones de Maestros por Tipo
-     *
-     * @param tipo
-     * @return
-     * @throws Exception
-     */
-    List<MaestroAccion> consultarAcciones(String tipo) throws Exception;
-
-    /**
      * Consultar todos los Maestros
-     *
-     * @return
+     * @return (HashMap<Integer, Maestro>) Hash con los maestros cargados
      * @throws Exception
      */
     HashMap<Integer, Maestro> consultarHash() throws Exception;
-
-    /**
-     * Consultar maestros para módulo de Anexos
-     *
-     * @return
-     * @throws Exception
-     */
-    HashMap<Integer, Maestro> consultarAnexosHash() throws Exception;
 
     /**
      * Consultar todos los maetsros
@@ -126,7 +115,7 @@ public interface MaestroRemoto {
      * @throws Exception
      */
     List<Maestro> consultarLista() throws Exception;
-
+    
     /**
      * Consultar maestro por valor
      *
@@ -137,13 +126,121 @@ public interface MaestroRemoto {
     public Maestro consultarPorValor(String valor) throws Exception;
 
     /**
-     * Consultar maestro por valor
+     * Consultar de maestro por valor y tipo
      *
      * @param valor
-     * @param tipoDocumento
+     * @param tipo 
      * @return
      * @throws Exception
      */
     public Maestro consultarPorValorTipo(String valor, String tipo) throws Exception;
+   
+    /**
+     * Método para consultar los maestros activos por tipo, ordenandolos por su id.
+     *
+     * @param _tipo
+     * @return
+     * @throws Exception
+     */
+    List<Maestro> consultarPorTipoYOrdenPorId(String _tipo) throws Exception;
 
+    /**
+     * Consultar lista de Acciones de Maestros por Tipo de maestro
+     * @param tipo
+     * @return
+     * @throws Exception
+     */
+    List<MaestroAccion> consultarAccionesPorTipo(String tipo) throws Exception;
+    
+    /**
+     * Consultar accion por ID
+     * @param id
+     * @return
+     * @throws Exception 
+     */
+    MaestroAccion consultarAcciones(int id) throws Exception;
+    
+    /**
+     * Consultar todos los Maestros
+     * @param idPadre
+     * @return (HashMap<Integer, Maestro>) Hash con los maestros cargados
+     * @throws Exception
+     */
+    HashMap<Integer, Maestro> consultarHashPorPadre(int idPadre) throws Exception;
+
+    /**
+     * Consultar todos los maetros partiendo de un padre
+     *
+     * @param tipo tipo de maestro hijo
+     * @param idPadre
+     * @return
+     * @throws Exception
+     */
+    List<Maestro> consultarListaPorPadre(String tipo, int idPadre) throws Exception;
+    
+    /**
+     * Consultar todos los maetros partiendo de dos padres
+     * 
+     * @param tipo tipo de maestro hijo
+     * @param idPadre1
+     * @param idPadre2
+     * @return 
+     * @throws java.lang.Exception 
+     */
+    List<Maestro> consultarListaPorPadre(String tipo, int idPadre1, int idPadre2) throws Exception;
+    
+    /**
+     * Consultar todos los maetros partiendo de tres padres
+     * 
+     * @param tipo tipo de maestro hijo
+     * @param idPadre1
+     * @param idPadre2
+     * @param idPadre3
+     * @return 
+     * @throws java.lang.Exception 
+     */
+    List<Maestro> consultarListaPorPadre(String tipo, int idPadre1, int idPadre2, int idPadre3) throws Exception;
+
+    /**
+     * Consultar todos los maetros partiendo del valor de un padre
+     * @param tipo
+     * @param valorPadre
+     * @return 
+     * @throws java.lang.Exception 
+     */
+    List<Maestro> consultarListaPorPadre(String tipo, String valorPadre) throws Exception;
+    
+    /**
+     * Validar si existe relación entre padres e hijos
+     * 
+     * @param idHijo
+     * @param idPadre
+     * @return
+     * @throws Exception 
+     */
+    boolean isRelacionPadreHijo(int idHijo, int idPadre) throws Exception;
+
+    /**
+     * Validar si existe relación entre padres e hijos
+     * 
+     * @param idHijo
+     * @param idPadre1
+     * @param idPadre2
+     * @return
+     * @throws Exception 
+     */
+    boolean isRelacionPadreHijo(int idHijo, int idPadre1, int idPadre2) throws Exception;
+
+    /**
+     * Validar si existe relación entre padres e hijos
+     * 
+     * @param idHijo
+     * @param idPadre1
+     * @param idPadre2
+     * @param idPadre3
+     * @return
+     * @throws Exception 
+     */
+    boolean isRelacionPadreHijo(int idHijo, int idPadre1, int idPadre2, int idPadre3) throws Exception;
+    
 }

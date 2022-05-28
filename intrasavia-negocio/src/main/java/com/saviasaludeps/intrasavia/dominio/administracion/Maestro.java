@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.dominio.administracion;
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  *
@@ -73,10 +74,13 @@ public class Maestro extends Auditoria {
 
     private Integer id;
     private String tipo = "";
+    private MaestroTipo maestroTipo;
     private String valor = "";
     private String nombre = "";
     private String descripcion = "";
     private boolean activo = true;
+    private static LinkedHashMap<String, String> tipos = new LinkedHashMap<>();
+    private List<Maestro> maestroPadres;
     private List<MaestroAccion> maestroAcciones;
 
     public Maestro() {
@@ -84,6 +88,15 @@ public class Maestro extends Auditoria {
 
     public Maestro(Integer id) {
         this.id = id;
+    }
+
+    public Maestro(Integer id, String nombre, String tipo, String valor, String descripcion, boolean activo) {
+        this.id = id;
+        this.nombre = nombre;
+        this.tipo = tipo;
+        this.valor = valor;
+        this.descripcion = descripcion;
+        this.activo = activo;
     }
 
     public Integer getId() {
@@ -98,187 +111,41 @@ public class Maestro extends Auditoria {
         return tipo;
     }
 
-    public String getTipoStr() {
-        return Maestro.getTipoStr(getTipo());
+    public static String getTipoStr(String tipo) {
+        return tipos.get(tipo);
     }
 
-    public static String getTipoStr(String tipo) {
-        String str;
-        switch (tipo) {
-            case GN_SEXO:
-                str = "GN Sexo";
-                break;
-            case GN_TIPO_DOCUMENTO:
-                str = "GN Tipo Documento";
-                break;
-            case REG_CARGO:
-                str = "REG Cargo";
-                break;
-            case REG_TIPO_PERSONA:
-                str = "REG Tipo Persona";
-                break;
-            case REG_TIPO_SISTEMA:
-                str = "REG Tipo Sistema";
-                break;
-            case REG_TIPO_HISTORICO_PERSONA:
-                str = "REG Tipo Historico Persona";
-                break;
-            case REG_TIPO_AREA:
-                str = "REG Tipo Área";
-                break;
-            case REG_SEDES:
-                str = "REG Sede";
-                break;
-            case REG_ESTADO_PERSONA:
-                str = "REG Estado Persona";
-                break;
-            case FI_TIPO_ORDEN:
-                str = "FI Tipo Orden";
-                break;
-            case FI_TIPO_ACTA:
-                str = "FI Tipo Acta";
-                break;
-            case FI_UNIDAD_MEDIDA:
-                str = "FI Unidad Medida";
-                break;
-            case REC_TUT_AMBITO:
-                str = "REC-TUT Ambito";
-                break;
-            case REC_TUT_TECNOLOGIA:
-                str = "REC-TUT Tecnología";
-                break;
-            case REC_TUT_FALLO_PLATAFORMA:
-                str = "REC-TUT Fallo Plataforma";
-                break;
-            case REC_TUT_ESTADO_TECNOLOGIA:
-                str = "REC-TUT Estado Tecnología";
-                break;
-            case REC_TUT_DECICISION_EVALUADOR_INTEGRA:
-                str = "REC-TUT Decisión Evaluador Integra";
-                break;
-            case REC_TUT_GRUPO_RIESGO_PACIENTE:
-                str = "REC-TUT Grupo Riesgo Paciente";
-                break;
-            case REC_TUT_TECNOLOGIA_CUBIERTA_FALLO:
-                str = "REC-TUT Tecnología Cubierta por Fallo";
-                break;
-            case REC_TUT_DECISION_RECOBRO:
-                str = "REC-TUT Decisión Recobro";
-                break;
-            case REC_TUT_PRESCRIPCION_FORMULA:
-                str = "REC-TUT Prescripción Formula";
-                break;
-            case GES_SOL_TIPO_ESTADO_SOLICITUD:
-                str = "GES-SOL Tipo Estado Solicitud";
-                break;
-            case ASEG_ESTADO_AFILIACION:
-                str = "ASEG Estado Afiliación";
-                break;
-            case ASEG_GRUPO_POBLACIONAL:
-                str = "ASEG Grupo Poblacional";
-                break;
-            case ASEG_ORIGEN_AFILIADO:
-                str = "ASEG Origen Afiliado";
-                break;
-            case ASEG_CAUSA_NOVEDAD_ACTIVACION:
-                str = "ASEG Causa Novedad";
-                break;
-            case ASEG_CAUSA_NOVEDAD_RETIRO:
-                str = "ASEG Causa Novedad";
-                break;
-            case ASEG_CAUSA_NOVEDAD_SUSPENSION:
-                str = "ASEG Causa Novedad";
-                break;
-            case ASEG_CAUSA_NOVEDAD_FALLECIDO:
-                str = "ASEG Causa Novedad";
-                break;
-            case ASEG_CAJA_COMPENSACION:
-                str = "ASEG Caja de Compensación";
-                break;
-            case ASEG_ARL:
-                str = "ASEG ARL";
-                break;
-            case ASEG_AFP:
-                str = "ASEG AFP";
-                break;
-            case ASEG_ACTIVIDAD_ECONOMICA:
-                str = "ASEG Actividad Económica";
-                break;
-            case ASEG_CAUSA_NOVEDAD_PENDIENTE_SOPORTE:
-                str = "ASEG Causa Novedad";
-                break;
-            case ASEG_TIPO_DOCUMENTO:
-                str = "ASEG Tipo Documento";
-                break;
-            case ASEG_EPS:
-                str = "ASEG EPS's";
-                break;
-            case PE_REGION_CORPORAL:
-                str = "PE Region Corporal";
-                break;
-            case PE_MEDIO_DIAGNOSTICO:
-                str = "PE Medio Diagnostico";
-                break;
-            case PE_DIAGNOSTICO:
-                str = "PE Diagnosticos";
-                break;
-            case PE_CAUSA_ESTADO_ACTIVO:
-                str = "PE Causa Activo";
-                break;
-            case PE_CAUSA_ESTADO_INACTIVO:
-                str = "PE Causa Inactivo";
-                break; 
-            default:
-                str = "NINGUNO";
-                break;
+    public MaestroTipo getMaestroTipo() {
+        if (maestroTipo == null) {
+            maestroTipo = new MaestroTipo();
         }
-        return str;
+        return maestroTipo;
+    }
+
+    public void setMaestroTipo(MaestroTipo maestroTipo) {
+        this.maestroTipo = maestroTipo;
     }
 
     public static LinkedHashMap<String, String> getTipos() {
-        LinkedHashMap<String, String> tipos = new LinkedHashMap<>();
-        tipos.put(Maestro.getTipoStr(Maestro.GN_TIPO_DOCUMENTO), Maestro.GN_TIPO_DOCUMENTO);
-        tipos.put(Maestro.getTipoStr(Maestro.GN_SEXO), Maestro.GN_SEXO);
-
-        tipos.put(Maestro.getTipoStr(Maestro.REG_CARGO), Maestro.REG_CARGO);
-        tipos.put(Maestro.getTipoStr(Maestro.REG_TIPO_PERSONA), Maestro.REG_TIPO_PERSONA);
-        tipos.put(Maestro.getTipoStr(Maestro.REG_TIPO_SISTEMA), Maestro.REG_TIPO_SISTEMA);
-        tipos.put(Maestro.getTipoStr(Maestro.REG_TIPO_HISTORICO_PERSONA), Maestro.REG_TIPO_HISTORICO_PERSONA);
-        tipos.put(Maestro.getTipoStr(Maestro.REG_TIPO_AREA), Maestro.REG_TIPO_AREA);
-        tipos.put(Maestro.getTipoStr(Maestro.REG_SEDES), Maestro.REG_SEDES);
-        tipos.put(Maestro.getTipoStr(Maestro.REG_ESTADO_PERSONA), Maestro.REG_ESTADO_PERSONA);
-
-        tipos.put(Maestro.getTipoStr(Maestro.FI_TIPO_ORDEN), Maestro.FI_TIPO_ORDEN);
-        tipos.put(Maestro.getTipoStr(Maestro.FI_TIPO_ACTA), Maestro.FI_TIPO_ACTA);
-        tipos.put(Maestro.getTipoStr(Maestro.FI_UNIDAD_MEDIDA), Maestro.FI_UNIDAD_MEDIDA);
-
-        tipos.put(Maestro.getTipoStr(Maestro.REC_TUT_AMBITO), Maestro.REC_TUT_AMBITO);
-        tipos.put(Maestro.getTipoStr(Maestro.REC_TUT_TECNOLOGIA), Maestro.REC_TUT_TECNOLOGIA);
-        tipos.put(Maestro.getTipoStr(Maestro.REC_TUT_FALLO_PLATAFORMA), Maestro.REC_TUT_FALLO_PLATAFORMA);
-        tipos.put(Maestro.getTipoStr(Maestro.REC_TUT_ESTADO_TECNOLOGIA), Maestro.REC_TUT_ESTADO_TECNOLOGIA);
-        tipos.put(Maestro.getTipoStr(Maestro.REC_TUT_DECICISION_EVALUADOR_INTEGRA), Maestro.REC_TUT_DECICISION_EVALUADOR_INTEGRA);
-        tipos.put(Maestro.getTipoStr(Maestro.REC_TUT_GRUPO_RIESGO_PACIENTE), Maestro.REC_TUT_GRUPO_RIESGO_PACIENTE);
-        tipos.put(Maestro.getTipoStr(Maestro.REC_TUT_TECNOLOGIA_CUBIERTA_FALLO), Maestro.REC_TUT_TECNOLOGIA_CUBIERTA_FALLO);
-        tipos.put(Maestro.getTipoStr(Maestro.REC_TUT_DECISION_RECOBRO), Maestro.REC_TUT_DECISION_RECOBRO);
-        tipos.put(Maestro.getTipoStr(Maestro.REC_TUT_PRESCRIPCION_FORMULA), Maestro.REC_TUT_PRESCRIPCION_FORMULA);
-        tipos.put(Maestro.getTipoStr(Maestro.GES_SOL_TIPO_ESTADO_SOLICITUD), Maestro.GES_SOL_TIPO_ESTADO_SOLICITUD);
-        // 2020-04-16 jyperez Aseguramiento
-        tipos.put(Maestro.getTipoStr(Maestro.ASEG_ESTADO_AFILIACION), Maestro.ASEG_ESTADO_AFILIACION);
-        tipos.put(Maestro.getTipoStr(Maestro.ASEG_GRUPO_POBLACIONAL), Maestro.ASEG_GRUPO_POBLACIONAL);
-        tipos.put(Maestro.getTipoStr(Maestro.ASEG_ORIGEN_AFILIADO), Maestro.ASEG_ORIGEN_AFILIADO);
-        tipos.put(Maestro.getTipoStr(Maestro.ASEG_CAUSA_NOVEDAD_ACTIVACION), Maestro.ASEG_CAUSA_NOVEDAD_ACTIVACION);
-        tipos.put(Maestro.getTipoStr(Maestro.ASEG_CAUSA_NOVEDAD_RETIRO), Maestro.ASEG_CAUSA_NOVEDAD_RETIRO);
-        tipos.put(Maestro.getTipoStr(Maestro.ASEG_CAUSA_NOVEDAD_SUSPENSION), Maestro.ASEG_CAUSA_NOVEDAD_SUSPENSION);
-        tipos.put(Maestro.getTipoStr(Maestro.ASEG_CAUSA_NOVEDAD_FALLECIDO), Maestro.ASEG_CAUSA_NOVEDAD_FALLECIDO);
-        tipos.put(Maestro.getTipoStr(Maestro.ASEG_CAJA_COMPENSACION), Maestro.ASEG_CAJA_COMPENSACION);
-        tipos.put(Maestro.getTipoStr(Maestro.ASEG_ARL), Maestro.ASEG_ARL);
-        tipos.put(Maestro.getTipoStr(Maestro.ASEG_AFP), Maestro.ASEG_AFP);
-        tipos.put(Maestro.getTipoStr(Maestro.ASEG_ACTIVIDAD_ECONOMICA), Maestro.ASEG_ACTIVIDAD_ECONOMICA);
-        tipos.put(Maestro.getTipoStr(Maestro.ASEG_CAUSA_NOVEDAD_PENDIENTE_SOPORTE), Maestro.ASEG_CAUSA_NOVEDAD_PENDIENTE_SOPORTE);
-        tipos.put(Maestro.getTipoStr(Maestro.ASEG_TIPO_DOCUMENTO), Maestro.ASEG_TIPO_DOCUMENTO);
-        tipos.put(Maestro.getTipoStr(Maestro.ASEG_EPS), Maestro.ASEG_EPS);
-
         return tipos;
+    }
+
+    public static LinkedHashMap<String, String> getTiposListar() {
+        LinkedHashMap<String, String> tiposLista = new LinkedHashMap();
+        for (Map.Entry<String, String> entry : tipos.entrySet()) {
+            tiposLista.put(entry.getValue(), entry.getKey());
+        }
+        return tiposLista;
+    }
+
+    public static Map<String, String> getTipoDependencia() {
+        Map<String, String> tipos = new LinkedHashMap<>();
+        return tipos;
+    }
+
+    public static Map<String, Integer> getTipoAcciones() {
+        Map<String, Integer> tiposAcciones = new LinkedHashMap<>();
+        return tiposAcciones;
     }
 
     public void setTipo(String tipo) {
@@ -329,14 +196,12 @@ public class Maestro extends Auditoria {
         this.activo = activo;
     }
 
-    public List<MaestroAccion> getMaestroAcciones() {
-        return maestroAcciones;
-    }
-
-    public void setMaestroAcciones(List<MaestroAccion> maestroAcciones) {
-        this.maestroAcciones = maestroAcciones;
-    }
-    
+    /**
+     * Valida si este maestro contiene una accion
+     *
+     * @param id (int) id de la accion a validar
+     * @return (boolean) indica si la eccion está contenida o no
+     */
     public boolean contieneAccion(int id) {
         boolean contiene = false;
         if (maestroAcciones != null) {
@@ -350,9 +215,26 @@ public class Maestro extends Auditoria {
         return contiene;
     }
 
+    public List<MaestroAccion> getMaestroAcciones() {
+        return maestroAcciones;
+    }
+
+    public void setMaestroAcciones(List<MaestroAccion> maestroAcciones) {
+        this.maestroAcciones = maestroAcciones;
+    }
+
+    public List<Maestro> getMaestroPadres() {
+        return maestroPadres;
+    }
+
+    public void setMaestroPadres(List<Maestro> maestroPadres) {
+        this.maestroPadres = maestroPadres;
+    }
+
     @Override
     public String toString() {
-        return "Maestro{" + "id=" + id + ", tipo=" + getTipoStr() + ", valor=" + valor + ", nombre=" + nombre + ", descripcion=" + descripcion + ", activo=" + getActivoStr() + '}';
+//        return "Maestro{" + "id=" + id + ", tipo=" + getTipo() + ", valor=" + valor + ", nombre=" + nombre + ", descripcion=" + descripcion + ", activo=" + getActivoStr() + ", maestroAccion=" + maestroAccion + '}';
+        return "Maestro{" + "id=" + id + ", tipo=" + getTipo() + ", valor=" + valor + ", nombre=" + nombre + ", descripcion=" + descripcion + ", activo=" + getActivoStr() + '}';
     }
 
 }

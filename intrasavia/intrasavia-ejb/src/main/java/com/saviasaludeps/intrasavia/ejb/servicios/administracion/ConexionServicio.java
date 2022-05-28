@@ -46,8 +46,6 @@ public class ConexionServicio extends GenericoServicio implements ConexionRemoto
         Usuario usu = null;
         try {
             String sql = "FROM GnUsuarios AS us "
-                    + "LEFT JOIN us.gnPerfilesId perf "
-                    + "LEFT JOIN us.gnRolesId rol "
                     + "INNER JOIN us.gnEmpresasId emp "
                     + "WHERE us.usuario = :usuario "
                     + "AND us.contrasena = :contrasena "
@@ -60,26 +58,20 @@ public class ConexionServicio extends GenericoServicio implements ConexionRemoto
                     .setParameter("empresa_activa", true);
             List<Object> list = query.getResultList();
             if (list != null && list.size() > 0) {
-                usu = UsuarioServicio.castEntidadNegocio((GnUsuarios) ((Object[]) list.get(0))[0]);
-                if (((Object[]) list.get(0))[1] != null) {
-                    usu.setPerfil(PerfilServicio.castEntidadNegocio((GnPerfiles) ((Object[]) list.get(0))[1]));
-                }
-                if (((Object[]) list.get(0))[2] != null) {
-                    usu.setRol(RolServicio.castEntidadNegocio((GnRoles) ((Object[]) list.get(0))[2]));
-                }
-                String sqlGnRoles = "FROM GnRolesUsuario ru "
-                + "WHERE ru.usuariosId.id = " + usu.getId();
-                Query queryGnRoles = getEntityManager().createQuery(sqlGnRoles);
-                List<UsuarioRol> listaGnRoles = new ArrayList();
-                for(Object object : queryGnRoles.getResultList()){
+                usu = UsuarioServicio.castEntidadNegocio((GnUsuarios) ((Object[]) list.get(0))[0]);                
+                String sqlRoles = "FROM GnRolesUsuario ru "
+                + "WHERE ru.gnUsuariosId.id = " + usu.getId();
+                Query queryRoles = getEntityManager().createQuery(sqlRoles);
+                List<UsuarioRol> listaRoles = new ArrayList();
+                for(Object object : queryRoles.getResultList()){
                     GnRolesUsuario rolPer = (GnRolesUsuario)object;
                     UsuarioRol rolObj = new UsuarioRol();
                     rolObj.setId(rolPer.getId());
                     rolObj.setRol(RolServicio.castEntidadNegocio(rolPer.getGnRolesId()));
-                    listaGnRoles.add(rolObj);
+                    listaRoles.add(rolObj);
                 }
-                usu.setListaRoles(listaGnRoles);
-                usu.setEmpresa(EmpresaServicio.castEntidadNegocio((GnEmpresas) ((Object[]) list.get(0))[3]));
+                usu.setListaRoles(listaRoles);
+                usu.setEmpresa(EmpresaServicio.castEntidadNegocio((GnEmpresas) ((Object[]) list.get(0))[1]));
             } else {
                 usu = null;
             }

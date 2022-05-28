@@ -135,7 +135,7 @@ public class MaestroServicioImpl extends AccionesBO implements MaestroServicioIf
     public List<MaestroAccion> consultarAcciones(String _tipo){
         List<MaestroAccion> lista = new ArrayList();
         try {
-            lista = getMaestroRemoto().consultarAcciones(_tipo);
+            lista = getMaestroRemoto().consultarAccionesPorTipo(_tipo);
         } catch (Exception ex) {}
         return lista;
     }
