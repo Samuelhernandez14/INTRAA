@@ -7,17 +7,13 @@ package com.saviasaludeps.intrasavia.dominio.administracion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.io.InputStream;
-import java.io.Serializable;
 import java.util.Date;
 
 /**
  *
  * @author Jaime Andres Olarte
  */
-public class ModuloManual extends Auditoria implements Serializable {
-    
-    
-    private static final long serialVersionUID = 1L;   
+public class ModuloManual extends Auditoria {
     
     private Integer id;
     private String version;
@@ -27,12 +23,13 @@ public class ModuloManual extends Auditoria implements Serializable {
     private String nombre;
     private String ruta;
     private String archivo;
-    private String usuarioCrea;
-    private String terminalCrea;
-    private Date fechaHoraCrea;
     private Modulo modulo;
+    private int tipo;
     private transient InputStream adjuntoStream;
     private transient String extensión;
+    
+    public final static int TIPO_MANUAL_INTERNO = 0;
+    public final static int TIPO_MANUAL_EXTERNO = 1;
 
     public ModuloManual() {
     }
@@ -105,30 +102,6 @@ public class ModuloManual extends Auditoria implements Serializable {
         this.archivo = archivo;
     }
 
-    public String getUsuarioCrea() {
-        return usuarioCrea;
-    }
-
-    public void setUsuarioCrea(String usuarioCrea) {
-        this.usuarioCrea = usuarioCrea;
-    }
-
-    public String getTerminalCrea() {
-        return terminalCrea;
-    }
-
-    public void setTerminalCrea(String terminalCrea) {
-        this.terminalCrea = terminalCrea;
-    }
-
-    public Date getFechaHoraCrea() {
-        return fechaHoraCrea;
-    }
-
-    public void setFechaHoraCrea(Date fechaHoraCrea) {
-        this.fechaHoraCrea = fechaHoraCrea;
-    }
-
     public Modulo getModulo() {
         return modulo;
     }
@@ -152,12 +125,34 @@ public class ModuloManual extends Auditoria implements Serializable {
     public void setExtensión(String extensión) {
         this.extensión = extensión;
     }
+
+    public int getTipo() {
+        return tipo;
+    }
+
+    public void setTipo(int tipo) {
+        this.tipo = tipo;
+    }
     
-     @Override
+    public String getTipoStr() {
+        String strTipo = "";
+        switch (this.tipo) {
+            case TIPO_MANUAL_INTERNO: 
+                strTipo = "MANUAL INTERNO";
+                break; 
+            case TIPO_MANUAL_EXTERNO: 
+                strTipo = "MANUAL EXTERNO";
+                break;
+            default:
+                break;
+        }
+        return strTipo;
+    }
+
+    @Override
     public String toString() {
-        return "ModuloManual{" + "id=" + id + ", version=" + version + ", fechaVersion=" + fechaVersion + ", actual=" + actual 
-                + ", descripcion=" + descripcion + ", nombre=" + nombre + ", ruta=" + ruta + ", archivo=" + archivo 
-                + ", usuarioCrea=" + usuarioCrea + ", terminalCrea=" + terminalCrea + ", fechaHoraCrea=" + fechaHoraCrea 
+        return "ModuloManual{" + "id=" + id + ", version=" + version + ", fechaVersion=" + fechaVersion + ", actual=" + actual
+                + ", descripcion=" + descripcion + ", nombre=" + nombre + ", ruta=" + ruta + ", archivo=" + archivo
                 + ", modulo=" + modulo + '}';
     }
     

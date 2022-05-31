@@ -11,12 +11,24 @@ import java.util.List;
 
 /**
  *
- * @author Jaime Andres Olarte
+ * @author Stiven Giraldo
  */
 public interface ModuloManualRemoto {
     
+    /**
+     * Consulta la cantidad
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
     int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception;
     
+    /**
+     * Lista
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
     List<ModuloManual> consultarLista(ParamConsulta paramConsulta) throws Exception;
     
     /**
@@ -31,19 +43,21 @@ public interface ModuloManualRemoto {
      * Método para consultar por Modulo
      * @param id
      * @param actual
+     * @param tipo
      * @return
      * @throws Exception 
      */
-    ModuloManual consultarXModulo(int id, boolean actual) throws Exception;
+    ModuloManual consultarXModulo(int id, boolean actual, int tipo) throws Exception;
     
     int insertar(ModuloManual objeto) throws Exception;
     
     /**
      * Permite actualizar todos los Modulos_Manual a false de un modulo.
      * @param modulos_id
+     * @param tipo
      * @throws Exception 
      */
-    void actualizarXModulo(int modulos_id) throws Exception;
+    void actualizarXModulo(int modulos_id, int tipo) throws Exception;
     
     /**
      * Método que permite actualizar el campo actual de la tabla Modulos_Manual.

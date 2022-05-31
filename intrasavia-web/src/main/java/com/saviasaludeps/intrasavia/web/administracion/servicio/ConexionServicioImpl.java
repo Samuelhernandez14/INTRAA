@@ -18,7 +18,6 @@ import com.saviasaludeps.intrasavia.negocio.administracion.ModuloRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.ModuloVersionRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.UsuarioRemoto;
 import com.saviasaludeps.intrasavia.web.conexion.bean.ContrasenaBean;
-import com.saviasaludeps.intrasavia.web.conexion.bean.LoginBean;
 import com.saviasaludeps.intrasavia.web.utilidades.Correo;
 import com.saviasaludeps.intrasavia.web.utilidades.GeneradorContrasena;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
@@ -91,7 +90,6 @@ public class ConexionServicioImpl implements ConexionServicioIface {
         try {
             objResp = getEmpresaRemoto().consultar(obj.getId());
         } catch (Exception ex) {
-//            bean.setError(ex.getMessage());
         }
         if (!obj.isActiva()) {
             objResp = null;
@@ -103,7 +101,6 @@ public class ConexionServicioImpl implements ConexionServicioIface {
     public List<Modulo> consultarModulosPermiso(Usuario obj) {
         List<Modulo> lista = new ArrayList();
         try {
-//            lista = getModuloRemoto().consultarModulosPorUsuario(obj);
             for (Modulo mod : getModuloRemoto().consultarModulosPorUsuario(obj)) {
                 Modulo _obj = new Modulo();
                 _obj.setId(mod.getId());
@@ -119,7 +116,6 @@ public class ConexionServicioImpl implements ConexionServicioIface {
                 lista.add(_obj);
             }
         } catch (Exception ex) {
-//            Logger.getLogger(ConexionServicioImpl.class.getName()).log(Level.SEVERE, null, ex);
         }
         return lista;
     }
@@ -174,7 +170,7 @@ public class ConexionServicioImpl implements ConexionServicioIface {
         String ContextPath = request.getContextPath();
         String url = requiestURL.replace(RequestURI, "") + ContextPath + "/";
         String correo = usu.getCorreoElectronico();
-        String encabezado = "IntraSavia: Restauración de contraseña";
+        String encabezado = "Intra Savia: Restauración de contraseña";
         String mensaje = "Señor " + usu.getNombre() + ". Su contraseña, la cual corresponde al usuario " + usu.getUsuario() + ", ha sido restablecida. Su nueva contraseña es :" + usu.getContrasena();
         getUsuarioRemoto().cambioContrasena(usu);
         new Thread(new Correo(correo, encabezado, mensaje)).start();
@@ -184,16 +180,12 @@ public class ConexionServicioImpl implements ConexionServicioIface {
     
     @Override
     public ModuloVersion consultarVersion() throws Exception {
-        ModuloVersion moduloVersion = null;        
-        moduloVersion = getModuloVersionRemoto().consultarActualByModulo(1);
-        return moduloVersion;
+        return getModuloVersionRemoto().consultarActualByModulo(1);
     }
     
     @Override
-    public ModuloManual consultarManual(int id) throws Exception {
-        ModuloManual moduloManual = null;
-        moduloManual = getModuloManualRemoto().consultarXModulo(id, true);
-        return moduloManual;
+    public ModuloManual consultarManual(int id, int tipo) throws Exception {
+        return getModuloManualRemoto().consultarXModulo(id, true, tipo);
     }
 
 }

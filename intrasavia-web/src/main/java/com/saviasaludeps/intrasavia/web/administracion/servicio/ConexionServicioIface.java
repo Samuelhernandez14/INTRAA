@@ -71,7 +71,7 @@ public interface ConexionServicioIface {
     
     /**
      * Método para consultar la versión actual del sistema
-     * @return 
+     * @return
      * @throws Exception 
      */
     ModuloVersion consultarVersion() throws Exception;
@@ -82,6 +82,6 @@ public interface ConexionServicioIface {
      * @return
      * @throws Exception 
      */
-    ModuloManual consultarManual(int id) throws Exception;
+    ModuloManual consultarManual(int id, int tipo) throws Exception;
     
 }

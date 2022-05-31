@@ -11,12 +11,24 @@ import java.util.List;
 
 /**
  *
- * @author Jaime Andres Olarte
+ * @author Stiven Giraldo
  */
 public interface ModuloVersionRemoto {
     
+    /**
+     * Consulta la cantidad de lista
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
     int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception;
     
+    /**
+     * Consulta la lista
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
     List<ModuloVersion> consultarLista(ParamConsulta paramConsulta) throws Exception;
     
     /**
@@ -58,4 +70,5 @@ public interface ModuloVersionRemoto {
      * @throws Exception 
      */
     ModuloVersion consultarActualByModulo(int id) throws Exception;
+    
 }

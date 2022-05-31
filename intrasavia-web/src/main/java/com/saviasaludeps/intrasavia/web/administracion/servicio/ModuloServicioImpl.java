@@ -72,6 +72,10 @@ public class ModuloServicioImpl extends AccionesBO implements ModuloServicioIfac
                         case Url.ACCION_LISTAR:
                             listarModuloManual(bean);
                             break;
+                    }
+                    break;
+                case Url.ACCION_ADICIONAL_3:
+                    switch (bean.getDoAccion()) {
                         case Url.ACCION_GUARDAR:
                             guardarManual(bean);
                             break;
@@ -80,8 +84,15 @@ public class ModuloServicioImpl extends AccionesBO implements ModuloServicioIfac
                             break;
                     }
                     break;
-                case Url.ACCION_ADICIONAL_3:
-                    break;
+                case Url.ACCION_ADICIONAL_4:
+                    switch (bean.getDoAccion()) {
+                        case Url.ACCION_GUARDAR:
+                            guardarManualIPS(bean);
+                            break;
+                        case Url.ACCION_MODIFICAR:
+                            modificarManualActualIPS(bean);
+                            break;
+                    }
                 default:
                     break;
             }
@@ -136,7 +147,6 @@ public class ModuloServicioImpl extends AccionesBO implements ModuloServicioIfac
             case Url.ACCION_VER:
                 break;
             case Url.ACCION_CREAR:
-                break;
             case Url.ACCION_EDITAR:
                 bean.setModulosPadres(padres());
                 break;
@@ -206,7 +216,7 @@ public class ModuloServicioImpl extends AccionesBO implements ModuloServicioIfac
     private void guardarManual(ModuloBean bean) {
 
         try {
-            String ruta = PropApl.getInstance().get(PropApl.RUTA_MANUALES_AYUDA);
+            String ruta = PropApl.getInstance().get(PropApl.GN_RUTA_MANUALES_AYUDA);
             Modulo modulo = getModuloRemoto().consultar(bean.getObjetoModMan().getModulo().getId());
 
             if (ruta == null || ruta.isEmpty()) {
@@ -232,13 +242,61 @@ public class ModuloServicioImpl extends AccionesBO implements ModuloServicioIfac
             bean.getObjetoModMan().setNombre(nombreArchivo.toString());
             bean.getObjetoModMan().setRuta(ruta);
             bean.getObjetoModMan().setArchivo(nombreArchivo.append(bean.getObjetoModMan().getExtensión()).toString());
+            //Guardar manual Interno
             File archivo = new File(ruta, bean.getObjetoModMan().getArchivo());
             OutputStream destino = new FileOutputStream(archivo);
             IOUtils.copy(bean.getObjetoModMan().getAdjuntoStream(), destino);
             IOUtils.closeQuietly(bean.getObjetoModMan().getAdjuntoStream());
             IOUtils.closeQuietly(destino);
             bean.auditoriaGuardar(bean.getObjetoModMan());
-            getModuloManualRemoto().actualizarXModulo(modulo.getId());
+            getModuloManualRemoto().actualizarXModulo(modulo.getId(), ModuloManual.TIPO_MANUAL_INTERNO);
+            getModuloManualRemoto().insertar(bean.getObjetoModMan());
+            bean.addMensaje("El registro se creo correctamente");
+
+        } catch (FileNotFoundException ex) {
+            bean.addError("Error al subir un adjunto. " + ex.getMessage());
+        } catch (Exception ex) {
+            bean.addError("Se presento un error al momento de guardar. " + ex.getMessage());
+        }
+    }
+
+    private void guardarManualIPS(ModuloBean bean) {
+
+        try {
+            String ruta = PropApl.getInstance().get(PropApl.GN_RUTA_MANUALES_AYUDA);
+            Modulo modulo = getModuloRemoto().consultar(bean.getObjetoModMan().getModulo().getId());
+
+            if (ruta == null || ruta.isEmpty()) {
+                throw new Exception("No esta configurada la ruta para los manuales del sistema");
+            }
+
+            if (modulo == null) {
+                throw new Exception("No se encontro el modulo.");
+            }
+
+            //Generar nombre del archivo
+            SimpleDateFormat sdf = new SimpleDateFormat("YYYYMMddHHmmssSSS");
+            StringBuilder nombreArchivo = new StringBuilder();
+            nombreArchivo
+                    .append(modulo.getModuloPadre() == null ? modulo.getNombre() : modulo.getModuloPadre().getNombre())
+                    .append("_")
+                    .append(modulo.getNombre())
+                    .append("_")
+                    .append(bean.getObjetoModMan().getVersion().replace(".", "-"))
+                    .append("_")
+                    .append(sdf.format(new Date()));
+            nombreArchivo = new StringBuilder(Util.reemplazarCaracteresEspeciales(nombreArchivo.toString()));
+            bean.getObjetoModMan().setNombre(nombreArchivo.toString());
+            bean.getObjetoModMan().setRuta(ruta);
+            bean.getObjetoModMan().setArchivo(nombreArchivo.append(bean.getObjetoModMan().getExtensión()).toString());
+            //Guardar manual Interno
+            File archivo = new File(ruta, bean.getObjetoModMan().getArchivo());
+            OutputStream destino = new FileOutputStream(archivo);
+            IOUtils.copy(bean.getObjetoModMan().getAdjuntoStream(), destino);
+            IOUtils.closeQuietly(bean.getObjetoModMan().getAdjuntoStream());
+            IOUtils.closeQuietly(destino);
+            bean.auditoriaGuardar(bean.getObjetoModMan());
+            getModuloManualRemoto().actualizarXModulo(modulo.getId(), ModuloManual.TIPO_MANUAL_EXTERNO);
             getModuloManualRemoto().insertar(bean.getObjetoModMan());
             bean.addMensaje("El registro se creo correctamente");
 
@@ -252,7 +310,18 @@ public class ModuloServicioImpl extends AccionesBO implements ModuloServicioIfac
     private void modificarManualActual(ModuloBean bean) {
         try {
             ModuloManual moduloManual = getModuloManualRemoto().consultar(bean.getObjetoModMan().getId());
-            getModuloManualRemoto().actualizarXModulo(moduloManual.getModulo().getId());
+            getModuloManualRemoto().actualizarXModulo(moduloManual.getModulo().getId(), ModuloManual.TIPO_MANUAL_INTERNO);
+            getModuloManualRemoto().actualizarActual(bean.getObjetoModMan().getId(), bean.getObjetoModMan().isActual());
+            bean.addMensaje("Se actualizó un registro de manera exitosa");
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void modificarManualActualIPS(ModuloBean bean) {
+        try {
+            ModuloManual moduloManual = getModuloManualRemoto().consultar(bean.getObjetoModMan().getId());
+            getModuloManualRemoto().actualizarXModulo(moduloManual.getModulo().getId(), ModuloManual.TIPO_MANUAL_EXTERNO);
             getModuloManualRemoto().actualizarActual(bean.getObjetoModMan().getId(), bean.getObjetoModMan().isActual());
             bean.addMensaje("Se actualizó un registro de manera exitosa");
         } catch (Exception e) {

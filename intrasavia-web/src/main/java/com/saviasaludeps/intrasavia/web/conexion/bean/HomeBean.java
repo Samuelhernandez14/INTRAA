@@ -39,7 +39,8 @@ import org.primefaces.model.StreamedContent;
  */
 @ManagedBean
 @RequestScoped
-public class HomeBean extends Url{
+public class HomeBean extends Url {
+    
     private Usuario usuario = new Usuario();
     private Empresa empresa = new Empresa();
     private ModuloVersion moduloVersion;
@@ -47,7 +48,7 @@ public class HomeBean extends Url{
     private List<EmpresaBean> empresas = new ArrayList();
     private List<Empresa> empresasConFiltro;
     private int moduloAbierto;
-    
+
     @PostConstruct
     public void init() {
         try {
@@ -59,17 +60,22 @@ public class HomeBean extends Url{
     }
 
     private ConexionServicioIface conexionServicio;
+
     public ConexionServicioIface getConexionServicio() {
         return conexionServicio;
     }
+
     public void setConexionServicio(ConexionServicioIface conexionServicio) {
         this.conexionServicio = conexionServicio;
     }
 
     public Usuario getUsuario() {
-        if(usuario==null)usuario=new Usuario();
+        if (usuario == null) {
+            usuario = new Usuario();
+        }
         return usuario;
     }
+
     public void setUsuario(Usuario usuario) {
         this.usuario = usuario;
     }
@@ -77,6 +83,7 @@ public class HomeBean extends Url{
     public Empresa getEmpresa() {
         return empresa;
     }
+
     public void setEmpresa(Empresa empresa) {
         this.empresa = empresa;
     }
@@ -84,6 +91,7 @@ public class HomeBean extends Url{
     public GregorianCalendar getFechaHoraConexion() {
         return fechaHoraConexion;
     }
+
     public void setFechaHoraConexion(GregorianCalendar fechaHoraConexion) {
         this.fechaHoraConexion = fechaHoraConexion;
     }
@@ -101,15 +109,16 @@ public class HomeBean extends Url{
         try {
             list = getConexionServicio().consultarEmpresasActivas();
         } catch (Exception ex) {
-            addError("No fue posible cargar la lista de lista de Empresdas ("+ex.getMessage()+")");
+            addError("No fue posible cargar la lista de lista de Empresdas (" + ex.getMessage() + ")");
         }
         generarMensajes();
         return list;
     }
-    
+
     public List<EmpresaBean> getEmpresas() {
         return empresas;
     }
+
     public void setEmpresas(List<EmpresaBean> empresas) {
         this.empresas = empresas;
     }
@@ -121,12 +130,12 @@ public class HomeBean extends Url{
     public void setModuloAbierto(int moduloAbierto) {
         this.moduloAbierto = moduloAbierto;
     }
-    
+
     public List<Empresa> getEmpresasConFiltro() {
         empresasConFiltro = new ArrayList();
         FacesContext context = javax.faces.context.FacesContext.getCurrentInstance();
         HttpSession session = (HttpSession) context.getExternalContext().getSession(false);
-        Conexion conexion = (Conexion)session.getAttribute("conexion");
+        Conexion conexion = (Conexion) session.getAttribute("conexion");
         for (Empresa emp : conexion.getEmpresas()) {
             if (!Objects.equals(conexion.getEmpresa().getId(), emp.getId())) {
                 empresasConFiltro.add(emp);
@@ -134,43 +143,43 @@ public class HomeBean extends Url{
         }
         return empresasConFiltro;
     }
-    
-    public String aperturaOpcion(String _url){
+
+    public String aperturaOpcion(String _url) {
         return _url;
     }
-    
-    public String aperturaOpcion(int _id){
+
+    public String aperturaOpcion(int _id) {
         FacesContext context = javax.faces.context.FacesContext.getCurrentInstance();
         HttpSession session = (HttpSession) context.getExternalContext().getSession(false);
-        Conexion conexion = (Conexion)session.getAttribute("conexion");
-        
-        for(Modulo _mod : conexion.getModulos()){
-            if(_mod.getId()==_id){
-                return _mod.getUrl()+"?faces-redirect=true";
+        Conexion conexion = (Conexion) session.getAttribute("conexion");
+
+        for (Modulo _mod : conexion.getModulos()) {
+            if (_mod.getId() == _id) {
+                return _mod.getUrl() + "?faces-redirect=true";
             }
         }
         return "/home?faces-redirect=true";
     }
-    
+
     public void construccion() {
         addMessage("En Construcción", "Opción en construcción");
         generarMensajes();
     }
-    
-    public String refrescar(){
+
+    public String refrescar() {
         FacesContext context = javax.faces.context.FacesContext.getCurrentInstance();
         HttpSession session = (HttpSession) context.getExternalContext().getSession(false);
-        Conexion conexion = (Conexion)session.getAttribute("conexion");
+        Conexion conexion = (Conexion) session.getAttribute("conexion");
         setEmpresa(conexion.getEmpresa());
         return "/home?faces-redirect=true";
     }
-    
-    public void cambioEmpresa(){
+
+    public void cambioEmpresa() {
         FacesContext context = javax.faces.context.FacesContext.getCurrentInstance();
         HttpSession session = (HttpSession) context.getExternalContext().getSession(false);
-        Conexion conexion = (Conexion)session.getAttribute("conexion");
-        for(Empresa _empresa : getConexion().getEmpresas()){
-            if(Objects.equals(_empresa.getId(), getEmpresa().getId())){
+        Conexion conexion = (Conexion) session.getAttribute("conexion");
+        for (Empresa _empresa : getConexion().getEmpresas()) {
+            if (Objects.equals(_empresa.getId(), getEmpresa().getId())) {
                 setEmpresa(_empresa);
                 conexion.setEmpresa(_empresa);
                 break;
@@ -181,51 +190,64 @@ public class HomeBean extends Url{
         Map<String, Object> sessionMap = externalContext.getSessionMap();
         sessionMap.put("conexion", conexion);
         try {
-            externalContext.redirect("/intrasavia/home.faces");
+            externalContext.redirect("/savia/home.faces");
         } catch (IOException ex) {
             //TODO capturar error y mandar mensaje
         }
     }
-    
-    public String cambiarContrasena(){
+
+    public String cambiarContrasena() {
         return "/contrasena?faces-redirect=true";
     }
-    
-    public String salir(){
+
+    public String salir() {
         FacesContext context = javax.faces.context.FacesContext.getCurrentInstance();
         HttpSession session = (HttpSession) context.getExternalContext().getSession(false);
         session.removeAttribute("conexion");
         session.invalidate();
         return "/login?faces-redirect=true";
     }
-     
+
     public void addMessage(String summary, String detail) {
         FacesMessage message = new FacesMessage(FacesMessage.SEVERITY_INFO, summary, detail);
         FacesContext.getCurrentInstance().addMessage(null, message);
     }
-    
+
     public StreamedContent generarManual() {
         StreamedContent streamedContent = null;
         try {
-            ModuloManual moduloManual = getConexionServicio().consultarManual(moduloAbierto == 0 ? 1 : moduloAbierto);
-            
+            //Validar si es Usuario Interno o Externo
+            ModuloManual moduloManual = null;
+            if (super.getConexion().getEmpresa().getId() == 1) {
+                moduloManual = getConexionServicio().consultarManual(moduloAbierto == 0 ? 1 : moduloAbierto, ModuloManual.TIPO_MANUAL_INTERNO);
+            } else {
+                moduloManual = getConexionServicio().consultarManual(moduloAbierto == 0 ? 1 : moduloAbierto, ModuloManual.TIPO_MANUAL_EXTERNO);
+            }
             if (moduloManual.getArchivo() != null) {
                 File manual = new File(moduloManual.getRuta().concat(moduloManual.getArchivo()));
                 InputStream stream = new FileInputStream(manual);
                 stream.mark(0); //remember to this position!
                 streamedContent = new DefaultStreamedContent(stream, "application/pdf", moduloManual.getArchivo());
             } else {
-                this.addError("No se encontró manual para descargar en esta opción");
+                this.addError("No se encontró manual interno para descargar en esta opción");
                 generarMensajes();
                 return null;
             }
         } catch (Exception ex) {
             streamedContent = null;
             this.addError("Error al descargar el manual: " + ex.toString() + ex.getMessage());
-            System.out.println("Error al descargar el manual: " + ex.toString() + ex.getMessage());
             generarMensajes();
         }
         return streamedContent;
+    }
+
+    public String actionDone() {
+        return "done?faces-redirect=true";
+    }
+
+    //bean
+    public String navigate(String url) {
+        return url + ".xhtml?faces-redirect=true";
     }
     
 }

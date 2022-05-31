@@ -123,7 +123,7 @@ public class Modulo extends Auditoria {
 
     public Modulo() {
     }
-    
+
     public Modulo(Integer id) {
         this.id = id;
     }
@@ -171,7 +171,7 @@ public class Modulo extends Auditoria {
     private String adicional11Nombre;
 
     private Permiso permiso;
-    
+
     private String manual;
 
     public boolean isListarPermiso() {
@@ -361,7 +361,7 @@ public class Modulo extends Auditoria {
     public char getTipo() {
         return tipo;
     }
-    
+
     public boolean isTipoModulo() {
         return (tipo == 'M');
     }
@@ -500,7 +500,7 @@ public class Modulo extends Auditoria {
     }
 
     public String getIcono() {
-        return (icono==null)?"":icono;
+        return (icono == null) ? "" : icono;
     }
 
     public void setIcono(String icono) {

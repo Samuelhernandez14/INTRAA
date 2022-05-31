@@ -6,14 +6,13 @@
 package com.saviasaludeps.intrasavia.dominio.administracion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
-import java.io.Serializable;
 import java.util.Date;
 
 /**
  *
  * @author Jaime Andres Olarte
  */
-public class ModuloVersion extends Auditoria implements Serializable {
+public class ModuloVersion extends Auditoria {
     
     private Integer id;
     private String version;

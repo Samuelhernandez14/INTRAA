@@ -11,7 +11,7 @@ import java.util.List;
 
 /**
  *
- * @author rpalacic
+ * @author Stiven Giraldo
  */
 public interface ModuloRemoto {
     

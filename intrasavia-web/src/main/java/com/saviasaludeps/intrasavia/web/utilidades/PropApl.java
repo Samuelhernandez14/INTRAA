@@ -21,6 +21,8 @@ public class PropApl {
     private static PropApl propAplInstance = null;
     private HashMap <Integer, String> hashConfiguraciones = new HashMap();
     
+    public static final int GN_RUTA_MANUALES_AYUDA = 1;
+    
     public static final int RUTA_HISTORICOS = 1;
     public static final int RUTA_ADJUNTOS_CONTRATOS = 2;
     public static final int ID_ESTADO_PERMITIDO_ACTUALIZAR = 3;

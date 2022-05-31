@@ -168,15 +168,16 @@ public class ModuloManualServicio extends GenericoServicio implements ModuloManu
     }
     
     @Override
-    public ModuloManual consultarXModulo(int id, boolean actual) throws Exception {
+    public ModuloManual consultarXModulo(int id, boolean actual, int tipo) throws Exception {
         ModuloManual ObjectResult = new ModuloManual();
 
-        String sql = "FROM GnModuloManuales mm WHERE mm.gnModulosId.id = :id AND mm.actual = :actual ";
+        String sql = "FROM GnModuloManuales mm WHERE mm.gnModulosId.id = :id AND mm.actual = :actual and tipo = :tipo ";
 
         try {
             Query query = getEntityManager().createQuery(sql);
             query.setParameter("id", id);
             query.setParameter("actual", actual);
+            query.setParameter("tipo", tipo);
             List<GnModuloManuales> list = query.setMaxResults(1).getResultList();
 
             for (GnModuloManuales item : list) {
@@ -228,12 +229,13 @@ public class ModuloManualServicio extends GenericoServicio implements ModuloManu
     }
     
     @Override
-    public void actualizarXModulo(int modulos_id) throws Exception {
+    public void actualizarXModulo(int modulos_id, int tipo) throws Exception {
         try {
-            String sql = "UPDATE GnModuloManuales SET actual = :actual WHERE gnModulosId.id = :id";
+            String sql = "UPDATE GnModuloManuales SET actual = :actual WHERE gnModulosId.id = :id and tipo = :tipo";
             Query query = getEntityManager().createQuery(sql);
             query.setParameter("actual", Boolean.FALSE);
             query.setParameter("id", modulos_id);            
+            query.setParameter("tipo", tipo);            
             query.executeUpdate();            
         } catch (NoResultException e) {
 
@@ -258,6 +260,7 @@ public class ModuloManualServicio extends GenericoServicio implements ModuloManu
         }
         obj.setNombre(per.getNombre());
         obj.setRuta(per.getRuta());
+        //obj.setTipo(per.getTipo());
         obj.setTerminalCrea(per.getTerminalCrea());
         obj.setUsuarioCrea(per.getUsuarioCrea());
         obj.setVersion(per.getVersion());
@@ -278,6 +281,7 @@ public class ModuloManualServicio extends GenericoServicio implements ModuloManu
             per.getGnModulosId().setNombre(obj.getModulo().getNombre());
         }
         per.setNombre(obj.getNombre());
+        //per.setTipo(obj.getTipo());
         per.setRuta(obj.getRuta());
         per.setTerminalCrea(obj.getTerminalCrea());
         per.setUsuarioCrea(obj.getUsuarioCrea());
