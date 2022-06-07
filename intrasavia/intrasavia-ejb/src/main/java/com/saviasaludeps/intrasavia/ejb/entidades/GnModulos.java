@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author sgiraldov
+ * @author rpalacios
  */
 @Entity
 @Table(name = "gn_modulos")
@@ -178,7 +178,7 @@ public class GnModulos implements Serializable {
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnModulosId")
     private List<GnModulos> gnModulosList;
     @JoinColumn(name = "gn_modulos_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
+    @ManyToOne(optional = true)
     private GnModulos gnModulosId;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnModulosId")
     private List<GnModuloVersiones> gnModuloVersionesList;

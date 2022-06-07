@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author sgiraldov
+ * @author rpalacios
  */
 @Entity
 @Table(name = "gn_zonas")
