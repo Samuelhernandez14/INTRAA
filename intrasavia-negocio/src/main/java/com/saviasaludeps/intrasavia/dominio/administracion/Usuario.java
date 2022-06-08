@@ -51,9 +51,9 @@ public class Usuario extends Auditoria implements Serializable{
     private String correo = "";
     private String encabezado = "";
     private String mensaje = "";
+    private List<UsuarioRol> listaRoles;
     private Rol rol;
     private Persona persona;
-    private List<UsuarioRol> listaRoles;
 
     public Integer getId() {
         return id;
@@ -219,6 +219,14 @@ public class Usuario extends Auditoria implements Serializable{
         this.mensaje = mensaje;
     }
 
+    public List<UsuarioRol> getListaRoles() {
+        return listaRoles;
+    }
+
+    public void setListaRoles(List<UsuarioRol> listaRoles) {
+        this.listaRoles = listaRoles;
+    }
+
     public Rol getRol() {
         return rol;
     }
@@ -233,14 +241,6 @@ public class Usuario extends Auditoria implements Serializable{
 
     public void setPersona(Persona persona) {
         this.persona = persona;
-    }
-
-    public List<UsuarioRol> getListaRoles() {
-        return listaRoles;
-    }
-
-    public void setListaRoles(List<UsuarioRol> listaRoles) {
-        this.listaRoles = listaRoles;
     }
  
     @Override

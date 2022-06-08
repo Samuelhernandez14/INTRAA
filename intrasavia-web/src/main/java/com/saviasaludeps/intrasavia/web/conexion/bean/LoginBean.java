@@ -270,7 +270,7 @@ public class LoginBean extends Url {
         }
         item.setAjax(false);
         if (_mod.getUrl() != null && !_mod.getUrl().equals("")) {
-            item.setHref("/savia" + _mod.getUrl());
+            item.setHref("/intrasavia" + _mod.getUrl());
         }
         return item;
     }

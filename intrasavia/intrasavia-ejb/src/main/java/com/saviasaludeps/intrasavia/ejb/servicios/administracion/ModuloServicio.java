@@ -144,15 +144,23 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto {
         try {
             LinkedHashMap<Integer, Integer> hashPerfiles = new LinkedHashMap();
             String perfiles = "";
+//            String perfilesAnt = "";
             if (usuario.getListaRoles() != null && !usuario.getListaRoles().isEmpty()) {
                 for (UsuarioRol usuRol : usuario.getListaRoles()) {
                     if (usuRol.getRol() != null && usuRol.getRol().getRolesPerfilesList() != null) {
                         for (RolPerfil rolPerfil : usuRol.getRol().getRolesPerfilesList()) {
                             hashPerfiles.put(rolPerfil.getPerfiles().getId(), rolPerfil.getPerfiles().getId());
+//                            perfilesAnt += "," + rolPerfil.getPerfiles().getId();
                         }
                     }
                 }
             }
+//            if (usuario.getRol() != null && usuario.getRol().getRolesPerfilesList() != null) {
+//                for (RolPerfil rolPerfil : usuario.getRol().getRolesPerfilesList()) {
+//                    hashPerfiles.put(rolPerfil.getPerfiles().getId(), rolPerfil.getPerfiles().getId());
+//                }
+//            }
+//            hashPerfiles.put(usuario.getPerfil().getId(), usuario.getPerfil().getId());
             boolean esPrimero = true;
             for (Map.Entry<Integer, Integer> entry : hashPerfiles.entrySet()) {
                 if (esPrimero) {
@@ -163,12 +171,12 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto {
                 }
             }
             String strQuery = "FROM GnPermisos AS p "
-                    //+ "INNER JOIN p.gnModulos AS m "
-                    + "WHERE p.gnPerfiles.id IN (" + perfiles + ") ";
-                    //+ "AND m.activo = :modulo_activo "
-                    //+ "ORDER BY m.tipo, m.nombre, m.orden";
-            Query query = getEntityManager().createQuery(strQuery);
-                    //.setParameter("modulo_activo", true);
+                    + "INNER JOIN p.gnModulos AS m "
+                    + "WHERE p.gnPerfiles.id IN (" + perfiles + ") "
+                    + "AND m.activo = :modulo_activo "
+                    + "ORDER BY m.tipo, m.nombre, m.orden";
+            Query query = getEntityManager().createQuery(strQuery)
+                    .setParameter("modulo_activo", true);
             List<Object> listObjs = query.getResultList();
             for (Object list1 : listObjs) {
                 Permiso per = PermisoServicio.castEntidadNegocio((GnPermisos) ((Object[]) list1)[0]);

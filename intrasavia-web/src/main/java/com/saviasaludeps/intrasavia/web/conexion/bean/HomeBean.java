@@ -190,7 +190,7 @@ public class HomeBean extends Url {
         Map<String, Object> sessionMap = externalContext.getSessionMap();
         sessionMap.put("conexion", conexion);
         try {
-            externalContext.redirect("/savia/home.faces");
+            externalContext.redirect("/intrasavia/home.faces");
         } catch (IOException ex) {
             //TODO capturar error y mandar mensaje
         }
