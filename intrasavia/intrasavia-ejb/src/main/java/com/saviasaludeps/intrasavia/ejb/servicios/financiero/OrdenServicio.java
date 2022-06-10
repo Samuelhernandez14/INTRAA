@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.financiero;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnEmpresa;
 import com.saviasaludeps.intrasavia.dominio.financiero.Orden;
 import com.saviasaludeps.intrasavia.dominio.financiero.OrdenDetalle;
 import com.saviasaludeps.intrasavia.dominio.financiero.OrdenReporte;
@@ -373,7 +373,7 @@ public class OrdenServicio extends GenericoServicio implements OrdenLocal, Orden
         obj.setId(per.getId());
         obj.setEstado(per.getEstado());
         obj.setEstadoAnt(per.getEstado());
-        obj.setEmpresa(new Empresa(per.getEmpresasId().getId()));
+        obj.setEmpresa(new GnEmpresa(per.getEmpresasId().getId()));
         obj.setMaeTipoOrden(per.getMaeTipoOrden());
         obj.setFechaOrden(per.getFechaOrden());
         obj.setArea(new Area(per.getAreasId().getId(), per.getAreasId().getNombre(), per.getAreasId().getDescripcion()));
@@ -423,7 +423,7 @@ public class OrdenServicio extends GenericoServicio implements OrdenLocal, Orden
         obj.setId(per.getId());
         obj.setEstado(per.getEstado());
         obj.setEstadoAnt(per.getEstado());
-        obj.setEmpresa(new Empresa(per.getEmpresasId().getId()));
+        obj.setEmpresa(new GnEmpresa(per.getEmpresasId().getId()));
         obj.setMaeTipoOrden(per.getMaeTipoOrden());
         obj.setFechaOrden(per.getFechaOrden());
         obj.setArea(new Area(per.getAreasId().getId(), per.getAreasId().getNombre(), per.getAreasId().getDescripcion()));

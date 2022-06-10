@@ -241,7 +241,7 @@ public class AgrupadorServicioImpl extends AccionesBO implements AgrupadorServic
                 usuarioProyectoId = bean.getConexion().getUsuario().getId();
             }
             List<Proyecto> listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(),
-                    bean.getConexion().getUsuario().getPersona().getId(), null, null, estados);
+                    null/*bean.getConexion().getUsuario().getPersona().getId()*/, null, null, estados);
 //            List<Proyecto> listaProyectos = getProyectoRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), (Integer) bean.getParamConsulta().getUsuarioId(), null);
             for (Proyecto proyecto : listaProyectos) {
                 hashProyectos.put(proyecto.getId(), proyecto);

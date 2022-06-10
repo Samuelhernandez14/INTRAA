@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.negocio.administracion;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnEmpresa;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import java.util.List;
 import javax.ejb.Remote;
@@ -31,7 +31,7 @@ public interface EmpresaRemoto {
      * @return
      * @throws Exception 
      */
-    List<Empresa> consultarLista(ParamConsulta paramConsulta) throws Exception;
+    List<GnEmpresa> consultarLista(ParamConsulta paramConsulta) throws Exception;
     
     /**
      * Método para consultar una empresa por ID
@@ -39,7 +39,7 @@ public interface EmpresaRemoto {
      * @return (Empresas) objeto consultado
      * @throws java.lang.Exception 
      */
-    Empresa consultar(int id)throws Exception;
+    GnEmpresa consultar(int id)throws Exception;
     
     /**
      * Método para crear una nueva Empresa
@@ -47,14 +47,14 @@ public interface EmpresaRemoto {
      * @return (int) id del registro generado
      * @throws java.lang.Exception
      */
-    int insertar(Empresa obj)throws Exception;
+    int insertar(GnEmpresa obj)throws Exception;
     
     /**
      * Método para actualizar la información de una Empresa
      * @param obj (Empresas) Objeto actualizado
      * @throws java.lang.Exception
      */
-    void actualizar(Empresa obj)throws Exception;
+    void actualizar(GnEmpresa obj)throws Exception;
     
     /**
      * Método para eliminar una Empresa
@@ -62,13 +62,13 @@ public interface EmpresaRemoto {
      * @return (Empresa) objeto eliminado
      * @throws java.lang.Exception
      */
-    Empresa eliminar(int id)throws Exception;
+    GnEmpresa eliminar(int id)throws Exception;
     
     /**
      * Método para consultar todas las Empresas activas.
      * @return (List) objetos consultados
      * @throws java.lang.Exception 
      */
-    List<Empresa> consultarActivas()throws Exception;
+    List<GnEmpresa> consultarActivas()throws Exception;
         
 }

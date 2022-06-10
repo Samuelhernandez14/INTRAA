@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.registro.servicio;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.MaestroTipo;
 import com.saviasaludeps.intrasavia.web.registro.bean.AreaBean;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
@@ -184,8 +184,8 @@ public class AreaServicioImpl extends AccionesBO implements AreaServicioIface {
             }
             bean.setListaPersonas(listaPersonas);
             bean.setHashPersonas(hashPersonas);
-            bean.setListaMaeTiposArea(getMaestroRemoto().consultarPorTipo(Maestro.REG_TIPO_AREA));
-            bean.setHashMaeTiposArea(getMaestroRemoto().consultarHashPorTipo(Maestro.REG_TIPO_AREA));
+            bean.setListaMaeTiposArea(getMaestroRemoto().consultarPorTipo(MaestroTipo.REG_TIPO_AREA));
+            bean.setHashMaeTiposArea(getMaestroRemoto().consultarHashPorTipo(MaestroTipo.REG_TIPO_AREA));
         } catch (Exception ex) {
         }
     }

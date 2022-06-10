@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.administracion.bean;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.GnConfiguracionObj;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnConfiguracion;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.web.administracion.servicio.GnConfiguracionServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
@@ -32,23 +32,23 @@ import org.springframework.web.servlet.support.RequestContext;
 public class GnConfiguracionBean extends Url {
 
     private GnConfiguracionServicioIface gnConfiguracionServicio;
-    private GnConfiguracionObj objeto;
-    private List<GnConfiguracionObj> registros;
-    private LazyDataModel<GnConfiguracionObj> lazyGnConfiguracion;
+    private GnConfiguracion objeto;
+    private List<GnConfiguracion> registros;
+    private LazyDataModel<GnConfiguracion> lazyGnConfiguracion;
 
     public GnConfiguracionBean() {
-        this.objeto = new GnConfiguracionObj();
+        this.objeto = new GnConfiguracion();
         Modulo mod = super.validarModulo(Modulo.ID_GN_CONFIGURACION);
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(mod);
 
-            lazyGnConfiguracion = new LazyDataModel<GnConfiguracionObj>() {
-                private List<GnConfiguracionObj> gnConfiguraciones;
+            lazyGnConfiguracion = new LazyDataModel<GnConfiguracion>() {
+                private List<GnConfiguracion> gnConfiguraciones;
 
                 @Override
-                public List<GnConfiguracionObj> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
+                public List<GnConfiguracion> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
@@ -61,14 +61,14 @@ public class GnConfiguracionBean extends Url {
                 }
 
                 @Override
-                public Object getRowKey(GnConfiguracionObj configuracionObj) {
+                public Object getRowKey(GnConfiguracion configuracionObj) {
                     return configuracionObj.getId();
                 }
 
                 @Override
-                public GnConfiguracionObj getRowData(String portabilidadId) {
+                public GnConfiguracion getRowData(String portabilidadId) {
                     Integer id = Integer.valueOf(portabilidadId);
-                    for (GnConfiguracionObj portabilidad : gnConfiguraciones) {
+                    for (GnConfiguracion portabilidad : gnConfiguraciones) {
                         if (id.equals(portabilidad.getId())) {
                             return portabilidad;
                         }
@@ -87,27 +87,27 @@ public class GnConfiguracionBean extends Url {
         this.gnConfiguracionServicio = gnConfiguracionServicio;
     }
 
-    public GnConfiguracionObj getObjeto() {
+    public GnConfiguracion getObjeto() {
         return objeto;
     }
 
-    public void setObjeto(GnConfiguracionObj objeto) {
+    public void setObjeto(GnConfiguracion objeto) {
         this.objeto = objeto;
     }
 
-    public LazyDataModel<GnConfiguracionObj> getLazyGnConfiguracion() {
+    public LazyDataModel<GnConfiguracion> getLazyGnConfiguracion() {
         return lazyGnConfiguracion;
     }
 
-    public void setLazyGnConfiguracion(LazyDataModel<GnConfiguracionObj> lazyGnConfiguracion) {
+    public void setLazyGnConfiguracion(LazyDataModel<GnConfiguracion> lazyGnConfiguracion) {
         this.lazyGnConfiguracion = lazyGnConfiguracion;
     }
 
-    public List<GnConfiguracionObj> getRegistros() {
+    public List<GnConfiguracion> getRegistros() {
         return registros;
     }
 
-    public void setRegistros(List<GnConfiguracionObj> registros) {
+    public void setRegistros(List<GnConfiguracion> registros) {
         this.registros = registros;
     }
 
@@ -117,7 +117,7 @@ public class GnConfiguracionBean extends Url {
     }
 
     public void modificarConfiguracion(RowEditEvent event) {
-        setObjeto((GnConfiguracionObj) event.getObject());
+        setObjeto((GnConfiguracion) event.getObject());
         super.setAccion(ACCION_EDITAR);
         getGnConfiguracionServicio().Accion(this);
         procesoFinal();
@@ -137,7 +137,7 @@ public class GnConfiguracionBean extends Url {
     public void crear() {
         super.setAccion(ACCION_CREAR);
         getGnConfiguracionServicio().Accion(this);
-        setObjeto(new GnConfiguracionObj());
+        setObjeto(new GnConfiguracion());
         refrescar();
         PrimeFaces.current().ajax().update("frmConfiguracion");        
         procesoFinal();

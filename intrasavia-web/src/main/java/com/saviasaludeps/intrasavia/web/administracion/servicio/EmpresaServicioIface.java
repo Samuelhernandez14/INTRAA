@@ -6,7 +6,7 @@
 package com.saviasaludeps.intrasavia.web.administracion.servicio;
 
 import com.saviasaludeps.intrasavia.web.administracion.bean.EmpresaBean;
-import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnEmpresa;
 
 /**
  *
@@ -16,5 +16,5 @@ public interface EmpresaServicioIface {
     
     void Accion(EmpresaBean bean);
 
-    public Empresa objetoConverter(Empresa per);
+    public GnEmpresa objetoConverter(GnEmpresa per);
 }

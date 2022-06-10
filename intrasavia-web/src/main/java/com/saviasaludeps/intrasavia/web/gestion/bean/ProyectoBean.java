@@ -58,7 +58,7 @@ public class ProyectoBean extends Url {
     public ProyectoBean() {
         this.objeto = new Proyecto();
         Modulo mod = super.validarModulo(Modulo.ID_PROYECTOS);
-        if (mod == null || getConexion().getUsuario().getPersona() == null || (getConexion().getUsuario().getPersona().isModProyectos() == false)) {
+        if (mod == null ) {//|| getConexion().getUsuario().getPersona() == null || (getConexion().getUsuario().getPersona().isModProyectos() == false)) {
             super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(mod);
@@ -420,7 +420,7 @@ public class ProyectoBean extends Url {
     public List<Persona> autoCompletarPersona(String nombre) {
         Integer areaId = null;
         if (!isAccionAdicional1()) {
-            areaId = (getConexion().getAreaCargo() == null) ? 0 : getConexion().getAreaCargo().getId();
+            //areaId = (getConexion().getAreaCargo() == null) ? 0 : getConexion().getAreaCargo().getId();
         }
         return getProyectoServicio().consultarPersonasPorNombre(getConexion().getEmpresa().getId(), areaId, nombre);
     }

@@ -5,9 +5,8 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.registro;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnEmpresa;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
-import com.saviasaludeps.intrasavia.dominio.registro.Sede;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.dominio.registro.Zona;
 import com.saviasaludeps.intrasavia.ejb.entidades.GnEmpresas;
@@ -246,7 +245,7 @@ public class ZonaServicio extends GenericoServicio implements ZonaLocal, ZonaRem
 
     public static Zona castEntidadNegocio(GnZonas per){
         Zona obj = new Zona();
-        obj.setEmpresa(new Empresa(per.getGnEmpresasId().getId()));
+        obj.setEmpresa(new GnEmpresa(per.getGnEmpresasId().getId()));
         obj.setId(per.getId());
         obj.setNombre(per.getNombre());
         obj.setDescripcion(per.getDescripcion());

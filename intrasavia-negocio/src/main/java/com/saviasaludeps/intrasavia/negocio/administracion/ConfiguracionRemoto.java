@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.negocio.administracion;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.GnConfiguracionObj;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnConfiguracion;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import java.util.HashMap;
 import java.util.List;
@@ -30,7 +30,7 @@ public interface ConfiguracionRemoto {
      * @return
      * @throws Exception 
      */
-    List<GnConfiguracionObj> consultarLista(ParamConsulta paramConsulta) throws Exception;
+    List<GnConfiguracion> consultarLista(ParamConsulta paramConsulta) throws Exception;
     
     /**
      * Método para consultar un maestro por ID
@@ -38,7 +38,7 @@ public interface ConfiguracionRemoto {
      * @return 
      * @throws java.lang.Exception 
      */
-    GnConfiguracionObj consultar(int id) throws Exception;
+    GnConfiguracion consultar(int id) throws Exception;
     
     /**
      * Método para crear un nuev maestro
@@ -46,14 +46,14 @@ public interface ConfiguracionRemoto {
      * @return (int) id del registro generado
      * @throws java.lang.Exception
      */
-    int insertar(GnConfiguracionObj obj) throws Exception;
+    int insertar(GnConfiguracion obj) throws Exception;
     
     /**
      * Método para actualizar la información de un maestro
      * @param obj (GnConfiguracionObjs)
      * @throws java.lang.Exception
      */
-    void actualizar(GnConfiguracionObj obj) throws Exception;
+    void actualizar(GnConfiguracion obj) throws Exception;
     
     /**
      * Metodo para consultar un nuevo Id para guardar

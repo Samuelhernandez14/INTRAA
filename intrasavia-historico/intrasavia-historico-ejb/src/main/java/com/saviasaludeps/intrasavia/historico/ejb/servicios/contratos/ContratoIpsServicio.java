@@ -5,8 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.historico.ejb.servicios.contratos;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.GnConfiguracionObj;
-import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnConfiguracion;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.historico.CoContratoIps;
 import com.saviasaludeps.intrasavia.dominio.historico.CoContratoIpsAnexo;
@@ -22,7 +21,6 @@ import com.saviasaludeps.intrasavia.dominio.historico.MaDepartamento;
 import com.saviasaludeps.intrasavia.dominio.historico.MaManualTarifario;
 import com.saviasaludeps.intrasavia.dominio.historico.MaMunicipio;
 import com.saviasaludeps.intrasavia.dominio.historico.MaServicio;
-import com.saviasaludeps.intrasavia.dominio.historico.MaServicioHabilitado;
 import com.saviasaludeps.intrasavia.dominio.historico.MaTipoAnexo;
 import com.saviasaludeps.intrasavia.dominio.historico.MaUsuarioSistema;
 import com.saviasaludeps.intrasavia.historico.ejb.utilidades.GenericoServicio;
@@ -42,7 +40,6 @@ import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaServicios;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaTiposAnexos;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaUsuariosSistema;
 import com.saviasaludeps.intrasavia.historico.ejb.servicios.autorizacion.AutorizacionServicio;
-import static com.saviasaludeps.intrasavia.historico.ejb.servicios.centroregulador.CentroReguladorServicio.castEntidadNegocio;
 import com.saviasaludeps.intrasavia.historico.ejb.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.negocio.administracion.HistDescargasRemoto;
 import java.util.ArrayList;
@@ -887,7 +884,7 @@ public class ContratoIpsServicio extends GenericoServicio implements ContratoIps
         int cantidad = histDescarga.getResgistrosTotal();
         SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
         String nombre = "Contratos" + sdf.format(new Date()) + "_.xls";
-        GnConfiguracionObj configuracionObj = getGnConfiguracionObjRemoto().consultar(GnConfiguracionObj.RUTA_HISTORICO);
+        GnConfiguracion configuracionObj = getGnConfiguracionObjRemoto().consultar(GnConfiguracion.RUTA_HISTORICO);
         String ruta = configuracionObj.getValor();
         boolean finalizo = true;
         try {

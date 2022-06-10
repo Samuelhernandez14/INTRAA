@@ -18,7 +18,7 @@ public class Login extends Auditoria {
     }
     
     private Usuario usuario = new Usuario();
-    private Empresa empresa = new Empresa();
+    private GnEmpresa empresa = new GnEmpresa();
     private GregorianCalendar fechaHoraConexion = null;
     private boolean conectado = false;
 
@@ -30,11 +30,11 @@ public class Login extends Auditoria {
         this.usuario = usuario;
     }
 
-    public Empresa getEmpresa() {
+    public GnEmpresa getEmpresa() {
         return empresa;
     }
 
-    public void setEmpresa(Empresa empresa) {
+    public void setEmpresa(GnEmpresa empresa) {
         this.empresa = empresa;
     }
 

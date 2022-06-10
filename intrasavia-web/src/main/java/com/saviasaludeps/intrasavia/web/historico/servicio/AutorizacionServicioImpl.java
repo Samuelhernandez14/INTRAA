@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.historico.servicio;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.MaestroTipo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.historico.AuAnexo4Obj;
 import com.saviasaludeps.intrasavia.dominio.historico.HistDescarga;
@@ -164,8 +164,8 @@ public class AutorizacionServicioImpl extends AccionesBO implements Autorizacion
     @Override
     public void cargaInial(AutorizacionBean bean) {
         try {
-            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.GN_TIPO_DOCUMENTO));
-            bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipoValor(Maestro.GN_TIPO_DOCUMENTO));
+            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(MaestroTipo.GN_TIPO_DOCUMENTO));
+            bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipoValor(MaestroTipo.GN_TIPO_DOCUMENTO));
         } catch (Exception ex) {
         }
     }

@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.dominio.registro;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnEmpresa;
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.interno.Recurso;
@@ -18,7 +18,7 @@ import java.util.List;
 public class Sistema extends Auditoria{
     
     private Integer id;
-    private Empresa empresa;
+    private GnEmpresa empresa;
     private Persona persona;
     private String nombre;
     private String descripcion;
@@ -48,11 +48,11 @@ public class Sistema extends Auditoria{
         this.id = id;
     }
 
-    public Empresa getEmpresa() {
+    public GnEmpresa getEmpresa() {
         return empresa;
     }
 
-    public void setEmpresa(Empresa empresa) {
+    public void setEmpresa(GnEmpresa empresa) {
         this.empresa = empresa;
     }
 

@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.negocio.administracion;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Log;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnLog;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import java.util.List;
 
@@ -29,7 +29,7 @@ public interface LogRemoto {
      * @return 
      * @throws Exception 
      */
-    List<Log> consultarTodos(ParamConsulta paramConsulta) throws Exception;
+    List<GnLog> consultarTodos(ParamConsulta paramConsulta) throws Exception;
         
     /**
      * Método para consultar un perfil por ID
@@ -37,7 +37,7 @@ public interface LogRemoto {
      * @return (Perfiles) cargado
      * @throws java.lang.Exception
      */
-    Log consultar(int id) throws Exception;
+    GnLog consultar(int id) throws Exception;
     
     /**
      * Método para crear un nuev maestro
@@ -45,15 +45,14 @@ public interface LogRemoto {
      * @return (int) id del registro generado
      * @throws java.lang.Exception
      */
-    int insertar(Log obj) throws Exception;
+    int insertar(GnLog obj) throws Exception;
     
     /**
      * Consultar ultimos registros
      * @param empresa (String) Empresa correspondiente
      * @param cant (int) número de registros a consultar
-     * @return
-     * @throws Exception 
+     * @return 
      */
-    public List<Log> consultarUltimos(String empresa, int cant);
+    public List<GnLog> consultarUltimos(String empresa, int cant);
     
 }

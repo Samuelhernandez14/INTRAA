@@ -34,7 +34,10 @@ public class PermisoServicio extends GenericoServicio implements PermisoRemoto {
         GnPermisosPK pk = new GnPermisosPK(idModulo, idPerfil);
         Permiso objRes = null;
         try {
-            objRes = castEntidadNegocio((GnPermisos) getEntityManager().find(GnPermisos.class, pk));
+            GnPermisos permiso = (GnPermisos) getEntityManager().find(GnPermisos.class, pk);
+            if (permiso != null) {
+                objRes = castEntidadNegocio((GnPermisos) getEntityManager().find(GnPermisos.class, pk));
+            }
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -48,6 +51,7 @@ public class PermisoServicio extends GenericoServicio implements PermisoRemoto {
     @Override
     public void insertar(Permiso obj) throws Exception {
         try {
+//            PermisosPK pk = new PermisosPK(obj.getModulo().getId(), obj.getPerfil().getId());
             getEntityManager().merge(castNegocioEntidad(obj));
         } catch (NoResultException e) {
         } catch (Exception e) {
@@ -60,7 +64,17 @@ public class PermisoServicio extends GenericoServicio implements PermisoRemoto {
     @Override
     public void actualizar(Permiso obj) throws Exception {
         try {
-            getEntityManager().merge(castNegocioEntidad(obj));
+//            getEntityManager().merge(castNegocioEntidad(obj));
+            String hql = "UPDATE GnPermisos SET "
+                    + "privilegios = :privilegios "
+                    + "WHERE gnModulos.id = :moduloId "
+                    + "AND gnPerfiles.id = :perfilId ";
+            Query query = getEntityManager().createQuery(hql);
+            String perm = privilegiosAString(obj);
+            query.setParameter("privilegios", perm);
+            query.setParameter("moduloId", obj.getModulo().getId());
+            query.setParameter("perfilId", obj.getPerfil().getId());
+            query.executeUpdate();
         } catch (NoResultException e) {
 
         } catch (Exception e) {
@@ -90,29 +104,29 @@ public class PermisoServicio extends GenericoServicio implements PermisoRemoto {
         return obj;
     }
 
-    private List<Permiso> permisosGnModulos = new ArrayList();
+    private List<Permiso> permisosModulos = new ArrayList();
 
     @Override
     public List<Permiso> consultarPermisosModulos(int idPerfil) throws Exception {
         GnPerfiles _per = (GnPerfiles) getEntityManager().find(GnPerfiles.class, idPerfil);
         GnModulos _modPadre = (GnModulos) getEntityManager().find(GnModulos.class, 1);
-        permisosGnModulos = new ArrayList();
+        permisosModulos = new ArrayList();
         try {
             if (_modPadre.getActivo()) {
-                consultarGnPermisosGnModulos(_per, _modPadre);
+                consultarPermisosModulos(_per, _modPadre);
             }
         } catch (Exception e) {
             Exception(CONSULTAR, e);
         } finally {
             cerrarEntityManager();
         }
-        return permisosGnModulos;
+        return permisosModulos;
     }
 
-    private void consultarGnPermisosGnModulos(GnPerfiles _per, GnModulos _modPadre) throws Exception {
+    private void consultarPermisosModulos(GnPerfiles _per, GnModulos _modPadre) throws Exception {
         if (_modPadre == null) {
             _modPadre = (GnModulos) getEntityManager().find(GnModulos.class, 1);
-            permisosGnModulos = new ArrayList();
+            permisosModulos = new ArrayList();
         }
         String strQuery1 = "FROM GnModulos m "
                 + "WHERE m.gnModulosId.id = " + _modPadre.getId() + " "
@@ -138,8 +152,8 @@ public class PermisoServicio extends GenericoServicio implements PermisoRemoto {
                 _permiso.setGnPerfiles(_per);
                 Permiso objetoPermiso = castEntidadNegocio(_permiso);
                 objetoPermiso.setModulo(ModuloServicio.castEntidadNegocio(_mod));
-                permisosGnModulos.add(objetoPermiso);
-                consultarGnPermisosGnModulos(_per, _mod);
+                permisosModulos.add(objetoPermiso);
+                consultarPermisosModulos(_per, _mod);
             }
         }
     }
@@ -165,7 +179,7 @@ public class PermisoServicio extends GenericoServicio implements PermisoRemoto {
     public static GnPermisos castNegocioEntidad(Permiso _obj) {
         GnPermisos _per = new GnPermisos();
         //Id
-        GnPermisosPK _perId = new GnPermisosPK(_obj.getPerfil().getId(), _obj.getModulo().getId());
+        GnPermisosPK _perId = new GnPermisosPK(_obj.getModulo().getId(), _obj.getPerfil().getId());
         _per.setGnPermisosPK(_perId);
         //Modulo Padre
         GnModulos _mod = new GnModulos();

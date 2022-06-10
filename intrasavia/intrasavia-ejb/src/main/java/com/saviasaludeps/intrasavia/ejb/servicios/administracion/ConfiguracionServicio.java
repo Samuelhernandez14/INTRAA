@@ -4,7 +4,7 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.administracion;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.GnConfiguracionObj;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnConfiguracion;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.GnConfiguraciones;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
@@ -61,8 +61,8 @@ public class ConfiguracionServicio extends GenericoServicio implements Configura
     }
 
     @Override
-    public List<GnConfiguracionObj> consultarLista(ParamConsulta paramConsulta) throws Exception {
-        List<GnConfiguracionObj> listResult = new ArrayList();
+    public List<GnConfiguracion> consultarLista(ParamConsulta paramConsulta) throws Exception {
+        List<GnConfiguracion> listResult = new ArrayList();
         try {
             String strQuery = "FROM GnConfiguraciones m "
                     + "WHERE 1 = 1 ";
@@ -106,8 +106,8 @@ public class ConfiguracionServicio extends GenericoServicio implements Configura
     }
 
     @Override
-    public GnConfiguracionObj consultar(int id) throws Exception {
-        GnConfiguracionObj objRes = null;
+    public GnConfiguracion consultar(int id) throws Exception {
+        GnConfiguracion objRes = null;
         try {
             objRes = castEntidadNegocio((GnConfiguraciones) getEntityManager().find(GnConfiguraciones.class, id));
         } catch (NoResultException e) {
@@ -121,7 +121,7 @@ public class ConfiguracionServicio extends GenericoServicio implements Configura
     }
 
     @Override
-    public int insertar(GnConfiguracionObj obj) throws Exception {
+    public int insertar(GnConfiguracion obj) throws Exception {
         int _id = 0;
         try {
             _id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
@@ -137,7 +137,7 @@ public class ConfiguracionServicio extends GenericoServicio implements Configura
     }
 
     @Override
-    public void actualizar(GnConfiguracionObj obj) throws Exception {
+    public void actualizar(GnConfiguracion obj) throws Exception {
         try {
             String sql = "UPDATE GnConfiguraciones SET nombre = :nombre, valor = :valor WHERE id = :id ";
             Query query = getEntityManager().createQuery(sql);
@@ -192,15 +192,15 @@ public class ConfiguracionServicio extends GenericoServicio implements Configura
         return hashResult;
     }
 
-    public static GnConfiguracionObj castEntidadNegocio(GnConfiguraciones ent) {
-        GnConfiguracionObj obj = new GnConfiguracionObj();
+    public static GnConfiguracion castEntidadNegocio(GnConfiguraciones ent) {
+        GnConfiguracion obj = new GnConfiguracion();
         obj.setId(ent.getId());
         obj.setNombre(ent.getNombre());
         obj.setValor(ent.getValor());
         return obj;
     }
 
-    public static GnConfiguraciones castNegocioEntidad(GnConfiguracionObj obj) {
+    public static GnConfiguraciones castNegocioEntidad(GnConfiguracion obj) {
         GnConfiguraciones ent = new GnConfiguraciones();
         ent.setId(obj.getId());
         ent.setNombre(obj.getNombre());

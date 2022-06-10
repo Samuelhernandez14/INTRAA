@@ -5,7 +5,6 @@
  */
 package com.saviasaludeps.intrasavia.negocio.administracion;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Perfil;
 import com.saviasaludeps.intrasavia.dominio.administracion.Rol;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import java.util.HashMap;
@@ -94,4 +93,5 @@ public interface RolRemoto {
      * @throws java.lang.Exception
      */
     List<Rol> consultarTodos() throws Exception;
+    
 }

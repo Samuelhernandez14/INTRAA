@@ -101,8 +101,8 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
 
     private void listar(ProyectoBean bean) {
         try {
-            Persona objPersona = bean.getConexion().getUsuario().getPersona();
-            Area objAreaCargo = bean.getConexion().getAreaCargo();
+            Persona objPersona = null;// bean.getConexion().getUsuario().getPersona();
+            Area objAreaCargo = null; // bean.getConexion().getAreaCargo();
             if (objPersona == null) {
                 bean.addError("No esta definida la persona para el usuario actual");
             }
@@ -171,7 +171,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
                     bean.getObjeto().setFechaInicioReal(new Date());
                 }
                 bean.auditoriaGuardar(bean.getObjeto());
-                bean.getObjeto().setPersonaCrea(bean.getConexion().getUsuario().getPersona());
+                bean.getObjeto().setPersonaCrea(null);//bean.getConexion().getUsuario().getPersona());
                 bean.getObjeto().setId(getProyectoRemoto().insertar(bean.getObjeto()));
                 if (bean.getObjeto().getListaAgrupadores() != null) {
                     for (Agrupador agrupador : bean.getObjeto().getListaAgrupadores()) {
@@ -182,7 +182,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
                 }
                 NotificacionesGP notificaciones = new NotificacionesGP();
                 notificaciones.procesarNotificacion(bean.getObjeto(), null, null,
-                        GpConfiguracion.TIPO_NOTIFICACION_PROYECTO_ASIGNACION, bean.getConexion().getPersona());
+                        GpConfiguracion.TIPO_NOTIFICACION_PROYECTO_ASIGNACION, null); // bean.getConexion().getPersona());
                 bean.addMensaje("Se creo un registro de manera exitosa");
             }
         } catch (Exception e) {
@@ -262,7 +262,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
             }
             NotificacionesGP notificaciones = new NotificacionesGP();
             notificaciones.procesarNotificacion(bean.getObjeto(), null, null,
-                    GpConfiguracion.TIPO_NOTIFICACION_PROYECTO_GESTION, bean.getConexion().getPersona());
+                    GpConfiguracion.TIPO_NOTIFICACION_PROYECTO_GESTION, null);// bean.getConexion().getPersona());
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -299,9 +299,9 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
     public void cargaInial(ProyectoBean bean) {
         try {
 //            Usuario objUsuario = bean.getConexion().getUsuario();
-            Persona objPersona = bean.getConexion().getUsuario().getPersona();
-            Area objArea = bean.getConexion().getArea();
-            Area objAreaCargo = bean.getConexion().getAreaCargo();
+            Persona objPersona = null;// bean.getConexion().getUsuario().getPersona();
+            Area objArea = null; // bean.getConexion().getArea();
+            Area objAreaCargo = null; // bean.getConexion().getAreaCargo();
             //--------------------------------------
             //CARGAR PERSONAS (Depende del permiso adicional 1)
             //GENERAL --> Solo las personas de mi área

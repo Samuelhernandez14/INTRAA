@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.dominio.contrato;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnEmpresa;
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import com.saviasaludeps.intrasavia.dominio.gestion.ContratoObligacion;
 import com.saviasaludeps.intrasavia.dominio.gestion.ContratoPago;
@@ -24,7 +24,7 @@ public class Contrato extends Auditoria {
     public static final int ESTADO_FINALIZADO = 4;
 
     private Integer id;
-    private Empresa empresa;
+    private GnEmpresa empresa;
     private Persona persona;
     private Proveedor proveedor;
     private String numero;
@@ -67,11 +67,11 @@ public class Contrato extends Auditoria {
         this.id = id;
     }
 
-    public Empresa getEmpresa() {
+    public GnEmpresa getEmpresa() {
         return empresa;
     }
 
-    public void setEmpresa(Empresa empresa) {
+    public void setEmpresa(GnEmpresa empresa) {
         this.empresa = empresa;
     }
 

@@ -1,6 +1,6 @@
 package com.saviasaludeps.intrasavia.web.gestion.servicio;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.MaestroTipo;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
@@ -147,16 +147,16 @@ public class GPReporteServicioImpl extends AccionesBO implements GPReporteServic
     @Override
     public void cargaInial(GPReporteBean bean) {
         try {
-            Persona objPersona = bean.getConexion().getUsuario().getPersona();
-            Area objArea = bean.getConexion().getArea();
+            Persona objPersona = null;// bean.getConexion().getUsuario().getPersona();
+            Area objArea = null; // bean.getConexion().getArea();
             //VALIDAR DATOS NECESARIOS
             if (!Validacion.validarAreaPersona(objPersona, objArea)) {
                 bean.addError("Su usuario no cuenta con un área o persona asociada");
                 return;
             }
-            Area objAreaCargo = bean.getConexion().getAreaCargo();
+            Area objAreaCargo = null; // bean.getConexion().getAreaCargo();
             //CARGAR SEDES
-            bean.setListaSedes(getMaestroRemoto().consultarPorTipo(Maestro.REG_SEDES));
+            bean.setListaSedes(getMaestroRemoto().consultarPorTipo(MaestroTipo.REG_SEDES));
             //CARGAR PROYECTOS
             Integer[] estadosProyectos = {Proyecto.ESTADO_EN_PROCESO, Proyecto.ESTADO_FINALIZADO, Proyecto.ESTADO_SUSPENDIDO};
             HashMap<Integer, Proyecto> hashProyectos = new HashMap();

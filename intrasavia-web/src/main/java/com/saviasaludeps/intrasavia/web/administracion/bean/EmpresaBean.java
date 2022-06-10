@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.administracion.bean;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnEmpresa;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -32,26 +32,26 @@ import org.primefaces.model.SortOrder;
 public class EmpresaBean extends Url {
 
     private EmpresaServicioIface empresaServicio;
-    private Empresa objeto;
-    private List<Empresa> registros;
-    private LazyDataModel<Empresa> lazyEmpresa;
+    private GnEmpresa objeto;
+    private List<GnEmpresa> registros;
+    private LazyDataModel<GnEmpresa> lazyEmpresa;
     
     private List<Ubicacion> ubicaciones;
     private HashMap<Integer, Ubicacion> ubicacionesRecursiva;
 
     public EmpresaBean() {
-        this.objeto = new Empresa();
+        this.objeto = new GnEmpresa();
         Modulo _mod = super.validarModulo(Modulo.ID_EMPRESAS);
         if (_mod == null) {
             super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(_mod);
-            lazyEmpresa = new LazyDataModel<Empresa>() {
+            lazyEmpresa = new LazyDataModel<GnEmpresa>() {
 
-                private List<Empresa> lista;
+                private List<GnEmpresa> lista;
                 
                 @Override
-                public List<Empresa> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
+                public List<GnEmpresa> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
@@ -64,14 +64,14 @@ public class EmpresaBean extends Url {
                 }
 
                 @Override
-                public Object getRowKey(Empresa objeto) {
+                public Object getRowKey(GnEmpresa objeto) {
                     return objeto.getId();
                 }
 
                 @Override
-                public Empresa getRowData(String objetoId) {
+                public GnEmpresa getRowData(String objetoId) {
                     Integer id = Integer.valueOf(objetoId);
-                    for (Empresa objeto : lista) {
+                    for (GnEmpresa objeto : lista) {
                         if (id.equals(objeto.getId())) {
                             return objeto;
                         }
@@ -89,27 +89,27 @@ public class EmpresaBean extends Url {
         procesoFinal();
     }
 
-    public Empresa getObjeto() {
+    public GnEmpresa getObjeto() {
         return objeto;
     }
 
-    public void setObjeto(Empresa objeto) {
+    public void setObjeto(GnEmpresa objeto) {
         this.objeto = objeto;
     }
 
-    public List<Empresa> getRegistros() {
+    public List<GnEmpresa> getRegistros() {
         return registros;
     }
 
-    public void setRegistros(List<Empresa> registros) {
+    public void setRegistros(List<GnEmpresa> registros) {
         this.registros = registros;
     }
 
-    public LazyDataModel<Empresa> getLazyEmpresa() {
+    public LazyDataModel<GnEmpresa> getLazyEmpresa() {
         return lazyEmpresa;
     }
 
-    public void setLazyEmpresa(LazyDataModel<Empresa> lazyEmpresa) {
+    public void setLazyEmpresa(LazyDataModel<GnEmpresa> lazyEmpresa) {
         this.lazyEmpresa = lazyEmpresa;
     }
 

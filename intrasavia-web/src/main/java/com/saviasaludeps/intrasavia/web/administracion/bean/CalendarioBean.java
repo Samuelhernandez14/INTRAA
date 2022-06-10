@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.administracion.bean;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.DiaHabil;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnDiaHabil;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.utilidades.DateUtils;
 import com.saviasaludeps.intrasavia.web.administracion.servicio.CalendarioServicioIface;
@@ -37,8 +37,8 @@ import org.primefaces.model.ScheduleModel;
 public class CalendarioBean extends Url {
 
     private CalendarioServicioIface calendarioServicio;
-    private DiaHabil objeto;
-    private List<DiaHabil> registros;
+    private GnDiaHabil objeto;
+    private List<GnDiaHabil> registros;
     private ScheduleModel lazyEventModel;
     private Date selectedDate;
 
@@ -51,7 +51,7 @@ public class CalendarioBean extends Url {
     }
 
     public CalendarioBean() {
-        this.objeto = new DiaHabil();
+        this.objeto = new GnDiaHabil();
         Modulo _mod = super.validarModulo(Modulo.ID_CALENDARIO);
         if (_mod == null) {
             super.redireccionar("/intrasavia/home.faces");
@@ -68,7 +68,7 @@ public class CalendarioBean extends Url {
                 getParamConsulta().setParametroConsulta1(DateUtils.asDate(start));
                 getParamConsulta().setParametroConsulta2(DateUtils.asDate(end));
                 refrescar();
-                for (DiaHabil obj : getRegistros()) {
+                for (GnDiaHabil obj : getRegistros()) {
                     DefaultScheduleEvent event = new DefaultScheduleEvent("", DateUtils.asLocalDateTime(obj.getFecha()), DateUtils.asLocalDateTime(obj.getFecha()), true);
                     event.setStyleClass("myclass");
                     addEvent(event);
@@ -88,19 +88,19 @@ public class CalendarioBean extends Url {
         this.calendarioServicio = calendarioServicio;
     }
 
-    public DiaHabil getObjeto() {
+    public GnDiaHabil getObjeto() {
         return objeto;
     }
 
-    public void setObjeto(DiaHabil objeto) {
+    public void setObjeto(GnDiaHabil objeto) {
         this.objeto = objeto;
     }
 
-    public List<DiaHabil> getRegistros() {
+    public List<GnDiaHabil> getRegistros() {
         return registros;
     }
 
-    public void setRegistros(List<DiaHabil> registros) {
+    public void setRegistros(List<GnDiaHabil> registros) {
         this.registros = registros;
     }
 
@@ -124,9 +124,9 @@ public class CalendarioBean extends Url {
         Date fechaSeleccionada = DateUtils.asDate(date);
         if (fechaSeleccionada.before(fechaActual)) {
             addError("No es posible cambiar días anteriores al actual");
-            setObjeto(new DiaHabil());
+            setObjeto(new GnDiaHabil());
         } else {
-            DiaHabil obj = new DiaHabil();
+            GnDiaHabil obj = new GnDiaHabil();
             obj.setFecha(fechaSeleccionada);
             Calendar cal = Calendar.getInstance();
             cal.setTime((Date) obj.getFecha());
@@ -146,9 +146,9 @@ public class CalendarioBean extends Url {
         Date fechaSeleccionada = DateUtils.asDate(date);
         if (fechaSeleccionada.before(fechaActual)) {
             addError("No es posible cambiar días anteriores al actual");
-            setObjeto(new DiaHabil());
+            setObjeto(new GnDiaHabil());
         } else {
-            DiaHabil obj = new DiaHabil();
+            GnDiaHabil obj = new GnDiaHabil();
             obj.setFecha(fechaSeleccionada);
             Calendar cal = Calendar.getInstance();
             cal.setTime((Date) obj.getFecha());

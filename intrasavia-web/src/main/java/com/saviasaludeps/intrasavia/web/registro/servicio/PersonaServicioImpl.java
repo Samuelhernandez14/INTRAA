@@ -5,9 +5,8 @@
  */
 package com.saviasaludeps.intrasavia.web.registro.servicio;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
-import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
-import com.saviasaludeps.intrasavia.dominio.administracion.Perfil;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnEmpresa;
+import com.saviasaludeps.intrasavia.dominio.administracion.MaestroTipo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Rol;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.administracion.UsuarioRol;
@@ -236,16 +235,16 @@ public class PersonaServicioImpl extends AccionesBO implements PersonaServicioIf
     @Override
     public void cargaInial(PersonaBean bean) {
         try {
-            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.GN_TIPO_DOCUMENTO));
-            bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipo(Maestro.GN_TIPO_DOCUMENTO));
-            bean.setListaCargos(getMaestroRemoto().consultarPorTipo(Maestro.REG_CARGO));
-            bean.setHashCargos(getMaestroRemoto().consultarHashPorTipo(Maestro.REG_CARGO));
-            bean.setListaTiposPersona(getMaestroRemoto().consultarPorTipo(Maestro.REG_TIPO_PERSONA));
-            bean.setHashTiposPersona(getMaestroRemoto().consultarHashPorTipo(Maestro.REG_TIPO_PERSONA));
-            bean.setListaSedes(getMaestroRemoto().consultarPorTipo(Maestro.REG_SEDES));
-            bean.setHashSedes(getMaestroRemoto().consultarHashPorTipo(Maestro.REG_SEDES));
-            bean.setListaEstados(getMaestroRemoto().consultarPorTipo(Maestro.REG_ESTADO_PERSONA));
-            bean.setHashEstados(getMaestroRemoto().consultarHashPorTipo(Maestro.REG_ESTADO_PERSONA));
+            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(MaestroTipo.GN_TIPO_DOCUMENTO));
+            bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipo(MaestroTipo.GN_TIPO_DOCUMENTO));
+            bean.setListaCargos(getMaestroRemoto().consultarPorTipo(MaestroTipo.REG_CARGO));
+            bean.setHashCargos(getMaestroRemoto().consultarHashPorTipo(MaestroTipo.REG_CARGO));
+            bean.setListaTiposPersona(getMaestroRemoto().consultarPorTipo(MaestroTipo.REG_TIPO_PERSONA));
+            bean.setHashTiposPersona(getMaestroRemoto().consultarHashPorTipo(MaestroTipo.REG_TIPO_PERSONA));
+            bean.setListaSedes(getMaestroRemoto().consultarPorTipo(MaestroTipo.REG_SEDES));
+            bean.setHashSedes(getMaestroRemoto().consultarHashPorTipo(MaestroTipo.REG_SEDES));
+            bean.setListaEstados(getMaestroRemoto().consultarPorTipo(MaestroTipo.REG_ESTADO_PERSONA));
+            bean.setHashEstados(getMaestroRemoto().consultarHashPorTipo(MaestroTipo.REG_ESTADO_PERSONA));
             //CARGAR AREAS
             HashMap<Integer, Area> hashAreas = new HashMap();
             List<Area> listaAreas = getAreaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
@@ -315,8 +314,8 @@ public class PersonaServicioImpl extends AccionesBO implements PersonaServicioIf
     private void crearUsuario(PersonaBean bean) {
         try {
             bean.getObjeto().setUsuario(new Usuario());
-            bean.getObjeto().getUsuario().setPerfil(new Perfil());
-            bean.getObjeto().getUsuario().setRol(new Rol());
+            //bean.getObjeto().getUsuario().setPerfil(new Perfil());
+            //bean.getObjeto().getUsuario().setRol(new Rol());
             bean.setSeleccionRoles(new ArrayList<>());
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -330,8 +329,8 @@ public class PersonaServicioImpl extends AccionesBO implements PersonaServicioIf
                 throw new Exception("El usuario que intente crear ya existe");
             }
             Usuario usu = new Usuario();
-            usu.setEmpresa(new Empresa(bean.getObjeto().getEmpresa().getId()));
-            usu.setPerfil(bean.getObjeto().getUsuario().getPerfil());
+            usu.setEmpresa(new GnEmpresa(bean.getObjeto().getEmpresa().getId()));
+            //usu.setPerfil(bean.getObjeto().getUsuario().getPerfil());
             usu.setNombre(bean.getObjeto().getUsuario().getNombre());
             usu.setUsuario(bean.getObjeto().getUsuario().getUsuario());
             usu.setContrasena(GeneradorContrasena.getPassword());

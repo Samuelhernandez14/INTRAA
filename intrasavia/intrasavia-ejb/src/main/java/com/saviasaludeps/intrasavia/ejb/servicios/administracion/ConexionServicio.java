@@ -10,8 +10,6 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.administracion.Login;
 import com.saviasaludeps.intrasavia.dominio.administracion.UsuarioRol;
 import com.saviasaludeps.intrasavia.ejb.entidades.GnEmpresas;
-import com.saviasaludeps.intrasavia.ejb.entidades.GnPerfiles;
-import com.saviasaludeps.intrasavia.ejb.entidades.GnRoles;
 import com.saviasaludeps.intrasavia.ejb.entidades.GnRolesUsuario;
 import com.saviasaludeps.intrasavia.ejb.entidades.GnUsuarios;
 import com.saviasaludeps.intrasavia.negocio.administracion.ConexionRemoto;

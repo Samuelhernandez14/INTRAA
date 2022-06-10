@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.administracion.servicio;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnEmpresa;
 import com.saviasaludeps.intrasavia.dominio.administracion.Login;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.ModuloManual;
@@ -62,8 +62,8 @@ public class ConexionServicioImpl implements ConexionServicioIface {
         obj = new Login();
         try {
             obj.setUsuario(new Usuario());
-            obj.getUsuario().setEmpresa(new Empresa());
-            obj.setEmpresa(new Empresa());
+            obj.getUsuario().setEmpresa(new GnEmpresa());
+            obj.setEmpresa(new GnEmpresa());
             if (usu != null) {//Conectado
                 obj.setUsuario(usu);
                 obj.setEmpresa(usu.getEmpresa());
@@ -79,14 +79,14 @@ public class ConexionServicioImpl implements ConexionServicioIface {
     }
 
     @Override
-    public List<Empresa> consultarEmpresasActivas() throws Exception {
-        List<Empresa> list = getEmpresaRemoto().consultarActivas();
+    public List<GnEmpresa> consultarEmpresasActivas() throws Exception {
+        List<GnEmpresa> list = getEmpresaRemoto().consultarActivas();
         return list;
     }
 
     @Override
-    public Empresa cambiarEmpresa(Empresa obj) {
-        Empresa objResp = null;
+    public GnEmpresa cambiarEmpresa(GnEmpresa obj) {
+        GnEmpresa objResp = null;
         try {
             objResp = getEmpresaRemoto().consultar(obj.getId());
         } catch (Exception ex) {

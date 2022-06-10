@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.historico.ejb.servicios.autorizacion;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.GnConfiguracionObj;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnConfiguracion;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliado;
 import com.saviasaludeps.intrasavia.dominio.historico.AuAnexo3Obj;
@@ -838,7 +838,7 @@ public class AutorizacionServicio extends GenericoServicio implements Autorizaci
         int cantidad = histDescarga.getResgistrosTotal();
         SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
         String nombre = "Autorizaciones" + sdf.format(new Date()) + "_.xls";
-        GnConfiguracionObj configuracionObj = getGnConfiguracionObjRemoto().consultar(GnConfiguracionObj.RUTA_HISTORICO);
+        GnConfiguracion configuracionObj = getGnConfiguracionObjRemoto().consultar(GnConfiguracion.RUTA_HISTORICO);
         String ruta = configuracionObj.getValor();
         boolean finalizo = true;
         try {

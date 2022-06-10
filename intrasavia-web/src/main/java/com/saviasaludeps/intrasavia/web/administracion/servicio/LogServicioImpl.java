@@ -6,7 +6,7 @@
 package com.saviasaludeps.intrasavia.web.administracion.servicio;
 
 import com.saviasaludeps.intrasavia.web.administracion.bean.LogBean;
-import com.saviasaludeps.intrasavia.dominio.administracion.Log;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnLog;
 import com.saviasaludeps.intrasavia.negocio.administracion.LogRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
@@ -73,7 +73,7 @@ public class LogServicioImpl extends AccionesBO implements LogServicioIface{
         }
     }
     
-    public void guardar(Log obj){
+    public void guardar(GnLog obj){
         try{
             obj.setId(getLogRemoto().insertar(obj));
         }catch(Exception e){}

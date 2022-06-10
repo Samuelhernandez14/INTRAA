@@ -6,7 +6,7 @@
 package com.saviasaludeps.intrasavia.dominio.gestion;
 
 import com.saviasaludeps.intrasavia.dominio.contrato.Contrato;
-import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnEmpresa;
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
@@ -23,7 +23,7 @@ public class Proyecto extends Auditoria {
     public static final int ESTADO_CANCELADO = 4;
 
     private Integer id;
-    private Empresa empresa;
+    private GnEmpresa empresa;
     private Contrato contrato;
     private Area area;
     private Persona persona;
@@ -63,11 +63,11 @@ public class Proyecto extends Auditoria {
         this.id = id;
     }
 
-    public Empresa getEmpresa() {
+    public GnEmpresa getEmpresa() {
         return empresa;
     }
 
-    public void setEmpresa(Empresa empresa) {
+    public void setEmpresa(GnEmpresa empresa) {
         this.empresa = empresa;
     }
 

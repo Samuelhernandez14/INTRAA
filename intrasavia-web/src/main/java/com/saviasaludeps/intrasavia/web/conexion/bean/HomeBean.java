@@ -6,7 +6,7 @@
 package com.saviasaludeps.intrasavia.web.conexion.bean;
 
 import com.saviasaludeps.intrasavia.web.administracion.bean.EmpresaBean;
-import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnEmpresa;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.ModuloManual;
 import com.saviasaludeps.intrasavia.dominio.administracion.ModuloVersion;
@@ -42,11 +42,11 @@ import org.primefaces.model.StreamedContent;
 public class HomeBean extends Url {
     
     private Usuario usuario = new Usuario();
-    private Empresa empresa = new Empresa();
+    private GnEmpresa empresa = new GnEmpresa();
     private ModuloVersion moduloVersion;
     private GregorianCalendar fechaHoraConexion = null;
     private List<EmpresaBean> empresas = new ArrayList();
-    private List<Empresa> empresasConFiltro;
+    private List<GnEmpresa> empresasConFiltro;
     private int moduloAbierto;
 
     @PostConstruct
@@ -80,11 +80,11 @@ public class HomeBean extends Url {
         this.usuario = usuario;
     }
 
-    public Empresa getEmpresa() {
+    public GnEmpresa getEmpresa() {
         return empresa;
     }
 
-    public void setEmpresa(Empresa empresa) {
+    public void setEmpresa(GnEmpresa empresa) {
         this.empresa = empresa;
     }
 
@@ -104,8 +104,8 @@ public class HomeBean extends Url {
         this.moduloVersion = moduloVersion;
     }
 
-    public List<Empresa> getEmpresasActivas() {
-        List<Empresa> list = new ArrayList();
+    public List<GnEmpresa> getEmpresasActivas() {
+        List<GnEmpresa> list = new ArrayList();
         try {
             list = getConexionServicio().consultarEmpresasActivas();
         } catch (Exception ex) {
@@ -131,12 +131,12 @@ public class HomeBean extends Url {
         this.moduloAbierto = moduloAbierto;
     }
 
-    public List<Empresa> getEmpresasConFiltro() {
+    public List<GnEmpresa> getEmpresasConFiltro() {
         empresasConFiltro = new ArrayList();
         FacesContext context = javax.faces.context.FacesContext.getCurrentInstance();
         HttpSession session = (HttpSession) context.getExternalContext().getSession(false);
         Conexion conexion = (Conexion) session.getAttribute("conexion");
-        for (Empresa emp : conexion.getEmpresas()) {
+        for (GnEmpresa emp : conexion.getEmpresas()) {
             if (!Objects.equals(conexion.getEmpresa().getId(), emp.getId())) {
                 empresasConFiltro.add(emp);
             }
@@ -178,7 +178,7 @@ public class HomeBean extends Url {
         FacesContext context = javax.faces.context.FacesContext.getCurrentInstance();
         HttpSession session = (HttpSession) context.getExternalContext().getSession(false);
         Conexion conexion = (Conexion) session.getAttribute("conexion");
-        for (Empresa _empresa : getConexion().getEmpresas()) {
+        for (GnEmpresa _empresa : getConexion().getEmpresas()) {
             if (Objects.equals(_empresa.getId(), getEmpresa().getId())) {
                 setEmpresa(_empresa);
                 conexion.setEmpresa(_empresa);
@@ -190,7 +190,7 @@ public class HomeBean extends Url {
         Map<String, Object> sessionMap = externalContext.getSessionMap();
         sessionMap.put("conexion", conexion);
         try {
-            externalContext.redirect("/savia/home.faces");
+            externalContext.redirect("/instrasavia/home.faces");
         } catch (IOException ex) {
             //TODO capturar error y mandar mensaje
         }

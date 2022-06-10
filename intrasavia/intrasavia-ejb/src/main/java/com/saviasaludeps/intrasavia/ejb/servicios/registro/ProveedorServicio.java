@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.registro;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnEmpresa;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
@@ -244,7 +244,7 @@ public class ProveedorServicio extends GenericoServicio implements ProveedorLoca
     public static Proveedor castEntidadNegocio(IntProveedores per) {
         Proveedor obj = new Proveedor();
         obj.setId(per.getId());
-        obj.setEmpresa(new Empresa(per.getEmpresasId().getId()));
+        obj.setEmpresa(new GnEmpresa(per.getEmpresasId().getId()));
         obj.setMaeTipoDocumento(per.getMaeTipoDocumento());
         obj.setDocumento(per.getDocumento());
         obj.setRazonSocial(per.getRazonSocial());

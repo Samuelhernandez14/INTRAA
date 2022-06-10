@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.conexion.bean;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnEmpresa;
 import com.saviasaludeps.intrasavia.dominio.administracion.Login;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.ModuloManual;
@@ -44,7 +44,7 @@ public class LoginBean extends Url {
 
     private Login objeto = new Login();
     private ModuloVersion moduloVersion;
-    private List<Empresa> empresas = new ArrayList();
+    private List<GnEmpresa> empresas = new ArrayList();
     boolean mostrarIcono;
     
     private ConexionServicioIface conexionServicio;
@@ -95,8 +95,8 @@ public class LoginBean extends Url {
         this.mostrarIcono = mostrarIcono;
     }
     
-    public List<Empresa> getEmpresasActivas() {
-        List<Empresa> list = new ArrayList();
+    public List<GnEmpresa> getEmpresasActivas() {
+        List<GnEmpresa> list = new ArrayList();
         try {
             list = getConexionServicio().consultarEmpresasActivas();
         } catch (Exception ex) {
@@ -106,11 +106,11 @@ public class LoginBean extends Url {
         return list;
     }
     
-    public List<Empresa> getEmpresas() {
+    public List<GnEmpresa> getEmpresas() {
         return empresas;
     }
     
-    public void setEmpresas(List<Empresa> empresas) {
+    public void setEmpresas(List<GnEmpresa> empresas) {
         this.empresas = empresas;
     }
     
@@ -134,7 +134,7 @@ public class LoginBean extends Url {
                     if (obj.getUsuario().getEmpresa().isAdministradora()) {
                         conexion.setEmpresas(getConexionServicio().consultarEmpresasActivas());
                     } else {
-                        List<Empresa> list = new ArrayList();
+                        List<GnEmpresa> list = new ArrayList();
                         list.add(obj.getUsuario().getEmpresa());
                         conexion.setEmpresas(list);
                     }
@@ -270,7 +270,7 @@ public class LoginBean extends Url {
         }
         item.setAjax(false);
         if (_mod.getUrl() != null && !_mod.getUrl().equals("")) {
-            item.setHref("/savia" + _mod.getUrl());
+            item.setHref("/intrasavia" + _mod.getUrl());
         }
         return item;
     }

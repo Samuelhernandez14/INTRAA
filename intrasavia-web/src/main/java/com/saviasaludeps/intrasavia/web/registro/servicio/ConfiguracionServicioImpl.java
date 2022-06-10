@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.registro.servicio;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.MaestroTipo;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.GpConfiguracion;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
@@ -64,8 +64,8 @@ public class ConfiguracionServicioImpl extends AccionesBO implements Configuraci
                 return;
             }
             
-            bean.setListaSedes(getMaestroRemoto().consultarPorTipo(Maestro.REG_SEDES));
-            bean.setListaCargos(getMaestroRemoto().consultarPorTipo(Maestro.REG_CARGO));
+            bean.setListaSedes(getMaestroRemoto().consultarPorTipo(MaestroTipo.REG_SEDES));
+            bean.setListaCargos(getMaestroRemoto().consultarPorTipo(MaestroTipo.REG_CARGO));
             bean.setListaAreas(getAreaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId()));
             bean.setHashAreas(new HashMap());
             
@@ -84,7 +84,7 @@ public class ConfiguracionServicioImpl extends AccionesBO implements Configuraci
                 }
             }
             
-            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.GN_TIPO_DOCUMENTO));
+            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(MaestroTipo.GN_TIPO_DOCUMENTO));
         } catch (Exception ex) {
         }
     }

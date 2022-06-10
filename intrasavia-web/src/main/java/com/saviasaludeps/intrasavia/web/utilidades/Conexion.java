@@ -5,11 +5,9 @@
  */
 package com.saviasaludeps.intrasavia.web.utilidades;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnEmpresa;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
-import com.saviasaludeps.intrasavia.dominio.registro.Area;
-import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import java.util.ArrayList;
 import java.util.GregorianCalendar;
 import java.util.List;
@@ -21,15 +19,16 @@ import org.primefaces.model.menu.MenuModel;
  *
  * @author raul-palacios
  */
-public class Conexion extends Url{
+public class Conexion extends Url {
+    
     private Usuario usuario = new Usuario();
-    private Empresa empresa = new Empresa();
+    private GnEmpresa empresa = new GnEmpresa();
     private String ip = ((HttpServletRequest) FacesContext.getCurrentInstance().getExternalContext().getRequest()).getRemoteAddr();
     private GregorianCalendar fechaHoraConexion = null;
     private boolean conectado = false;
     private MenuModel menuModel;
     private List<Modulo> modulos = new ArrayList();
-    private List<Empresa> empresas = new ArrayList();
+    private List<GnEmpresa> empresas = new ArrayList();
 //    private List<
 
     public Usuario getUsuario() {
@@ -39,31 +38,11 @@ public class Conexion extends Url{
     public void setUsuario(Usuario usuario) {
         this.usuario = usuario;
     }
-    
-    public Persona getPersona(){
-        return usuario.getPersona();
-    }
-    
-    public Area getArea(){
-        if(usuario.getPersona() != null && usuario.getPersona().getArea() != null){
-            return usuario.getPersona().getArea();
-        }else{
-            return null;
-        }
-    }
-    
-    public Area getAreaCargo(){
-        if(usuario.getPersona() != null && usuario.getPersona().getAreaCargo()!= null){
-            return usuario.getPersona().getAreaCargo();
-        }else{
-            return null;
-        }
-    }
 
-    public Empresa getEmpresa() {
+    public GnEmpresa getEmpresa() {
         return empresa;
     }
-    public void setEmpresa(Empresa empresa) {
+    public void setEmpresa(GnEmpresa empresa) {
         this.empresa = empresa;
     }
 
@@ -103,10 +82,10 @@ public class Conexion extends Url{
         this.modulos = modulos;
     }
 
-    public List<Empresa> getEmpresas() {
+    public List<GnEmpresa> getEmpresas() {
         return empresas;
     }
-    public void setEmpresas(List<Empresa> empresas) {
+    public void setEmpresas(List<GnEmpresa> empresas) {
         this.empresas = empresas;
     }
     

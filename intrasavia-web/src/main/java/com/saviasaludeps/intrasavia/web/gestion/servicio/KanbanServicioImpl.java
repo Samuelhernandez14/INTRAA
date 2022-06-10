@@ -145,10 +145,10 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             Integer[] estados = {Proyecto.ESTADO_EN_PROCESO};
             if (!bean.isAccionAdicional1()) {
                 bean.getParamConsulta().setParametroConsulta4(estados);
-                Persona objPersona = bean.getConexion().getUsuario().getPersona();
+                Persona objPersona = null; // bean.getConexion().getUsuario().getPersona();
                 bean.getParamConsulta().setParametroConsulta2((objPersona == null) ? null : objPersona.getId());
                 //Área a cargo
-                Area objAreaCargo = bean.getConexion().getAreaCargo();
+                Area objAreaCargo = null; // bean.getConexion().getAreaCargo();
                 bean.getParamConsulta().setParametroConsulta3((objAreaCargo == null) ? null : objAreaCargo.getId());
             }
             bean.getParamConsulta().setFiltros(filtros);
@@ -228,10 +228,10 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
 
     private void crear(KanbanBean bean) {
         try {
-            if (bean.getConexion().getUsuario().getPersona() == null) {
+            /*if (bean.getConexion().getUsuario().getPersona() == null) {
                 bean.addError("El usuario no tiene una persona asignada");
                 return;
-            }
+            }*/
             List<Area> listaAreas;
             bean.setListaPersonas(null);
             bean.setPersonasSeleccionadas(null);
@@ -264,10 +264,10 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             bean.addError("Debe seleccionar al menos una persona asignada, presione el botón seleccionar en el apartado Asignado");
             return;
         }
-        if (bean.getConexion().getUsuario().getPersona() == null) {
+        /*if (bean.getConexion().getUsuario().getPersona() == null) {
             bean.addError("Error valor nulo en persona");
             return;
-        }
+        }*/
         if (!isDiaHabil(bean.getObjeto().getFechaInicio())) {
             bean.addError("Error la fecha inicio debe ser un día habil");
             return;
@@ -278,14 +278,14 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                 bean.getObjeto().setPersona(new Persona(bean.getPersonasSeleccionadas()[x]));
                 bean.getObjeto().setEstado(Tarea.ESTADO_PENDIENTE);
                 bean.auditoriaGuardar(bean.getObjeto());
-                bean.getObjeto().setPersonaCrea(bean.getConexion().getUsuario().getPersona());
+                bean.getObjeto().setPersonaCrea(null);//bean.getConexion().getUsuario().getPersona());
                 bean.getObjeto().setId(getTareaRemoto().insertar(bean.getObjeto()));
                 registrarCambioEstado(bean);
                 getProyectoRemoto().actualizarAvance(bean.getObjeto().getProyecto().getId());
                 //Insertar
                 Actividad actividad = new Actividad();
                 actividad.setProyecto(new Proyecto(bean.getObjeto().getId()));
-                actividad.setPersona(new Persona(bean.getConexion().getUsuario().getPersona().getId()));
+                actividad.setPersona(new Persona());//bean.getConexion().getUsuario().getPersona().getId()));
                 actividad.setTarea(new Tarea(bean.getObjeto().getId()));
                 actividad.setTipo(Actividad.TIPO_INICIAL);
                 actividad.setDescripcion("Fecha de creación: " + new Date());
@@ -327,7 +327,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             }
             NotificacionesGP notificaciones = new NotificacionesGP();
             notificaciones.procesarNotificacion(null, bean.getObjeto(), null,
-                    GpConfiguracion.TIPO_NOTIFICACION_TAREA_ASIGNACION, bean.getConexion().getPersona());
+                    GpConfiguracion.TIPO_NOTIFICACION_TAREA_ASIGNACION, null);// bean.getConexion().getPersona());
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -376,7 +376,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             bean.addMensaje("Se actualizó el estado de la tarea");
             NotificacionesGP notificaciones = new NotificacionesGP();
             notificaciones.procesarNotificacion(null, bean.getObjeto(), null,
-                    GpConfiguracion.TIPO_NOTIFICACION_TAREA_GESTION, bean.getConexion().getPersona());
+                    GpConfiguracion.TIPO_NOTIFICACION_TAREA_GESTION, null);// bean.getConexion().getPersona());
             this.listar(bean);
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -438,7 +438,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
                 Actividad actividad = new Actividad();
                 actividad.setDescripcion("Avance anterior: " + tarea.getAvance() + "% nuevo avance: " + bean.getObjeto().getAvance() + "%");
                 actividad.setTarea(new Tarea(bean.getObjeto().getId()));
-                actividad.setPersona(new Persona(bean.getConexion().getUsuario().getPersona().getId()));
+                actividad.setPersona(new Persona());//bean.getConexion().getUsuario().getPersona().getId()));
                 actividad.setProyecto(new Proyecto(bean.getObjeto().getProyecto().getId()));
                 actividad.setFechaHora(new Date());
                 actividad.setTipo(Actividad.TIPO_AVANCE);
@@ -538,7 +538,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             listar(bean);
             NotificacionesGP notificaciones = new NotificacionesGP();
             notificaciones.procesarNotificacion(null, bean.getObjeto(), null,
-                    GpConfiguracion.TIPO_NOTIFICACION_TAREA_GESTION, bean.getConexion().getPersona());
+                    GpConfiguracion.TIPO_NOTIFICACION_TAREA_GESTION, null); // bean.getConexion().getPersona());
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -597,19 +597,19 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
     public void cargaInicial(KanbanBean bean) {
         //CARGA DE FILTROS EN LISTA UNICAMENTE
         try {
-            if (bean.getConexion().getUsuario().getPersona() == null) {
+            /*if (bean.getConexion().getUsuario().getPersona() == null) {
                 bean.addError("Su usuario no cuenta con una persona asignada");
                 return;
-            }
+            }*/
             bean.setListaPersonas(new ArrayList<Persona>());
-            Persona objPersona = bean.getConexion().getUsuario().getPersona();
-            Area objArea = bean.getConexion().getArea();
+            Persona objPersona = null; //bean.getConexion().getUsuario().getPersona();
+            Area objArea = null; // bean.getConexion().getArea();
             //Validar datos necesarios
             if (!Validacion.validarAreaPersona(objPersona, objArea)) {
                 bean.addError("Su usuario no cuenta con un área o persona asociada");
                 return;
             }
-            Area objAreaCargo = bean.getConexion().getAreaCargo();
+            Area objAreaCargo = null; // bean.getConexion().getAreaCargo();
             //--------------------------------------
             //CARGAR PROYECTOS
             Integer[] estadosProyectos = {Proyecto.ESTADO_EN_PROCESO};
@@ -766,7 +766,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             }
             //Regla sin asignación solo se permite al dueño del proyecto
             if (bean.getObjeto().getPersona() == null
-                    && bean.getObjeto().getProyecto().getPersona().getId() != bean.getConexion().getUsuario().getPersona().getId()) {
+                    ){//&& bean.getObjeto().getProyecto().getPersona().getId() != bean.getConexion().getUsuario().getPersona().getId()) {
                 bean.addError("Solamente el responsable del proyecto puede crear tareas sin un asignado (Las tareas sin asignados son tareas compartidas para todo el área)");
                 return bean;
             }
@@ -781,7 +781,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             Actividad actividad = new Actividad();
             actividad.setFechaHora(new Date());
             actividad.setTarea(new Tarea(bean.getObjeto().getId()));
-            actividad.setPersona(new Persona(bean.getConexion().getPersona().getId()));
+            actividad.setPersona(new Persona());//bean.getConexion().getPersona().getId()));
             actividad.setTipo(Actividad.TIPO_REGISTRO);
             actividad.setDescripcion("Primer estado: " + bean.getObjeto().getEstadoStr());
             bean.auditoriaGuardar(actividad);
@@ -790,7 +790,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             Actividad actividad = new Actividad();
             actividad.setFechaHora(new Date());
             actividad.setTarea(new Tarea(bean.getObjeto().getId()));
-            actividad.setPersona(new Persona(bean.getConexion().getPersona().getId()));
+            actividad.setPersona(new Persona());//bean.getConexion().getPersona().getId()));
             actividad.setTipo(Actividad.TIPO_ESTADO);
             actividad.setDescripcion("Nuevo estado: " + bean.getObjeto().getEstadoStr());
             bean.auditoriaGuardar(actividad);

@@ -69,4 +69,12 @@ public interface PerfilRemoto {
      */
     List<Perfil> consultarTodos() throws Exception;
     
+    /**
+     * Consultar Perfiles de un usuario
+     * @param idUsuario
+     * @return
+     * @throws Exception 
+     */
+    List<Perfil> consultarListaPorUsuario(int idUsuario) throws Exception;
+    
 }

@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.gestion;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnEmpresa;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.contrato.Contrato;
 import com.saviasaludeps.intrasavia.dominio.contrato.ContratoAdjunto;
@@ -212,7 +212,7 @@ public class ContratoServicio extends GenericoServicio implements ContratoLocal,
     public static Contrato castEntidadNegocio(PcContratos per) {
         Contrato obj = new Contrato();
         obj.setId(per.getId());
-        obj.setEmpresa(new Empresa(per.getEmpresasId().getId()));
+        obj.setEmpresa(new GnEmpresa(per.getEmpresasId().getId()));
         obj.setProveedor(new Proveedor(per.getProveedoresId().getId(), per.getProveedoresId().getRazonSocial(), per.getProveedoresId().getNombreComercial()));
         obj.setPersona(new Persona(per.getPersonasId().getId(), per.getPersonasId().getNombreCompleto()));
         obj.setNumero(per.getNumero());

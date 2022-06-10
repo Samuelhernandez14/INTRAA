@@ -169,10 +169,10 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto {
                     //+ "ORDER BY m.tipo, m.nombre, m.orden";
             Query query = getEntityManager().createQuery(strQuery);
                     //.setParameter("modulo_activo", true);
-            List<Object> listObjs = query.getResultList();
-            for (Object list1 : listObjs) {
-                Permiso per = PermisoServicio.castEntidadNegocio((GnPermisos) ((Object[]) list1)[0]);
-                Modulo _mod = castEntidadNegocio((GnModulos) ((Object[]) list1)[1]);
+            List<GnPermisos> listObjs = query.getResultList();
+            for (GnPermisos permiso : listObjs) {
+                Permiso per = PermisoServicio.castEntidadNegocio(permiso);
+                Modulo _mod = castEntidadNegocio(permiso.getGnModulos());
                 if (permisosMap.containsKey(_mod.getId())) {
                     PermisosMap value = permisosMap.get(_mod.getId());
                     permisosMap.put(_mod.getId(), new PermisosMap(value.getPrivilegios() + per.getPrivilegios(), _mod));

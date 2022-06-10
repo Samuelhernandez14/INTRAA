@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.dominio.registro;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnEmpresa;
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 
 /**
@@ -16,7 +16,7 @@ public class Zona extends Auditoria {
     
     private Sede sede;
     private Integer id;
-    private Empresa empresa;
+    private GnEmpresa empresa;
     private String nombre;
     private String descripcion;
 
@@ -51,11 +51,11 @@ public class Zona extends Auditoria {
         this.id = id;
     }
 
-    public Empresa getEmpresa() {
+    public GnEmpresa getEmpresa() {
         return empresa;
     }
 
-    public void setEmpresa(Empresa empresa) {
+    public void setEmpresa(GnEmpresa empresa) {
         this.empresa = empresa;
     }
 

@@ -8,6 +8,9 @@ package com.saviasaludeps.intrasavia.ejb.servicios.administracion;
 import com.saviasaludeps.intrasavia.dominio.administracion.Perfil;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.GnPerfiles;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnRolesPerfiles;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnRolesUsuario;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnUsuarios;
 import com.saviasaludeps.intrasavia.negocio.administracion.PerfilRemoto;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import java.util.ArrayList;
@@ -16,6 +19,7 @@ import java.util.Map;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
+import javax.persistence.Query;
 
 /**
  *
@@ -31,7 +35,6 @@ public class PerfilServicio extends GenericoServicio implements PerfilRemoto {
         try {
             String strQuery = "SELECT COUNT(p) FROM GnPerfiles p "
                     + "WHERE 1 = 1 ";
-//                    + "WHERE p.empresasId.id = :empresa_id ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
@@ -164,9 +167,9 @@ public class PerfilServicio extends GenericoServicio implements PerfilRemoto {
     @Override
     public List<Perfil> consultarTodos() throws Exception {
         List<Perfil> listResult = new ArrayList();
-        String strQuery = "FROM GnPerfiles";
+        String strQuery = "FROM GnPerfiles ORDER BY nombre";
         try {
-            javax.persistence.Query query = getEntityManager().createQuery(strQuery);
+            Query query = getEntityManager().createQuery(strQuery);
             List<GnPerfiles> list = query.getResultList();
             for (GnPerfiles obj : list) {
                 listResult.add(castEntidadNegocio(obj));
@@ -179,6 +182,34 @@ public class PerfilServicio extends GenericoServicio implements PerfilRemoto {
             cerrarEntityManager();
         }
         return listResult;
+    }
+
+    @Override
+    public List<Perfil> consultarListaPorUsuario(int idUsuario) throws java.lang.Exception {
+        List<Perfil> listaPerfiles = new ArrayList();        
+        try {
+//            String strQuery = "FROM GnUsuarios u WHERE u.id = " + idUsuario;
+//            Query query = getEntityManager().createQuery(strQuery);
+//            GnUsuarios per = (GnUsuarios)query.getSingleResult();            
+            GnUsuarios per = getEntityManager().find(GnUsuarios.class, idUsuario);
+            if (per.getGnRolesUsuarioList() != null) {
+                for (GnRolesUsuario rolUsu : per.getGnRolesUsuarioList()) {
+                    if (rolUsu.getGnRolesId() != null 
+                            && rolUsu.getGnRolesId().getGnRolesPerfilesList() != null) {
+                        for (GnRolesPerfiles rolPer : rolUsu.getGnRolesId().getGnRolesPerfilesList()) {
+                            listaPerfiles.add(castEntidadNegocio(rolPer.getGnPerfilesId()));
+                        }
+                    }
+                }
+            }
+        } catch (NoResultException e) {
+            listaPerfiles = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listaPerfiles;
     }
 
     public static Perfil castEntidadNegocio(GnPerfiles per) {

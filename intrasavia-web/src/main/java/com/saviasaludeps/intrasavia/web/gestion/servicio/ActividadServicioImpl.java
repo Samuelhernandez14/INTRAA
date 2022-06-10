@@ -130,7 +130,7 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
     private void guardar(ActividadBean bean) {
         try {
             bean.auditoriaGuardar(bean.getObjeto());
-            bean.getObjeto().setPersona(bean.getConexion().getUsuario().getPersona());
+            //bean.getObjeto().setPersona(bean.getConexion().getUsuario().getPersona());
             getActividadRemoto().insertar(bean.getObjeto());
             bean.addMensaje("Se creo un registro de manera exitosa");
         } catch (Exception e) {
@@ -182,9 +182,9 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
     @Override
     public void cargaInial(ActividadBean bean) {
         try {
-            Persona objPersona = bean.getConexion().getUsuario().getPersona();
-            Area objArea = bean.getConexion().getArea();
-            Area objAreaCargo = bean.getConexion().getAreaCargo();
+            Persona objPersona = null; //bean.getConexion().getUsuario().getPersona();
+            Area objArea = null; // bean.getConexion().getArea();
+            Area objAreaCargo = null; // bean.getConexion().getAreaCargo();
             Integer[] estados = {Proyecto.ESTADO_EN_PROCESO};
             //--------------------------------------
             //CARGAR PROYECTOS

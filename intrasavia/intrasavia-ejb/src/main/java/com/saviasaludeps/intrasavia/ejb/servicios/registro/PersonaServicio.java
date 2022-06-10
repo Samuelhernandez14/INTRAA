@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.registro;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnEmpresa;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
@@ -663,7 +663,7 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
     public static Persona castEntidadNegocio(IntPersonas per) {
         Persona obj = new Persona();
         obj.setId(per.getId());
-        obj.setEmpresa(new Empresa(per.getEmpresasId().getId()));
+        obj.setEmpresa(new GnEmpresa(per.getEmpresasId().getId()));
         obj.setMaeTipo(per.getMaeTipoId());
         obj.setMaeTipoDocumento(per.getMaeTipoDocumentoId());
         obj.setMaeEstado(per.getMaeEstadoId());

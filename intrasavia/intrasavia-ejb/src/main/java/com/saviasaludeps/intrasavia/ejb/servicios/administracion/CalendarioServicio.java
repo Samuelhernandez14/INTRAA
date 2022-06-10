@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.administracion;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.DiaHabil;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnDiaHabil;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.GnDiasHabiles;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
@@ -29,8 +29,8 @@ import javax.persistence.TypedQuery;
 public class CalendarioServicio extends GenericoServicio implements CalendarioRemoto {
 
     @Override
-    public List<DiaHabil> consultarTodos(ParamConsulta paramConsulta) throws Exception {
-        List<DiaHabil> listResult = new ArrayList();
+    public List<GnDiaHabil> consultarTodos(ParamConsulta paramConsulta) throws Exception {
+        List<GnDiaHabil> listResult = new ArrayList();
         String strQuery = "FROM GnDiasHabiles "
                 + "WHERE fecha BETWEEN :fh_desde AND :fh_hasta";
         try {
@@ -52,7 +52,7 @@ public class CalendarioServicio extends GenericoServicio implements CalendarioRe
     }
 
     @Override
-    public boolean actualizar(DiaHabil _obj) throws Exception {
+    public boolean actualizar(GnDiaHabil _obj) throws Exception {
         boolean crear = true;
         String strQuery = "FROM GnDiasHabiles WHERE fecha =:fecha";
         try {
@@ -78,8 +78,8 @@ public class CalendarioServicio extends GenericoServicio implements CalendarioRe
     }
     
     @Override
-    public DiaHabil consultarDia(Date fecha) throws Exception {
-        DiaHabil diaHabil = null;
+    public GnDiaHabil consultarDia(Date fecha) throws Exception {
+        GnDiaHabil diaHabil = null;
         try {
             TypedQuery<GnDiasHabiles> query = em.createNamedQuery("GnDiasHabiles.findByFecha", GnDiasHabiles.class);
             query.setParameter("fecha",fecha);
@@ -97,8 +97,8 @@ public class CalendarioServicio extends GenericoServicio implements CalendarioRe
         return diaHabil;
     }
 
-    public static DiaHabil castEntidadNegocio(GnDiasHabiles _per) {
-        DiaHabil _obj = new DiaHabil();
+    public static GnDiaHabil castEntidadNegocio(GnDiasHabiles _per) {
+        GnDiaHabil _obj = new GnDiaHabil();
         _obj.setId(_per.getId());
         _obj.setAgno(_per.getAgno());
         _obj.setFecha(_per.getFecha());
@@ -110,7 +110,7 @@ public class CalendarioServicio extends GenericoServicio implements CalendarioRe
         return _obj;
     }
 
-    public static GnDiasHabiles castNegocioEntidad(DiaHabil _obj) {
+    public static GnDiasHabiles castNegocioEntidad(GnDiaHabil _obj) {
         GnDiasHabiles _per = new GnDiasHabiles();
         _per.setId(_obj.getId());
         _per.setAgno(_obj.getAgno());

@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.registro.servicio;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.MaestroTipo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.web.registro.bean.ProveedorBean;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
@@ -134,8 +134,8 @@ public class ProveedorServicioImpl extends AccionesBO implements ProveedorServic
     @Override
     public void cargaInicial(ProveedorBean bean) {
         try {
-            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.GN_TIPO_DOCUMENTO));
-            bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipo(Maestro.GN_TIPO_DOCUMENTO));
+            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(MaestroTipo.GN_TIPO_DOCUMENTO));
+            bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipo(MaestroTipo.GN_TIPO_DOCUMENTO));
             bean.setHashUbicaciones(getUbicacionRemoto().consultarMunicipios());
             bean.setListaUbicaciones(getUbicacionRemoto().consultarPorTipo(Ubicacion.TIPO_MUNICIPIO));
         } catch (Exception ex) {

@@ -5,8 +5,8 @@
  */
 package com.saviasaludeps.intrasavia.web.utilidades;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
-import com.saviasaludeps.intrasavia.dominio.administracion.Log;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnEmpresa;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnLog;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
@@ -385,10 +385,10 @@ public class Url implements Serializable {
     public void crearLogInicioSesion(Conexion conexion, String descripcion) {
         try {
             Usuario usu = conexion.getUsuario();
-            Empresa emp = conexion.getEmpresa();
+            GnEmpresa emp = conexion.getEmpresa();
             String ip = conexion.getIp();
             getLogRemoto().insertar(
-                    new Log(
+                    new GnLog(
                             "Login",
                             "intrasavia",
                             descripcion,
@@ -412,7 +412,7 @@ public class Url implements Serializable {
     public void crearLog(String descripcion) {
         try {
             Usuario usu = getConexion().getUsuario();
-            Empresa emp = getConexion().getEmpresa();
+            GnEmpresa emp = getConexion().getEmpresa();
             String ip = getConexion().getIp();
 //        String ip = ((HttpServletRequest) FacesContext.getCurrentInstance().getExternalContext().getRequest()).getRemoteAddr();
             switch (getAccion()) {
@@ -424,7 +424,7 @@ public class Url implements Serializable {
                     break;
             }
             getLogRemoto().insertar(
-                    new Log(
+                    new GnLog(
                             getAccionStr(),
                             getModulo().getNombre(),
                             descripcion,
@@ -449,11 +449,11 @@ public class Url implements Serializable {
     public void crearLog(String accion, String descripcion) {
         try {
             Usuario usu = getConexion().getUsuario();
-            Empresa emp = getConexion().getEmpresa();
+            GnEmpresa emp = getConexion().getEmpresa();
             String ip = getConexion().getIp();
 //        String ip = ((HttpServletRequest) FacesContext.getCurrentInstance().getExternalContext().getRequest()).getRemoteAddr();
             getLogRemoto().insertar(
-                    new Log(
+                    new GnLog(
                             accion,
                             getModulo().getNombre(),
                             descripcion,

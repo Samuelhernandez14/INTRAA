@@ -10,10 +10,10 @@ import java.util.Date;
 
 /**
  *
- * @author ntaborda
+ * @author sgiraldov
  */
-public class DiaHabil extends Auditoria{
-
+public class GnDiaHabil extends Auditoria {
+    
     private static final long serialVersionUID = 1L;
     private Integer id;
     private int agno;

@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.administracion;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnEmpresa;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.negocio.administracion.EmpresaRemoto;
@@ -71,8 +71,8 @@ public class EmpresaServicio extends GenericoServicio implements EmpresaRemoto {
     }
 
     @Override
-    public List<Empresa> consultarLista(ParamConsulta paramConsulta) throws Exception {
-        List<Empresa> listResult = new ArrayList();
+    public List<GnEmpresa> consultarLista(ParamConsulta paramConsulta) throws Exception {
+        List<GnEmpresa> listResult = new ArrayList();
         try {
             String strQuery = "FROM GnEmpresas e "
                     + "WHERE 1 = 1 ";
@@ -125,8 +125,8 @@ public class EmpresaServicio extends GenericoServicio implements EmpresaRemoto {
     }
 
     @Override
-    public Empresa consultar(int id) throws Exception {
-        Empresa objRes = null;
+    public GnEmpresa consultar(int id) throws Exception {
+        GnEmpresa objRes = null;
         try {
             objRes = castEntidadNegocio((GnEmpresas) getEntityManager().find(GnEmpresas.class, id));
         } catch (NoResultException e) {
@@ -140,7 +140,7 @@ public class EmpresaServicio extends GenericoServicio implements EmpresaRemoto {
     }
 
     @Override
-    public int insertar(Empresa obj) throws Exception {
+    public int insertar(GnEmpresa obj) throws Exception {
         int _id = 0;
         try {
             _id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
@@ -156,7 +156,7 @@ public class EmpresaServicio extends GenericoServicio implements EmpresaRemoto {
     }
 
     @Override
-    public void actualizar(Empresa obj) throws Exception {
+    public void actualizar(GnEmpresa obj) throws Exception {
         try {
             getEntityManager().merge(castNegocioEntidad(obj));
         } catch (NoResultException e) {
@@ -169,8 +169,8 @@ public class EmpresaServicio extends GenericoServicio implements EmpresaRemoto {
     }
 
     @Override
-    public Empresa eliminar(int id) throws Exception {
-        Empresa obj = null;
+    public GnEmpresa eliminar(int id) throws Exception {
+        GnEmpresa obj = null;
         try {
             GnEmpresas ent = getEntityManager().find(GnEmpresas.class, id);
             if (ent != null) {
@@ -188,8 +188,8 @@ public class EmpresaServicio extends GenericoServicio implements EmpresaRemoto {
     }
 
     @Override
-    public List<Empresa> consultarActivas() throws Exception {
-        List<Empresa> listResult = new ArrayList();
+    public List<GnEmpresa> consultarActivas() throws Exception {
+        List<GnEmpresa> listResult = new ArrayList();
         String strQuery = "FROM GnEmpresas WHERE activa = 1";
         try {
             Query query = getEntityManager().createQuery(strQuery);
@@ -207,10 +207,10 @@ public class EmpresaServicio extends GenericoServicio implements EmpresaRemoto {
         return listResult;
     }
 
-    public static Empresa castEntidadNegocio(GnEmpresas per) {
-        Empresa obj = new Empresa();
-            obj.setId(per.getId());
-            obj.setNit(per.getNit());
+    public static GnEmpresa castEntidadNegocio(GnEmpresas per) {
+        GnEmpresa obj = new GnEmpresa();
+        obj.setId(per.getId());
+        obj.setNit(per.getNit());
         obj.setRazonSocial(per.getRazonSocial());
         obj.setNombreComercial(per.getNombreComercial());
         obj.setActiva(per.getActiva());
@@ -230,7 +230,7 @@ public class EmpresaServicio extends GenericoServicio implements EmpresaRemoto {
         return obj;
     }
 
-    public static GnEmpresas castNegocioEntidad(Empresa obj) {
+    public static GnEmpresas castNegocioEntidad(GnEmpresa obj) {
         GnEmpresas per = new GnEmpresas();
         per.setId(obj.getId());
         per.setNit(obj.getNit());

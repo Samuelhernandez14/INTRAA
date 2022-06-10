@@ -4,7 +4,7 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.administracion;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Log;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnLog;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.GnLogs;
 import com.saviasaludeps.intrasavia.negocio.administracion.LogRemoto;
@@ -69,8 +69,8 @@ public class LogServicio extends GenericoServicio implements LogRemoto {
     }
 
     @Override
-    public List<Log> consultarTodos(ParamConsulta paramConsulta) throws Exception {
-        List<Log> listResult = new ArrayList();
+    public List<GnLog> consultarTodos(ParamConsulta paramConsulta) throws Exception {
+        List<GnLog> listResult = new ArrayList();
         try {
             //Armado de HQL
             String strQuery = "FROM GnLogs "
@@ -122,8 +122,8 @@ public class LogServicio extends GenericoServicio implements LogRemoto {
     }
 
     @Override
-    public Log consultar(int id) throws Exception {
-        Log objRes = null;
+    public GnLog consultar(int id) throws Exception {
+        GnLog objRes = null;
         try {
             objRes = castEntidadNegocio((GnLogs) getEntityManager().find(GnLogs.class, id));
         } catch (NoResultException e) {
@@ -137,7 +137,7 @@ public class LogServicio extends GenericoServicio implements LogRemoto {
     }
 
     @Override
-    public int insertar(Log obj) throws Exception {
+    public int insertar(GnLog obj) throws Exception {
         int _id = 0;
         try {
             _id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
@@ -152,8 +152,8 @@ public class LogServicio extends GenericoServicio implements LogRemoto {
         return _id;
     }
     
-    public static Log castEntidadNegocio(GnLogs _per) {
-        Log _obj = new Log();
+    public static GnLog castEntidadNegocio(GnLogs _per) {
+        GnLog _obj = new GnLog();
         _obj.setId(_per.getId());
         _obj.setAccion(_per.getAccion());
         _obj.setFechaHora(_per.getFechaHora());
@@ -169,7 +169,7 @@ public class LogServicio extends GenericoServicio implements LogRemoto {
         return _obj;
     }
 
-    public static GnLogs castNegocioEntidad(Log _obj) {
+    public static GnLogs castNegocioEntidad(GnLog _obj) {
         GnLogs _per = new GnLogs();
         _per.setId(_obj.getId());
         _per.setAccion(_obj.getAccion());
@@ -187,8 +187,8 @@ public class LogServicio extends GenericoServicio implements LogRemoto {
     }
 
     @Override
-    public List<Log> consultarUltimos(String empresa, int cant) {
-        List<Log> lista = new ArrayList();
+    public List<GnLog> consultarUltimos(String empresa, int cant) {
+        List<GnLog> lista = new ArrayList();
         String strQuery = "FROM GnLogs "
                 + "WHERE empresaEjecucion = :empresa_ejecucion "
                 + "ORDER BY fechaHora DESC";

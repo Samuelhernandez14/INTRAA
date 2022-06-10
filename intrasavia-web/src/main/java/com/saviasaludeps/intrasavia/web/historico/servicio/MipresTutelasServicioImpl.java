@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.historico.servicio;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.MaestroTipo;
 import com.saviasaludeps.intrasavia.dominio.historico.CtMipresPrescripcionTutela;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.historico.MipresRemoto;
@@ -126,10 +126,10 @@ public class MipresTutelasServicioImpl extends AccionesBO implements MipresTutel
     @Override
     public void cargaInial(MipresTutelasBean bean) {
         try {
-           bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(Maestro.GN_TIPO_DOCUMENTO));
-           bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipoValor(Maestro.GN_TIPO_DOCUMENTO));
-           bean.setListaTiposGenero(getMaestroRemoto().consultarPorTipo(Maestro.GN_SEXO));
-           bean.setHashTiposGenero(getMaestroRemoto().consultarHashPorTipoValor(Maestro.GN_SEXO));
+           bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(MaestroTipo.GN_TIPO_DOCUMENTO));
+           bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipoValor(MaestroTipo.GN_TIPO_DOCUMENTO));
+           bean.setListaTiposGenero(getMaestroRemoto().consultarPorTipo(MaestroTipo.GN_SEXO));
+           bean.setHashTiposGenero(getMaestroRemoto().consultarHashPorTipoValor(MaestroTipo.GN_SEXO));
         } catch (Exception ex) {
         }
     }

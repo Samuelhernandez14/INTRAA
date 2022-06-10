@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.registro;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnEmpresa;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.registro.Sede;
@@ -218,7 +218,7 @@ public class SedeServicio extends GenericoServicio implements SedeRemoto {
 
     public static Sede castEntidadNegocio(GnSedes per){
         Sede obj = new Sede();
-        obj.setEmpresa(new Empresa(per.getGnEmpresasId().getId()));
+        obj.setEmpresa(new GnEmpresa(per.getGnEmpresasId().getId()));
         obj.setId(per.getId());
         obj.setNombre(per.getNombre());
         obj.setDescripcion(per.getDescripcion());

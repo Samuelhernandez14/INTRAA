@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.registro;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnEmpresa;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
@@ -346,7 +346,7 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
     public static Area castEntidadNegocio(IntAreas per) {
         Area obj = new Area();
         obj.setId(per.getId());
-        obj.setEmpresa(new Empresa(per.getEmpresasId().getId()));
+        obj.setEmpresa(new GnEmpresa(per.getEmpresasId().getId()));
         obj.setMaeTipoArea(per.getMaeTipoArea());
         obj.setNombre(per.getNombre());
         obj.setDescripcion(per.getDescripcion());

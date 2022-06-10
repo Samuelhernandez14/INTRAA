@@ -5,10 +5,8 @@
  */
 package com.saviasaludeps.intrasavia.historico.ejb.servicios.recobros;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.GnConfiguracionObj;
-import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnConfiguracion;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
-import com.saviasaludeps.intrasavia.dominio.historico.AuAnexo4Obj;
 import com.saviasaludeps.intrasavia.dominio.historico.HistDescarga;
 import com.saviasaludeps.intrasavia.dominio.historico.MaConceptoContable;
 import com.saviasaludeps.intrasavia.dominio.historico.ReConciliacionRecobro;
@@ -339,7 +337,7 @@ public class RecobroServicio extends GenericoServicio implements RecobroLocal, R
         int cantidad = histDescarga.getResgistrosTotal();
         SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
         String nombre = "Recobros" + sdf.format(new Date()) + "_.xls";
-        GnConfiguracionObj configuracionObj = getGnConfiguracionObjRemoto().consultar(GnConfiguracionObj.RUTA_HISTORICO);
+        GnConfiguracion configuracionObj = getGnConfiguracionObjRemoto().consultar(GnConfiguracion.RUTA_HISTORICO);
         String ruta = configuracionObj.getValor();
         boolean finalizo = true;
         try {

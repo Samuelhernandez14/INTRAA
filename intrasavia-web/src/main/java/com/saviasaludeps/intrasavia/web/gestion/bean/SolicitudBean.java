@@ -93,9 +93,9 @@ public class SolicitudBean extends Url {
             super.setModulo(mod);
             super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
             Integer idPersona = null;
-            if (super.getConexion().getUsuario().getPersona() != null) {
+            /*if (super.getConexion().getUsuario().getPersona() != null) {
                 idPersona = super.getConexion().getUsuario().getPersona().getId();
-            }
+            }*/
             lazySolicitud = new LazyDataModel<Solicitud>() {
 
                 private List<Solicitud> solicitudes;
@@ -500,14 +500,14 @@ public class SolicitudBean extends Url {
         //O tengo permiso adicional 1 (Vero todos) y soliciotud en estado creada        
 //        return (isAccionAdicional2() && idPersonaDirectivo == getConexion().getUsuario().getPersona().getId() && estado == Solicitud.ESTADO_MAE_CREADO) 
 //                || (isAccionAdicional1() && estado == Solicitud.ESTADO_MAE_CREADO);
-        return estado == Solicitud.ESTADO_MAE_CREADO && ((isAccionAdicional2() && idPersonaDirectivo == getConexion().getUsuario().getPersona().getId())
+        return estado == Solicitud.ESTADO_MAE_CREADO && ((isAccionAdicional2() ) //&& idPersonaDirectivo == getConexion().getUsuario().getPersona().getId())
                 || (isAccionAdicional1()));
 
     }
 
     public boolean isAccionGestionar(int idPersonaAsignada, int idPersonaSistema, int estado) {
         return (isAccionAdicional3()
-                && (idPersonaAsignada == getConexion().getUsuario().getPersona().getId() || idPersonaSistema == getConexion().getUsuario().getPersona().getId())
+                //&& (idPersonaAsignada == getConexion().getUsuario().getPersona().getId() || idPersonaSistema == getConexion().getUsuario().getPersona().getId())
                 && (estado == Solicitud.ESTADO_MAE_AUTORIZADO )) //|| estado == Solicitud.ESTADO_MAE_PRIORIZADO || estado == Solicitud.ESTADO_MAE_TERMINADO))
                 || (isAccionAdicional1() && estado == Solicitud.ESTADO_MAE_CREADO);
     }

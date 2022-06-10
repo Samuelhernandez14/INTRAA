@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.dominio.registro;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnEmpresa;
 import com.saviasaludeps.intrasavia.dominio.administracion.Perfil;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
@@ -32,7 +32,7 @@ public class Persona extends Auditoria implements Serializable{
 //    public static final int MODULO_EVALUACION_DESEMPENO = 5;
 
     private Integer id;
-    private Empresa empresa;
+    private GnEmpresa empresa;
     private Area area;
     private Area areaCargo;
     private boolean usuarioAsignado;
@@ -95,11 +95,11 @@ public class Persona extends Auditoria implements Serializable{
         this.id = id;
     }
 
-    public Empresa getEmpresa() {
+    public GnEmpresa getEmpresa() {
         return empresa;
     }
 
-    public void setEmpresa(Empresa empresa) {
+    public void setEmpresa(GnEmpresa empresa) {
         this.empresa = empresa;
     }
 

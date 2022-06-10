@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.gestion;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnEmpresa;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.contrato.Contrato;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
@@ -543,7 +543,7 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
     public static Proyecto castEntidadNegocio(GpProyectos per) {
         Proyecto obj = new Proyecto();
         obj.setId(per.getId());
-        obj.setEmpresa(new Empresa(per.getEmpresasId().getId()));
+        obj.setEmpresa(new GnEmpresa(per.getEmpresasId().getId()));
         if (per.getProveedoresId() != null) {
             obj.setProveedor(new Proveedor(per.getProveedoresId().getId(), per.getProveedoresId().getNombreComercial(), per.getProveedoresId().getRazonSocial()));
         }

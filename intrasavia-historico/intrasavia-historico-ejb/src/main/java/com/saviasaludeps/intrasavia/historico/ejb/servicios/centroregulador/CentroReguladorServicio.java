@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.historico.ejb.servicios.centroregulador;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.GnConfiguracionObj;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnConfiguracion;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.historico.AfAfiliado;
 import com.saviasaludeps.intrasavia.dominio.historico.CoIpsObj;
@@ -778,7 +778,7 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
         HistDescarga histDescarga = (HistDescarga) paramConsulta.getParametroConsulta4();
         SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
         String nombre = "CentroRegulador" + sdf.format(new Date()) + "_.xls";
-        GnConfiguracionObj configuracionObj = getGnConfiguracionObjRemoto().consultar(GnConfiguracionObj.RUTA_HISTORICO);
+        GnConfiguracion configuracionObj = getGnConfiguracionObjRemoto().consultar(GnConfiguracion.RUTA_HISTORICO);
         String ruta = configuracionObj.getValor();
         boolean finalizo = true;
         try {

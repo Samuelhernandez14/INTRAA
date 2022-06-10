@@ -11,7 +11,7 @@ import java.io.Serializable;
  *
  * @author ripalacios
  */
-public class MaestroAccion implements Serializable{
+public class MaestroAccion implements Serializable {
     
     public static final int TIPO_PRODUCTO_PRODUCTO = 8;
     public static final int TIPO_PRODUCTO_SERVICIO = 9;

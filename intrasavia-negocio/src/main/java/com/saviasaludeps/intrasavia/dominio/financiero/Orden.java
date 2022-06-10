@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.dominio.financiero;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnEmpresa;
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
@@ -51,7 +51,7 @@ public class Orden extends Auditoria {
     private String reviso;
     private String aprobo;
     private Area area;
-    private Empresa empresa;
+    private GnEmpresa empresa;
     private Proveedor proveedor;
     private List<OrdenDetalle> listaOrdenDetalles;
     private List<OrdenReporte> listaReporteOC;
@@ -295,11 +295,11 @@ public class Orden extends Auditoria {
         this.area = area;
     }
 
-    public Empresa getEmpresa() {
+    public GnEmpresa getEmpresa() {
         return empresa;
     }
 
-    public void setEmpresa(Empresa empresa) {
+    public void setEmpresa(GnEmpresa empresa) {
         this.empresa = empresa;
     }
 

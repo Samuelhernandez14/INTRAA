@@ -6,7 +6,7 @@ import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
  *
  * @author rpalacic
  */
-public class Ubicacion extends Auditoria{
+public class Ubicacion extends Auditoria {
     
     public static final int TIPO_NINGUNO = 0;
     public static final int TIPO_PAIS = 1;
@@ -22,6 +22,9 @@ public class Ubicacion extends Auditoria{
     private String descripcion = "";
     // 2020-05-18 se adicionan campos requeridos por el proyecto de Aseguramiento - afiliaciones
     private String prefijo = "";
+    private Integer maeRegionId;
+    private String maeRegionCodigo;
+    private String maeRegionValor;
     
     public Ubicacion() {
     }
@@ -36,8 +39,8 @@ public class Ubicacion extends Auditoria{
         this.tipo = tipo;
         this.nombre = nombre;
     }
-
-    public Ubicacion getUbicacionPadre() {
+    
+ public Ubicacion getUbicacionPadre() {
         return ubicacionPadre;
     }
 
@@ -130,12 +133,33 @@ public class Ubicacion extends Auditoria{
     public String getPrefijo() {
         return prefijo;
     }
-
-    /**
-     * @param divipola the divipola to set
-     */
+    
     public void setPrefijo(String prefijo) {
         this.prefijo = prefijo;
+    }
+
+    public Integer getMaeRegionId() {
+        return maeRegionId;
+    }
+
+    public void setMaeRegionId(Integer maeRegionId) {
+        this.maeRegionId = maeRegionId;
+    }
+
+    public String getMaeRegionCodigo() {
+        return maeRegionCodigo;
+    }
+
+    public void setMaeRegionCodigo(String maeRegionCodigo) {
+        this.maeRegionCodigo = maeRegionCodigo;
+    }
+
+    public String getMaeRegionValor() {
+        return maeRegionValor;
+    }
+
+    public void setMaeRegionValor(String maeRegionValor) {
+        this.maeRegionValor = maeRegionValor;
     }
     
 }

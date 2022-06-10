@@ -424,6 +424,7 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
                 obj.setMaestrosTipo(
                         new MaestroTipo(
                                 per.getMaestrosTipo()
+                                //per.getMaestrosTipo().getTipo()
                         )
                 );
                 obj.setNombre(per.getNombre());
@@ -453,9 +454,12 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
                 obj = new MaestroAccion();
                 obj.setId(per.getId());
                 obj.setMaestrosTipo(new MaestroTipo(
-                        per.getMaestrosTipo()/*.getTipo,
-                        per.getMaestrosTipo().getNombre(),
-                        per.getMaestrosTipo().getActivo()*/
+                        per.getMaestrosTipo(),
+                        per.getNombre(),
+                        true
+                        //per.getMaestrosTipo().getTipo(),
+                        //per.getMaestrosTipo().getNombre(),
+                        //per.getMaestrosTipo().getActivo()
                 ));
                 obj.setIdGrupo(per.getGrupoId());
                 obj.setNombre(per.getNombre());
@@ -475,9 +479,13 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     public static Maestro castEntidadNegocio(GnMaestros per) {
         Maestro obj = new Maestro();
         obj.setId(per.getId());
-        obj.setTipo(per.getTipo());//.getTipo());
+        obj.setTipo(per.getTipo());
+        //obj.setTipo(per.getTipo().getTipo());
         obj.setMaestroTipo(new MaestroTipo(
-                per.getTipo())/*.getTipo(),
+                per.getTipo(),
+                per.getNombre(),
+                true)
+                /*per.getTipo().getTipo(),
                 per.getTipo().getNombre(),
                 per.getTipo().getActivo())*/
         );
@@ -487,7 +495,10 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
         obj.setActivo(per.getActivo());
         if (per.getTipo() != null) {
             MaestroTipo tipo = new MaestroTipo(
-                    per.getTipo()/*.getTipo(),
+                    per.getTipo(),
+                    per.getNombre(),
+                    true
+                    /*per.getTipo().getTipo(),
                     per.getTipo().getNombre(),
                     per.getTipo().getActivo()*/
             );
@@ -536,13 +547,15 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     public static GnMaestros castNegocioEntidad(Maestro obj) {
         GnMaestros per = new GnMaestros();
         per.setId(obj.getId());
-        per.setTipo(obj.getTipo());//new GnMaestroTipos(obj.getTipo()));
+        //per.setTipo(new GnMaestroTipos(obj.getTipo()));
+        per.setTipo(obj.getTipo());
         per.setNombre(obj.getNombre());
         per.setValor(obj.getValor());
         per.setDescripcion(obj.getDescripcion());
         per.setActivo(obj.isActivo());
         if (obj.getMaestroTipo() != null && obj.getMaestroTipo().getTipo() != null) {
-            per.setTipo(obj.getMaestroTipo().getTipo());//new GnMaestroTipos(obj.getMaestroTipo().getTipo()));
+            //per.setTipo(new GnMaestroTipos(obj.getMaestroTipo().getTipo()));
+            per.setTipo(obj.getMaestroTipo().getTipo());
         }
 //        if (obj.getMaestro() != null && obj.getMaestro().getId() != null) {
 //            per.setGnMaestrosId(new GnMaestros(obj.getMaestro().getId()));
@@ -771,7 +784,8 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
             accion.setIdGrupo(relacion.getGnMaestroAccionesId().getGrupoId());
             accion.setNombre(relacion.getGnMaestroAccionesId().getNombre());
             accion.setDescripcion(relacion.getGnMaestroAccionesId().getDescripcion());
-            accion.setMaestrosTipo(new MaestroTipo(relacion.getGnMaestroAccionesId().getMaestrosTipo()));//.getTipo()));
+            //accion.setMaestrosTipo(new MaestroTipo(relacion.getGnMaestroAccionesId().getMaestrosTipo().getTipo()));
+            accion.setMaestrosTipo(new MaestroTipo(relacion.getGnMaestroAccionesId().getMaestrosTipo()));
             negocioAcciones.add(accion);
         }
         return negocioAcciones;

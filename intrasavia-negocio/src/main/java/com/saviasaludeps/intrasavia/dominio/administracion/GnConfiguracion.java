@@ -9,9 +9,9 @@ import java.io.Serializable;
 
 /**
  *
- * @author Fabian Coronel
+ * @author sgiraldov
  */
-public class GnConfiguracionObj implements Serializable {
+public class GnConfiguracion implements Serializable {
     
     public static final int RUTA_HISTORICO = 1;
     
@@ -19,10 +19,10 @@ public class GnConfiguracionObj implements Serializable {
     private String nombre;
     private String valor;
 
-    public GnConfiguracionObj() {
+    public GnConfiguracion() {
     }
 
-    public GnConfiguracionObj(Integer id) {
+    public GnConfiguracion(Integer id) {
         this.id = id;
     }
 
@@ -54,6 +54,5 @@ public class GnConfiguracionObj implements Serializable {
     public String toString() {
         return "GnConfiguracionObj{" + "id=" + id + ", nombre=" + nombre + ", valor=" + valor + '}';
     }
-
-   
+    
 }

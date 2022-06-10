@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.administracion.servicio;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnEmpresa;
 import com.saviasaludeps.intrasavia.dominio.administracion.Login;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.ModuloManual;
@@ -33,7 +33,7 @@ public interface ConexionServicioIface {
      * @return 
      * @throws java.lang.Exception 
      */
-    List<Empresa> consultarEmpresasActivas()throws Exception;
+    List<GnEmpresa> consultarEmpresasActivas()throws Exception;
     
     /**
      * 
@@ -54,7 +54,7 @@ public interface ConexionServicioIface {
      * @param empresa
      * @return 
      */
-    Empresa cambiarEmpresa(Empresa empresa);
+    GnEmpresa cambiarEmpresa(GnEmpresa empresa);
     
     /**
      * 

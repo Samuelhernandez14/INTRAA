@@ -6,7 +6,7 @@
 package com.saviasaludeps.intrasavia.web.administracion.servicio;
 
 import com.saviasaludeps.intrasavia.web.administracion.bean.EmpresaBean;
-import com.saviasaludeps.intrasavia.dominio.administracion.Empresa;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnEmpresa;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
 import com.saviasaludeps.intrasavia.negocio.administracion.EmpresaRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.UbicacionRemoto;
@@ -20,7 +20,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.Url;
  */
 public class EmpresaServicioImpl extends AccionesBO implements EmpresaServicioIface {
 
-    private Empresa per = new Empresa();
+    private GnEmpresa per = new GnEmpresa();
 
     private EmpresaRemoto getEmpresaRemoto() throws Exception {
         return (EmpresaRemoto) RemotoEJB.getEJBRemoto("EmpresaServicio", EmpresaRemoto.class.getName());
@@ -89,7 +89,7 @@ public class EmpresaServicioImpl extends AccionesBO implements EmpresaServicioIf
 
     private void crear(EmpresaBean bean) {
         try {
-            bean.setObjeto(new Empresa());
+            bean.setObjeto(new GnEmpresa());
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -126,7 +126,7 @@ public class EmpresaServicioImpl extends AccionesBO implements EmpresaServicioIf
 
     private void borrar(EmpresaBean bean) {
         try {
-            per = new Empresa();
+            per = new GnEmpresa();
             per.setId(bean.getObjeto().getId());
             bean.setObjeto(getEmpresaRemoto().eliminar(per.getId()));
             bean.addMensaje("Se eliminó un registro de manera exitosa");
@@ -158,7 +158,7 @@ public class EmpresaServicioImpl extends AccionesBO implements EmpresaServicioIf
     }
 
     @Override
-    public Empresa objetoConverter(Empresa per) {
+    public GnEmpresa objetoConverter(GnEmpresa per) {
         return per;
     }
 

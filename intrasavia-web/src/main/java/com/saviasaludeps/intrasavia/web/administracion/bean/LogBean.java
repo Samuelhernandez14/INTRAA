@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.administracion.bean;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Log;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnLog;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.web.administracion.servicio.LogServicioImpl;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -32,15 +32,15 @@ import org.primefaces.model.SortOrder;
 public class LogBean extends Url {
     
     private LogServicioIface logServicio;
-    private Log objeto;
-    private List<Log> registros;
-    private LazyDataModel<Log> lazyLog;
+    private GnLog objeto;
+    private List<GnLog> registros;
+    private LazyDataModel<GnLog> lazyLog;
     
     private Date fechaInicio;
     private Date fechaFin;
     
     public LogBean() {
-        this.objeto = new Log();
+        this.objeto = new GnLog();
         Modulo _mod = super.validarModulo(Modulo.ID_LOGS);
         Calendar cal = Calendar.getInstance();
         Calendar calIni = (Calendar)cal.clone();
@@ -56,11 +56,11 @@ public class LogBean extends Url {
             super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(_mod);
-            lazyLog = new LazyDataModel<Log>() {
+            lazyLog = new LazyDataModel<GnLog>() {
 
-                private List<Log> logs;
+                private List<GnLog> logs;
                 @Override
-                public List<Log> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
+                public List<GnLog> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setParametroConsulta1(fechaInicio);
                     getParamConsulta().setParametroConsulta2(fechaFin);
                     getParamConsulta().setPrimerRegistro(primerRegistro);
@@ -75,14 +75,14 @@ public class LogBean extends Url {
                 }
 
                 @Override
-                public Object getRowKey(Log log) {
+                public Object getRowKey(GnLog log) {
                     return log.getId();
                 }
 
                 @Override
-                public Log getRowData(String logId) {
+                public GnLog getRowData(String logId) {
                     Integer id = Integer.valueOf(logId);
-                    for (Log log : logs) {
+                    for (GnLog log : logs) {
                         if (id.equals(log.getId())) {
                             return log;
                         }
@@ -96,25 +96,25 @@ public class LogBean extends Url {
     
     
     
-    public Log getObjeto() {
+    public GnLog getObjeto() {
         return objeto;
     }
-    public void setObjeto(Log objeto) {
+    public void setObjeto(GnLog objeto) {
         this.objeto = objeto;
     }
 
-    public List<Log> getRegistros() {
+    public List<GnLog> getRegistros() {
         return registros;
     }
-    public void setRegistros(List<Log> registros) {
+    public void setRegistros(List<GnLog> registros) {
         this.registros = registros;
     }
 
-    public LazyDataModel<Log> getLazyLog() {
+    public LazyDataModel<GnLog> getLazyLog() {
         return lazyLog;
     }
 
-    public void setLazyLog(LazyDataModel<Log> lazyLog) {
+    public void setLazyLog(LazyDataModel<GnLog> lazyLog) {
         this.lazyLog = lazyLog;
     }
 

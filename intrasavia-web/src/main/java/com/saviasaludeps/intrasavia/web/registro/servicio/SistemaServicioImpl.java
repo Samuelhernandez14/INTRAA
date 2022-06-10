@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.registro.servicio;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.MaestroTipo;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Sistema;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
@@ -163,8 +163,8 @@ public class SistemaServicioImpl extends AccionesBO implements SistemaServicioIf
     @Override
     public void cargaInial(SistemaBean bean) {
         try {
-            bean.setListaTiposSistema(getMaestroRemoto().consultarPorTipo(Maestro.REG_TIPO_SISTEMA));
-            bean.setHashTiposSistema(getMaestroRemoto().consultarHashPorTipo(Maestro.REG_TIPO_SISTEMA));
+            bean.setListaTiposSistema(getMaestroRemoto().consultarPorTipo(MaestroTipo.REG_TIPO_SISTEMA));
+            bean.setHashTiposSistema(getMaestroRemoto().consultarHashPorTipo(MaestroTipo.REG_TIPO_SISTEMA));
             //CARGAR PERSONAS
             HashMap<Integer, Persona> hashPersonas = new HashMap();
             List<Persona> listaPersonas = new ArrayList();

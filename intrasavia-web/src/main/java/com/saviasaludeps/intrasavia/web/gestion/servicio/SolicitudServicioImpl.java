@@ -2,6 +2,7 @@ package com.saviasaludeps.intrasavia.web.gestion.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.MaestroAccion;
+import com.saviasaludeps.intrasavia.dominio.administracion.MaestroTipo;
 import com.saviasaludeps.intrasavia.dominio.gestion.SolicitudAdjunto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Solicitud;
 import com.saviasaludeps.intrasavia.dominio.gestion.SolicitudHistorico;
@@ -169,9 +170,9 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
             if (bean.isAccionAdicional1()) {
                 bean.getParamConsulta().setParametroConsulta1(null);
             } else {
-                bean.getParamConsulta().setParametroConsulta1(bean.getConexion().getPersona().getId());
+                //bean.getParamConsulta().setParametroConsulta1(bean.getConexion().getPersona().getId());
             }
-            bean.getParamConsulta().setParametroConsulta2(bean.getConexion().getPersona().getId());
+            //bean.getParamConsulta().setParametroConsulta2(bean.getConexion().getPersona().getId());
             bean.getParamConsulta().setParametroConsulta3(consultarIdEstadoCreado(bean));
             bean.getParamConsulta().setCantidadRegistros(getSolicitudRemoto().consultarCantidadLista(bean.getParamConsulta()));
             bean.setRegistros(getSolicitudRemoto().consultarLista(bean.getParamConsulta()));
@@ -184,8 +185,8 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
     private void ver(SolicitudBean bean) {
         try {
             Solicitud solicitud = getSolicitudRemoto().consultar(bean.getObjeto().getId());
-            Integer idPersona = bean.getConexion().getUsuario().getPersona() != null
-                    ? bean.getConexion().getUsuario().getPersona().getId() : 0;
+            Integer idPersona = 0; /* bean.getConexion().getUsuario().getPersona() != null
+                    ? bean.getConexion().getUsuario().getPersona().getId() : 0;*/
 
             asignacionGrupoEstadosPermitidos(solicitud, idPersona);
             asignarListaEstadosPorPerfil(bean);
@@ -218,7 +219,7 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
         try {
             List<Maestro> listaEstadosAsignar = new ArrayList<>();
             List<Integer> listaEstadosPermitidos = new ArrayList<>();
-            List<MaestroAccion> listaAccionGrupo = getMaestroAccionRemoto().consultarTodos();
+            List<MaestroAccion> listaAccionGrupo = new ArrayList<>(); // getMaestroAccionRemoto().consultarTodos();
 
             for (Integer idGrupoAsignado : bean.getObjeto().getListaGrupo()) {
                 for (MaestroAccion accionGrupo : listaAccionGrupo) {
@@ -248,14 +249,14 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
     private void crear(SolicitudBean bean) {
         try {
             bean.setObjeto(new Solicitud());
-            Persona personaSolicita = bean.getConexion().getPersona();
+            /*Persona personaSolicita = bean.getConexion().getPersona();
             //Cargar solicitante
             if (personaSolicita == null || !personaSolicita.isModSolicitudesDllo()) {
                 throw new Exception("Este usuario no tiene una persona con asignación a este módulo");
             }
-            bean.getObjeto().setPersonaSolicitante(bean.getConexion().getPersona());
+            bean.getObjeto().setPersonaSolicitante(bean.getConexion().getPersona());*/
             //Cargar JefeSolicita
-            List<Persona> listaPersonasJefes = getPersonaRemoto().consultarTodasFiltroAreaCargo(bean.getConexion().getEmpresa().getId(), personaSolicita.getId(), null);
+            List<Persona> listaPersonasJefes = new ArrayList<>();// getPersonaRemoto().consultarTodasFiltroAreaCargo(bean.getConexion().getEmpresa().getId(), personaSolicita.getId(), null);
             if (listaPersonasJefes.isEmpty()) {
                 throw new Exception("Este usuario no tiene una persona asignada con un jefe que autorice la solicitud");
             } else {
@@ -430,8 +431,8 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
     private void autorizar(SolicitudBean bean) {
         try {
             Solicitud solicitud = getSolicitudRemoto().consultar(bean.getObjeto().getId());
-            Integer idPersona = bean.getConexion().getUsuario().getPersona() != null
-                    ? bean.getConexion().getUsuario().getPersona().getId() : 0;
+            Integer idPersona = 0; /* bean.getConexion().getUsuario().getPersona() != null
+                    ? bean.getConexion().getUsuario().getPersona().getId() : 0;*/
 
             asignacionGrupoEstadosPermitidos(solicitud, idPersona);
             asignarListaEstadosPorPerfil(bean);
@@ -584,8 +585,8 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
             bean.setListaPersonas(listaPersonas);
             bean.setHashPersonas(hashPersonas);
             //Carga estadoSolicitudGestion
-            bean.setListaTipoEstadoSolicitud(getMaestroRemoto().consultarPorTipo(Maestro.GES_SOL_TIPO_ESTADO_SOLICITUD));
-            bean.setHashTipoEstadoSolicitud(getMaestroRemoto().consultarHashPorTipo(Maestro.GES_SOL_TIPO_ESTADO_SOLICITUD));
+            bean.setListaTipoEstadoSolicitud(getMaestroRemoto().consultarPorTipo(MaestroTipo.GES_SOL_TIPO_ESTADO_SOLICITUD));
+            bean.setHashTipoEstadoSolicitud(getMaestroRemoto().consultarHashPorTipo(MaestroTipo.GES_SOL_TIPO_ESTADO_SOLICITUD));
             //Carga Sistemas
             HashMap<Integer, Sistema> hashSistemas = new HashMap();
             List<Sistema> listaSistemas = getSistemaRemoto().consultarTodos(bean.getConexion().getEmpresa().getId());
@@ -624,8 +625,8 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
 
     public void verificarAsignarOrdenamientoFinal(Solicitud solicitud, SolicitudBean bean) {
         try {
-            List<MaestroAccion> lista = getMaestroAccionRemoto().
-                    consultarPorTipoMaestro(solicitud.getMaeEstado());
+            List<MaestroAccion> lista = new ArrayList<>(); /* getMaestroAccionRemoto().
+                    consultarPorTipoMaestro(solicitud.getMaeEstado());*/
             if (!lista.isEmpty() && lista.get(0).getIdGrupo() == Solicitud.GRUPO_FINALIZADO) {
                 solicitud.setOrden(Solicitud.ORDENAMIENTO_FINAL);
             }
@@ -655,14 +656,14 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
             List<Persona> listaPersonasAsignadas = new ArrayList();
             HashMap<Integer, Persona> hashPersonas = new HashMap();
             if (!bean.isAccionAdicional1()) {
-                Area areaCargo = bean.getConexion().getAreaCargo();
+                Area areaCargo = null; // bean.getConexion().getAreaCargo();
                 if (areaCargo != null) {
                     listaPersonasAsignadas.addAll(
                             getPersonaRemoto().consultarLista(
                                     bean.getConexion().getEmpresa().getId(),
                                     bean.getObjeto().getPersonaSistema().getArea().getId(),
                                     areaCargo.getId(),
-                                    bean.getConexion().getUsuario().getPersona().getId(),
+                                    null,//bean.getConexion().getUsuario().getPersona().getId(),
                                     null,
                                     null,
                                     Persona.MODULO_SOLICITUDES_DESARROLLO

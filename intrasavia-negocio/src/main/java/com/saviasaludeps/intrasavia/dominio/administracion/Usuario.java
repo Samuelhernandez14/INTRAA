@@ -6,8 +6,6 @@
 package com.saviasaludeps.intrasavia.dominio.administracion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
-import com.saviasaludeps.intrasavia.dominio.registro.Persona;
-import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
 
@@ -15,17 +13,15 @@ import java.util.List;
  *
  * @author rpalacic
  */
-public class Usuario extends Auditoria implements Serializable{
+public class Usuario extends Auditoria {
 
     public Usuario() {
-        perfil = new Perfil();
-        rol = new Rol();
     }
 
     public Usuario(Integer id) {
         this.id = id;
     }
-    
+
     public Usuario(Integer id, String usuario, String nombre) {
         this.id = id;
         this.usuario = usuario;
@@ -33,8 +29,7 @@ public class Usuario extends Auditoria implements Serializable{
     }
 
     private Integer id;
-    private Empresa empresa = null;
-    private Perfil perfil = null;
+    private GnEmpresa empresa = null;
     private String usuario = "";
     private String nombre = "";
     private String correoElectronico = "";
@@ -47,12 +42,10 @@ public class Usuario extends Auditoria implements Serializable{
     private Date fechaFin = null;
     private boolean activo = true;
     private Date fechaUltimoIngreso;
-    
+
     private String correo = "";
     private String encabezado = "";
     private String mensaje = "";
-    private Rol rol;
-    private Persona persona;
     private List<UsuarioRol> listaRoles;
 
     public Integer getId() {
@@ -63,20 +56,12 @@ public class Usuario extends Auditoria implements Serializable{
         this.id = id;
     }
 
-    public Empresa getEmpresa() {
+    public GnEmpresa getEmpresa() {
         return empresa;
     }
 
-    public void setEmpresa(Empresa empresa) {
+    public void setEmpresa(GnEmpresa empresa) {
         this.empresa = empresa;
-    }
-
-    public Perfil getPerfil() {
-        return perfil;
-    }
-
-    public void setPerfil(Perfil perfil) {
-        this.perfil = perfil;
     }
 
     public String getUsuario() {
@@ -94,17 +79,17 @@ public class Usuario extends Auditoria implements Serializable{
     public void setNombre(String nombre) {
         this.nombre = nombre;
     }
-    
+
     public String getUsuarioNombre() {
-        if((usuario != null && !usuario.equals("")) && (nombre != null && !nombre.equals(""))){
+        if ((usuario != null && !usuario.equals("")) && (nombre != null && !nombre.equals(""))) {
             return usuario + " (" + nombre + ")";
-        }else if(usuario != null && !usuario.equals("")){
+        } else if (usuario != null && !usuario.equals("")) {
             return " (" + nombre + ")";
-        }else if(nombre != null && !nombre.equals("")){
+        } else if (nombre != null && !nombre.equals("")) {
             return usuario;
-        }else{
+        } else {
             return "";
-        }        
+        }
     }
 
     public String getCorreoElectronico() {
@@ -176,11 +161,7 @@ public class Usuario extends Auditoria implements Serializable{
     }
 
     public String getActivoStr() {
-        if (activo) {
-            return "SI";
-        } else {
-            return "NO";
-        }
+        return (activo) ? "SI" : "NO";
     }
 
     public void setActivo(boolean activo) {
@@ -219,22 +200,6 @@ public class Usuario extends Auditoria implements Serializable{
         this.mensaje = mensaje;
     }
 
-    public Rol getRol() {
-        return rol;
-    }
-
-    public void setRol(Rol rol) {
-        this.rol = rol;
-    }
-
-    public Persona getPersona() {
-        return persona;
-    }
-
-    public void setPersona(Persona persona) {
-        this.persona = persona;
-    }
-
     public List<UsuarioRol> getListaRoles() {
         return listaRoles;
     }
@@ -242,10 +207,10 @@ public class Usuario extends Auditoria implements Serializable{
     public void setListaRoles(List<UsuarioRol> listaRoles) {
         this.listaRoles = listaRoles;
     }
- 
+
     @Override
     public String toString() {
-        return "Usuario{" + "id=" + id + ", empresa=" + empresa + ", perfil=" + perfil + ", usuario=" + usuario + ", nombre=" + nombre + ", correoElectronico=" + correoElectronico + ", celular=" + celular + ", telefono=" + telefono + ", activo=" + getActivoStr() + '}';
+        return "Usuario{" + "id=" + id + ", empresa=" + empresa + ", usuario=" + usuario + ", nombre=" + nombre + ", correoElectronico=" + correoElectronico + ", celular=" + celular + ", telefono=" + telefono + ", activo=" + getActivoStr() + '}';
     }
 
 }
