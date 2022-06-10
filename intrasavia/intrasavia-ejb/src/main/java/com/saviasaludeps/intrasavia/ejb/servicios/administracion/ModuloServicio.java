@@ -144,15 +144,23 @@ public class ModuloServicio extends GenericoServicio implements ModuloRemoto {
         try {
             LinkedHashMap<Integer, Integer> hashPerfiles = new LinkedHashMap();
             String perfiles = "";
+//            String perfilesAnt = "";
             if (usuario.getListaRoles() != null && !usuario.getListaRoles().isEmpty()) {
                 for (UsuarioRol usuRol : usuario.getListaRoles()) {
                     if (usuRol.getRol() != null && usuRol.getRol().getRolesPerfilesList() != null) {
                         for (RolPerfil rolPerfil : usuRol.getRol().getRolesPerfilesList()) {
                             hashPerfiles.put(rolPerfil.getPerfiles().getId(), rolPerfil.getPerfiles().getId());
+//                            perfilesAnt += "," + rolPerfil.getPerfiles().getId();
                         }
                     }
                 }
             }
+//            if (usuario.getRol() != null && usuario.getRol().getRolesPerfilesList() != null) {
+//                for (RolPerfil rolPerfil : usuario.getRol().getRolesPerfilesList()) {
+//                    hashPerfiles.put(rolPerfil.getPerfiles().getId(), rolPerfil.getPerfiles().getId());
+//                }
+//            }
+//            hashPerfiles.put(usuario.getPerfil().getId(), usuario.getPerfil().getId());
             boolean esPrimero = true;
             for (Map.Entry<Integer, Integer> entry : hashPerfiles.entrySet()) {
                 if (esPrimero) {

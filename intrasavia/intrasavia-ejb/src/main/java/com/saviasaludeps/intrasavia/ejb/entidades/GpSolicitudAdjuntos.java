@@ -26,7 +26,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author sgiraldov
+ * @author rpalacios
  */
 @Entity
 @Table(name = "gp_solicitud_adjuntos")

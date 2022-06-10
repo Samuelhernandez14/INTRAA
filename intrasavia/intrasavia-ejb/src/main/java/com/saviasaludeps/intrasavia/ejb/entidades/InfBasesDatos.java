@@ -24,7 +24,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author sgiraldov
+ * @author rpalacios
  */
 @Entity
 @Table(name = "inf_bases_datos")
