@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.registro.bean;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Sistema;
@@ -36,8 +36,8 @@ public class SistemaBean extends Url {
     private List<Sistema> registros;
     private LazyDataModel<Sistema> lazySistema;
 
-    private List<Maestro> listaTiposSistema;
-    private HashMap<Integer, Maestro> hashTiposSistema;    
+    private List<GnMaestro> listaTiposSistema;
+    private HashMap<Integer, GnMaestro> hashTiposSistema;    
     private List<Persona> listaPersonas;
     private HashMap<Integer, Persona> hashPersonas;
 
@@ -115,11 +115,11 @@ public class SistemaBean extends Url {
         this.lazySistema = lazySistema;
     }
 
-    public List<Maestro> getListaTiposSistema() {
+    public List<GnMaestro> getListaTiposSistema() {
         return listaTiposSistema;
     }
 
-    public void setListaTiposSistema(List<Maestro> listaTiposSistema) {
+    public void setListaTiposSistema(List<GnMaestro> listaTiposSistema) {
         this.listaTiposSistema = listaTiposSistema;
     }
     
@@ -131,11 +131,11 @@ public class SistemaBean extends Url {
         }
     }
 
-    public HashMap<Integer, Maestro> getHashTiposSistema() {
+    public HashMap<Integer, GnMaestro> getHashTiposSistema() {
         return hashTiposSistema;
     }
 
-    public void setHashTiposSistema(HashMap<Integer, Maestro> hashTiposSistema) {
+    public void setHashTiposSistema(HashMap<Integer, GnMaestro> hashTiposSistema) {
         this.hashTiposSistema = hashTiposSistema;
     }
 

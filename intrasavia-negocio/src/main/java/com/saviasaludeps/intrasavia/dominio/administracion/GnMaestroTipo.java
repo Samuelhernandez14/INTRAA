@@ -12,7 +12,7 @@ import java.util.List;
  *
  * @author sgiraldov
  */
-public class MaestroTipo extends Auditoria {
+public class GnMaestroTipo extends Auditoria  {
     
     //General
     public static final String GN_NINGUNO = "00";
@@ -73,17 +73,17 @@ public class MaestroTipo extends Auditoria {
     private String tipo;
     private String nombre;
     private boolean activo;
-    List<MaestroTipo> maestroTipo;
+    List<GnMaestroTipo> maestroTipo;
     private Perfil perfil;
 
-    public MaestroTipo() {
+    public GnMaestroTipo() {
     }
 
-    public MaestroTipo(String tipo) {
+    public GnMaestroTipo(String tipo) {
         this.tipo = tipo;
     }
 
-    public MaestroTipo(String tipo, String nombre, boolean activo) {
+    public GnMaestroTipo(String tipo, String nombre, boolean activo) {
         this.tipo = tipo;
         this.nombre = nombre;
         this.activo = activo;
@@ -117,11 +117,11 @@ public class MaestroTipo extends Auditoria {
         this.activo = activo;
     }
 
-    public List<MaestroTipo> getMaestroTipo() {
+    public List<GnMaestroTipo> getMaestroTipo() {
         return maestroTipo;
     }
 
-    public void setMaestroTipo(List<MaestroTipo> maestroTipo) {
+    public void setMaestroTipo(List<GnMaestroTipo> maestroTipo) {
         this.maestroTipo = maestroTipo;
     }
 
@@ -138,7 +138,7 @@ public class MaestroTipo extends Auditoria {
 
     @Override
     public String toString() {
-        return "MaestroTipo{" + "tipo=" + tipo + ", nombre=" + nombre + ", activo=" + activo + ", maestroTipo=" + maestroTipo + ", perfil=" + perfil + '}';
+        return "GnMaestroTipo{" + "tipo=" + tipo + ", nombre=" + nombre + ", activo=" + activo + ", maestroTipo=" + maestroTipo + ", perfil=" + perfil + '}';
     }
     
 }

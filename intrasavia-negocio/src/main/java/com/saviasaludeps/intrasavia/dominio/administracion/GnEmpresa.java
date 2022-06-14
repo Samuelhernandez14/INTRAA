@@ -139,7 +139,7 @@ public class GnEmpresa extends Auditoria {
 
     @Override
     public String toString() {
-        return "Empresa{" + "id=" + id + ", ciudad=" + ciudad + ", nit=" + nit + ", razonSocial=" + razonSocial + ", nombreComercial=" + nombreComercial + ", descripcion=" + descripcion + ", codigoHabilitacion=" + codigoHabilitacion + ", administradora=" + getAdministradoraStr() + ", activa=" + getActivaStr() + ", receptorUsuario=" + receptorUsuario + ", receptorContrasena=" + receptorContrasena + '}';
+        return "GnEmpresa{" + "id=" + id + ", ciudad=" + ciudad + ", nit=" + nit + ", razonSocial=" + razonSocial + ", nombreComercial=" + nombreComercial + ", descripcion=" + descripcion + ", codigoHabilitacion=" + codigoHabilitacion + ", administradora=" + administradora + ", activa=" + activa + ", receptorUsuario=" + receptorUsuario + ", receptorContrasena=" + receptorContrasena + '}';
     }
     
 }

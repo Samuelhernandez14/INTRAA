@@ -130,7 +130,7 @@ public class GnLog extends Auditoria {
 
     @Override
     public String toString() {
-        return "Log{" + "id=" + id + ", accion=" + accion + ", modulo=" + modulo + ", descripcion=" + descripcion + ", fechaHora=" + fechaHora + ", ipPublica=" + ipPublica + ", ipPrivada=" + ipPrivada + ", empresaEjecucion=" + empresaEjecucion + ", usuario=" + usuario + ", empresaUsuario=" + empresaUsuario + '}';
+        return "GnLog{" + "id=" + id + ", accion=" + accion + ", modulo=" + modulo + ", descripcion=" + descripcion + ", fechaHora=" + fechaHora + ", ipPublica=" + ipPublica + ", ipPrivada=" + ipPrivada + ", empresaEjecucion=" + empresaEjecucion + ", usuario=" + usuario + ", empresaUsuario=" + empresaUsuario + '}';
     }
     
 }

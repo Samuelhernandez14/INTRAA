@@ -5,13 +5,12 @@
  */
 package com.saviasaludeps.intrasavia.web.financiero.bean;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.financiero.Orden;
 import com.saviasaludeps.intrasavia.dominio.financiero.OrdenDetalle;
 import com.saviasaludeps.intrasavia.dominio.financiero.OrdenReporte;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
-//import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
 import com.saviasaludeps.intrasavia.web.financiero.servicio.OrdenServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
@@ -64,13 +63,13 @@ public class OrdenBean extends Url implements Serializable{
 //    private List<Persona> listaPersonas;
 //    private HashMap<Integer, Persona> hashPersonas;
     //Maestros
-    private HashMap<Integer, Maestro> hashMaeTiposDocumento;
-    private HashMap<Integer, Maestro> hashMaeTiposOrden;
-    private List<Maestro> listaMaeTiposOrden;
-    private HashMap<Integer, Maestro> hashMaeTiposActa;
-    private List<Maestro> listaMaeTiposActa;
-    private HashMap<Integer, Maestro> hashMaeUnidades;
-    private List<Maestro> listaMaeUnidades;
+    private HashMap<Integer, GnMaestro> hashMaeTiposDocumento;
+    private HashMap<Integer, GnMaestro> hashMaeTiposOrden;
+    private List<GnMaestro> listaMaeTiposOrden;
+    private HashMap<Integer, GnMaestro> hashMaeTiposActa;
+    private List<GnMaestro> listaMaeTiposActa;
+    private HashMap<Integer, GnMaestro> hashMaeUnidades;
+    private List<GnMaestro> listaMaeUnidades;
 
     public OrdenBean() {
         this.objeto = new Orden();
@@ -234,7 +233,7 @@ public class OrdenBean extends Url implements Serializable{
         this.hashProveedores = hashProveedores;
     }
 
-    public HashMap<Integer, Maestro> getHashMaeTiposDocumento() {
+    public HashMap<Integer, GnMaestro> getHashMaeTiposDocumento() {
         return hashMaeTiposDocumento;
     }
     
@@ -246,11 +245,11 @@ public class OrdenBean extends Url implements Serializable{
         }
     }
 
-    public void setHashMaeTiposDocumento(HashMap<Integer, Maestro> hashMaeTiposDocumento) {
+    public void setHashMaeTiposDocumento(HashMap<Integer, GnMaestro> hashMaeTiposDocumento) {
         this.hashMaeTiposDocumento = hashMaeTiposDocumento;
     }
 
-    public HashMap<Integer, Maestro> getHashMaeTiposOrden() {
+    public HashMap<Integer, GnMaestro> getHashMaeTiposOrden() {
         return hashMaeTiposOrden;
     }
 
@@ -262,19 +261,19 @@ public class OrdenBean extends Url implements Serializable{
         }
     }
 
-    public void setHashMaeTiposOrden(HashMap<Integer, Maestro> hashMaeTiposOrden) {
+    public void setHashMaeTiposOrden(HashMap<Integer, GnMaestro> hashMaeTiposOrden) {
         this.hashMaeTiposOrden = hashMaeTiposOrden;
     }
 
-    public List<Maestro> getListaMaeTiposOrden() {
+    public List<GnMaestro> getListaMaeTiposOrden() {
         return listaMaeTiposOrden;
     }
 
-    public void setListaMaeTiposOrden(List<Maestro> listaMaeTiposOrden) {
+    public void setListaMaeTiposOrden(List<GnMaestro> listaMaeTiposOrden) {
         this.listaMaeTiposOrden = listaMaeTiposOrden;
     }
 
-    public HashMap<Integer, Maestro> getHashMaeTiposActa() {
+    public HashMap<Integer, GnMaestro> getHashMaeTiposActa() {
         return hashMaeTiposActa;
     }
 
@@ -286,19 +285,19 @@ public class OrdenBean extends Url implements Serializable{
         }
     }
 
-    public void setHashMaeTiposActa(HashMap<Integer, Maestro> hashMaeTiposActa) {
+    public void setHashMaeTiposActa(HashMap<Integer, GnMaestro> hashMaeTiposActa) {
         this.hashMaeTiposActa = hashMaeTiposActa;
     }
 
-    public List<Maestro> getListaMaeTiposActa() {
+    public List<GnMaestro> getListaMaeTiposActa() {
         return listaMaeTiposActa;
     }
 
-    public void setListaMaeTiposActa(List<Maestro> listaMaeTiposActa) {
+    public void setListaMaeTiposActa(List<GnMaestro> listaMaeTiposActa) {
         this.listaMaeTiposActa = listaMaeTiposActa;
     }
 
-    public HashMap<Integer, Maestro> getHashMaeUnidades() {
+    public HashMap<Integer, GnMaestro> getHashMaeUnidades() {
         return hashMaeUnidades;
     }
 
@@ -310,15 +309,15 @@ public class OrdenBean extends Url implements Serializable{
         }
     }
 
-    public void setHashMaeUnidades(HashMap<Integer, Maestro> hashMaeUnidades) {
+    public void setHashMaeUnidades(HashMap<Integer, GnMaestro> hashMaeUnidades) {
         this.hashMaeUnidades = hashMaeUnidades;
     }
 
-    public List<Maestro> getListaMaeUnidades() {
+    public List<GnMaestro> getListaMaeUnidades() {
         return listaMaeUnidades;
     }
 
-    public void setListaMaeUnidades(List<Maestro> listaMaeUnidades) {
+    public void setListaMaeUnidades(List<GnMaestro> listaMaeUnidades) {
         this.listaMaeUnidades = listaMaeUnidades;
     }
 

@@ -6,18 +6,15 @@
 package com.saviasaludeps.intrasavia.ejb.servicios.administracion;
 
 
-import com.saviasaludeps.intrasavia.dominio.administracion.MaestroAccion;
-import com.saviasaludeps.intrasavia.dominio.administracion.MaestroTipo;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroAccion;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroTipo;
 import com.saviasaludeps.intrasavia.ejb.entidades.GnMaestroAcciones;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroAccionRemoto;
-import java.util.ArrayList;
-import java.util.List;
 import javax.ejb.Local;
 import javax.ejb.Remote;
 import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
-import javax.persistence.Query;
 
 /**
  *
@@ -29,8 +26,8 @@ import javax.persistence.Query;
 public class MaestroAccionServicio extends GenericoServicio implements MaestroAccionLocal, MaestroAccionRemoto {
 
     @Override
-    public MaestroAccion consultar(int id) throws Exception {
-        MaestroAccion objRes = null;
+    public GnMaestroAccion consultar(int id) throws Exception {
+        GnMaestroAccion objRes = null;
         try {
             objRes = castEntidadNegocio((GnMaestroAcciones) getEntityManager().find(GnMaestroAcciones.class, id));
         } catch (NoResultException e) {
@@ -43,12 +40,11 @@ public class MaestroAccionServicio extends GenericoServicio implements MaestroAc
         return objRes;
     }
     
-    private MaestroAccion castEntidadNegocio( GnMaestroAcciones entidad ){
-        MaestroAccion negocio = new MaestroAccion();
+    private GnMaestroAccion castEntidadNegocio( GnMaestroAcciones entidad ){
+        GnMaestroAccion negocio = new GnMaestroAccion();
         negocio.setId(entidad.getId());
         negocio.setIdGrupo(entidad.getGrupoId());
-        //negocio.setMaestrosTipo(new MaestroTipo(entidad.getMaestrosTipo().getTipo()));
-        negocio.setMaestrosTipo(new MaestroTipo(entidad.getMaestrosTipo()));
+        negocio.setMaestrosTipo(new GnMaestroTipo(entidad.getMaestrosTipo()));
         negocio.setNombre(entidad.getNombre());
         negocio.setDescripcion(entidad.getDescripcion());
         return negocio;

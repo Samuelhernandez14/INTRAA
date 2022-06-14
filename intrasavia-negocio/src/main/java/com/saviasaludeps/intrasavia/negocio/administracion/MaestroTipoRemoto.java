@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.negocio.administracion;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.MaestroTipo;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroTipo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Perfil;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import java.util.List;
@@ -30,7 +30,7 @@ public interface MaestroTipoRemoto {
      * @return
      * @throws Exception
      */
-    List<MaestroTipo> consultarLista(ParamConsulta paramConsulta) throws Exception;
+    List<GnMaestroTipo> consultarLista(ParamConsulta paramConsulta) throws Exception;
 
     /**
      * Método para consultar un maestro por ID
@@ -39,15 +39,15 @@ public interface MaestroTipoRemoto {
      * @return
      * @throws java.lang.Exception
      */
-    MaestroTipo consultar(String tipo) throws Exception;
+    GnMaestroTipo consultar(String tipo) throws Exception;
 
     /**
-     * Método para actualizar la información de un Tipo Maestro (Perfil)
+     * Método para actualizar la información de un Tipo GnMaestro (Perfil)
      *
-     * @param obj (Maestros)
+     * @param obj (GnMaestros)
      * @throws java.lang.Exception
      */
-    void actualizar(MaestroTipo obj) throws Exception;
+    void actualizar(GnMaestroTipo obj) throws Exception;
 
     /**
      * Consultar MestroTipo padre por tipo hijo
@@ -55,21 +55,21 @@ public interface MaestroTipoRemoto {
      * @return
      * @throws Exception 
      */
-    MaestroTipo consultarPadrePorTipo(String tipo) throws Exception;
+    GnMaestroTipo consultarPadrePorTipo(String tipo) throws Exception;
             
     /**
      * Método para consultar todos los registros
      * @return
      * @throws Exception
      */
-    List<MaestroTipo> consultarTodos()throws Exception;
+    List<GnMaestroTipo> consultarTodos()throws Exception;
     
     /**
      * Método para consultar todos los registros activos
      * @return
      * @throws Exception
      */
-    List<MaestroTipo> consultarActivos()throws Exception;
+    List<GnMaestroTipo> consultarActivos()throws Exception;
     
     /**
      * Consultar listado de activos por perfil
@@ -77,6 +77,6 @@ public interface MaestroTipoRemoto {
      * @return
      * @throws Exception 
      */
-    List<MaestroTipo> consultarActivosPorPerfil(List<Perfil> listaPerfiles) throws Exception;
+    List<GnMaestroTipo> consultarActivosPorPerfil(List<Perfil> listaPerfiles) throws Exception;
     
 }

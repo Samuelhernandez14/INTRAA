@@ -1,6 +1,6 @@
 package com.saviasaludeps.intrasavia.web.gestion.servicio;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.MaestroTipo;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroTipo;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
@@ -156,7 +156,7 @@ public class GPReporteServicioImpl extends AccionesBO implements GPReporteServic
             }
             Area objAreaCargo = null; // bean.getConexion().getAreaCargo();
             //CARGAR SEDES
-            bean.setListaSedes(getMaestroRemoto().consultarPorTipo(MaestroTipo.REG_SEDES));
+            bean.setListaSedes(getMaestroRemoto().consultarPorTipo(GnMaestroTipo.REG_SEDES));
             //CARGAR PROYECTOS
             Integer[] estadosProyectos = {Proyecto.ESTADO_EN_PROCESO, Proyecto.ESTADO_FINALIZADO, Proyecto.ESTADO_SUSPENDIDO};
             HashMap<Integer, Proyecto> hashProyectos = new HashMap();

@@ -6,12 +6,12 @@
 package com.saviasaludeps.intrasavia.web.administracion.servicio;
 
 import com.saviasaludeps.intrasavia.web.administracion.bean.MaestroBean;
-import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
-import com.saviasaludeps.intrasavia.dominio.administracion.MaestroAccion;
-import com.saviasaludeps.intrasavia.dominio.administracion.MaestroAccionRelacion;
-import com.saviasaludeps.intrasavia.dominio.administracion.MaestroRelacion;
-import com.saviasaludeps.intrasavia.dominio.administracion.MaestroTipo;
-import com.saviasaludeps.intrasavia.dominio.administracion.MaestroTipoRelacion;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroAccion;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroAccionRelacion;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroRelacion;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroTipo;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroTipoRelacion;
 import com.saviasaludeps.intrasavia.dominio.administracion.Perfil;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroAccionRelacionRemoto;
@@ -35,7 +35,7 @@ import java.util.logging.Logger;
  */
 public class MaestroServicioImpl extends AccionesBO implements MaestroServicioIface{
     
-    private Maestro per = new Maestro();
+    private GnMaestro per = new GnMaestro();
 
     private MaestroRemoto getMaestroRemoto() throws Exception {
         return (MaestroRemoto) RemotoEJB.getEJBRemoto("MaestroServicio", MaestroRemoto.class.getName());
@@ -125,21 +125,21 @@ public class MaestroServicioImpl extends AccionesBO implements MaestroServicioIf
         try {
             bean.setObjeto(getMaestroRemoto().consultar(bean.getObjeto().getId()));
             cargarRelaciones(bean);
-            for (MaestroTipoRelacion maestroTipoRelacion : bean.getListaMaestroTipoRelacion()) {
+            for (GnMaestroTipoRelacion maestroTipoRelacion : bean.getListaMaestroTipoRelacion()) {
                 maestroTipoRelacion.setMaestros(new ArrayList());
                 if (maestroTipoRelacion.getSeleccion() != null) {
                     for (int maestrosId : maestroTipoRelacion.getSeleccion()) {
-                        Maestro maestro = getMaestroRemoto().consultar(maestrosId);
+                        GnMaestro maestro = getMaestroRemoto().consultar(maestrosId);
                         if (maestroTipoRelacion.getMaestroTipoPadre().getTipo().equals(maestro.getTipo())) {
                             maestroTipoRelacion.getMaestros().add(maestro);
                         }
                     }
                 }
             }
-            List<MaestroAccionRelacion> accionRelaciones = getMaestroAccionRelacionRemoto().consultarPorMaestroId(bean.getObjeto().getId());
-            List<MaestroAccion> acciones = new ArrayList();
-            for(MaestroAccionRelacion relacion : accionRelaciones) {
-                MaestroAccion accion = getMaestroAccionRemoto().consultar(relacion.getMaestroAccionId().getId());
+            List<GnMaestroAccionRelacion> accionRelaciones = getMaestroAccionRelacionRemoto().consultarPorMaestroId(bean.getObjeto().getId());
+            List<GnMaestroAccion> acciones = new ArrayList();
+            for(GnMaestroAccionRelacion relacion : accionRelaciones) {
+                GnMaestroAccion accion = getMaestroAccionRemoto().consultar(relacion.getMaestroAccionId().getId());
                 acciones.add(accion);
             }
             bean.getObjeto().setMaestroAcciones(acciones);
@@ -150,7 +150,7 @@ public class MaestroServicioImpl extends AccionesBO implements MaestroServicioIf
 
     private void crear(MaestroBean bean) {
         try {
-            bean.setObjeto(new Maestro());
+            bean.setObjeto(new GnMaestro());
             bean.setSelectMaestroAcciones(new ArrayList());
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -167,7 +167,7 @@ public class MaestroServicioImpl extends AccionesBO implements MaestroServicioIf
             cargarRelaciones(bean);
             if(!bean.getListaMaestroTipoRelacion().isEmpty()){
                 bean.getListaMaestroTipoRelacion().forEach(hijosRelacion -> {
-                    List<Maestro> listHijo = new ArrayList();
+                    List<GnMaestro> listHijo = new ArrayList();
                     bean.getListaMaestrosConsultados().stream().filter(maestros -> 
                             (hijosRelacion.getMaestroTipoPadre().getTipo()
                                     .equals(maestros.getTipo()))).forEachOrdered(maestrosHijos -> {
@@ -176,10 +176,10 @@ public class MaestroServicioImpl extends AccionesBO implements MaestroServicioIf
                     hijosRelacion.setMaestros(listHijo);
                 });          
             }
-            List<MaestroAccionRelacion> accionRelaciones = getMaestroAccionRelacionRemoto().consultarPorMaestroId(bean.getObjeto().getId());
+            List<GnMaestroAccionRelacion> accionRelaciones = getMaestroAccionRelacionRemoto().consultarPorMaestroId(bean.getObjeto().getId());
             bean.setSelectMaestroAcciones(new ArrayList());
-            for(MaestroAccionRelacion relacion : accionRelaciones) {
-                MaestroAccion accion = getMaestroAccionRemoto().consultar(relacion.getMaestroAccionId().getId());
+            for(GnMaestroAccionRelacion relacion : accionRelaciones) {
+                GnMaestroAccion accion = getMaestroAccionRemoto().consultar(relacion.getMaestroAccionId().getId());
                 bean.getSelectMaestroAcciones().add(accion.getId());
             }
         } catch (Exception e) {
@@ -194,10 +194,10 @@ public class MaestroServicioImpl extends AccionesBO implements MaestroServicioIf
             if (!bean.getListaMaestroTipoRelacion().isEmpty()) {
                 bean.getListaMaestroTipoRelacion().forEach(maestroTipoRelacion -> {
                     try {
-                        MaestroTipo maestroConsulta = getMaestroTipoRemoto().consultar((maestroTipoRelacion.getMaestroTipoPadre().getTipo()));
+                        GnMaestroTipo maestroConsulta = getMaestroTipoRemoto().consultar((maestroTipoRelacion.getMaestroTipoPadre().getTipo()));
                         maestroTipoRelacion.getMaestroTipoPadre().setNombre(maestroConsulta.getNombre());
                         //se lista por registro los maestros relacionados con el MaestroTipo
-                        List<Maestro> listaMaestroHijos = getMaestroRemoto().consultarPorTipo(maestroTipoRelacion.getMaestroTipoPadre().getTipo());
+                        List<GnMaestro> listaMaestroHijos = getMaestroRemoto().consultarPorTipo(maestroTipoRelacion.getMaestroTipoPadre().getTipo());
                         //se agregan a la lista principal de maestros a seleccionar
                         listaMaestroHijos.forEach(maestro -> {
                             bean.getListaMaestrosConsultados().add(maestro);
@@ -208,7 +208,7 @@ public class MaestroServicioImpl extends AccionesBO implements MaestroServicioIf
                 });
                 bean.setSelectedMaestros(getMaestroRelacionRemoto().consultarPadresPorIdMaestroHijo(bean.getObjeto().getId()));
                 if (!bean.getSelectedMaestros().isEmpty()) {
-                    for (MaestroTipoRelacion mtr : bean.getListaMaestroTipoRelacion()) {
+                    for (GnMaestroTipoRelacion mtr : bean.getListaMaestroTipoRelacion()) {
                         bean.getSelectedMaestros().forEach(maestroRelacion -> {
                             mtr.getSeleccion().add(maestroRelacion.getMaestroPadre().getId());
                         });
@@ -240,8 +240,8 @@ public class MaestroServicioImpl extends AccionesBO implements MaestroServicioIf
 
             for (var padreTipoMaestro : bean.getSelectedMaestrosPadres()) {
                 //recorre la lista de elementos que se selecciono registrando los que no estan todavia
-                MaestroTipoRelacion maestroTipoRelaciones = new MaestroTipoRelacion();
-                for (MaestroTipo maestroTipo : bean.getListaMaestroTiposPadre()) {
+                GnMaestroTipoRelacion maestroTipoRelaciones = new GnMaestroTipoRelacion();
+                for (GnMaestroTipo maestroTipo : bean.getListaMaestroTiposPadre()) {
                     if (padreTipoMaestro.equals(maestroTipo.getTipo())) {
                         maestroTipoRelaciones.setMaestroTipoPadre(maestroTipo);
                         maestroTipoRelaciones.setMaestroTipoHijo(bean.getObjeto().getMaestroTipo());
@@ -252,9 +252,9 @@ public class MaestroServicioImpl extends AccionesBO implements MaestroServicioIf
             }
             
             for (Integer accionId : bean.getSelectMaestroAcciones()) {
-                MaestroAccionRelacion relacion = new MaestroAccionRelacion();
+                GnMaestroAccionRelacion relacion = new GnMaestroAccionRelacion();
                 relacion.setMaestroId(bean.getObjeto());
-                relacion.setMaestroAccionId(new MaestroAccion(accionId));
+                relacion.setMaestroAccionId(new GnMaestroAccion(accionId));
                 bean.auditoriaGuardar(relacion);
                 getMaestroAccionRelacionRemoto().insertar(relacion);
             }
@@ -272,16 +272,16 @@ public class MaestroServicioImpl extends AccionesBO implements MaestroServicioIf
             bean.auditoriaModificar(bean.getObjeto());
 //            busca los elementos que ya no estan para eliminarlos de la base de datos
             if (!bean.getSelectedMaestros().isEmpty()) {
-                for (MaestroRelacion mr : bean.getSelectedMaestros()) {
+                for (GnMaestroRelacion mr : bean.getSelectedMaestros()) {
                         getMaestroRelacionRemoto().eliminar(mr.getId());
                 }
             }
-            for (MaestroTipoRelacion mestroTipoR : bean.getListaMaestroTipoRelacion()) {
+            for (GnMaestroTipoRelacion mestroTipoR : bean.getListaMaestroTipoRelacion()) {
                 if (!mestroTipoR.getSeleccion().isEmpty()) {
                     for (int idMaestro : mestroTipoR.getSeleccion()) {
-                        MaestroRelacion maestroRelaciones = new MaestroRelacion();
-                        Maestro maestro = new Maestro();
-                        for(Maestro maestroFind: mestroTipoR.getMaestros()){
+                        GnMaestroRelacion maestroRelaciones = new GnMaestroRelacion();
+                        GnMaestro maestro = new GnMaestro();
+                        for(GnMaestro maestroFind: mestroTipoR.getMaestros()){
                             if(maestroFind.getId() == idMaestro){
                                 maestro = maestroFind;
                             }
@@ -294,9 +294,9 @@ public class MaestroServicioImpl extends AccionesBO implements MaestroServicioIf
                 }
             }
             //Eliminamos las acciones que se deseleccionan
-            List<MaestroAccionRelacion> accionRelaciones = getMaestroAccionRelacionRemoto().consultarPorMaestroId(bean.getObjeto().getId());
-            List<MaestroAccionRelacion> nuevaLista = new ArrayList();
-            for(MaestroAccionRelacion relacion : accionRelaciones) {
+            List<GnMaestroAccionRelacion> accionRelaciones = getMaestroAccionRelacionRemoto().consultarPorMaestroId(bean.getObjeto().getId());
+            List<GnMaestroAccionRelacion> nuevaLista = new ArrayList();
+            for(GnMaestroAccionRelacion relacion : accionRelaciones) {
                 boolean existe = false;
                 for (Integer accionId : bean.getSelectMaestroAcciones()) {
                     if (accionId.equals(relacion.getMaestroAccionId().getId())) {
@@ -311,15 +311,15 @@ public class MaestroServicioImpl extends AccionesBO implements MaestroServicioIf
             }
             for(Integer accionId : bean.getSelectMaestroAcciones()) {
                 boolean existe = false;
-                for(MaestroAccionRelacion relacion : nuevaLista) {
+                for(GnMaestroAccionRelacion relacion : nuevaLista) {
                     if(accionId.equals(relacion.getMaestroAccionId().getId())) {
                         existe = true;
                     }
                 }
                 if (!existe) {
-                    MaestroAccionRelacion relacion = new MaestroAccionRelacion();
+                    GnMaestroAccionRelacion relacion = new GnMaestroAccionRelacion();
                     relacion.setMaestroId(bean.getObjeto());
-                    relacion.setMaestroAccionId(new MaestroAccion(accionId));
+                    relacion.setMaestroAccionId(new GnMaestroAccion(accionId));
                     bean.auditoriaGuardar(relacion);
                     getMaestroAccionRelacionRemoto().insertar(relacion);
                 }
@@ -334,7 +334,7 @@ public class MaestroServicioImpl extends AccionesBO implements MaestroServicioIf
 
     private void borrar(MaestroBean bean) {
         try {
-            per = new Maestro();
+            per = new GnMaestro();
             per.setId(bean.getObjeto().getId());
             bean.setObjeto(getMaestroRemoto().eliminar(per.getId()));
             bean.addMensaje("Se eliminó un registro de manera exitosa");
@@ -373,8 +373,8 @@ public class MaestroServicioImpl extends AccionesBO implements MaestroServicioIf
                 listaPerfiles = getPerfilRemoto().consultarListaPorUsuario(bean.getConexion().getUsuario().getId());
             }
             
-            List<MaestroTipo> listaMaestroTipos = new ArrayList();
-            for (MaestroTipo obj : getMaestroTipoRemoto().consultarTodos()) {
+            List<GnMaestroTipo> listaMaestroTipos = new ArrayList();
+            for (GnMaestroTipo obj : getMaestroTipoRemoto().consultarTodos()) {
                     listaMaestroTipos.add(obj);
             }
             bean.setListaMaestroTiposPadre(listaMaestroTipos);
@@ -385,15 +385,15 @@ public class MaestroServicioImpl extends AccionesBO implements MaestroServicioIf
     }
 
     @Override
-    public List<MaestroTipo> consultarDependenciaPadre(String tipo) {
-        List<MaestroTipo> padre= new ArrayList();
+    public List<GnMaestroTipo> consultarDependenciaPadre(String tipo) {
+        List<GnMaestroTipo> padre= new ArrayList();
         try {
 
             //padre = getMaestroTipoRemoto().consultarPadrePorTipo(tipo);
-            List<MaestroTipoRelacion> relaciones = getMaestroTipoRelacionRemoto()
+            List<GnMaestroTipoRelacion> relaciones = getMaestroTipoRelacionRemoto()
                     .consultarPadresPorTipoHijo(tipo);
             if (!relaciones.isEmpty()) {
-                for(MaestroTipoRelacion padres: relaciones){
+                for(GnMaestroTipoRelacion padres: relaciones){
                     padre.add(padres.getMaestroTipoPadre());
                 }
             }
@@ -404,8 +404,8 @@ public class MaestroServicioImpl extends AccionesBO implements MaestroServicioIf
     }
     
     @Override
-    public List<Maestro> listaDependencias(String tipo) {
-        List<Maestro> lista;
+    public List<GnMaestro> listaDependencias(String tipo) {
+        List<GnMaestro> lista;
         try {
             lista = getMaestroRemoto().consultarPorTipoHijo(tipo);
         } catch (Exception e) {
@@ -414,8 +414,8 @@ public class MaestroServicioImpl extends AccionesBO implements MaestroServicioIf
         return lista;
     }
     @Override
-    public List<MaestroAccion> listaAcciones(String tipo) {
-        List<MaestroAccion> lista;
+    public List<GnMaestroAccion> listaAcciones(String tipo) {
+        List<GnMaestroAccion> lista;
         try {
             lista = getMaestroRemoto().consultarAccionesPorTipo(tipo);
         } catch (Exception e) {

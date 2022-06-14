@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.registro.bean;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Perfil;
 import com.saviasaludeps.intrasavia.dominio.administracion.Rol;
@@ -42,16 +42,16 @@ public class PersonaBean extends Url {
     private List<Persona> registros;
     private LazyDataModel<Persona> lazyPersona;
 
-    private List<Maestro> listaTiposDocumento;
-    private HashMap<Integer, Maestro> hashTiposDocumento;
-    private List<Maestro> listaCargos;
-    private HashMap<Integer, Maestro> hashCargos;
-    private List<Maestro> listaTiposPersona;
-    private HashMap<Integer, Maestro> hashTiposPersona;
-    private List<Maestro> listaSedes;
-    private HashMap<Integer, Maestro> hashSedes;
-    private HashMap<Integer, Maestro> hashEstados;
-    private List<Maestro> listaEstados;
+    private List<GnMaestro> listaTiposDocumento;
+    private HashMap<Integer, GnMaestro> hashTiposDocumento;
+    private List<GnMaestro> listaCargos;
+    private HashMap<Integer, GnMaestro> hashCargos;
+    private List<GnMaestro> listaTiposPersona;
+    private HashMap<Integer, GnMaestro> hashTiposPersona;
+    private List<GnMaestro> listaSedes;
+    private HashMap<Integer, GnMaestro> hashSedes;
+    private HashMap<Integer, GnMaestro> hashEstados;
+    private List<GnMaestro> listaEstados;
     private List<Area> listaAreas;
     private HashMap<Integer, Area> hashAreas;
     private List<Usuario> listaUsuarios;
@@ -137,7 +137,7 @@ public class PersonaBean extends Url {
         this.lazyPersona = lazyPersona;
     }
 
-    public List<Maestro> getListaTiposDocumento() {
+    public List<GnMaestro> getListaTiposDocumento() {
         return listaTiposDocumento;
     }
 
@@ -149,19 +149,19 @@ public class PersonaBean extends Url {
         }
     }
 
-    public void setListaTiposDocumento(List<Maestro> listaTiposDocumento) {
+    public void setListaTiposDocumento(List<GnMaestro> listaTiposDocumento) {
         this.listaTiposDocumento = listaTiposDocumento;
     }
 
-    public HashMap<Integer, Maestro> getHashTiposDocumento() {
+    public HashMap<Integer, GnMaestro> getHashTiposDocumento() {
         return hashTiposDocumento;
     }
 
-    public void setHashTiposDocumento(HashMap<Integer, Maestro> hashTiposDocumento) {
+    public void setHashTiposDocumento(HashMap<Integer, GnMaestro> hashTiposDocumento) {
         this.hashTiposDocumento = hashTiposDocumento;
     }
 
-    public List<Maestro> getListaCargos() {
+    public List<GnMaestro> getListaCargos() {
         return listaCargos;
     }
     
@@ -173,19 +173,19 @@ public class PersonaBean extends Url {
         }
     }
 
-    public void setListaCargos(List<Maestro> listaCargos) {
+    public void setListaCargos(List<GnMaestro> listaCargos) {
         this.listaCargos = listaCargos;
     }
 
-    public HashMap<Integer, Maestro> getHashCargos() {
+    public HashMap<Integer, GnMaestro> getHashCargos() {
         return hashCargos;
     }
 
-    public void setHashCargos(HashMap<Integer, Maestro> hashCargos) {
+    public void setHashCargos(HashMap<Integer, GnMaestro> hashCargos) {
         this.hashCargos = hashCargos;
     }
 
-    public List<Maestro> getListaTiposPersona() {
+    public List<GnMaestro> getListaTiposPersona() {
         return listaTiposPersona;
     }
     
@@ -197,19 +197,19 @@ public class PersonaBean extends Url {
         }
     }
 
-    public void setListaTiposPersona(List<Maestro> listaTiposPersona) {
+    public void setListaTiposPersona(List<GnMaestro> listaTiposPersona) {
         this.listaTiposPersona = listaTiposPersona;
     }
 
-    public HashMap<Integer, Maestro> getHashTiposPersona() {
+    public HashMap<Integer, GnMaestro> getHashTiposPersona() {
         return hashTiposPersona;
     }
 
-    public void setHashTiposPersona(HashMap<Integer, Maestro> hashTiposPersona) {
+    public void setHashTiposPersona(HashMap<Integer, GnMaestro> hashTiposPersona) {
         this.hashTiposPersona = hashTiposPersona;
     }
 
-    public List<Maestro> getListaSedes() {
+    public List<GnMaestro> getListaSedes() {
         return listaSedes;
     }
     
@@ -221,27 +221,27 @@ public class PersonaBean extends Url {
         }
     }
 
-    public void setListaSedes(List<Maestro> listaSedes) {
+    public void setListaSedes(List<GnMaestro> listaSedes) {
         this.listaSedes = listaSedes;
     }
 
-    public HashMap<Integer, Maestro> getHashSedes() {
+    public HashMap<Integer, GnMaestro> getHashSedes() {
         return hashSedes;
     }
 
-    public void setHashSedes(HashMap<Integer, Maestro> hashSedes) {
+    public void setHashSedes(HashMap<Integer, GnMaestro> hashSedes) {
         this.hashSedes = hashSedes;
     }
 
-    public HashMap<Integer, Maestro> getHashEstados() {
+    public HashMap<Integer, GnMaestro> getHashEstados() {
         return hashEstados;
     }
 
-    public void setHashEstados(HashMap<Integer, Maestro> hashEstados) {
+    public void setHashEstados(HashMap<Integer, GnMaestro> hashEstados) {
         this.hashEstados = hashEstados;
     }
 
-    public List<Maestro> getListaEstados() {
+    public List<GnMaestro> getListaEstados() {
         return listaEstados;
     }
     
@@ -253,7 +253,7 @@ public class PersonaBean extends Url {
         }
     }
 
-    public void setListaEstados(List<Maestro> listaEstados) {
+    public void setListaEstados(List<GnMaestro> listaEstados) {
         this.listaEstados = listaEstados;
     }
 

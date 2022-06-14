@@ -5,8 +5,8 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.administracion;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
-import com.saviasaludeps.intrasavia.dominio.administracion.MaestroRelacion;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroRelacion;
 import com.saviasaludeps.intrasavia.ejb.entidades.GnMaestroRelaciones;
 import com.saviasaludeps.intrasavia.ejb.entidades.GnMaestros;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
@@ -26,7 +26,7 @@ import javax.persistence.NoResultException;
 public class MaestroRelacionServicio extends GenericoServicio implements MaestroRelacionRemoto {
     
     @Override
-    public int insertar(MaestroRelacion obj) throws Exception {
+    public int insertar(GnMaestroRelacion obj) throws Exception {
         int _id = 0;
         try {
             _id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
@@ -42,8 +42,8 @@ public class MaestroRelacionServicio extends GenericoServicio implements Maestro
     }
 
     @Override
-    public List<MaestroRelacion> consultarPadresPorIdMaestroHijo(int id) throws java.lang.Exception {
-    List<MaestroRelacion> listResult = new ArrayList();
+    public List<GnMaestroRelacion> consultarPadresPorIdMaestroHijo(int id) throws java.lang.Exception {
+    List<GnMaestroRelacion> listResult = new ArrayList();
         try {
             String strQuery = "FROM GnMaestroRelaciones m "
                     + "WHERE m.gnMaestrosIdHijo.id =  "+id
@@ -64,8 +64,8 @@ public class MaestroRelacionServicio extends GenericoServicio implements Maestro
     }
 
     @Override
-    public MaestroRelacion eliminar(int id) throws java.lang.Exception {
-        MaestroRelacion obj = null;
+    public GnMaestroRelacion eliminar(int id) throws java.lang.Exception {
+        GnMaestroRelacion obj = null;
         try {
             GnMaestroRelaciones ent = getEntityManager().find(GnMaestroRelaciones.class, id);
             if (ent != null) {
@@ -82,11 +82,11 @@ public class MaestroRelacionServicio extends GenericoServicio implements Maestro
         return obj;
     }
 
-    public static MaestroRelacion castEntidadNegocio(GnMaestroRelaciones per) {
-        MaestroRelacion obj = new MaestroRelacion();
+    public static GnMaestroRelacion castEntidadNegocio(GnMaestroRelaciones per) {
+        GnMaestroRelacion obj = new GnMaestroRelacion();
         obj.setId(per.getId());
-        obj.setMaestroPadre(new Maestro(per.getGnMaestrosIdPadre().getId()));
-        obj.setMaestroHijo(new Maestro(per.getGnMaestrosIdHijo().getId()));
+        obj.setMaestroPadre(new GnMaestro(per.getGnMaestrosIdPadre().getId()));
+        obj.setMaestroHijo(new GnMaestro(per.getGnMaestrosIdHijo().getId()));
         //Auditoría
         obj.setUsuarioCrea(per.getUsuarioCrea());
         obj.setTerminalCrea(per.getTerminalCrea());
@@ -94,7 +94,7 @@ public class MaestroRelacionServicio extends GenericoServicio implements Maestro
         return obj;
     }
 
-    public static GnMaestroRelaciones castNegocioEntidad(MaestroRelacion obj) {
+    public static GnMaestroRelaciones castNegocioEntidad(GnMaestroRelacion obj) {
         GnMaestroRelaciones per = new GnMaestroRelaciones();
         
         per.setId(obj.getId());

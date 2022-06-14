@@ -5,8 +5,8 @@
  */
 package com.saviasaludeps.intrasavia.web.financiero.servicio;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
-import com.saviasaludeps.intrasavia.dominio.administracion.MaestroTipo;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroTipo;
 import com.saviasaludeps.intrasavia.dominio.financiero.Orden;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
@@ -110,7 +110,7 @@ public class OrdenServicioImpl extends AccionesBO implements OrdenServicioIface 
     private void generarReporteOC(OrdenBean bean) {
         try {
             bean.getObjeto().setEmpresa(bean.getConexion().getEmpresa());
-            bean.setHashMaeTiposDocumento(getMaestroRemoto().consultarHashPorTipo(MaestroTipo.GN_TIPO_DOCUMENTO));
+            bean.setHashMaeTiposDocumento(getMaestroRemoto().consultarHashPorTipo(GnMaestroTipo.GN_TIPO_DOCUMENTO));
             bean.setObjeto(getOrdenRemoto().consultarReporteOC(bean.getObjeto().getId()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -212,12 +212,12 @@ public class OrdenServicioImpl extends AccionesBO implements OrdenServicioIface 
 //            bean.setListaPersonas(listaPersonas);
 //            bean.setHashPersonas(hashPersonas);
             //CARGA DE MAESTROS
-            bean.setListaMaeTiposOrden(getMaestroRemoto().consultarPorTipo(MaestroTipo.FI_TIPO_ORDEN));
-            bean.setHashMaeTiposOrden(getMaestroRemoto().consultarHashPorTipo(MaestroTipo.FI_TIPO_ORDEN));
-            bean.setListaMaeTiposActa(getMaestroRemoto().consultarPorTipo(MaestroTipo.FI_TIPO_ACTA));
-            bean.setHashMaeTiposActa(getMaestroRemoto().consultarHashPorTipo(MaestroTipo.FI_TIPO_ACTA));
-            bean.setListaMaeUnidades(getMaestroRemoto().consultarPorTipo(MaestroTipo.FI_UNIDAD_MEDIDA));
-            bean.setHashMaeUnidades(getMaestroRemoto().consultarHashPorTipo(MaestroTipo.FI_UNIDAD_MEDIDA));
+            bean.setListaMaeTiposOrden(getMaestroRemoto().consultarPorTipo(GnMaestroTipo.FI_TIPO_ORDEN));
+            bean.setHashMaeTiposOrden(getMaestroRemoto().consultarHashPorTipo(GnMaestroTipo.FI_TIPO_ORDEN));
+            bean.setListaMaeTiposActa(getMaestroRemoto().consultarPorTipo(GnMaestroTipo.FI_TIPO_ACTA));
+            bean.setHashMaeTiposActa(getMaestroRemoto().consultarHashPorTipo(GnMaestroTipo.FI_TIPO_ACTA));
+            bean.setListaMaeUnidades(getMaestroRemoto().consultarPorTipo(GnMaestroTipo.FI_UNIDAD_MEDIDA));
+            bean.setHashMaeUnidades(getMaestroRemoto().consultarHashPorTipo(GnMaestroTipo.FI_UNIDAD_MEDIDA));
             
         
         } catch (Exception ex) {

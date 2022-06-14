@@ -5,9 +5,9 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.administracion;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
-import com.saviasaludeps.intrasavia.dominio.administracion.MaestroAccion;
-import com.saviasaludeps.intrasavia.dominio.administracion.MaestroAccionRelacion;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroAccion;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroAccionRelacion;
 import com.saviasaludeps.intrasavia.ejb.entidades.GnMaestroAccionRelaciones;
 import com.saviasaludeps.intrasavia.ejb.entidades.GnMaestroAcciones;
 import com.saviasaludeps.intrasavia.ejb.entidades.GnMaestros;
@@ -28,7 +28,7 @@ import javax.persistence.NoResultException;
 public class MaestroAccionRelacionServicio extends GenericoServicio implements MaestroAccionRelacionRemoto {
     
     @Override
-    public int insertar(MaestroAccionRelacion obj) throws Exception {
+    public int insertar(GnMaestroAccionRelacion obj) throws Exception {
         int _id = 0;
         try {
             _id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
@@ -44,8 +44,8 @@ public class MaestroAccionRelacionServicio extends GenericoServicio implements M
     }
 
     @Override
-    public List<MaestroAccionRelacion> consultarPorMaestroId(int id) throws Exception {
-        List<MaestroAccionRelacion> listResult = new ArrayList<>();
+    public List<GnMaestroAccionRelacion> consultarPorMaestroId(int id) throws Exception {
+        List<GnMaestroAccionRelacion> listResult = new ArrayList<>();
         try {
             String strQuery = "FROM GnMaestroAccionRelaciones m "
                     + "WHERE m.gnMaestrosId.id =  "+id
@@ -66,8 +66,8 @@ public class MaestroAccionRelacionServicio extends GenericoServicio implements M
     }
 
     @Override
-    public MaestroAccionRelacion eliminar(int id) throws Exception {
-         MaestroAccionRelacion obj = null;
+    public GnMaestroAccionRelacion eliminar(int id) throws Exception {
+         GnMaestroAccionRelacion obj = null;
         try {
             GnMaestroAccionRelaciones ent = getEntityManager().find(GnMaestroAccionRelaciones.class, id);
             if (ent != null) {
@@ -84,27 +84,27 @@ public class MaestroAccionRelacionServicio extends GenericoServicio implements M
         return obj;
     }
     
-    private GnMaestroAccionRelaciones castNegocioEntidad(MaestroAccionRelacion negocio){
+    private GnMaestroAccionRelaciones castNegocioEntidad(GnMaestroAccionRelacion negocio){
         GnMaestroAccionRelaciones entidad = new GnMaestroAccionRelaciones();
         entidad.setId(negocio.getId());
         entidad.setGnMaestrosId(new GnMaestros(negocio.getMaestroId().getId()));
         entidad.setGnMaestroAccionesId(new GnMaestroAcciones(negocio.getMaestroAccionId().getId()));
         //Auditoria
-        /*entidad.setFechaHoraCrea(negocio.getFechaHoraCrea());
+        entidad.setFechaHoraCrea(negocio.getFechaHoraCrea());
         entidad.setTerminalCrea(negocio.getTerminalCrea());
-        entidad.setUsuarioCrea(negocio.getUsuarioCrea());*/
+        entidad.setUsuarioCrea(negocio.getUsuarioCrea());
         return entidad;
     }
     
-    private MaestroAccionRelacion castEntidadNegocio(GnMaestroAccionRelaciones entidad){
-        MaestroAccionRelacion negocio = new MaestroAccionRelacion();
+    private GnMaestroAccionRelacion castEntidadNegocio(GnMaestroAccionRelaciones entidad){
+        GnMaestroAccionRelacion negocio = new GnMaestroAccionRelacion();
         negocio.setId(entidad.getId());
-        negocio.setMaestroId(new Maestro(entidad.getGnMaestrosId().getId()));
-        negocio.setMaestroAccionId(new MaestroAccion(entidad.getGnMaestroAccionesId().getId()));
+        negocio.setMaestroId(new GnMaestro(entidad.getGnMaestrosId().getId()));
+        negocio.setMaestroAccionId(new GnMaestroAccion(entidad.getGnMaestroAccionesId().getId()));
         //Auditoria
-        /*negocio.setFechaHoraCrea(entidad.getFechaHoraCrea());
+        negocio.setFechaHoraCrea(entidad.getFechaHoraCrea());
         negocio.setTerminalCrea(entidad.getTerminalCrea());
-        negocio.setUsuarioCrea(entidad.getUsuarioCrea());*/
+        negocio.setUsuarioCrea(entidad.getUsuarioCrea());
         return negocio;
     }
 }

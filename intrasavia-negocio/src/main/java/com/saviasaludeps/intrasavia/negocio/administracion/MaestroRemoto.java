@@ -5,8 +5,8 @@
  */
 package com.saviasaludeps.intrasavia.negocio.administracion;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
-import com.saviasaludeps.intrasavia.dominio.administracion.MaestroAccion;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroAccion;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import java.util.HashMap;
 import java.util.List;
@@ -31,7 +31,7 @@ public interface MaestroRemoto {
      * @return
      * @throws Exception
      */
-    List<Maestro> consultarLista(ParamConsulta paramConsulta) throws Exception;
+    List<GnMaestro> consultarLista(ParamConsulta paramConsulta) throws Exception;
 
     /**
      * Método para consultar un maestro por ID
@@ -40,33 +40,33 @@ public interface MaestroRemoto {
      * @return
      * @throws java.lang.Exception
      */
-    Maestro consultar(int id) throws Exception;
+    GnMaestro consultar(int id) throws Exception;
 
     /**
      * Método para crear un nuev maestro
      *
-     * @param obj (Maestros)
+     * @param obj (GnMaestros)
      * @return (int) id del registro generado
      * @throws java.lang.Exception
      */
-    int insertar(Maestro obj) throws Exception;
+    int insertar(GnMaestro obj) throws Exception;
 
     /**
      * Método para actualizar la información de un maestro
      *
-     * @param obj (Maestros)
+     * @param obj (GnMaestros)
      * @throws java.lang.Exception
      */
-    void actualizar(Maestro obj) throws Exception;
+    void actualizar(GnMaestro obj) throws Exception;
 
     /**
      * Método para eliminar un maestro
      *
      * @param id
-     * @return (Maestro) objeto eliminado
+     * @return (GnMaestro) objeto eliminado
      * @throws java.lang.Exception
      */
-    Maestro eliminar(int id) throws Exception;
+    GnMaestro eliminar(int id) throws Exception;
 
     /**
      * Método para consultar los maestros activos por tipo
@@ -75,7 +75,7 @@ public interface MaestroRemoto {
      * @return
      * @throws Exception
      */
-    List<Maestro> consultarPorTipo(String _tipo) throws Exception;
+    List<GnMaestro> consultarPorTipo(String _tipo) throws Exception;
     
     /**
      * Consulta lista de maestros segun el tipo de su Hijo
@@ -83,15 +83,15 @@ public interface MaestroRemoto {
      * @return
      * @throws Exception 
      */
-    List<Maestro> consultarPorTipoHijo(String tipo) throws Exception;
+    List<GnMaestro> consultarPorTipoHijo(String tipo) throws Exception;
 
     /**
      * Método para consultar los maestros activos por tipo
      * @param _tipo
-     * @return (HashMap<Integer, Maestro>) Hash con los maestros cargados
+     * @return (HashMap<Integer, GnMaestro>) Hash con los maestros cargados
      * @throws Exception
      */
-    HashMap<Integer, Maestro> consultarHashPorTipo(String _tipo) throws Exception;
+    HashMap<Integer, GnMaestro> consultarHashPorTipo(String _tipo) throws Exception;
 
     /**
      *
@@ -99,14 +99,14 @@ public interface MaestroRemoto {
      * @return
      * @throws Exception
      */
-    HashMap<String, Maestro> consultarHashPorTipoValor(String tipo) throws Exception;
+    HashMap<String, GnMaestro> consultarHashPorTipoValor(String tipo) throws Exception;
 
     /**
-     * Consultar todos los Maestros
-     * @return (HashMap<Integer, Maestro>) Hash con los maestros cargados
+     * Consultar todos los GnMaestros
+     * @return (HashMap<Integer, GnMaestro>) Hash con los maestros cargados
      * @throws Exception
      */
-    HashMap<Integer, Maestro> consultarHash() throws Exception;
+    HashMap<Integer, GnMaestro> consultarHash() throws Exception;
 
     /**
      * Consultar todos los maetsros
@@ -114,7 +114,7 @@ public interface MaestroRemoto {
      * @return
      * @throws Exception
      */
-    List<Maestro> consultarLista() throws Exception;
+    List<GnMaestro> consultarLista() throws Exception;
     
     /**
      * Consultar maestro por valor
@@ -123,7 +123,7 @@ public interface MaestroRemoto {
      * @return
      * @throws Exception
      */
-    public Maestro consultarPorValor(String valor) throws Exception;
+    public GnMaestro consultarPorValor(String valor) throws Exception;
 
     /**
      * Consultar de maestro por valor y tipo
@@ -133,7 +133,7 @@ public interface MaestroRemoto {
      * @return
      * @throws Exception
      */
-    public Maestro consultarPorValorTipo(String valor, String tipo) throws Exception;
+    public GnMaestro consultarPorValorTipo(String valor, String tipo) throws Exception;
    
     /**
      * Método para consultar los maestros activos por tipo, ordenandolos por su id.
@@ -142,15 +142,15 @@ public interface MaestroRemoto {
      * @return
      * @throws Exception
      */
-    List<Maestro> consultarPorTipoYOrdenPorId(String _tipo) throws Exception;
+    List<GnMaestro> consultarPorTipoYOrdenPorId(String _tipo) throws Exception;
 
     /**
-     * Consultar lista de Acciones de Maestros por Tipo de maestro
+     * Consultar lista de Acciones de GnMaestros por Tipo de maestro
      * @param tipo
      * @return
      * @throws Exception
      */
-    List<MaestroAccion> consultarAccionesPorTipo(String tipo) throws Exception;
+    List<GnMaestroAccion> consultarAccionesPorTipo(String tipo) throws Exception;
     
     /**
      * Consultar accion por ID
@@ -158,15 +158,15 @@ public interface MaestroRemoto {
      * @return
      * @throws Exception 
      */
-    MaestroAccion consultarAcciones(int id) throws Exception;
+    GnMaestroAccion consultarAcciones(int id) throws Exception;
     
     /**
-     * Consultar todos los Maestros
+     * Consultar todos los GnMaestros
      * @param idPadre
-     * @return (HashMap<Integer, Maestro>) Hash con los maestros cargados
+     * @return (HashMap<Integer, GnMaestro>) Hash con los maestros cargados
      * @throws Exception
      */
-    HashMap<Integer, Maestro> consultarHashPorPadre(int idPadre) throws Exception;
+    HashMap<Integer, GnMaestro> consultarHashPorPadre(int idPadre) throws Exception;
 
     /**
      * Consultar todos los maetros partiendo de un padre
@@ -176,7 +176,7 @@ public interface MaestroRemoto {
      * @return
      * @throws Exception
      */
-    List<Maestro> consultarListaPorPadre(String tipo, int idPadre) throws Exception;
+    List<GnMaestro> consultarListaPorPadre(String tipo, int idPadre) throws Exception;
     
     /**
      * Consultar todos los maetros partiendo de dos padres
@@ -187,7 +187,7 @@ public interface MaestroRemoto {
      * @return 
      * @throws java.lang.Exception 
      */
-    List<Maestro> consultarListaPorPadre(String tipo, int idPadre1, int idPadre2) throws Exception;
+    List<GnMaestro> consultarListaPorPadre(String tipo, int idPadre1, int idPadre2) throws Exception;
     
     /**
      * Consultar todos los maetros partiendo de tres padres
@@ -199,7 +199,7 @@ public interface MaestroRemoto {
      * @return 
      * @throws java.lang.Exception 
      */
-    List<Maestro> consultarListaPorPadre(String tipo, int idPadre1, int idPadre2, int idPadre3) throws Exception;
+    List<GnMaestro> consultarListaPorPadre(String tipo, int idPadre1, int idPadre2, int idPadre3) throws Exception;
 
     /**
      * Consultar todos los maetros partiendo del valor de un padre
@@ -208,7 +208,7 @@ public interface MaestroRemoto {
      * @return 
      * @throws java.lang.Exception 
      */
-    List<Maestro> consultarListaPorPadre(String tipo, String valorPadre) throws Exception;
+    List<GnMaestro> consultarListaPorPadre(String tipo, String valorPadre) throws Exception;
     
     /**
      * Validar si existe relación entre padres e hijos

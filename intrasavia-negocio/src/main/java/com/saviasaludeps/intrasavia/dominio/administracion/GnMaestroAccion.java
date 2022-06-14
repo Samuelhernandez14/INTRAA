@@ -9,24 +9,24 @@ import java.io.Serializable;
 
 /**
  *
- * @author ripalacios
+ * @author sgiraldov
  */
-public class MaestroAccion implements Serializable {
+public class GnMaestroAccion implements Serializable {
     
     public static final int TIPO_PRODUCTO_PRODUCTO = 8;
     public static final int TIPO_PRODUCTO_SERVICIO = 9;
 
     private Integer id;
-    private MaestroTipo maestrosTipo;
+    private GnMaestroTipo maestrosTipo;
     private String nombre;
     private String descripcion;
     private Integer idGrupo;
     
-    public MaestroAccion() {
+    public GnMaestroAccion() {
         
     }
     
-    public MaestroAccion(int id) {
+    public GnMaestroAccion(int id) {
         this.id = id;
     }
 
@@ -38,11 +38,11 @@ public class MaestroAccion implements Serializable {
         this.id = id;
     }
 
-    public MaestroTipo getMaestrosTipo() {
+    public GnMaestroTipo getMaestrosTipo() {
         return maestrosTipo;
     }
 
-    public void setMaestrosTipo(MaestroTipo maestrosTipo) {
+    public void setMaestrosTipo(GnMaestroTipo maestrosTipo) {
         this.maestrosTipo = maestrosTipo;
     }
 
@@ -68,7 +68,6 @@ public class MaestroAccion implements Serializable {
 
     public void setIdGrupo(Integer idGrupo) {
         this.idGrupo = idGrupo;
-    }    
-    
+    }
     
 }

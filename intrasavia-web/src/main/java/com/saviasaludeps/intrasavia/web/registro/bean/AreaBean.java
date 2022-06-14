@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.registro.bean;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestro;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
@@ -42,8 +42,8 @@ public class AreaBean extends Url {
     private List<Persona> listaPersonas;
     private HashMap<Integer, Persona> hashPersonas;
     
-    private HashMap<Integer, Maestro> hashMaeTiposArea;
-    private List<Maestro> listaMaeTiposArea;
+    private HashMap<Integer, GnMaestro> hashMaeTiposArea;
+    private List<GnMaestro> listaMaeTiposArea;
 
     public AreaBean() {
         this.objeto = new Area();
@@ -183,7 +183,7 @@ public class AreaBean extends Url {
         this.hashPersonas = hashPersonas;
     }
 
-    public HashMap<Integer, Maestro> getHashMaeTiposArea() {
+    public HashMap<Integer, GnMaestro> getHashMaeTiposArea() {
         return hashMaeTiposArea;
     }
     
@@ -195,15 +195,15 @@ public class AreaBean extends Url {
         }
     }
 
-    public void setHashMaeTiposArea(HashMap<Integer, Maestro> hashMaeTiposArea) {
+    public void setHashMaeTiposArea(HashMap<Integer, GnMaestro> hashMaeTiposArea) {
         this.hashMaeTiposArea = hashMaeTiposArea;
     }
 
-    public List<Maestro> getListaMaeTiposArea() {
+    public List<GnMaestro> getListaMaeTiposArea() {
         return listaMaeTiposArea;
     }
 
-    public void setListaMaeTiposArea(List<Maestro> listaMaeTiposArea) {
+    public void setListaMaeTiposArea(List<GnMaestro> listaMaeTiposArea) {
         this.listaMaeTiposArea = listaMaeTiposArea;
     }
     

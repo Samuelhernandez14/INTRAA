@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.historico.servicio;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.MaestroTipo;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroTipo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.historico.CrContactoDatoClinico;
 import com.saviasaludeps.intrasavia.dominio.historico.HistDescarga;
@@ -208,8 +208,8 @@ public class CentroReguladorServicioImpl extends AccionesBO implements CentroReg
     @Override
     public void cargaInial(CentroReguladorBean bean) {
         try {
-            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(MaestroTipo.GN_TIPO_DOCUMENTO));
-            bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipoValor(MaestroTipo.GN_TIPO_DOCUMENTO));
+            bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(GnMaestroTipo.GN_TIPO_DOCUMENTO));
+            bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipoValor(GnMaestroTipo.GN_TIPO_DOCUMENTO));
         } catch (Exception ex) {
         }
     }

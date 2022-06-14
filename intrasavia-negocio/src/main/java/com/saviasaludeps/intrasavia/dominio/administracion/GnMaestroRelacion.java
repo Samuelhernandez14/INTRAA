@@ -11,13 +11,13 @@ import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
  *
  * @author sgiraldov
  */
-public class MaestroRelacion extends Auditoria {
+public class GnMaestroRelacion extends Auditoria {
     
     private int id;
-    Maestro maestroPadre;
-    Maestro maestroHijo;
+    GnMaestro maestroPadre;
+    GnMaestro maestroHijo;
 
-    public MaestroRelacion() {
+    public GnMaestroRelacion() {
     }
 
     public int getId() {
@@ -28,26 +28,26 @@ public class MaestroRelacion extends Auditoria {
         this.id = id;
     }
 
-    public Maestro getMaestroPadre() {
+    public GnMaestro getMaestroPadre() {
         return maestroPadre;
     }
 
-    public void setMaestroPadre(Maestro maestroPadre) {
+    public void setMaestroPadre(GnMaestro maestroPadre) {
         this.maestroPadre = maestroPadre;
     }
 
-    public Maestro getMaestroHijo() {
+    public GnMaestro getMaestroHijo() {
         return maestroHijo;
     }
 
-    public void setMaestroHijo(Maestro maestroHijo) {
+    public void setMaestroHijo(GnMaestro maestroHijo) {
         this.maestroHijo = maestroHijo;
     }
 
         
     @Override
     public String toString() {
-        return "MaestroTipoRelacion{" + "id=" + id + ", maestroTipoPadre=" + maestroPadre + ", maestroTipoHijo=" + maestroHijo + '}';
+        return "GnMaestroTipoRelacion{" + "id=" + id + ", maestroTipoPadre=" + maestroPadre + ", maestroTipoHijo=" + maestroHijo + '}';
     }
     
 }

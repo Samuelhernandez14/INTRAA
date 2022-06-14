@@ -11,11 +11,11 @@ import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
  *
  * @author sgiraldov
  */
-public class MaestroAccionRelacion extends Auditoria {
+public class GnMaestroAccionRelacion extends Auditoria {
     
     private Integer id;
-    private MaestroAccion maestroAccionId;
-    private Maestro maestroId;
+    private GnMaestroAccion maestroAccionId;
+    private GnMaestro maestroId;
 
     public Integer getId() {
         return id;
@@ -25,19 +25,19 @@ public class MaestroAccionRelacion extends Auditoria {
         this.id = id;
     }
 
-    public MaestroAccion getMaestroAccionId() {
+    public GnMaestroAccion getMaestroAccionId() {
         return maestroAccionId;
     }
 
-    public void setMaestroAccionId(MaestroAccion maestroAccionId) {
+    public void setMaestroAccionId(GnMaestroAccion maestroAccionId) {
         this.maestroAccionId = maestroAccionId;
     }
 
-    public Maestro getMaestroId() {
+    public GnMaestro getMaestroId() {
         return maestroId;
     }
 
-    public void setMaestroId(Maestro maestroId) {
+    public void setMaestroId(GnMaestro maestroId) {
         this.maestroId = maestroId;
     }
     

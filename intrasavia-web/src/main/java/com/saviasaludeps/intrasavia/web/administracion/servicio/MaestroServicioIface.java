@@ -4,10 +4,10 @@
  */
 package com.saviasaludeps.intrasavia.web.administracion.servicio;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestro;
 import com.saviasaludeps.intrasavia.web.administracion.bean.MaestroBean;
-import com.saviasaludeps.intrasavia.dominio.administracion.MaestroAccion;
-import com.saviasaludeps.intrasavia.dominio.administracion.MaestroTipo;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroAccion;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroTipo;
 import java.util.List;
 
 /**
@@ -29,21 +29,21 @@ public interface MaestroServicioIface {
      * @param tipo
      * @return 
      */
-    List<MaestroTipo> consultarDependenciaPadre(String tipo);
+    List<GnMaestroTipo> consultarDependenciaPadre(String tipo);
     
     /**
      * Consulta lista de depéndencias
      * @param tipo
      * @return 
      */
-    List<Maestro> listaDependencias(String tipo);
+    List<GnMaestro> listaDependencias(String tipo);
     
     /**
      * Consulta de liosta de Acciones
      * @param tipo
      * @return 
      */
-    List<MaestroAccion> listaAcciones(String tipo);
+    List<GnMaestroAccion> listaAcciones(String tipo);
 
 //    /**
 //     * Método para consultar acciones por tipo de maestro

@@ -14,7 +14,6 @@ import java.util.Date;
  */
 public class GnDiaHabil extends Auditoria {
     
-    private static final long serialVersionUID = 1L;
     private Integer id;
     private int agno;
     private Date fecha;
@@ -63,7 +62,7 @@ public class GnDiaHabil extends Auditoria {
 
     @Override
     public String toString() {
-        return "DiaHabil{" + "id=" + id + ", agno=" + agno + ", fecha=" + fecha + ", habil=" + habil + '}';
+        return "GnDiaHabil{" + "id=" + id + ", agno=" + agno + ", fecha=" + fecha + ", fechaActual=" + fechaActual + ", habil=" + habil + '}';
     }
     
 }

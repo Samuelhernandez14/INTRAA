@@ -52,7 +52,7 @@ public class GnConfiguracion implements Serializable {
 
     @Override
     public String toString() {
-        return "GnConfiguracionObj{" + "id=" + id + ", nombre=" + nombre + ", valor=" + valor + '}';
+        return "GnConfiguracion{" + "id=" + id + ", nombre=" + nombre + ", valor=" + valor + '}';
     }
     
 }

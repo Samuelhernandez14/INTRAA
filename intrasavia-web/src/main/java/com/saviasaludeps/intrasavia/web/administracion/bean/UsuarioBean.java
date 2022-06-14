@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.administracion.bean;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Perfil;
 import com.saviasaludeps.intrasavia.dominio.administracion.Rol;
@@ -45,7 +45,7 @@ public class UsuarioBean extends Url{
     
     private List<Perfil> perfilesList;
     private List<Rol> rolesList;
-    private List<Maestro> maestros;
+    private List<GnMaestro> maestros;
 
     public UsuarioBean() {
         this.objeto = new Usuario();
@@ -166,10 +166,10 @@ public class UsuarioBean extends Url{
         this.rolesList = rolesList;
     }
 
-    public List<Maestro> getMaestros() {
+    public List<GnMaestro> getMaestros() {
         return maestros;
     }
-    public void setMaestros(List<Maestro> maestros) {
+    public void setMaestros(List<GnMaestro> maestros) {
         this.maestros = maestros;
     }
     

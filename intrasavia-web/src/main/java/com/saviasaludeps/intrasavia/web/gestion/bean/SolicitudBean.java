@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.gestion.bean;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.gestion.GpSprint;
@@ -58,9 +58,9 @@ public class SolicitudBean extends Url {
     private HashMap<Integer, Sistema> hashSistemas;
     private final static Map<String, Integer> listaTiposSolicitud;
     private final static Map<String, Integer> listaPrioridades;
-    private List<Maestro> listaTipoEstadoSolicitud;
-    private HashMap<Integer, Maestro> hashTipoEstadoSolicitud;
-    private List<Maestro> listaTipoEstadoSolicitudEdicion;
+    private List<GnMaestro> listaTipoEstadoSolicitud;
+    private HashMap<Integer, GnMaestro> hashTipoEstadoSolicitud;
+    private List<GnMaestro> listaTipoEstadoSolicitudEdicion;
     private List<Persona> listaPersonas;
     private List<Persona> listaPersonasJefes;
     private List<Persona> listaPersonasSistema;
@@ -239,27 +239,27 @@ public class SolicitudBean extends Url {
         return listaTiposSolicitud;
     }
 
-    public List<Maestro> getListaTipoEstadoSolicitud() {
+    public List<GnMaestro> getListaTipoEstadoSolicitud() {
         return listaTipoEstadoSolicitud;
     }
 
-    public void setListaTipoEstadoSolicitud(List<Maestro> listaTipoEstadoSolicitud) {
+    public void setListaTipoEstadoSolicitud(List<GnMaestro> listaTipoEstadoSolicitud) {
         this.listaTipoEstadoSolicitud = listaTipoEstadoSolicitud;
     }
 
-    public List<Maestro> getListaTipoEstadoSolicitudEdicion() {
+    public List<GnMaestro> getListaTipoEstadoSolicitudEdicion() {
         return listaTipoEstadoSolicitudEdicion;
     }
 
-    public void setListaTipoEstadoSolicitudEdicion(List<Maestro> listaTipoEstadoSolicitudEdicion) {
+    public void setListaTipoEstadoSolicitudEdicion(List<GnMaestro> listaTipoEstadoSolicitudEdicion) {
         this.listaTipoEstadoSolicitudEdicion = listaTipoEstadoSolicitudEdicion;
     }
 
-    public HashMap<Integer, Maestro> getHashTipoEstadoSolicitud() {
+    public HashMap<Integer, GnMaestro> getHashTipoEstadoSolicitud() {
         return hashTipoEstadoSolicitud;
     }
 
-    public void setHashTipoEstadoSolicitud(HashMap<Integer, Maestro> hashTipoEstadoSolicitud) {
+    public void setHashTipoEstadoSolicitud(HashMap<Integer, GnMaestro> hashTipoEstadoSolicitud) {
         this.hashTipoEstadoSolicitud = hashTipoEstadoSolicitud;
     }
 

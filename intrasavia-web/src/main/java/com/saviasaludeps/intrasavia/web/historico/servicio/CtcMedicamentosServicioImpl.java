@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.historico.servicio;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.MaestroTipo;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroTipo;
 import com.saviasaludeps.intrasavia.dominio.historico.CtCtcMedicamento;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.historico.CtcRemoto;
@@ -126,10 +126,10 @@ public class CtcMedicamentosServicioImpl extends AccionesBO implements CtcMedica
     @Override
     public void cargaInial(CtcMedicamentosBean bean) {
         try {
-           bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(MaestroTipo.GN_TIPO_DOCUMENTO));
-           bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipoValor(MaestroTipo.GN_TIPO_DOCUMENTO));
-           bean.setListaTiposGenero(getMaestroRemoto().consultarPorTipo(MaestroTipo.GN_SEXO));
-           bean.setHashTiposGenero(getMaestroRemoto().consultarHashPorTipoValor(MaestroTipo.GN_SEXO));
+           bean.setListaTiposDocumento(getMaestroRemoto().consultarPorTipo(GnMaestroTipo.GN_TIPO_DOCUMENTO));
+           bean.setHashTiposDocumento(getMaestroRemoto().consultarHashPorTipoValor(GnMaestroTipo.GN_TIPO_DOCUMENTO));
+           bean.setListaTiposGenero(getMaestroRemoto().consultarPorTipo(GnMaestroTipo.GN_SEXO));
+           bean.setHashTiposGenero(getMaestroRemoto().consultarHashPorTipoValor(GnMaestroTipo.GN_SEXO));
         } catch (Exception ex) {
         }
     }

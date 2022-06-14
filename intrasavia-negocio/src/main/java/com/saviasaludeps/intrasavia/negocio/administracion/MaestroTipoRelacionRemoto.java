@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.negocio.administracion;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.MaestroTipoRelacion;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroTipoRelacion;
 import java.util.List;
 
 /**
@@ -17,11 +17,11 @@ public interface MaestroTipoRelacionRemoto {
     /**
      * Método para crear una nueva Relacion entre tablas tipomaestro
      *
-     * @param obj (MaestroTipoRelaciones)
+     * @param obj (GnMaestroTipoRelaciones)
      * @return (int) id del registro generado
      * @throws java.lang.Exception
      */
-    int insertar(MaestroTipoRelacion obj) throws Exception;
+    int insertar(GnMaestroTipoRelacion obj) throws Exception;
     
     /**
      * Método para consultar los registros activos
@@ -29,14 +29,14 @@ public interface MaestroTipoRelacionRemoto {
      * @return
      * @throws Exception
      */
-    List<MaestroTipoRelacion> consultarPadresPorTipoHijo(String tipo)throws Exception;
+    List<GnMaestroTipoRelacion> consultarPadresPorTipoHijo(String tipo)throws Exception;
     
     /**
-     * Método para eliminar un MaestroTipoRelacion
+     * Método para eliminar un GnMaestroTipoRelacion
      * @param id
      * @return (Empresa) objeto eliminado
      * @throws java.lang.Exception
      */
-    MaestroTipoRelacion eliminar(int id)throws Exception;
+    GnMaestroTipoRelacion eliminar(int id)throws Exception;
     
 }

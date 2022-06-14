@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.historico.bean;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.contrato.Contrato;
 import com.saviasaludeps.intrasavia.dominio.historico.CtMipresEvaluacionComplementario;
@@ -53,10 +53,10 @@ public class MipresBean extends Url {
     private HashMap<Integer, Proveedor> hashProveedores;
     private List<Persona> listaPersonas;
     private HashMap<Integer, Persona> hashPersonas;
-    private List<Maestro> listaTiposDocumento;
-    private HashMap<String, Maestro> hashTiposDocumento;
-    private List<Maestro> listaTiposGenero;
-    private HashMap<String, Maestro> hashTiposGenero;
+    private List<GnMaestro> listaTiposDocumento;
+    private HashMap<String, GnMaestro> hashTiposDocumento;
+    private List<GnMaestro> listaTiposGenero;
+    private HashMap<String, GnMaestro> hashTiposGenero;
     private List<CtMipresEvaluacionProcedimiento> objetoFilter;
     private List<CtMipresEvaluacionMedicamento> objetoFilter2;
     private List<CtMipresEvaluacionDispositivo> objetoFilter3;
@@ -220,35 +220,35 @@ public class MipresBean extends Url {
         this.vendedorServicio = vendedorServicio;
     }
 
-    public List<Maestro> getListaTiposDocumento() {
+    public List<GnMaestro> getListaTiposDocumento() {
         return listaTiposDocumento;
     }
 
-    public void setListaTiposDocumento(List<Maestro> listaTiposDocumento) {
+    public void setListaTiposDocumento(List<GnMaestro> listaTiposDocumento) {
         this.listaTiposDocumento = listaTiposDocumento;
     }
 
-    public HashMap<String, Maestro> getHashTiposDocumento() {
+    public HashMap<String, GnMaestro> getHashTiposDocumento() {
         return hashTiposDocumento;
     }
 
-    public void setHashTiposDocumento(HashMap<String, Maestro> hashTiposDocumento) {
+    public void setHashTiposDocumento(HashMap<String, GnMaestro> hashTiposDocumento) {
         this.hashTiposDocumento = hashTiposDocumento;
     }
 
-    public List<Maestro> getListaTiposGenero() {
+    public List<GnMaestro> getListaTiposGenero() {
         return listaTiposGenero;
     }
 
-    public void setListaTiposGenero(List<Maestro> listaTiposGenero) {
+    public void setListaTiposGenero(List<GnMaestro> listaTiposGenero) {
         this.listaTiposGenero = listaTiposGenero;
     }
 
-    public HashMap<String, Maestro> getHashTiposGenero() {
+    public HashMap<String, GnMaestro> getHashTiposGenero() {
         return hashTiposGenero;
     }
 
-    public void setHashTiposGenero(HashMap<String, Maestro> hashTiposGenero) {
+    public void setHashTiposGenero(HashMap<String, GnMaestro> hashTiposGenero) {
         this.hashTiposGenero = hashTiposGenero;
     }
 

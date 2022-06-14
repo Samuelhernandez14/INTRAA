@@ -1,6 +1,6 @@
 package com.saviasaludeps.intrasavia.web.gestion.bean;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -64,8 +64,8 @@ public class GPReporteBean extends Url {
     private Persona personaFiltro;
     private Agrupador agrupadorFiltro;
     private List<Persona> listaPersonasFiltro;
-    private List<Maestro> listaSedes;
-    private Maestro sedeFiltro;
+    private List<GnMaestro> listaSedes;
+    private GnMaestro sedeFiltro;
     private Area areaFiltro;
     private int cantidadMaxTareas;
     private int cantidadMaxActividades;
@@ -620,19 +620,19 @@ public class GPReporteBean extends Url {
         this.listaTareasVencidaSinTerminar = listaTareasVencidaSinTerminar;
     }
 
-    public List<Maestro> getListaSedes() {
+    public List<GnMaestro> getListaSedes() {
         return listaSedes;
     }
 
-    public void setListaSedes(List<Maestro> listaSedes) {
+    public void setListaSedes(List<GnMaestro> listaSedes) {
         this.listaSedes = listaSedes;
     }
 
-    public Maestro getSedeFiltro() {
+    public GnMaestro getSedeFiltro() {
         return sedeFiltro;
     }
 
-    public void setSedeFiltro(Maestro sedeFiltro) {
+    public void setSedeFiltro(GnMaestro sedeFiltro) {
         this.sedeFiltro = sedeFiltro;
     }
 

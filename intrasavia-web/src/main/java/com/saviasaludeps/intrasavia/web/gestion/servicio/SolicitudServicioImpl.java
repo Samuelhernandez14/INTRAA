@@ -1,8 +1,8 @@
 package com.saviasaludeps.intrasavia.web.gestion.servicio;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
-import com.saviasaludeps.intrasavia.dominio.administracion.MaestroAccion;
-import com.saviasaludeps.intrasavia.dominio.administracion.MaestroTipo;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroAccion;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroTipo;
 import com.saviasaludeps.intrasavia.dominio.gestion.SolicitudAdjunto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Solicitud;
 import com.saviasaludeps.intrasavia.dominio.gestion.SolicitudHistorico;
@@ -217,12 +217,12 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
 
     private void asignarListaEstadosPorPerfil(SolicitudBean bean) {
         try {
-            List<Maestro> listaEstadosAsignar = new ArrayList<>();
+            List<GnMaestro> listaEstadosAsignar = new ArrayList<>();
             List<Integer> listaEstadosPermitidos = new ArrayList<>();
-            List<MaestroAccion> listaAccionGrupo = new ArrayList<>(); // getMaestroAccionRemoto().consultarTodos();
+            List<GnMaestroAccion> listaAccionGrupo = new ArrayList<>(); // getMaestroAccionRemoto().consultarTodos();
 
             for (Integer idGrupoAsignado : bean.getObjeto().getListaGrupo()) {
-                for (MaestroAccion accionGrupo : listaAccionGrupo) {
+                for (GnMaestroAccion accionGrupo : listaAccionGrupo) {
                     if (Objects.equals(accionGrupo.getIdGrupo(), idGrupoAsignado)) {
                         int idEstado = Integer.parseInt(accionGrupo.getMaestrosTipo().getTipo());
                         if (!listaEstadosPermitidos.contains(idEstado)) {
@@ -231,7 +231,7 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
                     }
                 }
             }
-            for (Maestro maestro : bean.getListaTipoEstadoSolicitud()) {
+            for (GnMaestro maestro : bean.getListaTipoEstadoSolicitud()) {
                 for (Integer idEstadoValido : listaEstadosPermitidos) {
                     if (Objects.equals(maestro.getId(), idEstadoValido)) {
                         listaEstadosAsignar.add(maestro);
@@ -585,8 +585,8 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
             bean.setListaPersonas(listaPersonas);
             bean.setHashPersonas(hashPersonas);
             //Carga estadoSolicitudGestion
-            bean.setListaTipoEstadoSolicitud(getMaestroRemoto().consultarPorTipo(MaestroTipo.GES_SOL_TIPO_ESTADO_SOLICITUD));
-            bean.setHashTipoEstadoSolicitud(getMaestroRemoto().consultarHashPorTipo(MaestroTipo.GES_SOL_TIPO_ESTADO_SOLICITUD));
+            bean.setListaTipoEstadoSolicitud(getMaestroRemoto().consultarPorTipo(GnMaestroTipo.GES_SOL_TIPO_ESTADO_SOLICITUD));
+            bean.setHashTipoEstadoSolicitud(getMaestroRemoto().consultarHashPorTipo(GnMaestroTipo.GES_SOL_TIPO_ESTADO_SOLICITUD));
             //Carga Sistemas
             HashMap<Integer, Sistema> hashSistemas = new HashMap();
             List<Sistema> listaSistemas = getSistemaRemoto().consultarTodos(bean.getConexion().getEmpresa().getId());
@@ -625,7 +625,7 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
 
     public void verificarAsignarOrdenamientoFinal(Solicitud solicitud, SolicitudBean bean) {
         try {
-            List<MaestroAccion> lista = new ArrayList<>(); /* getMaestroAccionRemoto().
+            List<GnMaestroAccion> lista = new ArrayList<>(); /* getMaestroAccionRemoto().
                     consultarPorTipoMaestro(solicitud.getMaeEstado());*/
             if (!lista.isEmpty() && lista.get(0).getIdGrupo() == Solicitud.GRUPO_FINALIZADO) {
                 solicitud.setOrden(Solicitud.ORDENAMIENTO_FINAL);

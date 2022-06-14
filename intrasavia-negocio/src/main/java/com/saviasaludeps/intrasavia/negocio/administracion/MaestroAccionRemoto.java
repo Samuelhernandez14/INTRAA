@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.negocio.administracion;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.MaestroAccion;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroAccion;
 
 /**
  *
@@ -20,6 +20,6 @@ public interface MaestroAccionRemoto {
      * @return
      * @throws Exception 
      */
-    MaestroAccion consultar(int id) throws Exception;
+    GnMaestroAccion consultar(int id) throws Exception;
     
 }

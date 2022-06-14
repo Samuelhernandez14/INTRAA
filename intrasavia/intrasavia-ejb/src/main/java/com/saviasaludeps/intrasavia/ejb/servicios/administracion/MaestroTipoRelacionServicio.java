@@ -5,8 +5,8 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.administracion;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.MaestroTipo;
-import com.saviasaludeps.intrasavia.dominio.administracion.MaestroTipoRelacion;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroTipo;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroTipoRelacion;
 import com.saviasaludeps.intrasavia.ejb.entidades.GnMaestroTipoRelaciones;
 import com.saviasaludeps.intrasavia.ejb.entidades.GnMaestroTipos;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
@@ -26,7 +26,7 @@ import javax.persistence.NoResultException;
 public class MaestroTipoRelacionServicio extends GenericoServicio implements MaestroTipoRelacionRemoto {
  
     @Override
-    public int insertar(MaestroTipoRelacion obj) throws Exception {
+    public int insertar(GnMaestroTipoRelacion obj) throws Exception {
         int _id = 0;
         try {
             _id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
@@ -42,8 +42,8 @@ public class MaestroTipoRelacionServicio extends GenericoServicio implements Mae
     }
 
     @Override
-    public List<MaestroTipoRelacion> consultarPadresPorTipoHijo(String tipo) throws java.lang.Exception {
-        List<MaestroTipoRelacion> listResult = new ArrayList();
+    public List<GnMaestroTipoRelacion> consultarPadresPorTipoHijo(String tipo) throws java.lang.Exception {
+        List<GnMaestroTipoRelacion> listResult = new ArrayList();
         try {
             String strQuery = "FROM GnMaestroTipoRelaciones m "
                     + "WHERE m.gnMaestroTiposTipoHijo.tipo =  "+Integer.parseInt(tipo)
@@ -65,8 +65,8 @@ public class MaestroTipoRelacionServicio extends GenericoServicio implements Mae
     }
 
     @Override
-    public MaestroTipoRelacion eliminar(int id) throws java.lang.Exception {
-        MaestroTipoRelacion obj = null;
+    public GnMaestroTipoRelacion eliminar(int id) throws java.lang.Exception {
+        GnMaestroTipoRelacion obj = null;
         try {
             GnMaestroTipoRelaciones ent = getEntityManager().find(GnMaestroTipoRelaciones.class, id);
             if (ent != null) {
@@ -83,11 +83,11 @@ public class MaestroTipoRelacionServicio extends GenericoServicio implements Mae
         return obj;
     }
 
-    public static MaestroTipoRelacion castEntidadNegocio(GnMaestroTipoRelaciones per) {
-        MaestroTipoRelacion obj = new MaestroTipoRelacion();
+    public static GnMaestroTipoRelacion castEntidadNegocio(GnMaestroTipoRelaciones per) {
+        GnMaestroTipoRelacion obj = new GnMaestroTipoRelacion();
         obj.setId(per.getId());
-        obj.setMaestroTipoPadre(new MaestroTipo(per.getGnMaestroTiposTipoPadre().getTipo()));
-        obj.setMaestroTipoHijo(new MaestroTipo(per.getGnMaestroTiposTipoHijo().getTipo()));
+        obj.setMaestroTipoPadre(new GnMaestroTipo(per.getGnMaestroTiposTipoPadre().getTipo()));
+        obj.setMaestroTipoHijo(new GnMaestroTipo(per.getGnMaestroTiposTipoHijo().getTipo()));
         //Auditoría
         obj.setUsuarioCrea(per.getUsuarioCrea());
         obj.setTerminalCrea(per.getTerminalCrea());
@@ -95,7 +95,7 @@ public class MaestroTipoRelacionServicio extends GenericoServicio implements Mae
         return obj;
     }
 
-    public static GnMaestroTipoRelaciones castNegocioEntidad(MaestroTipoRelacion obj) {
+    public static GnMaestroTipoRelaciones castNegocioEntidad(GnMaestroTipoRelacion obj) {
         GnMaestroTipoRelaciones per = new GnMaestroTipoRelaciones();
         
         per.setId(obj.getId());

@@ -4,9 +4,9 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.administracion;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
-import com.saviasaludeps.intrasavia.dominio.administracion.MaestroAccion;
-import com.saviasaludeps.intrasavia.dominio.administracion.MaestroTipo;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroAccion;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroTipo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Perfil;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.GnMaestroAccionRelaciones;
@@ -87,8 +87,8 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     }
 
     @Override
-    public List<Maestro> consultarLista(ParamConsulta paramConsulta) throws Exception {
-        List<Maestro> listResult = new ArrayList();
+    public List<GnMaestro> consultarLista(ParamConsulta paramConsulta) throws Exception {
+        List<GnMaestro> listResult = new ArrayList();
         try {
             String strQuery = "SELECT m FROM GnMaestros m ";
             Object objeto = paramConsulta.getParametroConsulta1();
@@ -154,8 +154,8 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     }
 
     @Override
-    public Maestro consultar(int id) throws Exception {
-        Maestro objRes = null;
+    public GnMaestro consultar(int id) throws Exception {
+        GnMaestro objRes = null;
         try {
             objRes = castEntidadNegocio((GnMaestros) getEntityManager().find(GnMaestros.class, id));
         } catch (NoResultException e) {
@@ -169,8 +169,8 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     }
 
     @Override
-    public Maestro consultarPorValor(String valor) throws Exception {
-        Maestro objRes = null;
+    public GnMaestro consultarPorValor(String valor) throws Exception {
+        GnMaestro objRes = null;
         try {
             String strQuery = "FROM GnMaestros m "
                     + "WHERE m.valor ='" + valor + "'";
@@ -186,8 +186,8 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     }
 
     @Override
-    public Maestro consultarPorValorTipo(String valor, String tipo) throws Exception {
-        Maestro objRes = null;
+    public GnMaestro consultarPorValorTipo(String valor, String tipo) throws Exception {
+        GnMaestro objRes = null;
         try {
             String strQuery = "FROM GnMaestros m "
                     + "WHERE m.valor ='" + valor
@@ -204,7 +204,7 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     }
 
     @Override
-    public int insertar(Maestro obj) throws Exception {
+    public int insertar(GnMaestro obj) throws Exception {
         int _id = 0;
         try {
             _id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
@@ -220,7 +220,7 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     }
 
     @Override
-    public void actualizar(Maestro obj) throws Exception {
+    public void actualizar(GnMaestro obj) throws Exception {
         try {
             getEntityManager().merge(castNegocioEntidad(obj));
         } catch (NoResultException e) {
@@ -233,8 +233,8 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     }
 
     @Override
-    public Maestro eliminar(int id) throws Exception {
-        Maestro obj = null;
+    public GnMaestro eliminar(int id) throws Exception {
+        GnMaestro obj = null;
         try {
             GnMaestros ent = getEntityManager().find(GnMaestros.class, id);
             if (ent != null) {
@@ -252,8 +252,8 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     }
 
     @Override
-    public List<Maestro> consultarPorTipo(String tipo) throws Exception {
-        List<Maestro> listResult = new ArrayList();
+    public List<GnMaestro> consultarPorTipo(String tipo) throws Exception {
+        List<GnMaestro> listResult = new ArrayList();
         String strQuery = "FROM GnMaestros e "
                 + "WHERE e.tipo = '" + tipo + "' "
                 + "AND e.activo = 1 "
@@ -275,8 +275,8 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     }
 
     @Override
-    public List<Maestro> consultarPorTipoHijo(String tipo) throws Exception {
-        List<Maestro> listResult = new ArrayList();
+    public List<GnMaestro> consultarPorTipoHijo(String tipo) throws Exception {
+        List<GnMaestro> listResult = new ArrayList();
         String strQuery = "SELECT m FROM GnMaestros m "
                 + "INNER JOIN GnMaestroTipos mth ON m.tipo.tipo = mth.gnMaestroTiposTipo.tipo "
                 + "WHERE mth.tipo = '" + tipo + "' "
@@ -298,8 +298,8 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     }
 
     @Override
-    public HashMap<Integer, Maestro> consultarHashPorTipo(String tipo) throws Exception {
-        HashMap<Integer, Maestro> hashResult = new HashMap();
+    public HashMap<Integer, GnMaestro> consultarHashPorTipo(String tipo) throws Exception {
+        HashMap<Integer, GnMaestro> hashResult = new HashMap();
         String strQuery = "FROM GnMaestros e "
                 + "WHERE e.tipo = '" + tipo + "' "
                 + "AND e.activo = 1";
@@ -307,7 +307,7 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
             Query query = getEntityManager().createQuery(strQuery);
             List<GnMaestros> list = query.getResultList();
             for (GnMaestros per : list) {
-                Maestro obj = castEntidadNegocio(per);
+                GnMaestro obj = castEntidadNegocio(per);
                 hashResult.put(obj.getId(), obj);
             }
         } catch (NoResultException e) {
@@ -321,8 +321,8 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     }
 
     @Override
-    public HashMap<String, Maestro> consultarHashPorTipoValor(String tipo) throws Exception {
-        HashMap<String, Maestro> hashResult = new HashMap();
+    public HashMap<String, GnMaestro> consultarHashPorTipoValor(String tipo) throws Exception {
+        HashMap<String, GnMaestro> hashResult = new HashMap();
         String strQuery = "FROM GnMaestros e "
                 + "WHERE e.tipo = '" + tipo + "' "
                 + "AND e.activo = 1";
@@ -330,7 +330,7 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
             Query query = getEntityManager().createQuery(strQuery);
             List<GnMaestros> list = query.getResultList();
             for (GnMaestros per : list) {
-                Maestro obj = castEntidadNegocio(per);
+                GnMaestro obj = castEntidadNegocio(per);
                 hashResult.put(obj.getValor(), obj);
             }
         } catch (NoResultException e) {
@@ -344,14 +344,14 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     }
 
     @Override
-    public HashMap<Integer, Maestro> consultarHash() throws Exception {
-        HashMap<Integer, Maestro> hashResult = new HashMap();
+    public HashMap<Integer, GnMaestro> consultarHash() throws Exception {
+        HashMap<Integer, GnMaestro> hashResult = new HashMap();
         String strQuery = "FROM GnMaestros e ";
         try {
             Query query = getEntityManager().createQuery(strQuery);
             List<GnMaestros> list = query.getResultList();
             for (GnMaestros per : list) {
-                Maestro obj = castEntidadNegocio(per);
+                GnMaestro obj = castEntidadNegocio(per);
                 hashResult.put(obj.getId(), obj);
             }
         } catch (NoResultException e) {
@@ -365,8 +365,8 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     }
 
     @Override
-    public List<Maestro> consultarLista() throws Exception {
-        List<Maestro> listResult = new ArrayList();
+    public List<GnMaestro> consultarLista() throws Exception {
+        List<GnMaestro> listResult = new ArrayList();
         String strQuery = "FROM GnMaestros e ";
         try {
             Query query = getEntityManager().createQuery(strQuery);
@@ -385,8 +385,8 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     }
 
     @Override
-    public List<Maestro> consultarPorTipoYOrdenPorId(String tipo) throws Exception {
-        List<Maestro> listResult = new ArrayList();
+    public List<GnMaestro> consultarPorTipoYOrdenPorId(String tipo) throws Exception {
+        List<GnMaestro> listResult = new ArrayList();
         String strQuery = "FROM GnMaestros m "
                 + "WHERE m.tipo = '" + tipo + "' "
                 + "AND m.activo = 1 "
@@ -408,8 +408,8 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     }
 
     @Override
-    public List<MaestroAccion> consultarAccionesPorTipo(String tipo) throws Exception {
-        List<MaestroAccion> listResult = new ArrayList();
+    public List<GnMaestroAccion> consultarAccionesPorTipo(String tipo) throws Exception {
+        List<GnMaestroAccion> listResult = new ArrayList();
         String strQuery = "FROM GnMaestroAcciones a "
                 + "WHERE a.maestrosTipo.tipo = :tipo "
                 + "AND a.maestrosTipo.activo = 1 ";
@@ -418,10 +418,10 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
                     .setParameter("tipo", tipo);
             List<GnMaestroAcciones> list = query.getResultList();
             for (GnMaestroAcciones per : list) {
-                MaestroAccion obj = new MaestroAccion();
+                GnMaestroAccion obj = new GnMaestroAccion();
                 obj.setId(per.getId());
                 obj.setMaestrosTipo(
-                        new MaestroTipo(
+                        new GnMaestroTipo(
                                 per.getMaestrosTipo()
                                 //per.getMaestrosTipo().getTipo()
                         )
@@ -441,8 +441,8 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     }
 
     @Override
-    public MaestroAccion consultarAcciones(int id) throws Exception {
-        MaestroAccion obj = null;
+    public GnMaestroAccion consultarAcciones(int id) throws Exception {
+        GnMaestroAccion obj = null;
         String strQuery = "FROM GnMaestroAcciones a "
                 + "WHERE a.id = " + id
                 + "AND a.maestrosTipo.activo = 1 ";
@@ -450,9 +450,9 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
             Query query = getEntityManager().createQuery(strQuery);
             GnMaestroAcciones per = (GnMaestroAcciones) query.getSingleResult();
             if (per != null) {
-                obj = new MaestroAccion();
+                obj = new GnMaestroAccion();
                 obj.setId(per.getId());
-                obj.setMaestrosTipo(new MaestroTipo(
+                obj.setMaestrosTipo(new GnMaestroTipo(
                         per.getMaestrosTipo(),
                         per.getNombre(),
                         true
@@ -475,12 +475,12 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
         return obj;
     }
 
-    public static Maestro castEntidadNegocio(GnMaestros per) {
-        Maestro obj = new Maestro();
+    public static GnMaestro castEntidadNegocio(GnMaestros per) {
+        GnMaestro obj = new GnMaestro();
         obj.setId(per.getId());
         obj.setTipo(per.getTipo());
         //obj.setTipo(per.getTipo().getTipo());
-        obj.setMaestroTipo(new MaestroTipo(
+        obj.setMaestroTipo(new GnMaestroTipo(
                 per.getTipo(),
                 per.getNombre(),
                 true)
@@ -493,7 +493,7 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
         obj.setDescripcion(per.getDescripcion());
         obj.setActivo(per.getActivo());
         if (per.getTipo() != null) {
-            MaestroTipo tipo = new MaestroTipo(
+            GnMaestroTipo tipo = new GnMaestroTipo(
                     per.getTipo(),
                     per.getNombre(),
                     true
@@ -504,10 +504,10 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
             obj.setMaestroTipo(tipo);
         }
 //        if (per.getGnMaestroAccionesId() != null) {
-//            MaestroAccion ma = new MaestroAccion();
+//            GnMaestroAccion ma = new GnMaestroAccion();
 //            ma.setId(per.getGnMaestroAccionesId().getId());
-//            ma.setMaestrosTipo(
-//                    new MaestroTipo(
+//            ma.setGnMaestrosTipo(
+//                    new GnMaestroTipo(
 //                            per.getGnMaestroAccionesId().getMaestrosTipo().getTipo(),
 //                            per.getGnMaestroAccionesId().getMaestrosTipo().getNombre(),
 //                            per.getGnMaestroAccionesId().getMaestrosTipo().getActivo()
@@ -515,12 +515,12 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
 //            );
 //            ma.setNombre(per.getGnMaestroAccionesId().getNombre());
 //            ma.setDescripcion(per.getGnMaestroAccionesId().getDescripcion());
-//            obj.setMaestroAccion(ma);
+//            obj.setGnMaestroAccion(ma);
 //        }
-        //2021-05-06 jyperez adicionamos la validación del objeto Maestro existente
+        //2021-05-06 jyperez adicionamos la validación del objeto GnMaestro existente
 //        //objetos
 //        if (per.getGnMaestrosId() != null) {
-//            obj.setMaestro(new Maestro(
+//            obj.setGnMaestro(new GnMaestro(
 //                    per.getGnMaestrosId().getId(),
 //                    per.getGnMaestrosId().getNombre(),
 //                    per.getGnMaestrosId().getTipo().getTipo(),
@@ -543,7 +543,7 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
         return obj;
     }
 
-    public static GnMaestros castNegocioEntidad(Maestro obj) {
+    public static GnMaestros castNegocioEntidad(GnMaestro obj) {
         GnMaestros per = new GnMaestros();
         per.setId(obj.getId());
         //per.setTipo(new GnMaestroTipos(obj.getTipo()));
@@ -553,14 +553,14 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
         per.setDescripcion(obj.getDescripcion());
         per.setActivo(obj.isActivo());
         if (obj.getMaestroTipo() != null && obj.getMaestroTipo().getTipo() != null) {
-            //per.setTipo(new GnMaestroTipos(obj.getMaestroTipo().getTipo()));
+            //per.setTipo(new GnMaestroTipos(obj.getGnMaestroTipo().getTipo()));
             per.setTipo(obj.getMaestroTipo().getTipo());
         }
-//        if (obj.getMaestro() != null && obj.getMaestro().getId() != null) {
-//            per.setGnMaestrosId(new GnMaestros(obj.getMaestro().getId()));
+//        if (obj.getGnMaestro() != null && obj.getGnMaestro().getId() != null) {
+//            per.setGnMaestrosId(new GnMaestros(obj.getGnMaestro().getId()));
 //        }
-//        if (obj.getMaestroAccion() != null && obj.getMaestroAccion().getId() != null) {
-//            per.setGnMaestroAccionesId(new GnMaestroAcciones(obj.getMaestroAccion().getId()));
+//        if (obj.getGnMaestroAccion() != null && obj.getGnMaestroAccion().getId() != null) {
+//            per.setGnMaestroAccionesId(new GnMaestroAcciones(obj.getGnMaestroAccion().getId()));
 //        }
         //Auditoría
         per.setUsuarioCrea(obj.getUsuarioCrea());
@@ -573,15 +573,15 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     }
     
     @Override
-    public HashMap<Integer, Maestro> consultarHashPorPadre(int idPadre) throws Exception {
-        HashMap<Integer, Maestro> hashResult = new HashMap();
+    public HashMap<Integer, GnMaestro> consultarHashPorPadre(int idPadre) throws Exception {
+        HashMap<Integer, GnMaestro> hashResult = new HashMap();
         String strQuery = "FROM GnMaestros m "
                 + "WHERE m.gnMaestrosId.id = " + idPadre;
         try {
             Query query = getEntityManager().createQuery(strQuery);
             List<GnMaestros> list = query.getResultList();
             for (GnMaestros per : list) {
-                Maestro obj = castEntidadNegocio(per);
+                GnMaestro obj = castEntidadNegocio(per);
                 hashResult.put(obj.getId(), obj);
             }
         } catch (NoResultException e) {
@@ -595,8 +595,8 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     }
 
     @Override
-    public List<Maestro> consultarListaPorPadre(String tipo, int idPadre) throws Exception {
-        List<Maestro> listResult = new ArrayList();
+    public List<GnMaestro> consultarListaPorPadre(String tipo, int idPadre) throws Exception {
+        List<GnMaestro> listResult = new ArrayList();
         String strQuery = "SELECT hijo "
                 + "FROM GnMaestroRelaciones AS relacion "
                 + "INNER JOIN relacion.gnMaestrosIdPadre AS padre "
@@ -621,8 +621,8 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     }
     
 @Override
-    public List<Maestro> consultarListaPorPadre(String tipo, int idPadre1, int idPadre2) throws Exception {
-        List<Maestro> listResult = new ArrayList();
+    public List<GnMaestro> consultarListaPorPadre(String tipo, int idPadre1, int idPadre2) throws Exception {
+        List<GnMaestro> listResult = new ArrayList();
         String strQuery = "SELECT hijo "
                 + "FROM GnMaestroRelaciones AS relacion "
                 + "INNER JOIN relacion.gnMaestrosIdPadre AS padre "
@@ -649,8 +649,8 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     }
     
     @Override
-    public List<Maestro> consultarListaPorPadre(String tipo, int idPadre1, int idPadre2, int idPadre3) throws Exception {
-        List<Maestro> listResult = new ArrayList();
+    public List<GnMaestro> consultarListaPorPadre(String tipo, int idPadre1, int idPadre2, int idPadre3) throws Exception {
+        List<GnMaestro> listResult = new ArrayList();
         String strQuery = "SELECT hijo "
                 + "FROM GnMaestroRelaciones AS relacion "
                 + "INNER JOIN relacion.gnMaestrosIdPadre AS padre "
@@ -679,8 +679,8 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     }
     
     @Override
-    public List<Maestro> consultarListaPorPadre(String tipo, String valorPadre) throws Exception {
-        List<Maestro> listResult = new ArrayList();
+    public List<GnMaestro> consultarListaPorPadre(String tipo, String valorPadre) throws Exception {
+        List<GnMaestro> listResult = new ArrayList();
         String strQuery = "SELECT hijo "
                 + "FROM GnMaestroRelaciones AS relacion "
                 + "INNER JOIN relacion.gnMaestrosIdPadre AS padre "
@@ -775,16 +775,16 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
         return isRelacion;
     }
     
-    public static List<MaestroAccion> castListEntidadNegocioAcciones(List<GnMaestroAccionRelaciones> relaciones) {
-        List<MaestroAccion> negocioAcciones = new ArrayList<>();
+    public static List<GnMaestroAccion> castListEntidadNegocioAcciones(List<GnMaestroAccionRelaciones> relaciones) {
+        List<GnMaestroAccion> negocioAcciones = new ArrayList<>();
         for(GnMaestroAccionRelaciones relacion : relaciones) {
-            MaestroAccion accion = new MaestroAccion();
+            GnMaestroAccion accion = new GnMaestroAccion();
             accion.setId(relacion.getGnMaestroAccionesId().getId());
             accion.setIdGrupo(relacion.getGnMaestroAccionesId().getGrupoId());
             accion.setNombre(relacion.getGnMaestroAccionesId().getNombre());
             accion.setDescripcion(relacion.getGnMaestroAccionesId().getDescripcion());
-            //accion.setMaestrosTipo(new MaestroTipo(relacion.getGnMaestroAccionesId().getMaestrosTipo().getTipo()));
-            accion.setMaestrosTipo(new MaestroTipo(relacion.getGnMaestroAccionesId().getMaestrosTipo()));
+            //accion.setGnMaestrosTipo(new GnMaestroTipo(relacion.getGnMaestroAccionesId().getMaestrosTipo().getTipo()));
+            accion.setMaestrosTipo(new GnMaestroTipo(relacion.getGnMaestroAccionesId().getMaestrosTipo()));
             negocioAcciones.add(accion);
         }
         return negocioAcciones;

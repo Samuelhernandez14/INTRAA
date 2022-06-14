@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.negocio.administracion;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.MaestroAccionRelacion;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroAccionRelacion;
 import java.util.List;
 
 /**
@@ -20,7 +20,7 @@ public interface MaestroAccionRelacionRemoto {
      * @return
      * @throws Exception 
      */
-    int insertar(MaestroAccionRelacion obj) throws Exception;
+    int insertar(GnMaestroAccionRelacion obj) throws Exception;
     
     /**
      * Lista las acciones que tiene un maestro
@@ -28,7 +28,7 @@ public interface MaestroAccionRelacionRemoto {
      * @return
      * @throws Exception 
      */
-    List<MaestroAccionRelacion> consultarPorMaestroId(int id) throws Exception;
+    List<GnMaestroAccionRelacion> consultarPorMaestroId(int id) throws Exception;
     
     /**
      * Elimina la relacion
@@ -36,6 +36,6 @@ public interface MaestroAccionRelacionRemoto {
      * @return
      * @throws Exception 
      */
-    MaestroAccionRelacion eliminar(int id) throws Exception;
+    GnMaestroAccionRelacion eliminar(int id) throws Exception;
     
 }

@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.registro.bean;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
@@ -30,11 +30,11 @@ public class ConfiguracionBean extends Url {
     private ConfiguracionServicioIface configuracionServicio;
     private Persona objeto;
     
-    private List<Maestro> listaTiposDocumento;
-    private List<Maestro> listaSedes;
+    private List<GnMaestro> listaTiposDocumento;
+    private List<GnMaestro> listaSedes;
     private List<Area> listaAreas;
     private HashMap<Integer, Area> hashAreas;
-    private List<Maestro> listaCargos;
+    private List<GnMaestro> listaCargos;
 
     public ConfiguracionBean() {
         this.objeto = new Persona();
@@ -68,19 +68,19 @@ public class ConfiguracionBean extends Url {
         this.objeto = objeto;
     }
 
-    public List<Maestro> getListaTiposDocumento() {
+    public List<GnMaestro> getListaTiposDocumento() {
         return listaTiposDocumento;
     }
 
-    public void setListaTiposDocumento(List<Maestro> listaTiposDocumento) {
+    public void setListaTiposDocumento(List<GnMaestro> listaTiposDocumento) {
         this.listaTiposDocumento = listaTiposDocumento;
     }
 
-    public List<Maestro> getListaSedes() {
+    public List<GnMaestro> getListaSedes() {
         return listaSedes;
     }
 
-    public void setListaSedes(List<Maestro> listaSedes) {
+    public void setListaSedes(List<GnMaestro> listaSedes) {
         this.listaSedes = listaSedes;
     }
 
@@ -92,11 +92,11 @@ public class ConfiguracionBean extends Url {
         this.listaAreas = listaAreas;
     }
 
-    public List<Maestro> getListaCargos() {
+    public List<GnMaestro> getListaCargos() {
         return listaCargos;
     }
 
-    public void setListaCargos(List<Maestro> listaCargos) {
+    public void setListaCargos(List<GnMaestro> listaCargos) {
         this.listaCargos = listaCargos;
     }
 

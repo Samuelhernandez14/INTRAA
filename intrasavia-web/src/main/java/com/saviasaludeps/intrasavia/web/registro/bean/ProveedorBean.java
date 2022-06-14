@@ -5,7 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.web.registro.bean;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestro;
 import com.saviasaludeps.intrasavia.dominio.registro.Proveedor;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Ubicacion;
@@ -41,8 +41,8 @@ public class ProveedorBean extends Url {
     private List<Ubicacion> listaUbicaciones;
     private HashMap<Integer, Ubicacion> hashUbicaciones;
     
-    private HashMap<Integer, Maestro> hashTiposDocumento;
-    private List<Maestro> listaTiposDocumento;
+    private HashMap<Integer, GnMaestro> hashTiposDocumento;
+    private List<GnMaestro> listaTiposDocumento;
 
     public ProveedorBean() {
         this.objeto = new Proveedor();
@@ -146,19 +146,19 @@ public class ProveedorBean extends Url {
         }
     }
 
-    public HashMap<Integer, Maestro> getHashTiposDocumento() {
+    public HashMap<Integer, GnMaestro> getHashTiposDocumento() {
         return hashTiposDocumento;
     }
 
-    public void setHashTiposDocumento(HashMap<Integer, Maestro> hashTiposDocumento) {
+    public void setHashTiposDocumento(HashMap<Integer, GnMaestro> hashTiposDocumento) {
         this.hashTiposDocumento = hashTiposDocumento;
     }
 
-    public List<Maestro> getListaTiposDocumento() {
+    public List<GnMaestro> getListaTiposDocumento() {
         return listaTiposDocumento;
     }
 
-    public void setListaTiposDocumento(List<Maestro> listaTiposDocumento) {
+    public void setListaTiposDocumento(List<GnMaestro> listaTiposDocumento) {
         this.listaTiposDocumento = listaTiposDocumento;
     }
 

@@ -13,15 +13,15 @@ import java.util.List;
  *
  * @author sgiraldov
  */
-public class MaestroTipoRelacion extends Auditoria {
+public class GnMaestroTipoRelacion extends Auditoria {
     
     private int id;
-    MaestroTipo maestroTipoPadre;
-    MaestroTipo maestroTipoHijo;
-    List<Maestro> maestros;
+    GnMaestroTipo maestroTipoPadre;
+    GnMaestroTipo maestroTipoHijo;
+    List<GnMaestro> maestros;
     List<Integer> seleccion;
 
-    public MaestroTipoRelacion() {
+    public GnMaestroTipoRelacion() {
         setSeleccion(new ArrayList());
     }
 
@@ -33,27 +33,27 @@ public class MaestroTipoRelacion extends Auditoria {
         this.id = id;
     }
 
-    public MaestroTipo getMaestroTipoPadre() {
+    public GnMaestroTipo getMaestroTipoPadre() {
         return maestroTipoPadre;
     }
 
-    public void setMaestroTipoPadre(MaestroTipo maestroTipoPadre) {
+    public void setMaestroTipoPadre(GnMaestroTipo maestroTipoPadre) {
         this.maestroTipoPadre = maestroTipoPadre;
     }
 
-    public MaestroTipo getMaestroTipoHijo() {
+    public GnMaestroTipo getMaestroTipoHijo() {
         return maestroTipoHijo;
     }
 
-    public void setMaestroTipoHijo(MaestroTipo maestroTipoHijo) {
+    public void setMaestroTipoHijo(GnMaestroTipo maestroTipoHijo) {
         this.maestroTipoHijo = maestroTipoHijo;
     }
 
-    public List<Maestro> getMaestros() {
+    public List<GnMaestro> getMaestros() {
         return maestros;
     }
 
-    public void setMaestros(List<Maestro> maestros) {
+    public void setMaestros(List<GnMaestro> maestros) {
         this.maestros = maestros;
     }
 
@@ -67,7 +67,7 @@ public class MaestroTipoRelacion extends Auditoria {
 
     @Override
     public String toString() {
-        return "MaestroTipoRelacion{" + "id=" + id + ", maestroTipoPadre=" + maestroTipoPadre + ", maestroTipoHijo=" + maestroTipoHijo + '}';
+        return "GnMaestroTipoRelacion{" + "id=" + id + ", maestroTipoPadre=" + maestroTipoPadre + ", maestroTipoHijo=" + maestroTipoHijo + '}';
     }
     
 }

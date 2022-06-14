@@ -5,12 +5,12 @@
  */
 package com.saviasaludeps.intrasavia.web.administracion.bean;
 
-import com.saviasaludeps.intrasavia.dominio.administracion.MaestroAccion;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroAccion;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
-import com.saviasaludeps.intrasavia.dominio.administracion.Maestro;
-import com.saviasaludeps.intrasavia.dominio.administracion.MaestroRelacion;
-import com.saviasaludeps.intrasavia.dominio.administracion.MaestroTipo;
-import com.saviasaludeps.intrasavia.dominio.administracion.MaestroTipoRelacion;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestro;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroRelacion;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroTipo;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroTipoRelacion;
 import com.saviasaludeps.intrasavia.web.administracion.servicio.MaestroServicioImpl;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.List;
@@ -21,7 +21,6 @@ import com.saviasaludeps.intrasavia.web.administracion.servicio.MaestroServicioI
 import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
 import javax.faces.bean.ViewScoped;
 import org.primefaces.PrimeFaces;
 import org.primefaces.event.RowEditEvent;
@@ -38,39 +37,39 @@ import org.primefaces.model.SortOrder;
 public class MaestroBean extends Url {
     
     private MaestroServicioIface maestroServicio;
-    private List<MaestroAccion> listaAcciones;
-    private Maestro objeto;
-    private List<Maestro> registros;
-    private LazyDataModel<Maestro> lazyMaestro;
+    private List<GnMaestroAccion> listaAcciones;
+    private GnMaestro objeto;
+    private List<GnMaestro> registros;
+    private LazyDataModel<GnMaestro> lazyMaestro;
 
-    private List<MaestroTipo> listaTipoMaestros;
-    private List<Maestro> listaDependencias;
-    private HashMap<Integer, Maestro> hashListaDependencias;
+    private List<GnMaestroTipo> listaTipoMaestros;
+    private List<GnMaestro> listaDependencias;
+    private HashMap<Integer, GnMaestro> hashListaDependencias;
 
-    private List<MaestroAccion> listaTipoAcciones;
-    private HashMap<Integer, MaestroAccion> hashListaTipoAcciones;
+    private List<GnMaestroAccion> listaTipoAcciones;
+    private HashMap<Integer, GnMaestroAccion> hashListaTipoAcciones;
     private List<Integer> selectedMaestrosHijos = new ArrayList();
     private List<String> selectedMaestrosPadres = new ArrayList();
-    private List<MaestroTipoRelacion> listaMaestroTipoRelacion;
-    private List<Maestro> listaMaestrosConsultados;
-    private List<MaestroRelacion> selectedMaestros;
-    private List<MaestroTipo> listaMaestroTiposPadre;  
+    private List<GnMaestroTipoRelacion> listaMaestroTipoRelacion;
+    private List<GnMaestro> listaMaestrosConsultados;
+    private List<GnMaestroRelacion> selectedMaestros;
+    private List<GnMaestroTipo> listaMaestroTiposPadre;  
     private List<Integer> selectMaestroAcciones;
 
     public MaestroBean() {
-        this.objeto = new Maestro();
+        this.objeto = new GnMaestro();
         listaMaestrosConsultados = new ArrayList<>();
         Modulo _mod = super.validarModulo(Modulo.ID_MAESTROS);
         if (_mod == null) {
             super.redireccionar("/savia/home.faces");
         } else {
             super.setModulo(_mod);
-            lazyMaestro = new LazyDataModel<Maestro>() {
+            lazyMaestro = new LazyDataModel<GnMaestro>() {
 
-                private List<Maestro> lista;
+                private List<GnMaestro> lista;
 
                 @Override
-                public List<Maestro> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
+                public List<GnMaestro> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setOrden(orden);
@@ -83,14 +82,14 @@ public class MaestroBean extends Url {
                 }
 
                 @Override
-                public Object getRowKey(Maestro objeto) {
+                public Object getRowKey(GnMaestro objeto) {
                     return objeto.getId();
                 }
 
                 @Override
-                public Maestro getRowData(String objetoId) {
+                public GnMaestro getRowData(String objetoId) {
                     Integer id = Integer.valueOf(objetoId);
-                    for (Maestro objeto : lista) {
+                    for (GnMaestro objeto : lista) {
                         if (id.equals(objeto.getId())) {
                             return objeto;
                         }
@@ -108,75 +107,75 @@ public class MaestroBean extends Url {
         listar();
     }
 
-    public Maestro getObjeto() {
+    public GnMaestro getObjeto() {
         return objeto;
     }
 
-    public void setObjeto(Maestro objeto) {
+    public void setObjeto(GnMaestro objeto) {
         this.objeto = objeto;
     }
 
-    public List<Maestro> getRegistros() {
+    public List<GnMaestro> getRegistros() {
         return registros;
     }
 
-    public void setRegistros(List<Maestro> registros) {
+    public void setRegistros(List<GnMaestro> registros) {
         this.registros = registros;
     }
 
-    public LazyDataModel<Maestro> getLazyMaestro() {
+    public LazyDataModel<GnMaestro> getLazyMaestro() {
         return lazyMaestro;
     }
 
-    public void setLazyMaestro(LazyDataModel<Maestro> lazyMaestro) {
+    public void setLazyMaestro(LazyDataModel<GnMaestro> lazyMaestro) {
         this.lazyMaestro = lazyMaestro;
     }
 
-    public List<MaestroTipo> getListaTipoMaestros() {
+    public List<GnMaestroTipo> getListaTipoMaestros() {
         return listaTipoMaestros;
     }
 
-    public void setListaTipoMaestros(List<MaestroTipo> listaTipoMaestros) {
+    public void setListaTipoMaestros(List<GnMaestroTipo> listaTipoMaestros) {
         this.listaTipoMaestros = listaTipoMaestros;
     }
 
-    public List<Maestro> getListaDependencias() {
+    public List<GnMaestro> getListaDependencias() {
         return listaDependencias;
     }
 
-    public void setListaDependencias(List<Maestro> listaDependencias) {
+    public void setListaDependencias(List<GnMaestro> listaDependencias) {
         this.listaDependencias = listaDependencias;
     }
 
-    public HashMap<Integer, Maestro> getHashListaDependencias() {
+    public HashMap<Integer, GnMaestro> getHashListaDependencias() {
         return hashListaDependencias;
     }
 
-    public void setHashListaDependencias(HashMap<Integer, Maestro> hashListaDependencias) {
+    public void setHashListaDependencias(HashMap<Integer, GnMaestro> hashListaDependencias) {
         this.hashListaDependencias = hashListaDependencias;
     }
 
-    public List<MaestroAccion> getListaTipoAcciones() {
+    public List<GnMaestroAccion> getListaTipoAcciones() {
         return listaTipoAcciones;
     }
 
-    public void setListaTipoAcciones(List<MaestroAccion> listaTipoAcciones) {
+    public void setListaTipoAcciones(List<GnMaestroAccion> listaTipoAcciones) {
         this.listaTipoAcciones = listaTipoAcciones;
     }
 
-    public HashMap<Integer, MaestroAccion> getHashListaTipoAcciones() {
+    public HashMap<Integer, GnMaestroAccion> getHashListaTipoAcciones() {
         return hashListaTipoAcciones;
     }
 
-    public void setHashListaTipoAcciones(HashMap<Integer, MaestroAccion> hashListaTipoAcciones) {
+    public void setHashListaTipoAcciones(HashMap<Integer, GnMaestroAccion> hashListaTipoAcciones) {
         this.hashListaTipoAcciones = hashListaTipoAcciones;
     }
 
-    public List<MaestroAccion> getListaAcciones() {
+    public List<GnMaestroAccion> getListaAcciones() {
         return listaAcciones;
     }
 
-    public void setListaAcciones(List<MaestroAccion> listaAcciones) {
+    public void setListaAcciones(List<GnMaestroAccion> listaAcciones) {
         this.listaAcciones = listaAcciones;
     }
 
@@ -188,35 +187,35 @@ public class MaestroBean extends Url {
         this.selectedMaestrosHijos = selectedMaestrosHijos;
     }
 
-    public List<MaestroTipoRelacion> getListaMaestroTipoRelacion() {
+    public List<GnMaestroTipoRelacion> getListaMaestroTipoRelacion() {
         return listaMaestroTipoRelacion;
     }
 
-    public void setListaMaestroTipoRelacion(List<MaestroTipoRelacion> listaMaestroTipoRelacion) {
+    public void setListaMaestroTipoRelacion(List<GnMaestroTipoRelacion> listaMaestroTipoRelacion) {
         this.listaMaestroTipoRelacion = listaMaestroTipoRelacion;
     }
 
-    public List<Maestro> getListaMaestrosConsultados() {
+    public List<GnMaestro> getListaMaestrosConsultados() {
         return listaMaestrosConsultados;
     }
 
-    public void setListaMaestrosConsultados(List<Maestro> listaMaestrosConsultados) {
+    public void setListaMaestrosConsultados(List<GnMaestro> listaMaestrosConsultados) {
         this.listaMaestrosConsultados = listaMaestrosConsultados;
     }
 
-    public List<MaestroRelacion> getSelectedMaestros() {
+    public List<GnMaestroRelacion> getSelectedMaestros() {
         return selectedMaestros;
     }
 
-    public void setSelectedMaestros(List<MaestroRelacion> selectedMaestros) {
+    public void setSelectedMaestros(List<GnMaestroRelacion> selectedMaestros) {
         this.selectedMaestros = selectedMaestros;
     }
 
-    public List<MaestroTipo> getListaMaestroTiposPadre() {
+    public List<GnMaestroTipo> getListaMaestroTiposPadre() {
         return listaMaestroTiposPadre;
     }
 
-    public void setListaMaestroTiposPadre(List<MaestroTipo> listaMaestroTiposPadre) {
+    public void setListaMaestroTiposPadre(List<GnMaestroTipo> listaMaestroTiposPadre) {
         this.listaMaestroTiposPadre = listaMaestroTiposPadre;
     }
 
@@ -328,9 +327,9 @@ public class MaestroBean extends Url {
         }
     }
     
-    public List<Maestro> maestroPorTipo(String maestroTipo){
-        List<Maestro> filtro = listaMaestrosConsultados;
-        for(Maestro maestroFiltro: filtro){
+    public List<GnMaestro> maestroPorTipo(String maestroTipo){
+        List<GnMaestro> filtro = listaMaestrosConsultados;
+        for(GnMaestro maestroFiltro: filtro){
             if(!maestroFiltro.getTipo().equals(maestroTipo)){
                 filtro.remove(maestroFiltro);
             }
@@ -339,7 +338,7 @@ public class MaestroBean extends Url {
     }
 
     public void modificarRelacionHijos(RowEditEvent event) {
-        setObjeto((Maestro) event.getObject());
+        setObjeto((GnMaestro) event.getObject());
         super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_MODIFICAR);
         getMaestroServicio().Accion(this);
