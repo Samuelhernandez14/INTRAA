@@ -38,6 +38,7 @@ import javax.xml.bind.annotation.XmlTransient;
 @NamedQueries({
     @NamedQuery(name = "MsSolicitudes.findAll", query = "SELECT m FROM MsSolicitudes m"),
     @NamedQuery(name = "MsSolicitudes.findById", query = "SELECT m FROM MsSolicitudes m WHERE m.id = :id"),
+    @NamedQuery(name = "MsSolicitudes.findByCorreoElectronico", query = "SELECT m FROM MsSolicitudes m WHERE m.correoElectronico = :correoElectronico"),
     @NamedQuery(name = "MsSolicitudes.findByNombre", query = "SELECT m FROM MsSolicitudes m WHERE m.nombre = :nombre"),
     @NamedQuery(name = "MsSolicitudes.findByDescripcion", query = "SELECT m FROM MsSolicitudes m WHERE m.descripcion = :descripcion"),
     @NamedQuery(name = "MsSolicitudes.findByMaeEstadoId", query = "SELECT m FROM MsSolicitudes m WHERE m.maeEstadoId = :maeEstadoId"),
@@ -57,6 +58,11 @@ public class MsSolicitudes implements Serializable {
     @Basic(optional = false)
     @Column(name = "id")
     private Integer id;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 128)
+    @Column(name = "correo_electronico")
+    private String correoElectronico;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
@@ -111,6 +117,8 @@ public class MsSolicitudes implements Serializable {
     private List<MsTikets> msTiketsList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "msSolicitudesId")
     private List<MsGestiones> msGestionesList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "msSolicitudesId")
+    private List<MsAdjuntos> msAdjuntosList;
     @JoinColumn(name = "gn_usuarios_id_responsable", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private GnUsuarios gnUsuariosIdResponsable;
@@ -131,8 +139,9 @@ public class MsSolicitudes implements Serializable {
         this.id = id;
     }
 
-    public MsSolicitudes(Integer id, String nombre, String descripcion, int maeEstadoId, String maeEstadoCodigo, String maeEstadoValor, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public MsSolicitudes(Integer id, String correoElectronico, String nombre, String descripcion, int maeEstadoId, String maeEstadoCodigo, String maeEstadoValor, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
+        this.correoElectronico = correoElectronico;
         this.nombre = nombre;
         this.descripcion = descripcion;
         this.maeEstadoId = maeEstadoId;
@@ -149,6 +158,14 @@ public class MsSolicitudes implements Serializable {
 
     public void setId(Integer id) {
         this.id = id;
+    }
+
+    public String getCorreoElectronico() {
+        return correoElectronico;
+    }
+
+    public void setCorreoElectronico(String correoElectronico) {
+        this.correoElectronico = correoElectronico;
     }
 
     public String getNombre() {
@@ -264,6 +281,15 @@ public class MsSolicitudes implements Serializable {
 
     public void setMsGestionesList(List<MsGestiones> msGestionesList) {
         this.msGestionesList = msGestionesList;
+    }
+
+    @XmlTransient
+    public List<MsAdjuntos> getMsAdjuntosList() {
+        return msAdjuntosList;
+    }
+
+    public void setMsAdjuntosList(List<MsAdjuntos> msAdjuntosList) {
+        this.msAdjuntosList = msAdjuntosList;
     }
 
     public GnUsuarios getGnUsuariosIdResponsable() {

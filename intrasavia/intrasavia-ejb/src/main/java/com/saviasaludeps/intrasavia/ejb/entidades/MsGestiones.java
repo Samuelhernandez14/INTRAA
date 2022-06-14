@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.ejb.entidades;
 
 import java.io.Serializable;
 import java.util.Date;
+import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -17,12 +18,14 @@ import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
@@ -77,6 +80,8 @@ public class MsGestiones implements Serializable {
     @JoinColumn(name = "ms_tikets_id", referencedColumnName = "id")
     @ManyToOne
     private MsTikets msTiketsId;
+    @OneToMany(mappedBy = "msGestionesId")
+    private List<MsAdjuntos> msAdjuntosList;
 
     public MsGestiones() {
     }
@@ -156,6 +161,15 @@ public class MsGestiones implements Serializable {
 
     public void setMsTiketsId(MsTikets msTiketsId) {
         this.msTiketsId = msTiketsId;
+    }
+
+    @XmlTransient
+    public List<MsAdjuntos> getMsAdjuntosList() {
+        return msAdjuntosList;
+    }
+
+    public void setMsAdjuntosList(List<MsAdjuntos> msAdjuntosList) {
+        this.msAdjuntosList = msAdjuntosList;
     }
 
     @Override

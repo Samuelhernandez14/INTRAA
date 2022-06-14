@@ -153,6 +153,8 @@ public class MsTikets implements Serializable {
     private List<MsGestiones> msGestionesList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "msTiketsId")
     private List<MsTiketCumplimientos> msTiketCumplimientosList;
+    @OneToMany(mappedBy = "msTiketsId")
+    private List<MsAdjuntos> msAdjuntosList;
 
     public MsTikets() {
     }
@@ -391,6 +393,15 @@ public class MsTikets implements Serializable {
 
     public void setMsTiketCumplimientosList(List<MsTiketCumplimientos> msTiketCumplimientosList) {
         this.msTiketCumplimientosList = msTiketCumplimientosList;
+    }
+
+    @XmlTransient
+    public List<MsAdjuntos> getMsAdjuntosList() {
+        return msAdjuntosList;
+    }
+
+    public void setMsAdjuntosList(List<MsAdjuntos> msAdjuntosList) {
+        this.msAdjuntosList = msAdjuntosList;
     }
 
     @Override

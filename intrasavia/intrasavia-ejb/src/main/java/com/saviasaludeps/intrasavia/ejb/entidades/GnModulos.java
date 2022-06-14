@@ -9,6 +9,7 @@ import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
 import javax.persistence.Basic;
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -172,11 +173,17 @@ public class GnModulos implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnModulosId")
+    private List<GnModuloManuales> gnModuloManualesList;
     @OneToMany(mappedBy = "gnModulosId")
     private List<GnModulos> gnModulosList;
     @JoinColumn(name = "gn_modulos_id", referencedColumnName = "id")
     @ManyToOne
     private GnModulos gnModulosId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnModulosId")
+    private List<GnModuloVersiones> gnModuloVersionesList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnModulos")
+    private List<GnPermisos> gnPermisosList;
 
     public GnModulos() {
     }
@@ -431,6 +438,15 @@ public class GnModulos implements Serializable {
     }
 
     @XmlTransient
+    public List<GnModuloManuales> getGnModuloManualesList() {
+        return gnModuloManualesList;
+    }
+
+    public void setGnModuloManualesList(List<GnModuloManuales> gnModuloManualesList) {
+        this.gnModuloManualesList = gnModuloManualesList;
+    }
+
+    @XmlTransient
     public List<GnModulos> getGnModulosList() {
         return gnModulosList;
     }
@@ -445,6 +461,24 @@ public class GnModulos implements Serializable {
 
     public void setGnModulosId(GnModulos gnModulosId) {
         this.gnModulosId = gnModulosId;
+    }
+
+    @XmlTransient
+    public List<GnModuloVersiones> getGnModuloVersionesList() {
+        return gnModuloVersionesList;
+    }
+
+    public void setGnModuloVersionesList(List<GnModuloVersiones> gnModuloVersionesList) {
+        this.gnModuloVersionesList = gnModuloVersionesList;
+    }
+
+    @XmlTransient
+    public List<GnPermisos> getGnPermisosList() {
+        return gnPermisosList;
+    }
+
+    public void setGnPermisosList(List<GnPermisos> gnPermisosList) {
+        this.gnPermisosList = gnPermisosList;
     }
 
     @Override

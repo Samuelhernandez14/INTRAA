@@ -6,6 +6,7 @@
 package com.saviasaludeps.intrasavia.ejb.entidades;
 
 import java.io.Serializable;
+import java.util.Date;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -17,6 +18,10 @@ import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
 import javax.persistence.Table;
+import javax.persistence.Temporal;
+import javax.persistence.TemporalType;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
 
 /**
@@ -28,7 +33,10 @@ import javax.xml.bind.annotation.XmlRootElement;
 @XmlRootElement
 @NamedQueries({
     @NamedQuery(name = "GnMaestroAccionRelaciones.findAll", query = "SELECT g FROM GnMaestroAccionRelaciones g"),
-    @NamedQuery(name = "GnMaestroAccionRelaciones.findById", query = "SELECT g FROM GnMaestroAccionRelaciones g WHERE g.id = :id")})
+    @NamedQuery(name = "GnMaestroAccionRelaciones.findById", query = "SELECT g FROM GnMaestroAccionRelaciones g WHERE g.id = :id"),
+    @NamedQuery(name = "GnMaestroAccionRelaciones.findByUsuarioCrea", query = "SELECT g FROM GnMaestroAccionRelaciones g WHERE g.usuarioCrea = :usuarioCrea"),
+    @NamedQuery(name = "GnMaestroAccionRelaciones.findByTerminalCrea", query = "SELECT g FROM GnMaestroAccionRelaciones g WHERE g.terminalCrea = :terminalCrea"),
+    @NamedQuery(name = "GnMaestroAccionRelaciones.findByFechaHoraCrea", query = "SELECT g FROM GnMaestroAccionRelaciones g WHERE g.fechaHoraCrea = :fechaHoraCrea")})
 public class GnMaestroAccionRelaciones implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -37,6 +45,21 @@ public class GnMaestroAccionRelaciones implements Serializable {
     @Basic(optional = false)
     @Column(name = "id")
     private Integer id;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 128)
+    @Column(name = "usuario_crea")
+    private String usuarioCrea;
+    @Basic(optional = false)
+    @NotNull
+    @Size(min = 1, max = 16)
+    @Column(name = "terminal_crea")
+    private String terminalCrea;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "fecha_hora_crea")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date fechaHoraCrea;
     @JoinColumn(name = "gn_maestro_acciones_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private GnMaestroAcciones gnMaestroAccionesId;
@@ -51,12 +74,43 @@ public class GnMaestroAccionRelaciones implements Serializable {
         this.id = id;
     }
 
+    public GnMaestroAccionRelaciones(Integer id, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+        this.id = id;
+        this.usuarioCrea = usuarioCrea;
+        this.terminalCrea = terminalCrea;
+        this.fechaHoraCrea = fechaHoraCrea;
+    }
+
     public Integer getId() {
         return id;
     }
 
     public void setId(Integer id) {
         this.id = id;
+    }
+
+    public String getUsuarioCrea() {
+        return usuarioCrea;
+    }
+
+    public void setUsuarioCrea(String usuarioCrea) {
+        this.usuarioCrea = usuarioCrea;
+    }
+
+    public String getTerminalCrea() {
+        return terminalCrea;
+    }
+
+    public void setTerminalCrea(String terminalCrea) {
+        this.terminalCrea = terminalCrea;
+    }
+
+    public Date getFechaHoraCrea() {
+        return fechaHoraCrea;
+    }
+
+    public void setFechaHoraCrea(Date fechaHoraCrea) {
+        this.fechaHoraCrea = fechaHoraCrea;
     }
 
     public GnMaestroAcciones getGnMaestroAccionesId() {

@@ -11,7 +11,6 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Perfil;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.ejb.entidades.GnMaestroAccionRelaciones;
 import com.saviasaludeps.intrasavia.ejb.entidades.GnMaestroAcciones;
-import com.saviasaludeps.intrasavia.ejb.entidades.GnMaestroTipos;
 import com.saviasaludeps.intrasavia.ejb.entidades.GnMaestros;
 import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
