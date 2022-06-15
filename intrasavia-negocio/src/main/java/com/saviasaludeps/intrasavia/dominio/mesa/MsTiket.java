@@ -33,7 +33,7 @@ public class MsTiket extends Auditoria {
     private Usuario gnUsuarioIdAsignado;
     private MsCategoria msCategoriaId;
     private MsServicio msServicioId;
-    private MsSolicitud msSolicitudeId;
+    private MsSolicitud msSolicitudId;
     private List<MsGestion> msGestionList;
     private List<MsTiketCumplimiento> msTiketCumplimientoList;
     private List<MsAdjunto> msAdjuntoList;
@@ -189,12 +189,12 @@ public class MsTiket extends Auditoria {
         this.msServicioId = msServicioId;
     }
 
-    public MsSolicitud getMsSolicitudeId() {
-        return msSolicitudeId;
+    public MsSolicitud getMsSolicitudId() {
+        return msSolicitudId;
     }
 
-    public void setMsSolicitudeId(MsSolicitud msSolicitudeId) {
-        this.msSolicitudeId = msSolicitudeId;
+    public void setMsSolicitudId(MsSolicitud msSolicitudId) {
+        this.msSolicitudId = msSolicitudId;
     }
 
     public List<MsGestion> getMsGestionList() {
@@ -223,7 +223,7 @@ public class MsTiket extends Auditoria {
 
     @Override
     public String toString() {
-        return "MsTiket{" + "id=" + id + ", maeGrupoId=" + maeGrupoId + ", maeGrupoCodigo=" + maeGrupoCodigo + ", maeGrupoValor=" + maeGrupoValor + ", maeSubGrupoId=" + maeSubGrupoId + ", maeSubGrupoCodigo=" + maeSubGrupoCodigo + ", maeSubGrupoValor=" + maeSubGrupoValor + ", maeTipoTiketId=" + maeTipoTiketId + ", maeTipoTiketCodigo=" + maeTipoTiketCodigo + ", maeTipoTiketValor=" + maeTipoTiketValor + ", maePrioridadId=" + maePrioridadId + ", maePrioridadCodigo=" + maePrioridadCodigo + ", maePrioridadValor=" + maePrioridadValor + ", gnUsuarioIdResponsable=" + gnUsuarioIdResponsable + ", gnUsuarioIdAsignado=" + gnUsuarioIdAsignado + ", msCategoriaId=" + msCategoriaId + ", msServicioId=" + msServicioId + ", msSolicitudeId=" + msSolicitudeId + '}';
+        return "MsTiket{" + "id=" + id + ", maeGrupoId=" + maeGrupoId + ", maeGrupoCodigo=" + maeGrupoCodigo + ", maeGrupoValor=" + maeGrupoValor + ", maeSubGrupoId=" + maeSubGrupoId + ", maeSubGrupoCodigo=" + maeSubGrupoCodigo + ", maeSubGrupoValor=" + maeSubGrupoValor + ", maeTipoTiketId=" + maeTipoTiketId + ", maeTipoTiketCodigo=" + maeTipoTiketCodigo + ", maeTipoTiketValor=" + maeTipoTiketValor + ", maePrioridadId=" + maePrioridadId + ", maePrioridadCodigo=" + maePrioridadCodigo + ", maePrioridadValor=" + maePrioridadValor + ", gnUsuarioIdResponsable=" + gnUsuarioIdResponsable + ", gnUsuarioIdAsignado=" + gnUsuarioIdAsignado + ", msCategoriaId=" + msCategoriaId + ", msServicioId=" + msServicioId + ", msSolicitudId=" + msSolicitudId + '}';
     }
     
 }

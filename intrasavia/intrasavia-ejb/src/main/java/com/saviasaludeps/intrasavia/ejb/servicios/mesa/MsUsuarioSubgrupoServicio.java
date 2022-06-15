@@ -5,11 +5,21 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.mesa;
 
+import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
-import com.saviasaludeps.intrasavia.dominio.mesa.MsAns;
-import com.saviasaludeps.intrasavia.ejb.entidades.MsAnss;
+import com.saviasaludeps.intrasavia.dominio.mesa.MsCategoria;
+import com.saviasaludeps.intrasavia.dominio.mesa.MsServicio;
+import com.saviasaludeps.intrasavia.dominio.mesa.MsSolicitud;
+import com.saviasaludeps.intrasavia.dominio.mesa.MsTiket;
+import com.saviasaludeps.intrasavia.dominio.mesa.MsUsuarioSubgrupo;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnUsuarios;
+import com.saviasaludeps.intrasavia.ejb.entidades.MsCategorias;
+import com.saviasaludeps.intrasavia.ejb.entidades.MsServicios;
+import com.saviasaludeps.intrasavia.ejb.entidades.MsSolicitudes;
+import com.saviasaludeps.intrasavia.ejb.entidades.MsTikets;
+import com.saviasaludeps.intrasavia.ejb.entidades.MsUsuarioSubgrupos;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
-import com.saviasaludeps.intrasavia.negocio.mesa.MsAnsRemoto;
+import com.saviasaludeps.intrasavia.negocio.mesa.MsUsuarioSubgrupoRemoto;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -24,14 +34,14 @@ import org.hibernate.query.Query;
  * @author sgiraldov
  */
 @Stateless
-@Remote(MsAnsRemoto.class)
-public class MsAnssServicio extends GenericoServicio implements MsAnsRemoto {
+@Remote(MsUsuarioSubgrupoRemoto.class)
+public class MsUsuarioSubgrupoServicio extends GenericoServicio implements MsUsuarioSubgrupoRemoto {
 
     @Override
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
         int cantidad = 0;
         try {
-            String strQuery = "SELECT COUNT(p) FROM MsAnss p "
+            String strQuery = "SELECT COUNT(p) FROM MsUsuarioSubgrupos p "
                     + "WHERE 1 = 1";
             if(paramConsulta.getFiltros() != null){
                 for(Map.Entry e : paramConsulta.getFiltros().entrySet()){
@@ -39,17 +49,14 @@ public class MsAnssServicio extends GenericoServicio implements MsAnsRemoto {
                         case "id":
                             strQuery += "AND p.id = " + e.getValue() + " ";
                             break;
-                        case "maeGrupoValor":
-                            strQuery += "AND p.maeGrupoValor LIKE '%"+ e.getValue() + "%' ";
+                        case "gnUsuariosId.nombre":
+                            strQuery += "AND p.gnUsuariosId.nombre LIKE '%"+ e.getValue() + "%' ";
                             break;
-                        case "maeSubGrupoValor":
-                            strQuery += "AND p.maeSubGrupoValor LIKE '%"+ e.getValue() + "%' ";
+                        case "maeGrupoId":
+                            strQuery += "AND p.maeGrupoId = "+ e.getValue() + " ";
                             break;
-                        case "maeTipoTiketValor":
-                            strQuery += "AND p.maeTipoTiketValor LIKE '%"+ e.getValue() + "%' ";
-                            break;
-                        case "maePrioridadValor":
-                            strQuery += "AND p.maePrioridadValor LIKE '%"+ e.getValue() + "%' ";
+                        case "maeSubGrupoId":
+                            strQuery += "AND p.maeSubGrupoId = "+ e.getValue() + " ";
                             break;
                         case "activo":
                             strQuery += "AND p.activo = " + e.getValue() + " ";
@@ -69,10 +76,10 @@ public class MsAnssServicio extends GenericoServicio implements MsAnsRemoto {
     }
 
     @Override
-    public List<MsAns> consultarLista(ParamConsulta paramConsulta) throws Exception {
-        List<MsAns> listaResultados = new ArrayList();
+    public List<MsUsuarioSubgrupo> consultarLista(ParamConsulta paramConsulta) throws Exception {
+        List<MsUsuarioSubgrupo> listaResultados = new ArrayList();
         try {
-            String strQuery = "FROM MsAnss p "
+            String strQuery = "FROM MsUsuarioSubgrupos p "
                     + "WHERE 1 = 1";
             if(paramConsulta.getFiltros() != null){
                 for(Map.Entry e : paramConsulta.getFiltros().entrySet()){
@@ -80,17 +87,14 @@ public class MsAnssServicio extends GenericoServicio implements MsAnsRemoto {
                         case "id":
                             strQuery += "AND p.id = " + e.getValue() + " ";
                             break;
-                        case "maeGrupoValor":
-                            strQuery += "AND p.maeGrupoValor LIKE '%"+ e.getValue() + "%' ";
+                        case "gnUsuariosId.nombre":
+                            strQuery += "AND p.gnUsuariosId.nombre LIKE '%"+ e.getValue() + "%' ";
                             break;
-                        case "maeSubGrupoValor":
-                            strQuery += "AND p.maeSubGrupoValor LIKE '%"+ e.getValue() + "%' ";
+                        case "maeGrupoId":
+                            strQuery += "AND p.maeGrupoId = "+ e.getValue() + " ";
                             break;
-                        case "maeTipoTiketValor":
-                            strQuery += "AND p.maeTipoTiketValor LIKE '%"+ e.getValue() + "%' ";
-                            break;
-                        case "maePrioridadValor":
-                            strQuery += "AND p.maePrioridadValor LIKE '%"+ e.getValue() + "%' ";
+                        case "maeSubGrupoId":
+                            strQuery += "AND p.maeSubGrupoId = "+ e.getValue() + " ";
                             break;
                         case "activo":
                             strQuery += "AND p.activo = " + e.getValue() + " ";
@@ -106,12 +110,12 @@ public class MsAnssServicio extends GenericoServicio implements MsAnsRemoto {
                 strQuery += "p.id DESC";
             }
             
-            List<MsAnss> list = getEntityManager().createQuery(strQuery)
+            List<MsUsuarioSubgrupos> list = getEntityManager().createQuery(strQuery)
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     .getResultList();
-            for (MsAnss anexo3Afiliado : list){
-                listaResultados.add(castEntidadNegocio(anexo3Afiliado));
+            for (MsUsuarioSubgrupos subgrupo : list){
+                listaResultados.add(castEntidadNegocio(subgrupo));
             }
         } catch (NoResultException e){
             listaResultados = new ArrayList();
@@ -124,10 +128,10 @@ public class MsAnssServicio extends GenericoServicio implements MsAnsRemoto {
     }
 
     @Override
-    public MsAns consultar(int id) throws Exception {
-        MsAns objRes = null;
+    public MsUsuarioSubgrupo consultar(int id) throws Exception {
+        MsUsuarioSubgrupo objRes = null;
         try {
-            objRes = castEntidadNegocio((MsAnss) getEntityManager().find(MsAnss.class, id));
+            objRes = castEntidadNegocio((MsUsuarioSubgrupos) getEntityManager().find(MsUsuarioSubgrupos.class, id));
         } catch (NoResultException e) {
             objRes = null;
         } catch (Exception e) {
@@ -139,7 +143,7 @@ public class MsAnssServicio extends GenericoServicio implements MsAnsRemoto {
     }
 
     @Override
-    public int insertar(MsAns obj) throws Exception {
+    public int insertar(MsUsuarioSubgrupo obj) throws Exception {
         int _id = 0;
         try {
             _id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
@@ -155,57 +159,43 @@ public class MsAnssServicio extends GenericoServicio implements MsAnsRemoto {
     }
 
     @Override
-    public void actualizar(MsAns obj) throws Exception {
+    public void actualizar(MsUsuarioSubgrupo obj) throws Exception {
         try {
             Session session = getEntityManager().unwrap(Session.class);
-            String strQuery = "UPDATE MsAnss a SET ";
+            String strQuery = "UPDATE MsUsuarioSubgrupos a SET ";
+            strQuery += "a.gnUsuariosId.id = :gnUsuariosId ,";
             strQuery += "a.maeGrupoId = :maeGrupoId ,";
             strQuery += "a.maeGrupoCodigo = :maeGrupoCodigo ,";
             strQuery += "a.maeGrupoValor = :maeGrupoValor ,";
             strQuery += "a.maeSubGrupoId = :maeSubGrupoId ,";
             strQuery += "a.maeSubGrupoCodigo = :maeSubGrupoCodigo ,";
             strQuery += "a.maeSubGrupoValor = :maeSubGrupoValor ,";
-            strQuery += "a.maeTipoTiketId = :maeTipoTiketId ,";
-            strQuery += "a.maeTipoTiketCodigo = :maeTipoTiketCodigo ,";
-            strQuery += "a.maeTipoTiketValor = :maeTipoTiketValor ,";
-            strQuery += "a.maePrioridadId = :maePrioridadId ,";
-            strQuery += "a.maePrioridadCodigo = :maePrioridadCodigo ,";
-            strQuery += "a.maePrioridadValor = :maePrioridadValor ,";
             strQuery += "a.activo = :activo ,";
-            strQuery += "a.horas = :horas ,";
-            strQuery += "a.minutos = :minutos ,";
             strQuery += "a.usuarioCrea = :usuarioCrea ,";
             strQuery += "a.fechaHoraCrea = :fechaHoraCrea ,";
             strQuery += "a.terminalCrea = :terminalCrea ,";
             strQuery += "a.usuarioModifica = :usuarioModifica ,";
             strQuery += "a.fechaHoraModifica = :fechaHoraModifica ,";
-            strQuery += "a.terminalModifica = :terminalModifica, ";
+            strQuery += "a.terminalModifica = :terminalModifica ,";
             strQuery += "a.usuarioElimina = :usuarioElimina ,";
             strQuery += "a.fechaHoraElimina = :fechaHoraElimina ,";
             strQuery += "a.terminalElimina = :terminalElimina ";
             strQuery += " WHERE a.id = :id ";            
             Query query = session.createQuery(strQuery);
+            query.setParameter("gnUsuariosId", obj.getGnUsuarioId().getId());
             query.setParameter("maeGrupoId", obj.getMaeGrupoId());
             query.setParameter("maeGrupoCodigo", obj.getMaeGrupoCodigo());
             query.setParameter("maeGrupoValor", obj.getMaeGrupoValor());
-            query.setParameter("maeSubgrupoId", obj.getMaeSubGrupoId());
-            query.setParameter("maeSubgrupoCodigo", obj.getMaeSubGrupoCodigo());
-            query.setParameter("maeSubgrupoValor", obj.getMaeSubGrupoValor());
-            query.setParameter("maeTipoTiketId", obj.getMaeTipoTiketId());
-            query.setParameter("maeTipoTiketCodigo", obj.getMaeTipoTiketCodigo());
-            query.setParameter("maeTipoTiketValor", obj.getMaeTipoTiketValor());
-            query.setParameter("maePrioridadId", obj.getMaePrioridadId());
-            query.setParameter("maePrioridadCodigo", obj.getMaePrioridadCodigo());
-            query.setParameter("maePrioridadValor", obj.getMaePrioridadValor());
+            query.setParameter("maeSubGrupoId", obj.getMaeSubGrupoId());
+            query.setParameter("maeSubGrupoCodigo", obj.getMaeSubGrupoCodigo());
+            query.setParameter("maeSubGrupoValor", obj.getMaeSubGrupoValor());
             query.setParameter("activo", obj.isActivo());
-            query.setParameter("horas", obj.getHoras());
-            query.setParameter("minutos", obj.getMinutos());
             query.setParameter("usuarioCrea", obj.getUsuarioCrea());
             query.setParameter("fechaHoraCrea", obj.getFechaHoraCrea());
             query.setParameter("terminalCrea", obj.getTerminalCrea());
             query.setParameter("usuarioModifica", obj.getUsuarioModifica());
             query.setParameter("fechaHoraModifica", obj.getFechaHoraModifica());
-            query.setParameter("terminalModifica", obj.getTerminalModifica());            
+            query.setParameter("terminalModifica", obj.getTerminalModifica());
             query.setParameter("usuarioElimina", obj.getUsuarioElimina());
             query.setParameter("fechaHoraElimina", obj.getFechaHoraElimina());
             query.setParameter("terminalElimina", obj.getTerminalElimina());
@@ -221,10 +211,10 @@ public class MsAnssServicio extends GenericoServicio implements MsAnsRemoto {
     }
 
     @Override
-    public MsAns eliminar(int id) throws Exception {
-        MsAns obj = null;
+    public MsUsuarioSubgrupo eliminar(int id) throws Exception {
+        MsUsuarioSubgrupo obj = null;
         try {
-            MsAnss ent = getEntityManager().find(MsAnss.class, id);
+            MsUsuarioSubgrupos ent = getEntityManager().find(MsUsuarioSubgrupos.class, id);
             if (ent != null){
                 obj = castEntidadNegocio(ent);
                 getEntityManager().remove(ent);
@@ -239,62 +229,48 @@ public class MsAnssServicio extends GenericoServicio implements MsAnsRemoto {
         return obj;
     }
     
-    private MsAns castEntidadNegocio(MsAnss entidad) {
-        MsAns negocio = new MsAns();
+    private MsUsuarioSubgrupo castEntidadNegocio(MsUsuarioSubgrupos entidad) {
+        MsUsuarioSubgrupo negocio = new MsUsuarioSubgrupo();
         negocio.setId(entidad.getId());
+        negocio.setGnUsuarioId(new Usuario(entidad.getGnUsuariosId().getId()));
         negocio.setMaeGrupoId(entidad.getMaeGrupoId());
         negocio.setMaeGrupoCodigo(entidad.getMaeGrupoCodigo());
         negocio.setMaeGrupoValor(entidad.getMaeGrupoValor());
         negocio.setMaeSubGrupoId(entidad.getMaeSubGrupoId());
         negocio.setMaeSubGrupoCodigo(entidad.getMaeSubGrupoCodigo());
         negocio.setMaeSubGrupoValor(entidad.getMaeSubGrupoValor());
-        negocio.setMaeTipoTiketId(entidad.getMaeTipoTiketId());
-        negocio.setMaeTipoTiketCodigo(entidad.getMaeTipoTiketCodigo());
-        negocio.setMaeTipoTiketValor(entidad.getMaeTipoTiketValor());
-        negocio.setMaePrioridadId(entidad.getMaePrioridadId());
-        negocio.setMaeSubGrupoCodigo(entidad.getMaeSubGrupoCodigo());
-        negocio.setMaeSubGrupoValor(entidad.getMaeSubGrupoValor());
         negocio.setActivo(entidad.getActivo());
-        negocio.setHoras(entidad.getHoras());
-        negocio.setMinutos(entidad.getMinutos());
         //Auditoria
-        negocio.setTerminalCrea(entidad.getTerminalCrea());
-        negocio.setFechaHoraCrea(entidad.getFechaHoraCrea());
         negocio.setUsuarioCrea(entidad.getUsuarioCrea());
-        negocio.setTerminalModifica(entidad.getTerminalModifica());
-        negocio.setFechaHoraModifica(entidad.getFechaHoraModifica());
+        negocio.setFechaHoraCrea(entidad.getFechaHoraCrea());
+        negocio.setTerminalCrea(entidad.getTerminalCrea());
         negocio.setUsuarioModifica(entidad.getUsuarioModifica());
+        negocio.setFechaHoraModifica(entidad.getFechaHoraModifica());
+        negocio.setTerminalModifica(entidad.getTerminalModifica());
         negocio.setUsuarioElimina(entidad.getUsuarioElimina());
         negocio.setFechaHoraElimina(entidad.getFechaHoraElimina());
         negocio.setTerminalElimina(entidad.getTerminalElimina());
         return negocio;
     }
     
-    private MsAnss castNegocioEntidad(MsAns negocio) {
-        MsAnss entidad = new MsAnss();
+    private MsUsuarioSubgrupos castNegocioEntidad(MsUsuarioSubgrupo negocio) {
+        MsUsuarioSubgrupos entidad = new MsUsuarioSubgrupos();
         entidad.setId(negocio.getId());
+        entidad.setGnUsuariosId(new GnUsuarios(negocio.getGnUsuarioId().getId()));
         entidad.setMaeGrupoId(negocio.getMaeGrupoId());
         entidad.setMaeGrupoCodigo(negocio.getMaeGrupoCodigo());
         entidad.setMaeGrupoValor(negocio.getMaeGrupoValor());
         entidad.setMaeSubGrupoId(negocio.getMaeSubGrupoId());
         entidad.setMaeSubGrupoCodigo(negocio.getMaeSubGrupoCodigo());
         entidad.setMaeSubGrupoValor(negocio.getMaeSubGrupoValor());
-        entidad.setMaeTipoTiketId(negocio.getMaeTipoTiketId());
-        entidad.setMaeTipoTiketCodigo(negocio.getMaeTipoTiketCodigo());
-        entidad.setMaeTipoTiketValor(negocio.getMaeTipoTiketValor());
-        entidad.setMaePrioridadId(negocio.getMaePrioridadId());
-        entidad.setMaeSubGrupoCodigo(negocio.getMaeSubGrupoCodigo());
-        entidad.setMaeSubGrupoValor(negocio.getMaeSubGrupoValor());
         entidad.setActivo(negocio.isActivo());
-        entidad.setHoras(negocio.getHoras());
-        entidad.setMinutos(negocio.getMinutos());
         //Auditoria
-        entidad.setTerminalCrea(negocio.getTerminalCrea());
-        entidad.setFechaHoraCrea(negocio.getFechaHoraCrea());
         entidad.setUsuarioCrea(negocio.getUsuarioCrea());
-        entidad.setTerminalModifica(negocio.getTerminalModifica());
-        entidad.setFechaHoraModifica(negocio.getFechaHoraModifica());
+        entidad.setFechaHoraCrea(negocio.getFechaHoraCrea());
+        entidad.setTerminalCrea(negocio.getTerminalCrea());
         entidad.setUsuarioModifica(negocio.getUsuarioModifica());
+        entidad.setFechaHoraModifica(negocio.getFechaHoraModifica());
+        entidad.setTerminalModifica(negocio.getTerminalModifica());
         entidad.setUsuarioElimina(negocio.getUsuarioElimina());
         entidad.setFechaHoraElimina(negocio.getFechaHoraElimina());
         entidad.setTerminalElimina(negocio.getTerminalElimina());

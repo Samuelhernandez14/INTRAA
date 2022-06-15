@@ -13,7 +13,7 @@ import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
  */
 public class MsAdjunto extends Auditoria {
     
-    private MsAdjuntoPK msAdjuntosPK;
+    private MsAdjuntoPK msAdjuntoPK;
     private String nombreArchivo;
     private String ruta;
     private String archivo;
@@ -21,12 +21,12 @@ public class MsAdjunto extends Auditoria {
     private MsSolicitud msSolicitudId;
     private MsTiket msTiketId;
 
-    public MsAdjuntoPK getMsAdjuntosPK() {
-        return msAdjuntosPK;
+    public MsAdjuntoPK getMsAdjuntoPK() {
+        return msAdjuntoPK;
     }
 
-    public void setMsAdjuntosPK(MsAdjuntoPK msAdjuntosPK) {
-        this.msAdjuntosPK = msAdjuntosPK;
+    public void setMsAdjuntoPK(MsAdjuntoPK msAdjuntoPK) {
+        this.msAdjuntoPK = msAdjuntoPK;
     }
 
     public String getNombreArchivo() {
@@ -79,7 +79,7 @@ public class MsAdjunto extends Auditoria {
 
     @Override
     public String toString() {
-        return "MsAdjunto{" + "msAdjuntosPK=" + msAdjuntosPK + ", nombreArchivo=" + nombreArchivo + ", ruta=" + ruta + ", archivo=" + archivo + ", msGestionId=" + msGestionId + ", msSolicitudId=" + msSolicitudId + ", msTiketId=" + msTiketId + '}';
+        return "MsAdjunto{" + "msAdjuntoPK=" + msAdjuntoPK + ", nombreArchivo=" + nombreArchivo + ", ruta=" + ruta + ", archivo=" + archivo + ", msGestionId=" + msGestionId + ", msSolicitudId=" + msSolicitudId + ", msTiketId=" + msTiketId + '}';
     }
     
 }

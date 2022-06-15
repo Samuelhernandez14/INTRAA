@@ -88,6 +88,13 @@ public class IntPersona extends Auditoria {
     private List<IntArea> intAreaList;
     private List<GpConfiguracion> gpConfiguracionList;
 
+    public IntPersona() {
+    }
+
+    public IntPersona(Integer id) {
+        this.id = id;
+    }
+
     public Integer getId() {
         return id;
     }

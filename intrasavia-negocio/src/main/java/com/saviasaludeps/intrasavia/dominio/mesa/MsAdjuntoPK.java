@@ -24,6 +24,11 @@ public class MsAdjuntoPK implements Serializable {
         this.id = id;
     }
 
+    public MsAdjuntoPK(int id, boolean existe) {
+        this.id = id;
+        this.existe = existe;
+    }
+
     public boolean isExiste() {
         return existe;
     }
