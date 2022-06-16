@@ -5,6 +5,7 @@
  */
 package com.saviasaludeps.intrasavia.dominio.mesa;
 
+import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestro;
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import java.util.Date;
 import java.util.List;
@@ -35,6 +36,12 @@ public class MsAns extends Auditoria {
     private String terminalElimina;
     private Date fechaHoraElimina;
     private List<MsTiketCumplimiento> msTiketCumplimientoList;
+    
+    //Variables
+    private GnMaestro maeGrupo;
+    private GnMaestro maeSubGrupo;
+    private GnMaestro maeTipoTiket;
+    private GnMaestro maePrioridad;
 
     public MsAns() {
     }
@@ -42,8 +49,6 @@ public class MsAns extends Auditoria {
     public MsAns(Integer id) {
         this.id = id;
     }
-    
-    
 
     public Integer getId() {
         return id;
@@ -203,6 +208,47 @@ public class MsAns extends Auditoria {
 
     public void setMsTiketCumplimientoList(List<MsTiketCumplimiento> msTiketCumplimientoList) {
         this.msTiketCumplimientoList = msTiketCumplimientoList;
+    }
+
+    public GnMaestro getMaeGrupo() {
+        return maeGrupo;
+    }
+
+    public void setMaeGrupo(GnMaestro maeGrupo) {
+        this.maeGrupo = maeGrupo;
+    }
+
+    public GnMaestro getMaeSubGrupo() {
+        return maeSubGrupo;
+    }
+
+    public void setMaeSubGrupo(GnMaestro maeSubGrupo) {
+        this.maeSubGrupo = maeSubGrupo;
+    }
+
+    public GnMaestro getMaeTipoTiket() {
+        return maeTipoTiket;
+    }
+
+    public void setMaeTipoTiket(GnMaestro maeTipoTiket) {
+        this.maeTipoTiket = maeTipoTiket;
+    }
+
+    public GnMaestro getMaePrioridad() {
+        return maePrioridad;
+    }
+
+    public void setMaePrioridad(GnMaestro maePrioridad) {
+        this.maePrioridad = maePrioridad;
+    }
+    
+    //Metodos
+    private String getStrActivo() {
+        if (isActivo()) {
+            return "Si";
+        } else {
+            return "No";
+        }
     }
 
     @Override

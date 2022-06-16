@@ -70,6 +70,12 @@ public class GnMaestroTipo extends Auditoria  {
     public static final String PE_CAUSA_ESTADO_ACTIVO = "40";
     public static final String PE_CAUSA_ESTADO_INACTIVO = "41";
     
+    //Mesa
+    public static final String MS_GRUPO = "42";
+    public static final String MS_SUBGRUPO = "43";
+    public static final String MS_TIPO_TIKET = "44";
+    public static final String MS_PRIORIDAD = "45";
+    
     private String tipo;
     private String nombre;
     private boolean activo;

@@ -114,6 +114,9 @@
     <bean id="contratoServicio" class="com.saviasaludeps.intrasavia.web.contrato.servicio.ContratoServicioImpl">
     </bean>
     
+    <bean id="msAnsServicio" class="com.saviasaludeps.intrasavia.web.mesa.servicio.MsAnsServicioImpl">
+    </bean>
+    
     <!--bean id="propertyConfigurer"
           class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer"
           p:location="/WEB-INF/jdbc.properties" />

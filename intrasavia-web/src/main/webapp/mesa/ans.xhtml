@@ -1,0 +1,317 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<ui:composition template="/home.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+    <ui:define name="bodyJR">
+        <center>
+            <!-- Listar -->
+            <h:form id="frmAreas">
+                <p:toolbar>
+                    <f:facet name="left" >
+                        <span title="#{msAnsBean.modulo.descripcion}">#{msAnsBean.modulo.nombre}</span>
+                    </f:facet>
+                    <f:facet name="right">
+                        <p:commandButton rendered="#{msAnsBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{msAnsBean.refrescar}" icon="ui-icon-refresh"/>
+                        <p:commandButton rendered="#{msAnsBean.accionCrear}" title="Crear" actionListener="#{msAnsBean.crear}" icon="ui-icon-document"/>
+                    </f:facet>
+                </p:toolbar>
+                <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="obj" value="#{msAnsBean.lazyAns}" rowKey="#{obj.id}"
+                             rows="#{msAnsBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
+                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,30,50,100" 
+                             emptyMessage="No se encontraron registros">
+                    
+                    <p:column headerText="Id" filterBy="#{obj.id}">
+                        <f:facet name="filter">
+                            <p:inputText label="Id" maxlength="128" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.id}" />
+                    </p:column>
+                    <p:column headerText="Grupo" filterBy="#{obj.maeGrupoId}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{msAnsBean.listaMaeGrupos}" var="grupo" itemValue="#{grupo.id}" itemLabel="#{grupo.nombre}" itemDescription="#{grupo.descripcion}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.maeGrupoValor}"/>
+                    </p:column>
+                    <p:column headerText="SubGrupo" filterBy="#{obj.maeSubGrupoId}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{msAnsBean.listaMaeSubgrupos}" var="subgrupo" itemValue="#{subgrupo.id}" itemLabel="#{subgrupo.nombre}" itemDescription="#{subgrupo.descripcion}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.maeSubGrupoValor}"/>
+                    </p:column>
+                    <p:column headerText="Tipo Tiket" filterBy="#{obj.maeTipoTiketId}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{msAnsBean.listaMaeTipoTikets}" var="tipoTiket" itemValue="#{tipoTiket.id}" itemLabel="#{tipoTiket.nombre}" itemDescription="#{tipoTiket.descripcion}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.maeTipoTiketValor}"/>
+                    </p:column>
+                    <p:column headerText="Prioridad" filterBy="#{obj.maePrioridadId}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{msAnsBean.listaMaePrioridades}" var="prioridad" itemValue="#{prioridad.id}" itemLabel="#{prioridad.nombre}" itemDescription="#{prioridad.descripcion}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.maePrioridadValor}"/>
+                    </p:column>
+                    <p:column headerText="Activo" sortBy="#{obj.activo}">
+                        <h:outputText value="#{obj.getStrActivo()}" />
+                    </p:column>
+                    <p:column headerText="Horas">
+                        <h:outputText value="#{obj.horas}" />
+                    </p:column>
+                    <p:column headerText="Minutos">
+                        <h:outputText value="#{obj.minutos}" />
+                    </p:column>
+                    <p:column headerText="F.H. Crea" sortBy="#{obj.fechaHoraCrea}">                        
+                        <h:outputText value="#{obj.fechaHoraCrea}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
+                    <p:column style="text-align: center;">
+                        <f:facet name="header">
+                            <h:outputText value="Acciones"/>
+                        </f:facet>    
+                        <p:commandButton rendered="#{msAnsBean.accionVer}" title="Ver" actionListener="#{msAnsBean.ver(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{msAnsBean.accionEditar and obj.activo }" title="Editar" actionListener="#{msAnsBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                        <p:commandButton rendered="#{msAnsBean.accionBorrar and obj.activo }" title="Borrar" action="#{msAnsBean.borrar(obj.id)}" icon="ui-icon-trash">
+                            <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
+                        </p:commandButton>
+                    </p:column>
+                </p:dataTable>
+
+                <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                    <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
+                    <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
+                </p:confirmDialog>
+            </h:form>
+            
+            <!-- Ver -->
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true">
+                <h:form id="frmVer">
+                    <p:panelGrid id="panelVer" style="width: 550px;">                        
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Id"/>
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{msAnsBean.objeto.id}" title="#{msAnsBean.objeto.id}" />
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Activo"/>
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{msAnsBean.objeto.getStrActivo()}" title="#{msAnsBean.objeto.getStrActivo()}" />
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Grupo"/>
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{msAnsBean.objeto.maeGrupoValor}" title="#{msAnsBean.objeto.maeGrupoValor}" />
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Subgrupo"/>
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{msAnsBean.objeto.maeSubGrupoValor}" title="#{msAnsBean.objeto.maeSubGrupoValor}" />
+                            </p:column>
+                        </p:row>
+                        <p:row>                            
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Tipo Tiket"/>
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{msAnsBean.objeto.maeTipoTiketValor}" title="#{msAnsBean.objeto.maeTipoTiketValor}" />
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Prioridad"/>
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{msAnsBean.objeto.maePrioridadValor}" title="#{msAnsBean.objeto.maePrioridadValor}" />
+                            </p:column>
+                        </p:row>
+                        <p:row>                            
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Horas"/>
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{msAnsBean.objeto.horas}" title="#{msAnsBean.objeto.horas}" />
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Minutos"/>
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{msAnsBean.objeto.minutos}" title="#{msAnsBean.objeto.minutos}" />
+                            </p:column>
+                        </p:row>
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="4" style="text-align: center">
+                                    <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+            
+            <!-- Crear -->
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true">
+                <h:form id="frmCrear">
+                    <p:panelGrid id="panelCrear">
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Grupo" for="grupoCrear"/>
+                            </p:column>
+                            <p:column>
+                                <p:selectOneMenu id="grupoCrear" label="Grupo" value="#{msAnsBean.objeto.maeGrupo}" effect="fold" editable="fase" style="width:400px;" filter="true" filterMatchMode="contains" required="true" requiredMessage="Grupo: Esta campo es obligatorio">  
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{msAnsBean.listaMaeGrupos}" var="grupo" itemValue="#{grupo}" itemLabel="#{grupo.nombre}" itemDescription="#{grupo.descripcion}"/>
+                                </p:selectOneMenu>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="SubGrupo" for="subGrupoCrear"/>
+                            </p:column>
+                            <p:column>
+                                <p:selectOneMenu id="subGrupoCrear" label="SubGrupo" value="#{msAnsBean.objeto.maeSubGrupo}" effect="fold" editable="fase" style="width:400px;" filter="true" filterMatchMode="contains" required="true" requiredMessage="SubGrupo: Esta campo es obligatorio">  
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{msAnsBean.listaMaeSubgrupos}" var="subgrupo" itemValue="#{subgrupo}" itemLabel="#{subgrupo.nombre}" itemDescription="#{subgrupo.descripcion}"/>
+                                </p:selectOneMenu>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Tipo Tiket" for="tipoTiketCrear"/>
+                            </p:column>
+                            <p:column>
+                                <p:selectOneMenu id="tipoTiketCrear" label="Tipo Tiket" value="#{msAnsBean.objeto.maeTipoTiket}" effect="fold" editable="fase" style="width:400px;" required="true" filter="true" filterMatchMode="contains" required="true" requiredMessage="Tipo Tiket: Esta campo es obligatorio">  
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{msAnsBean.listaMaeTipoTikets}" var="tipoTiket" itemValue="#{tipoTiket}" itemLabel="#{tipoTiket.nombre}" itemDescription="#{tipoTiket.descripcion}"/>
+                                </p:selectOneMenu>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Prioridad" for="prioridadCrear"/>
+                            </p:column>
+                            <p:column>
+                                <p:selectOneMenu id="prioridadCrear" label="Prioridad" value="#{msAnsBean.objeto.maePrioridad}" effect="fold" editable="fase" style="width:400px;" filter="true" filterMatchMode="contains" required="true" requiredMessage="Prioridad: Esta campo es obligatorio">  
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{msAnsBean.listaMaePrioridades}" var="prioridad" itemValue="#{prioridad}" itemLabel="#{prioridad.nombre}" itemDescription="#{prioridad.descripcion}"/>
+                                </p:selectOneMenu>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Horas" for="horasCrear"/>
+                            </p:column>
+                            <p:column>
+                                <p:inputNumber id="horasCrear" minValue="1" value="#{msAnsBean.objeto.horas}" required="true" requiredMessage="Horas: Este campo es obligatorio" />
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Minutos" for="minutosCrear"/>
+                            </p:column>
+                            <p:column>
+                                <p:inputNumber id="minutosCrear" minValue="1" value="#{msAnsBean.objeto.minutos}" required="true" requiredMessage="Minutos: Este campo es obligatorio" />
+                            </p:column>
+                        </p:row>
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="4" style="text-align: center">
+                                    <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
+                                    <p:remoteCommand name="guardarRemote" action ="#{msAnsBean.guardar}" update="panelCrear"/>
+                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+            
+            <!-- Editar -->
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true">
+                <h:form id="frmEditar">
+                    <p:panelGrid id="panelEditar">
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Grupo" for="grupoEditar"/>
+                            </p:column>
+                            <p:column>
+                                <p:selectOneMenu id="grupoEditar" label="Grupo" value="#{msAnsBean.objeto.maeGrupo}" effect="fold" editable="fase" style="width:400px;" filter="true" filterMatchMode="contains" required="true" requiredMessage="Grupo: Esta campo es obligatorio">  
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{msAnsBean.listaMaeGrupos}" var="grupo" itemValue="#{grupo}" itemLabel="#{grupo.nombre}" itemDescription="#{grupo.descripcion}"/>
+                                </p:selectOneMenu>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="SubGrupo" for="subGrupoEditar"/>
+                            </p:column>
+                            <p:column>
+                                <p:selectOneMenu id="subGrupoEditar" label="SubGrupo" value="#{msAnsBean.objeto.maeSubGrupo}" effect="fold" editable="fase" style="width:400px;" filter="true" filterMatchMode="contains" required="true" requiredMessage="SubGrupo: Esta campo es obligatorio">  
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{msAnsBean.listaMaeSubgrupos}" var="subgrupo" itemValue="#{subgrupo}" itemLabel="#{subgrupo.nombre}" itemDescription="#{subgrupo.descripcion}"/>
+                                </p:selectOneMenu>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Tipo Tiket" for="tipoTiketEditar"/>
+                            </p:column>
+                            <p:column>
+                                <p:selectOneMenu id="tipoTiketEditar" label="Tipo Tiket" value="#{msAnsBean.objeto.maeTipoTiket}" effect="fold" editable="fase" style="width:400px;" required="true" filter="true" filterMatchMode="contains" required="true" requiredMessage="Tipo Tiket: Esta campo es obligatorio">  
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{msAnsBean.listaMaeTipoTikets}" var="tipoTiket" itemValue="#{tipoTiket}" itemLabel="#{tipoTiket.nombre}" itemDescription="#{tipoTiket.descripcion}"/>
+                                </p:selectOneMenu>
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Prioridad" for="prioridadEditar"/>
+                            </p:column>
+                            <p:column>
+                                <p:selectOneMenu id="prioridadEditar" label="Prioridad" value="#{msAnsBean.objeto.maePrioridad}" effect="fold" editable="fase" style="width:400px;" filter="true" filterMatchMode="contains" required="true" requiredMessage="Prioridad: Esta campo es obligatorio">  
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{msAnsBean.listaMaePrioridades}" var="prioridad" itemValue="#{prioridad}" itemLabel="#{prioridad.nombre}" itemDescription="#{prioridad.descripcion}"/>
+                                </p:selectOneMenu>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Horas" for="horasEditar"/>
+                            </p:column>
+                            <p:column>
+                                <p:inputNumber id="horasEditar" minValue="1" value="#{msAnsBean.objeto.horas}" required="true" requiredMessage="Horas: Este campo es obligatorio" />
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Minutos" for="minutosEditar"/>
+                            </p:column>
+                            <p:column>
+                                <p:inputNumber id="minutosEditar" minValue="1" value="#{msAnsBean.objeto.minutos}" required="true" requiredMessage="Minutos: Este campo es obligatorio" />
+                            </p:column>
+                        </p:row>
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="4" style="text-align: center">
+                                    <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true"/>
+                                    <p:remoteCommand name="modificarRemote" action="#{msAnsBean.modificar}" update="panelEditar" />
+                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px;"/>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+        </center>
+    </ui:define>
+</ui:composition>

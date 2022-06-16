@@ -120,6 +120,8 @@ public class Modulo extends Auditoria {
     public static final int ID_GESTION_AFILIADOS_PROGRAMAS_ESPECIALES = 105;
     
     public static final int ID_GESTION_CARGA_MASIVA = 106;
+    
+    public static final int ID_MS_ANS = 110;
 
     public Modulo() {
     }
