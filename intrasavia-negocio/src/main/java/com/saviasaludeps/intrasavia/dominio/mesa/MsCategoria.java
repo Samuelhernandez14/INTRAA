@@ -85,6 +85,14 @@ public class MsCategoria extends Auditoria {
     public void setMsSolicitudList(List<MsSolicitud> msSolicitudList) {
         this.msSolicitudList = msSolicitudList;
     }
+    
+    public String getStrActivo() {
+        if(activo) {
+            return "Si";
+        } else {
+            return "false";
+        }
+    }
 
     @Override
     public String toString() {

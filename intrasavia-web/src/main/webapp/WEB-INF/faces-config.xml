@@ -473,5 +473,15 @@
             <value>#{msAnsServicio}</value>
         </managed-property>
     </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>msCategoriaBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.mesa.bean.MsCategoriaBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>msCategoriaServicio</property-name>
+            <value>#{msCategoriaServicio}</value>
+        </managed-property>
+    </managed-bean>
 
 </faces-config>

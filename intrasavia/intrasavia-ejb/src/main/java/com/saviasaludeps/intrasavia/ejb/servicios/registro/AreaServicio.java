@@ -396,5 +396,29 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
         return per;
     }
 
+    @Override
+    public Area consultarPorPersona(int idPersona) throws Exception {
+        Area area = null;
+        try {
+            String strQuery = "FROM IntAreas a "
+                    + "WHERE a.personasId.id = :personasId "
+                    + "ORDER BY a.id ASC";
+            List<IntAreas> list = getEntityManager().createQuery(strQuery)
+                    .setParameter("personasId", idPersona)
+                    .getResultList();
+            
+            if (!list.isEmpty()) {
+                area = castEntidadNegocio(list.get(0));
+            }
+        } catch (NoResultException e) {
+            area = null;
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return area;
+    }
+
 
 }

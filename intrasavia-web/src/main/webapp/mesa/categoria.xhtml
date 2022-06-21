@@ -1,0 +1,194 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<ui:composition template="/home.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+    <ui:define name="bodyJR">
+        <center>
+            <!-- Listar -->
+            <h:form id="frmCategorias">
+                <p:toolbar>
+                    <f:facet name="left" >
+                        <span title="#{msCategoriaBean.modulo.descripcion}">#{msCategoriaBean.modulo.nombre}</span>
+                    </f:facet>
+                    <f:facet name="right">
+                        <p:commandButton rendered="#{msCategoriaBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{msCategoriaBean.refrescar}" icon="ui-icon-refresh"/>
+                        <p:commandButton rendered="#{msCategoriaBean.accionCrear}" title="Crear" actionListener="#{msCategoriaBean.crear}" icon="ui-icon-document"/>
+                    </f:facet>
+                </p:toolbar>
+                <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="obj" value="#{msCategoriaBean.lazyCategorias}" rowKey="#{obj.id}"
+                             rows="#{msCategoriaBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
+                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,30,50,100" 
+                             emptyMessage="No se encontraron registros">
+                    
+                    <p:column headerText="Id" filterBy="#{obj.id}">
+                        <f:facet name="filter">
+                            <p:inputText label="Id" maxlength="128" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.id}" />
+                    </p:column>
+                    <p:column headerText="Nombre" filterBy="#{obj.nombre}">
+                        <f:facet name="filter">
+                            <p:inputText label="Nombre" maxlength="128" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.nombre}"/>
+                    </p:column>
+                    <p:column headerText="Descripcion" filterBy="#{obj.descripcion}">
+                        <f:facet name="filter">
+                            <p:inputText label="Descripcion" maxlength="128" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.descripcion}"/>
+                    </p:column>
+                    <p:column headerText="Activo" sortBy="#{obj.activo}">
+                        <h:outputText value="#{obj.getStrActivo()}" />
+                    </p:column>
+                    <p:column headerText="F.H. Crea" sortBy="#{obj.fechaHoraCrea}">                        
+                        <h:outputText value="#{obj.fechaHoraCrea}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
+                    <p:column style="text-align: center;">
+                        <f:facet name="header">
+                            <h:outputText value="Acciones"/>
+                        </f:facet>    
+                        <p:commandButton rendered="#{msCategoriaBean.accionVer}" title="Ver" actionListener="#{msCategoriaBean.ver(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{msCategoriaBean.accionEditar}" title="Editar" actionListener="#{msCategoriaBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                        <p:commandButton rendered="#{msCategoriaBean.accionBorrar}" title="Borrar" action="#{msCategoriaBean.borrar(obj.id)}" icon="ui-icon-trash">
+                            <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
+                        </p:commandButton>
+                    </p:column>
+                </p:dataTable>
+
+                <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                    <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
+                    <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
+                </p:confirmDialog>
+            </h:form>
+            
+            <!-- Ver -->
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true">
+                <h:form id="frmVer">
+                    <p:panelGrid id="panelVer" style="width: 550px;">                        
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Id"/>
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{msCategoriaBean.objeto.id}" title="#{msCategoriaBean.objeto.id}" />
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Activo"/>
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{msCategoriaBean.objeto.getStrActivo()}" title="#{msCategoriaBean.objeto.getStrActivo()}" />
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Nombre"/>
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{msCategoriaBean.objeto.nombre}" title="#{msCategoriaBean.objeto.nombre}" />
+                            </p:column>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Descripción"/>
+                            </p:column>
+                            <p:column>
+                                <p:outputLabel value="#{msCategoriaBean.objeto.descripcion}" title="#{msCategoriaBean.objeto.descripcion}" />
+                            </p:column>
+                        </p:row>
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="4" style="text-align: center">
+                                    <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+            
+            <!-- Crear -->
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true">
+                <h:form id="frmCrear">
+                    <p:panelGrid id="panelCrear">
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Nombre" for="nombreCrear"/>
+                            </p:column>
+                            <p:column colspan="2">
+                                <p:inputText id="nombreCrear" title="Nombre" value="#{msCategoriaBean.objeto.nombre}" required="true" requiredMessage="Nombre: Este campo es requerido" />
+                            </p:column>                            
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Descripción" for="descripcionCrear"/>
+                            </p:column>
+                            <p:column colspan="2">
+                                <p:inputText id="descripcionCrear" title="Descripción" value="#{msCategoriaBean.objeto.descripcion}" required="true" requiredMessage="Descripción: Este campo es requerido" />
+                            </p:column>
+                        </p:row>
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="3" style="text-align: center">
+                                    <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
+                                    <p:remoteCommand name="guardarRemote" action ="#{msCategoriaBean.guardar}" update="panelCrear"/>
+                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+            
+            <!-- Editar -->
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true">
+                <h:form id="frmEditar">
+                    <p:panelGrid id="panelEditar">
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Nombre" for="nombreEditar"/>
+                            </p:column>
+                            <p:column colspan="2">
+                                <p:inputText id="nombreEditar" title="Nombre" value="#{msCategoriaBean.objeto.nombre}" required="true" requiredMessage="Nombre: Este campo es requerido" />
+                            </p:column>                            
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Descripción" for="descripcionEditar"/>
+                            </p:column>
+                            <p:column colspan="2">
+                                <p:inputText id="descripcionEditar" title="Descripción" value="#{msCategoriaBean.objeto.descripcion}" required="true" requiredMessage="Descripción: Este campo es requerido" />
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column styleClass="ui-widget-header">
+                                <p:outputLabel value="Activo" for="activoEditar"/>
+                            </p:column>
+                            <p:column colspan="2">
+                                <p:selectOneMenu id="activoEditar" label="Activo" value="#{msCategoriaBean.objeto.activo}" effect="fold" editable="fase" style="width:400px;" filter="true" filterMatchMode="contains" required="true" requiredMessage="Activo: Esta campo es obligatorio" >
+                                    <f:selectItem itemLabel=" No " itemValue="false" noSelectionOption="true"/>
+                                    <f:selectItem itemLabel=" Si " itemValue="true"/>
+                                </p:selectOneMenu>
+                            </p:column>
+                        </p:row>
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="3" style="text-align: center">
+                                    <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true"/>
+                                    <p:remoteCommand name="modificarRemote" action="#{msCategoriaBean.modificar}" update="panelEditar" />
+                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px;"/>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+        </center>
+    </ui:define>
+</ui:composition>

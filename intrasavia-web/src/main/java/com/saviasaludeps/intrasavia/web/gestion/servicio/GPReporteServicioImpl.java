@@ -147,8 +147,8 @@ public class GPReporteServicioImpl extends AccionesBO implements GPReporteServic
     @Override
     public void cargaInial(GPReporteBean bean) {
         try {
-            Persona objPersona = null;// bean.getConexion().getUsuario().getPersona();
-            Area objArea = null; // bean.getConexion().getArea();
+            Persona objPersona = bean.getConexion().getUsuario().getPersona();
+            Area objArea = getAreaRemoto().consultarPorPersona(objPersona.getId());
             //VALIDAR DATOS NECESARIOS
             if (!Validacion.validarAreaPersona(objPersona, objArea)) {
                 bean.addError("Su usuario no cuenta con un área o persona asociada");

@@ -18,6 +18,7 @@ import com.saviasaludeps.intrasavia.negocio.gestion.TareaRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.ActividadRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.AgrupadorRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.ProyectoRemoto;
+import com.saviasaludeps.intrasavia.negocio.registro.AreaRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.web.gestion.bean.ActividadBean;
@@ -49,6 +50,10 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
 
     private AgrupadorRemoto getAgrupadorRemoto() throws Exception {
         return (AgrupadorRemoto) RemotoEJB.getEJBRemoto("AgrupadorServicio", AgrupadorRemoto.class.getName());
+    }
+    
+    private AreaRemoto getAreaRemoto() throws Exception {
+        return (AreaRemoto) RemotoEJB.getEJBRemoto("AreaServicio", AreaRemoto.class.getName());
     }
 
     @Override
@@ -130,7 +135,7 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
     private void guardar(ActividadBean bean) {
         try {
             bean.auditoriaGuardar(bean.getObjeto());
-            //bean.getObjeto().setPersona(bean.getConexion().getUsuario().getPersona());
+            bean.getObjeto().setPersona(bean.getConexion().getUsuario().getPersona());
             getActividadRemoto().insertar(bean.getObjeto());
             bean.addMensaje("Se creo un registro de manera exitosa");
         } catch (Exception e) {
@@ -182,9 +187,9 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
     @Override
     public void cargaInial(ActividadBean bean) {
         try {
-            Persona objPersona = null; //bean.getConexion().getUsuario().getPersona();
-            Area objArea = null; // bean.getConexion().getArea();
-            Area objAreaCargo = null; // bean.getConexion().getAreaCargo();
+            Persona objPersona = bean.getConexion().getUsuario().getPersona();
+            Area objArea = getAreaRemoto().consultarPorPersona(objPersona.getId());
+            Area objAreaCargo = objArea != null ? objArea.getArea(): null;
             Integer[] estados = {Proyecto.ESTADO_EN_PROCESO};
             //--------------------------------------
             //CARGAR PROYECTOS

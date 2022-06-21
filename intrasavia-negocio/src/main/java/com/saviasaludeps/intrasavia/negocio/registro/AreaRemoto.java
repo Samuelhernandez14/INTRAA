@@ -95,4 +95,12 @@ public interface AreaRemoto {
      */
     HashMap<Integer, Area> consultarHashTodos(int empresaId) throws Exception;
     
+    /**
+     * Consulta area por id persona
+     * @param idPersona
+     * @return
+     * @throws Exception 
+     */
+    Area consultarPorPersona(int idPersona) throws Exception;
+    
 }
