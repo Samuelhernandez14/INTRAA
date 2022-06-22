@@ -147,37 +147,9 @@
                                 </p:outputLabel>
                             </p:column>
                         </p:row>
-                        <!--<p:row>                            
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Fecha Inicio" style="font-weight:bold"/>
-                            </p:column>
-                            <p:column>
-                                <p:outputLabel value="#{usuarioBean.objeto.fechaInicio}"/>
-                            </p:column>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Fecha Fin" style="font-weight:bold"/>
-                            </p:column>
-                            <p:column>
-                                <p:outputLabel value="#{usuarioBean.objeto.fechaFin}"/>
-                            </p:column>
-                        </p:row>-->
                         <p:row>
                             <p:column styleClass="ui-widget-header" colspan="4" style="text-align: center;">
                                 <p:outputLabel value="Accesos" />
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Perfil" style="font-weight:bold"/>
-                            </p:column>
-                            <p:column>
-                                <p:outputLabel value="#{usuarioBean.objeto.perfil.nombre}"/>
-                            </p:column>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Rol" style="font-weight:bold"/>
-                            </p:column>
-                            <p:column>
-                                <p:outputLabel value="#{usuarioBean.objeto.rol.nombre}"/>
                             </p:column>
                         </p:row>
                         <p:row>
@@ -275,63 +247,9 @@
                                 </p:outputLabel>
                             </p:column>
                         </p:row>
-                        <!--<p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Contraseña 1" for="contrasena1"/>
-                            </p:column>
-                            <p:column>
-                                <p:password id="contrasena1" label="Contraseña 1" value="#{usuarioBean.objeto.contrasenaNueva1}" required="true" maxlength="16">
-                                    <f:validateLength minimum="5" maximum="16" />
-                                </p:password>
-                            </p:column>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Contraseña 2" for="contrasena2"/>
-                            </p:column>
-                            <p:column>
-                                <p:password id="contrasena2" label="Contraseña 2" value="#{usuarioBean.objeto.contrasenaNueva2}" required="true" maxlength="16">
-                                    <f:validateLength minimum="5" maximum="16" />
-                                </p:password>
-                            </p:column>
-                        </p:row>-->
-                        <!--<p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Fecha Inicio" for="fechaInicio"/>
-                            </p:column>
-                            <p:column>
-                                <p:calendar id="fechaInicio" label="Fecha Inicio" navigator="true" pattern="yyyy-MM-dd"  value="#{usuarioBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
-                                </p:calendar>
-                            </p:column>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Fecha Fin" for="fechaFin"/>
-                            </p:column>
-                            <p:column>
-                                <p:calendar id="fechaFin" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd"  value="#{usuarioBean.objeto.fechaFin}" size="7" maxlength="10" required="false">
-                                </p:calendar>
-                            </p:column>
-                        </p:row>-->
                         <p:row>
                             <p:column styleClass="ui-widget-header" colspan="4" style="text-align: center;">
                                 <p:outputLabel value="Accesos" />
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Perfil" for="perfil"/>
-                            </p:column>
-                            <p:column>
-                                <p:selectOneMenu id="perfil" label="Perfil" value="#{usuarioBean.objeto.perfil.id}" style="width: 200px;" effect="fold" editable="false">
-                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                    <f:selectItems value="#{usuarioBean.perfilesList}" var="perf" itemValue="#{perf.id}" itemLabel="#{perf.nombre}" itemDescription="#{perf.descripcion}" />
-                                </p:selectOneMenu>
-                            </p:column>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Rol" for="rol"/>
-                            </p:column>
-                            <p:column>
-                                <p:selectOneMenu id="rol" label="Rol" value="#{usuarioBean.objeto.rol.id}" style="width: 200px;" effect="fold" editable="false">
-                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                    <f:selectItems value="#{usuarioBean.rolesList}" var="rol" itemValue="#{rol.id}" itemLabel="#{rol.nombre}" itemDescription="#{rol.descripcion}" />
-                                </p:selectOneMenu>
                             </p:column>
                         </p:row>
                         <p:row>
@@ -432,45 +350,9 @@
                                 </p:outputLabel>
                             </p:column>
                         </p:row>
-                        <!--<p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Fecha Inicio" for="fechaInicio"/>
-                            </p:column>
-                            <p:column>
-                                <p:calendar id="fechaInicio" label="Fecha Inicio" navigator="true" pattern="yyyy-MM-dd"  value="#{usuarioBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
-                                </p:calendar>
-                            </p:column>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Fecha Fin" for="fechaFin"/>
-                            </p:column>
-                            <p:column>
-                                <p:calendar id="fechaFin" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd"  value="#{usuarioBean.objeto.fechaFin}" size="7" maxlength="10" required="false">
-                                </p:calendar>
-                            </p:column>
-                        </p:row>-->
                         <p:row>
                             <p:column styleClass="ui-widget-header" colspan="4" style="text-align: center;">
                                 <p:outputLabel value="Accesos" />
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Perfil" for="perfil"/>
-                            </p:column>
-                            <p:column>
-                                <p:selectOneMenu id="perfil" label="Perfil" value="#{usuarioBean.objeto.perfil.id}" style="width: 200px;" effect="fold" editable="false">
-                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                    <f:selectItems value="#{usuarioBean.perfilesList}" var="perf" itemValue="#{perf.id}" itemLabel="#{perf.nombre}" itemDescription="#{perf.descripcion}" />
-                                </p:selectOneMenu>
-                            </p:column>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Rol" for="rol"/>
-                            </p:column>
-                            <p:column>
-                                <p:selectOneMenu id="rol" label="Rol" value="#{usuarioBean.objeto.rol.id}" style="width: 200px;" effect="fold" editable="false">
-                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                    <f:selectItems value="#{usuarioBean.rolesList}" var="rol" itemValue="#{rol.id}" itemLabel="#{rol.nombre}" itemDescription="#{rol.descripcion}" />
-                                </p:selectOneMenu>
                             </p:column>
                         </p:row>
                         <p:row>
@@ -497,8 +379,6 @@
                     </p:panelGrid>
                 </h:form>
             </p:dialog>
-
         </center>
     </ui:define>
-
 </ui:composition>

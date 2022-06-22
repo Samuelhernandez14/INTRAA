@@ -48,7 +48,6 @@
                     <p:column headerText="Responsable" filterBy="#{obj.persona.id}">
                         <f:facet name="filter">
                             <p:selectOneMenu id="responsable" onchange="PF('tablaWidget').filter()" value="#{proyectoBean.objeto.persona}"
-                                converter="personaConverterProyectoFiltro"
                                 effect="fade" var="p" style="width:95%" filter="true" filterMatchMode="contains">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                 <f:selectItems value="#{proyectoBean.listaPersonasFiltro}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona}" />
@@ -253,7 +252,6 @@
                                     </p:column>
                                      <p:column>
                                         <p:selectOneMenu id="area" onchange="PF('tablaWidget').filter()" value="#{proyectoBean.objeto.area}"
-                                                             converter="areaConverterProyecto"
                                                              effect="fade" var="a" style="width:95%" filter="true" filterMatchMode="contains" required="true">
                                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                                 <f:selectItems value="#{proyectoBean.listaAreas}" var="area" itemLabel="#{area.nombre}" itemValue="#{area}" />
@@ -271,7 +269,6 @@
                                     </p:column>
                                     <p:column>
                                         <p:selectOneMenu id="responsable" onchange="PF('tablaWidget').filter()" value="#{proyectoBean.objeto.persona}"
-                                                             converter="personaConverterProyecto" required="true"
                                                              effect="fade" var="p" style="width:95%" filter="true" filterMatchMode="contains">
                                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                                 <f:selectItems value="#{proyectoBean.listaPersonas}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona}" />
@@ -386,7 +383,6 @@
                                     </p:column>
                                     <p:column>
                                         <p:selectOneMenu id="area" onchange="PF('tablaWidget').filter()" value="#{proyectoBean.objeto.area}"
-                                                             converter="areaConverterProyecto"
                                                              effect="fade" var="a" style="width:95%" filter="true" filterMatchMode="contains">
                                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                                 <f:selectItems value="#{proyectoBean.listaAreas}" var="area" itemLabel="#{area.nombre}" itemValue="#{area}" />
@@ -404,7 +400,6 @@
                                     </p:column>
                                     <p:column>
                                         <p:selectOneMenu id="responsable" onchange="PF('tablaWidget').filter()" value="#{proyectoBean.objeto.persona}"
-                                                             converter="personaConverterProyecto"
                                                              effect="fade" var="p" style="width:95%" filter="true" filterMatchMode="contains">
                                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                                 <f:selectItems value="#{proyectoBean.listaPersonas}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona}" />

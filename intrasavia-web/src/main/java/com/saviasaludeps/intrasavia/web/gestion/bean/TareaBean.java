@@ -77,7 +77,7 @@ public class TareaBean extends Url {
     public TareaBean() {
         this.objeto = new Tarea();
         Modulo mod = super.validarModulo(Modulo.ID_TAREAS);
-        if (mod == null ) {// || getConexion().getUsuario().getPersona() == null || (getConexion().getUsuario().getPersona().isModProyectos() == false)) {
+        if (mod == null || getConexion().getUsuario().getPersona() == null || (getConexion().getUsuario().getPersona().isModProyectos() == false)) {
             super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(mod);
@@ -486,7 +486,7 @@ public class TareaBean extends Url {
 //            actividad.setTipo(2);
 //        }
         actividad.setIdInsertar(idInsertar);
-        //actividad.setPersona(getConexion().getUsuario().getPersona());
+        actividad.setPersona(getConexion().getUsuario().getPersona());
         auditoriaGuardar(actividad);
         listaActividades.add(actividad);
         PrimeFaces.current().ajax().update("frmEditar:tablaActividades");

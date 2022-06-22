@@ -54,11 +54,15 @@ public class ProyectoBean extends Url {
     private List<Persona> listaPersonasFiltro;
     private HashMap<Integer, Persona> hashPersonas;
     private HashMap<Integer, Persona> hashPersonasFiltro;
+    
+    //Variables
+    private Area area;
+    private Area areaCargo;
 
     public ProyectoBean() {
         this.objeto = new Proyecto();
         Modulo mod = super.validarModulo(Modulo.ID_PROYECTOS);
-        if (mod == null ) {//|| getConexion().getUsuario().getPersona() == null || (getConexion().getUsuario().getPersona().isModProyectos() == false)) {
+        if (mod == null || getConexion().getUsuario().getPersona() == null || (getConexion().getUsuario().getPersona().isModProyectos() == false)) {
             super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(mod);
@@ -224,6 +228,22 @@ public class ProyectoBean extends Url {
 
     public void setProyectoServicio(ProyectoServicioIface vendedorServicio) {
         this.vendedorServicio = vendedorServicio;
+    }
+
+    public Area getArea() {
+        return area;
+    }
+
+    public void setArea(Area area) {
+        this.area = area;
+    }
+
+    public Area getAreaCargo() {
+        return areaCargo;
+    }
+
+    public void setAreaCargo(Area areaCargo) {
+        this.areaCargo = areaCargo;
     }
 
     public void refrescar() {

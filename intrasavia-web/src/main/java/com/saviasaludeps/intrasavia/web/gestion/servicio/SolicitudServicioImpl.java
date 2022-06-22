@@ -14,6 +14,7 @@ import com.saviasaludeps.intrasavia.negocio.administracion.MaestroRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.GpSprintRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.SolicitudHistoricoRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.SolicitudRemoto;
+import com.saviasaludeps.intrasavia.negocio.registro.AreaRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -66,6 +67,10 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
     
     private GpSprintRemoto getGpSprintRemoto() throws Exception {
         return (GpSprintRemoto) RemotoEJB.getEJBRemoto("GpSprintServicio", GpSprintRemoto.class.getName());
+    }
+    
+    private AreaRemoto getAreaRemoto() throws Exception {
+        return (AreaRemoto) RemotoEJB.getEJBRemoto("AreaServicio", AreaRemoto.class.getName());
     }
 
     @Override
@@ -170,9 +175,9 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
             if (bean.isAccionAdicional1()) {
                 bean.getParamConsulta().setParametroConsulta1(null);
             } else {
-                //bean.getParamConsulta().setParametroConsulta1(bean.getConexion().getPersona().getId());
+                bean.getParamConsulta().setParametroConsulta1(bean.getConexion().getUsuario().getPersona().getId());
             }
-            //bean.getParamConsulta().setParametroConsulta2(bean.getConexion().getPersona().getId());
+            bean.getParamConsulta().setParametroConsulta2(bean.getConexion().getUsuario().getPersona().getId());
             bean.getParamConsulta().setParametroConsulta3(consultarIdEstadoCreado(bean));
             bean.getParamConsulta().setCantidadRegistros(getSolicitudRemoto().consultarCantidadLista(bean.getParamConsulta()));
             bean.setRegistros(getSolicitudRemoto().consultarLista(bean.getParamConsulta()));
@@ -185,8 +190,8 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
     private void ver(SolicitudBean bean) {
         try {
             Solicitud solicitud = getSolicitudRemoto().consultar(bean.getObjeto().getId());
-            Integer idPersona = 0; /* bean.getConexion().getUsuario().getPersona() != null
-                    ? bean.getConexion().getUsuario().getPersona().getId() : 0;*/
+            Integer idPersona =  bean.getConexion().getUsuario().getPersona() != null
+                    ? bean.getConexion().getUsuario().getPersona().getId() : 0;
 
             asignacionGrupoEstadosPermitidos(solicitud, idPersona);
             asignarListaEstadosPorPerfil(bean);
@@ -249,14 +254,14 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
     private void crear(SolicitudBean bean) {
         try {
             bean.setObjeto(new Solicitud());
-            /*Persona personaSolicita = bean.getConexion().getPersona();
+            Persona personaSolicita = bean.getConexion().getUsuario().getPersona();
             //Cargar solicitante
             if (personaSolicita == null || !personaSolicita.isModSolicitudesDllo()) {
                 throw new Exception("Este usuario no tiene una persona con asignación a este módulo");
             }
-            bean.getObjeto().setPersonaSolicitante(bean.getConexion().getPersona());*/
+            bean.getObjeto().setPersonaSolicitante(bean.getConexion().getUsuario().getPersona());
             //Cargar JefeSolicita
-            List<Persona> listaPersonasJefes = new ArrayList<>();// getPersonaRemoto().consultarTodasFiltroAreaCargo(bean.getConexion().getEmpresa().getId(), personaSolicita.getId(), null);
+            List<Persona> listaPersonasJefes = getPersonaRemoto().consultarTodasFiltroAreaCargo(bean.getConexion().getEmpresa().getId(), personaSolicita.getId(), null);
             if (listaPersonasJefes.isEmpty()) {
                 throw new Exception("Este usuario no tiene una persona asignada con un jefe que autorice la solicitud");
             } else {
@@ -431,8 +436,8 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
     private void autorizar(SolicitudBean bean) {
         try {
             Solicitud solicitud = getSolicitudRemoto().consultar(bean.getObjeto().getId());
-            Integer idPersona = 0; /* bean.getConexion().getUsuario().getPersona() != null
-                    ? bean.getConexion().getUsuario().getPersona().getId() : 0;*/
+            Integer idPersona = bean.getConexion().getUsuario().getPersona() != null
+                    ? bean.getConexion().getUsuario().getPersona().getId() : 0;
 
             asignacionGrupoEstadosPermitidos(solicitud, idPersona);
             asignarListaEstadosPorPerfil(bean);
@@ -656,14 +661,15 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
             List<Persona> listaPersonasAsignadas = new ArrayList();
             HashMap<Integer, Persona> hashPersonas = new HashMap();
             if (!bean.isAccionAdicional1()) {
-                Area areaCargo = null; // bean.getConexion().getAreaCargo();
+                Area area = getAreaRemoto().consultarPorPersona(bean.getConexion().getUsuario().getPersona().getId());
+                Area areaCargo = area != null ? area.getArea() : null;
                 if (areaCargo != null) {
                     listaPersonasAsignadas.addAll(
                             getPersonaRemoto().consultarLista(
                                     bean.getConexion().getEmpresa().getId(),
                                     bean.getObjeto().getPersonaSistema().getArea().getId(),
                                     areaCargo.getId(),
-                                    null,//bean.getConexion().getUsuario().getPersona().getId(),
+                                    bean.getConexion().getUsuario().getPersona().getId(),
                                     null,
                                     null,
                                     Persona.MODULO_SOLICITUDES_DESARROLLO

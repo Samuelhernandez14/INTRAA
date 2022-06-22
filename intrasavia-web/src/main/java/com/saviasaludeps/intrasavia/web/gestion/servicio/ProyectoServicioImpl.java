@@ -36,16 +36,10 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
         return (ProyectoRemoto) RemotoEJB.getEJBRemoto("ProyectoServicio", ProyectoRemoto.class.getName());
     }
 
-//    private ProveedorRemoto getProveedorRemoto() throws Exception {
-//        return (ProveedorRemoto) RemotoEJB.getEJBRemoto("ProveedorServicio", ProveedorRemoto.class.getName());
-//    }
     private PersonaRemoto getPersonaRemoto() throws Exception {
         return (PersonaRemoto) RemotoEJB.getEJBRemoto("PersonaServicio", PersonaRemoto.class.getName());
     }
 
-//    private ContratoRemoto getContratoRemoto() throws Exception {
-//        return (ContratoRemoto) com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB.getEJBRemoto("ContratoServicio", ContratoRemoto.class.getName());
-//    }
     private AreaRemoto getAreaRemoto() throws Exception {
         return (AreaRemoto) com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB.getEJBRemoto("AreaServicio", AreaRemoto.class.getName());
     }
@@ -101,8 +95,8 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
 
     private void listar(ProyectoBean bean) {
         try {
-            Persona objPersona = null;// bean.getConexion().getUsuario().getPersona();
-            Area objAreaCargo = null; // bean.getConexion().getAreaCargo();
+            Persona objPersona = bean.getConexion().getUsuario().getPersona();
+            Area objAreaCargo = bean.getAreaCargo();
             if (objPersona == null) {
                 bean.addError("No esta definida la persona para el usuario actual");
             }
@@ -163,7 +157,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
                 bean.addError("Se requiere crear al menos una carpeta por proyecto");
                 return;
             }
-            if (bean.getObjeto().getListaAgrupadores().size() == 0) {
+            if (bean.getObjeto().getListaAgrupadores().isEmpty()) {
                 bean.addError("Se requiere crear al menos una carpeta por proyecto");
                 return;
             } else {
@@ -171,7 +165,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
                     bean.getObjeto().setFechaInicioReal(new Date());
                 }
                 bean.auditoriaGuardar(bean.getObjeto());
-                bean.getObjeto().setPersonaCrea(null);//bean.getConexion().getUsuario().getPersona());
+                bean.getObjeto().setPersonaCrea(bean.getConexion().getUsuario().getPersona());
                 bean.getObjeto().setId(getProyectoRemoto().insertar(bean.getObjeto()));
                 if (bean.getObjeto().getListaAgrupadores() != null) {
                     for (Agrupador agrupador : bean.getObjeto().getListaAgrupadores()) {
@@ -182,7 +176,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
                 }
                 NotificacionesGP notificaciones = new NotificacionesGP();
                 notificaciones.procesarNotificacion(bean.getObjeto(), null, null,
-                        GpConfiguracion.TIPO_NOTIFICACION_PROYECTO_ASIGNACION, null); // bean.getConexion().getPersona());
+                        GpConfiguracion.TIPO_NOTIFICACION_PROYECTO_ASIGNACION, bean.getConexion().getUsuario().getPersona());
                 bean.addMensaje("Se creo un registro de manera exitosa");
             }
         } catch (Exception e) {
@@ -262,7 +256,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
             }
             NotificacionesGP notificaciones = new NotificacionesGP();
             notificaciones.procesarNotificacion(bean.getObjeto(), null, null,
-                    GpConfiguracion.TIPO_NOTIFICACION_PROYECTO_GESTION, null);// bean.getConexion().getPersona());
+                    GpConfiguracion.TIPO_NOTIFICACION_PROYECTO_GESTION, bean.getConexion().getUsuario().getPersona());
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -285,6 +279,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
                 case Url.ACCION_VER:
                     break;
                 case Url.ACCION_CREAR:
+                    break;
                 case Url.ACCION_EDITAR:
                     break;
                 default:
@@ -298,10 +293,11 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
     @Override
     public void cargaInial(ProyectoBean bean) {
         try {
-//            Usuario objUsuario = bean.getConexion().getUsuario();
-            Persona objPersona = null;// bean.getConexion().getUsuario().getPersona();
-            Area objArea = null; // bean.getConexion().getArea();
-            Area objAreaCargo = null; // bean.getConexion().getAreaCargo();
+            Persona objPersona = bean.getConexion().getUsuario().getPersona();
+            Area objArea = getAreaRemoto().consultarPorPersona(objPersona.getId());
+            bean.setArea(objArea);
+            Area objAreaCargo = objArea.getArea();
+            bean.setAreaCargo(objAreaCargo);
             //--------------------------------------
             //CARGAR PERSONAS (Depende del permiso adicional 1)
             //GENERAL --> Solo las personas de mi área

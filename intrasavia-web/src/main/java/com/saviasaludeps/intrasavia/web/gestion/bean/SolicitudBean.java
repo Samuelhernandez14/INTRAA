@@ -498,16 +498,16 @@ public class SolicitudBean extends Url {
     public boolean isAccionAutorizar(int idPersonaDirectivo, int estado) {
         //SI tengo permiso adicional 2, soy directivo y solicitud en estado creada
         //O tengo permiso adicional 1 (Vero todos) y soliciotud en estado creada        
-//        return (isAccionAdicional2() && idPersonaDirectivo == getConexion().getUsuario().getPersona().getId() && estado == Solicitud.ESTADO_MAE_CREADO) 
-//                || (isAccionAdicional1() && estado == Solicitud.ESTADO_MAE_CREADO);
-        return estado == Solicitud.ESTADO_MAE_CREADO && ((isAccionAdicional2() ) //&& idPersonaDirectivo == getConexion().getUsuario().getPersona().getId())
+        /*return (isAccionAdicional2() && idPersonaDirectivo == getConexion().getUsuario().getPersona().getId() && estado == Solicitud.ESTADO_MAE_CREADO) 
+                || (isAccionAdicional1() && estado == Solicitud.ESTADO_MAE_CREADO);*/
+        return estado == Solicitud.ESTADO_MAE_CREADO && ((isAccionAdicional2() && idPersonaDirectivo == getConexion().getUsuario().getPersona().getId())
                 || (isAccionAdicional1()));
 
     }
 
     public boolean isAccionGestionar(int idPersonaAsignada, int idPersonaSistema, int estado) {
         return (isAccionAdicional3()
-                //&& (idPersonaAsignada == getConexion().getUsuario().getPersona().getId() || idPersonaSistema == getConexion().getUsuario().getPersona().getId())
+                && (idPersonaAsignada == getConexion().getUsuario().getPersona().getId() || idPersonaSistema == getConexion().getUsuario().getPersona().getId())
                 && (estado == Solicitud.ESTADO_MAE_AUTORIZADO )) //|| estado == Solicitud.ESTADO_MAE_PRIORIZADO || estado == Solicitud.ESTADO_MAE_TERMINADO))
                 || (isAccionAdicional1() && estado == Solicitud.ESTADO_MAE_CREADO);
     }

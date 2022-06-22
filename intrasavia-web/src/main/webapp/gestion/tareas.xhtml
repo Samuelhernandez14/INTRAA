@@ -76,7 +76,6 @@
                             <p:column headerText="Nombre" colspan="1" filterBy="#{obj.proyecto.id}" class="mw100" >
                                 <f:facet name="filter">
                                     <p:selectOneMenu onchange="PF('tablaWidget').filter()" value="#{tareaBean.objeto.proyecto}"
-                                                     converter="proyectoConverterTarea"
                                                      effect="fade" var="p" style="width:95%" filter="true" filterMatchMode="contains">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{tareaBean.listaProyectos}" var="proyecto" itemLabel="#{proyecto.nombre}" itemValue="#{proyecto}" />
@@ -117,7 +116,7 @@
                             </p:column>
                             <p:column colspan="1" headerText="Asignado" class="leftAlign mw100" filterBy="#{obj.persona.id}">
                                 <f:facet name="filter" >
-                                    <p:selectOneMenu id="personasFiltro" onchange="PF('tablaWidget').filter()" value="#{tareaBean.objeto.persona}" converter="personaConverterTareaFiltro"
+                                    <p:selectOneMenu id="personasFiltro" onchange="PF('tablaWidget').filter()" value="#{tareaBean.objeto.persona}" 
                                                      effect="fade" var="per" style="width:95%" filter="true" filterMatchMode="contains">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{tareaBean.listaPersonasFiltro}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona}" />
@@ -488,7 +487,6 @@
                                     </p:column>
                                     <p:column>
                                         <p:selectOneMenu id="proyecto" value="#{tareaBean.objeto.proyecto}"
-                                                         converter="proyectoConverterTarea"
                                                          effect="fade" var="p" style="width:95%" filter="true" filterMatchMode="contains">
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                             <f:selectItems value="#{tareaBean.listaProyectos}" var="proyecto" itemLabel="#{proyecto.nombre}" itemValue="#{proyecto}" />
@@ -555,7 +553,7 @@
                                     </p:column>
                                     <p:column class="w50">
                                         <p:selectOneMenu id="agrupadorCreacion" label="Agrupador" value="#{tareaBean.objeto.agrupador}" 
-                                                         converter="agrupadorConverterTarea"  effect="fold" editable="fase" required="true" rendered="true"
+                                                         effect="fold" editable="fase" required="true" rendered="true"
                                                          requiredMessage="Carpeta : Este campo es obligatorio." >  
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                             <f:selectItems value="#{tareaBean.listaAgrupadores}" var="agrupador" itemValue="#{agrupador}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
@@ -697,7 +695,7 @@
                             <p:fileUpload id="anexo" label="Agregar archivo" uploadLabel="Subir" cancelLabel="Cancelar"
                                           fileLimitMessage="Máximo número de archivos excedido"
                                           invalidFileMessage="Tipo de archivo Iinválido"
-                                          fileUploadListener="#{tareaBean.adicionarAdjunto}"
+                                          listener="#{tareaBean.adicionarAdjunto}"
                                           mode="advanced"
                                           update="tablaAdjuntos"
                                           dragDropSupport="true" auto="true" multiple="true"
@@ -906,7 +904,7 @@
                             <p:fileUpload id="anexo" label="Agregar archivo" uploadLabel="Subir" cancelLabel="Cancelar"
                                           fileLimitMessage="Máximo número de archivos excedido"
                                           invalidFileMessage="Tipo de archivo Iinválido"
-                                          fileUploadListener="#{tareaBean.adicionarAdjunto}"
+                                          listener="#{tareaBean.adicionarAdjunto}"
                                           mode="advanced"
                                           update="tablaAdjuntos"
                                           dragDropSupport="true" auto="true" multiple="true"
@@ -1130,7 +1128,7 @@
                             <p:fileUpload id="anexo" label="Agregar archivo" uploadLabel="Subir" cancelLabel="Cancelar"
                                           fileLimitMessage="Máximo número de archivos excedido"
                                           invalidFileMessage="Tipo de archivo Iinválido"
-                                          fileUploadListener="#{tareaBean.adicionarAdjunto}"
+                                          listener="#{tareaBean.adicionarAdjunto}"
                                           mode="advanced"
                                           update="tablaAdjuntos"
                                           dragDropSupport="true" auto="true" multiple="true"
@@ -1347,7 +1345,7 @@
                             <p:fileUpload id="anexo" label="Agregar archivo" uploadLabel="Subir" cancelLabel="Cancelar"
                                           fileLimitMessage="Máximo número de archivos excedido"
                                           invalidFileMessage="Tipo de archivo Iinválido"
-                                          fileUploadListener="#{tareaBean.adicionarAdjunto}"
+                                          listener="#{tareaBean.adicionarAdjunto}"
                                           mode="advanced"
                                           update="tablaAdjuntos"
                                           dragDropSupport="true" auto="true" multiple="true"
@@ -1567,7 +1565,6 @@
                                 </p:column>
                                 <p:column>
                                     <p:selectOneMenu id="areas" value="#{tareaBean.objeto.area}"
-                                                     converter="areaConverterTarea"
                                                      effect="fade" var="a" style="width:95%;min-width:100px;" filter="true" filterMatchMode="contains">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{tareaBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}"/>
@@ -1587,7 +1584,7 @@
                                     <p:outputLabel value="Asignado" for="personasFiltro"/>
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="personasFiltro" value="#{tareaBean.objeto.persona}" converter="personaConverterTarea" required="true"
+                                    <p:selectOneMenu id="personasFiltro" value="#{tareaBean.objeto.persona}" required="true"
                                                      effect="fade" var="per" style="width:99%;min-width:100px;" filter="true" filterMatchMode="contains">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{tareaBean.listaPersonas}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona}" />
