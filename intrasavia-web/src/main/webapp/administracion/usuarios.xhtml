@@ -258,7 +258,7 @@
                             </p:column>
                             <p:column colspan="3">
                                 <p:selectCheckboxMenu id="roles" value="#{usuarioBean.seleccionRoles}" label="Roles" multiple="true"
-                                                      filter="true" filterMatchMode="startsWith" panelStyle="width:250px" converter="javax.faces.Integer">
+                                                      filter="true" filterMatchMode="startsWith" panelStyle="width:250px">
                                     <f:selectItems value="#{usuarioBean.listaRoles}" var="rol" itemValue="#{rol.id}"  itemLabel="#{rol.nombre}" itemDescription="#{rol.descripcion}"   />
                                 </p:selectCheckboxMenu>
                             </p:column>
@@ -361,7 +361,7 @@
                             </p:column>
                             <p:column colspan="3">
                                 <p:selectCheckboxMenu id="roles" value="#{usuarioBean.seleccionRoles}" label="Roles" multiple="true"
-                                                      filter="true" filterMatchMode="startsWith" panelStyle="width:250px" converter="javax.faces.Integer">
+                                                      filter="true" filterMatchMode="startsWith" panelStyle="width:250px">
                                     <f:selectItems value="#{usuarioBean.listaRoles}" var="rol" itemValue="#{rol.id}"  itemLabel="#{rol.nombre}" itemDescription="#{rol.descripcion}"   />
                                 </p:selectCheckboxMenu>
                             </p:column>

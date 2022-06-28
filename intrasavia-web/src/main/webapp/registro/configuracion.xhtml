@@ -97,7 +97,7 @@
                                 <p:outputLabel value="Area" for="area"/>
                             </p:column>
                             <p:column>
-                                <p:selectOneMenu id="area" label="Area" value="#{configuracionBean.objeto.area}" converter="configuracionConverterPersona" effect="fold" editable="fase" style="width:300px;" required="true">  
+                                <p:selectOneMenu id="area" label="Area" value="#{configuracionBean.objeto.area}" effect="fold" editable="fase" style="width:300px;" required="true">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{configuracionBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
                                 </p:selectOneMenu>

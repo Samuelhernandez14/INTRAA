@@ -155,7 +155,7 @@
                             </p:column>
                             <p:column colspan="3">
                                 <p:selectCheckboxMenu id="perfiles" value="#{rolBean.selectedPerfiles}" label="Perfiles" multiple="true"
-                                                      filter="true" filterMatchMode="startsWith" panelStyle="width:250px" converter="javax.faces.Integer">
+                                                      filter="true" filterMatchMode="startsWith" panelStyle="width:250px">
                                     <f:selectItems value="#{rolBean.perfilesList}" var="perf" itemValue="#{perf.id}"  itemLabel="#{perf.nombre}" itemDescription="#{perf.descripcion}"   />
                                 </p:selectCheckboxMenu>
                             </p:column>
@@ -211,7 +211,7 @@
                             </p:column>
                             <p:column colspan="3">
                                 <p:selectCheckboxMenu id="perfiles" value="#{rolBean.selectedPerfiles}" label="Perfiles" multiple="true"
-                                                      filter="true" filterMatchMode="startsWith" panelStyle="width:250px" converter="javax.faces.Integer">
+                                                      filter="true" filterMatchMode="startsWith" panelStyle="width:250px">
                                     <f:selectItems value="#{rolBean.perfilesList}" var="perf" itemValue="#{perf.id}"  itemLabel="#{perf.nombre}" itemDescription="#{perf.descripcion}"   />
                                 </p:selectCheckboxMenu>
                             </p:column>

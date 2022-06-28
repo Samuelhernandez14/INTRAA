@@ -36,7 +36,7 @@
                     <p:column headerText="Ubicación" filterBy="#{obj.ubicacion.id}">
                         <f:facet name="filter">
                             <p:autoComplete onchange="PF('tablaWidget').filter()" dropdown="false" completeMethod="#{sedeBean.completarUbicacion}"
-                                            var="ubica" itemLabel="#{sedeBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterSede" forceSelection="true" style="width: 95%;"> 
+                                            var="ubica" itemLabel="#{sedeBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" forceSelection="true" style="width: 95%;"> 
                             </p:autoComplete>
                         </f:facet>
                         <h:outputText value="#{sedeBean.getUbicacionRecursiva(obj.ubicacion.id)}"/>
@@ -137,7 +137,7 @@
                             </p:column>
                             <p:column colspan="3">
                                 <p:autoComplete id="ubicacion" dropdown="false" value="#{sedeBean.objeto.ubicacion}" completeMethod="#{sedeBean.completarUbicacion}"
-                                                var="ubica" itemLabel="#{sedeBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterSede" forceSelection="true" size="60"> 
+                                                var="ubica" itemLabel="#{sedeBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" forceSelection="true" size="60"> 
                                 </p:autoComplete>
                             </p:column>
                         </p:row>
@@ -196,7 +196,7 @@
                             </p:column>
                             <p:column colspan="3">
                                 <p:autoComplete id="ubicacion" dropdown="false" value="#{sedeBean.objeto.ubicacion}" completeMethod="#{sedeBean.completarUbicacion}"
-                                                var="ubica" itemLabel="#{sedeBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterSede" forceSelection="true" size="60"> 
+                                                var="ubica" itemLabel="#{sedeBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" forceSelection="true" size="60"> 
                                 </p:autoComplete>
                             </p:column>
                         </p:row>

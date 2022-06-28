@@ -127,7 +127,7 @@
                                 <p:outputLabel value="Proyecto" for="proyecto"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:selectOneMenu id="proyecto" label="Proyecto" value="#{agrupadorBean.objeto.proyecto}" converter="proyectoConverterAgrupador" effect="fold" editable="fase" required="true"  requiredMessage="Proyecto : Este campo es obligatorio." style="width:400px;">  
+                                <p:selectOneMenu id="proyecto" label="Proyecto" value="#{agrupadorBean.objeto.proyecto}" effect="fold" editable="fase" required="true"  requiredMessage="Proyecto : Este campo es obligatorio." style="width:400px;">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{agrupadorBean.listaProyectos}" var="proyecto" itemValue="#{proyecto}" itemLabel="#{proyecto.nombre}" itemDescription="#{proyecto.descripcion}"/>
                                     <p:ajax listener="#{agrupadorBean.cargarAgrupacionesPadre}" update="agrupadorPadre" />
@@ -140,7 +140,7 @@
                                 <p:outputLabel value="Agrupador Padre" for="agrupadorPadre"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:selectOneMenu id="agrupadorPadre" label="Agrupador Padre" value="#{agrupadorBean.objeto.agrupadorPadre}" required="false" converter="agrupadorPadreConverterAgrupador"  effect="fold" editable="fase" style="width:400px;">  
+                                <p:selectOneMenu id="agrupadorPadre" label="Agrupador Padre" value="#{agrupadorBean.objeto.agrupadorPadre}" required="false" effect="fold" editable="fase" style="width:400px;">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{agrupadorBean.listaAgrupadoresPadre}" var="agrupador" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
                                 </p:selectOneMenu>
@@ -192,7 +192,7 @@
                                 <p:outputLabel value="Proyecto" for="proyecto"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:selectOneMenu id="proyecto" label="Proyecto" value="#{agrupadorBean.objeto.proyecto}" converter="proyectoConverterAgrupador" effect="fold" editable="fase" required="true"  requiredMessage="Proyecto : Este campo es obligatorio." style="width:400px;">  
+                                <p:selectOneMenu id="proyecto" label="Proyecto" value="#{agrupadorBean.objeto.proyecto}" effect="fold" editable="fase" required="true"  requiredMessage="Proyecto : Este campo es obligatorio." style="width:400px;">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{agrupadorBean.listaProyectos}" var="proyecto" itemValue="#{proyecto}" itemLabel="#{proyecto.nombre}" itemDescription="#{proyecto.descripcion}"/>
                                     <p:ajax listener="#{agrupadorBean.cargarAgrupacionesPadre}" update="agrupadorPadre" />
@@ -205,7 +205,7 @@
                                 <p:outputLabel value="Agrupador Padre" for="agrupadorPadre"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:selectOneMenu id="agrupadorPadre" label="Agrupador Padre" value="#{agrupadorBean.objeto.agrupadorPadre}" required="false" converter="agrupadorPadreConverterAgrupador"  effect="fold" editable="fase" style="width:400px;">  
+                                <p:selectOneMenu id="agrupadorPadre" label="Agrupador Padre" value="#{agrupadorBean.objeto.agrupadorPadre}" required="false" effect="fold" editable="fase" style="width:400px;">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{agrupadorBean.listaAgrupadoresPadre}" var="agrupador" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
                                 </p:selectOneMenu>

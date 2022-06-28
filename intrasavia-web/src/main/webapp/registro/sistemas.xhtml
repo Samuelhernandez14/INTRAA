@@ -165,7 +165,7 @@
                                 <p:outputLabel value="Responsable" for="responsable"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:selectOneMenu id="responsable" label="Responsable" value="#{sistemaBean.objeto.persona}" converter="personaConverterSistema" effect="fold" editable="fase" style="width:400px;" required="true" filter="true" filterMatchMode="contains">  
+                                <p:selectOneMenu id="responsable" label="Responsable" value="#{sistemaBean.objeto.persona}" effect="fold" editable="fase" style="width:400px;" required="true" filter="true" filterMatchMode="contains">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{sistemaBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
                                 </p:selectOneMenu>
@@ -229,7 +229,7 @@
                                 <p:outputLabel value="Responsable" for="responsable"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:selectOneMenu id="responsable" label="Responsable" value="#{sistemaBean.objeto.persona}" converter="personaConverterSistema" effect="fold" editable="fase" style="width:400px;" required="true" filter="true" filterMatchMode="contains">  
+                                <p:selectOneMenu id="responsable" label="Responsable" value="#{sistemaBean.objeto.persona}" effect="fold" editable="fase" style="width:400px;" required="true" filter="true" filterMatchMode="contains">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{sistemaBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
                                 </p:selectOneMenu>

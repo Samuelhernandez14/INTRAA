@@ -209,7 +209,7 @@
                             </p:column>
                             <p:column colspan="3">
                                 <p:autoComplete id="ciudad" dropdown="false" value="#{empresaBean.objeto.ciudad}" completeMethod="#{empresaBean.completarUbicacion}"
-                                                var="ubica" itemLabel="#{empresaBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterEmpresa" forceSelection="true" size="60" required="true" requiredMessage="Ubicacion: Este campo es obligatorio"> 
+                                                var="ubica" itemLabel="#{empresaBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" forceSelection="true" size="60" required="true" requiredMessage="Ubicacion: Este campo es obligatorio"> 
                                 </p:autoComplete>
                             </p:column>
                         </p:row>
@@ -296,7 +296,7 @@
                             </p:column>
                             <p:column colspan="3">
                                 <p:autoComplete id="ciudad" dropdown="false" value="#{empresaBean.objeto.ciudad}" completeMethod="#{empresaBean.completarUbicacion}"
-                                                var="ubica" itemLabel="#{empresaBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterEmpresa" forceSelection="true" size="60"> 
+                                                var="ubica" itemLabel="#{empresaBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" forceSelection="true" size="60"> 
                                 </p:autoComplete>
                             </p:column>
                         </p:row>

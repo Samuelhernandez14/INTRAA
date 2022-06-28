@@ -314,7 +314,7 @@
                                         </p:column>
                                         <p:column headerText="Maestros Padre" style=" width: 100px " >
                                             <p:selectCheckboxMenu style="width: 250px;" id="tipoHijos" value="#{maestroTipo.seleccion}" label="Maestros"
-                                                                  filter="true" filterMatchMode="contains" panelStyle="width:250px" converter="javax.faces.Integer">
+                                                                  filter="true" filterMatchMode="contains" panelStyle="width:250px">
                                                 <f:selectItems value="#{maestroTipo.maestros}" var="maestro" itemValue="#{maestro.id}" 
                                                                itemLabel="#{maestro.nombre}" itemDescription="#{maestro.descripcion}"   />
                                             </p:selectCheckboxMenu>
