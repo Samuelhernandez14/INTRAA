@@ -120,6 +120,9 @@
     <bean id="msCategoriaServicio" class="com.saviasaludeps.intrasavia.web.mesa.servicio.MsCategoriaServicioImpl">
     </bean>
     
+    <bean id="msServicioServicio" class="com.saviasaludeps.intrasavia.web.mesa.servicio.MsServicioServicioImpl">
+    </bean>
+    
     <!--bean id="propertyConfigurer"
           class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer"
           p:location="/WEB-INF/jdbc.properties" />
