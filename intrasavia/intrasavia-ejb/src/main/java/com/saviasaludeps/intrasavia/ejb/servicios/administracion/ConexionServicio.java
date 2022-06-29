@@ -12,6 +12,7 @@ import com.saviasaludeps.intrasavia.dominio.administracion.UsuarioRol;
 import com.saviasaludeps.intrasavia.ejb.entidades.GnEmpresas;
 import com.saviasaludeps.intrasavia.ejb.entidades.GnRolesUsuario;
 import com.saviasaludeps.intrasavia.ejb.entidades.GnUsuarios;
+import com.saviasaludeps.intrasavia.ejb.servicios.registro.PersonaServicio;
 import com.saviasaludeps.intrasavia.negocio.administracion.ConexionRemoto;
 import com.saviasaludeps.intrasavia.ejb.utilidades.Encrypt;
 import javax.ejb.Remote;
@@ -56,7 +57,8 @@ public class ConexionServicio extends GenericoServicio implements ConexionRemoto
                     .setParameter("empresa_activa", true);
             List<Object> list = query.getResultList();
             if (list != null && list.size() > 0) {
-                usu = UsuarioServicio.castEntidadNegocio((GnUsuarios) ((Object[]) list.get(0))[0]);                
+                GnUsuarios entidad = (GnUsuarios) ((Object[]) list.get(0))[0];
+                usu = UsuarioServicio.castEntidadNegocio(entidad);                
                 String sqlRoles = "FROM GnRolesUsuario ru "
                 + "WHERE ru.gnUsuariosId.id = " + usu.getId();
                 Query queryRoles = getEntityManager().createQuery(sqlRoles);
@@ -70,6 +72,9 @@ public class ConexionServicio extends GenericoServicio implements ConexionRemoto
                 }
                 usu.setListaRoles(listaRoles);
                 usu.setEmpresa(EmpresaServicio.castEntidadNegocio((GnEmpresas) ((Object[]) list.get(0))[1]));
+                if (!entidad.getIntPersonasList().isEmpty()) {
+                    usu.setPersona(PersonaServicio.castEntidadNegocio(entidad.getIntPersonasList().get(0)));
+                }                
             } else {
                 usu = null;
             }
