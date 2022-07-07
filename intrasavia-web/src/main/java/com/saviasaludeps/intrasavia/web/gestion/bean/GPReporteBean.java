@@ -692,11 +692,13 @@ public class GPReporteBean extends Url {
     }
 
     public boolean isSetFecha(final List<GpReporteTarea> listaReporte, String fecha, SimpleDateFormat df) {
-        for (GpReporteTarea tarea : listaReporte) {
-            if (df.format(tarea.getFechaInicio()).equals(fecha)) {
-                return true;
+        if (listaReporte != null) {
+            for (GpReporteTarea tarea : listaReporte) {
+                if (df.format(tarea.getFechaInicio()).equals(fecha)) {
+                    return true;
+                }
             }
-        }
+        }        
         return false;
     }
 
