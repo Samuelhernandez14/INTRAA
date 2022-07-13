@@ -285,7 +285,7 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
             bean.getObjeto().setOrden(orden);
             bean.getObjeto().setId(getSolicitudRemoto().insertar(bean.getObjeto()));
             //Crear histórico
-            bean.getObjeto().setSolicitudHistorico(generarInformacionHistorico(bean.getObjeto(), SolicitudHistorico.TIPO_HISTORICO_CREACION));
+            bean.getObjeto().setSolicitudHistorico(generarInformacionHistorico(bean.getObjeto(), SolicitudHistorico.TIPO_HISTORICO_CREACION, bean.getConexion().getUsuario().getPersona().getId()));
             bean.auditoriaGuardar(bean.getObjeto().getSolicitudHistorico());
             getSolicitudHistoricoRemoto().insertar(bean.getObjeto().getSolicitudHistorico());
             //ADJUNTOS
@@ -361,7 +361,7 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
             verificarAsignarOrdenamientoFinal(bean.getObjeto(), bean);
             getSolicitudRemoto().actualizar(bean.getObjeto());
             //Crear histórico
-            bean.getObjeto().setSolicitudHistorico(generarInformacionHistorico(bean.getObjeto(), SolicitudHistorico.TIPO_HISTORICO_ACTUALIZACION));
+            bean.getObjeto().setSolicitudHistorico(generarInformacionHistorico(bean.getObjeto(), SolicitudHistorico.TIPO_HISTORICO_ACTUALIZACION, bean.getConexion().getUsuario().getPersona().getId()));
             bean.auditoriaGuardar(bean.getObjeto().getSolicitudHistorico());
             getSolicitudHistoricoRemoto().insertar(bean.getObjeto().getSolicitudHistorico());
             //ADJUNTOS
@@ -457,7 +457,7 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
             bean.auditoriaModificar(bean.getObjeto());
             getSolicitudRemoto().actualizar(bean.getObjeto());
             //Crear histórico
-            bean.getObjeto().setSolicitudHistorico(generarInformacionHistorico(bean.getObjeto(), SolicitudHistorico.TIPO_HISTORICO_ACTUALIZACION));
+            bean.getObjeto().setSolicitudHistorico(generarInformacionHistorico(bean.getObjeto(), SolicitudHistorico.TIPO_HISTORICO_ACTUALIZACION, bean.getConexion().getUsuario().getPersona().getId()));
             bean.auditoriaGuardar(bean.getObjeto().getSolicitudHistorico());
             getSolicitudHistoricoRemoto().insertar(bean.getObjeto().getSolicitudHistorico());            
             bean.addMensaje("Se actualizó un registro de manera exitosa");
@@ -480,7 +480,7 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
             verificarAsignarOrdenamientoFinal(bean.getObjeto(), bean);
             getSolicitudRemoto().actualizar(bean.getObjeto());
             //Generar histórico
-            bean.getObjeto().setSolicitudHistorico(generarInformacionHistorico(bean.getObjeto(), SolicitudHistorico.TIPO_HISTORICO_ACTUALIZACION));
+            bean.getObjeto().setSolicitudHistorico(generarInformacionHistorico(bean.getObjeto(), SolicitudHistorico.TIPO_HISTORICO_ACTUALIZACION, bean.getConexion().getUsuario().getPersona().getId()));
             bean.auditoriaGuardar(bean.getObjeto().getSolicitudHistorico());
             getSolicitudHistoricoRemoto().insertar(bean.getObjeto().getSolicitudHistorico());
             for (SolicitudHistorico historico : bean.getObjeto().getListaSolicitudHistoricos()) {
@@ -605,10 +605,10 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
         }
     }
 
-    private SolicitudHistorico generarInformacionHistorico(Solicitud sol, int tipo) {
+    private SolicitudHistorico generarInformacionHistorico(Solicitud sol, int tipo, int idPersona) {
         SolicitudHistorico historico = new SolicitudHistorico();
         historico.setSolicitud(new Solicitud(sol.getId()));
-        historico.setPersona(new Persona(sol.getPersonaSolicitante().getId()));
+        historico.setPersona(new Persona(idPersona));
         historico.setMaeEstado(sol.getMaeEstado());
         if (historico.getMaeEstado() == ESTADO_MAE_AUTORIZADO) {
             historico.setDescripcion("Autorizado por "+sol.getPersonaSistema().getNombreCompleto());

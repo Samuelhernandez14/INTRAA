@@ -365,9 +365,13 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                 }
             }
             bean.setListaAdjuntos(new ArrayList<Adjunto>());
-            /*if (bean.getObjeto().getRecurrencia() == Tarea.RECURRENCIA_NO_RECURRENTE) {
-                enviarCorreoAsignacion(bean.getObjeto());
-            }*/
+            if (bean.getObjeto().getRecurrencia() == Tarea.RECURRENCIA_NO_RECURRENTE) {
+                String asunto = "Tarea Asignado";
+                String mensaje = "El usuario "+bean.getObjeto().getPersona().getNombreCompleto() 
+                        + " le asigno la tarea "+bean.getObjeto().getId()
+                        + " - "+bean.getObjeto().getNombre();
+                enviarCorreo(bean.getObjeto().getPersona().getCorreoElectronico(),asunto,mensaje);
+            }
             NotificacionesGP notificaciones = new NotificacionesGP();
             notificaciones.procesarNotificacion(null, bean.getObjeto(), null,
                     GpConfiguracion.TIPO_NOTIFICACION_TAREA_ASIGNACION, bean.getConexion().getUsuario().getPersona());
@@ -886,7 +890,12 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             actividad.setDescripcion("Nuevo estado: " + bean.getObjeto().getEstadoStr());
             bean.auditoriaGuardar(actividad);
             getActividadRemoto().insertar(actividad);
-        }
+            String asunto = "Tarea cambio de estado";
+            String mensaje = "La tarea "+bean.getObjeto().getId()
+                    + " - "+bean.getObjeto().getNombre()
+                    + " paso a estado "+bean.getObjeto().getEstadoStr();
+            enviarCorreo(bean.getObjeto().getPersona().getCorreoElectronico(),asunto,mensaje);
+        }            
     }
 
     private void enviarCorreoAsignacion(Tarea tarea) {
@@ -975,6 +984,14 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
 
     public boolean isSetPersona(final List<Persona> list, final int id) {
         return list.stream().filter(o -> o.getId() == id).findFirst().isPresent();
+    }
+    
+    public void enviarCorreo(String email, String asunto, String mensaje) {
+        try {
+            Correo correo = new Correo(email,asunto,mensaje);
+            correo.run();
+        } catch (Exception e) {
+        }
     }
 
 }

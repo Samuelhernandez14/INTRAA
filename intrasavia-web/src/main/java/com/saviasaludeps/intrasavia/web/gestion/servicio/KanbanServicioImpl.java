@@ -319,7 +319,11 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             }
             bean.setListaAdjuntos(new ArrayList<Adjunto>());
             if (bean.getObjeto().getRecurrencia() == Tarea.RECURRENCIA_NO_RECURRENTE) {
-                enviarCorreoAsignacion(bean.getObjeto());
+                String asunto = "Tarea Asignado";
+                String mensaje = "El usuario "+bean.getObjeto().getPersona().getNombreCompleto() 
+                        + " le asigno la tarea "+bean.getObjeto().getId()
+                        + " - "+bean.getObjeto().getNombre();
+                enviarCorreo(bean.getObjeto().getPersona().getCorreoElectronico(),asunto,mensaje);
             }
             if (bean.getPersonasSeleccionadas().length == 1) {
                 bean.addMensaje("Se creo la tarea satisfactoriamente");
@@ -796,6 +800,11 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             actividad.setDescripcion("Nuevo estado: " + bean.getObjeto().getEstadoStr());
             bean.auditoriaGuardar(actividad);
             getActividadRemoto().insertar(actividad);
+            String asunto = "Tarea cambio de estado";
+            String mensaje = "La tarea "+bean.getObjeto().getId()
+                    + " - "+bean.getObjeto().getNombre()
+                    + " paso a estado "+bean.getObjeto().getEstadoStr();
+            enviarCorreo(bean.getObjeto().getPersona().getCorreoElectronico(),asunto,mensaje);
         }
     }
 
@@ -852,6 +861,14 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
 
     public boolean isSetPersona(final List<Persona> list, final int id) {
         return list.stream().filter(o -> o.getId() == id).findFirst().isPresent();
+    }
+    
+    public void enviarCorreo(String email, String asunto, String mensaje) {
+        try {
+            Correo correo = new Correo(email,asunto,mensaje);
+            correo.run();
+        } catch (Exception e) {
+        }
     }
 
 }
