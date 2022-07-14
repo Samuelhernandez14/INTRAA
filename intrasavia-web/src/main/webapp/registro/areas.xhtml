@@ -74,6 +74,7 @@
                     <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
                 </p:confirmDialog>
             </h:form>
+            
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true">
                 <h:form id="frmVer">
                     <p:panelGrid id="panelVer" style="width: 550px;">
@@ -129,6 +130,7 @@
                     </p:panelGrid>
                 </h:form>
             </p:dialog>
+            
             <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true">
                 <h:form id="frmCrear">
                     <p:panelGrid id="panelCrear">
@@ -137,7 +139,7 @@
                                 <p:outputLabel value="Área Padre" for="area"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:selectOneMenu id="area" label="Área Padre" value="#{areaBean.objeto.area}" effect="fold" editable="fase" style="width:400px;" required="true" filter="true" filterMatchMode="contains">  
+                                <p:selectOneMenu id="area" label="Área Padre" value="#{areaBean.objeto.area}" converter="areaConverterArea" effect="fold" editable="fase" style="width:400px;" required="true" filter="true" filterMatchMode="contains">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{areaBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
                                 </p:selectOneMenu>
@@ -175,7 +177,7 @@
                                 <p:outputLabel value="Lider" for="lider"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:selectOneMenu id="lider" label="Lider" value="#{areaBean.objeto.persona}" effect="fold" editable="fase" style="width:400px;" required="true" filter="true" filterMatchMode="contains">  
+                                <p:selectOneMenu id="lider" label="Lider" value="#{areaBean.objeto.persona}" converter="personaConverterArea" effect="fold" editable="fase" style="width:400px;" required="true" filter="true" filterMatchMode="contains">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{areaBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
                                 </p:selectOneMenu>
@@ -201,7 +203,7 @@
                                 <p:outputLabel value="Área Padre" for="area"/>
                             </p:column>
                             <p:column >
-                                <p:selectOneMenu id="area" label="Área Padre" value="#{areaBean.objeto.area}" effect="fold" editable="fase" style="width:400px;" required="true" filter="true" filterMatchMode="contains">  
+                                <p:selectOneMenu id="area" label="Área Padre" value="#{areaBean.objeto.area}" converter="areaConverterArea" effect="fold" editable="fase" style="width:400px;" required="true" filter="true" filterMatchMode="contains">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{areaBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
                                 </p:selectOneMenu>
@@ -239,7 +241,7 @@
                                 <p:outputLabel value="Lider" for="lider"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:selectOneMenu id="lider" label="Lider" value="#{areaBean.objeto.persona}" effect="fold" editable="fase" style="width:400px;" required="true">  
+                                <p:selectOneMenu id="lider" label="Lider" value="#{areaBean.objeto.persona}" converter="personaConverterArea" effect="fold" editable="fase" style="width:400px;" required="true">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{areaBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
                                 </p:selectOneMenu>

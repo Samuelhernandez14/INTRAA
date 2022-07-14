@@ -10,6 +10,7 @@
         <h:outputScript name="js/calendar-localization.js"/>
         <h:outputStylesheet name="css/gp.css"/>
         <center>
+            <!-- Listar -->
             <h:form id="frmProyectos">
                 <p:toolbar>
                     <f:facet name="left" >
@@ -107,6 +108,7 @@
                 </p:confirmDialog>
             </h:form>
 
+            <!-- Ver -->
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmVer">
@@ -241,6 +243,7 @@
                 </p:scrollPanel>
             </p:dialog>
 
+            <!-- Crear -->
             <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmCrear">
@@ -251,7 +254,7 @@
                                         <p:outputLabel value="Area" for="area"/>
                                     </p:column>
                                      <p:column>
-                                        <p:selectOneMenu id="area" onchange="PF('tablaWidget').filter()" value="#{proyectoBean.objeto.area}"
+                                         <p:selectOneMenu id="area" onchange="PF('tablaWidget').filter()" value="#{proyectoBean.objeto.area}" converter="areaConverterProyecto"
                                                              effect="fade" var="a" style="width:95%" filter="true" filterMatchMode="contains" required="true">
                                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                                 <f:selectItems value="#{proyectoBean.listaAreas}" var="area" itemLabel="#{area.nombre}" itemValue="#{area}" />
@@ -269,7 +272,7 @@
                                     </p:column>
                                     <p:column>
                                         <p:selectOneMenu id="responsable" onchange="PF('tablaWidget').filter()" value="#{proyectoBean.objeto.persona}"
-                                                             effect="fade" var="p" style="width:95%" filter="true" filterMatchMode="contains">
+                                                         converter="personaConverterProyecto" effect="fade" var="p" style="width:95%" filter="true" filterMatchMode="contains">
                                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                                 <f:selectItems value="#{proyectoBean.listaPersonas}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona}" />
                                                 <p:column>
@@ -371,6 +374,7 @@
                 </p:scrollPanel>
             </p:dialog>
 
+            <!-- Editar -->
             <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" width="90%" dynamic="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmEditar">
@@ -538,6 +542,7 @@
                 </p:scrollPanel>
             </p:dialog>
 
+            <!-- Crear Carpeta -->
             <p:dialog header="Crear Carpeta"  widgetVar="dialogoCrearAgrupador" appendTo="@(body)" modal="true" width="60%" dynamic="true">
                 <p:scrollPanel mode="native" style="height:205px">
                     <h:form id="frmCrearAgrupador">
@@ -577,6 +582,7 @@
                 </p:scrollPanel> 
             </p:dialog>
 
+            <!-- Editar Carpeta -->
             <p:dialog header="Editar Carpeta"  widgetVar="dialogoEditarAgrupador" appendTo="@(body)" modal="true" width="60%" dynamic="true">
                 <p:scrollPanel mode="native" style="height:205px">
                     <h:form id="frmEditarAgrupador">
@@ -615,7 +621,6 @@
                     </h:form>
                 </p:scrollPanel> 
             </p:dialog>
-
         </center>
     </ui:define>
 </ui:composition>
