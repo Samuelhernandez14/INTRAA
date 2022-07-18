@@ -320,7 +320,9 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
         try {
             for (int x = 0; x <= (bean.getPersonasSeleccionadas().length - 1); x++) {
                 bean.getObjeto().setId(null);
-                bean.getObjeto().setPersona(new Persona(bean.getPersonasSeleccionadas()[x]));
+                Persona persona = getPersonaRemoto().consultar(bean.getPersonasSeleccionadas()[x]);
+                bean.getObjeto().setPersona(persona);
+                
                 if (bean.getObjeto().getRecurrencia() != Tarea.RECURRENCIA_NO_RECURRENTE) {
                     bean.getObjeto().setEstado(Tarea.ESTADO_EN_PROCESO);
                 } else {
@@ -366,7 +368,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             }
             bean.setListaAdjuntos(new ArrayList<Adjunto>());
             if (bean.getObjeto().getRecurrencia() == Tarea.RECURRENCIA_NO_RECURRENTE) {
-                String asunto = "Tarea Asignado";
+                String asunto = "Tarea Asignada";
                 String mensaje = "El usuario "+bean.getObjeto().getPersona().getNombreCompleto() 
                         + " le asigno la tarea "+bean.getObjeto().getId()
                         + " - "+bean.getObjeto().getNombre();

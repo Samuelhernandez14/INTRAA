@@ -452,7 +452,7 @@
                                         <p:outputLabel value="Area" for="area"/>
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu id="area" label="Area" value="#{personaBean.objeto.area}" effect="fold" editable="fase" style="width:300px;" required="true" filter="true" filterMatchMode="contains">  
+                                        <p:selectOneMenu id="area" label="Area" value="#{personaBean.objeto.area}" effect="fold" editable="fase" style="width:300px;" required="true" filter="true" filterMatchMode="contains" converter="areaConverterPersona">  
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                             <f:selectItems value="#{personaBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
                                         </p:selectOneMenu>
@@ -689,7 +689,7 @@
                                         <p:outputLabel value="Area" for="area"/>
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu id="area" label="Area" value="#{personaBean.objeto.area}" effect="fold" editable="fase" style="width:300px;" required="true" filter="true" filterMatchMode="contains">  
+                                        <p:selectOneMenu id="area" label="Area" value="#{personaBean.objeto.area}" effect="fold" editable="fase" style="width:300px;" required="true" filter="true" filterMatchMode="contains" converter="areaConverterPersona">  
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                             <f:selectItems value="#{personaBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
                                         </p:selectOneMenu>

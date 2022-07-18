@@ -75,7 +75,7 @@
                         <p:row>
                             <p:column headerText="Nombre" colspan="1" filterBy="#{obj.proyecto.id}" class="mw100" >
                                 <f:facet name="filter">
-                                    <p:selectOneMenu onchange="PF('tablaWidget').filter()" value="#{tareaBean.objeto.proyecto}"
+                                    <p:selectOneMenu onchange="PF('tablaWidget').filter()" value="#{tareaBean.objeto.proyecto}" converter="proyectoConverterTarea"
                                                      effect="fade" var="p" style="width:95%" filter="true" filterMatchMode="contains">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{tareaBean.listaProyectos}" var="proyecto" itemLabel="#{proyecto.nombre}" itemValue="#{proyecto}" />
@@ -486,7 +486,7 @@
                                         <p:outputLabel value="Nombre" for="proyecto"/>
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu id="proyecto" value="#{tareaBean.objeto.proyecto}"
+                                        <p:selectOneMenu id="proyecto" value="#{tareaBean.objeto.proyecto}" converter="proyectoConverterTarea"
                                                          effect="fade" var="p" style="width:95%" filter="true" filterMatchMode="contains">
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                             <f:selectItems value="#{tareaBean.listaProyectos}" var="proyecto" itemLabel="#{proyecto.nombre}" itemValue="#{proyecto}" />
@@ -552,7 +552,7 @@
                                         <p:outputLabel value="Carpeta"/>
                                     </p:column>
                                     <p:column class="w50">
-                                        <p:selectOneMenu id="agrupadorCreacion" label="Agrupador" value="#{tareaBean.objeto.agrupador}" 
+                                        <p:selectOneMenu id="agrupadorCreacion" label="Agrupador" value="#{tareaBean.objeto.agrupador}" converter="agrupadorConverterTarea"
                                                          effect="fold" editable="fase" required="true" rendered="true"
                                                          requiredMessage="Carpeta : Este campo es obligatorio." >  
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
@@ -1565,7 +1565,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:selectOneMenu id="areas" value="#{tareaBean.objeto.area}"
-                                                     effect="fade" var="a" style="width:95%;min-width:100px;" filter="true" filterMatchMode="contains">
+                                                     effect="fade" var="a" style="width:95%;min-width:100px;" filter="true" filterMatchMode="contains" converter="areaConverterTarea">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{tareaBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}"/>
                                         <p:ajax listener="#{tareaBean.cargarPersonasFiltro(tareaBean.objeto.area.id)}" update="personasFiltro" />
@@ -1585,7 +1585,7 @@
                                 </p:column>
                                 <p:column>
                                     <p:selectOneMenu id="personasFiltro" value="#{tareaBean.objeto.persona}" required="true"
-                                                     effect="fade" var="per" style="width:99%;min-width:100px;" filter="true" filterMatchMode="contains">
+                                                     effect="fade" var="per" style="width:99%;min-width:100px;" filter="true" filterMatchMode="contains" converter="personaConverterTarea">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{tareaBean.listaPersonas}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona}" />
                                         <p:ajax update="datosNuevoAsignado" />

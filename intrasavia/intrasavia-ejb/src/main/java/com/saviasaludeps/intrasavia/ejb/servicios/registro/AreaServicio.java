@@ -295,10 +295,10 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
             String strQuery = "SELECT DISTINCT ar.* FROM gp_tareas t "
                         + "INNER JOIN gp_agrupadores a ON a.id= t.gp_agrupadores_id "
                         + "INNER JOIN gp_proyectos p ON p.id = a.gp_proyectos_id " 
-                        + "INNER JOIN personas per "
+                        + "INNER JOIN int_personas per "
                         + "ON (per.areas_id = p.personas_id OR per.areas_id = p.personas_id_crea "
                         + "OR t.personas_id_crea = p.personas_id) "
-                        + "INNER JOIN areas ar ON ar.personas_id = per.id "
+                        + "INNER JOIN int_areas ar ON ar.personas_id = per.id "
                         + "WHERE ar.empresas_id = :empresa_id ";
             if (areaId!=null || areaCargoId!=null || areaCargoId!=null){
                 strQuery +="AND ( ";

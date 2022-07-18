@@ -287,7 +287,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                 strQuery += "t." + paramConsulta.getOrden() + " "
                         + (paramConsulta.isAscendente() ? "ASC" : "DESC");
             } else {
-                strQuery += "t.fechaInicio ASC";
+                strQuery += "t.fechaInicio DESC";
             }
             Query query = getEntityManager().createQuery(strQuery);
             query.setFirstResult(paramConsulta.getPrimerRegistro());
