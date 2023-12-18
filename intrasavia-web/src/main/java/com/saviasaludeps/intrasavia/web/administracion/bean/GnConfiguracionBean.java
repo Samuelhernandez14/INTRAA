@@ -19,8 +19,7 @@ import org.primefaces.PrimeFaces;
 import org.primefaces.event.RowEditEvent;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
-import org.primefaces.model.SortOrder;
-import org.springframework.web.servlet.support.RequestContext;
+import org.primefaces.model.SortMeta;
 
 
 /**
@@ -45,14 +44,19 @@ public class GnConfiguracionBean extends Url {
             super.setModulo(mod);
 
             lazyGnConfiguracion = new LazyDataModel<GnConfiguracion>() {
+                
                 private List<GnConfiguracion> gnConfiguraciones;
+                
+                @Override
+                public int count(Map<String, FilterMeta> filtros) {
+                    return getParamConsulta().getCantidadRegistros();
+                }
 
                 @Override
-                public List<GnConfiguracion> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
+                public List<GnConfiguracion> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
-                    getParamConsulta().setOrden(orden);
-                    getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsulta().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
                     getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     gnConfiguraciones = getRegistros();
@@ -61,8 +65,8 @@ public class GnConfiguracionBean extends Url {
                 }
 
                 @Override
-                public Object getRowKey(GnConfiguracion configuracionObj) {
-                    return configuracionObj.getId();
+                public String getRowKey(GnConfiguracion configuracion) {
+                    return configuracion.getId().toString();
                 }
 
                 @Override

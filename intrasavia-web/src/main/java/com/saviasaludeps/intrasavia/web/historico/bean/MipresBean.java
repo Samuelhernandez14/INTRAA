@@ -30,7 +30,7 @@ import javax.faces.bean.ViewScoped;
 import org.primefaces.PrimeFaces;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
-import org.primefaces.model.SortOrder;
+import org.primefaces.model.SortMeta;
 
 /**
  *
@@ -74,13 +74,17 @@ public class MipresBean extends Url {
             lazyMipres = new LazyDataModel<CtMipresPrescripcionObj>() {
 
                 private List<CtMipresPrescripcionObj> vendedores;
+                
+                @Override
+                public int count(Map<String, FilterMeta> filtros) {
+                    return getParamConsulta().getCantidadRegistros();
+                }
 
                 @Override
-                public List<CtMipresPrescripcionObj> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
+                public List<CtMipresPrescripcionObj> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
-                    getParamConsulta().setOrden(orden);
-                    getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsulta().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
                     getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     vendedores = getRegistros();
@@ -89,8 +93,8 @@ public class MipresBean extends Url {
                 }
 
                 @Override
-                public Object getRowKey(CtMipresPrescripcionObj vendedor) {
-                    return vendedor.getId();
+                public String getRowKey(CtMipresPrescripcionObj vendedor) {
+                    return vendedor.getId().toString();
                 }
 
                 @Override

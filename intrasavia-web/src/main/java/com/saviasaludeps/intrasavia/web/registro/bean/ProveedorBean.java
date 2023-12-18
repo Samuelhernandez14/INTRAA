@@ -22,8 +22,7 @@ import java.util.Map;
 import org.primefaces.PrimeFaces;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
-import org.primefaces.model.SortOrder;
-import org.springframework.web.servlet.support.RequestContext;
+import org.primefaces.model.SortMeta;
 
 /**
  *
@@ -55,12 +54,17 @@ public class ProveedorBean extends Url {
             lazyProveedor = new LazyDataModel<Proveedor>() {
 
                 private List<Proveedor> lista;
+                
                 @Override
-                public List<Proveedor> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
+                public int count(Map<String, FilterMeta> filtros) {
+                    return getParamConsulta().getCantidadRegistros();
+                }
+                
+                @Override
+                public List<Proveedor> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
-                    getParamConsulta().setOrden(orden);
-                    getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsulta().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
                     getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     lista = getRegistros();
@@ -69,8 +73,8 @@ public class ProveedorBean extends Url {
                 }
 
                 @Override
-                public Object getRowKey(Proveedor objeto) {
-                    return objeto.getId();
+                public String getRowKey(Proveedor objeto) {
+                    return objeto.getId().toString();
                 }
 
                 @Override

@@ -27,7 +27,7 @@ import org.primefaces.PrimeFaces;
 import org.primefaces.event.SelectEvent;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
-import org.primefaces.model.SortOrder;
+import org.primefaces.model.SortMeta;
 
 /**
  *
@@ -74,12 +74,17 @@ public class PersonaBean extends Url {
             lazyPersona = new LazyDataModel<Persona>() {
 
                 private List<Persona> personaes;
+
                 @Override
-                public List<Persona> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
+                public int count(Map<String, FilterMeta> filtros) {
+                    return getParamConsulta().getCantidadRegistros();
+                }
+
+                @Override
+                public List<Persona> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
-                    getParamConsulta().setOrden(orden);
-                    getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsulta().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
                     getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     personaes = getRegistros();
@@ -88,8 +93,8 @@ public class PersonaBean extends Url {
                 }
 
                 @Override
-                public Object getRowKey(Persona persona) {
-                    return persona.getId();
+                public String getRowKey(Persona persona) {
+                    return persona.getId().toString();
                 }
 
                 @Override
@@ -103,6 +108,44 @@ public class PersonaBean extends Url {
                     return null;
                 }
 
+            };
+            lazyUsuario = new LazyDataModel<Usuario>() {
+
+                private List<Usuario> usuarios;
+                
+                @Override
+                public int count(Map<String, FilterMeta> filtros) {
+                    return getParamConsultaUsuarios().getCantidadRegistros();
+                }
+
+                @Override
+                public List<Usuario> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
+                    //usamos el mismo getParamConsulta pero validamos si debemos cambiarlo
+                    getParamConsultaUsuarios().setPrimerRegistro(primerRegistro);
+                    getParamConsultaUsuarios().setRegistrosPagina(registrosPagina);
+                    getParamConsultaUsuarios().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
+                    refrescarUsuario();
+                    usuarios = getListaUsuarios();
+                    setRowCount(getParamConsultaUsuarios().getCantidadRegistros());
+                    return usuarios;
+                }
+
+                @Override
+                public String getRowKey(Usuario usuario) {
+                    return usuario.getId().toString();
+                }
+
+                @Override
+                public Usuario getRowData(String usuarioId) {
+                    Integer id = Integer.valueOf(usuarioId);
+                    for (Usuario usuario : usuarios) {
+                        if (id.equals(usuario.getId())) {
+                            return usuario;
+                        }
+                    }
+                    return null;
+                }
             };
         }
     }
@@ -142,9 +185,9 @@ public class PersonaBean extends Url {
     }
 
     public String getTipoDocumento(int id) {
-        try{
+        try {
             return hashTiposDocumento.get(id).getNombre();
-        }catch(Exception e){
+        } catch (Exception e) {
             return "";
         }
     }
@@ -164,11 +207,11 @@ public class PersonaBean extends Url {
     public List<GnMaestro> getListaCargos() {
         return listaCargos;
     }
-    
+
     public String getCargo(int id) {
-        try{
+        try {
             return hashCargos.get(id).getNombre();
-        }catch(Exception e){
+        } catch (Exception e) {
             return "";
         }
     }
@@ -188,11 +231,11 @@ public class PersonaBean extends Url {
     public List<GnMaestro> getListaTiposPersona() {
         return listaTiposPersona;
     }
-    
+
     public String getTipoPersona(int id) {
-        try{
+        try {
             return hashTiposPersona.get(id).getNombre();
-        }catch(Exception e){
+        } catch (Exception e) {
             return "";
         }
     }
@@ -212,11 +255,11 @@ public class PersonaBean extends Url {
     public List<GnMaestro> getListaSedes() {
         return listaSedes;
     }
-    
+
     public String getSede(int id) {
-        try{
+        try {
             return hashSedes.get(id).getNombre();
-        }catch(Exception e){
+        } catch (Exception e) {
             return "";
         }
     }
@@ -244,11 +287,11 @@ public class PersonaBean extends Url {
     public List<GnMaestro> getListaEstados() {
         return listaEstados;
     }
-    
+
     public String getEstado(int id) {
-        try{
+        try {
             return hashEstados.get(id).getNombre();
-        }catch(Exception e){
+        } catch (Exception e) {
             return "";
         }
     }
@@ -284,15 +327,15 @@ public class PersonaBean extends Url {
     public HashMap<Integer, Usuario> getHashUsuarios() {
         return hashUsuarios;
     }
-    
+
     public String getUsuario(int id) {
-        try{
+        try {
             return hashUsuarios.get(id).getUsuario();
-        }catch(Exception e){
+        } catch (Exception e) {
             return "";
         }
     }
-    
+
     public void setHashUsuarios(HashMap<Integer, Usuario> hashUsuarios) {
         this.hashUsuarios = hashUsuarios;
     }
@@ -304,16 +347,6 @@ public class PersonaBean extends Url {
     public void setListaRoles(List<Rol> listaRoles) {
         this.listaRoles = listaRoles;
     }
-    
-//    public void setObjeto(Usuario objeto) {
-//        seleccionRoles = new ArrayList();
-//        if(objeto != null && objeto.getListaRoles() != null && objeto.getListaRoles().size() > 0){
-//            for (UsuarioRol rol : objeto.getListaRoles()) {
-//                seleccionRoles.add(rol.getRol().getId());
-//            }
-//        }
-//        this.objeto = objeto;
-//    }
 
     public List<Integer> getSeleccionRoles() {
         return seleccionRoles;
@@ -362,7 +395,7 @@ public class PersonaBean extends Url {
     public void setRolesList(List<Rol> rolesList) {
         this.rolesList = rolesList;
     }
-    
+
     public void listar() {
         super.setAccion(Url.ACCION_LISTAR);
         procesoFinal();
@@ -372,7 +405,7 @@ public class PersonaBean extends Url {
         super.setAccion(Url.ACCION_LISTAR);
         getPersonaServicio().Accion(this);
     }
-    
+
     public void refrescarUsuario() {
         super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_LISTAR);
@@ -390,7 +423,7 @@ public class PersonaBean extends Url {
 
     public void crear() {
         super.setAccion(ACCION_CREAR);
-        getPersonaServicio().Accion(this);        
+        getPersonaServicio().Accion(this);
         PrimeFaces.current().ajax().update("frmCrear");
         PrimeFaces.current().executeScript("PF('dialogoCrear').show()");
         procesoFinal();
@@ -432,7 +465,7 @@ public class PersonaBean extends Url {
         getPersonaServicio().Accion(this);
         procesoFinal();
     }
-    
+
     private void procesoFinal() {
         if (!super.isError()) {
             switch (getAccion()) {
@@ -456,13 +489,13 @@ public class PersonaBean extends Url {
                         case Url.ACCION_CREAR:
                         case Url.ACCION_GUARDAR:
                             crearLog(getObjeto().toString());
-                    }                    
+                    }
                     break;
             }
         }
-        generarMensajes();        
+        generarMensajes();
     }
-    
+
     public void listarUsuarioCrear() {
         super.setAccion(Url.ACCION_ADICIONAL_1);
         super.setDoAccion(Url.ACCION_LISTAR);
@@ -473,7 +506,7 @@ public class PersonaBean extends Url {
         PrimeFaces.current().executeScript("PF('dialogoUsuarioCrear').show()");
         procesoFinal();
     }
-    
+
     public void listarUsuarioEditar() {
         super.setAccion(Url.ACCION_ADICIONAL_1);
         super.setDoAccion(Url.ACCION_LISTAR);
@@ -484,7 +517,7 @@ public class PersonaBean extends Url {
         PrimeFaces.current().executeScript("PF('dialogoUsuarioEditar').show()");
         procesoFinal();
     }
-    
+
     public void usuarioAsignado() {
         if (objeto.getUsuario() != null) {
             objeto.setUsuarioAsignado(true);
@@ -492,46 +525,12 @@ public class PersonaBean extends Url {
             objeto.setUsuarioAsignado(false);
         }
     }
-    
+
     public void consultarUsuario() {
         this.setParamConsultaUsuarios(new ParamConsulta());
         this.getParamConsultaUsuarios().setEmpresaId(super.getConexion().getEmpresa().getId());
-
-        lazyUsuario = new LazyDataModel<Usuario>() {
-            private List<Usuario> usuarios;
-
-            @Override
-            public List<Usuario> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
-                //usamos el mismo getParamConsulta pero validamos si debemos cambiarlo
-                getParamConsultaUsuarios().setPrimerRegistro(primerRegistro);
-                getParamConsultaUsuarios().setRegistrosPagina(registrosPagina);
-                getParamConsultaUsuarios().setOrden(orden);
-                getParamConsultaUsuarios().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
-                getParamConsultaUsuarios().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
-                refrescarUsuario();
-                usuarios = getListaUsuarios();
-                setRowCount(getParamConsultaUsuarios().getCantidadRegistros());
-                return usuarios;
-            }
-
-            @Override
-            public Object getRowKey(Usuario usuario) {
-                return usuario.getId();
-            }
-
-            @Override
-            public Usuario getRowData(String usuarioId) {
-                Integer id = Integer.valueOf(usuarioId);
-                for (Usuario usuario : usuarios) {
-                    if (id.equals(usuario.getId())) {
-                        return usuario;
-                    }
-                }
-                return null;
-            }
-        };
     }
-    
+
     public void onRowSelectCrear(SelectEvent event) {
         Usuario usuario = (Usuario) event.getObject();
         this.getObjeto().setUsuario(usuario);
@@ -547,7 +546,7 @@ public class PersonaBean extends Url {
         PrimeFaces.current().ajax().update("frmUsuarioCrear:tablaRegistros");
         PrimeFaces.current().executeScript("PF('dialogoUsuarioCrear').hide();");
     }
-    
+
     public void onRowSelectEditar(SelectEvent event) {
         Usuario usuario = (Usuario) event.getObject();
         this.getObjeto().setUsuario(usuario);
@@ -563,8 +562,8 @@ public class PersonaBean extends Url {
         PrimeFaces.current().executeScript("PF('dialogoUsuarioEditar').hide();");
         PrimeFaces.current().ajax().update("frmEditar:pnlUsuario");
     }
-    
-    public void crearUsuario(){
+
+    public void crearUsuario() {
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_CREAR);
         getPersonaServicio().Accion(this);
@@ -572,7 +571,7 @@ public class PersonaBean extends Url {
         PrimeFaces.current().executeScript("PF('dialogoUsuarioNuevo').show()");
         procesoFinal();
     }
-    
+
     public void guardarUsuario() {
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_GUARDAR);
@@ -582,5 +581,5 @@ public class PersonaBean extends Url {
         }
         procesoFinal();
     }
-    
+
 }

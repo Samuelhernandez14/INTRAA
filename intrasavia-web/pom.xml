@@ -31,15 +31,6 @@
         </repository>
     </repositories>
     <dependencies>
-        <!-- https://mvnrepository.com/artifact/org.primefaces/primefaces 
-        Version 8.0 con jquery vulnerable se instala manualmente la dependencia        
-        <dependency>
-            <groupId>org.primefaces</groupId>
-            <artifactId>primefaces</artifactId>
-            <version>8.0</version>
-            <type>jar</type>
-        </dependency>
-        -->
         <dependency>
             <groupId>commons-io</groupId>
             <artifactId>commons-io</artifactId>
@@ -196,11 +187,10 @@
             <artifactId>all-themes</artifactId>
             <version>1.0.10</version>
         </dependency>
-        <!-- https://mvnrepository.com/artifact/org.primefaces.extensions/primefaces-extensions -->
         <dependency>
-            <groupId>org.primefaces.extensions</groupId>
-            <artifactId>primefaces-extensions</artifactId>
-            <version>8.0.4</version>
+            <groupId>org.primefaces</groupId>
+            <artifactId>primefaces</artifactId>
+            <version>13.0.3</version>
         </dependency>
         <dependency>
             <groupId>${project.groupId}</groupId>

@@ -25,7 +25,7 @@ import org.primefaces.PrimeFaces;
 import org.primefaces.event.FileUploadEvent;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
-import org.primefaces.model.SortOrder;
+import org.primefaces.model.SortMeta;
 import org.primefaces.model.file.UploadedFile;
 
 /**
@@ -289,16 +289,20 @@ public class ModuloBean extends Url {
         setObjetoModVer(new ModuloVersion());
         getObjetoModVer().setModulo(new Modulo(id));
         lazyModuloVersion = new LazyDataModel<ModuloVersion>() {
+            
             private List<ModuloVersion> moduloVersiones;
+            
+            @Override
+            public int count(Map<String, FilterMeta> filtros) {
+                return getParamConsulta().getCantidadRegistros();
+            }
 
             @Override
-            public List<ModuloVersion> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
-                //usamos el mismo getParamConsulta pero validamos si debemos cambiarlo
-                filtros.put("id", new FilterMeta("id", String.valueOf(getObjetoModVer().getModulo().getId())));
+            public List<ModuloVersion> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
+                filtros.put("id", FilterMeta.builder().field("id").filterValue(String.valueOf(getObjetoModVer().getModulo().getId())).build());
                 getParamConsulta().setPrimerRegistro(primerRegistro);
                 getParamConsulta().setRegistrosPagina(registrosPagina);
-                getParamConsulta().setOrden(orden);
-                getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                getParamConsulta().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
                 getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                 refrescarModVersion();
                 moduloVersiones = getListModuloVersion();
@@ -307,8 +311,8 @@ public class ModuloBean extends Url {
             }
 
             @Override
-            public Object getRowKey(ModuloVersion moduloVersion) {
-                return moduloVersion.getId();
+            public String getRowKey(ModuloVersion moduloVersion) {
+                return moduloVersion.getId().toString();
             }
 
             @Override
@@ -352,16 +356,20 @@ public class ModuloBean extends Url {
         getObjetoModMan().setActual(true);
         this.setParamConsultaManual(new ParamConsulta());
         lazyManual = new LazyDataModel<ModuloManual>() {
+            
             private List<ModuloManual> moduloManuales;
+            
+            @Override
+            public int count(Map<String, FilterMeta> filtros) {
+                return getParamConsultaManual().getCantidadRegistros();
+            }
 
             @Override
-            public List<ModuloManual> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
-                //usamos el mismo getParamConsulta pero validamos si debemos cambiarlo
-                filtros.put("id", new FilterMeta("id", String.valueOf(getObjetoModMan().getModulo().getId())));
+            public List<ModuloManual> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros){
+                filtros.put("id", FilterMeta.builder().field("id").filterValue(String.valueOf(getObjetoModMan().getModulo().getId())).build());
                 getParamConsultaManual().setPrimerRegistro(primerRegistro);
                 getParamConsultaManual().setRegistrosPagina(registrosPagina);
-                getParamConsultaManual().setOrden(orden);
-                getParamConsultaManual().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                getParamConsultaManual().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
                 getParamConsultaManual().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                 refrescarModManual();
                 moduloManuales = getListModuloManual();
@@ -370,8 +378,8 @@ public class ModuloBean extends Url {
             }
 
             @Override
-            public Object getRowKey(ModuloManual moduloManual) {
-                return moduloManual.getId();
+            public String getRowKey(ModuloManual moduloManual) {
+                return moduloManual.getId().toString();
             }
 
             @Override

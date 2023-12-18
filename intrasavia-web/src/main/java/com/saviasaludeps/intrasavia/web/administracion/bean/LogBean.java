@@ -21,7 +21,7 @@ import java.util.Map;
 import org.primefaces.PrimeFaces;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
-import org.primefaces.model.SortOrder;
+import org.primefaces.model.SortMeta;
 
 /**
  *
@@ -59,14 +59,19 @@ public class LogBean extends Url {
             lazyLog = new LazyDataModel<GnLog>() {
 
                 private List<GnLog> logs;
+                
                 @Override
-                public List<GnLog> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
+                public int count(Map<String, FilterMeta> filtros) {
+                    return getParamConsulta().getCantidadRegistros();
+                }
+                
+                @Override
+                public List<GnLog> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setParametroConsulta1(fechaInicio);
                     getParamConsulta().setParametroConsulta2(fechaFin);
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
-                    getParamConsulta().setOrden(orden);
-                    getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsulta().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
                     getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     logs = getRegistros();
@@ -75,8 +80,8 @@ public class LogBean extends Url {
                 }
 
                 @Override
-                public Object getRowKey(GnLog log) {
-                    return log.getId();
+                public String getRowKey(GnLog log) {
+                    return log.getId().toString();
                 }
 
                 @Override

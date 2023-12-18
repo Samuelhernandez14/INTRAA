@@ -40,6 +40,7 @@ import net.sf.jasperreports.engine.JasperRunManager;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.primefaces.PrimeFaces;
 import org.primefaces.model.FilterMeta;
+import org.primefaces.model.SortMeta;
 /**
  *
  * @author rpalacic (SystemTech Integral)
@@ -60,8 +61,6 @@ public class OrdenBean extends Url implements Serializable{
     private HashMap<Integer, Area> hashAreas;
     private List<Proveedor> listaProveedores;
     private HashMap<Integer, Proveedor> hashProveedores;
-//    private List<Persona> listaPersonas;
-//    private HashMap<Integer, Persona> hashPersonas;
     //Maestros
     private HashMap<Integer, GnMaestro> hashMaeTiposDocumento;
     private HashMap<Integer, GnMaestro> hashMaeTiposOrden;
@@ -82,13 +81,17 @@ public class OrdenBean extends Url implements Serializable{
             lazyOrden = new LazyDataModel<Orden>() {
 
                 private List<Orden> vendedores;
+                
+                @Override
+                public int count(Map<String, FilterMeta> filtros) {
+                    return getParamConsulta().getCantidadRegistros();
+                }
 
                 @Override
-                public List<Orden> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
+                public List<Orden> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
-                    getParamConsulta().setOrden(orden);
-                    getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsulta().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
                     getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     vendedores = getRegistros();
@@ -97,8 +100,8 @@ public class OrdenBean extends Url implements Serializable{
                 }
 
                 @Override
-                public Object getRowKey(Orden vendedor) {
-                    return vendedor.getId();
+                public String getRowKey(Orden vendedor) {
+                    return vendedor.getId().toString();
                 }
 
                 @Override
@@ -372,7 +375,7 @@ public class OrdenBean extends Url implements Serializable{
             byte[] bytes = JasperRunManager.runReportToPdf(is, parameters, beanColDataSource);
             InputStream stream = new ByteArrayInputStream(bytes);
             stream.mark(0); //remember to this position!
-            streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", "Reporte.pdf");
+            streamedContent2 = DefaultStreamedContent.builder().stream(()-> stream).contentType("application/pdf").name("Reporte.pdf").build();
             
         } catch (JRException ex) {
             streamedContent2 = null;

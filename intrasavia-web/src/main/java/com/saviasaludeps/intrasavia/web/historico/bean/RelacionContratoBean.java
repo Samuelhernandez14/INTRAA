@@ -22,7 +22,7 @@ import javax.faces.bean.ViewScoped;
 import org.primefaces.PrimeFaces;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
-import org.primefaces.model.SortOrder;
+import org.primefaces.model.SortMeta;
 
 /**
  *
@@ -53,13 +53,17 @@ public class RelacionContratoBean extends Url {
             lazyAfiliado = new LazyDataModel<Contrato>() {
 
                 private List<Contrato> contratos;
+                
+                @Override
+                public int count(Map<String, FilterMeta> filtros) {
+                    return getParamConsulta().getCantidadRegistros();
+                }
 
                 @Override
-                public List<Contrato> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
+                public List<Contrato> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
-                    getParamConsulta().setOrden(orden);
-                    getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsulta().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
                     getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     contratos = getRegistros();
@@ -68,8 +72,8 @@ public class RelacionContratoBean extends Url {
                 }
 
                 @Override
-                public Object getRowKey(Contrato contrato) {
-                    return contrato.getId();
+                public String getRowKey(Contrato contrato) {
+                    return contrato.getId().toString();
                 }
 
                 @Override

@@ -23,7 +23,6 @@ import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import org.primefaces.model.LazyDataModel;
-import org.primefaces.model.SortOrder;
 import com.saviasaludeps.intrasavia.web.historico.servicio.ContratoIpsServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_ADICIONAL_1;
@@ -38,8 +37,8 @@ import java.nio.file.Paths;
 import org.primefaces.PrimeFaces;
 import org.primefaces.model.DefaultStreamedContent;
 import org.primefaces.model.FilterMeta;
+import org.primefaces.model.SortMeta;
 import org.primefaces.model.StreamedContent;
-import org.springframework.web.servlet.support.RequestContext;
 
 /**
  *
@@ -83,13 +82,17 @@ public class ContratoIpsBean extends Url {
             lazyContrato = new LazyDataModel<CoContratoIps>() {
 
                 private List<CoContratoIps> vendedores;
+                
+                @Override
+                public int count(Map<String, FilterMeta> filtros) {
+                    return getParamConsulta().getCantidadRegistros();
+                }
 
                 @Override
-                public List<CoContratoIps> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
+                public List<CoContratoIps> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
-                    getParamConsulta().setOrden(orden);
-                    getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsulta().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
                     getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     vendedores = getRegistros();
@@ -98,8 +101,8 @@ public class ContratoIpsBean extends Url {
                 }
 
                 @Override
-                public Object getRowKey(CoContratoIps vendedor) {
-                    return vendedor.getId();
+                public String getRowKey(CoContratoIps vendedor) {
+                    return vendedor.getId().toString();
                 }
 
                 @Override
@@ -414,9 +417,9 @@ public class ContratoIpsBean extends Url {
             InputStream stream = new ByteArrayInputStream(bytes);
             stream.mark(0); //remember to this position!
             if(nombre.contains("pdf")|| nombre.contains("PDF")){
-                streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", nombre);
+                streamedContent2 = DefaultStreamedContent.builder().stream(()-> stream).contentType("application/pdf").name(nombre).build();
             }else{
-                streamedContent2 = new DefaultStreamedContent(stream, "application/xls", nombre);
+                streamedContent2 = DefaultStreamedContent.builder().stream(()-> stream).contentType("application/xls").name(nombre).build();
             }
         } catch (IOException ex) {
             streamedContent2 = null;

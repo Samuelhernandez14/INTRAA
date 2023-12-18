@@ -25,7 +25,7 @@ import javax.faces.bean.ViewScoped;
 import org.primefaces.PrimeFaces;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
-import org.primefaces.model.SortOrder;
+import org.primefaces.model.SortMeta;
 
 /**
  *
@@ -69,32 +69,36 @@ public class ProyectoBean extends Url {
             super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
             lazyProyecto = new LazyDataModel<Proyecto>() {
 
-                private List<Proyecto> vendedores;
+                private List<Proyecto> proyectos;
+                
+                @Override
+                public int count(Map<String, FilterMeta> filtros) {
+                    return getParamConsulta().getCantidadRegistros();
+                }
 
                 @Override
-                public List<Proyecto> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
+                public List<Proyecto> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
-                    getParamConsulta().setOrden(orden);
-                    getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsulta().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
                     getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
-                    vendedores = getRegistros();
+                    proyectos = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
-                    return vendedores;
+                    return proyectos;
                 }
 
                 @Override
-                public Object getRowKey(Proyecto vendedor) {
-                    return vendedor.getId();
+                public String getRowKey(Proyecto proyecto) {
+                    return proyecto.getId().toString();
                 }
 
                 @Override
-                public Proyecto getRowData(String vendedorId) {
-                    Integer id = Integer.valueOf(vendedorId);
-                    for (Proyecto vendedor : vendedores) {
-                        if (id.equals(vendedor.getId())) {
-                            return vendedor;
+                public Proyecto getRowData(String proyectoId) {
+                    Integer id = Integer.valueOf(proyectoId);
+                    for (Proyecto proyecto : proyectos) {
+                        if (id.equals(proyecto.getId())) {
+                            return proyecto;
                         }
                     }
                     return null;

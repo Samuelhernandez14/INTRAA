@@ -34,7 +34,7 @@ import org.primefaces.PrimeFaces;
 import org.primefaces.model.DefaultStreamedContent;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
-import org.primefaces.model.SortOrder;
+import org.primefaces.model.SortMeta;
 import org.primefaces.model.StreamedContent;
 
 /**
@@ -77,13 +77,17 @@ public class AfiliadoBean extends Url {
             lazyAfiliado = new LazyDataModel<AfAfiliado>() {
 
                 private List<AfAfiliado> vendedores;
+                
+                @Override
+                public int count(Map<String, FilterMeta> filtros) {
+                    return getParamConsulta().getCantidadRegistros();
+                }
 
                 @Override
-                public List<AfAfiliado> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
+                public List<AfAfiliado> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
-                    getParamConsulta().setOrden(orden);
-                    getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsulta().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
                     getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     vendedores = getRegistros();
@@ -92,8 +96,8 @@ public class AfiliadoBean extends Url {
                 }
 
                 @Override
-                public Object getRowKey(AfAfiliado vendedor) {
-                    return vendedor.getId();
+                public String getRowKey(AfAfiliado vendedor) {
+                    return vendedor.getId().toString();
                 }
 
                 @Override
@@ -329,12 +333,11 @@ public class AfiliadoBean extends Url {
         StreamedContent streamedContent2 = null;
         try {
             String archivo = ruta + nombre;
-//            archivo = "E:\\SERVICIOS\\intersavia\\adjuntos_enviar\\envio_01.pdf";
             Path path = Paths.get(archivo);
             byte[] bytes = Files.readAllBytes(path);
             InputStream stream = new ByteArrayInputStream(bytes);
             stream.mark(0); //remember to this position!
-            streamedContent2 = new DefaultStreamedContent(stream, "application/pdf", nombre);
+            streamedContent2 = DefaultStreamedContent.builder().stream(()-> stream).contentType("application/pdf").name(nombre).build();
         } catch (IOException ex) {
             streamedContent2 = null;
         }

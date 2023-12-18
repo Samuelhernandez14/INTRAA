@@ -25,7 +25,7 @@ import org.apache.poi.ss.usermodel.IndexedColors;
 import org.primefaces.PrimeFaces;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
-import org.primefaces.model.SortOrder;
+import org.primefaces.model.SortMeta;
 
 /**
  *
@@ -66,32 +66,36 @@ public class ActividadBean extends Url {
             }
             lazyActividad = new LazyDataModel<Actividad>() {
 
-                private List<Actividad> vendedores;
+                private List<Actividad> actividades;
+                
+                @Override
+                public int count(Map<String, FilterMeta> filtros) {
+                    return getParamConsulta().getCantidadRegistros();
+                }
 
                 @Override
-                public List<Actividad> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
+                public List<Actividad> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
-                    getParamConsulta().setOrden(orden);
-                    getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsulta().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
                     getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
-                    vendedores = getRegistros();
+                    actividades = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
-                    return vendedores;
+                    return actividades;
                 }
 
                 @Override
-                public Object getRowKey(Actividad vendedor) {
-                    return vendedor.getId();
+                public String getRowKey(Actividad actividad) {
+                    return actividad.getId().toString();
                 }
 
                 @Override
-                public Actividad getRowData(String vendedorId) {
-                    Integer id = Integer.valueOf(vendedorId);
-                    for (Actividad vendedor : vendedores) {
-                        if (id.equals(vendedor.getId())) {
-                            return vendedor;
+                public Actividad getRowData(String actividadId) {
+                    Integer id = Integer.valueOf(actividadId);
+                    for (Actividad actividad : actividades) {
+                        if (id.equals(actividad.getId())) {
+                            return actividad;
                         }
                     }
                     return null;

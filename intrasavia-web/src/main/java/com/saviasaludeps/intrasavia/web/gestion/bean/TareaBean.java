@@ -29,11 +29,11 @@ import javax.faces.context.ExternalContext;
 import javax.faces.context.FacesContext;
 import org.primefaces.event.FileUploadEvent;
 import org.primefaces.model.LazyDataModel;
-import org.primefaces.model.SortOrder;
 import java.util.Calendar;
 import org.primefaces.PrimeFaces;
 import org.primefaces.event.UnselectEvent;
 import org.primefaces.model.FilterMeta;
+import org.primefaces.model.SortMeta;
 import org.primefaces.model.file.UploadedFile;
 
 /**
@@ -88,14 +88,19 @@ public class TareaBean extends Url {
                 super.getParamConsulta().setUsuarioId(super.getConexion().getUsuario().getId());
             }
             lazyTarea = new LazyDataModel<Tarea>() {
+                
                 private List<Tarea> tareas;
+                
+                @Override
+                public int count(Map<String, FilterMeta> filtros) {
+                    return getParamConsulta().getCantidadRegistros();
+                }
 
                 @Override
-                public List<Tarea> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
+                public List<Tarea> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
-                    getParamConsulta().setOrden(orden);
-                    getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsulta().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
                     getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     tareas = getRegistros();
@@ -104,8 +109,8 @@ public class TareaBean extends Url {
                 }
 
                 @Override
-                public Object getRowKey(Tarea vendedor) {
-                    return vendedor.getId();
+                public String getRowKey(Tarea vendedor) {
+                    return vendedor.getId().toString();
                 }
 
                 @Override

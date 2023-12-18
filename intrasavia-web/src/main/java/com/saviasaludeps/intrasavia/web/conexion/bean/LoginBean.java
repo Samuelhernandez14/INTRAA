@@ -166,8 +166,7 @@ public class LoginBean extends Url {
             File manual = new File(moduloManual.getRuta().concat(moduloManual.getArchivo()));
             InputStream stream = new FileInputStream(manual);
             stream.mark(0); //remember to this position!
-            streamedContent = new DefaultStreamedContent(stream, "application/pdf", moduloManual.getArchivo());
-            
+            streamedContent = DefaultStreamedContent.builder().stream(()-> stream).contentType("application/pdf").name(moduloManual.getArchivo()).build();            
         } catch (Exception ex) {
             streamedContent = null;
             this.addError("Error al descargar el manual: " + ex.toString() + ex.getMessage());
@@ -211,13 +210,13 @@ public class LoginBean extends Url {
             for (Modulo modObj : _modPadre.getModulosHijos()) {
                 switch (modObj.getTipo()) {
                     case Modulo.TIPO_APLICACION:
-                        modelMenu.addElement(subMenu(modObj));
+                        modelMenu.getElements().add(subMenu(modObj));
                         break;
                     case Modulo.TIPO_MODULO:
-                        modelMenu.addElement(subMenu(modObj));
+                        modelMenu.getElements().add(subMenu(modObj));
                         break;
                     case Modulo.TIPO_OPCION:
-                        modelMenu.addElement(item(modObj));
+                        modelMenu.getElements().add(item(modObj));
                         break;
                     default:
                         break;

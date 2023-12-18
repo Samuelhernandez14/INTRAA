@@ -32,7 +32,7 @@ import org.primefaces.event.FileUploadEvent;
 import org.primefaces.model.DefaultStreamedContent;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
-import org.primefaces.model.SortOrder;
+import org.primefaces.model.SortMeta;
 import org.primefaces.model.StreamedContent;
 import org.primefaces.model.file.UploadedFile;
 
@@ -74,13 +74,17 @@ public class ContratoBean extends Url {
             lazyContrato = new LazyDataModel<Contrato>() {
 
                 private List<Contrato> vendedores;
+                
+                @Override
+                public int count(Map<String, FilterMeta> filtros) {
+                    return getParamConsulta().getCantidadRegistros();
+                }
 
                 @Override
-                public List<Contrato> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
+                public List<Contrato> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
-                    getParamConsulta().setOrden(orden);
-                    getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsulta().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
                     getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     vendedores = getRegistros();
@@ -89,8 +93,8 @@ public class ContratoBean extends Url {
                 }
 
                 @Override
-                public Object getRowKey(Contrato vendedor) {
-                    return vendedor.getId();
+                public String getRowKey(Contrato vendedor) {
+                    return vendedor.getId().toString();
                 }
 
                 @Override
@@ -321,12 +325,11 @@ public class ContratoBean extends Url {
     public StreamedContent verPdfAdjunto(String urlPdf) {
         super.setAccion(Url.ACCION_ADICIONAL_1);
         super.setDoAccion(Url.ACCION_LISTAR);
-        InputStream salida = null;
         StreamedContent pdf = null;
         try {
-            salida = new FileInputStream(urlPdf);
+            InputStream salida = new FileInputStream(urlPdf);
             String nombreArchivo = new File(urlPdf).getName();
-            pdf = new DefaultStreamedContent(salida, "application/pdf", nombreArchivo);
+            pdf = DefaultStreamedContent.builder().stream(()-> salida).contentType("application/pdf").name(nombreArchivo).build();
             
         } catch (FileNotFoundException ex) {
             Logger.getLogger(ContratoBean.class.getName()).log(Level.SEVERE, null, ex);

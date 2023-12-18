@@ -25,7 +25,7 @@ import javax.faces.bean.ViewScoped;
 import org.primefaces.PrimeFaces;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
-import org.primefaces.model.SortOrder;
+import org.primefaces.model.SortMeta;
 
 /**
  *
@@ -64,13 +64,17 @@ public class CtcBean extends Url {
             lazyCtc = new LazyDataModel<CtCtcProcedimiento>() {
 
                 private List<CtCtcProcedimiento> vendedores;
+                
+                @Override
+                public int count(Map<String, FilterMeta> filtros) {
+                    return getParamConsulta().getCantidadRegistros();
+                }
 
                 @Override
-                public List<CtCtcProcedimiento> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
+                public List<CtCtcProcedimiento> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
-                    getParamConsulta().setOrden(orden);
-                    getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsulta().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
                     getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     vendedores = getRegistros();
@@ -79,8 +83,8 @@ public class CtcBean extends Url {
                 }
 
                 @Override
-                public Object getRowKey(CtCtcProcedimiento vendedor) {
-                    return vendedor.getId();
+                public String getRowKey(CtCtcProcedimiento vendedor) {
+                    return vendedor.getId().toString();
                 }
 
                 @Override

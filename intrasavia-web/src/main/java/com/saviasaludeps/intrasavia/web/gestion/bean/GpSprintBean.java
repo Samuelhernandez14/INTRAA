@@ -22,7 +22,7 @@ import org.primefaces.PrimeFaces;
 import org.primefaces.event.SelectEvent;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
-import org.primefaces.model.SortOrder;
+import org.primefaces.model.SortMeta;
 
 /**
  *
@@ -52,14 +52,19 @@ public class GpSprintBean extends Url {
             super.setModulo(mod);
             super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
             lazyGpSprint = new LazyDataModel<GpSprint>() {
+                
                 private List<GpSprint> sprints;
+                
+                @Override
+                public int count(Map<String, FilterMeta> filtros) {
+                    return getParamConsulta().getCantidadRegistros();
+                }
 
                 @Override
-                public List<GpSprint> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
+                public List<GpSprint> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
-                    getParamConsulta().setOrden(orden);
-                    getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsulta().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
                     getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     sprints = getRegistros();
@@ -68,8 +73,8 @@ public class GpSprintBean extends Url {
                 }
 
                 @Override
-                public Object getRowKey(GpSprint sprint) {
-                    return sprint.getId();
+                public String getRowKey(GpSprint sprint) {
+                    return sprint.getId().toString();
                 }
 
                 @Override
@@ -85,15 +90,20 @@ public class GpSprintBean extends Url {
             };
             //Solicitudes
             lazySolicitudes = new LazyDataModel<Solicitud>() {
+                
                 private List<Solicitud> solicitudes;
+                
+                @Override
+                public int count(Map<String, FilterMeta> filtros) {
+                    return getParamConsulta2().getCantidadRegistros();
+                }
 
                 @Override
-                public List<Solicitud> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
+                public List<Solicitud> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
                     setParamConsulta2(new ParamConsulta());
                     getParamConsulta2().setPrimerRegistro(primerRegistro);
                     getParamConsulta2().setRegistrosPagina(registrosPagina);
-                    getParamConsulta2().setOrden(orden);
-                    getParamConsulta2().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsulta2().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
                     getParamConsulta2().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescarSolicitudes();
                     solicitudes = getListaSolicitudes();
@@ -102,8 +112,8 @@ public class GpSprintBean extends Url {
                 }
 
                 @Override
-                public Object getRowKey(Solicitud solicitud) {
-                    return solicitud.getId();
+                public String getRowKey(Solicitud solicitud) {
+                    return solicitud.getId().toString();
                 }
 
                 @Override

@@ -11,9 +11,6 @@ import com.saviasaludeps.intrasavia.utilidades.DateUtils;
 import com.saviasaludeps.intrasavia.web.administracion.servicio.CalendarioServicioIface;
 import com.saviasaludeps.intrasavia.web.administracion.servicio.CalendarioServicioImpl;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
-import java.text.DateFormat;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.util.Calendar;
 import java.util.Date;
@@ -69,7 +66,7 @@ public class CalendarioBean extends Url {
                 getParamConsulta().setParametroConsulta2(DateUtils.asDate(end));
                 refrescar();
                 for (GnDiaHabil obj : getRegistros()) {
-                    DefaultScheduleEvent event = new DefaultScheduleEvent("", DateUtils.asLocalDateTime(obj.getFecha()), DateUtils.asLocalDateTime(obj.getFecha()), true);
+                    DefaultScheduleEvent event = DefaultScheduleEvent.builder().title("").startDate(DateUtils.asLocalDateTime(obj.getFecha())).endDate(DateUtils.asLocalDateTime(obj.getFecha())).editable(true).build();
                     event.setStyleClass("myclass");
                     addEvent(event);
                 }

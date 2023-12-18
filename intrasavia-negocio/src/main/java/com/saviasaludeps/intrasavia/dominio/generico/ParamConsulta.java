@@ -8,14 +8,13 @@ public class ParamConsulta implements Serializable{
 
     private int pagina;
     private Integer empresaId;    
-//    private Integer areaId;
     private Integer usuarioId;
-//    private Integer padreId;
     
     private int primerRegistro;
     private int registrosPagina;
     private String orden;
     private boolean ascendente;
+    private Map<String, String> listaOrden;
     private Map<String, Object> filtros;
     private int cantidadRegistros;
     
@@ -45,14 +44,6 @@ public class ParamConsulta implements Serializable{
         this.empresaId = empresaId;
     }
 
-//    public Integer getAreaId() {
-//        return areaId;
-//    }
-//
-//    public void setAreaId(Integer areaId) {
-//        this.areaId = areaId;
-//    }
-
     public Integer getUsuarioId() {
         return usuarioId;
     }
@@ -60,14 +51,6 @@ public class ParamConsulta implements Serializable{
     public void setUsuarioId(Integer usuarioId) {
         this.usuarioId = usuarioId;
     }
-
-//    public Integer getPadreId() {
-//        return padreId;
-//    }
-//
-//    public void setPadreId(Integer padreId) {
-//        this.padreId = padreId;
-//    }
 
     public int getPrimerRegistro() {
         return primerRegistro;
@@ -99,6 +82,14 @@ public class ParamConsulta implements Serializable{
 
     public void setAscendente(boolean ascendente) {
         this.ascendente = ascendente;
+    }
+    
+    public Map<String, String> getListaOrden() {
+        return listaOrden;
+    }
+
+    public void setListaOrden(Map<String, String> listaOrden) {
+        this.listaOrden = listaOrden;
     }
 
     public Map<String, Object> getFiltros() {

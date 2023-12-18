@@ -14,10 +14,6 @@ import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import java.util.List;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import org.primefaces.model.chart.Axis;
-import org.primefaces.model.chart.AxisType;
-import org.primefaces.model.chart.BarChartModel;
-import org.primefaces.model.chart.ChartSeries;
 import com.saviasaludeps.intrasavia.web.gestion.servicio.GPReporteServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.DateUtil;
 import java.text.SimpleDateFormat;
@@ -30,12 +26,9 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.PostConstruct;
-import org.primefaces.model.chart.CategoryAxis;
-import org.primefaces.model.chart.LineChartModel;
-import org.primefaces.model.chart.LineChartSeries;
-import org.primefaces.model.chart.MeterGaugeChartModel;
-import org.primefaces.model.chart.PieChartModel;
-
+import org.primefaces.model.charts.bar.BarChartModel;
+import org.primefaces.model.charts.line.LineChartModel;
+import org.primefaces.model.charts.pie.PieChartModel;
 @ManagedBean
 @ViewScoped
 public class GPReporteBean extends Url {
@@ -48,7 +41,7 @@ public class GPReporteBean extends Url {
     private List<GpReporteActividad> listaActividades;
     private BarChartModel modeloTareas;
     private BarChartModel modeloActividades;
-    private MeterGaugeChartModel modeloAcelerador;
+    //private MeterGaugeChartModel modeloAcelerador;
     private LineChartModel modeloLinear;
     private LineChartModel modeloLinear2;
     private PieChartModel modeloTorta;
@@ -197,7 +190,7 @@ public class GPReporteBean extends Url {
         modeloTareas = initModeloTareas();
         if (modeloTareas != null) {
             cantidadMaxTareas = (int) (cantidadMaxTareas + (cantidadMaxTareas * 0.05) + 1);
-            modeloTareas.setTitle("Tareas por estado");
+            /*modeloTareas.setTitle("Tareas por estado");
             modeloTareas.setLegendPosition("nw");
             modeloTareas.setAnimate(true);
             Axis xAxis = modeloTareas.getAxis(AxisType.X);
@@ -207,7 +200,7 @@ public class GPReporteBean extends Url {
             Axis yAxis = modeloTareas.getAxis(AxisType.Y);
             yAxis.setLabel("Cantidad");
             yAxis.setMin(0);
-            yAxis.setMax(cantidadMaxTareas);
+            yAxis.setMax(cantidadMaxTareas);*/
         }
     }
 
@@ -215,7 +208,7 @@ public class GPReporteBean extends Url {
         modeloActividades = initModeloActividades();
         if (modeloActividades != null) {
             cantidadMaxActividades = (int) (cantidadMaxActividades + (cantidadMaxActividades * 0.05) + 1);
-            modeloTareas.setTitle("Tareas por estado");
+            /*modeloTareas.setTitle("Tareas por estado");
             modeloTareas.setLegendPosition("nw");
             modeloTareas.setAnimate(true);
             Axis xAxis = modeloTareas.getAxis(AxisType.X);
@@ -225,20 +218,20 @@ public class GPReporteBean extends Url {
             Axis yAxis = modeloTareas.getAxis(AxisType.Y);
             yAxis.setLabel("Cantidad");
             yAxis.setMin(0);
-            yAxis.setMax(cantidadMaxActividades);
+            yAxis.setMax(cantidadMaxActividades);*/
         }
     }
 
     private void crearModeloAcelerador() {
-        modeloAcelerador = initMeterGaugeModel();
+        /*modeloAcelerador = initMeterGaugeModel();
         modeloAcelerador.setTitle("Tareas Completadas");
         modeloAcelerador.setSeriesColors("CA0F0F,F39016,0087CA,61DC66");
-        modeloAcelerador.setMouseoverHighlight(true);
+        modeloAcelerador.setMouseoverHighlight(true);*/
     }
 
     private LineChartModel initModeloLinear() {
         LineChartModel model = new LineChartModel();
-        LineChartSeries series1 = new LineChartSeries();
+        /*LineChartDataSet series1 = new LineChartSeries();
         series1.setLabel("Gestión kanban");
         series1.set(1, 2);
         series1.set(2, 1);
@@ -253,25 +246,25 @@ public class GPReporteBean extends Url {
         series2.set(4, 7);
         series2.set(5, 9);
         model.addSeries(series1);
-        model.addSeries(series2);
+        model.addSeries(series2);*/
         return model;
     }
 
     private void crearModeloTorta() {
         modeloTorta = new PieChartModel();
-        modeloTorta.set("Pendientes", 4);
+        /*modeloTorta.set("Pendientes", 4);
         modeloTorta.set("En ejecución", 2);
         modeloTorta.set("Suspendida", 5);
         modeloTorta.set("Finalizada", 16);
         modeloTorta.set("Cancelada", 15);
         modeloTorta.setTitle("Tareas por estado");
         modeloTorta.setLegendPosition("w");
-        modeloTorta.setShadow(true);
+        modeloTorta.setShadow(true)*/
     }
 
     private void crearModeloLinear() {
         modeloLinear = initModeloLinear();
-        modeloLinear.setTitle("Tareas por Proyecto");
+        /*modeloLinear.setTitle("Tareas por Proyecto");
         modeloLinear.setLegendPosition("e");
         Axis yAxis = modeloLinear.getAxis(AxisType.Y);
         yAxis.setMin(0);
@@ -284,10 +277,10 @@ public class GPReporteBean extends Url {
         yAxis = modeloLinear2.getAxis(AxisType.Y);
         yAxis.setLabel("Births");
         yAxis.setMin(0);
-        yAxis.setMax(200);
+        yAxis.setMax(200);*/
     }
 
-    private MeterGaugeChartModel initMeterGaugeModel() {
+    /*private MeterGaugeChartModel initMeterGaugeModel() {
         List<Number> intervals = new ArrayList<Number>() {
             {
                 add(20);
@@ -299,7 +292,7 @@ public class GPReporteBean extends Url {
         MeterGaugeChartModel modelo = new MeterGaugeChartModel(140, intervals);
         modelo.setShadow(true);
         return modelo;
-    }
+    }*/
 
     private BarChartModel initModeloTareas() {
         try {
@@ -351,7 +344,7 @@ public class GPReporteBean extends Url {
             }
             );
             BarChartModel model = new BarChartModel();
-            model.setShowPointLabels(true);
+            /*model.setShowPointLabels(true);
             ChartSeries vencidas = new ChartSeries();
             vencidas.setLabel("Pendientes Vencidas");
             ChartSeries finalizados = new ChartSeries();
@@ -375,9 +368,9 @@ public class GPReporteBean extends Url {
                 if (cantidadMaxTareas < tarea.getCantidad()) {
                     cantidadMaxTareas = tarea.getCantidad();
                 }
-            }
+            }*/
             //AGREGAR SERIES AL MODELO
-            if (finalizados.getData().size() > 0) {
+            /*if (finalizados.getData().size() > 0) {
                 model.addSeries(finalizados);
             }
             if (pendientes.getData().size() > 0) {
@@ -394,7 +387,8 @@ public class GPReporteBean extends Url {
                 return model;
             } else {
                 return null;
-            }
+            }*/
+            return null;
         } catch (Exception ex) {
             addError("Error: " + ex.toString());
             return null;
@@ -404,7 +398,7 @@ public class GPReporteBean extends Url {
     private BarChartModel initModeloActividades() {
         try {
             BarChartModel model = new BarChartModel();
-            model.setShowPointLabels(true);
+            /*model.setShowPointLabels(true);
             ChartSeries actividades = new ChartSeries();
             actividades.setLabel("Actividades de Tiempo");
             for (GpReporteActividad actividad : getListaActividades()) {
@@ -425,34 +419,14 @@ public class GPReporteBean extends Url {
                 return model;
             } else {
                 return null;
-            }
+            }*/
+            return null;
         } catch (Exception ex) {
             addError("Error: " + ex.toString());
             return null;
         }
     }
     
-    private LineChartModel initModeloCategoria() {
-        LineChartModel model = new LineChartModel();
-        ChartSeries boys = new ChartSeries();
-        boys.setLabel("Boys");
-        boys.set("2004", 120);
-        boys.set("2005", 100);
-        boys.set("2006", 44);
-        boys.set("2007", 150);
-        boys.set("2008", 25);
-        ChartSeries girls = new ChartSeries();
-        girls.setLabel("Girls");
-        girls.set("2004", 52);
-        girls.set("2005", 60);
-        girls.set("2006", 110);
-        girls.set("2007", 90);
-        girls.set("2008", 120);
-        model.addSeries(boys);
-        model.addSeries(girls);
-        return model;
-    }
-
     /* ESTILOS DINAMICOS */
     private void getAnchoBarrasHorizontales(int cantidad) {
         //Altura dinamica
@@ -498,14 +472,6 @@ public class GPReporteBean extends Url {
 
     public void setGpReporteServicio(GPReporteServicioIface gpReporteServicio) {
         this.gpReporteServicio = gpReporteServicio;
-    }
-
-    public MeterGaugeChartModel getModeloAcelerador() {
-        return modeloAcelerador;
-    }
-
-    public void setModeloAcelerador(MeterGaugeChartModel modeloAcelerador) {
-        this.modeloAcelerador = modeloAcelerador;
     }
 
     public LineChartModel getModeloLinear() {

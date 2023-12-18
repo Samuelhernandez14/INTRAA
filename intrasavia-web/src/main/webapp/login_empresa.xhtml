@@ -17,7 +17,9 @@
     <h:body>
         <f:view>
             <h:form id="login">
-                <p:growl autoUpdate="true" showDetail="true" sticky="false"/>
+                <p:growl showDetail="true" sticky="false">
+                    <p:autoUpdate />
+                </p:growl>
                 
                 <div class="cajaIngreso" style="position:relative;">
                     <div align="center">
@@ -31,7 +33,7 @@
                             <div style="padding-top: 20px;">
                                 <div style="float: right; padding-left: 8px;">
                                     <p:selectOneMenu id="empresa" label="Empresa" required="true" value="#{loginBean.objeto.empresa}"
-                                                     effect="fold" editable="fase" style="width: 135px;">  
+                                                      editable="fase" style="width: 135px;">  
                                         <f:selectItem value="#{null}" itemLabel=" -- " />
                                         <f:selectItems value="#{loginBean.empresasActivas}" var="emp" itemValue="#{emp}" itemLabel="#{emp.nombreComercial}" itemDescription="#{emp.razonSocial} - #{emp.descripcion}" />
                                     </p:selectOneMenu>

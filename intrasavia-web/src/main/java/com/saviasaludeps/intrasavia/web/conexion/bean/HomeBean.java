@@ -227,7 +227,7 @@ public class HomeBean extends Url {
                 File manual = new File(moduloManual.getRuta().concat(moduloManual.getArchivo()));
                 InputStream stream = new FileInputStream(manual);
                 stream.mark(0); //remember to this position!
-                streamedContent = new DefaultStreamedContent(stream, "application/pdf", moduloManual.getArchivo());
+                streamedContent = DefaultStreamedContent.builder().stream(()-> stream).contentType("application/pdf").name(moduloManual.getArchivo()).build();
             } else {
                 this.addError("No se encontró manual interno para descargar en esta opción");
                 generarMensajes();

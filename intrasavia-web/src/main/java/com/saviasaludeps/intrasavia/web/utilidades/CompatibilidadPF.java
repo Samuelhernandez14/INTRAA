@@ -11,6 +11,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import org.primefaces.model.FilterMeta;
+import org.primefaces.model.SortMeta;
 
 /**
  *
@@ -30,10 +31,23 @@ public class CompatibilidadPF {
         HashMap<String, Object> filtroObj = new HashMap<>();
         filtros.entrySet().forEach(filtroMeta -> {
             if (filtroMeta.getValue().getFilterValue() != null) {
-                filtroObj.put(filtroMeta.getValue().getFilterField(), filtroMeta.getValue().getFilterValue());
+                filtroObj.put(filtroMeta.getValue().getField(), filtroMeta.getValue().getFilterValue());
             }
         });
         return filtroObj;
+    }
+    
+    //Convierte el HashMap propio de primefaces en uno propio
+    public static HashMap<String, String> convertirFiltrosOrdenToHash(Map<String, SortMeta> filtroOrden) {
+        HashMap<String, String> filtroFinal = new HashMap<>();
+        for (SortMeta orden : filtroOrden.values()) {
+            String ordenStr = "DESC";
+            if (orden.getOrder().isAscending()) {
+                ordenStr = "ASC";
+            }
+            filtroFinal.put(orden.getField(), ordenStr);
+        }
+        return filtroFinal;
     }
     
 }

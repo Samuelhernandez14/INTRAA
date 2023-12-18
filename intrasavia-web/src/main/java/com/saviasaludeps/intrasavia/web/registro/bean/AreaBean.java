@@ -21,7 +21,7 @@ import java.util.Map;
 import org.primefaces.PrimeFaces;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
-import org.primefaces.model.SortOrder;
+import org.primefaces.model.SortMeta;
 
 /**
  *
@@ -56,12 +56,17 @@ public class AreaBean extends Url {
             lazyArea = new LazyDataModel<Area>() {
 
                 private List<Area> lista;
+                
                 @Override
-                public List<Area> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
+                public int count(Map<String, FilterMeta> filtros) {
+                    return getParamConsulta().getCantidadRegistros();
+                }
+                
+                @Override
+                public List<Area> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
-                    getParamConsulta().setOrden(orden);
-                    getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsulta().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
                     getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     lista = getRegistros();
@@ -70,8 +75,8 @@ public class AreaBean extends Url {
                 }
 
                 @Override
-                public Object getRowKey(Area objeto) {
-                    return objeto.getId();
+                public String getRowKey(Area objeto) {
+                    return objeto.getId().toString();
                 }
 
                 @Override

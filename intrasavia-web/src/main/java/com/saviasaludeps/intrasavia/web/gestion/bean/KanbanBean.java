@@ -41,10 +41,10 @@ import org.primefaces.event.CloseEvent;
 import org.primefaces.event.DashboardReorderEvent;
 import org.primefaces.event.FileUploadEvent;
 import org.primefaces.event.ToggleEvent;
-import org.primefaces.model.DashboardColumn;
-import org.primefaces.model.DashboardModel;
-import org.primefaces.model.DefaultDashboardColumn;
-import org.primefaces.model.DefaultDashboardModel;
+import org.primefaces.model.dashboard.DashboardColumn;
+import org.primefaces.model.dashboard.DashboardModel;
+import org.primefaces.model.dashboard.DefaultDashboardColumn;
+import org.primefaces.model.dashboard.DefaultDashboardModel;
 import org.primefaces.model.file.UploadedFile;
 
 @ManagedBean
@@ -258,34 +258,34 @@ public class KanbanBean extends Url {
                 DashboardColumn columna;
                 switch (tarea.getEstado()) {
                     case Tarea.ESTADO_PENDIENTE:
-                        columna = model.getColumn(Tarea.ESTADO_PENDIENTE);
+                        //columna = model.getWidget(Tarea.ESTADO_PENDIENTE);
                         panel.setCollapsed(collapseAll);
                         break;
                     case Tarea.ESTADO_EN_PROCESO:
-                        columna = model.getColumn(Tarea.ESTADO_EN_PROCESO);
+                        //columna = model.getColumn(Tarea.ESTADO_EN_PROCESO);
                         panel.setCollapsed(collapseAll);
                         break;
                     case Tarea.ESTADO_SUSPENDIDO:
-                        columna = model.getColumn(Tarea.ESTADO_SUSPENDIDO);
+                        //columna = model.getColumn(Tarea.ESTADO_SUSPENDIDO);
                         panel.setCollapsed(collapseAll);
                         break;
                     case Tarea.ESTADO_FINALIZADO:
-                        columna = model.getColumn(Tarea.ESTADO_FINALIZADO);
+                        //columna = model.getColumn(Tarea.ESTADO_FINALIZADO);
                         panel.setCollapsed(collapseAll);
                         break;
                     case Tarea.ESTADO_CANCELADO:
-                        columna = model.getColumn(Tarea.ESTADO_CANCELADO);
+                        //columna = model.getColumn(Tarea.ESTADO_CANCELADO);
                         panel.setCollapsed(collapseAll);
                         break;
                     default:
-                        columna = model.getColumn(Tarea.ESTADO_PENDIENTE);
+                        //columna = model.getColumn(Tarea.ESTADO_PENDIENTE);
                         panel.setCollapsed(collapseAll);
                         break;
                 }
                 //Agregar panel del dashboard
                 dashboard.getChildren().add(panel);
                 //Descripción tarea
-                columna.addWidget(panel.getId());
+                //columna.addWidget(panel.getId());
                 HtmlOutputText descripcion = new HtmlOutputText();
                 int longitudDescripcion = (tarea.getDescripcion().length() < MAX_CHAR_DESCRIPCION) ? tarea.getDescripcion().length() : MAX_CHAR_DESCRIPCION;
                 descripcion.setValue(tarea.getDescripcion().substring(0, longitudDescripcion) + "...");

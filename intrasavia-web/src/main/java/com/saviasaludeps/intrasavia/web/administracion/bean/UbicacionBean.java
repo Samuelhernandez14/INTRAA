@@ -20,7 +20,7 @@ import javax.faces.bean.ViewScoped;
 import org.primefaces.PrimeFaces;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
-import org.primefaces.model.SortOrder;
+import org.primefaces.model.SortMeta;
 
 /**
  *
@@ -40,8 +40,6 @@ public class UbicacionBean extends Url {
     private final static Map<String, String> tipos;
 
     public UbicacionBean() {
-//        this.registros = new ArrayList();
-//        this.padres = new ArrayList();
         this.objeto = new Ubicacion();
         Modulo _mod = super.validarModulo(Modulo.ID_UBICACIONES);
         if (_mod == null) {
@@ -51,12 +49,18 @@ public class UbicacionBean extends Url {
             lazyUbicacion = new LazyDataModel<Ubicacion>() {
 
                 private List<Ubicacion> lista;
+                
                 @Override
-                public List<Ubicacion> load(int primerRegistro, int registrosPagina, String orden, SortOrder formaOrden, Map<String, FilterMeta> filtros) {
+                public int count(Map<String, FilterMeta> filtros) {
+                    return getParamConsulta().getCantidadRegistros();
+                }
+                
+                
+                @Override
+                public List<Ubicacion> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
-                    getParamConsulta().setOrden(orden);
-                    getParamConsulta().setAscendente(SortOrder.ASCENDING.equals(formaOrden));
+                    getParamConsulta().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
                     getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescar();
                     lista = getRegistros();
@@ -65,8 +69,8 @@ public class UbicacionBean extends Url {
                 }
 
                 @Override
-                public Object getRowKey(Ubicacion objeto) {
-                    return objeto.getId();
+                public String getRowKey(Ubicacion objeto) {
+                    return objeto.getId().toString();
                 }
 
                 @Override
