@@ -180,7 +180,7 @@
                                 <p:outputLabel value="Grupo" for="grupoCrear"/>
                             </p:column>
                             <p:column>
-                                <p:selectOneMenu id="grupoCrear" label="Grupo" value="#{msAnsBean.objeto.maeGrupo}" effect="fold" editable="fase" style="width:400px;" filter="true" filterMatchMode="contains" required="true" requiredMessage="Grupo: Esta campo es obligatorio">  
+                                <p:selectOneMenu id="grupoCrear" label="Grupo" value="#{msAnsBean.objeto.maeGrupo}" editable="fase" style="width:400px;" filter="true" filterMatchMode="contains" required="true" requiredMessage="Grupo: Esta campo es obligatorio">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{msAnsBean.listaMaeGrupos}" var="grupo" itemValue="#{grupo}" itemLabel="#{grupo.nombre}" itemDescription="#{grupo.descripcion}"/>
                                 </p:selectOneMenu>
@@ -189,7 +189,7 @@
                                 <p:outputLabel value="SubGrupo" for="subGrupoCrear"/>
                             </p:column>
                             <p:column>
-                                <p:selectOneMenu id="subGrupoCrear" label="SubGrupo" value="#{msAnsBean.objeto.maeSubGrupo}" effect="fold" editable="fase" style="width:400px;" filter="true" filterMatchMode="contains" required="true" requiredMessage="SubGrupo: Esta campo es obligatorio">  
+                                <p:selectOneMenu id="subGrupoCrear" label="SubGrupo" value="#{msAnsBean.objeto.maeSubGrupo}"  editable="fase" style="width:400px;" filter="true" filterMatchMode="contains" required="true" requiredMessage="SubGrupo: Esta campo es obligatorio">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{msAnsBean.listaMaeSubgrupos}" var="subgrupo" itemValue="#{subgrupo}" itemLabel="#{subgrupo.nombre}" itemDescription="#{subgrupo.descripcion}"/>
                                 </p:selectOneMenu>
@@ -200,7 +200,7 @@
                                 <p:outputLabel value="Tipo Tiket" for="tipoTiketCrear"/>
                             </p:column>
                             <p:column>
-                                <p:selectOneMenu id="tipoTiketCrear" label="Tipo Tiket" value="#{msAnsBean.objeto.maeTipoTiket}" effect="fold" editable="fase" style="width:400px;" required="true" filter="true" filterMatchMode="contains" required="true" requiredMessage="Tipo Tiket: Esta campo es obligatorio">  
+                                <p:selectOneMenu id="tipoTiketCrear" label="Tipo Tiket" value="#{msAnsBean.objeto.maeTipoTiket}"  editable="fase" style="width:400px;" required="true" filter="true" filterMatchMode="contains" required="true" requiredMessage="Tipo Tiket: Esta campo es obligatorio">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{msAnsBean.listaMaeTipoTikets}" var="tipoTiket" itemValue="#{tipoTiket}" itemLabel="#{tipoTiket.nombre}" itemDescription="#{tipoTiket.descripcion}"/>
                                 </p:selectOneMenu>
@@ -209,7 +209,7 @@
                                 <p:outputLabel value="Prioridad" for="prioridadCrear"/>
                             </p:column>
                             <p:column>
-                                <p:selectOneMenu id="prioridadCrear" label="Prioridad" value="#{msAnsBean.objeto.maePrioridad}" effect="fold" editable="fase" style="width:400px;" filter="true" filterMatchMode="contains" required="true" requiredMessage="Prioridad: Esta campo es obligatorio">  
+                                <p:selectOneMenu id="prioridadCrear" label="Prioridad" value="#{msAnsBean.objeto.maePrioridad}"  editable="fase" style="width:400px;" filter="true" filterMatchMode="contains" required="true" requiredMessage="Prioridad: Esta campo es obligatorio">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{msAnsBean.listaMaePrioridades}" var="prioridad" itemValue="#{prioridad}" itemLabel="#{prioridad.nombre}" itemDescription="#{prioridad.descripcion}"/>
                                 </p:selectOneMenu>
@@ -251,7 +251,7 @@
                                 <p:outputLabel value="Grupo" for="grupoEditar"/>
                             </p:column>
                             <p:column>
-                                <p:selectOneMenu id="grupoEditar" label="Grupo" value="#{msAnsBean.objeto.maeGrupo}" effect="fold" editable="fase" style="width:400px;" filter="true" filterMatchMode="contains" required="true" requiredMessage="Grupo: Esta campo es obligatorio">  
+                                <p:selectOneMenu id="grupoEditar" label="Grupo" value="#{msAnsBean.objeto.maeGrupo}"  editable="fase" style="width:400px;" filter="true" filterMatchMode="contains" required="true" requiredMessage="Grupo: Esta campo es obligatorio">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{msAnsBean.listaMaeGrupos}" var="grupo" itemValue="#{grupo}" itemLabel="#{grupo.nombre}" itemDescription="#{grupo.descripcion}"/>
                                 </p:selectOneMenu>
@@ -260,7 +260,7 @@
                                 <p:outputLabel value="SubGrupo" for="subGrupoEditar"/>
                             </p:column>
                             <p:column>
-                                <p:selectOneMenu id="subGrupoEditar" label="SubGrupo" value="#{msAnsBean.objeto.maeSubGrupo}" effect="fold" editable="fase" style="width:400px;" filter="true" filterMatchMode="contains" required="true" requiredMessage="SubGrupo: Esta campo es obligatorio">  
+                                <p:selectOneMenu id="subGrupoEditar" label="SubGrupo" value="#{msAnsBean.objeto.maeSubGrupo}"  editable="fase" style="width:400px;" filter="true" filterMatchMode="contains" required="true" requiredMessage="SubGrupo: Esta campo es obligatorio">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{msAnsBean.listaMaeSubgrupos}" var="subgrupo" itemValue="#{subgrupo}" itemLabel="#{subgrupo.nombre}" itemDescription="#{subgrupo.descripcion}"/>
                                 </p:selectOneMenu>
@@ -271,7 +271,7 @@
                                 <p:outputLabel value="Tipo Tiket" for="tipoTiketEditar"/>
                             </p:column>
                             <p:column>
-                                <p:selectOneMenu id="tipoTiketEditar" label="Tipo Tiket" value="#{msAnsBean.objeto.maeTipoTiket}" effect="fold" editable="fase" style="width:400px;" required="true" filter="true" filterMatchMode="contains" required="true" requiredMessage="Tipo Tiket: Esta campo es obligatorio">  
+                                <p:selectOneMenu id="tipoTiketEditar" label="Tipo Tiket" value="#{msAnsBean.objeto.maeTipoTiket}"  editable="fase" style="width:400px;" required="true" filter="true" filterMatchMode="contains" required="true" requiredMessage="Tipo Tiket: Esta campo es obligatorio">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{msAnsBean.listaMaeTipoTikets}" var="tipoTiket" itemValue="#{tipoTiket}" itemLabel="#{tipoTiket.nombre}" itemDescription="#{tipoTiket.descripcion}"/>
                                 </p:selectOneMenu>
@@ -280,7 +280,7 @@
                                 <p:outputLabel value="Prioridad" for="prioridadEditar"/>
                             </p:column>
                             <p:column>
-                                <p:selectOneMenu id="prioridadEditar" label="Prioridad" value="#{msAnsBean.objeto.maePrioridad}" effect="fold" editable="fase" style="width:400px;" filter="true" filterMatchMode="contains" required="true" requiredMessage="Prioridad: Esta campo es obligatorio">  
+                                <p:selectOneMenu id="prioridadEditar" label="Prioridad" value="#{msAnsBean.objeto.maePrioridad}"  editable="fase" style="width:400px;" filter="true" filterMatchMode="contains" required="true" requiredMessage="Prioridad: Esta campo es obligatorio">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{msAnsBean.listaMaePrioridades}" var="prioridad" itemValue="#{prioridad}" itemLabel="#{prioridad.nombre}" itemDescription="#{prioridad.descripcion}"/>
                                 </p:selectOneMenu>

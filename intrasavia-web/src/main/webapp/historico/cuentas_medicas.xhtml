@@ -197,19 +197,19 @@
                             </p:column>
                             
                             <p:column headerText="Observación glosas"   filterMatchMode="contains">
-                                <p:repeat value="#{obj.cmDetallesGlosasList}" var="obj1">
+                                <ui:repeat value="#{obj.cmDetallesGlosasList}" var="obj1">
                                     <p:panelGrid>
                                         <p:outputLabel value="#{obj1.obsGlosaTotal}"/>
                                     </p:panelGrid> 
-                                </p:repeat>
+                                </ui:repeat>
                             </p:column>
                             
                             <p:column headerText="Códigos del diagnostico"   filterMatchMode="contains">
-                                <p:repeat value="#{obj.cmDetallesDiagnosticosList}" var="obj2">
+                                <ui:repeat value="#{obj.cmDetallesDiagnosticosList}" var="obj2">
                                     <p:panelGrid>
                                         <p:outputLabel value="-#{obj2.codDiagnostico}"/>
                                     </p:panelGrid> 
-                                </p:repeat>
+                                </ui:repeat>
                             </p:column>
                         </p:dataTable>    
                     </h:form>
