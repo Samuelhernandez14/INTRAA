@@ -47,7 +47,7 @@
                     <p:column headerText="Proyecto" class="mw100" filterBy="#{obj.proyecto.id}" >
                         <f:facet name="filter" >
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" value="#{actividadBean.objeto.proyecto}"
-                                             effect="fade" var="p" style="width:95%" filter="true" filterMatchMode="startsWith">
+                                             var="p" style="width:95%" filter="true" filterMatchMode="startsWith">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                 <f:selectItems value="#{actividadBean.listaProyectosFiltro}" var="proyecto" itemLabel="#{proyecto.nombre}" itemValue="#{proyecto}" />
                                 <p:column>
@@ -199,7 +199,7 @@
                                 <p:outputLabel value="Proyecto" for="proyecto"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:selectOneMenu id="proyecto" label="Proyecto" value="#{actividadBean.objeto.proyecto}" effect="fold" editable="fase" required="true" requiredMessage="Proyecto : Este campo es obligatorio." style="width:300px;">  
+                                <p:selectOneMenu id="proyecto" label="Proyecto" value="#{actividadBean.objeto.proyecto}" editable="fase" required="true" requiredMessage="Proyecto : Este campo es obligatorio." style="width:300px;">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{actividadBean.listaProyectos}" var="proyecto" itemValue="#{proyecto}" itemLabel="#{proyecto.nombre}" itemDescription="#{proyecto.descripcion}"/>
                                     <p:ajax listener="#{actividadBean.cargarTareas}" update="agrupadorTarea" />

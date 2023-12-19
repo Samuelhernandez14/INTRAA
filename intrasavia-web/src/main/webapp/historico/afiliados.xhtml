@@ -209,7 +209,7 @@
                                 <p:outputLabel value="#{afiliadoBean.objeto.victimaLey1448}"/>
                                 
                             </p:panelGrid>
-                            <p:repeat value="#{afiliadoBean.objeto.afAfiliadoDatoAdicional}" var="obj">
+                            <ui:repeat value="#{afiliadoBean.objeto.afAfiliadoDatoAdicional}" var="obj">
                                 <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
                                     <p:outputLabel style="font-weight: bold" value="Fecha de expedición del documento"/>
                                     <p:outputLabel value="#{obj.fecExpedicionDocumentoAfil}">
@@ -222,9 +222,9 @@
                                     <p:outputLabel style="font-weight: bold" value="Celular"/>
                                     <p:outputLabel value="#{obj.celular}"/>
                                 </p:panelGrid>
-                            </p:repeat>
+                            </ui:repeat>
                             <p:outputLabel  value="Sección contributivo" style="margin-top:20px;display:block;font-weight: bold; font-size:18px"/>
-                            <p:repeat value="#{afiliadoBean.objeto.afAfiliadoContributivo}" var="obj">
+                            <ui:repeat value="#{afiliadoBean.objeto.afAfiliadoContributivo}" var="obj">
                                 <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
                                     <p:outputLabel style="font-weight: bold" value="Tipo de afiliado"/>
                                     <p:outputLabel value="#{obj.tipoAfiliado}"/>
@@ -250,9 +250,9 @@
                                     <p:outputLabel style="font-weight: bold" value="Tipo de traslado"/>
                                     <p:outputLabel value="#{obj.tipoTraslado}"/>
                                 </p:panelGrid>
-                            </p:repeat>
+                            </ui:repeat>
                             <p:outputLabel   value="Plan y altocosto" style="margin-top:20px;display:block;font-weight: bold;font-size:18px"/>
-                            <p:repeat value="#{afiliadoBean.objeto.afAfiliadoPlan}" var="obj">
+                            <ui:repeat value="#{afiliadoBean.objeto.afAfiliadoPlan}" var="obj">
                                 <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
                                     <p:outputLabel style="font-weight: bold" value="Regional"/>
                                     <p:outputLabel value="#{obj.nomRegional}"/>
@@ -279,9 +279,9 @@
                                         <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                     </h:outputText>
                                 </p:panelGrid>
-                            </p:repeat>
+                            </ui:repeat>
                             <p:outputLabel   value="Sección Alto Costo" style="margin-top:20px;display:block;font-weight: bold;font-size:18px"/>
-                            <p:repeat value="#{afiliadoBean.objeto.afAfiliadoAltoCosto}" var="obj">
+                            <ui:repeat value="#{afiliadoBean.objeto.afAfiliadoAltoCosto}" var="obj">
                                 <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
                                     <p:outputLabel style="font-weight: bold" value="Patología (Posible Altocosto)"/>
                                     <p:outputLabel value="#{obj.patologia}"/>
@@ -300,9 +300,9 @@
                                     <p:outputLabel style="font-weight: bold" value="Municipio"/>
                                     <p:outputLabel value="#{obj.municipio.nomMunicipio}"/>
                                 </p:panelGrid>
-                            </p:repeat>
+                            </ui:repeat>
                             <p:outputLabel   value="Posibles portabilidades" style="margin-top:20px;display:block;font-weight: bold;font-size:18px"/>
-                            <p:repeat value="#{afiliadoBean.objeto.afAfiliadoPortabilidad}" var="obj">
+                            <ui:repeat value="#{afiliadoBean.objeto.afAfiliadoPortabilidad}" var="obj">
                                 <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
                                     <p:outputLabel style="font-weight: bold" value="Código IPS"/>
                                     <p:outputLabel value="#{obj.codIps}"/>
@@ -347,7 +347,7 @@
                                     <p:outputLabel style="font-weight: bold" value="Acudiente"/>
                                     <p:outputLabel value="#{obj.acudiente}"/>
                                 </p:panelGrid>
-                            </p:repeat>
+                            </ui:repeat>
                         </div>
                     </h:form>
                 </p:scrollPanel>

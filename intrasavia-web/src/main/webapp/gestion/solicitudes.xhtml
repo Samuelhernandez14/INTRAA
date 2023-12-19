@@ -377,7 +377,7 @@
                                         <p:outputLabel value="Sistema" for="sistemaCreacion"/>
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu id="sistemaCreacion" label="Sistema" value="#{solicitudBean.objeto.sistemas}" effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Sistema: Este campo es obligatorio.">  
+                                        <p:selectOneMenu id="sistemaCreacion" label="Sistema" value="#{solicitudBean.objeto.sistemas}"  editable="fase" style="width:300px;" required="true" requiredMessage="Sistema: Este campo es obligatorio.">  
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                             <f:selectItems value="#{solicitudBean.listaSistemas}" var="sistema" itemValue="#{sistema}" itemLabel="#{sistema.nombre}" itemDescription="#{sistema.nombre}"/>
                                             <p:ajax listener="#{solicitudBean.ajaxResponsableSistema()}" update="responsableCreacion" />
@@ -402,7 +402,7 @@
                                         <p:outputLabel value="Prioridad" for="prioridadCreacion"/>
                                     </p:column>
                                     <p:column>                          
-                                        <p:selectOneMenu id="prioridadCreacion" label="Prioridadd" value="#{solicitudBean.objeto.prioridad}"  effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Prioridad: Este campo es obligatorio.">  
+                                        <p:selectOneMenu id="prioridadCreacion" label="Prioridadd" value="#{solicitudBean.objeto.prioridad}"   editable="fase" style="width:300px;" required="true" requiredMessage="Prioridad: Este campo es obligatorio.">  
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                             <f:selectItems value="#{solicitudBean.listaPrioridades}" var="prioridad" itemValue="#{prioridad}"/>
                                         </p:selectOneMenu>
@@ -421,7 +421,7 @@
                                         <p:outputLabel value="Tipo" for="tipoSolicitudCreacion"/>
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu id="tipoSolicitudCreacion" label="Tipo" value="#{solicitudBean.objeto.tipo}"  effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Tipo: Este campo es obligatorio.">  
+                                        <p:selectOneMenu id="tipoSolicitudCreacion" label="Tipo" value="#{solicitudBean.objeto.tipo}"   editable="fase" style="width:300px;" required="true" requiredMessage="Tipo: Este campo es obligatorio.">  
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                             <f:selectItems value="#{solicitudBean.listaTiposSolicitud}" var="tipoSolicitud" itemValue="#{tipoSolicitud}"/>
                                         </p:selectOneMenu>
@@ -507,7 +507,7 @@
                                     <p:outputLabel value="Jefe Solicitante" for="jefeSolModificacion"/>
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="jefeSolModificacion" label="Jefe Solicitante" value="#{solicitudBean.objeto.personaDirectivo}" effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Jefe Solicitante: Este campo es obligatorio.">  
+                                    <p:selectOneMenu id="jefeSolModificacion" label="Jefe Solicitante" value="#{solicitudBean.objeto.personaDirectivo}"  editable="fase" style="width:300px;" required="true" requiredMessage="Jefe Solicitante: Este campo es obligatorio.">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItems value="#{solicitudBean.listaPersonasJefes}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
                                     </p:selectOneMenu>
@@ -519,7 +519,7 @@
                                     <p:outputLabel value="Sistema" for="sistemaModificacion"/>
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="sistemaModificacion" label="Sistema" value="#{solicitudBean.objeto.sistemas}"  effect="fold" style="width:300px;" required="true" requiredMessage="Sistema: Este campo es obligatorio." >  
+                                    <p:selectOneMenu id="sistemaModificacion" label="Sistema" value="#{solicitudBean.objeto.sistemas}"   style="width:300px;" required="true" requiredMessage="Sistema: Este campo es obligatorio." >  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItems value="#{solicitudBean.listaSistemas}" var="sistema" itemValue="#{sistema}" itemLabel="#{sistema.nombre}" itemDescription="#{sistema.nombre}"/>
                                         <p:ajax listener="#{solicitudBean.autoCompletarResponsableSistema()}" update="responsableModificacion,asignadoSistemaModificacion" />
@@ -529,7 +529,7 @@
                                     <p:outputLabel value="Responsable Sistema" for="responsableModificacion"/>
                                 </p:column>
                                 <p:column >
-                                    <p:selectOneMenu id="responsableModificacion" label="Responsable Sistema" value="#{solicitudBean.objeto.personaSistema}" effect="fold" style="width:300px;" required="true" requiredMessage="Responsable Sistema: Este campo es obligatorio.">  
+                                    <p:selectOneMenu id="responsableModificacion" label="Responsable Sistema" value="#{solicitudBean.objeto.personaSistema}"  style="width:300px;" required="true" requiredMessage="Responsable Sistema: Este campo es obligatorio.">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItems value="#{solicitudBean.listaPersonasSistema}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
                                         <p:ajax listener="#{solicitudBean.autoCompletarAsignadoSistema()}" update="responsableModificacion,asignadoSistemaModificacion" />
@@ -542,7 +542,7 @@
                                     <p:outputLabel value="Persona Asignada" for="asignadoSistemaModificacion"/>
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="asignadoSistemaModificacion" label="Persona Asignada" value="#{solicitudBean.objeto.personaAsignada}" effect="fold" style="width:300px;" required="true" requiredMessage="Persona Asignada: Este campo es obligatorio." filter="true" filterMatchMode="contains">  
+                                    <p:selectOneMenu id="asignadoSistemaModificacion" label="Persona Asignada" value="#{solicitudBean.objeto.personaAsignada}"  style="width:300px;" required="true" requiredMessage="Persona Asignada: Este campo es obligatorio." filter="true" filterMatchMode="contains">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItems value="#{solicitudBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
                                     </p:selectOneMenu>
@@ -551,7 +551,7 @@
                                     <p:outputLabel value="Prioridad" for="prioridadModificacion"/>
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="prioridadModificacion" label="Prioridad" value="#{solicitudBean.objeto.prioridad}"  effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Prioridad: Este campo es obligatorio.">  
+                                    <p:selectOneMenu id="prioridadModificacion" label="Prioridad" value="#{solicitudBean.objeto.prioridad}"   editable="fase" style="width:300px;" required="true" requiredMessage="Prioridad: Este campo es obligatorio.">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItems value="#{solicitudBean.listaPrioridades}" var="prioridad" itemValue="#{prioridad}"/>
                                     </p:selectOneMenu>
@@ -570,7 +570,7 @@
                                     <p:outputLabel value="Tipo" for="tipoSolicitudModificacion"/>
                                 </p:column>
                                 <p:column>
-                                    <p:selectOneMenu id="tipoSolicitudModificacion" label="Tipo" value="#{solicitudBean.objeto.tipo}"  effect="fold" editable="fase" style="width:300px;" required="true" requiredMessage="Tipo: Este campo es obligatorio.">  
+                                    <p:selectOneMenu id="tipoSolicitudModificacion" label="Tipo" value="#{solicitudBean.objeto.tipo}"   editable="fase" style="width:300px;" required="true" requiredMessage="Tipo: Este campo es obligatorio.">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItems value="#{solicitudBean.listaTiposSolicitud}" var="tipoSolicitud" itemValue="#{tipoSolicitud}"/>
                                     </p:selectOneMenu>
@@ -581,7 +581,7 @@
                                     <p:outputLabel value="Estado" for="estadoModificacion"/>
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:selectOneMenu id="estadoModificacion" label="Estado" value="#{solicitudBean.objeto.maeEstado}"  effect="fold" editable="fase" required="true" requiredMessage="Estado: Este campo es obligatorio." disabled="#{solicitudBean.habilitarEdicionEstado()}">  
+                                    <p:selectOneMenu id="estadoModificacion" label="Estado" value="#{solicitudBean.objeto.maeEstado}" editable="fase" required="true" requiredMessage="Estado: Este campo es obligatorio." disabled="#{solicitudBean.habilitarEdicionEstado()}">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItems value="#{solicitudBean.listaTipoEstadoSolicitud}" var="tipoSolicitud" itemValue="#{tipoSolicitud.id}" itemLabel="#{tipoSolicitud.nombre}" itemDescription="#{tipoSolicitud.descripcion}"/>
                                     </p:selectOneMenu>
@@ -905,7 +905,7 @@
                                         <p:outputLabel value="Persona Asignada" for="asignadoSistemaModificacion"/>
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu id="asignadoSistemaModificacion" label="Persona Asignada" value="#{solicitudBean.objeto.personaAsignada}" effect="fold" style="width:300px;" required="true" requiredMessage="Persona Asignada: Este campo es obligatorio.">  
+                                        <p:selectOneMenu id="asignadoSistemaModificacion" label="Persona Asignada" value="#{solicitudBean.objeto.personaAsignada}" style="width:300px;" required="true" requiredMessage="Persona Asignada: Este campo es obligatorio.">  
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                             <f:selectItems value="#{solicitudBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
                                         </p:selectOneMenu>
@@ -936,7 +936,7 @@
                                     <p:outputLabel value="Estado" for="estadoGestionar"/>
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:selectOneMenu id="estadoGestionar" label="Estado" value="#{solicitudBean.objeto.maeEstado}"  effect="fold" editable="fase" required="true" requiredMessage="Estado: Este campo es obligatorio." disabled="#{solicitudBean.habilitarEdicionEstado()}">  
+                                    <p:selectOneMenu id="estadoGestionar" label="Estado" value="#{solicitudBean.objeto.maeEstado}" editable="fase" required="true" requiredMessage="Estado: Este campo es obligatorio." disabled="#{solicitudBean.habilitarEdicionEstado()}">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItems value="#{solicitudBean.listaTipoEstadoSolicitud}" var="tipoSolicitud" itemValue="#{tipoSolicitud.id}" itemLabel="#{tipoSolicitud.nombre}" itemDescription="#{tipoSolicitud.descripcion}"/>
                                     </p:selectOneMenu>
