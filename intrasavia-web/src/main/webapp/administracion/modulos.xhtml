@@ -67,7 +67,7 @@
                                 <p:outputLabel value="Padre" for="padre"/>
                             </p:column>
                             <p:column>
-                                <p:selectOneMenu id="padre" label="Padre" value="#{moduloBean.objeto.moduloPadre.id}" effect="fold" editable="fase" required="true">
+                                <p:selectOneMenu id="padre" label="Padre" value="#{moduloBean.objeto.moduloPadre.id}" editable="fase" required="true">
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                     <f:selectItems value="#{moduloBean.modulosPadres}" var="pad" itemValue="#{pad.id}" itemLabel="#{pad.nombre} (#{pad.tipoStr})" itemDescription="#{pad.descripcion}" />
                                 </p:selectOneMenu>

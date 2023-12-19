@@ -246,7 +246,7 @@
                                 <p:outputLabel value="Proveedor" for="proveedor"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:selectOneMenu id="proveedor" label="Proveedor" value="#{contratoBean.objeto.proveedor}" effect="fold" editable="fase" style="width:400px;">  
+                                <p:selectOneMenu id="proveedor" label="Proveedor" value="#{contratoBean.objeto.proveedor}" editable="fase" style="width:400px;">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{contratoBean.listaProveedores}" var="proveedor" itemValue="#{proveedor}" itemLabel="#{proveedor.nombreComercial}" itemDescription="#{proveedor.razonSocial}"/>
                                 </p:selectOneMenu>
@@ -258,7 +258,7 @@
                                 <p:outputLabel value="Responsable" for="responsable"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:selectOneMenu id="responsable" label="Responsable" value="#{contratoBean.objeto.persona}" effect="fold" editable="fase" style="width:400px;" required="true">  
+                                <p:selectOneMenu id="responsable" label="Responsable" value="#{contratoBean.objeto.persona}" editable="fase" style="width:400px;" required="true">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{contratoBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
                                 </p:selectOneMenu>
@@ -358,7 +358,7 @@
                                 <p:outputLabel value="Proveedor" for="proveedor"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:selectOneMenu id="proveedor" label="Proveedor" value="#{contratoBean.objeto.proveedor}" effect="fold" editable="fase" style="width:400px;">  
+                                <p:selectOneMenu id="proveedor" label="Proveedor" value="#{contratoBean.objeto.proveedor}" editable="fase" style="width:400px;">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{contratoBean.listaProveedores}" var="proveedor" itemValue="#{proveedor}" itemLabel="#{proveedor.nombreComercial}" itemDescription="#{proveedor.razonSocial}"/>
                                 </p:selectOneMenu>
@@ -370,7 +370,7 @@
                                 <p:outputLabel value="Responsable" for="responsable"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:selectOneMenu id="responsable" label="Responsable" value="#{contratoBean.objeto.persona}" effect="fold" editable="fase" style="width:400px;" required="true">  
+                                <p:selectOneMenu id="responsable" label="Responsable" value="#{contratoBean.objeto.persona}" editable="fase" style="width:400px;" required="true">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{contratoBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
                                 </p:selectOneMenu>
