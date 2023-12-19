@@ -99,13 +99,10 @@
     <bean id="solicitudServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.SolicitudServicioImpl">
     </bean>
     
-    <bean id="agrupadorServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.AgrupadorServicioImpl">
-    </bean>
-    
     <bean id="configuracionServicio" class="com.saviasaludeps.intrasavia.web.registro.servicio.ConfiguracionServicioImpl">
     </bean>
     
-     <bean id="gnConfiguracionServicio" class="com.saviasaludeps.intrasavia.web.administracion.servicio.GnConfiguracionServicioImpl">
+    <bean id="gnConfiguracionServicio" class="com.saviasaludeps.intrasavia.web.administracion.servicio.GnConfiguracionServicioImpl">
     </bean>
     
     <bean id="gpSprintServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.GpSprintServicioImpl">
@@ -122,18 +119,5 @@
     
     <bean id="msServicioServicio" class="com.saviasaludeps.intrasavia.web.mesa.servicio.MsServicioServicioImpl">
     </bean>
-    
-    <!--bean id="propertyConfigurer"
-          class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer"
-          p:location="/WEB-INF/jdbc.properties" />
-
-<bean id="dataSource"
-    class="org.springframework.jdbc.datasource.DriverManagerDataSource"
-    p:driverClassName="${jdbc.driverClassName}"
-    p:url="${jdbc.url}"
-    p:username="${jdbc.username}"
-    p:password="${jdbc.password}" /-->
-
-    <!-- ADD PERSISTENCE SUPPORT HERE (jpa, hibernate, etc) -->
 
 </beans>
