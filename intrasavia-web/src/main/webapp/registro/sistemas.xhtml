@@ -134,7 +134,7 @@
                                 <p:outputLabel value="Tipo Sistema" for="tipoSistema" />
                             </p:column>
                             <p:column colspan="3">
-                                <p:selectOneMenu id="tipoSistema" label="Tipo Sistema" required="true" value="#{sistemaBean.objeto.maeTipoSistema}" effect="fold" editable="fase" style="width: 300px;" rendered="true">
+                                <p:selectOneMenu id="tipoSistema" label="Tipo Sistema" required="true" value="#{sistemaBean.objeto.maeTipoSistema}" editable="fase" style="width: 300px;" rendered="true">
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                     <f:selectItems value="#{sistemaBean.listaTiposSistema}" var="tipo" itemValue="#{tipo.id}" itemLabel="#{tipo.nombre}" itemDescription="#{tipo.descripcion}" />
                                 </p:selectOneMenu>
@@ -165,7 +165,7 @@
                                 <p:outputLabel value="Responsable" for="responsable"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:selectOneMenu id="responsable" label="Responsable" value="#{sistemaBean.objeto.persona}" effect="fold" editable="fase" style="width:400px;" required="true" filter="true" filterMatchMode="contains">  
+                                <p:selectOneMenu id="responsable" label="Responsable" value="#{sistemaBean.objeto.persona}" editable="fase" style="width:400px;" required="true" filter="true" filterMatchMode="contains">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{sistemaBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
                                 </p:selectOneMenu>
@@ -198,7 +198,7 @@
                                 <p:outputLabel value="Tipo Sistema" for="tipoSistema" />
                             </p:column>
                             <p:column colspan="3">
-                                <p:selectOneMenu id="tipoSistema" label="Tipo Sistema" required="true" value="#{sistemaBean.objeto.maeTipoSistema}" effect="fold" editable="fase" style="width: 300px;" rendered="true">
+                                <p:selectOneMenu id="tipoSistema" label="Tipo Sistema" required="true" value="#{sistemaBean.objeto.maeTipoSistema}" editable="fase" style="width: 300px;" rendered="true">
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                     <f:selectItems value="#{sistemaBean.listaTiposSistema}" var="tipo" itemValue="#{tipo.id}" itemLabel="#{tipo.nombre}" itemDescription="#{tipo.descripcion}" />
                                 </p:selectOneMenu>
@@ -229,7 +229,7 @@
                                 <p:outputLabel value="Responsable" for="responsable"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:selectOneMenu id="responsable" label="Responsable" value="#{sistemaBean.objeto.persona}" effect="fold" editable="fase" style="width:400px;" required="true" filter="true" filterMatchMode="contains">  
+                                <p:selectOneMenu id="responsable" label="Responsable" value="#{sistemaBean.objeto.persona}" editable="fase" style="width:400px;" required="true" filter="true" filterMatchMode="contains">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{sistemaBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
                                 </p:selectOneMenu>

@@ -139,7 +139,7 @@
                                 <p:outputLabel value="Área Padre" for="area"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:selectOneMenu id="area" label="Área Padre" value="#{areaBean.objeto.area}" converter="areaConverterArea" effect="fold" editable="fase" style="width:400px;" required="true" filter="true" filterMatchMode="contains">  
+                                <p:selectOneMenu id="area" label="Área Padre" value="#{areaBean.objeto.area}" converter="areaConverterArea" editable="fase" style="width:400px;" required="true" filter="true" filterMatchMode="contains">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{areaBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
                                 </p:selectOneMenu>
@@ -150,7 +150,7 @@
                                 <p:outputLabel value="Tipo Área" for="tipoArea"/>
                             </p:column>
                             <p:column>
-                                <p:selectOneMenu id="tipoArea" label="Tipo Área" required="true" value="#{areaBean.objeto.maeTipoArea}" effect="fold" editable="fase" style="width: 170px;">
+                                <p:selectOneMenu id="tipoArea" label="Tipo Área" required="true" value="#{areaBean.objeto.maeTipoArea}" editable="fase" style="width: 170px;">
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                     <f:selectItems value="#{areaBean.listaMaeTiposArea}" var="tipoArea" itemValue="#{tipoArea.id}" itemLabel="#{tipoArea.nombre}" itemDescription="#{tipoArea.descripcion}" />
                                 </p:selectOneMenu>
@@ -177,7 +177,7 @@
                                 <p:outputLabel value="Lider" for="lider"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:selectOneMenu id="lider" label="Lider" value="#{areaBean.objeto.persona}" converter="personaConverterArea" effect="fold" editable="fase" style="width:400px;" required="true" filter="true" filterMatchMode="contains">  
+                                <p:selectOneMenu id="lider" label="Lider" value="#{areaBean.objeto.persona}" converter="personaConverterArea" editable="fase" style="width:400px;" required="true" filter="true" filterMatchMode="contains">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{areaBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
                                 </p:selectOneMenu>
@@ -203,7 +203,7 @@
                                 <p:outputLabel value="Área Padre" for="area"/>
                             </p:column>
                             <p:column >
-                                <p:selectOneMenu id="area" label="Área Padre" value="#{areaBean.objeto.area}" converter="areaConverterArea" effect="fold" editable="fase" style="width:400px;" required="true" filter="true" filterMatchMode="contains">  
+                                <p:selectOneMenu id="area" label="Área Padre" value="#{areaBean.objeto.area}" converter="areaConverterArea" editable="fase" style="width:400px;" required="true" filter="true" filterMatchMode="contains">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{areaBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
                                 </p:selectOneMenu>
@@ -214,7 +214,7 @@
                                 <p:outputLabel value="Tipo Área" for="tipoArea"/>
                             </p:column>
                             <p:column>
-                                <p:selectOneMenu id="tipoArea" label="Tipo Área" required="true" value="#{areaBean.objeto.maeTipoArea}" effect="fold" editable="fase" style="width: 170px;" filter="true" filterMatchMode="contains">
+                                <p:selectOneMenu id="tipoArea" label="Tipo Área" required="true" value="#{areaBean.objeto.maeTipoArea}" editable="fase" style="width: 170px;" filter="true" filterMatchMode="contains">
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                     <f:selectItems value="#{areaBean.listaMaeTiposArea}" var="tipoArea" itemValue="#{tipoArea.id}" itemLabel="#{tipoArea.nombre}" itemDescription="#{tipoArea.descripcion}" />
                                 </p:selectOneMenu>
@@ -241,7 +241,7 @@
                                 <p:outputLabel value="Lider" for="lider"/>
                             </p:column>
                             <p:column colspan="3">
-                                <p:selectOneMenu id="lider" label="Lider" value="#{areaBean.objeto.persona}" converter="personaConverterArea" effect="fold" editable="fase" style="width:400px;" required="true">  
+                                <p:selectOneMenu id="lider" label="Lider" value="#{areaBean.objeto.persona}" converter="personaConverterArea" editable="fase" style="width:400px;" required="true">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{areaBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
                                 </p:selectOneMenu>

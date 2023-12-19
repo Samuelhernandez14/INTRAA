@@ -705,7 +705,7 @@
                             </p:row>
                             <p:row>                            
                                 <p:column>
-                                    <p:selectOneMenu id="tipoOrden" label="Tipo Orden" required="true" value="#{ordenBean.objeto.maeTipoOrden}" effect="fold" editable="fase" style="width: 170px;">
+                                    <p:selectOneMenu id="tipoOrden" label="Tipo Orden" required="true" value="#{ordenBean.objeto.maeTipoOrden}" editable="fase" style="width: 170px;">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{ordenBean.listaMaeTiposOrden}" var="tipoOrd" itemValue="#{tipoOrd.id}" itemLabel="#{tipoOrd.nombre}" itemDescription="#{tipoOrd.descripcion}" />
                                     </p:selectOneMenu>
@@ -737,7 +737,7 @@
                             </p:row>
                             <p:row>
                                 <p:column>
-                                    <p:selectOneMenu id="tipoActa" label="Tipo Acta" required="true" value="#{ordenBean.objeto.maeActaTipo}" effect="fold" editable="fase" style="width: 170px;">
+                                    <p:selectOneMenu id="tipoActa" label="Tipo Acta" required="true" value="#{ordenBean.objeto.maeActaTipo}" editable="fase" style="width: 170px;">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{ordenBean.listaMaeTiposActa}" var="tipoAct" itemValue="#{tipoAct.id}" itemLabel="#{tipoAct.nombre}" itemDescription="#{tipoAct.descripcion}" />
                                     </p:selectOneMenu>
@@ -751,7 +751,7 @@
                                     </p:calendar>
                                 </p:column>
                                 <p:column colspan="3">
-                                    <p:selectOneMenu id="proveedor" label="Proveedor" value="#{ordenBean.objeto.proveedor}" effect="fold" editable="fase" style="width:400px;">  
+                                    <p:selectOneMenu id="proveedor" label="Proveedor" value="#{ordenBean.objeto.proveedor}"  editable="fase" style="width:400px;">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItems value="#{ordenBean.listaProveedores}" var="proveedor" itemValue="#{proveedor}" itemLabel="#{proveedor.nombreComercial}" itemDescription="#{proveedor.razonSocial}"/>
                                     </p:selectOneMenu>

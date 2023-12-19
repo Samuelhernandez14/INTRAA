@@ -355,7 +355,7 @@
                                         <p:outputLabel value="Tipo" for="tipo" />
                                     </p:column>
                                     <p:column colspan="3">
-                                        <p:selectOneMenu id="tipo" label="Tipo" required="true" value="#{personaBean.objeto.maeTipo}" effect="fold" editable="fase" style="width: 300px;" rendered="true">
+                                        <p:selectOneMenu id="tipo" label="Tipo" required="true" value="#{personaBean.objeto.maeTipo}" editable="fase" style="width: 300px;" rendered="true">
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                             <f:selectItems value="#{personaBean.listaTiposPersona}" var="tipo" itemValue="#{tipo.id}" itemLabel="#{tipo.nombre}" itemDescription="#{tipo.descripcion}" />
                                         </p:selectOneMenu>
@@ -367,7 +367,7 @@
                                         <p:outputLabel value="Tipo Documento" for="tipoDocumento" />
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu id="tipoDocumento" label="Tipo Documento" required="true" value="#{personaBean.objeto.maeTipoDocumento}" effect="fold" editable="fase" style="width: 170px;">
+                                        <p:selectOneMenu id="tipoDocumento" label="Tipo Documento" required="true" value="#{personaBean.objeto.maeTipoDocumento}" editable="fase" style="width: 170px;">
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                             <f:selectItems value="#{personaBean.listaTiposDocumento}" var="tipDoc" itemValue="#{tipDoc.id}" itemLabel="#{tipDoc.nombre}" itemDescription="#{tipDoc.descripcion}" />
                                         </p:selectOneMenu>
@@ -431,7 +431,7 @@
                                         <p:outputLabel value="Estado" for="estado" />
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu id="estado" label="Estado" required="true" value="#{personaBean.objeto.maeEstado}" effect="fold" editable="fase" style="width: 170px;">
+                                        <p:selectOneMenu id="estado" label="Estado" required="true" value="#{personaBean.objeto.maeEstado}" editable="fase" style="width: 170px;">
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                             <f:selectItems value="#{personaBean.listaEstados}" var="estado" itemValue="#{estado.id}" itemLabel="#{estado.nombre}" itemDescription="#{estado.descripcion}" />
                                         </p:selectOneMenu>
@@ -440,7 +440,7 @@
                                         <p:outputLabel value="Sede" for="sede" />
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu id="sede" label="Sede" required="true" value="#{personaBean.objeto.maeSede}" effect="fold" editable="fase" style="width: 170px;">
+                                        <p:selectOneMenu id="sede" label="Sede" required="true" value="#{personaBean.objeto.maeSede}" editable="fase" style="width: 170px;">
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                             <f:selectItems value="#{personaBean.listaSedes}" var="sede" itemValue="#{sede.id}" itemLabel="#{sede.nombre}" itemDescription="#{sede.descripcion}" />
                                         </p:selectOneMenu>
@@ -452,7 +452,7 @@
                                         <p:outputLabel value="Area" for="area"/>
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu id="area" label="Area" value="#{personaBean.objeto.area}" effect="fold" editable="fase" style="width:300px;" required="true" filter="true" filterMatchMode="contains" converter="areaConverterPersona">  
+                                        <p:selectOneMenu id="area" label="Area" value="#{personaBean.objeto.area}" editable="fase" style="width:300px;" required="true" filter="true" filterMatchMode="contains" converter="areaConverterPersona">  
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                             <f:selectItems value="#{personaBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
                                         </p:selectOneMenu>
@@ -461,7 +461,7 @@
                                         <p:outputLabel value="Cargo" for="cargo" />
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu id="cargo" label="Cargo" required="true" value="#{personaBean.objeto.maeCargo}" effect="fold" editable="fase" style="width: 300px;">
+                                        <p:selectOneMenu id="cargo" label="Cargo" required="true" value="#{personaBean.objeto.maeCargo}" editable="fase" style="width: 300px;">
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                             <f:selectItems value="#{personaBean.listaCargos}" var="cargo" itemValue="#{cargo.id}" itemLabel="#{cargo.nombre}" itemDescription="#{cargo.descripcion}" />
                                         </p:selectOneMenu>
@@ -592,7 +592,7 @@
                                         <p:outputLabel value="Tipo" for="tipo" />
                                     </p:column>
                                     <p:column colspan="3">
-                                        <p:selectOneMenu id="tipo" label="Tipo" required="true" value="#{personaBean.objeto.maeTipo}" effect="fold" editable="fase" style="width: 300px;" rendered="true">
+                                        <p:selectOneMenu id="tipo" label="Tipo" required="true" value="#{personaBean.objeto.maeTipo}" editable="fase" style="width: 300px;" rendered="true">
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                             <f:selectItems value="#{personaBean.listaTiposPersona}" var="tipo" itemValue="#{tipo.id}" itemLabel="#{tipo.nombre}" itemDescription="#{tipo.descripcion}" />
                                         </p:selectOneMenu>
@@ -604,7 +604,7 @@
                                         <p:outputLabel value="Tipo Documento" for="tipoDocumento" />
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu id="tipoDocumento" label="Tipo Documento" required="true" value="#{personaBean.objeto.maeTipoDocumento}" effect="fold" editable="fase" style="width: 170px;">
+                                        <p:selectOneMenu id="tipoDocumento" label="Tipo Documento" required="true" value="#{personaBean.objeto.maeTipoDocumento}" editable="fase" style="width: 170px;">
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                             <f:selectItems value="#{personaBean.listaTiposDocumento}" var="tipDoc" itemValue="#{tipDoc.id}" itemLabel="#{tipDoc.nombre}" itemDescription="#{tipDoc.descripcion}" />
                                         </p:selectOneMenu>
@@ -668,7 +668,7 @@
                                         <p:outputLabel value="Estado" for="estado" />
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu id="estado" label="Estado" required="true" value="#{personaBean.objeto.maeEstado}" effect="fold" editable="fase" style="width: 170px;">
+                                        <p:selectOneMenu id="estado" label="Estado" required="true" value="#{personaBean.objeto.maeEstado}" editable="fase" style="width: 170px;">
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                             <f:selectItems value="#{personaBean.listaEstados}" var="estado" itemValue="#{estado.id}" itemLabel="#{estado.nombre}" itemDescription="#{estado.descripcion}" />
                                         </p:selectOneMenu>
@@ -677,7 +677,7 @@
                                         <p:outputLabel value="Sede" for="sede" />
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu id="sede" label="Sede" required="true" value="#{personaBean.objeto.maeSede}" effect="fold" editable="fase" style="width: 170px;">
+                                        <p:selectOneMenu id="sede" label="Sede" required="true" value="#{personaBean.objeto.maeSede}" editable="fase" style="width: 170px;">
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                             <f:selectItems value="#{personaBean.listaSedes}" var="sede" itemValue="#{sede.id}" itemLabel="#{sede.nombre}" itemDescription="#{sede.descripcion}" />
                                         </p:selectOneMenu>
@@ -689,7 +689,7 @@
                                         <p:outputLabel value="Area" for="area"/>
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu id="area" label="Area" value="#{personaBean.objeto.area}" effect="fold" editable="fase" style="width:300px;" required="true" filter="true" filterMatchMode="contains" converter="areaConverterPersona">  
+                                        <p:selectOneMenu id="area" label="Area" value="#{personaBean.objeto.area}" editable="fase" style="width:300px;" required="true" filter="true" filterMatchMode="contains" converter="areaConverterPersona">  
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                             <f:selectItems value="#{personaBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
                                         </p:selectOneMenu>
@@ -698,7 +698,7 @@
                                         <p:outputLabel value="Cargo" for="cargo" />
                                     </p:column>
                                     <p:column>
-                                        <p:selectOneMenu id="cargo" label="Cargo" required="true" value="#{personaBean.objeto.maeCargo}" effect="fold" editable="fase" style="width: 300px;">
+                                        <p:selectOneMenu id="cargo" label="Cargo" required="true" value="#{personaBean.objeto.maeCargo}" editable="fase" style="width: 300px;">
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                             <f:selectItems value="#{personaBean.listaCargos}" var="cargo" itemValue="#{cargo.id}" itemLabel="#{cargo.nombre}" itemDescription="#{cargo.descripcion}" />
                                         </p:selectOneMenu>
@@ -1007,7 +1007,7 @@
                                 <p:outputLabel value="Perfil" for="perfil"/>
                             </p:column>
                             <p:column>
-                                <p:selectOneMenu id="perfil" label="Perfil" value="#{personaBean.objeto.usuario.perfil.id}" style="width: 200px;" effect="fold" editable="false">
+                                <p:selectOneMenu id="perfil" label="Perfil" value="#{personaBean.objeto.usuario.perfil.id}" style="width: 200px;" editable="false">
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                     <f:selectItems value="#{personaBean.perfilesList}" var="perf" itemValue="#{perf.id}" itemLabel="#{perf.nombre}" itemDescription="#{perf.descripcion}" />
                                 </p:selectOneMenu>
@@ -1016,7 +1016,7 @@
                                 <p:outputLabel value="Rol" for="rol"/>
                             </p:column>
                             <p:column>
-                                <p:selectOneMenu id="rol" label="Rol" value="#{personaBean.objeto.usuario.rol.id}" style="width: 200px;" effect="fold" editable="false">
+                                <p:selectOneMenu id="rol" label="Rol" value="#{personaBean.objeto.usuario.rol.id}" style="width: 200px;" editable="false">
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                     <f:selectItems value="#{personaBean.rolesList}" var="rol" itemValue="#{rol.id}" itemLabel="#{rol.nombre}" itemDescription="#{rol.descripcion}" />
                                 </p:selectOneMenu>

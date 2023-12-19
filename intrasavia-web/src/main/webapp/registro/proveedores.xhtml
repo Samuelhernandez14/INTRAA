@@ -207,7 +207,7 @@
                                 <p:outputLabel value="Tipo Documento" style="font-weight:bold" for="tipoDocumento"/>
                             </p:column>
                             <p:column>
-                                <p:selectOneMenu id="tipoDocumento" label="Tipo Documento" value="#{proveedorBean.objeto.maeTipoDocumento}" effect="fold" editable="fase" required="true" requiredMessage="Tipo Documento : Este campo es obligatorio">
+                                <p:selectOneMenu id="tipoDocumento" label="Tipo Documento" value="#{proveedorBean.objeto.maeTipoDocumento}" editable="fase" required="true" requiredMessage="Tipo Documento : Este campo es obligatorio">
                                     <f:selectItem itemLabel=" -- -- " itemValue="#{null}" />
                                     <f:selectItems value="#{proveedorBean.listaTiposDocumento}" var="tr" itemLabel="#{tr.nombre}" itemValue="#{tr.id}" />
                                 </p:selectOneMenu>
@@ -276,7 +276,7 @@
                                 <p:outputLabel value="Tipo Documento" style="font-weight:bold" for="tipoDocumentoRepresentante"/>
                             </p:column>
                             <p:column style="">
-                                <p:selectOneMenu id="tipoDocumentoRepresentante" label="Tipo Documento Representante" value="#{proveedorBean.objeto.maeTipoDocumentoRepresentante}" effect="fold" editable="fase" required="false">
+                                <p:selectOneMenu id="tipoDocumentoRepresentante" label="Tipo Documento Representante" value="#{proveedorBean.objeto.maeTipoDocumentoRepresentante}" editable="fase" required="false">
                                     <f:selectItem itemLabel=" -- -- " itemValue="#{null}" />
                                     <f:selectItems value="#{proveedorBean.listaTiposDocumento}" var="tr" itemLabel="#{tr.nombre}" itemValue="#{tr.id}" />
                                 </p:selectOneMenu>
@@ -353,7 +353,7 @@
                                 <p:outputLabel value="Tipo Documento" style="font-weight:bold" for="tipoDocumento"/>
                             </p:column>
                             <p:column style="">
-                                <p:selectOneMenu id="tipoDocumento" label="Tipo Documento" value="#{proveedorBean.objeto.maeTipoDocumento}" effect="fold" editable="fase" required="true">
+                                <p:selectOneMenu id="tipoDocumento" label="Tipo Documento" value="#{proveedorBean.objeto.maeTipoDocumento}" editable="fase" required="true">
                                     <f:selectItem itemLabel=" -- -- " itemValue="#{null}" />
                                     <f:selectItems value="#{proveedorBean.listaTiposDocumento}" var="tr" itemLabel="#{tr.nombre}" itemValue="#{tr.id}" />
                                 </p:selectOneMenu>
@@ -422,7 +422,7 @@
                                 <p:outputLabel value="Tipo Documento" style="font-weight:bold" for="tipoDocumentoRepresentante"/>
                             </p:column>
                             <p:column style="">
-                                <p:selectOneMenu id="tipoDocumentoRepresentante" label="Tipo Documento Representante" value="#{proveedorBean.objeto.maeTipoDocumentoRepresentante}" effect="fold" editable="fase" required="false">
+                                <p:selectOneMenu id="tipoDocumentoRepresentante" label="Tipo Documento Representante" value="#{proveedorBean.objeto.maeTipoDocumentoRepresentante}" editable="fase" required="false">
                                     <f:selectItem itemLabel=" -- -- " itemValue="#{null}" />
                                     <f:selectItems value="#{proveedorBean.listaTiposDocumento}" var="tr" itemLabel="#{tr.nombre}" itemValue="#{tr.id}" />
                                 </p:selectOneMenu>

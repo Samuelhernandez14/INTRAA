@@ -35,7 +35,7 @@
                     </p:column>
                     <p:column headerText="Sede" filterBy="#{obj.sede.id}">
                         <f:facet name="filter">
-                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" effect="fold">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" >
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                 <f:selectItems value="#{zonaBean.listaSedes}" var="sede" itemValue="#{sede.id}" itemLabel="#{sede.nombre}" itemDescription="#{sede.descripcion}" />
                             </p:selectOneMenu>
@@ -109,7 +109,7 @@
                                 <p:outputLabel value="Sede" for="sede"/>
                             </p:column>
                             <p:column>
-                                <p:selectOneMenu id="sede" label="Sede" value="#{zonaBean.objeto.sede.id}" style="width: 160px;" effect="fold" editable="fase" required="true">
+                                <p:selectOneMenu id="sede" label="Sede" value="#{zonaBean.objeto.sede.id}" style="width: 160px;"  editable="fase" required="true">
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                     <f:selectItems value="#{zonaBean.listaSedes}" var="sede" itemValue="#{sede.id}" itemLabel="#{sede.nombre}" itemDescription="#{sede.descripcion}" />
                                 </p:selectOneMenu>
@@ -150,7 +150,7 @@
                                 <p:outputLabel value="Sede" for="sede"/>
                             </p:column>
                             <p:column>
-                                <p:selectOneMenu id="sede" label="Sede" value="#{zonaBean.objeto.sede.id}" style="width: 160px;" effect="fold" editable="fase" required="true">
+                                <p:selectOneMenu id="sede" label="Sede" value="#{zonaBean.objeto.sede.id}" style="width: 160px;" editable="fase" required="true">
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                     <f:selectItems value="#{zonaBean.listaSedes}" var="sede" itemValue="#{sede.id}" itemLabel="#{sede.nombre}" itemDescription="#{sede.descripcion}" />
                                 </p:selectOneMenu>
