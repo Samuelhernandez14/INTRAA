@@ -50,11 +50,7 @@
     </bean>
     <bean id="gpReporteServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.GPReporteServicioImpl">
     </bean>
-    <bean id="gestionActividadServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.GestionActividadServicioImpl">
-    </bean>
-    <bean id="gestionProyectoServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.GestionProyectoServicioImpl">
-    </bean>
-    
+        
     <bean id="recobroServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.RecobroServicioImpl">
     </bean>
     <bean id="afiliadoServicio" class="com.saviasaludeps.intrasavia.web.historico.servicio.AfiliadoServicioImpl">
