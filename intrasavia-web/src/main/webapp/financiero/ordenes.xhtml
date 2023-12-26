@@ -104,100 +104,57 @@
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" width="100%" modal="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmVer">
-                        <p:panelGrid  style="width:100%;margin:10px 0px">
+                        <p:panelGrid  style="width:100%;margin:10px 0px" columns="4"
+                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
+                                        layout="grid"
+                                        styleClass="ui-panelgrid-blank ui-fluid">
 
-                            <p:row>
-                                <p:column styleClass="ui-widget-header">
+                            
                                     <p:outputLabel value="Estado"/>
-                                </p:column>
-                                <p:column colspan="5">
                                     <p:outputLabel value="#{ordenBean.objeto.estadoStr}"/>
-                                </p:column>
-                            </p:row>
-
-                            <p:row>                            
-                                <p:column styleClass="ui-widget-header">
+                                
                                     <p:outputLabel value="Tipo Orden" />
-                                </p:column>
-                                <p:column styleClass="ui-widget-header">
+                                    
                                     <p:outputLabel value="Fecha Orden" />
-                                </p:column>
-                                <p:column colspan="2" styleClass="ui-widget-header">
+                               
                                     <p:outputLabel value="Área" />
-                                </p:column>                            
-                                <p:column colspan="1" styleClass="ui-widget-header">
+                                
                                     <p:outputLabel value="Dependencia" />
-                                </p:column>
-                            </p:row>
-
-                            <p:row>                            
-                                <p:column>
                                     <p:outputLabel value="#{ordenBean.getTipoOrden(ordenBean.objeto.maeTipoOrden)}" />
-                                </p:column>
-                                <p:column>
+                                
                                     <p:outputLabel value="#{ordenBean.objeto.fechaOrden}" >
                                         <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                     </p:outputLabel>
-                                </p:column>
-                                <p:column colspan="2">
+                                
                                     <p:outputLabel value="#{ordenBean.objeto.area.nombre}" title="#{ordenBean.objeto.area.descripcion}" />
-                                </p:column>
-                                <p:column colspan="1">
                                     <p:outputLabel value="#{ordenBean.objeto.area.area.nombre}" title="#{ordenBean.objeto.area.area.descripcion}" />
-                                </p:column>
-                            </p:row>
-
-                            <p:row>                            
-                                <p:column styleClass="ui-widget-header">
+                                
                                     <p:outputLabel value="Tipo Acta"/>
-                                </p:column>
-                                <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Número Acta"/>
-                                </p:column>
-                                <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Fecha Acta"/>
-                                </p:column>
-                                <p:column colspan="1" styleClass="ui-widget-header">
-                                    <p:outputLabel value="Proveedor"/>
-                                </p:column>
-                                <p:column colspan="1" styleClass="ui-widget-header">
 
-                                </p:column>
-                            </p:row>
-                            <p:row>
-                                <p:column>
+                                    
+                                    <p:outputLabel value="Número Acta"/>
+
+                                    
+                                    <p:outputLabel value="Fecha Acta"/>
+
+                                    <p:outputLabel value="Proveedor"/>
+
                                     <p:outputLabel value="#{ordenBean.getTipoActa(ordenBean.objeto.maeActaTipo)}" />
-                                </p:column>
-                                <p:column>
+                                    
                                     <p:outputLabel value="#{ordenBean.objeto.actaNumero}" title="#{ordenBean.objeto.actaNumero}" />
-                                </p:column>
-                                <p:column>
+
                                     <p:outputLabel value="#{ordenBean.objeto.actaFecha}" >
                                         <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                     </p:outputLabel>
-                                </p:column>
-                                <p:column colspan="2">
+
                                     <p:outputLabel value="#{ordenBean.objeto.proveedor.nombreComercial}" title="#{ordenBean.objeto.proveedor.razonSocial}" />
-                                </p:column>
-                            </p:row>
 
-                            <p:row>
-                                <p:column colspan="2" styleClass="ui-widget-header">
                                     <p:outputLabel value="Objeto"/>
-                                </p:column>
-                                <p:column colspan="3" styleClass="ui-widget-header">
-                                    <p:outputLabel value="Observaciones"/>
-                                </p:column>
-                            </p:row>
-
-                            <p:row>
-                                <p:column colspan="2">
                                     <p:outputLabel value="#{ordenBean.objeto.objeto}" />
-                                </p:column>
-                                <p:column colspan="3">
+
+                                    <p:outputLabel value="Observaciones"/>                                    
                                     <p:outputLabel value="#{ordenBean.objeto.observacion}" />
-                                </p:column>
-                            </p:row>
+
                         </p:panelGrid>
                         <p:dataTable id="detalles" widgetVar="detalles" var="detalle" value="#{ordenBean.objeto.listaOrdenDetalles}" scrollable="true"  style="margin-bottom:20px">
                             <f:facet name="header">
@@ -247,7 +204,10 @@
                             </p:column>
 
                         </p:dataTable>
-                        <p:panelGrid  style="width:100%;margin:10px 0px">
+                        <p:panelGrid  style="width:100%;margin:10px 0px" columns="4"
+                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
+                                        layout="grid"
+                                        styleClass="ui-panelgrid-blank ui-fluid">
                             <p:row>                            
                                 <p:column styleClass="ui-widget-header" colspan="2">
                                     <p:outputLabel value="Valor sin IVA" />

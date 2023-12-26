@@ -68,36 +68,25 @@
 
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true">
                 <h:form id="frmVer">
-                    <p:panelGrid id="panelVer" style="width: 550px;">
-                        <p:row>                            
-                            <p:column styleClass="ui-widget-header">
+                    <p:panelGrid id="panelVer" style="width: 550px;" columns="4"
+                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
+                                        layout="grid"
+                                        styleClass="ui-panelgrid-blank ui-fluid">
+                       
                                 <p:outputLabel value="Nombre" style="font-weight:bold"/>
-                            </p:column>
-                            <p:column>
                                 <p:outputLabel value="#{perfilBean.objeto.nombre}"/>
-                            </p:column>
-                        </p:row>
-                        <p:row>                            
-                            <p:column styleClass="ui-widget-header">
+                            
                                 <p:outputLabel value="Descripción" style="font-weight:bold"/>
-                            </p:column>
-                            <p:column>
                                 <p:outputLabel value="#{perfilBean.objeto.descripcion}"/>
-                            </p:column>
-                        </p:row>
-                        <p:row>                            
-                            <p:column styleClass="ui-widget-header">
+                            
                                 <p:outputLabel value="Activo" style="font-weight:bold"/>
-                            </p:column>
-                            <p:column>
                                 <p:outputLabel value="#{perfilBean.objeto.activoStr}"/>
-                            </p:column>
-                        </p:row>
+                           
 
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="2" style="text-align: center">
-                                    <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
+                                    <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true" style=" width: 20%"/>
                                 </p:column>
                             </p:row>
                         </f:facet>
@@ -108,34 +97,23 @@
 
             <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true">
                 <h:form id="frmCrear">
-                    <p:panelGrid id="panelCrear">
-                        <p:row>                            
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Nombre" for="nombre"/>
-                            </p:column>
-                            <p:column>
+                    <p:panelGrid id="panelCrear" columns="4"
+                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
+                                        layout="grid"
+                                        styleClass="ui-panelgrid-blank ui-fluid">
+                        
+                                <p:outputLabel value="Nombre" for="nombre" style="text-align: center"/>
                                 <p:inputText id="nombre" label="Nombre" value="#{perfilBean.objeto.nombre}" size="60" maxlength="16" required="true"/>
-                            </p:column>
-                        </p:row>
-                        <p:row>                            
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Descripcion" for="descripcion"/>
-                            </p:column>
-                            <p:column>
+                            
+                                <p:outputLabel value="Descripcion" for="descripcion" style="text-align: center"/>
                                 <p:inputTextarea id="descripcion" label="Descripción" value="#{perfilBean.objeto.descripcion}" cols="60" maxlength="512"/>
-                            </p:column>
-                        </p:row>
-                        <p:row>                            
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Activo" for="activo"/>
-                            </p:column>
-                            <p:column>
+                            
+                                <p:outputLabel value="Activo" for="activo" style="text-align: center"/>
                                 <p:selectOneRadio id="activo" value="#{perfilBean.objeto.activo}">
                                     <f:selectItem itemLabel="Si" itemValue="true" />
                                     <f:selectItem itemLabel="No" itemValue="false" />
                                 </p:selectOneRadio>
-                            </p:column>
-                        </p:row>
+                            
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="2" style="text-align: center">
@@ -151,40 +129,29 @@
 
             <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true">
                 <h:form id="frmEditar">
-                    <p:panelGrid id="panelEditar">
-                        <p:row>                            
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Nombre" for="nombre"/>
-                            </p:column>
-                            <p:column>
-                                <p:inputText id="nombre" label="Nombre" value="#{perfilBean.objeto.nombre}" size="60" maxlength="16" required="true"/>
-                            </p:column>
-                        </p:row>
-                        <p:row>                            
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Descripcion" for="descripcion"/>
-                            </p:column>
-                            <p:column>
-                                <p:inputTextarea id="descripcion" label="Descripción" value="#{perfilBean.objeto.descripcion}" cols="60" maxlength="512"/>
-                            </p:column>
-                        </p:row>
-                        <p:row>                            
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Activo" for="activo"/>
-                            </p:column>
-                            <p:column>
+                    <p:panelGrid id="panelEditar" columns="4"
+                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
+                                        layout="grid"
+                                        styleClass="ui-panelgrid-blank ui-fluid">
+                       
+                                <p:outputLabel value="Nombre" for="nombre" style="text-align: center; font-weight:bold" />
+                                <p:inputText id="nombre" label="Nombre" value="#{perfilBean.objeto.nombre}" maxlength="16" required="true" style=" width: 90%"/>
+                            
+                                <p:outputLabel value="Activo" for="activo" style="text-align: center; font-weight:bold"/>
                                 <p:selectOneRadio id="activo" value="#{perfilBean.objeto.activo}">
                                     <f:selectItem itemLabel="Si" itemValue="true" />
                                     <f:selectItem itemLabel="No" itemValue="false" />
                                 </p:selectOneRadio>
-                            </p:column>
-                        </p:row>
+                                
+                                <p:outputLabel value="Descripcion" for="descripcion" style="text-align: center; font-weight:bold"/>
+                                <p:inputTextarea id="descripcion" label="Descripción" value="#{perfilBean.objeto.descripcion}" cols="60" maxlength="512"/>
+                           
                         <f:facet name="footer">                            
                             <p:row>
                                 <p:column colspan="2" style="text-align: center">
-                                    <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true"/>
+                                    <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true" style=" width: 20%"/>
                                     <p:remoteCommand name="modificarRemote" action="#{perfilBean.modificar}" update="panelEditar" />
-                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px;"/>
+                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px; width: 20%"/>
                                 </p:column>
                             </p:row>
                         </f:facet>
@@ -202,7 +169,10 @@
 
             <p:dialog header="Editar Permisos" widgetVar="dialogoEditarPermisos" appendTo="@(body)" modal="true" width="900px" height="500px" resizable="false">
                 <h:form id="frmEditarPermisos">
-                    <p:panelGrid id="panelEditarPermisos" columns="1">
+                    <p:panelGrid id="panelEditarPermisos" columns="4"
+                                        columnClasses="ui-grid-col-12"
+                                        layout="grid"
+                                        styleClass="ui-panelgrid-blank ui-fluid">
                         <p:dataTable id="tablaPermisos" var="permiso" value="#{perfilBean.permisos}" editable="true" widgetVar="tablaPermisosWidget" rowStyleClass="#{(permiso.modulo.tipoModulo)? 'modulo' : null}">
 
                             <f:facet name="header"> #{perfilBean.objeto.nombre} </f:facet>
