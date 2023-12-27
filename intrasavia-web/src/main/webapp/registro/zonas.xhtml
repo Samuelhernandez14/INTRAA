@@ -61,33 +61,24 @@
             </h:form>
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true">
                 <h:form id="frmVer">
-                    <p:panelGrid id="panelVer" style="width: 550px;">
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
+                    <p:panelGrid id="panelVer" style="width: 550px;" columns="4"
+                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
+                                        layout="grid"
+                                        styleClass="ui-panelgrid-blank ui-fluid">
+                       
                                 <p:outputLabel value="Nombre" style="font-weight:bold"/>
-                            </p:column>
-                            <p:column>
                                 <p:outputLabel value="#{zonaBean.objeto.nombre}"/>
-                            </p:column>
-                            <p:column styleClass="ui-widget-header">
+                            
                                 <p:outputLabel value="Sede" style="font-weight:bold"/>
-                            </p:column>
-                            <p:column>
                                 <p:outputLabel value="#{zonaBean.objeto.sede.nombre}"/>
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
+                            
                                 <p:outputLabel value="Descripción" style="font-weight:bold"/>
-                            </p:column>
-                            <p:column>
                                 <p:outputLabel value="#{zonaBean.objeto.descripcion}"/>
-                            </p:column>
-                        </p:row>
+                            
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
-                                    <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
+                                    <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true" style="width: 20%"/>
                                 </p:column>
                             </p:row>
                         </f:facet>
@@ -96,33 +87,24 @@
             </p:dialog>
             <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true">
                 <h:form id="frmCrear">
-                    <p:panelGrid id="panelCrear">
-                        <p:row>                            
-                            <p:column styleClass="ui-widget-header">
+                    <p:panelGrid id="panelCrear" columns="4"
+                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
+                                        layout="grid"
+                                        styleClass="ui-panelgrid-blank ui-fluid">
+                       
                                 <p:outputLabel value="Nombre" style="font-weight:bold" for="nombre"/>
-                            </p:column>
-                            <p:column>
-                                <p:inputText id="nombre" label="Nombre" value="#{zonaBean.objeto.nombre}" maxlength="16" style="width: 160px;" required="true">
+                                <p:inputText id="nombre" label="Nombre" value="#{zonaBean.objeto.nombre}" maxlength="16"  required="true">
                                 </p:inputText>
-                            </p:column>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Sede" for="sede"/>
-                            </p:column>
-                            <p:column>
-                                <p:selectOneMenu id="sede" label="Sede" value="#{zonaBean.objeto.sede.id}" style="width: 160px;"  editable="fase" required="true">
+                          
+                                <p:outputLabel value="Sede" for="sede" style="font-weight:bold"/>
+                                <p:selectOneMenu id="sede" label="Sede" value="#{zonaBean.objeto.sede.id}"   editable="fase" required="true">
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                     <f:selectItems value="#{zonaBean.listaSedes}" var="sede" itemValue="#{sede.id}" itemLabel="#{sede.nombre}" itemDescription="#{sede.descripcion}" />
                                 </p:selectOneMenu>
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
+                            
                                 <p:outputLabel value="Descripción" style="font-weight:bold" for="descripcion"/>
-                            </p:column>
-                            <p:column>
                                 <p:inputTextarea id="descripcion" label="Descripción" value="#{zonaBean.objeto.descripcion}" cols="40" maxlength="512"/>
-                            </p:column>
-                        </p:row>
+                            
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
@@ -137,39 +119,30 @@
             </p:dialog>
             <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true">
                 <h:form id="frmEditar">
-                    <p:panelGrid id="panelEditar">
-                        <p:row>                            
-                            <p:column styleClass="ui-widget-header">
+                    <p:panelGrid id="panelEditar" columns="4"
+                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
+                                        layout="grid"
+                                        styleClass="ui-panelgrid-blank ui-fluid">
+                        
                                 <p:outputLabel value="Nombre" style="font-weight:bold" for="nombre"/>
-                            </p:column>
-                            <p:column>
-                                <p:inputText id="nombre" label="Nombre" value="#{zonaBean.objeto.nombre}" maxlength="16" style="width: 160px;" required="true">
+                                <p:inputText id="nombre" label="Nombre" value="#{zonaBean.objeto.nombre}" maxlength="16"  required="true">
                                 </p:inputText>
-                            </p:column>                            
-                            <p:column styleClass="ui-widget-header">
+                            
                                 <p:outputLabel value="Sede" for="sede"/>
-                            </p:column>
-                            <p:column>
-                                <p:selectOneMenu id="sede" label="Sede" value="#{zonaBean.objeto.sede.id}" style="width: 160px;" editable="fase" required="true">
+                                <p:selectOneMenu id="sede" label="Sede" value="#{zonaBean.objeto.sede.id}"  editable="fase" required="true">
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                     <f:selectItems value="#{zonaBean.listaSedes}" var="sede" itemValue="#{sede.id}" itemLabel="#{sede.nombre}" itemDescription="#{sede.descripcion}" />
                                 </p:selectOneMenu>
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
+                            
                                 <p:outputLabel value="Descripción" style="font-weight:bold" for="descripcion"/>
-                            </p:column>
-                            <p:column>
                                 <p:inputTextarea id="descripcion" label="Descripción" value="#{zonaBean.objeto.descripcion}" cols="40" maxlength="512"/>
-                            </p:column>
-                        </p:row>
+                            
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
-                                    <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true"/>
+                                    <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true" style="width: 20%"/>
                                     <p:remoteCommand name="modificarRemote" action="#{zonaBean.modificar}" update="panelEditar" />
-                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px;"/>
+                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px; width: 20%"/>
                                 </p:column>
                             </p:row>
                         </f:facet>

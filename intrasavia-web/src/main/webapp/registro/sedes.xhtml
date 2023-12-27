@@ -60,51 +60,30 @@
             </h:form>
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true">
                 <h:form id="frmVer">
-                    <p:panelGrid id="panelVer" style="width: 550px;">
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
+                    <p:panelGrid id="panelVer" style="width: 550px;" columns="4"
+                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
+                                        layout="grid"
+                                        styleClass="ui-panelgrid-blank ui-fluid">
+                       
                                 <p:outputLabel value="Nombre" style="font-weight:bold"/>
-                            </p:column>
-                            <p:column colspan="3">
                                 <p:outputLabel value="#{sedeBean.objeto.nombre}"/>
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
+                            
                                 <p:outputLabel value="Descripción" style="font-weight:bold"/>
-                            </p:column>
-                            <p:column colspan="3">
                                 <p:outputLabel value="#{sedeBean.objeto.descripcion}"/>
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
+                            
                                 <p:outputLabel value="Ubicacion" style="font-weight:bold"/>
-                            </p:column>
-                            <p:column colspan="3">
                                 <p:outputLabel value="#{sedeBean.getUbicacionRecursiva(sedeBean.objeto.ubicacion.id)}"/>
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
+                           
                                 <p:outputLabel value="Dirección" style="font-weight:bold"/>
-                            </p:column>
-                            <p:column colspan="3">
                                 <p:outputLabel value="#{sedeBean.objeto.direccion}"/>
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
+                            
                                 <p:outputLabel value="Teléfono" style="font-weight:bold"/>
-                            </p:column>
-                            <p:column colspan="3">
                                 <p:outputLabel value="#{sedeBean.objeto.telefono}"/>
-                            </p:column>
-                        </p:row>
+                           
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
-                                    <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
+                                    <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true" style="width: 20%"/>
                                 </p:column>
                             </p:row>
                         </f:facet>
@@ -113,57 +92,36 @@
             </p:dialog>
             <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true">
                 <h:form id="frmCrear">
-                    <p:panelGrid id="panelCrear">
-                        <p:row>                            
-                            <p:column styleClass="ui-widget-header">
+                    <p:panelGrid id="panelCrear" columns="4"
+                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
+                                        layout="grid"
+                                        styleClass="ui-panelgrid-blank ui-fluid">
+                       
                                 <p:outputLabel value="Nombre" style="font-weight:bold" for="nombre"/>
-                            </p:column>
-                            <p:column colspan="3">
-                                <p:inputText id="nombre" label="Nombre" value="#{sedeBean.objeto.nombre}" maxlength="64" style="width: 250px;" required="true">
+                                <p:inputText id="nombre" label="Nombre" value="#{sedeBean.objeto.nombre}" maxlength="64"  required="true">
                                 </p:inputText>
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
+                            
                                 <p:outputLabel value="Descripción" style="font-weight:bold" for="descripcion"/>
-                            </p:column>
-                            <p:column colspan="3">
                                 <p:inputTextarea id="descripcion" label="Descripción" value="#{sedeBean.objeto.descripcion}" cols="50" maxlength="512"/>
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
+                           
                                 <p:outputLabel value="Ubicación" style="font-weight:bold" for="ubicacion"/>
-                            </p:column>
-                            <p:column colspan="3">
                                 <p:autoComplete id="ubicacion" dropdown="false" value="#{sedeBean.objeto.ubicacion}" completeMethod="#{sedeBean.completarUbicacion}"
                                                 var="ubica" itemLabel="#{sedeBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" forceSelection="true" size="60"> 
                                 </p:autoComplete>
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
+                            
                                 <p:outputLabel value="Dirección"  style="font-weight:bold" for="direccion"/>
-                            </p:column>
-                            <p:column colspan="3">
-                                <p:inputText id="direccion" label="Dirección" value="#{sedeBean.objeto.direccion}" maxlength="256" style="width: 600px;" required="true">
+                                <p:inputText id="direccion" label="Dirección" value="#{sedeBean.objeto.direccion}" maxlength="256"  required="true">
                                 </p:inputText>
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
+                            
                                 <p:outputLabel value="Teléfono" style="font-weight:bold" for="telefono"/>
-                            </p:column>
-                            <p:column colspan="3">
                                 <p:inputMask id="telefono" label="Teléfono" value="#{sedeBean.objeto.telefono}" mask="(999) 999-9999" required="true"/>
-                            </p:column>
-                        </p:row>
+                           
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
-                                    <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
+                                    <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true" style="width: 20%"/>
                                     <p:remoteCommand name="guardarRemote" action ="#{sedeBean.guardar}" update="panelCrear"/>
-                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
+                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px; width: 20%"/>
                                 </p:column>
                             </p:row>
                         </f:facet>
@@ -172,57 +130,36 @@
             </p:dialog>
             <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true">
                 <h:form id="frmEditar">
-                    <p:panelGrid id="panelEditar">
-                        <p:row>                            
-                            <p:column styleClass="ui-widget-header">
+                    <p:panelGrid id="panelEditar" columns="4"
+                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
+                                        layout="grid"
+                                        styleClass="ui-panelgrid-blank ui-fluid">
+                       
                                 <p:outputLabel value="Nombre" style="font-weight:bold" for="nombre"/>
-                            </p:column>
-                            <p:column colspan="3">
-                                <p:inputText id="nombre" label="Nombre" value="#{sedeBean.objeto.nombre}" maxlength="64" style="width: 250px;" required="true">
+                                <p:inputText id="nombre" label="Nombre" value="#{sedeBean.objeto.nombre}" maxlength="64"  required="true">
                                 </p:inputText>
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
+                            
                                 <p:outputLabel value="Descripción" style="font-weight:bold" for="descripcion"/>
-                            </p:column>
-                            <p:column colspan="3">
                                 <p:inputTextarea id="descripcion" label="Descripción" value="#{sedeBean.objeto.descripcion}" cols="50" maxlength="512"/>
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
+                            
                                 <p:outputLabel value="Ubicación" style="font-weight:bold" for="ubicacion"/>
-                            </p:column>
-                            <p:column colspan="3">
                                 <p:autoComplete id="ubicacion" dropdown="false" value="#{sedeBean.objeto.ubicacion}" completeMethod="#{sedeBean.completarUbicacion}"
-                                                var="ubica" itemLabel="#{sedeBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" forceSelection="true" size="60"> 
+                                                var="ubica" itemLabel="#{sedeBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" forceSelection="true" > 
                                 </p:autoComplete>
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
+                            
                                 <p:outputLabel value="Dirección"  style="font-weight:bold" for="direccion"/>
-                            </p:column>
-                            <p:column colspan="3">
-                                <p:inputText id="direccion" label="Dirección" value="#{sedeBean.objeto.direccion}" maxlength="256" style="width: 600px;" required="true">
+                                <p:inputText id="direccion" label="Dirección" value="#{sedeBean.objeto.direccion}" maxlength="256"  required="true">
                                 </p:inputText>
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
+                            
                                 <p:outputLabel value="Teléfono" style="font-weight:bold" for="telefono"/>
-                            </p:column>
-                            <p:column colspan="3">
                                 <p:inputMask id="telefono" label="Teléfono" value="#{sedeBean.objeto.telefono}" mask="(999) 999-9999" required="true"/>
-                            </p:column>
-                        </p:row>
+                            
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
-                                    <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true"/>
+                                    <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true" style="width: 20%"/>
                                     <p:remoteCommand name="modificarRemote" action="#{sedeBean.modificar}" update="panelEditar" />
-                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px;"/>
+                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px; width: 20%"/>
                                 </p:column>
                             </p:row>
                         </f:facet>
