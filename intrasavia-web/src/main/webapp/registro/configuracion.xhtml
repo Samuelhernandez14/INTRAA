@@ -17,123 +17,84 @@
                 </p:toolbar>
 
                 <p:panel id="pnlPersonas" header="Información General" style="margin-bottom:10px;" toggleable="true">
-                    <p:panelGrid id="panelEditar">
+                    <p:panelGrid id="panelEditar" columns="4"
+                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
+                                        layout="grid"
+                                        styleClass="ui-panelgrid-blank ui-fluid">
 
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Tipo Documento" for="tipoDocumento" />
-                            </p:column>
-                            <p:column>
-                                <p:selectOneMenu id="tipoDocumento" label="Tipo Documento" required="true" value="#{configuracionBean.objeto.maeTipoDocumento}" effect="fold" editable="fase" style="width: 170px;" filter="true">
+                        
+                                <p:outputLabel value="Tipo Documento" for="tipoDocumento" style="font-weight:bold"/>
+                                <p:selectOneMenu id="tipoDocumento" label="Tipo Documento" required="true" value="#{configuracionBean.objeto.maeTipoDocumento}" editable="fase"  filter="true">
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                     <f:selectItems value="#{configuracionBean.listaTiposDocumento}" var="tipDoc" itemValue="#{tipDoc.id}" itemLabel="#{tipDoc.nombre}" itemDescription="#{tipDoc.descripcion}" />
                                 </p:selectOneMenu>
-                            </p:column>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Documento" for="documento" />
-                            </p:column>
-                            <p:column>
-                                <p:inputText id="documento" label="Documento" value="#{configuracionBean.objeto.documento}" size="20" maxlength="16" required="true">
+                            
+                                <p:outputLabel value="Documento" for="documento" style="font-weight:bold"/>
+                                <p:inputText id="documento" label="Documento" value="#{configuracionBean.objeto.documento}"  maxlength="16" required="true">
                                 </p:inputText>
-                            </p:column>
-                        </p:row>
-
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Nombres" for="nombres" />
-                            </p:column>
-                            <p:column>
-                                <p:inputText id="nombres" label="Nombres" value="#{configuracionBean.objeto.nombres}" size="30" maxlength="32" required="true">
+                            
+                                <p:outputLabel value="Nombres" for="nombres" style="font-weight:bold"/>
+                                <p:inputText id="nombres" label="Nombres" value="#{configuracionBean.objeto.nombres}"  maxlength="32" required="true">
                                 </p:inputText>
-                            </p:column>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Apellidos" for="apellidos" />
-                            </p:column>
-                            <p:column>
-                                <p:inputText id="apellidos" label="Apellidos" value="#{configuracionBean.objeto.apellidos}" size="30" maxlength="32" required="true">
+                            
+                                <p:outputLabel value="Apellidos" for="apellidos" style="font-weight:bold"/>
+                                <p:inputText id="apellidos" label="Apellidos" value="#{configuracionBean.objeto.apellidos}"  maxlength="32" required="true">
                                 </p:inputText>
-                            </p:column>
-                        </p:row>
-
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Teléfono" for="telefono" />
-                            </p:column>
-                            <p:column>
-                                <p:inputText id="telefono" label="Teléfono" value="#{configuracionBean.objeto.telefono}" size="16" maxlength="16">
+                            
+                                <p:outputLabel value="Teléfono" for="telefono" style="font-weight:bold"/>
+                                <p:inputText id="telefono" label="Teléfono" value="#{configuracionBean.objeto.telefono}"  maxlength="16">
                                 </p:inputText>
-                            </p:column>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Celular" for="celular" />
-                            </p:column>
-                            <p:column>
-                                <p:inputText id="celular" label="Celular" value="#{configuracionBean.objeto.celular}" size="16" maxlength="16" required="true">
+                            
+                                <p:outputLabel value="Celular" for="celular" style="font-weight:bold"/>
+                                <p:inputText id="celular" label="Celular" value="#{configuracionBean.objeto.celular}"  maxlength="16" required="true">
                                 </p:inputText>
-                            </p:column>
-                        </p:row>
-
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Correo Electrónico" for="email" />
-                            </p:column>
-                            <p:column>
-                                <p:inputText id="email" label="Correo Electrónico" value="#{configuracionBean.objeto.correoElectronico}" size="50" maxlength="64" required="true">
+                            
+                                <p:outputLabel value="Correo Electrónico" for="email" style="font-weight:bold"/>
+                                <p:inputText id="email" label="Correo Electrónico" value="#{configuracionBean.objeto.correoElectronico}"  maxlength="64" required="true">
                                     <f:validator validatorId="validarCorreo"/>
                                 </p:inputText>
-                            </p:column>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Sede" for="sede" />
-                            </p:column>
-                            <p:column>
-                                <p:selectOneMenu id="sede" label="Sede" required="true" value="#{configuracionBean.objeto.maeSede}" effect="fold" editable="fase" style="width: 170px;">
+                            
+                                <p:outputLabel value="Sede" for="sede" style="font-weight:bold"/>
+                                <p:selectOneMenu id="sede" label="Sede" required="true" value="#{configuracionBean.objeto.maeSede}" editable="fase" >
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                     <f:selectItems value="#{configuracionBean.listaSedes}" var="sede" itemValue="#{sede.id}" itemLabel="#{sede.nombre}" itemDescription="#{sede.descripcion}" />
                                 </p:selectOneMenu>
-                            </p:column>
-                        </p:row>
-
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Area" for="area"/>
-                            </p:column>
-                            <p:column>
-                                <p:selectOneMenu id="area" label="Area" value="#{configuracionBean.objeto.area}" effect="fold" editable="fase" style="width:300px;" required="true">  
+                            
+                                <p:outputLabel value="Area" for="area" style="font-weight:bold"/>
+                                <p:selectOneMenu id="area" label="Area" value="#{configuracionBean.objeto.area}" editable="fase"  required="true">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{configuracionBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
                                 </p:selectOneMenu>
-                            </p:column>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Cargo" for="cargo" />
-                            </p:column>
-                            <p:column>
-                                <p:selectOneMenu id="cargo" label="Cargo" required="true" value="#{configuracionBean.objeto.maeCargo}" effect="fold" editable="fase" style="width: 300px;">
+                            
+                                <p:outputLabel value="Cargo" for="cargo" style="font-weight:bold"/>
+                                <p:selectOneMenu id="cargo" label="Cargo" required="true" value="#{configuracionBean.objeto.maeCargo}" editable="fase" >
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                     <f:selectItems value="#{configuracionBean.listaCargos}" var="cargo" itemValue="#{cargo.id}" itemLabel="#{cargo.nombre}" itemDescription="#{cargo.descripcion}" />
                                 </p:selectOneMenu>
-                            </p:column>
-                        </p:row>
+                            
                     </p:panelGrid>
                 </p:panel>
 
                 <p:panel id="pnlConfiguracion" header="Configuración Mensajes" style="margin-bottom:10px;" toggleable="true">
-                    <p:panelGrid id="panelEditarConf">
-                        <p:row>
-                            <p:column>
+                    <p:panelGrid id="panelEditarConf" columns="4"
+                                        columnClasses="ui-grid-col-3,ui-grid-col-3,ui-grid-col-3,ui-grid-col-3"
+                                        layout="grid"
+                                        styleClass="ui-panelgrid-blank ui-fluid">
+                        
                                 <p:selectBooleanCheckbox value="#{configuracionBean.objeto.gpConfiguracion.proyectoAsignacion}" itemLabel="Proyecto Asignación"/>
                                 <p:selectBooleanCheckbox value="#{configuracionBean.objeto.gpConfiguracion.tareaAsignacion}" itemLabel="Tarea Asignación"/>
                                 <p:selectBooleanCheckbox value="#{configuracionBean.objeto.gpConfiguracion.tareaGestion}" itemLabel="Tarea Gestión"/>
                                 <p:selectBooleanCheckbox value="#{configuracionBean.objeto.gpConfiguracion.reporteDiario}" itemLabel="Reporte Diario"/>
-                            </p:column>
-                        </p:row>
+                            
                     </p:panelGrid>
                     <p:panelGrid style="width: 100%;">
                         <f:facet name="footer">
                             <p:row>
                                 <p:column style="text-align: center; width: 100%;">
                                     <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                        <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true" disabled="#{configuracionBean.error}"/>
+                                        <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true" disabled="#{configuracionBean.error}" style="width: 20%"/>
                                         <p:remoteCommand name="modificarRemote" action="#{configuracionBean.modificar()}" update="frmPersonas" />
-                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px;"/>
+                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px;width: 20%"/>
                                     </h:panelGroup>
                                 </p:column>
                             </p:row>

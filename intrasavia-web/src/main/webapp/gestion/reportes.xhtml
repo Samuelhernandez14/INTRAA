@@ -67,7 +67,7 @@
                                 <div class="col-sm-4">
                                     <p:outputLabel value="Asignado" style="display:block;"></p:outputLabel>
                                     <p:selectOneMenu id="personasFiltro" value="#{gpReporteBean.personaFiltro}"
-                                                     effect="fade" var="per" style="float:left;" filter="true" filterMatchMode="startsWith">
+                                                      var="per" style="float:left;" filter="true" filterMatchMode="startsWith">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{gpReporteBean.listaPersonasFiltro}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona}" />
                                         <p:ajax event="change" listener="#{gpReporteBean.refrescar()}" update="barrasTarea" />
@@ -82,7 +82,7 @@
                                 <div class="col-sm-4">
                                     <p:outputLabel value="Sede" style="padding-top:4px;"></p:outputLabel>
                                     <p:selectOneMenu id="sedesFiltro" value="#{gpReporteBean.sedeFiltro}"
-                                                     effect="fade" var="s" style="float:left;" filter="true" filterMatchMode="startsWith">
+                                                      var="s" style="float:left;" filter="true" filterMatchMode="startsWith">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{gpReporteBean.listaSedes}" var="sede" itemLabel="#{sede.nombre}" itemValue="#{sede}" />
                                         <p:ajax event="change" listener="#{gpReporteBean.refrescar()}" update="barrasTarea" />
@@ -99,7 +99,7 @@
                                 <div class="col-sm-4">
                                     <p:outputLabel value="Proyecto" style="display:block;"></p:outputLabel>
                                     <p:selectOneMenu value="#{gpReporteBean.proyectoFiltro}"
-                                                     effect="fade" var="p" style="float:left;" filter="true" filterMatchMode="startsWith">
+                                                      var="p" style="float:left;" filter="true" filterMatchMode="startsWith">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{gpReporteBean.listaProyectos}" var="proyecto" itemLabel="#{proyecto.nombre}" itemValue="#{proyecto}" />
                                         <p:ajax event="change" listener="#{gpReporteBean.refrescar()}" update="barrasTarea" />
@@ -114,7 +114,7 @@
                                 </div>
                                 <div class="col-sm-4">
                                     <p:outputLabel value="Carpeta"  style="display:block;"></p:outputLabel>
-                                    <p:selectOneMenu id="agrupadorFiltro" label="Carpeta" value="#{gpReporteBean.agrupadorFiltro}" effect="fold" editable="fase" style="width: 100%;float: left;">
+                                    <p:selectOneMenu id="agrupadorFiltro" label="Carpeta" value="#{gpReporteBean.agrupadorFiltro}" editable="fase" style="width: 100%;float: left;">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" />
                                         <f:selectItems value="#{gpReporteBean.listaAgrupadores}" var="agrupador" itemValue="#{agrupador}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
                                         <p:ajax event="change" listener="#{gpReporteBean.refrescar()}" update="barrasTarea" />
@@ -144,18 +144,13 @@
                 </p:toolbar>
                 <div id="reportes" class="p-grid" style="padding:2px;">
                     <div class="contenedor-grafica-tareas scrollbar style-1">
-                        <p:chart id="barrasTarea" type="bar" model="#{gpReporteBean.modeloTareas}" style="#{gpReporteBean.estiloModeloBarras}" />
-                    </div>
-                    <div class ="contenedor-medidor-tareas">
-                        <div class="box" style="width:100%;">
-                            <p:chart type="metergauge" model="#{gpReporteBean.modeloAcelerador}" class="meter-gauge" style="width:100%;height:300px;" />
-                        </div>
+                        <p:barChart id="barrasTarea" model="#{gpReporteBean.modeloTareas}" style="#{gpReporteBean.estiloModeloBarras}" />
                     </div>
                     <div class="contenedor-grafica-actividades scrollbar style-1">
-                        <p:chart styleClass="grafica-actividades" id="barrasActividades" type="bar" model="#{gpReporteBean.modeloActividades}" style="#{gpReporteBean.estiloModeloBarras}" />
+                        <p:barChart styleClass="grafica-actividades" id="barrasActividades" model="#{gpReporteBean.modeloActividades}" style="#{gpReporteBean.estiloModeloBarras}" />
                     </div>
                     <div style="width:25%;float:left;background: #e8e8e8; height:330px;">
-                        <div style="max-width:250px;"><p:chart type="pie" model="#{gpReporteBean.modeloTorta}" style="width:100%;height:300px" /></div>
+                        <div style="max-width:250px;"><p:pieChart model="#{gpReporteBean.modeloTorta}" style="width:100%;height:300px" /></div>
                     </div>
                 </div>
                 <script>

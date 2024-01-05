@@ -341,8 +341,8 @@ public class OrdenBean extends Url implements Serializable{
         super.setAccion(ACCION_VER);
         getOrdenServicio().Accion(this);
         listaDetalles = objeto.getListaOrdenDetalles();
-        PrimeFaces.current().ajax().update("frmVer");
-        PrimeFaces.current().ajax().update("PF('dialogoVer').show()");
+        PrimeFaces.current().ajax().update("frmVer:panelVer");
+        PrimeFaces.current().executeScript("PF('dialogoVer').show()");
 //        PrimeFaces.current().ajax().update("frmVer:detalles");
         procesoFinal();
     }
@@ -389,8 +389,8 @@ public class OrdenBean extends Url implements Serializable{
         getOrdenServicio().Accion(this);
         getObjeto().setEstado(Orden.ESTADO_SOLICITADO);
         inicialEncabezadoCrear();
-        PrimeFaces.current().ajax().update("frmCrear");
-        PrimeFaces.current().ajax().update("PF('dialogoCrear').show()");
+        PrimeFaces.current().ajax().update("frmCrear:Crear");
+        PrimeFaces.current().executeScript("PF('dialogoCrear').show()");
 //        PrimeFaces.current().ajax().update("frmCrear:detalles");
         procesoFinal();
     }
@@ -420,8 +420,8 @@ public class OrdenBean extends Url implements Serializable{
                 getObjeto().setProveedor(getHashProveedores().get(getObjeto().getProveedor().getId()));
             }
             inicialEncabezadoEditar();
-            PrimeFaces.current().ajax().update("frmEditar");
-            PrimeFaces.current().ajax().update("PF('dialogoEditar').show()");
+            PrimeFaces.current().ajax().update("frmEditar:panelEditar");
+            PrimeFaces.current().executeScript("PF('dialogoEditar').show()");
         } else {
             addError("Este registro no se puede editar");
         }
@@ -478,7 +478,8 @@ public class OrdenBean extends Url implements Serializable{
     public void crearDetalle() {
         detalle = new OrdenDetalle();
         PrimeFaces.current().ajax().update("frmCrearDetalle:panelCrearDetalle");
-        PrimeFaces.current().ajax().update("PF('dialogoCrearDetalle').show()");
+        PrimeFaces.current().executeScript("PF('dialogoCrearDetalle').show()");
+        procesoFinal();
     }
 
     public void adicionarDetalle() {

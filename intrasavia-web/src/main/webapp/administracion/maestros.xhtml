@@ -84,36 +84,21 @@
                     <p:commandButton id="auditoria" class="btnAuditoria" action="#{maestroBean.getAuditoria(maestroBean.objeto.auditoriaStrHTML)}" icon="ui-icon-comment" title="Auditoría" />
                 </h:form>
                 <h:form id="frmVer">
-                    <p:panelGrid id="panelVer" style="width: 540px;">
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Tipo" />
-                            </p:column>
-                            <p:column>
-                                <h:outputText value="#{maestroBean.objeto.maestroTipo.tipo}" />
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Nombre" />
-                            </p:column>
-                            <p:column>
-                                <h:outputText value="#{maestroBean.objeto.nombre}" title="#{maestroBean.objeto.descripcion}"/>
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Valor" />
-                            </p:column>
-                            <p:column>
-                                <h:outputText value="#{maestroBean.objeto.valor}" title="#{maestroBean.objeto.valor}"/>
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Dependiencia"/>
-                            </p:column>
-                            <p:column>
+                    <p:panelGrid id="panelVer" style="width: 540px;" columns="4"
+                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
+                                        layout="grid"
+                                        styleClass="ui-panelgrid-blank ui-fluid">
+                        
+                                <p:outputLabel value="Tipo" style="font-weight:bold"/>
+                                <h:outputText value="#{maestroBean.objeto.maestroTipo.tipo}" style="width: 80%"/>
+                            
+                                <p:outputLabel value="Nombre" style="font-weight:bold"/>
+                                <h:outputText value="#{maestroBean.objeto.nombre}" title="#{maestroBean.objeto.descripcion}" style="width: 80%"/>
+                            
+                                <p:outputLabel value="Valor" style="font-weight:bold"/>
+                                <h:outputText value="#{maestroBean.objeto.valor}" title="#{maestroBean.objeto.valor}" style="width: 80%"/>
+                            
+                                <p:outputLabel value="Dependiencia" style="font-weight:bold"/>
                                 <div class="card">
                                     <p:dataTable var="maestroTipo" value="#{maestroBean.listaMaestroTipoRelacion}" style="width: 500px" >
                                         <p:column headerText="Tipo id" style=" width: 20px " >
@@ -131,35 +116,19 @@
                                         </p:column>
                                     </p:dataTable>
                                 </div>
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Acciones"/>
-                            </p:column>
-                            <p:column>
+                            
+                                <p:outputLabel value="Acciones" style="font-weight:bold"/>
                                 <p:dataList value="#{maestroBean.objeto.maestroAcciones}" var="accion" type="ordered">
-                                    <h:outputText value="#{accion.nombre}" title="#{accion.descripcion}" />
+                                    <h:outputText value="#{accion.nombre}" title="#{accion.descripcion}" style="width: 80%"/>
                                 </p:dataList>
                                 
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Activo" />
-                            </p:column>
-                            <p:column>
-                                <h:outputText value="#{maestroBean.objeto.activoStr}" />
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Descripción" />
-                            </p:column>
-                            <p:column>
-                                <h:outputText value="#{maestroBean.objeto.descripcion}" />
-                            </p:column>
-                        </p:row>
+                            
+                                <p:outputLabel value="Activo" style="font-weight:bold"/>
+                                <h:outputText value="#{maestroBean.objeto.activoStr}" style="width: 80%"/>
+                            
+                                <p:outputLabel value="Descripción" style="font-weight:bold"/>
+                                <h:outputText value="#{maestroBean.objeto.descripcion}" style="width: 80%"/>
+                            
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
@@ -174,83 +143,52 @@
             <!-- Crear -->
             <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true">
                 <h:form id="frmCrear">
-                    <p:panelGrid id="panelCrear">
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Tipo" for="tipo"/>
-                            </p:column>
-                            <p:column>
+                    <p:panelGrid id="panelCrear" columns="4"
+                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
+                                        layout="grid"
+                                        styleClass="ui-panelgrid-blank ui-fluid">
+                        
+                                <p:outputLabel value="Tipo" for="tipo" style="font-weight:bold"/>
                                 <p:selectOneMenu id="tipo" label="Tipo" value="#{maestroBean.objeto.maestroTipo.tipo}" filter="true" filterMatchMode="contains" required="true" editable="fase">
                                     <p:ajax event="change" listener="#{maestroBean.listarDependencias}" update="tipoPadre, dependenciaLabel, acciones" />
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                     <f:selectItems value="#{maestroBean.listaTipoMaestros}" var="tipo" itemValue="#{tipo.tipo}"  itemLabel="#{tipo.nombre}" itemDescription="#{tipo.nombre}"/>
                                 </p:selectOneMenu>                                
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Nombre" for="nombre"/>
-                            </p:column>
-                            <p:column>
-                                <p:inputText id="nombre" label="Nombre" value="#{maestroBean.objeto.nombre}" size="60" maxlength="128" required="true">
+                            
+                                <p:outputLabel value="Nombre" for="nombre" style="font-weight:bold"/>
+                                <p:inputText id="nombre" label="Nombre" value="#{maestroBean.objeto.nombre}" style="width: 100%" maxlength="128" required="true">
                                 </p:inputText>
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Valor" for="valor"/>
-                            </p:column>
-                            <p:column>
-                                <p:inputText id="valor" label="Valor" value="#{maestroBean.objeto.valor}" size="16" maxlength="8" required="false">
+                            
+                                <p:outputLabel value="Valor" for="valor" style="font-weight:bold"/>
+                                <p:inputText id="valor" label="Valor" value="#{maestroBean.objeto.valor}" maxlength="8" required="false" style="width: 100%">
                                 </p:inputText>
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel id="dependenciaLabel" value="Dependiencia" for="tipoPadre"/>
-                            </p:column>
-                            <p:column colspan="3">
-                                <p:selectCheckboxMenu style="width: 250px;" id="tipoPadre" value="#{maestroBean.selectedMaestrosPadres}" label="Perfiles" 
+                            
+                                <p:outputLabel id="dependenciaLabel" value="Dependiencia" for="tipoPadre" style="font-weight:bold"/>
+                                <p:selectCheckboxMenu style="width: 100%;" id="tipoPadre" value="#{maestroBean.selectedMaestrosPadres}" label="Perfiles" 
                                                       filter="true" filterMatchMode="contains" panelStyle="width:250px" >
                                     <f:selectItems value="#{maestroBean.listaMaestroTiposPadre}" var="padre" itemValue="#{padre.tipo}"  itemLabel="#{padre.nombre}" itemDescription="#{padre.nombre}"   />
                                 </p:selectCheckboxMenu>
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Acciones" for="acciones"/>
-                            </p:column>
-                            <p:column>
+                            
+                                    <p:outputLabel value="Acciones" for="acciones" style="font-weight:bold"/>
                                 <p:selectCheckboxMenu id="acciones" label="Acciones" value="#{maestroBean.selectMaestroAcciones}" filter="true" filterMatchMode="contains" >
                                     <f:selectItems value="#{maestroBean.listaAcciones}" var="acc" itemValue="#{acc.id}" itemLabel="#{acc.nombre}" itemDescription="#{acc.descripcion}" />
                                 </p:selectCheckboxMenu>
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Activo" for="activo"/>
-                            </p:column>
-                            <p:column>
+                            
+                                <p:outputLabel value="Activo" for="activo" style="font-weight:bold"/>
                                 <p:selectOneRadio id="activo" value="#{maestroBean.objeto.activo}">
                                     <f:selectItem itemLabel="Si" itemValue="true" />
                                     <f:selectItem itemLabel="No" itemValue="false" />
                                 </p:selectOneRadio>
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Descripción" for="descripcion"/>
-                            </p:column>
-                            <p:column>
+                           
+                                <p:outputLabel value="Descripción" for="descripcion" style="font-weight:bold"/>
                                 <p:inputTextarea id="descripcion" label="Descripción" value="#{maestroBean.objeto.descripcion}" cols="50" maxlength="512"/>
-                            </p:column>
-                        </p:row>
+                            
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
-                                    <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
+                                    <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true" style=" width: 20%"/>
                                     <p:remoteCommand name="guardarRemote" action ="#{maestroBean.guardar}" update="panelCrear"/>
-                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
+                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px; width: 20%" />
                                 </p:column>
                             </p:row>
                         </f:facet>
@@ -265,38 +203,23 @@
                     <p:commandButton id="auditoria" class="btnAuditoria" action="#{maestroBean.getAuditoria(maestroBean.objeto.auditoriaStrHTML)}" icon="ui-icon-comment" title="Auditoría" />
                 </h:form>
                 <h:form id="frmEditar">
-                    <p:panelGrid id="panelEditar">
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
+                    <p:panelGrid id="panelEditar" columns="4"
+                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
+                                        layout="grid"
+                                        styleClass="ui-panelgrid-blank ui-fluid">
+                       
                                 <p:outputLabel value="Tipo"/>
-                            </p:column>
-                            <p:column>
                                 <h:outputText value="#{maestroBean.objeto.maestroTipo.tipo}" />
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
+                            
                                 <p:outputLabel value="Nombre" for="nombre"/>
-                            </p:column>
-                            <p:column>
                                 <p:inputText id="nombre" label="Nombre" value="#{maestroBean.objeto.nombre}" size="60" maxlength="128" required="true">
                                 </p:inputText>
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Valor" for="valor"/>
-                            </p:column>
-                            <p:column>
+                            
+                                <p:outputLabel value="Valor" for="valor"/>                            
                                 <p:inputText id="valor" label="Valor" value="#{maestroBean.objeto.valor}" size="16" maxlength="8" required="false">
                                 </p:inputText>
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Dependiencia"/>
-                            </p:column>
-                            <p:column>
+                            
+                                <p:outputLabel value="Dependiencia"/>                            
                                 <div class="card">
                                     <p:dataTable var="maestroTipo" value="#{maestroBean.listaMaestroTipoRelacion}" style="width: 500px" 
                                                   editable="true" widgetVar="tablaPermisosWidget" >
@@ -320,39 +243,21 @@
                                             </p:selectCheckboxMenu>
                                         </p:column>
                                     </p:dataTable>
-                                </div>
-                            </p:column>
-                        </p:row>  
-                        
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                    <p:outputLabel value="Acciones" for="acciones"/>
-                            </p:column>
-                            <p:column>                                
+                                </div>                   
+                                <p:outputLabel value="Acciones" for="acciones"/>                  
                                 <p:selectCheckboxMenu id="acciones" label="Acciones" value="#{maestroBean.selectMaestroAcciones}" filter="true" filterMatchMode="contains" panelStyle="height: 200px">
                                     <f:selectItems value="#{maestroBean.listaAcciones}" var="acc" itemValue="#{acc.id}" itemLabel="#{acc.nombre}" itemDescription="#{acc.descripcion}" />
                                 </p:selectCheckboxMenu>                                  
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Activo" for="activo"/>
-                            </p:column>
-                            <p:column>                                
+                           
+                                <p:outputLabel value="Activo" for="activo"/>                
                                 <p:selectOneRadio id="activo" value="#{maestroBean.objeto.activo}">
                                     <f:selectItem itemLabel="Si" itemValue="true" />
                                     <f:selectItem itemLabel="No" itemValue="false" />
                                 </p:selectOneRadio>
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
+                            
                                 <p:outputLabel value="Descripcion" for="descripcion"/>
-                            </p:column>
-                            <p:column>
                                 <p:inputTextarea id="descripcion" label="Agrupación" value="#{maestroBean.objeto.descripcion}" cols="50" maxlength="512"/>
-                            </p:column>
-                        </p:row>
+                            
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
