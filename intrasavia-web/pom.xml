@@ -193,6 +193,11 @@
             <version>13.0.3</version>
         </dependency>
         <dependency>
+            <groupId>org.webjars.npm</groupId>
+            <artifactId>primeflex</artifactId>
+            <version>3.3.1</version>
+        </dependency>
+        <dependency>
             <groupId>${project.groupId}</groupId>
             <artifactId>intrasavia-negocio</artifactId>
             <version>${project.version}</version>

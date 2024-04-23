@@ -377,8 +377,7 @@ public class MaestroServicioImpl extends AccionesBO implements MaestroServicioIf
             for (GnMaestroTipo obj : getMaestroTipoRemoto().consultarTodos()) {
                     listaMaestroTipos.add(obj);
             }
-            bean.setListaMaestroTiposPadre(listaMaestroTipos);
-            bean.setListaTipoMaestros(getMaestroTipoRemoto().consultarActivosPorPerfil(listaPerfiles));
+            bean.setListaTipoMaestros(getMaestroTipoRemoto().consultarTodos());
         } catch (Exception e) {
             bean.addError("No fue posible cargar las listas de apoyo");
         }

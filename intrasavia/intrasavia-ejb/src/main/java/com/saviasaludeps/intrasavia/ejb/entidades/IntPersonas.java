@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.ejb.entidades;
 
@@ -12,6 +11,7 @@ import javax.persistence.Basic;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author stive
  */
 @Entity
 @Table(name = "int_personas")
@@ -211,64 +211,64 @@ public class IntPersonas implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
-    @OneToMany(mappedBy = "solicitaId")
+    @OneToMany(mappedBy = "solicitaId", fetch = FetchType.LAZY)
     private List<FiOrdenes> fiOrdenesList;
-    @OneToMany(mappedBy = "revisaId")
+    @OneToMany(mappedBy = "revisaId", fetch = FetchType.LAZY)
     private List<FiOrdenes> fiOrdenesList1;
-    @OneToMany(mappedBy = "apruebaId")
+    @OneToMany(mappedBy = "apruebaId", fetch = FetchType.LAZY)
     private List<FiOrdenes> fiOrdenesList2;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId", fetch = FetchType.LAZY)
     private List<IntTareas> intTareasList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId", fetch = FetchType.LAZY)
     private List<IntPersonaHistoricos> intPersonaHistoricosList;
     @JoinColumn(name = "areas_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private IntAreas areasId;
     @JoinColumn(name = "empresas_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private GnEmpresas empresasId;
     @JoinColumn(name = "usuarios_id", referencedColumnName = "id")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private GnUsuarios usuariosId;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId", fetch = FetchType.LAZY)
     private List<PcContratoSupervisiones> pcContratoSupervisionesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId", fetch = FetchType.LAZY)
     private List<GpProyectos> gpProyectosList;
-    @OneToMany(mappedBy = "personasIdCrea")
+    @OneToMany(mappedBy = "personasIdCrea", fetch = FetchType.LAZY)
     private List<GpProyectos> gpProyectosList1;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId", fetch = FetchType.LAZY)
     private List<IntPersonaNovedades> intPersonaNovedadesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId", fetch = FetchType.LAZY)
     private List<GpActividades> gpActividadesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId", fetch = FetchType.LAZY)
     private List<PcContratoSupervisores> pcContratoSupervisoresList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId", fetch = FetchType.LAZY)
     private List<GpSolicitudHistoricos> gpSolicitudHistoricosList;
-    @OneToMany(mappedBy = "personasId")
+    @OneToMany(mappedBy = "personasId", fetch = FetchType.LAZY)
     private List<GpTareas> gpTareasList;
-    @OneToMany(mappedBy = "personasIdCrea")
+    @OneToMany(mappedBy = "personasIdCrea", fetch = FetchType.LAZY)
     private List<GpTareas> gpTareasList1;
-    @OneToMany(mappedBy = "personasId")
+    @OneToMany(mappedBy = "personasId", fetch = FetchType.LAZY)
     private List<IntSistemas> intSistemasList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId", fetch = FetchType.LAZY)
     private List<PcContratos> pcContratosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asignadoPersonasId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asignadoPersonasId", fetch = FetchType.LAZY)
     private List<GpSolicitudes> gpSolicitudesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "solicitantePersonasId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "solicitantePersonasId", fetch = FetchType.LAZY)
     private List<GpSolicitudes> gpSolicitudesList1;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "sistemaPersonasId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "sistemaPersonasId", fetch = FetchType.LAZY)
     private List<GpSolicitudes> gpSolicitudesList2;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "directivoPersonasId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "directivoPersonasId", fetch = FetchType.LAZY)
     private List<GpSolicitudes> gpSolicitudesList3;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId", fetch = FetchType.LAZY)
     private List<IntRecursos> intRecursosList;
-    @OneToMany(mappedBy = "personasId")
+    @OneToMany(mappedBy = "personasId", fetch = FetchType.LAZY)
     private List<IntSistemaModulos> intSistemaModulosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "intPersonasIdSolicita")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "intPersonasIdSolicita", fetch = FetchType.LAZY)
     private List<MsSolicitudes> msSolicitudesList;
-    @OneToMany(mappedBy = "personasId")
+    @OneToMany(mappedBy = "personasId", fetch = FetchType.LAZY)
     private List<IntAreas> intAreasList;
-    @OneToMany(mappedBy = "personasId")
+    @OneToMany(mappedBy = "personasId", fetch = FetchType.LAZY)
     private List<GpConfiguracion> gpConfiguracionList;
 
     public IntPersonas() {

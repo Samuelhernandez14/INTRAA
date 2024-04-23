@@ -411,8 +411,7 @@ public class MaestroServicio extends GenericoServicio implements MaestroRemoto {
     public List<GnMaestroAccion> consultarAccionesPorTipo(String tipo) throws Exception {
         List<GnMaestroAccion> listResult = new ArrayList();
         String strQuery = "FROM GnMaestroAcciones a "
-                + "WHERE a.maestrosTipo.tipo = :tipo "
-                + "AND a.maestrosTipo.activo = 1 ";
+                + "WHERE a.maestrosTipo = :tipo ";
         try {
             Query query = getEntityManager().createQuery(strQuery)
                     .setParameter("tipo", tipo);

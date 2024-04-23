@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.ejb.entidades;
 
@@ -12,6 +11,7 @@ import javax.persistence.Basic;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author stive
  */
 @Entity
 @Table(name = "gn_empresas")
@@ -142,27 +142,27 @@ public class GnEmpresas implements Serializable {
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
     @JoinColumn(name = "gn_ubicaciones_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private GnUbicaciones gnUbicacionesId;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId", fetch = FetchType.LAZY)
     private List<IntProveedores> intProveedoresList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId", fetch = FetchType.LAZY)
     private List<FiOrdenes> fiOrdenesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnEmpresasId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnEmpresasId", fetch = FetchType.LAZY)
     private List<GnSedes> gnSedesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId", fetch = FetchType.LAZY)
     private List<IntPersonas> intPersonasList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId", fetch = FetchType.LAZY)
     private List<GpProyectos> gpProyectosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId", fetch = FetchType.LAZY)
     private List<IntSistemas> intSistemasList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnEmpresasId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnEmpresasId", fetch = FetchType.LAZY)
     private List<GnUsuarios> gnUsuariosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId", fetch = FetchType.LAZY)
     private List<PcContratos> pcContratosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId", fetch = FetchType.LAZY)
     private List<IntAreas> intAreasList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnEmpresasId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnEmpresasId", fetch = FetchType.LAZY)
     private List<GnZonas> gnZonasList;
 
     public GnEmpresas() {

@@ -7,6 +7,7 @@
                 xmlns:ui="http://java.sun.com/jsf/facelets"
                 xmlns:p="http://primefaces.org/ui">
     <ui:define name="bodyJR">
+        <h:outputStylesheet name="css/modulo.css"/>
         <center>
             <h:form id="frmEmpresas">
                 <p:toolbar>
@@ -95,35 +96,73 @@
             </h:form>
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true">
                 <h:form id="frmVer">
-                    <p:panelGrid id="panelVer" style="width: 550px;" columns="4"
-                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
-                                        layout="grid"
-                                        styleClass="ui-panelgrid-blank ui-fluid">
-                       
+                    <p:panelGrid id="panelVer">
+                        <p:row>
+                            <p:column class="ui-g-4">
                                 <p:outputLabel value="Nit" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column class="ui-g-8">
                                 <p:outputLabel value="#{empresaBean.objeto.nit}"/>
-                            
-                                <p:outputLabel value="Cód.Habilitación" style="font-weight:bold"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-g-4">
+                                <p:outputLabel value="Cód.Habilitación" style="font-weight:bold"/>                                
+                            </p:column>
+                            <p:column class="ui-g-8">
                                 <p:outputLabel value="#{empresaBean.objeto.codigoHabilitacion}"/>
-                            
-                                <p:outputLabel value="Razón Social" style="font-weight:bold"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-g-4">
+                                <p:outputLabel value="Razón Social" style="font-weight:bold"/>                                
+                            </p:column>
+                            <p:column class="ui-g-8">
                                 <p:outputLabel value="#{empresaBean.objeto.razonSocial}"/>
-                            
-                                <p:outputLabel value="Nombre Comercial" style="font-weight:bold"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-g-4">
+                                <p:outputLabel value="Nombre Comercial" style="font-weight:bold"/>                                
+                            </p:column>
+                            <p:column class="ui-g-8">
                                 <p:outputLabel value="#{empresaBean.objeto.nombreComercial}"/>
-                            
-                                <p:outputLabel value="Ubicación" style="font-weight:bold"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-g-4">
+                                <p:outputLabel value="Ubicación" style="font-weight:bold"/>                                
+                            </p:column>
+                            <p:column class="ui-g-8">
                                 <p:outputLabel value="#{empresaBean.getUbicacionRecursiva(empresaBean.objeto.ciudad.id)}"/>
-                            
-                                <p:outputLabel value="Activa" style="font-weight:bold"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-g-4">
+                                <p:outputLabel value="Activa" style="font-weight:bold"/>                                
+                            </p:column>
+                            <p:column class="ui-g-8">
                                 <p:outputLabel value="#{empresaBean.objeto.activaStr}"/>
-                            
-                                <p:outputLabel value="Admin" style="font-weight:bold"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-g-4">
+                                <p:outputLabel value="Admin" style="font-weight:bold"/>                                
+                            </p:column>
+                            <p:column class="ui-g-8">
                                 <p:outputLabel value="#{empresaBean.objeto.administradoraStr}"/>
-                            
-                                <p:outputLabel value="Descripción" style="font-weight:bold"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-g-4">
+                                <p:outputLabel value="Descripción" style="font-weight:bold"/>                                
+                            </p:column>
+                            <p:column class="ui-g-8">
                                 <p:outputLabel value="#{empresaBean.objeto.descripcion}"/>
-                            
+                            </p:column>
+                        </p:row>                        
+                    </p:panelGrid>
+                    <p:panelGrid>
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">

@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.ejb.entidades;
 
@@ -12,6 +11,7 @@ import javax.persistence.Basic;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author stive
  */
 @Entity
 @Table(name = "gn_modulos")
@@ -173,16 +173,16 @@ public class GnModulos implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnModulosId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnModulosId", fetch = FetchType.LAZY)
     private List<GnModuloManuales> gnModuloManualesList;
-    @OneToMany(mappedBy = "gnModulosId")
+    @OneToMany(mappedBy = "gnModulosId", fetch = FetchType.LAZY)
     private List<GnModulos> gnModulosList;
     @JoinColumn(name = "gn_modulos_id", referencedColumnName = "id")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private GnModulos gnModulosId;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnModulosId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnModulosId", fetch = FetchType.LAZY)
     private List<GnModuloVersiones> gnModuloVersionesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnModulos")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnModulos", fetch = FetchType.LAZY)
     private List<GnPermisos> gnPermisosList;
 
     public GnModulos() {

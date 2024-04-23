@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.ejb.entidades;
 
@@ -12,6 +11,7 @@ import javax.persistence.Basic;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author stive
  */
 @Entity
 @Table(name = "gn_usuarios")
@@ -148,22 +148,22 @@ public class GnUsuarios implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosIdResponsable")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosIdResponsable", fetch = FetchType.LAZY)
     private List<MsTikets> msTiketsList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosIdAsignado")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosIdAsignado", fetch = FetchType.LAZY)
     private List<MsTikets> msTiketsList1;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosId", fetch = FetchType.LAZY)
     private List<GnRolesUsuario> gnRolesUsuarioList;
-    @OneToMany(mappedBy = "usuariosId")
+    @OneToMany(mappedBy = "usuariosId", fetch = FetchType.LAZY)
     private List<IntPersonas> intPersonasList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "usuariosId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "usuariosId", fetch = FetchType.LAZY)
     private List<HistDescargas> histDescargasList;
     @JoinColumn(name = "gn_empresas_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private GnEmpresas gnEmpresasId;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosIdResponsable")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosIdResponsable", fetch = FetchType.LAZY)
     private List<MsSolicitudes> msSolicitudesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosId", fetch = FetchType.LAZY)
     private List<MsUsuarioSubgrupos> msUsuarioSubgruposList;
 
     public GnUsuarios() {

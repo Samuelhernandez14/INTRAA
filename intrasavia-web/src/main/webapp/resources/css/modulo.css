@@ -1,0 +1,13 @@
+.ui-button-text-only .ui-button-text {
+    text-align: center;
+}
+.ui-panelgrid .ui-grid-responsive .ui-panelgrid-cell {
+    border: 1px solid #e5e2e2;
+}
+.ui-g > div {
+    border: 1px solid #e5e2e2;
+}
+.ui-panelgrid .ui-panelgrid-footer {
+    text-align: center;
+    padding: 2px 5px;
+}

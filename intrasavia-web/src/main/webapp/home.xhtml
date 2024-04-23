@@ -11,54 +11,37 @@
             <h:outputStylesheet name="css/cssLayout.css"/>
             <h:outputStylesheet name="css/inicio.css"/>
             <h:outputStylesheet name="css/sistema.css"/>
+            <h:outputStylesheet name="primeicons/primeicons.css" library="primefaces" />
+            <h:outputStylesheet library="webjars" name="primeflex/3.3.1/primeflex.min.css" />
             <meta content='text/html; charset=UTF-8' http-equiv="Content-Type"/>
             <link rel="icon" type="image/x-icon" href="/intrasavia/resources/images/icono.png"/>
             <title>IntraSavia</title>
         </f:facet>
     </h:head>
     <style>
-        #overlay {background: black;height: 100vh;opacity: 0.5;position: fixed;z-index: 9999999;width: 100%;display:none;}
-        html.progress, html.progress * {
-            cursor: progress !important;
+        body {
+            overflow-y: hidden!important;
+            overflow-x: hidden!important;
+            margin:0px;
         }
-        .no-padding{padding:0px!important;text-align:left!important;}
-        .no-padding span.ui-column-title {
-            height: 33px;
-            display: block;
-            text-align: center;
-            line-height:17px;
-        }
-        .no-padding .ui-sortable-column-icon {
-            float: left;
-            margin-top: 4px;
-        }
-        .no-padding .ui-selectonemenu {
-            width: 100%!important;
-            position: relative;
-            padding-right: 0px;
-            min-width:100%;
-        }
-
-        .w60 { width:98%;}
-        .w60 .ui-autocomplete-input {
-            width:60%;
-        }
-        .w60 .ui-button {
-            width:1.4em!important;
-        }
-
-        .ui-autocomplete-panel .ui-autocomplete-list {
-            padding: .4em;
-            border: 0 none;
-            max-height: 450px;
-        }
-        .ui-autocomplete-panel {
-            position: absolute;
-            overflow: auto;
-            width: 206px!important;
-        }
-        .growl {  
+        .growl {
             width: 300px;
+        }
+        .ui-badge.ui-badge-no-gutter {
+            border-radius: 100%;
+            padding: 0px 5px;
+        }
+        .ui-panel .ui-panel-content {
+            padding: 0;
+        }
+        .ui-widget .ui-widget {
+            font-size: 12px;
+        }
+        .ui-panel .ui-panel-titlebar {
+            padding-left: 5px;
+        }
+        .ui-panelgrid .ui-panelgrid-footer {
+            text-align: center!important;
         }
     </style>
     <script type="text/javascript">
@@ -69,73 +52,76 @@
     <div id="overlay">
         <div class="loader">Cargando...</div>
     </div>
-    <h:body style="background-color: #D4D4D4;">
+    <h:body style="background-color: white;">
         <f:view>
             <p:splitter layout="vertical" style="width: 100%">
                 <p:splitterPanel size="10" style="background: white">
                     <table style="width: 100%;">
                         <tr>
                             <th style="width: 50%;text-align: left;">
-                                <h:graphicImage value="/resources/images/logo_aplicacion.png" style="height: 50px;" title="Sistema IntraSavia" />
-                            </th>
-                            <th style="text-align: right;">
-                                <h:form id="frmModulo">
-                                    
-                                    <p:inputText id="txtModulo" class="txtModulo" value="#{homeBean.moduloAbierto}" style="visibility: hidden"/>
-                                    <p:commandLink onclick="PrimeFaces.monitorDownload();" title="Ayuda" ajax="false" process="@form">
-                                        <h:graphicImage value="/resources/images/ayuda.png" />
-                                        <p:fileDownload value="#{homeBean.generarManual()}" />
-                                    </p:commandLink>
-                                </h:form>                                
-                            </th>
+                        <h:graphicImage value="/resources/images/logo_aplicacion.png" style="height: 50px;" title="Sistema IntraSavia" />
+                        </th>
+                        <th style="text-align: right;">
+                        <h:form id="frmModulo">                                    
+                            <p:inputText id="txtModulo" class="txtModulo" value="#{homeBean.moduloAbierto}" style="visibility: hidden"/>
+                            <p:commandLink onclick="PrimeFaces.monitorDownload();" title="Ayuda" ajax="false" process="@form">
+                                <h:graphicImage value="/resources/images/ayuda.png" />
+                                <p:fileDownload value="#{homeBean.generarManual()}" />
+                            </p:commandLink>
+                        </h:form>                                
+                        </th>
                         </tr>
                     </table>
                 </p:splitterPanel>
                 <p:splitterPanel size="90" style="background: white">
                     <p:splitter>
-                        <p:splitterPanel styleClass="flex"  size="15">
-                            <h:form id="frmSelEmpBoton">
-                                <p:growl id="mensajeGeneral" escape="false" showSummary="true" showDetail="true" sticky="false" class="growl">
-                                    <p:autoUpdate />
-                                </p:growl>
-                                <p:menu style="width: 100%;">
-                                    <p:submenu label="#{sessionScope.conexion.usuario.nombre}">
-                                        <p:menuitem>
-                                            <h:selectOneMenu value="#{homeBean.empresa.id}" required="true" style="width: 170px;" rendered="#{sessionScope.conexion.usuario.empresa.administradora}"> 
-                                                <p:ajax listener="#{homeBean.cambioEmpresa}" />
-                                                <f:selectItem itemLabel="#{sessionScope.conexion.empresa.nombreComercial}" itemValue="#{sessionScope.conexion.empresa.id}" />
-                                                <f:selectItems value="#{homeBean.empresasConFiltro}" var="emp" itemValue="#{emp.id}" itemLabel="#{emp.nombreComercial}" itemDescription="#{emp.nombreComercial} - #{emp.descripcion}"/>
-                                            </h:selectOneMenu>
-                                        </p:menuitem>
-                                        <p:menuitem>
-                                            <p:commandButton action="#{homeBean.refrescar}" title="Inicio" icon="ui-icon-home" oncomplete="sessionStorage.clear();"/>
-                                            <p:commandButton action="#{homeBean.cambiarContrasena}" title="Cambio Contraseña" icon="ui-icon-key" />
-                                            <p:commandButton action="#{homeBean.salir}" title="Salir del Sistema" icon="ui-icon-power" oncomplete="sessionStorage.clear();"/>
-                                        </p:menuitem>
-                                    </p:submenu>
-                                </p:menu>
-                                <p:panelMenu style="padding-top: 2px;" model="#{sessionScope.conexion.menuModel}"/>
-                            </h:form>
+                        <p:splitterPanel styleClass="flex" size="10" style="max-width: 15vw" class="card" >    
+                            <p:scrollPanel style="max-height:88vh" mode="native">
+                                <h:form id="frmSelEmpBoton">
+                                    <p:growl id="mensajeGeneral" escape="false" showSummary="true" showDetail="true" sticky="false" class="growl">
+                                        <p:autoUpdate />
+                                    </p:growl>
+                                    <p:panel header="Menu Principal" footer="Ver. #{homeBean.moduloVersion.version} (#{homeBean.moduloVersion.fechaVersion})">
+                                        <p:menu style="width: 100%;">
+                                            <p:submenu label="#{sessionScope.conexion.usuario.nombre}">
+                                                <p:menuitem>
+                                                    <h:selectOneMenu value="#{homeBean.empresa.id}" required="true" style="width: 170px;" rendered="#{sessionScope.conexion.usuario.empresa.administradora}"> 
+                                                        <p:ajax listener="#{homeBean.cambioEmpresa}" />
+                                                        <f:selectItem itemLabel="#{sessionScope.conexion.empresa.nombreComercial}" itemValue="#{sessionScope.conexion.empresa.id}" />
+                                                        <f:selectItems value="#{homeBean.empresasConFiltro}" var="emp" itemValue="#{emp.id}" itemLabel="#{emp.nombreComercial}" itemDescription="#{emp.nombreComercial} - #{emp.descripcion}"/>
+                                                    </h:selectOneMenu>
+                                                </p:menuitem>
+                                                <p:menuitem>
+                                                    <p:commandButton action="#{homeBean.refrescar}" title="Inicio" icon="ui-icon-home" oncomplete="sessionStorage.clear();"/>
+                                                    <p:commandButton action="#{homeBean.cambiarContrasena}" title="Cambio Contraseña" icon="ui-icon-key" />
+                                                    <p:commandButton action="#{homeBean.salir}" title="Salir del Sistema" icon="ui-icon-power" oncomplete="sessionStorage.clear();"/>
+                                                </p:menuitem>
+                                            </p:submenu>
+                                        </p:menu>
+                                        <p:panelMenu style="padding-top: 2px;" model="#{sessionScope.conexion.menuModel}"/>
+                                    </p:panel>                                    
+                                </h:form>
+                            </p:scrollPanel>
+                        </p:splitterPanel>
+                        <p:splitterPanel id="spliterVista" styleClass="flex" size="85" >
+                            <p:scrollPanel mode="native" style="max-height: 88vh;">
+                                <ui:insert name="bodyJR">
+                                    <center>
+                                        <h:form id="frmDashBoard">
+                                            <div style="background: url(/intrasavia/resources/images/home.png);background-size: cover;width: 100%;height: 85vh;background-repeat: no-repeat;background-position: center;overflow-y:hidden;">
+                                                <a title="Savia Salud EPS" href="http://www.saviasaludeps.com/" target="_blank">
+                                                </a>
+                                            </div>
+                                        </h:form>
+                                    </center>
+                                </ui:insert>
+                            </p:scrollPanel>
                         </p:splitterPanel>
                     </p:splitter>
-                    <p:splitterPanel id="spliterVista" styleClass="flex" size="85" >
-                        <p:scrollPanel mode="native" style="height: 100%; width: 85%">
-                            <ui:insert name="bodyJR">
-                                <center>
-                                    <h:form id="frmDashBoard">
-                                        <div style="background: url(/intrasavia/resources/images/home.png);background-size: cover;width: 100%;height: 85vh;background-repeat: no-repeat;background-position: center;overflow-y:hidden;">
-                                            <a title="Savia Salud EPS" href="http://www.saviasaludeps.com/" target="_blank">
-                                            </a>
-                                        </div>
-                                    </h:form>
-                                </center>
-                            </ui:insert>
-                        </p:scrollPanel>
-                    </p:splitterPanel>
                 </p:splitterPanel>
             </p:splitter>
             <script>
-                <!--TODO: add event, xhr, options> -->
+<!--TODO: add event, xhr, options> -->
                 $(document).on("ajaxStart pfAjaxSend", function () {
                     $("html").addClass("progress");
                     $("#overlay").css("display", "block");
@@ -146,9 +132,15 @@
                 function do_nothing() {
                     return false;
                 }
-
+                function disableF5(e) {
+                    if ((e.which || e.keyCode) == 116)
+                        e.preventDefault();
+                }
+                ;
+                $(document).ready(function () {
+                    $(document).on("keydown", disableF5);
+                });
             </script>
-            
         </f:view>
     </h:body>
 </html>

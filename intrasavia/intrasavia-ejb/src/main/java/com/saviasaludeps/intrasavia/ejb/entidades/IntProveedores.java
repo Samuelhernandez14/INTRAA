@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.ejb.entidades;
 
@@ -12,6 +11,7 @@ import javax.persistence.Basic;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author stive
  */
 @Entity
 @Table(name = "int_proveedores")
@@ -135,16 +135,16 @@ public class IntProveedores implements Serializable {
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
     @JoinColumn(name = "empresas_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private GnEmpresas empresasId;
     @JoinColumn(name = "ubicaciones_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private GnUbicaciones ubicacionesId;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "proveedoresId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "proveedoresId", fetch = FetchType.LAZY)
     private List<FiOrdenes> fiOrdenesList;
-    @OneToMany(mappedBy = "proveedoresId")
+    @OneToMany(mappedBy = "proveedoresId", fetch = FetchType.LAZY)
     private List<GpProyectos> gpProyectosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "proveedoresId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "proveedoresId", fetch = FetchType.LAZY)
     private List<PcContratos> pcContratosList;
 
     public IntProveedores() {

@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.ejb.entidades;
 
@@ -12,6 +11,7 @@ import javax.persistence.Basic;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author stive
  */
 @Entity
 @Table(name = "gp_agrupadores")
@@ -86,15 +86,15 @@ public class GpAgrupadores implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
-    @OneToMany(mappedBy = "gpAgrupadoresId")
+    @OneToMany(mappedBy = "gpAgrupadoresId", fetch = FetchType.LAZY)
     private List<GpAgrupadores> gpAgrupadoresList;
     @JoinColumn(name = "gp_agrupadores_id", referencedColumnName = "id")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private GpAgrupadores gpAgrupadoresId;
     @JoinColumn(name = "gp_proyectos_id", referencedColumnName = "id")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private GpProyectos gpProyectosId;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpAgrupadoresId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpAgrupadoresId", fetch = FetchType.LAZY)
     private List<GpTareas> gpTareasList;
 
     public GpAgrupadores() {

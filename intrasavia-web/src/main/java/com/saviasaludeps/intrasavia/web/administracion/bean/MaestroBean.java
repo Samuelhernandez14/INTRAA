@@ -27,6 +27,7 @@ import org.primefaces.event.RowEditEvent;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortMeta;
+import org.springframework.beans.factory.annotation.Autowired;
 
 /**
  *
@@ -36,6 +37,7 @@ import org.primefaces.model.SortMeta;
 @ViewScoped
 public class MaestroBean extends Url {
     
+    @Autowired
     private MaestroServicioIface maestroServicio;
     private List<GnMaestroAccion> listaAcciones;
     private GnMaestro objeto;
@@ -245,9 +247,6 @@ public class MaestroBean extends Url {
     }
 
     public MaestroServicioIface getMaestroServicio() {
-        if (maestroServicio == null) {
-            maestroServicio = new MaestroServicioImpl();
-        }
         return maestroServicio;
     }
 

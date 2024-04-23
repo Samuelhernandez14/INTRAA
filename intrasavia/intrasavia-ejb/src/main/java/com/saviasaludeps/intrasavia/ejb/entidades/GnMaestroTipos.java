@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.ejb.entidades;
 
@@ -12,6 +11,7 @@ import javax.persistence.Basic;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -28,7 +28,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author stive
  */
 @Entity
 @Table(name = "gn_maestro_tipos")
@@ -62,18 +62,12 @@ public class GnMaestroTipos implements Serializable {
     @NotNull
     @Column(name = "activo")
     private boolean activo;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 128)
+    @Size(max = 128)
     @Column(name = "usuario_crea")
     private String usuarioCrea;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 16)
+    @Size(max = 16)
     @Column(name = "terminal_crea")
     private String terminalCrea;
-    @Basic(optional = false)
-    @NotNull
     @Column(name = "fecha_hora_crea")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraCrea;
@@ -86,14 +80,14 @@ public class GnMaestroTipos implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnMaestroTiposTipoPadre")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnMaestroTiposTipoPadre", fetch = FetchType.LAZY)
     private List<GnMaestroTipoRelaciones> gnMaestroTipoRelacionesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnMaestroTiposTipoHijo")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnMaestroTiposTipoHijo", fetch = FetchType.LAZY)
     private List<GnMaestroTipoRelaciones> gnMaestroTipoRelacionesList1;
     @JoinColumn(name = "gn_perfiles_id", referencedColumnName = "id")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private GnPerfiles gnPerfilesId;
-    @OneToMany(mappedBy = "gnMaestroTiposTipo")
+    @OneToMany(mappedBy = "gnMaestroTiposTipo", fetch = FetchType.LAZY)
     private List<GnValidacionCampos> gnValidacionCamposList;
 
     public GnMaestroTipos() {
@@ -103,13 +97,10 @@ public class GnMaestroTipos implements Serializable {
         this.tipo = tipo;
     }
 
-    public GnMaestroTipos(String tipo, String nombre, boolean activo, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public GnMaestroTipos(String tipo, String nombre, boolean activo) {
         this.tipo = tipo;
         this.nombre = nombre;
         this.activo = activo;
-        this.usuarioCrea = usuarioCrea;
-        this.terminalCrea = terminalCrea;
-        this.fechaHoraCrea = fechaHoraCrea;
     }
 
     public String getTipo() {

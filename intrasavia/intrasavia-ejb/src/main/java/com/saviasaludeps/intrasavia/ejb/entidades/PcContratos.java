@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.ejb.entidades;
 
@@ -13,6 +12,7 @@ import javax.persistence.Basic;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
@@ -31,7 +31,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author rpalacios
+ * @author stive
  */
 @Entity
 @Table(name = "pc_contratos")
@@ -122,28 +122,28 @@ public class PcContratos implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId", fetch = FetchType.LAZY)
     private List<PcContratoHistoricos> pcContratoHistoricosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId", fetch = FetchType.LAZY)
     private List<PcContratoAdjuntos> pcContratoAdjuntosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId", fetch = FetchType.LAZY)
     private List<PcContratoSupervisiones> pcContratoSupervisionesList;
-    @OneToMany(mappedBy = "pcContratosId")
+    @OneToMany(mappedBy = "pcContratosId", fetch = FetchType.LAZY)
     private List<GpProyectos> gpProyectosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId", fetch = FetchType.LAZY)
     private List<PcContratoObligaciones> pcContratoObligacionesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId", fetch = FetchType.LAZY)
     private List<PcContratoPagos> pcContratoPagosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId", fetch = FetchType.LAZY)
     private List<PcContratoSupervisores> pcContratoSupervisoresList;
     @JoinColumn(name = "empresas_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private GnEmpresas empresasId;
     @JoinColumn(name = "proveedores_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private IntProveedores proveedoresId;
     @JoinColumn(name = "personas_id", referencedColumnName = "id")
-    @ManyToOne(optional = false)
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private IntPersonas personasId;
 
     public PcContratos() {
