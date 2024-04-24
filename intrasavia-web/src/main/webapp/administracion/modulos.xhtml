@@ -14,6 +14,7 @@
             }
         </style>
         <center>
+            <!-- Listar -->
             <h:form id="frmModulos">
                 <p:toolbar>
                     <f:facet name="left" >
@@ -56,46 +57,72 @@
                     </p:column>
                 </p:treeTable>
             </h:form>
-
-
+            <!-- Editar -->
             <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true">
                 <h:form id="frmEditar">
-                    <p:panelGrid id="panelEditar" columns="4"
-                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
-                                        layout="grid"
-                                        styleClass="ui-panelgrid-blank ui-fluid">
-                 
-                                <p:outputLabel value="Padre" for="padre" style="font-weight:bold"/>
-                                <p:selectOneMenu id="padre" label="Padre" value="#{moduloBean.objeto.moduloPadre.id}" editable="fase" required="true" style="width: 80%">
-                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                    <f:selectItems value="#{moduloBean.modulosPadres}" var="pad" itemValue="#{pad.id}" itemLabel="#{pad.nombre} (#{pad.tipoStr})" itemDescription="#{pad.descripcion}" />
-                                </p:selectOneMenu>
-                           
-                                <p:outputLabel value="Nombre" for="nombre" style="font-weight:bold"/>
-                                <p:inputText id="nombre" label="Nombre" size="50" value="#{moduloBean.objeto.nombre}" maxlength="32" style="width: 80%" required="true">
-                                </p:inputText>
-                          
-                                <p:outputLabel value="Icono" for="icono" style="font-weight:bold" />
-                                <p:inputText id="icono" label="Icono" size="50" value="#{moduloBean.objeto.icono}" maxlength="32" style="width: 80%" disabled="#{moduloBean.objeto.tipo != 'O'.charAt(0)}" required="false">
-                                </p:inputText>
-                            
-                                <p:outputLabel value="Activo" for="activo" style="font-weight:bold"/>
-                                <p:selectOneRadio id="activo" value="#{moduloBean.objeto.activo}">
-                                    <f:selectItem itemLabel="Si" itemValue="true" />
-                                    <f:selectItem itemLabel="No" itemValue="false" />
-                                </p:selectOneRadio>
-                            
-                                <p:outputLabel value="Descripcion" for="descripcion" style="font-weight:bold"/>
-                                <p:inputTextarea id="descripcion" label="Descripción" value="#{moduloBean.objeto.descripcion}" cols="50" maxlength="512"/>
-                            
-                                <p:outputLabel value="Orden" for="orden" style="font-weight:bold"/>
-                                <p:inputText id="orden" label="Orden" value="#{moduloBean.objeto.orden}" style="width: 80%; text-align: right;" required="true">
-                                    <f:validateDoubleRange minimum="1" maximum="9" />
-                                </p:inputText>
-                            
-                                <p:outputLabel value="Privilegios" style="font-weight:bold"/>
-                                <p:outputLabel value="#{moduloBean.objeto.privilegiosStr}"/>
-                            
+                    <p:panel id="pEditar" header="Datos Modulo" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                        <p:panelGrid id="panelEditar">
+                            <p:row>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Padre" for="padre" style="font-weight:bold"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:selectOneMenu id="padre" label="Padre" value="#{moduloBean.objeto.moduloPadre.id}" editable="fase" required="true" style="width: 99%">
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItems value="#{moduloBean.modulosPadres}" var="pad" itemValue="#{pad.id}" itemLabel="#{pad.nombre} (#{pad.tipoStr})" itemDescription="#{pad.descripcion}" />
+                                    </p:selectOneMenu>
+                                </p:column>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Nombre" for="nombre" style="font-weight:bold"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:inputText id="nombre" label="Nombre" size="50" value="#{moduloBean.objeto.nombre}" maxlength="32" style="width: 99%" required="true"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Icono" for="icono" style="font-weight:bold" />
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:inputText id="icono" label="Icono" size="50" value="#{moduloBean.objeto.icono}" maxlength="32" style="width: 99%" disabled="#{moduloBean.objeto.tipo != 'O'.charAt(0)}" required="false"/>
+                                </p:column>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Activo" for="activo" style="font-weight:bold"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:selectOneRadio id="activo" value="#{moduloBean.objeto.activo}">
+                                        <f:selectItem itemLabel="Si" itemValue="true" />
+                                        <f:selectItem itemLabel="No" itemValue="false" />
+                                    </p:selectOneRadio>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Descripcion" for="descripcion" style="font-weight:bold"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:inputTextarea id="descripcion" label="Descripción" value="#{moduloBean.objeto.descripcion}" cols="50" maxlength="512" style="width: 99%"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Orden" for="orden" style="font-weight:bold"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:inputText id="orden" label="Orden" value="#{moduloBean.objeto.orden}" style="width: 80%; text-align: right;" required="true">
+                                        <f:validateDoubleRange minimum="1" maximum="9" />
+                                    </p:inputText>
+                                </p:column>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Privilegios" style="font-weight:bold"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel value="#{moduloBean.objeto.privilegiosStr}"/>
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
+                    </p:panel>
+                    <p:panelGrid  style="width:100%;margin:10px 0px 6px 0px">
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="2" style="text-align: center">
@@ -105,23 +132,25 @@
                                 </p:column>
                             </p:row>
                         </f:facet>
-
                     </p:panelGrid>
                 </h:form>
             </p:dialog>
-
+            <!-- Versiones -->
             <p:dialog header="Versiones" widgetVar="dialogoVersion" appendTo="@(body)" position="center" width="80%" modal="true" >
                 <h:form id="frmVersion">
                     <p:panel id="pnlCrear" header="Crear" style="margin-bottom:10px;" toggleable="true">
-                        <p:panelGrid id="panelCrearVersion" style="width: 99%;" columns="4"
-                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
-                                        layout="grid"
-                                        styleClass="ui-panelgrid-blank ui-fluid">
-                            
+                        <p:panelGrid>
+                            <p:row>
+                                <p:column class="ui-g-2">
                                     <p:outputLabel value="Versión" for="version" style="font-weight:bold"/>
-                                    <p:inputText value="#{moduloBean.objetoModVer.version}" id="version" label="Versión" required="true" maxlength="8"/>
-                               
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:inputText value="#{moduloBean.objetoModVer.version}" id="version" label="Versión" required="true" maxlength="8" style="width:99%"/>
+                                </p:column>
+                                <p:column class="ui-g-2">
                                     <p:outputLabel value="Fecha" for="fecha" style="font-weight:bold"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
                                     <p:calendar value="#{moduloBean.objetoModVer.fechaVersion}" 
                                                 id="fecha" 
                                                 label="Fecha" 
@@ -132,14 +161,21 @@
                                                 maxlength="10" 
                                                 required="true">
                                     </p:calendar>
-                               
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-2">
                                     <p:outputLabel value="Descripción" for="descripcion" style="font-weight:bold"/>
+                                </p:column>
+                                <p:column class="ui-g-8">
                                     <p:inputText value="#{moduloBean.objetoModVer.descripcion}" id="descripcion" required="true" maxlength="1024" style="width: 99%;"/>
-                                
-                                    <p:commandButton title="Crear Versión" actionListener="#{moduloBean.guardarVersion()}" icon="ui-icon-plus" update="frmVersion" style=" width: 8%">
+                                </p:column>
+                                <p:column class="ui-g-2">
+                                    <p:commandButton title="Crear Versión" actionListener="#{moduloBean.guardarVersion()}" icon="ui-icon-plus" update="frmVersion" style=" width: 99%">
                                         <p:confirm header="Confirmación" message="¿Está seguro que desea crear la versión?" icon="ui-icon-alert" />
                                     </p:commandButton>
-                                
+                                </p:column>
+                            </p:row>
                         </p:panelGrid>
                     </p:panel>
                     <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
@@ -189,15 +225,18 @@
             <p:dialog header="Manual" widgetVar="dialogoManual" appendTo="@(body)" position="center" width="95%" modal="true" >
                 <h:form id="frmManual">
                     <p:panel id="pnlCrear" header="Crear" style="margin-bottom:10px;" toggleable="true">
-                        <p:panelGrid id="panelCrearVersion" style="width: 99%;" columns="4"
-                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
-                                        layout="grid"
-                                        styleClass="ui-panelgrid-blank ui-fluid">
-                            
-                                   <p:outputLabel value="Versión" for="version"/>                         
-                                    <p:inputText value="#{moduloBean.objetoModMan.version}" id="version" required="true" maxlength="8"/>
-                                
-                                    <p:outputLabel value="Fecha Versión" for="fecha" style="width: 99%;"/>
+                        <p:panelGrid id="panelCrearVersion">
+                            <p:row>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Versión" style="font-weight:bold" for="version"/>    
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:inputText value="#{moduloBean.objetoModMan.version}" id="version" required="true" maxlength="8" style="width:99%"/>
+                                </p:column>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Fecha Versión" style="font-weight:bold" for="fecha"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
                                     <p:calendar value="#{moduloBean.objetoModMan.fechaVersion}" 
                                                 id="fecha" 
                                                 label="fecha" 
@@ -207,14 +246,27 @@
                                                 maxlength="10" 
                                                 required="true">
                                     </p:calendar>
-                                
-                                    <p:outputLabel value="Versión Actual" for="actual"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Versión Actual" style="font-weight:bold" for="actual"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
                                     <p:selectBooleanCheckbox id="actual" label="actual" value="#{moduloBean.objetoModMan.actual}" disabled="true"/>
-                                
-                                    <p:outputLabel value="Descripción" for="descripcion"/>
+                                </p:column>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Descripción" style="font-weight:bold" for="descripcion"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
                                     <p:inputText value="#{moduloBean.objetoModMan.descripcion}" id="descripcion" maxlength="124" style="width: 99%;"/>
-                                
-                                    <p:outputLabel value="Versión" for="version"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Versión" style="font-weight:bold" for="version"/>
+                                </p:column>
+                                <p:column class="ui-g-8">
                                     <p:fileUpload id="adjuntomanual" label="Adjunto Manual" mode="advanced"
                                                   skinSimple="true"
                                                   value="#{moduloBean.archivoManual}"
@@ -228,17 +280,19 @@
                                                   widgetVar="subirManual"
                                                   update="lblManual cmdManual"
                                                   required="true"/>
-                                
-                                    <p:outputLabel id="lblManual" styleClass="texto-adjuntos" value="#{moduloBean.nombreDocumento}"/>
+
+                                    <p:outputLabel id="lblManual" style="font-weight:bold" styleClass="texto-adjuntos" value="#{moduloBean.nombreDocumento}"/>
                                     <p:spacer width="10" height="0"/>
                                     <p:commandButton id="cmdManual" icon="ui-icon-close" 
                                                      action="#{moduloBean.borrarArchivo()}"
                                                      immediate="true"
                                                      style="#{moduloBean.mostrarBorrarDocumento ?  'display: initial;' : 'display: none;'} width: 30px"
                                                      update="lblManual cmdManual"/>
-                                
-                                    <p:commandButton title="Crear Manual" actionListener="#{moduloBean.guardarManual()}" icon="ui-icon-plus" update="frmManual" style="width: 8%;"/>
-                                
+                                </p:column>
+                                <p:column class="ui-g-2">
+                                    <p:commandButton title="Crear Manual" actionListener="#{moduloBean.guardarManual()}" icon="ui-icon-plus" update="frmManual" style="width: 99%;"/>
+                                </p:column>
+                            </p:row>
                         </p:panelGrid>
                     </p:panel>
                     <p:panel id="pnlListar" header="Listar" style="margin-bottom:10px;" toggleable="true">

@@ -50,7 +50,7 @@ and open the template in the editor.
 }
 .marcoHome{
     text-align: center; 
-    background-image: url(/intrasavia/resources/images/acc_fondo.png); 
+    background-image: url(/savia/resources/images/acc_fondo.png); 
     background-repeat: no-repeat; 
     background-position: center; 
     background-size: 110px;
@@ -66,7 +66,7 @@ and open the template in the editor.
     -webkit-border-radius: 3px 3px 3px 3px;*/
 }.marcoHome:disabled{
     text-align: center; 
-    background-image: url(/intrasavia/resources/images/acc_fondo_disabled.png); 
+    background-image: url(/savia/resources/images/acc_fondo_disabled.png); 
     background-repeat: no-repeat; 
     background-position: center; 
     background-size: 110px;
@@ -87,4 +87,58 @@ and open the template in the editor.
 }.marcoHomeImg:hover{
     opacity: 0.3;
     filter: alpha(opacity=30); /* For IE8 and earlier */
+}
+
+/*Corrección growl*/
+.ui-growl-image {
+    width: 100%!important;
+    float: inherit!important;
+}
+
+.ui-growl-message {
+    padding: 0 0 5px 0;
+    width: 220px;
+    float: right;
+    text-align: justify;
+    margin-left: 42px;
+    word-break: break-word;
+}
+
+.ui-growl-item {
+    display: inline-block!important;
+}
+.ui-growl {
+    z-index: 9999 !important;
+}
+
+.acordeon {
+    text-align: justify;
+    border-color: lightgray;
+    color: black;
+    background-color: ghostwhite;
+    cursor: pointer;
+    transition: 0.4s;
+    width: 80%;
+    margin-left: 10%;
+    margin-right: 10%;
+}
+
+.item {
+    overflow: hidden;
+    margin-left: 15%;
+    margin-right: 15%;
+}
+
+.ui-panelgrid-cell:has(span.header-celda) {
+    background: #f5f5f5 !important;
+    font-size: 0.97em !important;
+    font-weight:bold;
+}
+
+.ui-panelgrid-cell{
+    border: 1px solid #e5e2e2 !important;
+    margin-bottom: -1px !important;
+    margin-left: -1px !important;
+    display: flex;
+    align-items: center;
 }

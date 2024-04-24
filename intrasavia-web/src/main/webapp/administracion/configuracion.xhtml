@@ -22,19 +22,19 @@
                 <p:panel id="pnlCrear" header="Crear" style="margin-bottom:10px;" toggleable="true" rendered="#{gnConfiguracionBean.accionCrear}">
                     <p:panelGrid id="panelCrearVersion" style="width: 99%;">
                         <p:row>
-                            <p:column styleClass="ui-widget-header">
+                            <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Nombre" for="nombre"/> 
                             </p:column>                                    
-                            <p:column>                                    
-                                <p:inputText value="#{gnConfiguracionBean.objeto.nombre}" id="nombre" required="true" maxlength="64" style="width: 95%;"/>
+                            <p:column class="ui-g-3">                                    
+                                <p:inputText value="#{gnConfiguracionBean.objeto.nombre}" id="nombre" required="true" maxlength="64" style="width: 99%;"/>
                             </p:column>
-                            <p:column styleClass="ui-widget-header">
+                            <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Valor" for="valor"/>
                             </p:column>
-                            <p:column>                                    
-                                <p:inputText value="#{gnConfiguracionBean.objeto.valor}" id="valor" required="true" maxlength="256" style="width: 95%;"/>
+                            <p:column class="ui-g-3">                                    
+                                <p:inputText value="#{gnConfiguracionBean.objeto.valor}" id="valor" required="true" maxlength="256" style="width: 99%;"/>
                             </p:column>
-                            <p:column>
+                            <p:column class="ui-g-2">
                                 <p:commandButton title="Crear" actionListener="#{gnConfiguracionBean.crear}" icon="ui-icon-plus"/>
                             </p:column>
                         </p:row>
