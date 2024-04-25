@@ -164,7 +164,7 @@
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
-                                    <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true" style="width: 20%"/>
+                                    <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
                                 </p:column>
                             </p:row>
                         </f:facet>
@@ -210,7 +210,7 @@
                                 </p:column>
                                 <p:column class="ui-g-10">
                                     <p:autoComplete id="ciudad" dropdown="false" value="#{empresaBean.objeto.ciudad}" completeMethod="#{empresaBean.completarUbicacion}"
-                                                    var="ubica" itemLabel="#{empresaBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterEmpresa" forceSelection="true" required="true" requiredMessage="Ubicacion: Este campo es obligatorio"> 
+                                                    var="ubica" itemLabel="#{empresaBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterEmpresa" forceSelection="true" size="50" required="true" requiredMessage="Ubicacion: Este campo es obligatorio"> 
                                     </p:autoComplete>
                                 </p:column>
                             </p:row>
@@ -248,9 +248,9 @@
                         <f:facet name="footer" >
                             <p:row >
                                 <p:column colspan="4" style="text-align: center;" >
-                                    <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true" style="width: 20%"/>
+                                    <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
                                     <p:remoteCommand name="guardarRemote" action ="#{empresaBean.guardar}" update="panelCrear"/>
-                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px; width: 20%" />
+                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" />
                                 </p:column>
                             </p:row>
                         </f:facet>
@@ -296,7 +296,7 @@
                                 </p:column>
                                 <p:column class="ui-g-10">
                                     <p:autoComplete id="ciudad" dropdown="false" value="#{empresaBean.objeto.ciudad}" completeMethod="#{empresaBean.completarUbicacion}"
-                                                    var="ubica" itemLabel="#{empresaBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterEmpresa" forceSelection="true" style="width: 80%"> 
+                                                    var="ubica" itemLabel="#{empresaBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterEmpresa" forceSelection="true" size="50"> 
                                     </p:autoComplete>
                                 </p:column>
                             </p:row>
@@ -334,9 +334,9 @@
                         <f:facet name="footer" >
                             <p:row >
                                 <p:column colspan="1" style="text-align: center;" >
-                                    <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true" style=" width: 20%"/>
+                                    <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true"/>
                                     <p:remoteCommand name="modificarRemote" action="#{empresaBean.modificar}" update="panelEditar" />
-                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px; width: 20%"/>
+                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true"/>
                                 </p:column>
                             </p:row>
                         </f:facet>

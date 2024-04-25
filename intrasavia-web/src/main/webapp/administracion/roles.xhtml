@@ -7,7 +7,9 @@
                 xmlns:ui="http://java.sun.com/jsf/facelets"
                 xmlns:p="http://primefaces.org/ui">
     <ui:define name="bodyJR">
+        <h:outputStylesheet name="css/modulo.css"/>
         <center>
+            <!-- Listar -->
             <h:form id="frmRols">
                 <p:toolbar>
                     <f:facet name="left" >
@@ -73,42 +75,36 @@
                     <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
                 </p:confirmDialog>
             </h:form>
-
-            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true">
+            <!-- Ver -->
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" width="50%">
                 <h:form id="frmVer">
                     <p:panelGrid id="panelVer">
                         <p:row>                            
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Nombre" style="font-weight:bold"/>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Nombre"/>
                             </p:column>
-                            <p:column colspan="3">
+                            <p:column class="ui-g-4">
                                 <p:outputLabel value="#{rolBean.objeto.nombre}"/>
                             </p:column>
-                        </p:row>
-                        
-                        <p:row>     
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Activo" style="font-weight:bold"/>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Activo"/>
                             </p:column>
-                            <p:column colspan="3">
+                            <p:column class="ui-g-4">
                                 <p:outputLabel value="#{rolBean.objeto.activoStr}"/>
                             </p:column>
-                        </p:row>
-                        
+                        </p:row>                        
                         <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Descripción" style="font-weight:bold"/>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Descripción"/>
                             </p:column>
-                            <p:column colspan="3">
+                            <p:column class="ui-g-4">
                                 <p:outputLabel value="#{rolBean.objeto.descripcion}"/>
                             </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
-                                <p:outputLabel value="Perfiles" style="font-weight:bold"/>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Perfiles"/>
                             </p:column>
-                            <p:column colspan="3">
-                                <p:dataList value="#{rolBean.objeto.rolesPerfilesList}" var="perf" type="ordered">
+                            <p:column class="ui-g-4">
+                                <p:dataList value="#{rolBean.objeto.rolesPerfilesList}" var="perf" type="ordered" style="width: 99%">
                                     #{perf.perfiles.nombre}
                                 </p:dataList>
                             </p:column>
@@ -116,24 +112,21 @@
                     </p:panelGrid>
                 </h:form>
             </p:dialog>
-
-            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true">
+            <!-- Crear -->
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true" width="70%">
                 <h:form id="frmCrear">
                     <p:panelGrid id="panelCrear">
                         <p:row>
-                            <p:column styleClass="ui-widget-header">
+                            <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Nombre" for="nombre"/>
                             </p:column>
-                            <p:column colspan="3">
-                                <p:inputText id="nombre" label="Nombre" value="#{rolBean.objeto.nombre}" size="60" maxlength="16" required="true">
-                                </p:inputText>
+                            <p:column class="ui-g-4">
+                                <p:inputText id="nombre" label="Nombre" value="#{rolBean.objeto.nombre}" size="60" maxlength="16" required="true" style="width: 99%"/>
                             </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
+                            <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Activo" for="activo"/>
                             </p:column>
-                            <p:column colspan="3">
+                            <p:column class="ui-g-4">
                                 <p:selectOneRadio id="activo" value="#{rolBean.objeto.activo}">
                                     <f:selectItem itemLabel="Si" itemValue="true" />
                                     <f:selectItem itemLabel="No" itemValue="false" />
@@ -141,21 +134,18 @@
                             </p:column>
                         </p:row>
                         <p:row>
-                            <p:column styleClass="ui-widget-header">
+                            <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Descripción" for="descripcion"/>
                             </p:column>
-                            <p:column colspan="3">
-                                <p:inputText id="descripcion" label="Descripción" value="#{rolBean.objeto.descripcion}" size="60" maxlength="128" required="true">
-                                </p:inputText>
+                            <p:column class="ui-g-4">
+                                <p:inputText id="descripcion" label="Descripción" value="#{rolBean.objeto.descripcion}" size="60" maxlength="128" required="true" style="width: 99%"/>
                             </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
+                            <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Perfiles" for="perfiles"/>
                             </p:column>
-                            <p:column colspan="3">
+                            <p:column class="ui-g-4">
                                 <p:selectCheckboxMenu id="perfiles" value="#{rolBean.selectedPerfiles}" label="Perfiles" multiple="true"
-                                                      filter="true" filterMatchMode="startsWith" panelStyle="width:250px">
+                                                      filter="true" filterMatchMode="startsWith" panelStyle="width:250px" style="width: 99%">
                                     <f:selectItems value="#{rolBean.perfilesList}" var="perf" itemValue="#{perf.id}"  itemLabel="#{perf.nombre}" itemDescription="#{perf.descripcion}"   />
                                 </p:selectCheckboxMenu>
                             </p:column>
@@ -172,24 +162,21 @@
                     </p:panelGrid>
                 </h:form>
             </p:dialog>
-
-            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true">
+            <!-- Editar -->
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" width="70%">
                 <h:form id="frmEditar">
                     <p:panelGrid id="panelEditar">
                         <p:row>
-                            <p:column styleClass="ui-widget-header">
+                            <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Nombre" for="nombre"/>
                             </p:column>
-                            <p:column colspan="3">
-                                <p:inputText id="nombre" label="Nombre" value="#{rolBean.objeto.nombre}" size="60" maxlength="16" required="true">
-                                </p:inputText>
+                            <p:column class="ui-g-4">
+                                <p:inputText id="nombre" label="Nombre" value="#{rolBean.objeto.nombre}" size="60" maxlength="16" required="true" style="width: 99%"/>
                             </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
+                            <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Activo" for="activo"/>
                             </p:column>
-                            <p:column colspan="3">
+                            <p:column class="ui-g-4">
                                 <p:selectOneRadio id="activo" value="#{rolBean.objeto.activo}">
                                     <f:selectItem itemLabel="Si" itemValue="true" />
                                     <f:selectItem itemLabel="No" itemValue="false" />
@@ -197,21 +184,18 @@
                             </p:column>
                         </p:row>
                         <p:row>
-                            <p:column styleClass="ui-widget-header">
+                            <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Descripción" for="descripcion"/>
                             </p:column>
-                            <p:column colspan="3">
-                                <p:inputText id="descripcion" label="Descripción" value="#{rolBean.objeto.descripcion}" size="60" maxlength="128" required="true">
-                                </p:inputText>
+                            <p:column class="ui-g-4">
+                                <p:inputText id="descripcion" label="Descripción" value="#{rolBean.objeto.descripcion}" size="60" maxlength="128" required="true" style="width: 99%"/>
                             </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column styleClass="ui-widget-header">
+                            <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Perfiles" for="perfiles"/>
                             </p:column>
-                            <p:column colspan="3">
+                            <p:column class="ui-g-4">
                                 <p:selectCheckboxMenu id="perfiles" value="#{rolBean.selectedPerfiles}" label="Perfiles" multiple="true"
-                                                      filter="true" filterMatchMode="startsWith" panelStyle="width:250px">
+                                                      filter="true" filterMatchMode="startsWith" panelStyle="width:250px" style="width: 99%">
                                     <f:selectItems value="#{rolBean.perfilesList}" var="perf" itemValue="#{perf.id}"  itemLabel="#{perf.nombre}" itemDescription="#{perf.descripcion}"   />
                                 </p:selectCheckboxMenu>
                             </p:column>

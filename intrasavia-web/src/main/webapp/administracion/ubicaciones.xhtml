@@ -7,7 +7,9 @@
                 xmlns:ui="http://java.sun.com/jsf/facelets"
                 xmlns:p="http://primefaces.org/ui">
     <ui:define name="bodyJR">
+        <h:outputStylesheet name="css/modulo.css"/>
         <center>
+            <!-- Listar -->
             <h:form id="frmUbicaciones">
                 <p:toolbar>
                     <f:facet name="left" >
@@ -66,22 +68,34 @@
                     <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
                 </p:confirmDialog>
             </h:form>
-            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true">
+            <!-- Ver -->
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" width="50%">
                 <h:form id="frmVer">
-                    <p:panelGrid id="panelVer" columns="4"
-                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
-                                        layout="grid"
-                                        styleClass="ui-panelgrid-blank ui-fluid">
-                       
-                                <p:outputLabel value="Tipo" style="font-weight:bold;" />
-                                <p:outputLabel value="#{ubicacionBean.objeto.tipoStr}" style="margin-left: 5px;"/>
-                            
-                                <p:outputLabel value="Padre" style="font-weight:bold;"/>
-                                <p:outputLabel value="#{ubicacionBean.objeto.ubicacionPadre.nombre}" style="margin-left: 5px;"/>
-                            
-                                <p:outputLabel value="Nombre" style="font-weight:bold;" />
-                                <p:outputLabel value="#{ubicacionBean.objeto.nombre}" style="margin-left: 5px;"/>
-                           
+                    <p:panelGrid id="panelVer">
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-4">
+                                <p:outputLabel value="Tipo"/>
+                            </p:column>
+                            <p:column class="ui-g-8">
+                                <p:outputLabel value="#{ubicacionBean.objeto.tipoStr}"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-4">
+                                <p:outputLabel value="Padre"/>
+                            </p:column>
+                            <p:column class="ui-g-8">
+                                <p:outputLabel value="#{ubicacionBean.objeto.ubicacionPadre.nombre}"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-4">
+                                <p:outputLabel value="Nombre" />
+                            </p:column>
+                            <p:column class="ui-g-8">
+                                <p:outputLabel value="#{ubicacionBean.objeto.nombre}"/>
+                            </p:column>
+                        </p:row>
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
@@ -92,55 +106,90 @@
                     </p:panelGrid>
                 </h:form>
             </p:dialog>
-            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true">
+            <!-- Crear -->
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true" width="70%">
                 <h:form id="frmCrear">
-                    <p:panelGrid id="panelCrear" columns="4"
-                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
-                                        layout="grid"
-                                        styleClass="ui-panelgrid-blank ui-fluid">
-                        
-                                <p:outputLabel value="Tipo" style="font-weight:bold" for="tipo"/>
-                                <p:selectOneMenu style="width: 90%" id="tipo" required="true" value="#{ubicacionBean.objeto.tipo}" >
+                    <p:panelGrid id="panelCrear">
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-4">
+                                <p:outputLabel value="Tipo" for="tipo"/>
+                            </p:column>
+                            <p:column class="ui-g-8">
+                                <p:selectOneMenu id="tipo" required="true" value="#{ubicacionBean.objeto.tipo}" style="width: 99%" >
                                     <p:ajax listener="#{ubicacionBean.cargaPadresTipo}" />
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{ubicacionBean.tipos}" />
                                 </p:selectOneMenu>
-                            
-                                <p:outputLabel value="Padre" style="font-weight:bold" for="padre"/>
-                                <p:autoComplete id="padre" value="#{ubicacionBean.objeto.ubicacionPadre}" completeMethod="#{ubicacionBean.completarPadre}" style="width: 90%" var="padre" itemLabel="#{padre.nombre}" itemValue="#{padre}" forceSelection="true"/>
-                            
-                                <p:outputLabel value="Nombre" style="font-weight:bold" for="nombre"/>
-                                <p:inputText id="nombre" label="Nombre" style="width: 90%" maxlength="31" required="true" value="#{ubicacionBean.objeto.nombre}"/>
-                            
+
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-4">
+                                <p:outputLabel value="Padre" for="padre"/>
+                            </p:column>
+                            <p:column class="ui-g-8">
+                                <p:autoComplete id="padre" value="#{ubicacionBean.objeto.ubicacionPadre}" completeMethod="#{ubicacionBean.completarPadre}" size="50" var="padre" itemLabel="#{padre.nombre}" itemValue="#{padre}" forceSelection="true"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-4">
+                                <p:outputLabel value="Nombre" for="nombre"/>
+                            </p:column>
+                            <p:column class="ui-g-8">
+                                <p:inputText id="nombre" label="Nombre" style="width: 99%" maxlength="31" required="true" value="#{ubicacionBean.objeto.nombre}"/>
+                            </p:column>
+                        </p:row>
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="2" style="text-align: center">
                                     <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
                                     <p:remoteCommand name="guardarRemote" action ="#{ubicacionBean.guardar}" update="panelCrear"/>
-                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
+                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true"/>
                                 </p:column>
                             </p:row>
                         </f:facet>
                     </p:panelGrid>
                 </h:form>
             </p:dialog>
+            <!-- Editar -->
             <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true">
                 <h:form id="frmEditar">
-                    <p:panelGrid id="panelEditar" columns="4"
-                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
-                                        layout="grid"
-                                        styleClass="ui-panelgrid-blank ui-fluid">
-                        
-                                <p:outputLabel value="Nombre"  style="font-weight:bold" for="nombre"/>
-                                <p:inputText id="nombre" label="Nombre" size="30" maxlength="31"  required="true" value="#{ubicacionBean.objeto.nombre}">
-                                </p:inputText>
-                            
+                    <p:panelGrid id="panelEditar">
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-4">
+                                <p:outputLabel value="Tipo" for="tipo"/>
+                            </p:column>
+                            <p:column class="ui-g-8">
+                                <p:selectOneMenu id="tipo" required="true" value="#{ubicacionBean.objeto.tipo}" style="width: 99%" >
+                                    <p:ajax listener="#{ubicacionBean.cargaPadresTipo}" />
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{ubicacionBean.tipos}" />
+                                </p:selectOneMenu>
+
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-4">
+                                <p:outputLabel value="Padre" for="padre"/>
+                            </p:column>
+                            <p:column class="ui-g-8">
+                                <p:autoComplete id="padre" value="#{ubicacionBean.objeto.ubicacionPadre}" completeMethod="#{ubicacionBean.completarPadre}" size="50" var="padre" itemLabel="#{padre.nombre}" itemValue="#{padre}" forceSelection="true"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-4">
+                                <p:outputLabel value="Nombre" for="nombre"/>
+                            </p:column>
+                            <p:column class="ui-g-8">
+                                <p:inputText id="nombre" label="Nombre" style="width: 99%" maxlength="31" required="true" value="#{ubicacionBean.objeto.nombre}"/>
+                            </p:column>
+                        </p:row>
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="2" style="text-align: center">
                                     <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true"/>
                                     <p:remoteCommand name="modificarRemote" action="#{ubicacionBean.modificar}" update="panelEditar" />
-                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px;"/>
+                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true"/>
                                 </p:column>
                             </p:row>
                         </f:facet>                        

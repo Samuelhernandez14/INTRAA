@@ -7,7 +7,9 @@
                 xmlns:ui="http://java.sun.com/jsf/facelets"
                 xmlns:p="http://primefaces.org/ui">
     <ui:define name="bodyJR">
+        <h:outputStylesheet name="css/modulo.css"/>
         <center>
+            <!-- Listar -->
             <h:form id="frmUsuarios">
                 <p:toolbar>
                     <f:facet name="left" >
@@ -81,187 +83,286 @@
                     <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
                 </p:confirmDialog>
             </h:form>
-
-            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true">
+            <!-- Ver -->
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" width="60%">
                 <h:form id="frmVer">
-                    <p:panelGrid id="panelVer" columns="4"
-                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
-                                        layout="grid"
-                                        styleClass="ui-panelgrid-blank ui-fluid">
-                       
-                                <p:outputLabel value="Usuario" style="font-weight:bold"/>
+                    <p:panelGrid id="panelVer">
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Usuario"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
                                 <p:outputLabel value="#{usuarioBean.objeto.usuario}"/>
-                            
-                                <p:outputLabel value="Activo" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Activo"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
                                 <p:outputLabel value="#{usuarioBean.objeto.activoStr}"/>
-                            
-                                <p:outputLabel value="Nombre" style="font-weight:bold"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Nombre"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
                                 <p:outputLabel value="#{usuarioBean.objeto.nombre}"/>
-                            
-                                <p:outputLabel value="Correo Electrónico" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Correo Electrónico"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
                                 <p:outputLabel value="#{usuarioBean.objeto.correoElectronico}"/>
-                            
-                                <p:outputLabel value="Telefono" style="font-weight:bold"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Telefono"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
                                 <p:outputLabel value="#{usuarioBean.objeto.telefono}"/>
-                            
-                                <p:outputLabel value="Celular" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Celular"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
                                 <p:outputLabel value="#{usuarioBean.objeto.celular}"/>
-                            
-                                <p:outputLabel value="Creación" style="font-weight:bold"/>
-                            
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Creación"/>  
+                            </p:column>
+                            <p:column class="ui-g-4">
                                 <p:outputLabel value="#{usuarioBean.objeto.fechaHoraCrea}">
                                     <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
                                 </p:outputLabel>
-                            
-                                <p:outputLabel value="Ultimo Ingreso" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Ultimo Ingreso"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
                                 <p:outputLabel value="#{usuarioBean.objeto.fechaUltimoIngreso}">
                                     <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
                                 </p:outputLabel>
-                            
-                                <p:outputLabel value="Accesos" style="font-weight:bold"/>
-                                <p:outputLabel value="Roles" style="font-weight:bold"/>
-                                <p:spacer width="10" height="0"/>
-                                <p:spacer width="10" height="0"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Accesos"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
+
+                            </p:column>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Roles"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
                                 <p:dataList value="#{usuarioBean.objeto.listaRoles}" var="rol" type="ordered" style="width: 350px;">
                                     #{rol.rol.nombre}
                                 </p:dataList>
-                            
+                            </p:column>
+                        </p:row>
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
-                                    <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true" style="width: 20%"/>
+                                    <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
                                 </p:column>
                             </p:row>
                         </f:facet>                        
                     </p:panelGrid>
                 </h:form>
             </p:dialog>
-
-            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true">
+            <!-- Crear -->
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true" width="70%">
                 <h:form id="frmCrear">
-                    <p:panelGrid id="panelCrear" columns="4"
-                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
-                                        layout="grid"
-                                        styleClass="ui-panelgrid-blank ui-fluid">
-                       
-                                <p:outputLabel value="Usuario" for="usuario" style="font-weight:bold; width: 80%"/>
-                                <p:inputText id="usuario" label="Usuario" value="#{usuarioBean.objeto.usuario}" maxlength="12" required="true">
-                                </p:inputText>
-                            
-                                <p:outputLabel value="Activo" for="activo" style="font-weight:bold; width: 80%"/>
+                    <p:panelGrid id="panelCrear">
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Usuario" for="usuario"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
+                                <p:inputText id="usuario" label="Usuario" value="#{usuarioBean.objeto.usuario}" maxlength="12" required="true" style="width: 99%"/>
+                            </p:column>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Activo" for="activo"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
                                 <p:selectOneRadio id="activo" value="#{usuarioBean.objeto.activo}">
                                     <f:selectItem itemLabel="Si" itemValue="true" />
                                     <f:selectItem itemLabel="No" itemValue="false" />
                                 </p:selectOneRadio>
-                            
-                                <p:outputLabel value="Nombre" for="nombre" style="font-weight:bold; width: 80%"/>
-                                <p:inputText id="nombre" label="Nombre" value="#{usuarioBean.objeto.nombre}" maxlength="128" required="true">
-                                </p:inputText>
-                            
-                                <p:outputLabel value="Correo Electrónico" for="correoElectronico" style="font-weight:bold; width: 80%"/>
-                                <p:inputText id="correoElectronico" label="Correo Electrónico" value="#{usuarioBean.objeto.correoElectronico}" maxlength="128" required="true">
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Nombre" for="nombre"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
+                                <p:inputText id="nombre" label="Nombre" value="#{usuarioBean.objeto.nombre}" maxlength="128" required="true" style="width: 99%"/>
+                            </p:column>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Correo Electrónico" for="correoElectronico"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
+                                <p:inputText id="correoElectronico" label="Correo Electrónico" value="#{usuarioBean.objeto.correoElectronico}" maxlength="128" required="true" style="width: 100%">
                                     <f:validator validatorId="validarCorreo"/>
                                 </p:inputText>
-                            
-                                <p:outputLabel value="Celular" for="celular" style="font-weight:bold; width: 80%"/>
-                                <p:inputText id="celular" label="Celular" value="#{usuarioBean.objeto.celular}" maxlength="16">
-                                </p:inputText>
-                            
-                                <p:outputLabel value="Telefono" for="telefono" style="font-weight:bold; width: 80%"/>
-                                <p:inputText id="telefono" label="Telefono" value="#{usuarioBean.objeto.telefono}" maxlength="16">
-                                </p:inputText>
-                           
-                                <p:outputLabel value="Creación" style="font-weight:bold"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Celular" for="celular"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
+                                <p:inputText id="celular" label="Celular" value="#{usuarioBean.objeto.celular}" maxlength="16" style="width: 99%"/>
+                            </p:column>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Telefono" for="telefono" />
+                            </p:column>
+                            <p:column class="ui-g-4">
+                                <p:inputText id="telefono" label="Telefono" value="#{usuarioBean.objeto.telefono}" maxlength="16" style="width: 99%"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Creación"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
                                 <p:outputLabel value="#{usuarioBean.objeto.fechaHoraCrea}">
                                     <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
                                 </p:outputLabel>
-                            
-                                <p:outputLabel value="Ultimo Ingreso" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Ultimo Ingreso"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
                                 <p:outputLabel value="#{usuarioBean.objeto.fechaUltimoIngreso}">
                                     <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
                                 </p:outputLabel>
-                           
-                                <p:outputLabel value="Accesos" style="font-weight:bold"/>
-                                <p:spacer width="10" height="0"/>
-                                <p:outputLabel value="Roles" for="roles" style="font-weight:bold"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Accesos"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
+
+                            </p:column>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Roles" for="roles"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
                                 <p:selectCheckboxMenu id="roles" value="#{usuarioBean.seleccionRoles}" label="Roles" multiple="true"
-                                                      filter="true" filterMatchMode="startsWith" panelStyle="width:250px">
+                                                      filter="true" filterMatchMode="startsWith" panelStyle="width:250px" style="width: 99%">
                                     <f:selectItems value="#{usuarioBean.listaRoles}" var="rol" itemValue="#{rol.id}"  itemLabel="#{rol.nombre}" itemDescription="#{rol.descripcion}"   />
                                 </p:selectCheckboxMenu>
-                            
+                            </p:column>
+                        </p:row>
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
-                                    <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true" style=" width: 20%"/>
+                                    <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
                                     <p:remoteCommand name="guardarRemote" action ="#{usuarioBean.guardar}" update="panelCrear"/>
-                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px; width: 20%"/>
+                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true"/>
                                 </p:column>
                             </p:row>
                         </f:facet>
                     </p:panelGrid>
                 </h:form>
             </p:dialog>
-
-            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true">
+            <!-- Editar -->
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" width="70%">
                 <h:form id="frmEditar">
-                    <p:panelGrid id="panelEditar" columns="4"
-                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
-                                        layout="grid"
-                                        styleClass="ui-panelgrid-blank ui-fluid">
-                        
-                                <p:outputLabel value="Usuario" for="usuario" style="font-weight:bold"/>
-                                <p:inputText id="usuario" label="Usuario" value="#{usuarioBean.objeto.usuario}" maxlength="12" required="true" style="width: 80%">
-                                </p:inputText>
-                            
-                                <p:outputLabel value="Activo" for="activo" style="font-weight:bold"/>
+                    <p:panelGrid id="panelEditar">
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Usuario" for="usuario" />
+                            </p:column>
+                            <p:column class="ui-g-4">
+                                <p:inputText id="usuario" label="Usuario" value="#{usuarioBean.objeto.usuario}" maxlength="12" required="true" style="width:99%"/>
+                            </p:column>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Activo" for="activo"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
                                 <p:selectOneRadio id="activo" value="#{usuarioBean.objeto.activo}">
                                     <f:selectItem itemLabel="Si" itemValue="true" />
                                     <f:selectItem itemLabel="No" itemValue="false" />
                                 </p:selectOneRadio>
-                            
-                                <p:outputLabel value="Nombre" for="nombre" style="font-weight:bold"/>
-                                <p:inputText id="nombre" label="Nombre" value="#{usuarioBean.objeto.nombre}" maxlength="128" required="true" style="width: 80%">
-                                </p:inputText>
-                            
-                                <p:outputLabel value="Correo Electrónico" for="correoElectronico" style="font-weight:bold"/>
-                                <p:inputText id="correoElectronico" label="Correo Electrónico" value="#{usuarioBean.objeto.correoElectronico}" maxlength="128" required="true" style="width: 80%">
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Nombre" for="nombre" />
+                            </p:column>
+                            <p:column class="ui-g-4">
+                                <p:inputText id="nombre" label="Nombre" value="#{usuarioBean.objeto.nombre}" maxlength="128" required="true" style="width: 99%"/>
+                            </p:column>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Correo Electrónico" for="correoElectronico" />
+                            </p:column>
+                            <p:column class="ui-g-4">
+                                <p:inputText id="correoElectronico" label="Correo Electrónico" value="#{usuarioBean.objeto.correoElectronico}" maxlength="128" required="true" style="width: 99%">
                                     <f:validator validatorId="validarCorreo"/>
                                 </p:inputText>
-                            
-                                <p:outputLabel value="Celular" for="celular" style="font-weight:bold"/>
-                                <p:inputText id="celular" label="Celular" value="#{usuarioBean.objeto.celular}" maxlength="16" style="width: 80%">
-                                </p:inputText>
-                           
-                                <p:outputLabel value="Telefono" for="telefono" style="font-weight:bold"/>
-                                <p:inputText id="telefono" label="Telefono" value="#{usuarioBean.objeto.telefono}" maxlength="16" style="width: 80%">
-                                </p:inputText>
-                            
-                                <p:outputLabel value="Creación" style="font-weight:bold"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Celular" for="celular"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
+                                <p:inputText id="celular" label="Celular" value="#{usuarioBean.objeto.celular}" maxlength="16" style="width: 99%"/>
+                            </p:column>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Telefono" for="telefono"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
+                                <p:inputText id="telefono" label="Telefono" value="#{usuarioBean.objeto.telefono}" maxlength="16" style="width: 99%"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Creación"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
                                 <p:outputLabel value="#{usuarioBean.objeto.fechaHoraCrea}">
                                     <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
                                 </p:outputLabel>
-                            
-                                <p:outputLabel value="Ultimo Ingreso" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Ultimo Ingreso"/>
+                            </p:column> 
+                            <p:column class="ui-g-4">
                                 <p:outputLabel value="#{usuarioBean.objeto.fechaUltimoIngreso}">
                                     <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
                                 </p:outputLabel>
-                            
-                                <p:outputLabel value="Accesos" style="font-weight:bold"/>
-                                <p:spacer width="10" height="0"/>
-                                <p:outputLabel value="Roles" for="roles" style="font-weight:bold"/>
-                                <p:spacer width="10" height="0"/>
-                                
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Accesos" />
+                            </p:column>
+                            <p:column class="ui-g-4">
+
+                            </p:column>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Roles" for="roles"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
                                 <p:selectCheckboxMenu id="roles" value="#{usuarioBean.seleccionRoles}" label="Roles" multiple="true"
-                                                      filter="true" filterMatchMode="startsWith" panelStyle="width:250px" style="width: 350px">
+                                                      filter="true" filterMatchMode="startsWith" panelStyle="width:250px" style="width: 99%">
                                     <f:selectItems value="#{usuarioBean.listaRoles}" var="rol" itemValue="#{rol.id}"  itemLabel="#{rol.nombre}" itemDescription="#{rol.descripcion}"   />
                                 </p:selectCheckboxMenu>
-                            
+                            </p:column>
+                        </p:row>
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
-                                    <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true" style="width: 20%"/>
+                                    <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true"/>
                                     <p:remoteCommand name="modificarRemote" action="#{usuarioBean.modificar}" update="panelEditar" />
-                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="width: 20%; margin-left: 5px;"/>
+                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true"/>
                                 </p:column>
                             </p:row>
                         </f:facet>

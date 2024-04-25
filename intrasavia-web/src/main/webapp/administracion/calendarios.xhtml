@@ -8,7 +8,7 @@
                 xmlns:p="http://primefaces.org/ui">
     <ui:define name="bodyJR">
         <h:outputScript library="js" name="schedule_es.js" />
-        <style type="text/css"> 
+        <style type="text/css">
             .myclass,
             .myclass .fc-event,
             .myclass a,
@@ -22,15 +22,15 @@
             }
         </style>
         <center>
-            <h:panelGrid columnClasses="value" style="width:90%;">
+            <p:panelGrid columnClasses="value" columns="1" style="width: 100%" >
                 <h3 style="margin-top: 0">Administración de calendario días no hábiles</h3>
                 <h:form id="frmCalendario">
-                    <p:schedule id="schedule" value="#{calendarioBean.lazyEventModel}" initialDate="#{calendarioBean.selectedDate}" widgetVar="myschedule" timeZone="GMT-5" locale="es" rightHeaderTemplate="" >
+                    <p:schedule id="schedule" value="#{calendarioBean.lazyEventModel}" initialDate="#{calendarioBean.selectedDate}" widgetVar="myschedule" timeZone="GMT-5" locale="es" rightHeaderTemplate="" style="width:85vw!important" >
                         <p:ajax event="dateSelect" listener="#{calendarioBean.onDateSelect}" />
                         <p:ajax event="eventSelect" listener="#{calendarioBean.onEventSelect}" />
                     </p:schedule>
                 </h:form>
-            </h:panelGrid>
+            </p:panelGrid>
         </center>
     </ui:define>
 </ui:composition>

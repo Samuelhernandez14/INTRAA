@@ -141,36 +141,34 @@
                     <p:panel id="pnlCrear" header="Crear" style="margin-bottom:10px;" toggleable="true">
                         <p:panelGrid>
                             <p:row>
-                                <p:column class="ui-g-2">
+                                <p:column class="ui-g-1">
                                     <p:outputLabel value="Versión" for="version" style="font-weight:bold"/>
                                 </p:column>
-                                <p:column class="ui-g-4">
+                                <p:column class="ui-g-2">
                                     <p:inputText value="#{moduloBean.objetoModVer.version}" id="version" label="Versión" required="true" maxlength="8" style="width:99%"/>
                                 </p:column>
-                                <p:column class="ui-g-2">
+                                <p:column class="ui-g-1">
                                     <p:outputLabel value="Fecha" for="fecha" style="font-weight:bold"/>
                                 </p:column>
-                                <p:column class="ui-g-4">
+                                <p:column class="ui-g-2">
                                     <p:calendar value="#{moduloBean.objetoModVer.fechaVersion}" 
                                                 id="fecha" 
                                                 label="Fecha" 
                                                 navigator="true" 
                                                 pattern="yyyy-MM-dd" 
                                                 yearRange="c-100:c" 
-                                                size="30" 
+                                                size="20" 
                                                 maxlength="10" 
                                                 required="true">
                                     </p:calendar>
                                 </p:column>
-                            </p:row>
-                            <p:row>
-                                <p:column class="ui-g-2">
+                                <p:column class="ui-g-1">
                                     <p:outputLabel value="Descripción" for="descripcion" style="font-weight:bold"/>
                                 </p:column>
-                                <p:column class="ui-g-8">
+                                <p:column class="ui-g-4">
                                     <p:inputText value="#{moduloBean.objetoModVer.descripcion}" id="descripcion" required="true" maxlength="1024" style="width: 99%;"/>
                                 </p:column>
-                                <p:column class="ui-g-2">
+                                <p:column class="ui-g-1">
                                     <p:commandButton title="Crear Versión" actionListener="#{moduloBean.guardarVersion()}" icon="ui-icon-plus" update="frmVersion" style=" width: 99%">
                                         <p:confirm header="Confirmación" message="¿Está seguro que desea crear la versión?" icon="ui-icon-alert" />
                                     </p:commandButton>

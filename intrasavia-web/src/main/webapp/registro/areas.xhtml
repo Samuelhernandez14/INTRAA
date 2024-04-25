@@ -7,7 +7,9 @@
                 xmlns:ui="http://java.sun.com/jsf/facelets"
                 xmlns:p="http://primefaces.org/ui">
     <ui:define name="bodyJR">
+        <h:outputStylesheet name="css/modulo.css"/>
         <center>
+            <!-- Listar -->
             <h:form id="frmAreas">
                 <p:toolbar>
                     <f:facet name="left" >
@@ -24,7 +26,7 @@
                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                              rowsPerPageTemplate="5,10,30,50,100" 
                              emptyMessage="No se encontraron registros">
-                    
+
                     <p:column headerText="Área Padre" filterBy="#{obj.area.id}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" filter="true" filterMatchMode="contains" >
@@ -74,121 +76,184 @@
                     <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
                 </p:confirmDialog>
             </h:form>
-            
-            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true">
+            <!-- Ver -->
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" width="70%">
                 <h:form id="frmVer">
-                    <p:panelGrid id="panelVer" columns="4"
-                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
-                                        layout="grid"
-                                        styleClass="ui-panelgrid-blank ui-fluid">
-                        
-                       
-                                <p:outputLabel value="Área Padre" style="font-weight:bold"/>
+                    <p:panelGrid id="panelVer">
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-4">
+                                <p:outputLabel value="Área Padre"/>
+                            </p:column>
+                            <p:column class="ui-g-8">
                                 <p:outputLabel value="#{areaBean.objeto.area.nombre}" title="#{areaBean.objeto.area.descripcion}" />
-                           
-                                <p:outputLabel value="Tipo Área" style="font-weight:bold"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-4">
+                                <p:outputLabel value="Tipo Área"/>
+                            </p:column>
+                            <p:column class="ui-g-8">
                                 <p:outputLabel value="#{areaBean.getTipoArea(areaBean.objeto.maeTipoArea)}" />
-                            
-                                <p:outputLabel value="Nombre" style="font-weight:bold"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-4">
+                                <p:outputLabel value="Nombre"/>
+                            </p:column>
+                            <p:column class="ui-g-8">
                                 <p:outputLabel value="#{areaBean.objeto.nombre}"/>
-                            
-                                <p:outputLabel value="Descripción" style="font-weight:bold"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-4">
+                                <p:outputLabel value="Descripción"/>
+                            </p:column>
+                            <p:column class="ui-g-8">
                                 <p:outputLabel value="#{areaBean.objeto.descripcion}"/>
-                          
-                                <p:outputLabel value="Líder" style="font-weight:bold"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-4">
+                                <p:outputLabel value="Líder"/>
+                            </p:column>
+                            <p:column class="ui-g-8">
                                 <p:outputLabel value="#{areaBean.objeto.persona.nombreCompleto}" title="#{areaBean.objeto.persona.documento}" />
-                            
+                            </p:column>
+                        </p:row>
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
-                                    <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true" style="width: 20%"/>
+                                    <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
                                 </p:column>
                             </p:row>
                         </f:facet>
                     </p:panelGrid>
                 </h:form>
             </p:dialog>
-            
-            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true">
+            <!-- Crear -->
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true" width="70%">
                 <h:form id="frmCrear">
-                    <p:panelGrid id="panelCrear" columns="4"
-                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
-                                        layout="grid"
-                                        styleClass="ui-panelgrid-blank ui-fluid">
-                        
-                                <p:outputLabel value="Área Padre" for="area" style="font-weight:bold"/>
-                                <p:selectOneMenu id="area" label="Área Padre" value="#{areaBean.objeto.area}" converter="areaConverterArea" editable="fase"  required="true" filter="true" filterMatchMode="contains">  
+                    <p:panelGrid id="panelCrear">
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-4">
+                                <p:outputLabel value="Área Padre" for="area"/>
+                            </p:column>
+                            <p:column class="ui-g-8">
+                                <p:selectOneMenu id="area" label="Área Padre" value="#{areaBean.objeto.area}" converter="areaConverterArea" editable="fase"  required="true" filter="true" filterMatchMode="contains" style="width: 99%">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{areaBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
                                 </p:selectOneMenu>
-                            
-                                <p:outputLabel value="Tipo Área" for="tipoArea" style="font-weight:bold"/>
-                                <p:selectOneMenu id="tipoArea" label="Tipo Área" required="true" value="#{areaBean.objeto.maeTipoArea}" editable="fase" style="width: 170px;">
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-4">
+                                <p:outputLabel value="Tipo Área" for="tipoArea"/>
+                            </p:column>
+                            <p:column class="ui-g-8">
+                                <p:selectOneMenu id="tipoArea" label="Tipo Área" required="true" value="#{areaBean.objeto.maeTipoArea}" editable="fase" style="width: 99%">
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                     <f:selectItems value="#{areaBean.listaMaeTiposArea}" var="tipoArea" itemValue="#{tipoArea.id}" itemLabel="#{tipoArea.nombre}" itemDescription="#{tipoArea.descripcion}" />
                                 </p:selectOneMenu>
-                           
-                                <p:outputLabel value="Nombre" for="nombre" style="font-weight:bold"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-4">
+                                <p:outputLabel value="Nombre" for="nombre"/>
+                            </p:column>
+                            <p:column class="ui-g-8">
                                 <p:inputText id="nombre" label="Nombre" value="#{areaBean.objeto.nombre}"  maxlength="128" required="true"/>
-                            
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-4">
                                 <p:outputLabel value="Descripcion" for="descripcion" style="font-weight:bold"/>
-                                <p:inputTextarea id="descripcion" label="Descripción" value="#{areaBean.objeto.descripcion}" cols="60" maxlength="1024"/>
-                            
-                                <p:outputLabel value="Lider" for="lider" style="font-weight:bold"/>
-                                <p:selectOneMenu id="lider" label="Lider" value="#{areaBean.objeto.persona}" converter="personaConverterArea" editable="fase"   required="true" filter="true" filterMatchMode="contains">  
+                            </p:column>
+                            <p:column class="ui-g-8">
+                                <p:inputTextarea id="descripcion" label="Descripción" value="#{areaBean.objeto.descripcion}" cols="60" maxlength="1024" style="width: 99%"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-4">
+                                <p:outputLabel value="Lider" for="lider"/>
+                            </p:column>
+                            <p:column class="ui-g-8">
+                                <p:selectOneMenu id="lider" label="Lider" value="#{areaBean.objeto.persona}" converter="personaConverterArea" editable="fase"   required="true" filter="true" filterMatchMode="contains" style="width: 99%">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{areaBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
                                 </p:selectOneMenu>
-                            
+                            </p:column>
+                        </p:row>
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
-                                    <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true" style="width: 20%"/>
+                                    <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
                                     <p:remoteCommand name="guardarRemote" action ="#{areaBean.guardar}" update="panelCrear"/>
-                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px; width: 20%"/>
+                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true"/>
                                 </p:column>
                             </p:row>
                         </f:facet>
                     </p:panelGrid>
                 </h:form>
             </p:dialog>
-            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true">
+            <!-- Editar -->
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" width="70%">
                 <h:form id="frmEditar">
-                    <p:panelGrid id="panelEditar" columns="4"
-                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
-                                        layout="grid"
-                                        styleClass="ui-panelgrid-blank ui-fluid">
-                        
-                                <p:outputLabel value="Área Padre" for="area" style="font-weight:bold"/>
-                                <p:selectOneMenu id="area" label="Área Padre" value="#{areaBean.objeto.area}" converter="areaConverterArea" editable="fase"  required="true" filter="true" filterMatchMode="contains">  
+                    <p:panelGrid id="panelEditar">
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-4">
+                                <p:outputLabel value="Área Padre" for="area"/>
+                            </p:column>
+                            <p:column class="ui-g-8">
+                                <p:selectOneMenu id="area" label="Área Padre" value="#{areaBean.objeto.area}" converter="areaConverterArea" editable="fase"  required="true" filter="true" filterMatchMode="contains" style="width: 99%">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{areaBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
                                 </p:selectOneMenu>
-                            
-                                <p:outputLabel value="Tipo Área" for="tipoArea" style="font-weight:bold"/>
-                                <p:selectOneMenu id="tipoArea" label="Tipo Área" required="true" value="#{areaBean.objeto.maeTipoArea}" editable="fase"  filter="true" filterMatchMode="contains">
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-4">
+                                <p:outputLabel value="Tipo Área" for="tipoArea"/>
+                            </p:column>
+                            <p:column class="ui-g-8">
+                                <p:selectOneMenu id="tipoArea" label="Tipo Área" required="true" value="#{areaBean.objeto.maeTipoArea}" editable="fase"  filter="true" filterMatchMode="contains" style="width: 99%">
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                     <f:selectItems value="#{areaBean.listaMaeTiposArea}" var="tipoArea" itemValue="#{tipoArea.id}" itemLabel="#{tipoArea.nombre}" itemDescription="#{tipoArea.descripcion}" />
                                 </p:selectOneMenu>
-                            
-                                <p:outputLabel value="Nombre" for="nombre" style="font-weight:bold"/>
-                                <p:inputText id="nombre" label="Nombre" value="#{areaBean.objeto.nombre}"  maxlength="128" required="true"/>
-                            
-                                <p:outputLabel value="Descripcion" for="descripcion" style="font-weight:bold"/>
-                                <p:inputTextarea id="descripcion" label="Descripción" value="#{areaBean.objeto.descripcion}" cols="60" maxlength="1024"/>
-                           
-                                <p:outputLabel value="Lider" for="lider" style="font-weight:bold"/>
-                                <p:selectOneMenu id="lider" label="Lider" value="#{areaBean.objeto.persona}" converter="personaConverterArea" editable="fase"  required="true">  
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-4">
+                                <p:outputLabel value="Nombre" for="nombre"/>
+                            </p:column>
+                            <p:column class="ui-g-8">
+                                <p:inputText id="nombre" label="Nombre" value="#{areaBean.objeto.nombre}"  maxlength="128" required="true" style="width: 99%"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-4">
+                                <p:outputLabel value="Descripcion" for="descripcion"/>
+                            </p:column>
+                            <p:column class="ui-g-8">
+                                <p:inputTextarea id="descripcion" label="Descripción" value="#{areaBean.objeto.descripcion}" cols="60" maxlength="1024" style="width: 99%"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-4">
+                                <p:outputLabel value="Lider" for="lider"/>
+                            </p:column>
+                            <p:column class="ui-g-8">
+                                <p:selectOneMenu id="lider" label="Lider" value="#{areaBean.objeto.persona}" converter="personaConverterArea" editable="fase"  required="true" style="width: 99%">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{areaBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
                                 </p:selectOneMenu>
-                           
+                            </p:column>
+                        </p:row>
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
-                                    <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true" style="width: 20%"/>
+                                    <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true"/>
                                     <p:remoteCommand name="modificarRemote" action="#{areaBean.modificar}" update="panelEditar" />
-                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px; width: 20%"/>
+                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" />
                                 </p:column>
                             </p:row>
                         </f:facet>

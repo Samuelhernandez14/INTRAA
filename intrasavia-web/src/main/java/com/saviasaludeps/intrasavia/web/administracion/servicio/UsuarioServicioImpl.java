@@ -164,7 +164,7 @@ public class UsuarioServicioImpl extends AccionesBO implements UsuarioServicioIf
             bean.setObjeto(getUsuarioRemoto().eliminar(bean.getObjeto().getId()));
             bean.addMensaje("Se eliminó un registro de manera exitosa");
         } catch (Exception e) {
-            bean.addError(e.getMessage());
+            bean.addError("Hubo un error eliminando el usuario, posiblemente tiene dependencia con otro modulo");
         }
     }
 
