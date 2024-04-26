@@ -7,7 +7,9 @@
                 xmlns:ui="http://java.sun.com/jsf/facelets"
                 xmlns:p="http://primefaces.org/ui">
     <ui:define name="bodyJR">
+        <h:outputStylesheet name="css/modulo.css"/>
         <center>
+            <!-- Listar -->
             <h:form id="frmContratos">
                 <p:toolbar>
                     <f:facet name="left" >
@@ -107,74 +109,111 @@
                     <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
                 </p:confirmDialog>
             </h:form>
-
-            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true">
+            <!-- Ver -->
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" width="50%">
                 <h:form id="frmVer">
-                    <p:panelGrid id="panelVer" columns="4"
-                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
-                                        layout="grid"
-                                        styleClass="ui-panelgrid-blank ui-fluid">
-
-                        
-                                <p:outputLabel value="Numero" style="font-weight:bold"/>
+                    <p:panelGrid id="panelVer">
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Numero"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
                                 <p:outputLabel value="#{contratoBean.objeto.numero}" />
-                            
-                                <p:outputLabel value="Estado" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Estado"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
                                 <p:outputLabel value="#{contratoBean.objeto.estadoStr}" />
-                           
-                                <p:outputLabel value="Tipo Contrato" style="font-weight:bold"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Tipo Contrato"/>
+                            </p:column>
+                            <p:column class="ui-g-10">
                                 <p:outputLabel value="#{contratoBean.objeto.tipoContrato}" />
-                            
-                                <p:outputLabel value="Proveedor" style="font-weight:bold"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Proveedor"/>
+                            </p:column>
+                            <p:column class="ui-g-10">
                                 <p:outputLabel value="#{contratoBean.objeto.proveedor.nombreComercial}" title="#{contratoBean.objeto.proveedor.razonSocial}" />
-                            
-                                <p:outputLabel value="Responsable" style="font-weight:bold"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Responsable"/>
+                            </p:column>
+                            <p:column class="ui-g-10">
                                 <p:outputLabel value="#{contratoBean.objeto.persona.nombreCompleto}" title="#{contratoBean.objeto.persona.documento}" />
-                            
-                                <p:outputLabel value="Objeto" style="font-weight:bold"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Objeto"/>
+                            </p:column>
+                            <p:column class="ui-g-10">
                                 <p:outputLabel value="#{contratoBean.objeto.objeto}" />
-                            
-                                <p:outputLabel value="Fecha Inicio" style="font-weight:bold"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Fecha Inicio"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
                                 <p:outputLabel value="#{contratoBean.objeto.fechaInicio}" >
                                     <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                 </p:outputLabel>
-                            
-                                <p:outputLabel value="Fecha Fin" style="font-weight:bold"/>
+                            </p:column>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Fecha Fin"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
                                 <p:outputLabel value="#{contratoBean.objeto.fechaFin}" >
                                     <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                 </p:outputLabel>
-                            
-                                <p:outputLabel value="Descripcion" style="font-weight:bold"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Descripcion"/>
+                            </p:column>
+                            <p:column class="ui-g-10">
                                 <p:outputLabel value="#{contratoBean.objeto.descripcion}" />
-                            
-
+                            </p:column>
+                        </p:row>
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
                                     <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                        <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true" style="width: 20%"/>
+                                        <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true" />
                                     </h:panelGroup>
                                 </p:column>
                             </p:row>
                         </f:facet>
-
                     </p:panelGrid>
                 </h:form>
             </p:dialog>
-
-            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true">
+            <!-- Crear -->
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true" width="70%">
                 <h:form id="frmCrear">
-                    <p:panelGrid id="panelCrear" columns="4"
-                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
-                                        layout="grid"
-                                        styleClass="ui-panelgrid-blank ui-fluid">
-
-                       
-                                <p:outputLabel value="Numero" for="numero" style="font-weight:bold"/>
-                                <p:inputText id="numero" label="Numero" value="#{contratoBean.objeto.numero}" size="30" maxlength="16" required="true">
-                                </p:inputText>
-                           
-                                <p:outputLabel value="Estado" for="estado" style="font-weight:bold"/>
+                    <p:panelGrid id="panelCrear">
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Numero" for="numero"/>
+                            </p:column>
+                            <p:column class="ui-g-10">
+                                <p:inputText id="numero" label="Numero" value="#{contratoBean.objeto.numero}" size="30" maxlength="16" required="true" style="width: 99%" />
+                            </p:column>                            
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Estado" for="estado"/>
+                            </p:column>
+                            <p:column class="ui-g-10">
                                 <p:selectOneRadio id="estado" label="Estado" value="#{contratoBean.objeto.estado}" required="true">                                    
                                     <f:selectItem itemLabel="Registrado" itemValue="0" />
                                     <f:selectItem itemLabel="En Ejecucion" itemValue="1" />
@@ -182,75 +221,99 @@
                                     <f:selectItem itemLabel="En Cierre" itemValue="3" />
                                     <f:selectItem itemLabel="Finalizado" itemValue="4" />
                                 </p:selectOneRadio>
-                            
-                                <p:outputLabel value="Tipo Contrato" for="tipoContrato" style="font-weight:bold"/>
-                                <p:inputText id="tipoContrato" label="Tipo Contrato" value="#{contratoBean.objeto.tipoContrato}" maxlength="64" required="true">
-                                </p:inputText>
-                            
-                                <p:outputLabel value="Proveedor" for="proveedor" style="font-weight:bold"/>
-                                <p:selectOneMenu id="proveedor" label="Proveedor" value="#{contratoBean.objeto.proveedor}" editable="fase" style="width:400px;">  
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Tipo Contrato" for="tipoContrato"/>
+                            </p:column>
+                            <p:column class="ui-g-10">
+                                <p:inputText id="tipoContrato" label="Tipo Contrato" value="#{contratoBean.objeto.tipoContrato}" maxlength="64" required="true" style="width: 99%" />
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Proveedor" for="proveedor"/>
+                            </p:column>
+                            <p:column class="ui-g-10">
+                                <p:selectOneMenu id="proveedor" label="Proveedor" value="#{contratoBean.objeto.proveedor}" editable="fase" style="width:99%;">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{contratoBean.listaProveedores}" var="proveedor" itemValue="#{proveedor}" itemLabel="#{proveedor.nombreComercial}" itemDescription="#{proveedor.razonSocial}"/>
                                 </p:selectOneMenu>
-                            
-                                <p:outputLabel value="Responsable" for="responsable" style="font-weight:bold"/>
-                                <p:selectOneMenu id="responsable" label="Responsable" value="#{contratoBean.objeto.persona}" editable="fase" style="width:400px;" required="true">  
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Responsable" for="responsable"/>
+                            </p:column>
+                            <p:column class="ui-g-10">
+                                <p:selectOneMenu id="responsable" label="Responsable" value="#{contratoBean.objeto.persona}" editable="fase" style="width:99%;" required="true">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{contratoBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
                                 </p:selectOneMenu>
-                            
-
-                        
-                                <p:outputLabel value="Objeto" for="objeto" style="font-weight:bold"/>
-                                <p:inputTextarea id="objeto" label="Objeto" value="#{contratoBean.objeto.objeto}" cols="100" maxlength="256" required="true"/>
-                            
-                                <p:outputLabel value="Fecha Inicio" for="fechaInicio" style="font-weight:bold"/>
-                                <p:calendar id="fechaInicio" label="Fecha Inicio" navigator="true" pattern="yyyy-MM-dd"  value="#{contratoBean.objeto.fechaInicio}" maxlength="10" required="true">
-                                </p:calendar>
-                           
-                                <p:outputLabel value="Fecha Fin" for="fechaFin" style="font-weight:bold"/>
-                                <p:calendar id="fechaFin" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd"  value="#{contratoBean.objeto.fechaFin}" maxlength="10" required="true">
-                                </p:calendar>
-                            
-                                <p:outputLabel value="Descripcion" for="descripcion" style="font-weight:bold"/>
-                                <p:inputTextarea id="descripcion" label="Descripción" value="#{contratoBean.objeto.descripcion}" cols="100" maxlength="2048"/>
-                            
-
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Objeto" for="objeto"/>
+                            </p:column>
+                            <p:column class="ui-g-10">
+                                <p:inputTextarea id="objeto" label="Objeto" value="#{contratoBean.objeto.objeto}" cols="100" maxlength="256" required="true" style="width: 99%"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Fecha Inicio" for="fechaInicio"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
+                                <p:calendar id="fechaInicio" label="Fecha Inicio" navigator="true" pattern="yyyy-MM-dd"  value="#{contratoBean.objeto.fechaInicio}" maxlength="10" required="true" style="width: 99%" />
+                            </p:column>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Fecha Fin" for="fechaFin"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
+                                <p:calendar id="fechaFin" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd"  value="#{contratoBean.objeto.fechaFin}" maxlength="10" required="true" style="width: 99%" />
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Descripcion" for="descripcion"/>
+                            </p:column>
+                            <p:column class="ui-g-10">
+                                <p:inputTextarea id="descripcion" label="Descripción" value="#{contratoBean.objeto.descripcion}" cols="100" maxlength="2048" style="width: 99%"/>
+                            </p:column>
+                        </p:row>
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
                                     <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                        <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true" style="width: 20%"/>
+                                        <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true" />
                                         <p:remoteCommand name="guardarRemote" action ="#{contratoBean.guardar}" update="panelCrear" />
-                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px; width: 20%"/>
+                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" />
                                     </h:panelGroup>
                                 </p:column>
                             </p:row>
                         </f:facet>
-
                     </p:panelGrid>
                 </h:form>
             </p:dialog>
-
-            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true">
+            <!-- Editar -->
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" width="70%">
                 <h:form id="frmEditar">
-                    <p:panelGrid id="panelEditar" columns="4"
-                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
-                                        layout="grid"
-                                        styleClass="ui-panelgrid-blank ui-fluid">
-                        
-                        
-                                <h:inputHidden id="id" value="#{contratoBean.objeto.id}" />
-                                <p:spacer width="10" height="0"/>
-                                <p:spacer width="10" height="0"/>
-                                <p:spacer width="10" height="0"/>
-
-                      
-                                <p:outputLabel value="Numero" for="numero" style="font-weight:bold"/>
-                                <p:inputText id="numero" label="Numero" value="#{contratoBean.objeto.numero}" size="30" maxlength="16" required="true">
-                                </p:inputText>
-                           
-                                <p:outputLabel value="Estado" for="estado" style="font-weight:bold"/>
+                    <p:panelGrid id="panelEditar">
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Numero" for="numero"/>
+                            </p:column>
+                            <p:column class="ui-g-10">
+                                <p:inputText id="numero" label="Numero" value="#{contratoBean.objeto.numero}" size="30" maxlength="16" required="true" style="width: 99%" />
+                            </p:column>                            
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Estado" for="estado"/>
+                            </p:column>
+                            <p:column class="ui-g-10">
                                 <p:selectOneRadio id="estado" label="Estado" value="#{contratoBean.objeto.estado}" required="true">                                    
                                     <f:selectItem itemLabel="Registrado" itemValue="0" />
                                     <f:selectItem itemLabel="En Ejecucion" itemValue="1" />
@@ -258,68 +321,95 @@
                                     <f:selectItem itemLabel="En Cierre" itemValue="3" />
                                     <f:selectItem itemLabel="Finalizado" itemValue="4" />
                                 </p:selectOneRadio>
-                            
-                                <p:outputLabel value="Tipo Contrato" for="tipoContrato" style="font-weight:bold"/>
-                                <p:inputText id="tipoContrato" label="Tipo Contrato" value="#{contratoBean.objeto.tipoContrato}" maxlength="64" required="true">
-                                </p:inputText>
-                            
-                                <p:outputLabel value="Proveedor" for="proveedor" style="font-weight:bold"/>
-                                <p:selectOneMenu id="proveedor" label="Proveedor" value="#{contratoBean.objeto.proveedor}" editable="fase" style="width:400px;">  
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Tipo Contrato" for="tipoContrato"/>
+                            </p:column>
+                            <p:column class="ui-g-10">
+                                <p:inputText id="tipoContrato" label="Tipo Contrato" value="#{contratoBean.objeto.tipoContrato}" maxlength="64" required="true" style="width: 99%" />
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Proveedor" for="proveedor"/>
+                            </p:column>
+                            <p:column class="ui-g-10">
+                                <p:selectOneMenu id="proveedor" label="Proveedor" value="#{contratoBean.objeto.proveedor}" editable="fase" style="width:99%;">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{contratoBean.listaProveedores}" var="proveedor" itemValue="#{proveedor}" itemLabel="#{proveedor.nombreComercial}" itemDescription="#{proveedor.razonSocial}"/>
                                 </p:selectOneMenu>
-                           
-                                <p:outputLabel value="Responsable" for="responsable" style="font-weight:bold"/>
-                                <p:selectOneMenu id="responsable" label="Responsable" value="#{contratoBean.objeto.persona}" editable="fase" style="width:400px;" required="true">  
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Responsable" for="responsable"/>
+                            </p:column>
+                            <p:column class="ui-g-10">
+                                <p:selectOneMenu id="responsable" label="Responsable" value="#{contratoBean.objeto.persona}" editable="fase" style="width:99%;" required="true">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{contratoBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
                                 </p:selectOneMenu>
-                            
-                                <p:outputLabel value="Objeto" for="objeto" style="font-weight:bold"/>
-                                <p:inputTextarea id="objeto" label="Objeto" value="#{contratoBean.objeto.objeto}" cols="100" maxlength="256" required="true"/>
-                            
-                                <p:outputLabel value="Fecha Inicio" for="fechaInicio" style="font-weight:bold"/>
-                                <p:calendar id="fechaInicio" label="Fecha Inicio" navigator="true" pattern="yyyy-MM-dd"  value="#{contratoBean.objeto.fechaInicio}"  maxlength="10" required="true">
-                                </p:calendar>
-                            
-                                <p:outputLabel value="Fecha Fin" for="fechaFin" style="font-weight:bold"/>
-                                <p:calendar id="fechaFin" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd"  value="#{contratoBean.objeto.fechaFin}"  maxlength="10" required="true">
-                                </p:calendar>
-                           
-                                <p:outputLabel value="Descripcion" for="descripcion" style="font-weight:bold"/>
-                                <p:inputTextarea id="descripcion" label="Descripción" value="#{contratoBean.objeto.descripcion}" cols="100" maxlength="2048"/>
-                           
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Objeto" for="objeto"/>
+                            </p:column>
+                            <p:column class="ui-g-10">
+                                <p:inputTextarea id="objeto" label="Objeto" value="#{contratoBean.objeto.objeto}" cols="100" maxlength="256" required="true" style="width: 99%"/>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Fecha Inicio" for="fechaInicio"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
+                                <p:calendar id="fechaInicio" label="Fecha Inicio" navigator="true" pattern="yyyy-MM-dd"  value="#{contratoBean.objeto.fechaInicio}" maxlength="10" required="true" style="width: 99%" />
+                            </p:column>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Fecha Fin" for="fechaFin"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
+                                <p:calendar id="fechaFin" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd"  value="#{contratoBean.objeto.fechaFin}" maxlength="10" required="true" style="width: 99%" />
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Descripcion" for="descripcion"/>
+                            </p:column>
+                            <p:column class="ui-g-10">
+                                <p:inputTextarea id="descripcion" label="Descripción" value="#{contratoBean.objeto.descripcion}" cols="100" maxlength="2048" style="width: 99%"/>
+                            </p:column>
+                        </p:row>
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
                                     <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                        <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true" style="width: 20%"/>
+                                        <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true"/>
                                         <p:remoteCommand name="modificarRemote" action="#{contratoBean.modificar}" update="panelEditar" />
-                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px; width: 20%"/>
+                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true"/>
                                     </h:panelGroup>
                                 </p:column>
                             </p:row>
                         </f:facet>
-
                     </p:panelGrid>
                 </h:form>
             </p:dialog>
+            <!-- Adjuntos Contrato -->
             <p:dialog header="Adjuntos Contrato" widgetVar="dialogoAdjuntar" appendTo="@(body)" modal="true" width="80%">
                 <h:form id="frmAdjuntos">
-                    <div align="right">
-                        
-                    </div>
-                    <p:spacer width="0" height="20"/>
                     <p:toolbar>
-                    <f:facet name="left" >
-                        <p:outputLabel title="#{contratoBean.modulo.descripcion}" value="Contrato N° #{contratoBean.objeto.numero}"/>
-                    </f:facet>
-                    <f:facet name="right">
-                        <p:commandButton title="Adjuntar"
-                                         icon="ui-icon-plus"
-                                         action="#{contratoBean.abrirAdjunto()}"/>
-                    </f:facet>
-                </p:toolbar>
+                        <f:facet name="left" >
+                            <p:outputLabel title="#{contratoBean.modulo.descripcion}" value="Contrato N° #{contratoBean.objeto.numero}"/>
+                        </f:facet>
+                        <f:facet name="right">
+                            <p:commandButton title="Adjuntar"
+                                             icon="ui-icon-plus"
+                                             action="#{contratoBean.abrirAdjunto()}"/>
+                        </f:facet>
+                    </p:toolbar>
                     <p:dataTable var="adj" value="#{contratoBean.listaContratoAdjuntos}" paginator="true" rows="#{contratoBean.tamanoPagina}" 
                                  emptyMessage="No se encontraron registros"
                                  currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
@@ -360,7 +450,7 @@
                                              icon="ui-icon-arrowthickstop-1-s">
                                 <p:fileDownload value="#{contratoBean.verPdfAdjunto(adj.adjunto)}" />
                             </p:commandButton>
-                        
+
                             <p:commandButton icon="ui-icon-trash"
                                              title="Borrar"
                                              action="#{contratoBean.borrarAdjunto(adj.id)}">
@@ -374,49 +464,56 @@
                     </p:confirmDialog>
                 </h:form>
             </p:dialog>
-            
+            <!-- Ver Adjunto -->
             <p:dialog header="Ver Adjunto" 
                       id="dlgAdjuntarContrato"
                       widgetVar="dlgAdjuntarWV" 
                       appendTo="@(body)"
-                      width="687"
+                      width="50%"
                       modal="true">
                 <h:form enctype="multipart/form-data" id="frmAdjuntar">
-                    <h:panelGrid columns="2">
-
-                        <p:outputLabel value="Tipo adjunto" />
-
-                        <p:selectOneMenu value="#{contratoBean.tipoAdjunto}" required="true" requiredMessage="Debe seleccionar una opción">
-                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                            <f:selectItem itemLabel="Completo" itemValue="0" />
-                            <f:selectItem itemLabel="ACO" itemValue="2" />
-                            <f:selectItem itemLabel="Contrato" itemValue="3" />
-                            <f:selectItem itemLabel="Acta de Inicio" itemValue="4" />
-                            <f:selectItem itemLabel="Acta Suspención" itemValue="5" />
-                            <f:selectItem itemLabel="Acta de Cierre" itemValue="6" />
-                        </p:selectOneMenu>
-                        
-                        <p:outputLabel value="Cargar adjunto: " />
-                        
-                        <p:fileUpload mode="advanced"
-                                      value="#{contratoBean.archivo}"
-                                      listener="#{contratoBean.cargarArchivo}"
-                                      multiple="true"
-                                      fileLimit="1"
-                                      invalidFileMessage="Tipo inválido de archivo"
-                                      fileLimitMessage="Máximo número de archivos excedido."
-                                      uploadLabel="Subir"  cancelLabel="Cancelar" label="Agregar Adjunto"
-                                      allowTypes="/(\.|\/)(pdf|PDF)$/"
-                                      widgetVar="archivoSubir"/>
+                    <h:panelGrid>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Tipo adjunto" />
+                            </p:column>
+                            <p:column class="ui-g-10">
+                                <p:selectOneMenu value="#{contratoBean.tipoAdjunto}" required="true" requiredMessage="Debe seleccionar una opción">
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                    <f:selectItem itemLabel="Completo" itemValue="0" />
+                                    <f:selectItem itemLabel="ACO" itemValue="2" />
+                                    <f:selectItem itemLabel="Contrato" itemValue="3" />
+                                    <f:selectItem itemLabel="Acta de Inicio" itemValue="4" />
+                                    <f:selectItem itemLabel="Acta Suspención" itemValue="5" />
+                                    <f:selectItem itemLabel="Acta de Cierre" itemValue="6" />
+                                </p:selectOneMenu>
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Cargar adjunto: " />
+                            </p:column>
+                            <p:column class="ui-g-10">
+                                <p:fileUpload mode="advanced"
+                                              value="#{contratoBean.archivo}"
+                                              listener="#{contratoBean.cargarArchivo}"
+                                              multiple="true"
+                                              fileLimit="1"
+                                              invalidFileMessage="Tipo inválido de archivo"
+                                              fileLimitMessage="Máximo número de archivos excedido."
+                                              uploadLabel="Subir"  cancelLabel="Cancelar" label="Agregar Adjunto"
+                                              allowTypes="/(\.|\/)(pdf|PDF)$/"
+                                              widgetVar="archivoSubir"/>
+                            </p:column>
+                        </p:row>
                     </h:panelGrid>
-                    
                     <div align="right">
                         <p:commandButton value="Guardar" process="@form" action="#{contratoBean.guardarAdjunto()}" />
                     </div>
                 </h:form>
             </p:dialog>
             <script type="text/javascript">
-                PrimeFaces.widget.FileUpload.prototype.reset = function() {
+                PrimeFaces.widget.FileUpload.prototype.reset = function () {
                     this.clearMessages();
                     return this.init(this.cfg);
                 };

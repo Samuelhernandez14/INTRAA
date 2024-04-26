@@ -9,7 +9,9 @@
                 xmlns:b="http://bootsfaces.net/ui"
                 xmlns:pe="http://primefaces.org/ui/extensions" >
     <ui:define name="bodyJR">
+        <h:outputStylesheet name="css/modulo.css"/>
         <center>
+            <!-- Listar -->
             <h:form id="frmOrdenes">
                 <p:toolbar>
                     <f:facet name="left" >
@@ -100,54 +102,95 @@
                     <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
                 </p:confirmDialog>
             </h:form>
-
-            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" width="100%" modal="true">
-                <p:scrollPanel mode="native" style="height:500px">
+            <!-- ver -->
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" width="70%" modal="true">
+                <p:scrollPanel mode="native">
                     <h:form id="frmVer">
-                        <p:panelGrid id="panelVer"  style="width:100%;margin:10px 0px" columns="4"
-                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
-                                        layout="grid"
-                                        styleClass="ui-panelgrid-blank ui-fluid">
-
-                            
-                                    <p:outputLabel value="Estado" style="font-weight: bold;"/>
+                        <p:panelGrid id="panelVer">
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Estado"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
                                     <p:outputLabel value="#{ordenBean.objeto.estadoStr}"/>
-                                
-                                    <p:outputLabel value="Tipo Orden" style="font-weight: bold;"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-3">
+                                    <p:outputLabel value="Tipo Orden"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-3">
+                                    <p:outputLabel value="Fecha Orden"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-3">
+                                    <p:outputLabel value="Área"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-3">
+                                    <p:outputLabel value="Dependencia"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-3">
                                     <p:outputLabel value="#{ordenBean.getTipoOrden(ordenBean.objeto.maeTipoOrden)}" />
-                                    
-                                    <p:outputLabel value="Fecha Orden" style="font-weight: bold;"/>
-                                     <p:outputLabel value="#{ordenBean.objeto.fechaOrden}" >
+                                </p:column>
+                                <p:column class="ui-g-3">
+                                    <p:outputLabel value="#{ordenBean.objeto.fechaOrden}" >
                                         <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                     </p:outputLabel>
-                               
-                                    <p:outputLabel value="Área" style="font-weight: bold;"/>
+                                </p:column>
+                                <p:column class="ui-g-3">
                                     <p:outputLabel value="#{ordenBean.objeto.area.nombre}" title="#{ordenBean.objeto.area.descripcion}" />
-                                
-                                    <p:outputLabel value="Dependencia" style="font-weight: bold;"/>
+                                </p:column>
+                                <p:column class="ui-g-3">
                                     <p:outputLabel value="#{ordenBean.objeto.area.area.nombre}" title="#{ordenBean.objeto.area.area.descripcion}" />
-
-                                    <p:outputLabel value="Tipo Acta" style="font-weight: bold;"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-3">
+                                    <p:outputLabel value="Tipo Acta"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-3">
+                                    <p:outputLabel value="Número Acta"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-3">
+                                    <p:outputLabel value="Fecha Acta"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-3">
+                                    <p:outputLabel value="Proveedor"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-3">
                                     <p:outputLabel value="#{ordenBean.getTipoActa(ordenBean.objeto.maeActaTipo)}" />
-
-                                    
-                                    <p:outputLabel value="Número Acta" style="font-weight: bold;"/>
+                                </p:column>
+                                <p:column class="ui-g-3">
                                     <p:outputLabel value="#{ordenBean.objeto.actaNumero}" title="#{ordenBean.objeto.actaNumero}" />
-
-                                    <p:outputLabel value="Fecha Acta" style="font-weight: bold;"/>
+                                </p:column>
+                                <p:column class="ui-g-3">
                                     <p:outputLabel value="#{ordenBean.objeto.actaFecha}" >
                                         <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                     </p:outputLabel>
-
-                                    <p:outputLabel value="Proveedor" style="font-weight: bold;"/>
+                                </p:column>
+                                <p:column class="ui-g-3">
                                     <p:outputLabel value="#{ordenBean.objeto.proveedor.nombreComercial}" title="#{ordenBean.objeto.proveedor.razonSocial}" />
-
-                                    <p:outputLabel value="Objeto" style="font-weight: bold;"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-6">
+                                    <p:outputLabel value="Objeto"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-6">
+                                    <p:outputLabel value="Observaciones"/>   
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-6">
                                     <p:outputLabel value="#{ordenBean.objeto.objeto}" />
-
-                                    <p:outputLabel value="Observaciones" style="font-weight: bold;"/>                                    
+                                </p:column>
+                                <p:column class="ui-g-6">
                                     <p:outputLabel value="#{ordenBean.objeto.observacion}" />
-
+                                </p:column>
+                            </p:row>
                         </p:panelGrid>
                         <p:dataTable id="detalles" widgetVar="detalles" var="detalle" value="#{ordenBean.objeto.listaOrdenDetalles}" scrollable="true"  style="margin-bottom:20px">
                             <f:facet name="header">
@@ -197,69 +240,117 @@
                             </p:column>
 
                         </p:dataTable>
-                        <p:panelGrid  style="width:100%;margin:10px 0px" columns="4"
-                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
-                                        layout="grid"
-                                        styleClass="ui-panelgrid-blank ui-fluid">
-                           
-                                    <p:outputLabel value="Valor sin IVA" style="font-weight: bold;"/>
+                        <p:panelGrid>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-3">
+                                    <p:outputLabel value="Valor sin IVA"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-3">
+                                    <p:outputLabel value="Descuento" />
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-3">
+                                    <p:outputLabel value="Otros valores"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-3">
+                                    <p:outputLabel value="SubTotal"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-3">
                                     <p:outputLabel value="#{ordenBean.objeto.subTotalSinIva}" >
                                         <f:convertNumber currencySymbol = "$ " type = "currency" />
                                     </p:outputLabel>
-                                    
-                                    <p:outputLabel value="Descuento" style="font-weight: bold;" />
+                                </p:column>
+                                <p:column class="ui-g-3">
                                     <p:outputLabel value="#{ordenBean.objeto.valorDescuento}">
                                         <f:convertNumber currencySymbol = "$ " type = "currency" />
                                     </p:outputLabel>
-                               
-                                    <p:outputLabel value="Otros valores" style="font-weight: bold;"/>
+                                </p:column>
+                                <p:column class="ui-g-3">
                                     <p:outputLabel value="#{ordenBean.objeto.valorAdicional}">
                                         <f:convertNumber currencySymbol = "$ " type = "currency" />
                                     </p:outputLabel>
-                                    
-                                    <p:outputLabel value="SubTotal" style="font-weight: bold;"/>
-                                     <p:outputLabel id="valorSubtotalGeneral"  value="#{ordenBean.objeto.subTotal}" >
+                                </p:column>
+                                <p:column class="ui-g-3">
+                                    <p:outputLabel id="valorSubtotalGeneral"  value="#{ordenBean.objeto.subTotal}" >
                                         <f:convertNumber currencySymbol = "$ " type = "currency" />
                                     </p:outputLabel>
-                               
-                                    <p:outputLabel value="Retefuente" style="font-weight: bold;"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Retefuente"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Impuesto Consumo"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Valor Iva"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Valor Anticipo"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Plazo"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Total"/> 
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-2">
                                     <p:outputLabel value="#{ordenBean.objeto.valorRetefuente}">
                                         <f:convertNumber currencySymbol = "$ " type = "currency" />
                                     </p:outputLabel>
-                           
-                                    <p:outputLabel value="Impuesto Consumo" style="font-weight: bold;"/>
+                                </p:column>
+                                <p:column class="ui-g-2">
                                     <p:outputLabel value="#{ordenBean.objeto.valorImpuestoConsumo}">
                                         <f:convertNumber currencySymbol = "$ " type = "currency" />
                                     </p:outputLabel>
-                                    
-                                    <p:outputLabel value="Valor Iva" style="font-weight: bold;"/>
+                                </p:column>
+                                <p:column class="ui-g-2">
                                     <p:outputLabel id="valorIva"  value="#{ordenBean.objeto.valorIva}" >
                                         <f:convertNumber currencySymbol = "$ " type = "currency" />
                                     </p:outputLabel>
-                                
-                                    <p:outputLabel value="Valor Anticipo" style="font-weight: bold;"/>
+                                </p:column>
+                                <p:column class="ui-g-2">
                                     <p:outputLabel value="#{ordenBean.objeto.anticipo}" >
                                         <f:convertNumber currencySymbol = "$ " type = "currency" />
                                     </p:outputLabel>
-                                
-                                    <p:outputLabel value="Plazo" style="font-weight: bold;"/>
-                                    <p:outputLabel value="#{ordenBean.objeto.plazo}">
-                                    </p:outputLabel>
-                               
-                                    <p:outputLabel value="Total" style="font-weight: bold;"/>                                                       
+                                </p:column>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="#{ordenBean.objeto.plazo}"/>
+                                </p:column>
+                                <p:column class="ui-g-2">
                                     <p:outputLabel id="valorTotal" value="#{ordenBean.objeto.total}" >
                                         <f:convertNumber currencySymbol = "$ " type = "currency" />
                                     </p:outputLabel>
-                                
-                                    <p:outputLabel value="Solicito" style="font-weight: bold;"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-4">
+                                    <p:outputLabel value="Solicito"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-4">
+                                    <p:outputLabel value="Reviso"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-4">
+                                    <p:outputLabel value="Aprobo"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-4">
                                     <p:outputLabel value="#{ordenBean.objeto.solicito}" />
-                                
-                                    <p:outputLabel value="Reviso" style="font-weight: bold;"/>
-                                     <p:outputLabel value="#{ordenBean.objeto.reviso}" />
-                                
-                                    <p:outputLabel value="Aprobo" style="font-weight: bold;"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel value="#{ordenBean.objeto.reviso}" />
+                                </p:column>
+                                <p:column class="ui-g-4">
                                     <p:outputLabel value="#{ordenBean.objeto.aprobo}"/>
-                                    
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
+                        <p:panelGrid style="width:100%;margin:10px 0px 6px 0px">
                             <f:facet name="footer">
                                 <p:row>
                                     <p:column colspan="6" style="text-align: center">
@@ -269,70 +360,105 @@
                                     </p:column>
                                 </p:row>
                             </f:facet>
-
                         </p:panelGrid>
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
-
-            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true">
-                <p:scrollPanel mode="native" style="height:500px">
+            <!-- Crear -->
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" width="80%" modal="true">
+                <p:scrollPanel mode="native">
                     <h:form id="frmCrear">
-                        <p:panelGrid  style="width:100%;margin:10px 0px" columns="4"
-                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
-                                        layout="grid"
-                                        styleClass="ui-panelgrid-blank ui-fluid">
-                            
-                                    <p:outputLabel value="Estado" for="estado" style="font-weight: bold;"/>
+                        <p:panelGrid>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Estado" for="estado"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
                                     <p:selectOneButton id="estado" value="#{ordenBean.objeto.estado}" required="true">
                                         <f:selectItems value="#{ordenBean.estados}" />
                                     </p:selectOneButton>
-                                
-                                    <p:outputLabel value="Tipo Orden" for="tipoOrden" style="font-weight: bold;"/>
-                                    <p:selectOneMenu id="tipoOrden" label="Tipo Orden" required="true" value="#{ordenBean.objeto.maeTipoOrden}" editable="fase" >
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-3">
+                                    <p:outputLabel value="Tipo Orden" for="tipoOrden"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-3">
+                                    <p:outputLabel value="Fecha Orden" for="fechaOrden"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-6">
+                                    <p:outputLabel value="Área" for="area"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-3">
+                                    <p:selectOneMenu id="tipoOrden" label="Tipo Orden" required="true" value="#{ordenBean.objeto.maeTipoOrden}" editable="fase" style="width: 99%" >
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{ordenBean.listaMaeTiposOrden}" var="tipoOrd" itemValue="#{tipoOrd.id}" itemLabel="#{tipoOrd.nombre}" itemDescription="#{tipoOrd.descripcion}" />
                                     </p:selectOneMenu>
-                                    
-                                    <p:outputLabel value="Fecha Orden" for="fechaOrden" style="font-weight: bold;"/>
+                                </p:column>
+                                <p:column class="ui-g-3">
                                     <p:calendar id="fechaOrden" label="Fecha Orden" navigator="true" pattern="yyyy-MM-dd"  value="#{ordenBean.objeto.fechaOrden}" maxlength="10" required="true">
                                     </p:calendar>
-                                
-                                    <p:outputLabel value="Área" for="area" style="font-weight: bold;"/>
-                                    <p:selectOneMenu id="area" label="Área" value="#{ordenBean.objeto.area}"  editable="fase" >  
+                                </p:column>
+                                <p:column class="ui-g-6">
+                                    <p:selectOneMenu id="area" label="Área" value="#{ordenBean.objeto.area}"  editable="fase" style="width: 99%" >  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItems value="#{ordenBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
                                     </p:selectOneMenu>
-                                
-                                   
-                                    <p:outputLabel value="Tipo Acta" for="tipoActa" style="font-weight: bold;"/>
-                                    <p:selectOneMenu id="tipoActa" label="Tipo Acta" required="true" value="#{ordenBean.objeto.maeActaTipo}"  editable="fase">
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-3">
+                                    <p:outputLabel value="Tipo Acta" for="tipoActa"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-3">
+                                    <p:outputLabel value="Número Acta" for="numeroActa"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-3">
+                                    <p:outputLabel value="Fecha Acta" for="fechaActa"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-3">
+                                    <p:outputLabel value="Proveedor" for="proveedor"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-3">
+                                    <p:selectOneMenu id="tipoActa" label="Tipo Acta" required="true" value="#{ordenBean.objeto.maeActaTipo}"  editable="fase" style="width: 99%">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{ordenBean.listaMaeTiposActa}" var="tipoAct" itemValue="#{tipoAct.id}" itemLabel="#{tipoAct.nombre}" itemDescription="#{tipoAct.descripcion}" />
                                     </p:selectOneMenu>
-                                
-                                    <p:outputLabel value="Número Acta" for="numeroActa" style="font-weight: bold;"/>
-                                    <p:inputText id="numeroActa" label="Número Acta" value="#{ordenBean.objeto.actaNumero}"  maxlength="16" required="true">
-                                    </p:inputText>
-                                
-                                    <p:outputLabel value="Fecha Acta" for="fechaActa" style="font-weight: bold;"/>
-                                    <p:calendar id="fechaActa" label="Fecha Acta" navigator="true" pattern="yyyy-MM-dd"  value="#{ordenBean.objeto.actaFecha}"  maxlength="10" required="true">
-                                    </p:calendar>
-                                
-                                    <p:outputLabel value="Proveedor" for="proveedor" style="font-weight: bold;"/>
-                                    <p:selectOneMenu id="proveedor" label="Proveedor" value="#{ordenBean.objeto.proveedor}"  editable="fase" >  
+                                </p:column>
+                                <p:column class="ui-g-3">
+                                    <p:inputText id="numeroActa" label="Número Acta" value="#{ordenBean.objeto.actaNumero}"  maxlength="16" required="true" style="width: 99%" />
+                                </p:column>
+                                <p:column class="ui-g-3">
+                                    <p:calendar id="fechaActa" label="Fecha Acta" navigator="true" pattern="yyyy-MM-dd"  value="#{ordenBean.objeto.actaFecha}"  maxlength="10" required="true" />
+                                </p:column>
+                                <p:column class="ui-g-3">
+                                    <p:selectOneMenu id="proveedor" label="Proveedor" value="#{ordenBean.objeto.proveedor}"  editable="fase" style="width: 99%" >  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItems value="#{ordenBean.listaProveedores}" var="proveedor" itemValue="#{proveedor}" itemLabel="#{proveedor.nombreComercial}" itemDescription="#{proveedor.razonSocial}"/>
                                     </p:selectOneMenu>
-
-                                    <p:outputLabel value="Objeto" for="objeto" style="font-weight: bold;"/>
-                                    <p:inputTextarea id="objeto" label="Objeto" value="#{ordenBean.objeto.objeto}" cols="80" maxlength="2048"/>
-                               
-                                    <p:outputLabel value="Observaciones" for="observacion" style="font-weight: bold;"/>
-                                    <p:inputTextarea id="observacion" label="Observaciones" value="#{ordenBean.objeto.observacion}" cols="80" maxlength="2048"/>
-                                
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-6">
+                                    <p:outputLabel value="Objeto" for="objeto"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-6">
+                                    <p:outputLabel value="Observaciones" for="observacion"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-6">
+                                    <p:inputTextarea id="objeto" label="Objeto" value="#{ordenBean.objeto.objeto}" cols="80" maxlength="2048" style="width: 99%" />
+                                </p:column>
+                                <p:column class="ui-g-6">
+                                    <p:inputTextarea id="observacion" label="Observaciones" value="#{ordenBean.objeto.observacion}" cols="80" maxlength="2048" style="width: 99%" />
+                                </p:column>
+                            </p:row>
                         </p:panelGrid>
-
                         <p:dataTable id="detalles" widgetVar="detalles" var="detalle" value="#{ordenBean.listaDetalles}" scrollable="true" scrollHeight="110" style="margin-bottom:20px">
                             <f:facet name="header">
                                 <div style="position:relative; width:100%; height:27px;">
@@ -397,149 +523,227 @@
                             </p:column>
 
                         </p:dataTable>
-                        <p:panelGrid  style="width:100%;margin:10px 0px" columns="4"
-                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
-                                        layout="grid"
-                                        styleClass="ui-panelgrid-blank ui-fluid">
-                           
-                                    <p:outputLabel value="Valor sin IVA" style="font-weight: bold;"/>
-                                    <p:outputLabel id="valorSinIva" style="font-weight: bold;" value="#{ordenBean.objeto.subTotalSinIva}" >
+                        <p:panelGrid>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-3">
+                                    <p:outputLabel value="Valor sin IVA"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-3">
+                                    <p:outputLabel value="Descuento" for="valorDescuento"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-3">
+                                    <p:outputLabel value="Otros valores" for="valorDescuento"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-3">
+                                    <p:outputLabel value="SubTotal"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-3">
+                                    <p:outputLabel id="valorSinIva" value="#{ordenBean.objeto.subTotalSinIva}" >
                                         <f:convertNumber currencySymbol = "$ " type = "currency" />
                                     </p:outputLabel>
-                                
-                                    <p:outputLabel value="Descuento" for="valorDescuento" style="font-weight: bold;"/>
-                                    <p:inputNumber required="true" symbol="$ " id="valorDescuento" label="Descuento" value="#{ordenBean.objeto.valorDescuento}" decimalPlaces="2" minValue="0.00" maxValue="999999999.99" >
+                                </p:column>
+                                <p:column class="ui-g-3">
+                                    <p:inputNumber required="true" symbol="$ " id="valorDescuento" label="Descuento" value="#{ordenBean.objeto.valorDescuento}" decimalPlaces="2" minValue="0.00" maxValue="999999999.99" style="width: 99%" >
                                         <p:ajax event="change" listener="#{ordenBean.calculoValores}" />
                                     </p:inputNumber>
-                               
-                                    <p:outputLabel value="Otros valores" for="valorDescuento" style="font-weight: bold;"/>
-                                    <p:inputNumber required="true" symbol="$ " id="otrosValores" label="Otros valores" value="#{ordenBean.objeto.valorAdicional}" decimalPlaces="2" minValue="0.00" maxValue="999999999.99" >
+                                </p:column>
+                                <p:column class="ui-g-3">
+                                    <p:inputNumber required="true" symbol="$ " id="otrosValores" label="Otros valores" value="#{ordenBean.objeto.valorAdicional}" decimalPlaces="2" minValue="0.00" maxValue="999999999.99" style="width: 99%" >
                                         <p:ajax event="change" listener="#{ordenBean.calculoValores}" />
                                     </p:inputNumber>
-                                
-                                    <p:outputLabel value="SubTotal" style="font-weight: bold;"/>
-                                    <p:outputLabel id="valorSubtotalGeneral" style="font-weight: bold;" value="#{ordenBean.objeto.subTotal}" >
+                                </p:column>
+                                <p:column class="ui-g-3">
+                                    <p:outputLabel id="valorSubtotalGeneral" value="#{ordenBean.objeto.subTotal}" >
                                         <f:convertNumber currencySymbol = "$ " type = "currency" />
                                     </p:outputLabel>
-                                
-                                    <p:outputLabel value="Retefuente" for="valorRetefuente" style="font-weight: bold;"/>
-                                    <p:inputNumber required="true" symbol="$ " id="valorRetefuente" label="Retefuente" value="#{ordenBean.objeto.valorRetefuente}" decimalPlaces="2" minValue="0.00" maxValue="999999999.99" >
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Retefuente" for="valorRetefuente"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Impuesto Consumo" for="valorImpoconsumo"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Valor Iva"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Valor Anticipo" for="valorAnticipo"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Plazo" for="plazo"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Total"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-2">
+                                    <p:inputNumber required="true" symbol="$ " id="valorRetefuente" label="Retefuente" value="#{ordenBean.objeto.valorRetefuente}" decimalPlaces="2" minValue="0.00" maxValue="999999999.99" style="width: 99%" >
                                         <p:ajax event="change" listener="#{ordenBean.calculoValores}" />
                                     </p:inputNumber>
-                               
-                                    <p:outputLabel value="Impuesto Consumo" for="valorImpoconsumo" style="font-weight: bold;"/>
-                                    <p:inputNumber required="true" symbol="$ " id="valorImpoconsumo" label="Impuesto Consumo" value="#{ordenBean.objeto.valorImpuestoConsumo}" decimalPlaces="2" minValue="0.00" maxValue="999999999.99" >
+                                </p:column>
+                                <p:column class="ui-g-2">
+                                    <p:inputNumber required="true" symbol="$ " id="valorImpoconsumo" label="Impuesto Consumo" value="#{ordenBean.objeto.valorImpuestoConsumo}" decimalPlaces="2" minValue="0.00" maxValue="999999999.99" style="width: 99%" >
                                         <p:ajax event="change" listener="#{ordenBean.calculoValores}" />
                                     </p:inputNumber>
-                                
-                                    <p:outputLabel value="Valor Iva" style="font-weight: bold;"/>
-                                    <p:outputLabel id="valorIva" style="font-weight: bold;" value="#{ordenBean.objeto.valorIva}" >
+                                </p:column>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel id="valorIva" value="#{ordenBean.objeto.valorIva}" >
                                         <f:convertNumber currencySymbol = "$ " type = "currency" />
                                     </p:outputLabel>
-                                
-                                    <p:outputLabel value="Valor Anticipo" for="valorAnticipo" style="font-weight: bold;"/>
-                                    <p:inputNumber required="true" symbol="$ " id="valorAnticipo" label="valorAnticipo" value="#{ordenBean.objeto.anticipo}" decimalPlaces="0" minValue="0" maxValue="999999999" >
+                                </p:column>
+                                <p:column class="ui-g-2">
+                                    <p:inputNumber required="true" symbol="$ " id="valorAnticipo" label="valorAnticipo" value="#{ordenBean.objeto.anticipo}" decimalPlaces="0" minValue="0" maxValue="999999999" style="width: 99%" >
                                         <p:ajax event="change" listener="#{ordenBean.calculoValores}" />
                                     </p:inputNumber>
-                                
-                                
-                                    <p:outputLabel value="Plazo" for="plazo" style="font-weight: bold;"/>
-                                    <p:inputNumber required="true" id="plazo" label="plazo" value="#{ordenBean.objeto.plazo}" decimalPlaces="0" minValue="0" maxValue="999" />
-
-                                    <p:outputLabel value="Total" style="font-weight: bold;"/>
-                                    <p:outputLabel id="valorTotal" style="font-weight: bold;" value="#{ordenBean.objeto.total}" >
+                                </p:column>
+                                <p:column class="ui-g-2">
+                                    <p:inputNumber required="true" id="plazo" label="plazo" value="#{ordenBean.objeto.plazo}" decimalPlaces="0" minValue="0" maxValue="999" style="width: 99%" />
+                                </p:column>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel id="valorTotal" value="#{ordenBean.objeto.total}" >
                                         <f:convertNumber currencySymbol = "$ " type = "currency" />
                                     </p:outputLabel>
-                               
-                                    <p:outputLabel value="Solicito" for="solicito" style="font-weight: bold;"/>
-                                    <p:inputText id="solicito" value="#{ordenBean.objeto.solicito}"  />
-                              
-                                    <p:outputLabel value="Reviso" for="reviso" style="font-weight: bold;"/>
-                                    <p:inputText id="reviso" value="#{ordenBean.objeto.reviso}"  />
-                              
-                                    <p:outputLabel value="Aprobo" for="aprobo" style="font-weight: bold;"/>
-                                    <p:inputText id="aprobo" value="#{ordenBean.objeto.aprobo}" />
-                                    
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-4">
+                                    <p:outputLabel value="Solicito" for="solicito"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-4">
+                                    <p:outputLabel value="Reviso" for="reviso"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-4">
+                                    <p:outputLabel value="Aprobo" for="aprobo"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-4">
+                                    <p:inputText id="solicito" value="#{ordenBean.objeto.solicito}" style="width: 99%" />
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:inputText id="reviso" value="#{ordenBean.objeto.reviso}" style="width: 99%" />
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:inputText id="aprobo" value="#{ordenBean.objeto.aprobo}" style="width: 99%" />
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
+                        <p:panelGrid  style="width:100%;margin:10px 0px 6px 0px">
                             <f:facet name="footer">
                                 <p:row>
                                     <p:column colspan="6" style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                            <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true" style="width: 20%"/>
+                                            <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
                                             <p:remoteCommand name="guardarRemote" action ="#{ordenBean.guardar}" />
-                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px; width: 20%"/>
+                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true"/>
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
                             </f:facet>
-
                         </p:panelGrid>
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
-
-            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true">
+            <!-- Editar -->
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" width="80%">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmEditar">
-                        <p:panelGrid id="panelEditar" style="width:100%;margin:10px 0px" columns="4"
-                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
-                                        layout="grid"
-                                        styleClass="ui-panelgrid-blank ui-fluid">
-                                <h:inputHidden id="id" value="#{ordenBean.objeto.id}" />
-                                <p:spacer width="10" height="0"/>
-                                <p:spacer width="10" height="0"/>
-                                <p:spacer width="10" height="0"/>
-                            
-                                <p:outputLabel value="Estado" style="font-weight: bold;"/>
-                                <p:selectOneButton value="#{ordenBean.objeto.estado}">
-                                        <f:selectItems value="#{ordenBean.estadosConsumo}" />
+                        <p:panelGrid>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Estado" for="estado"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:selectOneButton id="estado" value="#{ordenBean.objeto.estado}" required="true">
+                                        <f:selectItems value="#{ordenBean.estados}" />
                                     </p:selectOneButton>
-                               
-
-                                <p:outputLabel value="Tipo Orden" for="tipoOrden" style="font-weight: bold;"/>
-                                <p:selectOneMenu id="tipoOrden" label="Tipo Orden" required="true" value="#{ordenBean.objeto.maeTipoOrden}"  editable="fase" >
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-3">
+                                    <p:outputLabel value="Tipo Orden" for="tipoOrden"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-3">
+                                    <p:outputLabel value="Fecha Orden" for="fechaOrden"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-6">
+                                    <p:outputLabel value="Área" for="area"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-3">
+                                    <p:selectOneMenu id="tipoOrden" label="Tipo Orden" required="true" value="#{ordenBean.objeto.maeTipoOrden}" editable="fase" style="width: 99%" >
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{ordenBean.listaMaeTiposOrden}" var="tipoOrd" itemValue="#{tipoOrd.id}" itemLabel="#{tipoOrd.nombre}" itemDescription="#{tipoOrd.descripcion}" />
-                                </p:selectOneMenu>
-                               
-                                <p:outputLabel value="Fecha Orden" for="fechaOrden" style="font-weight: bold;"/>
-                                <p:calendar id="fechaOrden" label="Fecha Orden" navigator="true" pattern="yyyy-MM-dd"  value="#{ordenBean.objeto.fechaOrden}"  maxlength="10" required="true">
+                                    </p:selectOneMenu>
+                                </p:column>
+                                <p:column class="ui-g-3">
+                                    <p:calendar id="fechaOrden" label="Fecha Orden" navigator="true" pattern="yyyy-MM-dd"  value="#{ordenBean.objeto.fechaOrden}" maxlength="10" required="true">
                                     </p:calendar>
-                                
-                                <p:outputLabel value="Área" for="area" style="font-weight: bold;"/>
-                                <p:selectOneMenu id="area" label="Área" value="#{ordenBean.objeto.area}"  editable="fase" >  
+                                </p:column>
+                                <p:column class="ui-g-6">
+                                    <p:selectOneMenu id="area" label="Área" value="#{ordenBean.objeto.area}"  editable="fase" style="width: 99%" >  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItems value="#{ordenBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
                                     </p:selectOneMenu>
-                                
-                                <p:outputLabel value="Tipo Acta" for="tipoActa" style="font-weight: bold;"/>
-                                <p:selectOneMenu id="tipoActa" label="Tipo Acta" required="true" value="#{ordenBean.objeto.maeActaTipo}"  editable="fase" >
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-3">
+                                    <p:outputLabel value="Tipo Acta" for="tipoActa"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-3">
+                                    <p:outputLabel value="Número Acta" for="numeroActa"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-3">
+                                    <p:outputLabel value="Fecha Acta" for="fechaActa"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-3">
+                                    <p:outputLabel value="Proveedor" for="proveedor"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-3">
+                                    <p:selectOneMenu id="tipoActa" label="Tipo Acta" required="true" value="#{ordenBean.objeto.maeActaTipo}"  editable="fase" style="width: 99%">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{ordenBean.listaMaeTiposActa}" var="tipoAct" itemValue="#{tipoAct.id}" itemLabel="#{tipoAct.nombre}" itemDescription="#{tipoAct.descripcion}" />
-                                </p:selectOneMenu>
-                                
-                                <p:outputLabel value="Número Acta" for="numeroActa" style="font-weight: bold;"/>
-                                <p:inputText id="numeroActa" label="Número Acta" value="#{ordenBean.objeto.actaNumero}" size="16" maxlength="16" required="true"></p:inputText>
-                                
-                                
-                                <p:outputLabel value="Fecha Acta" for="fechaActa" style="font-weight: bold;"/>
-                                <p:calendar id="fechaActa" label="Fecha Acta" navigator="true" pattern="yyyy-MM-dd"  value="#{ordenBean.objeto.actaFecha}"  maxlength="10" required="true">
-                                    </p:calendar>
-                                
-                                <p:outputLabel value="Proveedor" for="proveedor" style="font-weight: bold;"/>
-                                <p:selectOneMenu id="proveedor" label="Proveedor" value="#{ordenBean.objeto.proveedor}"  editable="fase" >  
+                                    </p:selectOneMenu>
+                                </p:column>
+                                <p:column class="ui-g-3">
+                                    <p:inputText id="numeroActa" label="Número Acta" value="#{ordenBean.objeto.actaNumero}"  maxlength="16" required="true" style="width: 99%" />
+                                </p:column>
+                                <p:column class="ui-g-3">
+                                    <p:calendar id="fechaActa" label="Fecha Acta" navigator="true" pattern="yyyy-MM-dd"  value="#{ordenBean.objeto.actaFecha}"  maxlength="10" required="true" />
+                                </p:column>
+                                <p:column class="ui-g-3">
+                                    <p:selectOneMenu id="proveedor" label="Proveedor" value="#{ordenBean.objeto.proveedor}"  editable="fase" style="width: 99%" >  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItems value="#{ordenBean.listaProveedores}" var="proveedor" itemValue="#{proveedor}" itemLabel="#{proveedor.nombreComercial}" itemDescription="#{proveedor.razonSocial}"/>
-                                </p:selectOneMenu>
-                                
-                                <p:outputLabel value="Objeto" for="objeto" style="font-weight: bold;"/>
-                                <p:inputTextarea id="objeto" label="Objeto" value="#{ordenBean.objeto.objeto}" cols="80" maxlength="2048"/>
-                                
-                                
-                                <p:outputLabel value="Observaciones" for="observacion" style="font-weight: bold;"/>
-                                <p:inputTextarea id="observacion" label="Observaciones" value="#{ordenBean.objeto.observacion}" cols="80" maxlength="2048"/>
-                                
+                                    </p:selectOneMenu>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-6">
+                                    <p:outputLabel value="Objeto" for="objeto"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-6">
+                                    <p:outputLabel value="Observaciones" for="observacion"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-6">
+                                    <p:inputTextarea id="objeto" label="Objeto" value="#{ordenBean.objeto.objeto}" cols="80" maxlength="2048" style="width: 99%" />
+                                </p:column>
+                                <p:column class="ui-g-6">
+                                    <p:inputTextarea id="observacion" label="Observaciones" value="#{ordenBean.objeto.observacion}" cols="80" maxlength="2048" style="width: 99%" />
+                                </p:column>
+                            </p:row>
                         </p:panelGrid>
-
                         <p:dataTable id="detalles" widgetVar="detalles" var="detalle" value="#{ordenBean.listaDetalles}" scrollable="true" scrollHeight="110" style="margin-bottom:20px">
                             <f:facet name="header">
                                 <div style="position:relative; width:100%; height:27px;">
@@ -604,121 +808,185 @@
                             </p:column>
 
                         </p:dataTable>
-                        <p:panelGrid  style="width:100%;margin:10px 0px" columns="4"
-                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
-                                        layout="grid"
-                                        styleClass="ui-panelgrid-blank ui-fluid">
-                           
-                                    <p:outputLabel value="Valor sin IVA" style="font-weight: bold;"/>
-                                    <p:outputLabel id="valorSinIva" style="font-weight: bold;" value="#{ordenBean.objeto.subTotalSinIva}" >
+                        <p:panelGrid>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-3">
+                                    <p:outputLabel value="Valor sin IVA"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-3">
+                                    <p:outputLabel value="Descuento" for="valorDescuento"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-3">
+                                    <p:outputLabel value="Otros valores" for="valorDescuento"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-3">
+                                    <p:outputLabel value="SubTotal"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-3">
+                                    <p:outputLabel id="valorSinIva" value="#{ordenBean.objeto.subTotalSinIva}" >
                                         <f:convertNumber currencySymbol = "$ " type = "currency" />
                                     </p:outputLabel>
-                               
-                                    <p:outputLabel value="Descuento" for="valorDescuento" style="font-weight: bold;"/>
-                                    <p:inputNumber required="true" symbol="$ " id="valorDescuento" label="Descuento" value="#{ordenBean.objeto.valorDescuento}" decimalPlaces="2" minValue="0.00" maxValue="999999999.99"  >
+                                </p:column>
+                                <p:column class="ui-g-3">
+                                    <p:inputNumber required="true" symbol="$ " id="valorDescuento" label="Descuento" value="#{ordenBean.objeto.valorDescuento}" decimalPlaces="2" minValue="0.00" maxValue="999999999.99" style="width: 99%" >
                                         <p:ajax event="change" listener="#{ordenBean.calculoValores}" />
                                     </p:inputNumber>
-                                
-                                    <p:outputLabel value="Otros valores" for="otrosValores" style="font-weight: bold;"/>
-                                    <p:inputNumber required="true" symbol="$ " id="otrosValores" label="Otros valores" value="#{ordenBean.objeto.valorAdicional}" decimalPlaces="2" minValue="0.00" maxValue="999999999.99"  >
+                                </p:column>
+                                <p:column class="ui-g-3">
+                                    <p:inputNumber required="true" symbol="$ " id="otrosValores" label="Otros valores" value="#{ordenBean.objeto.valorAdicional}" decimalPlaces="2" minValue="0.00" maxValue="999999999.99" style="width: 99%" >
                                         <p:ajax event="change" listener="#{ordenBean.calculoValores}" />
                                     </p:inputNumber>
-                                
-                                    <p:outputLabel value="SubTotal" style="font-weight: bold;"/>
-                                    <p:outputLabel id="valorSubtotalGeneral" style="font-weight: bold;" value="#{ordenBean.objeto.subTotal}" >
+                                </p:column>
+                                <p:column class="ui-g-3">
+                                    <p:outputLabel id="valorSubtotalGeneral" value="#{ordenBean.objeto.subTotal}" >
                                         <f:convertNumber currencySymbol = "$ " type = "currency" />
                                     </p:outputLabel>
-                               
-                                    <p:outputLabel value="Retefuente" for="valorRetefuente" style="font-weight: bold;"/>
-                                    <p:inputNumber required="true" symbol="$ " id="valorRetefuente" label="Retefuente" value="#{ordenBean.objeto.valorRetefuente}" decimalPlaces="2" minValue="0.00" maxValue="999999999.99" >
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Retefuente" for="valorRetefuente"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Impuesto Consumo" for="valorImpoconsumo"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Valor Iva"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Valor Anticipo" for="valorAnticipo"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Plazo" for="plazo"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Total"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-2">
+                                    <p:inputNumber required="true" symbol="$ " id="valorRetefuente" label="Retefuente" value="#{ordenBean.objeto.valorRetefuente}" decimalPlaces="2" minValue="0.00" maxValue="999999999.99" style="width: 99%" >
                                         <p:ajax event="change" listener="#{ordenBean.calculoValores}" />
                                     </p:inputNumber>
-                               
-                                    <p:outputLabel value="Impuesto Consumo" for="valorImpoconsumo" style="font-weight: bold;"/>
-                                    <p:inputNumber required="true" symbol="$ " id="valorImpoconsumo" label="Impuesto Consumo" value="#{ordenBean.objeto.valorImpuestoConsumo}" decimalPlaces="2" minValue="0.00" maxValue="999999999.99" >
+                                </p:column>
+                                <p:column class="ui-g-2">
+                                    <p:inputNumber required="true" symbol="$ " id="valorImpoconsumo" label="Impuesto Consumo" value="#{ordenBean.objeto.valorImpuestoConsumo}" decimalPlaces="2" minValue="0.00" maxValue="999999999.99" style="width: 99%" >
                                         <p:ajax event="change" listener="#{ordenBean.calculoValores}" />
                                     </p:inputNumber>
-                                
-                                    <p:outputLabel value="Valor Iva" style="font-weight: bold;"/>
-                                    <p:outputLabel id="valorIva" style="font-weight: bold;" value="#{ordenBean.objeto.valorIva}" >
+                                </p:column>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel id="valorIva" value="#{ordenBean.objeto.valorIva}" >
                                         <f:convertNumber currencySymbol = "$ " type = "currency" />
                                     </p:outputLabel>
-                                
-                                    <p:outputLabel value="Valor Anticipo" for="valorAnticipo" style="font-weight: bold;"/>
-                                    <p:inputNumber required="true" symbol="$ " id="valorAnticipo" label="valorAnticipo" value="#{ordenBean.objeto.anticipo}" decimalPlaces="0" minValue="0" maxValue="999999999" >
+                                </p:column>
+                                <p:column class="ui-g-2">
+                                    <p:inputNumber required="true" symbol="$ " id="valorAnticipo" label="valorAnticipo" value="#{ordenBean.objeto.anticipo}" decimalPlaces="0" minValue="0" maxValue="999999999" style="width: 99%" >
                                         <p:ajax event="change" listener="#{ordenBean.calculoValores}" />
                                     </p:inputNumber>
-                                
-                                    <p:outputLabel value="Plazo" for="plazo" style="font-weight: bold;"/>
-                                    <p:inputNumber required="true" id="plazo" label="plazo" value="#{ordenBean.objeto.plazo}" decimalPlaces="0" minValue="0" maxValue="999" size="10"/>
-                               
-                                    <p:outputLabel value="Total" style="font-weight: bold;"/>
-                                    <p:outputLabel id="valorTotal" style="font-weight: bold;" value="#{ordenBean.objeto.total}" >
+                                </p:column>
+                                <p:column class="ui-g-2">
+                                    <p:inputNumber required="true" id="plazo" label="plazo" value="#{ordenBean.objeto.plazo}" decimalPlaces="0" minValue="0" maxValue="999" style="width: 99%" />
+                                </p:column>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel id="valorTotal" value="#{ordenBean.objeto.total}" >
                                         <f:convertNumber currencySymbol = "$ " type = "currency" />
                                     </p:outputLabel>
- 
-                                    <p:outputLabel value="Solicito" for="solicito" style="font-weight: bold;"/>
-                                    <p:inputText id="solicito" value="#{ordenBean.objeto.solicito}"  />
-                               
-                                    <p:outputLabel value="Reviso" for="reviso" style="font-weight: bold;"/>
-                                    <p:inputText id="reviso" value="#{ordenBean.objeto.reviso}"  />
-                               
-                                    <p:outputLabel value="Aprobo" for="aprobo" style="font-weight: bold;"/>
-                                    <p:inputText id="aprobo" value="#{ordenBean.objeto.aprobo}" />
-
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-4">
+                                    <p:outputLabel value="Solicito" for="solicito"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-4">
+                                    <p:outputLabel value="Reviso" for="reviso"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-4">
+                                    <p:outputLabel value="Aprobo" for="aprobo"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-4">
+                                    <p:inputText id="solicito" value="#{ordenBean.objeto.solicito}" style="width: 99%" />
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:inputText id="reviso" value="#{ordenBean.objeto.reviso}" style="width: 99%" />
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:inputText id="aprobo" value="#{ordenBean.objeto.aprobo}" style="width: 99%" />
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
+                        <p:panelGrid  style="width:100%;margin:10px 0px 6px 0px">
                             <f:facet name="footer">
                                 <p:row>
                                     <p:column colspan="6" style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                            <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true" style="width: 20%"/>
+                                            <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true"/>
                                             <p:remoteCommand name="modificarRemote" action="#{ordenBean.modificar}" />
-                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px; width: 20%"/>
+                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true"/>
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
                             </f:facet>
-
                         </p:panelGrid>
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
-
+            <!-- Agregar Detalle -->
             <p:dialog header="Agregar Detalle" widgetVar="dialogoCrearDetalle" appendTo="@(body)" modal="true">
                 <h:form id="frmCrearDetalle">
-                    <p:panelGrid id="panelCrearDetalle" columns="4"
-                                        columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
-                                        layout="grid"
-                                        styleClass="ui-panelgrid-blank ui-fluid">
-                        
-                                <p:outputLabel value="Descripción" for="descripcion" style="font-weight: bold;"/>                            
-                                <p:inputText id="descripcion" label="Descripción" value="#{ordenBean.detalle.descripcion}" maxlength="128" required="true" />
-                           
-                                <p:outputLabel value="Unidad Medida" for="unidadMedida" style="font-weight: bold;"/>                            
+                    <p:panelGrid id="panelCrearDetalle">
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Descripción" for="descripcion"/> 
+                            </p:column>
+                            <p:column class="ui-g-10">
+                                <p:inputText id="descripcion" label="Descripción" value="#{ordenBean.detalle.descripcion}" maxlength="128" required="true" style="width: 99%" />
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Unidad Medida" for="unidadMedida"/>   
+                            </p:column>
+                            <p:column class="ui-g-4">
                                 <h:selectOneMenu id="unidadMedida" label="Unidad Medida" value="#{ordenBean.detalle.maeUnidadMedida}" style="width:100%">
                                     <f:selectItems value="#{ordenBean.listaMaeUnidades}" var="unmed" itemLabel="#{unmed.nombre}" itemValue="#{unmed.id}" />
                                 </h:selectOneMenu>
-                            
-                                <p:outputLabel value="Cantidad" for="cantidad" style="font-weight: bold;"/>                            
-                                <p:inputNumber id="cantidad" label="Cantidad" value="#{ordenBean.detalle.cantidad}" decimalPlaces="0" minValue="1" maxValue="99999" />
-                            
-                                <p:outputLabel value="Valor Unitario" for="valorUnitario" style="font-weight: bold;"/>                            
+                            </p:column>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Cantidad" for="cantidad"/>  
+                            </p:column>
+                            <p:column class="ui-g-4">
+                                <p:inputNumber id="cantidad" label="Cantidad" value="#{ordenBean.detalle.cantidad}" decimalPlaces="0" minValue="1" maxValue="99999" style="width: 99%" />
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                   <p:outputLabel value="Valor Unitario" for="valorUnitario"/>  
+                            </p:column>
+                            <p:column class="ui-g-4">
                                 <p:inputNumber symbol="$ " id="valorUnitario" label="Valor Unitario" value="#{ordenBean.detalle.valorUnitario}" decimalPlaces="2" minValue="1.00" maxValue="999999999.99" />
-                            
-                                <p:outputLabel value="Porcentaje Iva" for="porcentajeIva" style="font-weight: bold;"/>                           
+                            </p:column>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Porcentaje Iva" for="porcentajeIva"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
                                 <p:inputNumber id="porcentajeIva" label="Porcentaje Iva" value="#{ordenBean.detalle.porcentajeIva}" decimalPlaces="0" minValue="1" maxValue="99" symbol="%" symbolPosition="s" />
-                            
+                            </p:column>
+                        </p:row>
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
                                     <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                        <p:commandButton value="Adicionar" type="button" onclick="adicionarDetalleRemote()" validateClient="true" style="width: 20%"/>
+                                        <p:commandButton value="Adicionar" type="button" onclick="adicionarDetalleRemote()" validateClient="true"/>
                                         <p:remoteCommand name="adicionarDetalleRemote" action ="#{ordenBean.adicionarDetalle}" update="panelCrearDetalle"/>
-                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrearDetalle').hide()" immediate="true" style="margin-left: 5px; width: 20%"/>
+                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrearDetalle').hide()" immediate="true"/>
                                     </h:panelGroup>
                                 </p:column>
                             </p:row>
                         </f:facet>
-
                     </p:panelGrid>
                 </h:form>
             </p:dialog>
