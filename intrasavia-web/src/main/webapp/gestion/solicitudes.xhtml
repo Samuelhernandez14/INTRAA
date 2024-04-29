@@ -7,6 +7,7 @@
                 xmlns:ui="http://java.sun.com/jsf/facelets"
                 xmlns:p="http://primefaces.org/ui">
     <ui:define name="bodyJR">
+        <h:outputStylesheet name="css/modulo.css"/>
         <h:outputStylesheet name="css/gp.css"/>
         <h:outputScript name="js/calendar-localization.js"/>
         <center>
@@ -148,153 +149,153 @@
             </h:form>
 
             <!-- Ver -->
-            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true">
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" width="70%">
                 <h:form id="frmVer">
                     <p:scrollPanel mode="native" style="height:500px">
                         <p:panelGrid id="panelVer" style="width: 100%;">
                             <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Persona Solicitante"/>
                                 </p:column>
-                                <p:column>
+                                <p:column class="ui-g-4">
                                     <p:outputLabel style="#{solicitudBean.estiloTachado(solicitudBean.objeto.personaSolicitante.maeEstado)}" value="#{solicitudBean.objeto.personaSolicitante.nombreCompleto}" title="#{solicitudBean.objeto.personaSolicitante.nombreCompleto}" />
                                 </p:column>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Jefe Solicitante"/>
                                 </p:column>
-                                <p:column>
+                                <p:column class="ui-g-4">
                                     <p:outputLabel style="#{solicitudBean.estiloTachado(solicitudBean.objeto.personaDirectivo.maeEstado)}" value="#{solicitudBean.objeto.personaDirectivo.nombreCompleto}" title="#{solicitudBean.objeto.personaDirectivo.nombreCompleto}" />
                                 </p:column>
                             </p:row>
 
                             <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Sistema"/>
                                 </p:column>
-                                <p:column>
+                                <p:column class="ui-g-4">
                                     <p:outputLabel value="#{solicitudBean.objeto.sistemas.nombre}" title="#{solicitudBean.objeto.sistemas.nombre}" />
                                 </p:column>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Responsable del Sistema"/>
                                 </p:column>
-                                <p:column>
+                                <p:column class="ui-g-4">
                                     <p:outputLabel style="#{solicitudBean.estiloTachado(solicitudBean.objeto.personaSistema.maeEstado)}" value="#{solicitudBean.objeto.personaSistema.nombreCompleto}" title="#{solicitudBean.objeto.personaSistema.nombreCompleto}" />
                                 </p:column>
                             </p:row>
 
                             <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Persona Asignada"/>
                                 </p:column>
-                                <p:column>
+                                <p:column class="ui-g-4">
                                     <p:outputLabel style="#{solicitudBean.estiloTachado(solicitudBean.objeto.personaAsignada.maeEstado)}" value="#{solicitudBean.objeto.personaAsignada.nombreCompleto}" title="#{solicitudBean.objeto.personaAsignada.nombreCompleto}" />
                                 </p:column>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Prioridad"/>
                                 </p:column>
-                                <p:column>
+                                <p:column class="ui-g-4">
                                     <p:outputLabel value="#{solicitudBean.objeto.getPrioridadStr()}" title="#{solicitudBean.objeto.getPrioridadStr()}" />
                                 </p:column>
                             </p:row>
 
                             <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Nombre"/>
                                 </p:column>
-                                <p:column>
+                                <p:column class="ui-g-4">
                                     <p:outputLabel value="#{solicitudBean.objeto.nombre}" title="#{solicitudBean.objeto.nombre}" />
                                 </p:column>  
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Tipo"/>
                                 </p:column>
-                                <p:column>
+                                <p:column class="ui-g-4">
                                     <p:outputLabel value="#{solicitudBean.objeto.tipoStr}" title="#{solicitudBean.objeto.tipoStr}" />
                                 </p:column>                          
                             </p:row>
 
                             <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Estado"/>
                                 </p:column>
-                                <p:column>
+                                <p:column class="ui-g-4">
                                     <p:outputLabel value="#{solicitudBean.getTipoEstadoSolicitud(solicitudBean.objeto.maeEstado)}" title="#{solicitudBean.getTipoEstadoSolicitud(solicitudBean.objeto.maeEstado)}" />
                                 </p:column>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Orden"/>
                                 </p:column>
-                                <p:column>
+                                <p:column class="ui-g-4">
                                     <p:outputLabel value="#{solicitudBean.objeto.orden}" title="#{solicitudBean.objeto.orden}" />
                                 </p:column>                            
                             </p:row>
                             
                             <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Sprint"/>
                                 </p:column>
-                                <p:column colspan="3">
+                                <p:column class="ui-g-10">
                                     <p:outputLabel value="#{solicitudBean.objeto.gpSprintNombre}" title="#{solicitudBean.objeto.gpSprintNombre}" />
                                 </p:column>                          
                             </p:row>
 
                             <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Que" />
                                 </p:column>
-                                <p:column colspan="3">
+                                <p:column class="ui-g-10">
                                     <p:outputLabel value="#{solicitudBean.objeto.que}" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
                             <p:row>                            
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Para" />
                                 </p:column>
-                                <p:column colspan="3">
+                                <p:column class="ui-g-10">
                                     <p:outputLabel value="#{solicitudBean.objeto.para}" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
                             <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Como" />
                                 </p:column>
-                                <p:column colspan="3">
+                                <p:column class="ui-g-10">
                                     <p:outputLabel value="#{solicitudBean.objeto.como}" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
                             <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Criterios de aceptación" />
                                 </p:column>
-                                <p:column colspan="3">
+                                <p:column class="ui-g-10">
                                     <p:outputLabel value="#{solicitudBean.objeto.criteriosAceptacion}" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
                             <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Procesos Afectados" />
                                 </p:column>
-                                <p:column colspan="3">
+                                <p:column class="ui-g-10">
                                     <p:outputLabel value="#{solicitudBean.objeto.procesosAfectados}" style="width: 100%" />
                                 </p:column>
                             </p:row>
 
                             <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Crea" />
                                 </p:column>
-                                <p:column  colspan="3">
+                                <p:column class="ui-g-10">
                                     <p:outputLabel value="#{solicitudBean.objeto.auditoriaCrea}" />
                                 </p:column>
                             </p:row>
 
                             <p:row rendered="#{solicitudBean.objeto.auditoriaModifica != ''}">
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Modifica" />
                                 </p:column>
-                                <p:column colspan="3">
+                                <p:column class="ui-g-10">
                                     <p:outputLabel value="#{solicitudBean.objeto.auditoriaModifica}" />
                                 </p:column>
                             </p:row>
@@ -334,7 +335,6 @@
                                 </p:column>
                             </p:dataTable>
                         </p:panel>
-
                     </p:scrollPanel>
                     <p:panelGrid  style="width:100%;margin:0px">
                         <f:facet name="footer">
@@ -351,57 +351,55 @@
             </p:dialog>
 
             <!-- Crear -->
-            <p:dialog header="Crear" widgetVar="dialogoCrear" class="modalCrudMediano" appendTo="@(body)" modal="true">
+            <p:dialog header="Crear" widgetVar="dialogoCrear" class="modalCrudMediano" appendTo="@(body)" modal="true" width="70%">
                 <h:form id="frmCrear">
                     <p:scrollPanel mode="native" style="height:500px">
                         <p:panel id="pSolicitud" header="Solicitud" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                             <p:panelGrid id="panelCrearEncabezado">
                                 <p:row>
-                                    <p:column styleClass="ui-widget-header">
+                                    <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Persona Solicitante" for="solicitanteCreacion"/>
                                     </p:column>
-                                    <p:column>
+                                    <p:column class="ui-g-4">
                                         <p:outputLabel id="solicitanteCreacion">#{solicitudBean.objeto.personaSolicitante.nombreCompleto}</p:outputLabel>
-                                    </p:column>    
-
-                                    <p:column styleClass="ui-widget-header">
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Jefe Solicitante" for="jefeSolCreacion"/>
                                     </p:column>
-                                    <p:column>
+                                    <p:column class="ui-g-4">
                                         <p:outputLabel id="jefeSolCreacion">#{solicitudBean.objeto.personaDirectivo.nombreCompleto}</p:outputLabel>
                                     </p:column>                                  
                                 </p:row>
 
                                 <p:row>
-                                    <p:column styleClass="ui-widget-header">
+                                    <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Sistema" for="sistemaCreacion"/>
                                     </p:column>
-                                    <p:column>
+                                    <p:column class="ui-g-4">
                                         <p:selectOneMenu id="sistemaCreacion" label="Sistema" value="#{solicitudBean.objeto.sistemas}"  editable="fase" style="width:300px;" required="true" requiredMessage="Sistema: Este campo es obligatorio.">  
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                             <f:selectItems value="#{solicitudBean.listaSistemas}" var="sistema" itemValue="#{sistema}" itemLabel="#{sistema.nombre}" itemDescription="#{sistema.nombre}"/>
                                             <p:ajax listener="#{solicitudBean.ajaxResponsableSistema()}" update="responsableCreacion" />
                                         </p:selectOneMenu>
                                     </p:column>    
-                                    <p:column styleClass="ui-widget-header">
+                                    <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Responsable Sistema" for="responsableCreacion"/>
                                     </p:column>
-                                    <p:column>
+                                    <p:column class="ui-g-4">
                                         <p:outputLabel id="responsableCreacion">#{solicitudBean.objeto.personaSistema.nombreCompleto}</p:outputLabel>
                                     </p:column>  
                                 </p:row>
-
                                 <p:row>
-                                    <p:column styleClass="ui-widget-header">
+                                    <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Persona Asignada" for="asignadoSistemaCreacion"/>
                                     </p:column>
-                                    <p:column>
+                                    <p:column class="ui-g-4">
                                         <p:outputLabel id="asignadoSistemaCreacion">#{solicitudBean.objeto.personaAsignada.nombreCompleto}</p:outputLabel>
                                     </p:column>   
-                                    <p:column styleClass="ui-widget-header">
+                                    <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Prioridad" for="prioridadCreacion"/>
                                     </p:column>
-                                    <p:column>                          
+                                    <p:column class="ui-g-4">                          
                                         <p:selectOneMenu id="prioridadCreacion" label="Prioridadd" value="#{solicitudBean.objeto.prioridad}"   editable="fase" style="width:300px;" required="true" requiredMessage="Prioridad: Este campo es obligatorio.">  
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                             <f:selectItems value="#{solicitudBean.listaPrioridades}" var="prioridad" itemValue="#{prioridad}"/>
@@ -410,17 +408,17 @@
                                 </p:row>
 
                                 <p:row>
-                                    <p:column styleClass="ui-widget-header">
+                                    <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Nombre" for="nombre" />
                                     </p:column>
-                                    <p:column>
+                                    <p:column class="ui-g-4">
                                         <p:inputText id="nombre" class="txtInputText" label="Nombre" value="#{solicitudBean.objeto.nombre}" size="30" maxlength="45" required="true" requiredMessage="Nombre: Este campo es obligatorio.">
                                         </p:inputText>
                                     </p:column>
-                                    <p:column styleClass="ui-widget-header">
+                                    <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Tipo" for="tipoSolicitudCreacion"/>
                                     </p:column>
-                                    <p:column>
+                                    <p:column class="ui-g-4">
                                         <p:selectOneMenu id="tipoSolicitudCreacion" label="Tipo" value="#{solicitudBean.objeto.tipo}"   editable="fase" style="width:300px;" required="true" requiredMessage="Tipo: Este campo es obligatorio.">  
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                             <f:selectItems value="#{solicitudBean.listaTiposSolicitud}" var="tipoSolicitud" itemValue="#{tipoSolicitud}"/>
@@ -491,22 +489,22 @@
             </p:dialog>
 
             <!-- Editar -->
-            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true">
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" width="70%">
                 <h:form id="frmEditar">
                     <p:scrollPanel mode="native" style="height:500px">
                         <p:panelGrid id="panelEditar" style="width: 100%;">
                             <h:inputHidden id="id" value="#{solicitudBean.objeto.id}" />
                             <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Persona Solicitante" for="solicitanteModificacion"/>
                                 </p:column>
-                                <p:column>
+                                <p:column class="ui-g-4">
                                     <p:outputLabel id="solicitanteModificacion" value="#{solicitudBean.objeto.personaSolicitante.nombreCompleto}"/>
                                 </p:column>  
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Jefe Solicitante" for="jefeSolModificacion"/>
                                 </p:column>
-                                <p:column>
+                                <p:column class="ui-g-4">
                                     <p:selectOneMenu id="jefeSolModificacion" label="Jefe Solicitante" value="#{solicitudBean.objeto.personaDirectivo}"  editable="fase" style="width:300px;" required="true" requiredMessage="Jefe Solicitante: Este campo es obligatorio.">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItems value="#{solicitudBean.listaPersonasJefes}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
@@ -515,20 +513,20 @@
                             </p:row>
 
                             <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Sistema" for="sistemaModificacion"/>
                                 </p:column>
-                                <p:column>
+                                <p:column class="ui-g-4">
                                     <p:selectOneMenu id="sistemaModificacion" label="Sistema" value="#{solicitudBean.objeto.sistemas}"   style="width:300px;" required="true" requiredMessage="Sistema: Este campo es obligatorio." >  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItems value="#{solicitudBean.listaSistemas}" var="sistema" itemValue="#{sistema}" itemLabel="#{sistema.nombre}" itemDescription="#{sistema.nombre}"/>
                                         <p:ajax listener="#{solicitudBean.autoCompletarResponsableSistema()}" update="responsableModificacion,asignadoSistemaModificacion" />
                                     </p:selectOneMenu>
                                 </p:column>  
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Responsable Sistema" for="responsableModificacion"/>
                                 </p:column>
-                                <p:column >
+                                <p:column class="ui-g-4">
                                     <p:selectOneMenu id="responsableModificacion" label="Responsable Sistema" value="#{solicitudBean.objeto.personaSistema}"  style="width:300px;" required="true" requiredMessage="Responsable Sistema: Este campo es obligatorio.">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItems value="#{solicitudBean.listaPersonasSistema}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
@@ -538,38 +536,37 @@
                             </p:row>
 
                             <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Persona Asignada" for="asignadoSistemaModificacion"/>
                                 </p:column>
-                                <p:column>
+                                <p:column class="ui-g-4">
                                     <p:selectOneMenu id="asignadoSistemaModificacion" label="Persona Asignada" value="#{solicitudBean.objeto.personaAsignada}"  style="width:300px;" required="true" requiredMessage="Persona Asignada: Este campo es obligatorio." filter="true" filterMatchMode="contains">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItems value="#{solicitudBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
                                     </p:selectOneMenu>
                                 </p:column>   
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Prioridad" for="prioridadModificacion"/>
                                 </p:column>
-                                <p:column>
+                                <p:column class="ui-g-4">
                                     <p:selectOneMenu id="prioridadModificacion" label="Prioridad" value="#{solicitudBean.objeto.prioridad}"   editable="fase" style="width:300px;" required="true" requiredMessage="Prioridad: Este campo es obligatorio.">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItems value="#{solicitudBean.listaPrioridades}" var="prioridad" itemValue="#{prioridad}"/>
                                     </p:selectOneMenu>
                                 </p:column>
                             </p:row>
-
                             <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Nombre" for="nombreModificacion" />
                                 </p:column>
-                                <p:column>
+                                <p:column class="ui-g-4">
                                     <p:inputText id="nombreModificacion" label="Nombre" value="#{solicitudBean.objeto.nombre}" size="30" maxlength="45" required="true" requiredMessage="Nombre: Este campo es obligatorio.">
                                     </p:inputText>
                                 </p:column>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Tipo" for="tipoSolicitudModificacion"/>
                                 </p:column>
-                                <p:column>
+                                <p:column class="ui-g-4">
                                     <p:selectOneMenu id="tipoSolicitudModificacion" label="Tipo" value="#{solicitudBean.objeto.tipo}"   editable="fase" style="width:300px;" required="true" requiredMessage="Tipo: Este campo es obligatorio.">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItems value="#{solicitudBean.listaTiposSolicitud}" var="tipoSolicitud" itemValue="#{tipoSolicitud}"/>
@@ -577,10 +574,10 @@
                                 </p:column>
                             </p:row>
                             <p:row>                        
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Estado" for="estadoModificacion"/>
                                 </p:column>
-                                <p:column colspan="3">
+                                <p:column class="ui-g-10">
                                     <p:selectOneMenu id="estadoModificacion" label="Estado" value="#{solicitudBean.objeto.maeEstado}" editable="fase" required="true" requiredMessage="Estado: Este campo es obligatorio." disabled="#{solicitudBean.habilitarEdicionEstado()}">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItems value="#{solicitudBean.listaTipoEstadoSolicitud}" var="tipoSolicitud" itemValue="#{tipoSolicitud.id}" itemLabel="#{tipoSolicitud.nombre}" itemDescription="#{tipoSolicitud.descripcion}"/>
@@ -674,139 +671,139 @@
                     <p:scrollPanel mode="native" style="height:500px">
                         <p:panelGrid id="panelAutorizar" style="width: 100%;">
                             <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Persona Solicitante"/>
                                 </p:column>
-                                <p:column>
+                                <p:column class="ui-g-4">
                                     <p:outputLabel style="#{solicitudBean.estiloTachado(solicitudBean.objeto.personaSolicitante.maeEstado)}" value="#{solicitudBean.objeto.personaSolicitante.nombreCompleto}" title="#{solicitudBean.objeto.personaSolicitante.nombreCompleto}" />
                                 </p:column>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Jefe Solicitante"/>
                                 </p:column>
-                                <p:column>
+                                <p:column class="ui-g-4">
                                     <p:outputLabel style="#{solicitudBean.estiloTachado(solicitudBean.objeto.personaDirectivo.maeEstado)}" value="#{solicitudBean.objeto.personaDirectivo.nombreCompleto}" title="#{solicitudBean.objeto.personaDirectivo.nombreCompleto}" />
                                 </p:column>
                             </p:row>
 
                             <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Sistema"/>
                                 </p:column>
-                                <p:column>
+                                <p:column class="ui-g-4">
                                     <p:outputLabel value="#{solicitudBean.objeto.sistemas.nombre}" title="#{solicitudBean.objeto.sistemas.nombre}" />
                                 </p:column>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Responsable del Sistema"/>
                                 </p:column>
-                                <p:column>
+                                <p:column class="ui-g-4">
                                     <p:outputLabel style="#{solicitudBean.estiloTachado(solicitudBean.objeto.personaSistema.maeEstado)}" value="#{solicitudBean.objeto.personaSistema.nombreCompleto}" title="#{solicitudBean.objeto.personaSistema.nombreCompleto}" />
                                 </p:column>
                             </p:row>
 
                             <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Persona Asignada"/>
                                 </p:column>
-                                <p:column>
+                                <p:column class="ui-g-4">
                                     <p:outputLabel style="#{solicitudBean.estiloTachado(solicitudBean.objeto.personaAsignada.maeEstado)}" value="#{solicitudBean.objeto.personaAsignada.nombreCompleto}" title="#{solicitudBean.objeto.personaAsignada.nombreCompleto}" />
                                 </p:column>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Prioridad"/>
                                 </p:column>
-                                <p:column>
+                                <p:column class="ui-g-4">
                                     <p:outputLabel value="#{solicitudBean.objeto.getPrioridadStr()}" title="#{solicitudBean.objeto.getPrioridadStr()}" />
                                 </p:column>
                             </p:row>
 
                             <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Nombre"/>
                                 </p:column>
-                                <p:column>
+                                <p:column class="ui-g-4">
                                     <p:outputLabel value="#{solicitudBean.objeto.nombre}" title="#{solicitudBean.objeto.nombre}" />
                                 </p:column>  
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Tipo"/>
                                 </p:column>
-                                <p:column>
+                                <p:column class="ui-g-4">
                                     <p:outputLabel value="#{solicitudBean.objeto.tipoStr}" title="#{solicitudBean.objeto.tipoStr}" />
                                 </p:column>                          
                             </p:row>
 
                             <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Estado"/>
                                 </p:column>
-                                <p:column>
+                                <p:column class="ui-g-4">
                                     <p:outputLabel value="#{solicitudBean.getTipoEstadoSolicitud(solicitudBean.objeto.maeEstado)}" title="#{solicitudBean.getTipoEstadoSolicitud(solicitudBean.objeto.maeEstado)}" />
                                 </p:column>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Orden"/>
                                 </p:column>
-                                <p:column>
+                                <p:column class="ui-g-4">
                                     <p:outputLabel value="#{solicitudBean.objeto.orden}" title="#{solicitudBean.objeto.orden}" />
                                 </p:column>                            
                             </p:row>
 
                             <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Que" />
                                 </p:column>
-                                <p:column colspan="3">
+                                <p:column class="ui-g-10">
                                     <p:outputLabel value="#{solicitudBean.objeto.que}" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
                             <p:row>                            
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Para" />
                                 </p:column>
-                                <p:column colspan="3">
+                                <p:column class="ui-g-10">
                                     <p:outputLabel value="#{solicitudBean.objeto.para}" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
                             <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Como" />
                                 </p:column>
-                                <p:column colspan="3">
+                                <p:column class="ui-g-10">
                                     <p:outputLabel value="#{solicitudBean.objeto.como}" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
                             <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Criterios de aceptación" />
                                 </p:column>
-                                <p:column colspan="3">
+                                <p:column class="ui-g-10">
                                     <p:outputLabel value="#{solicitudBean.objeto.criteriosAceptacion}" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
                             <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Procesos Afectados" />
                                 </p:column>
-                                <p:column colspan="3">
+                                <p:column class="ui-g-10">
                                     <p:outputLabel value="#{solicitudBean.objeto.procesosAfectados}" style="width: 100%" />
                                 </p:column>
                             </p:row>
 
                             <p:row>
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Crea" />
                                 </p:column>
-                                <p:column  colspan="3">
+                                <p:column class="ui-g-10">
                                     <p:outputLabel value="#{solicitudBean.objeto.auditoriaCrea}" />
                                 </p:column>
                             </p:row>
 
                             <p:row rendered="#{solicitudBean.objeto.auditoriaModifica != ''}">
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Modifica" />
                                 </p:column>
-                                <p:column colspan="3">
+                                <p:column class="ui-g-10">
                                     <p:outputLabel value="#{solicitudBean.objeto.auditoriaModifica}" />
                                 </p:column>
                             </p:row>
@@ -873,69 +870,69 @@
                             <p:panelGrid id="panelGestionarEncabezado">
                                 <h:inputHidden id="id" value="#{solicitudBean.objeto.id}" />
                                 <p:row>
-                                    <p:column styleClass="ui-widget-header">
+                                    <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Persona Solicitante"/>
                                     </p:column>
-                                    <p:column>
+                                    <p:column class="ui-g-4">
                                         <p:outputLabel value="#{solicitudBean.objeto.personaSolicitante.nombreCompleto}"/>
                                     </p:column>  
-                                    <p:column styleClass="ui-widget-header">
+                                    <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Jefe Solicitante"/>
                                     </p:column>
-                                    <p:column>
+                                    <p:column class="ui-g-4">
                                         <p:outputLabel value="#{solicitudBean.objeto.personaDirectivo.nombreCompleto}"/>
                                     </p:column>  
                                 </p:row>
                                 <p:row>
-                                    <p:column styleClass="ui-widget-header">
+                                    <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Sistema"/>
                                     </p:column>
-                                    <p:column>
+                                    <p:column class="ui-g-4">
                                         <p:outputLabel value="#{solicitudBean.objeto.sistemas.nombre}"/>
                                     </p:column>  
-                                    <p:column styleClass="ui-widget-header">
+                                    <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Responsable Sistema"/>
                                     </p:column>
-                                    <p:column >
+                                    <p:column class="ui-g-4">
                                         <p:outputLabel value="#{solicitudBean.objeto.personaSistema.nombreCompleto}"/>
                                     </p:column>  
                                 </p:row>
                                 <p:row>
-                                    <p:column styleClass="ui-widget-header">
+                                    <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Persona Asignada" for="asignadoSistemaModificacion"/>
                                     </p:column>
-                                    <p:column>
+                                    <p:column class="ui-g-4">
                                         <p:selectOneMenu id="asignadoSistemaModificacion" label="Persona Asignada" value="#{solicitudBean.objeto.personaAsignada}" style="width:300px;" required="true" requiredMessage="Persona Asignada: Este campo es obligatorio.">  
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                             <f:selectItems value="#{solicitudBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
                                         </p:selectOneMenu>
                                     </p:column>   
-                                    <p:column styleClass="ui-widget-header">
+                                    <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Prioridad"/>
                                     </p:column>
-                                    <p:column>
+                                    <p:column class="ui-g-4">
                                         <p:outputLabel value="#{solicitudBean.objeto.prioridadStr}"/>
                                     </p:column>
                                 </p:row>
                                 <p:row>
-                                    <p:column styleClass="ui-widget-header">
+                                    <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Nombre" />
                                     </p:column>
-                                    <p:column>
+                                    <p:column class="ui-g-4">
                                         <p:outputLabel value="#{solicitudBean.objeto.nombre}"/>
                                     </p:column>
-                                    <p:column styleClass="ui-widget-header">
+                                    <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Tipo"/>
                                     </p:column>
-                                    <p:column>
+                                    <p:column class="ui-g-4">
                                         <p:outputLabel value="#{solicitudBean.objeto.tipoStr}"/>
                                     </p:column>
                                 </p:row>
                                 <p:row>                        
-                                <p:column styleClass="ui-widget-header">
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Estado" for="estadoGestionar"/>
                                 </p:column>
-                                <p:column colspan="3">
+                                <p:column class="ui-g-10">
                                     <p:selectOneMenu id="estadoGestionar" label="Estado" value="#{solicitudBean.objeto.maeEstado}" editable="fase" required="true" requiredMessage="Estado: Este campo es obligatorio." disabled="#{solicitudBean.habilitarEdicionEstado()}">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItems value="#{solicitudBean.listaTipoEstadoSolicitud}" var="tipoSolicitud" itemValue="#{tipoSolicitud.id}" itemLabel="#{tipoSolicitud.nombre}" itemDescription="#{tipoSolicitud.descripcion}"/>
@@ -1079,10 +1076,10 @@
                         <p:panel id="pDescripcion" header="Descripción" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                             <p:panelGrid id="panelDecripcion">
                                 <p:row>
-                                    <p:column styleClass="ui-widget-header">
+                                    <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Descripcion" for="descripcionComentario" />
                                     </p:column>
-                                    <p:column colspan="3">
+                                    <p:column class="ui-g-10">
                                         <p:inputTextarea id="descripcionComentario" rows="3" cols="100" label="Descripción" value="#{solicitudBean.objetoHistorico.descripcion}"  required="true" requiredMessage="Descripción: Este campo es obligatorio.">
                                         </p:inputTextarea>
                                     </p:column>
