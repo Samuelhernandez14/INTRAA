@@ -7,6 +7,7 @@
                 xmlns:ui="http://java.sun.com/jsf/facelets"
                 xmlns:p="http://primefaces.org/ui">
     <ui:define name="bodyJR">
+        <h:outputStylesheet name="css/modulo.css"/>
         <center>
             <h:form id="frmMipress">
                 <p:toolbar>
@@ -385,7 +386,6 @@
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
-            
             
             <p:dialog header="MIPRES Complementarios" widgetVar="dialogoVerComplementarios" appendTo="@(body)" width="90%"  modal="true">
                 <p:scrollPanel mode="native" style="height:500px">

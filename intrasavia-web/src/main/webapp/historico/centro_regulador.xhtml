@@ -7,7 +7,9 @@
                 xmlns:ui="http://java.sun.com/jsf/facelets"
                 xmlns:p="http://primefaces.org/ui">
     <ui:define name="bodyJR">
+        <h:outputStylesheet name="css/modulo.css"/>
         <center>
+            <!-- Listar -->
             <h:form id="frmCentroRegulador">
                 <p:toolbar>
                     <f:facet name="left" >
@@ -187,105 +189,209 @@
                     <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
                 </p:confirmDialog>
             </h:form>
-
+            <!-- Datos Adicionales -->
             <p:dialog header="Datos adicionales" widgetVar="dialogoVer" appendTo="@(body)" width="60%"  modal="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmVer">
                         <div class="ui-fluid">
                             <p:outputLabel   value="Remisión" style="margin-top:20px;display:block;font-weight: bold;font-size:18px"/>
-                            <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
-                                <p:outputLabel style="font-weight: bold" value="Medico"/>
-                                <p:outputLabel value="#{centroReguladorBean.objeto.registroMedico}"/>    
-
-                                <p:outputLabel style="font-weight: bold" value="Remisión pertinente"/>
-                                <p:outputLabel value="#{centroReguladorBean.objeto.contacto.remisionPertinente}"/>    
-
-                                <p:outputLabel style="font-weight: bold" value="Remisión oportuna"/>
-                                <p:outputLabel value="#{centroReguladorBean.objeto.contacto.remisionOportuna}"/>    
-
-                                <p:outputLabel style="font-weight: bold" value="Remisión Completa"/>
-                                <p:outputLabel value="#{centroReguladorBean.objeto.contacto.remisionCompleta}"/>  
-
-                                <p:outputLabel style="font-weight: bold" value="Maternas"/>
-                                <p:outputLabel value="#{centroReguladorBean.objeto.materna}"/>    
-
-                                <p:outputLabel style="font-weight: bold" value="Neonatos"/>
-                                <p:outputLabel value="#{centroReguladorBean.objeto.neonato}"/>    
+                            <p:panelGrid>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Medico"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{centroReguladorBean.objeto.registroMedico}"/> 
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Remisión pertinente"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{centroReguladorBean.objeto.contacto.remisionPertinente}"/>   
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Remisión oportuna"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{centroReguladorBean.objeto.contacto.remisionOportuna}"/>    
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Remisión Completa"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{centroReguladorBean.objeto.contacto.remisionCompleta}"/> 
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Maternas"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{centroReguladorBean.objeto.materna}"/> 
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Neonatos"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{centroReguladorBean.objeto.neonato}"/>   
+                                    </p:column>
+                                </p:row>
                             </p:panelGrid>  
                             <p:outputLabel   value="Datos Clínicos" style="margin-top:20px;display:block;font-weight: bold;font-size:18px"/>
-                            <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
-                                <p:outputLabel style="font-weight: bold" value="Talla"/>
-                                <p:outputLabel value="#{centroReguladorBean.objeto.talla}"/>    
-
-                                <p:outputLabel style="font-weight: bold" value="Peso"/>
-                                <p:outputLabel value="#{centroReguladorBean.objeto.peso}"/>    
-
-                                <p:outputLabel style="font-weight: bold" value="Temperatura"/>
-                                <p:outputLabel value="#{centroReguladorBean.objeto.temperatura}"/>    
-
-                                <p:outputLabel style="font-weight: bold" value="Presión arterial"/>
-                                <p:outputLabel value="#{centroReguladorBean.objeto.presionArterial}"/>  
-
-                                <p:outputLabel style="font-weight: bold" value="Presión arterial diastólica"/>
-                                <p:outputLabel value="#{centroReguladorBean.objeto.presionArterialDiastolica}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Frecuencia cardiaca"/>
-                                <p:outputLabel value="#{centroReguladorBean.objeto.frecuenciaCardiaca}"/>  
-
-                                <p:outputLabel style="font-weight: bold" value="Frecuencia respiratoria"/>
-                                <p:outputLabel value="#{centroReguladorBean.objeto.frecuenciaRespiratoria}"/>
-
+                            <p:panelGrid>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Talla"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{centroReguladorBean.objeto.talla}"/>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Peso"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{centroReguladorBean.objeto.peso}"/>   
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Temperatura"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{centroReguladorBean.objeto.temperatura}"/>  
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Presión arterial"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{centroReguladorBean.objeto.presionArterial}"/>  
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Presión arterial diastólica"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{centroReguladorBean.objeto.presionArterialDiastolica}"/>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Frecuencia cardiaca"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{centroReguladorBean.objeto.frecuenciaCardiaca}"/>  
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Frecuencia respiratoria"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{centroReguladorBean.objeto.frecuenciaRespiratoria}"/>
+                                    </p:column>
+                                </p:row>
                             </p:panelGrid>
                             <p:outputLabel   value="Diagnósticos" style="margin-top:20px;display:block;font-weight: bold;font-size:18px"/>
-                            <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
-                                <p:outputLabel style="font-weight: bold" value="Diagnostico principal"/>
-                                <p:outputLabel value="#{centroReguladorBean.objeto.diagnostico.nomDiagnostico}"/>    
-
-                                <p:outputLabel style="font-weight: bold" value="Diagnostico relacionado"/>
-                                <p:outputLabel value="#{centroReguladorBean.objeto.diagnostico1.nomDiagnostico}"/>    
-
-                                <p:outputLabel style="font-weight: bold" value="Diagnostico relacionado1"/>
-                                <p:outputLabel value="#{centroReguladorBean.objeto.diagnostico2.nomDiagnostico}"/>    
-
+                            <p:panelGrid>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Diagnostico principal"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{centroReguladorBean.objeto.diagnostico.nomDiagnostico}"/>   
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Diagnostico relacionado"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{centroReguladorBean.objeto.diagnostico1.nomDiagnostico}"/>    
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Diagnostico relacionado1"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{centroReguladorBean.objeto.diagnostico2.nomDiagnostico}"/>
+                                    </p:column>
+                                </p:row>
                             </p:panelGrid>
                             <p:outputLabel   value="Sistemas" style="margin-top:20px;display:block;font-weight: bold;font-size:18px"/>
-                            <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
-                                <p:outputLabel style="font-weight: bold" value="Sistema neurológico"/>
-                                <p:outputLabel value="#{centroReguladorBean.objeto.sistemaNeurologico}"/>    
-
-                                <p:outputLabel style="font-weight: bold" value="Sistema de organos de los sentidos"/>
-                                <p:outputLabel value="#{centroReguladorBean.objeto.sistemaOrgSentidos}"/>    
-
-                                <p:outputLabel style="font-weight: bold" value="Sistema cardiovascular"/>
-                                <p:outputLabel value="#{centroReguladorBean.objeto.sistemaCardiovascular}"/>    
-
-                                <p:outputLabel style="font-weight: bold" value="Sistema respiratorio"/>
-                                <p:outputLabel value="#{centroReguladorBean.objeto.sistemaRespiratorio}"/>  
-
-                                <p:outputLabel style="font-weight: bold" value="Sistema genito urinario"/>
-                                <p:outputLabel value="#{centroReguladorBean.objeto.sistemaGenitoUrinario}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Sistema osteomuscular"/>
-                                <p:outputLabel value="#{centroReguladorBean.objeto.sistemaOsteomuscular}"/>
-
+                            <p:panelGrid>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Sistema neurológico"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{centroReguladorBean.objeto.sistemaNeurologico}"/> 
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Sistema de organos de los sentidos"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{centroReguladorBean.objeto.sistemaOrgSentidos}"/>    
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Sistema cardiovascular"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{centroReguladorBean.objeto.sistemaCardiovascular}"/> 
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Sistema respiratorio"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{centroReguladorBean.objeto.sistemaRespiratorio}"/>  
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Sistema genito urinario"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{centroReguladorBean.objeto.sistemaGenitoUrinario}"/>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Sistema osteomuscular"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{centroReguladorBean.objeto.sistemaOsteomuscular}"/>
+                                    </p:column>
+                                </p:row>
                             </p:panelGrid>
                             <p:outputLabel   value="Observaciones" style="margin-top:20px;display:block;font-weight: bold;font-size:18px"/>
-                            <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
-                                <p:outputLabel style="font-weight: bold" value="Ayudas Diagnosticas"/>
-                                <p:outputLabel value="#{centroReguladorBean.objeto.ayudaDiagnostica}"/>    
-
-                                <p:outputLabel style="font-weight: bold" value="Tratamiento"/>
-                                <p:outputLabel value="#{centroReguladorBean.objeto.tratamiento}"/>    
-
-                                <p:outputLabel style="font-weight: bold" value="Observaciones"/>
-                                <p:outputLabel value="#{centroReguladorBean.objeto.obsDatosClinicos}"/>    
-
+                            <p:panelGrid>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Ayudas Diagnosticas"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{centroReguladorBean.objeto.ayudaDiagnostica}"/>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Tratamiento"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{centroReguladorBean.objeto.tratamiento}"/> 
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Observaciones"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{centroReguladorBean.objeto.obsDatosClinicos}"/>   
+                                    </p:column>
+                                </p:row>
                             </p:panelGrid>
                         </div>
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
-
+            <!-- Bitacoras Asociadas a la Regulacion -->
             <p:dialog header="Bitácoras asociadas a la regulación" widgetVar="dialogoVerBitacora" appendTo="@(body)" width="90%" modal="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmVerBitacora">
@@ -356,7 +462,7 @@
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
-
+            <!-- Archivos Anexos -->
             <p:dialog header="Archivos anexos" widgetVar="dialogoVerArchivosAnexos" appendTo="@(body)" width="90%" modal="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmVerArchivosAnexos">
@@ -390,7 +496,7 @@
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
-
+            <!-- Posibles Portabilidades -->
             <p:dialog header="Posibles portabilidades" widgetVar="dialogoVerPortabilidades" appendTo="@(body)" width="60%" modal="true">
                 <h:form id="frmVerPortabilidades">
                     <div class="ui-fluid">
@@ -398,7 +504,7 @@
                     </div>
                 </h:form>
             </p:dialog>
-
+            <!-- Extracciones -->
             <p:dialog header="Extracciones" widgetVar="dialogoExtracciones" appendTo="@(body)" width="60%"  modal="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmExtracciones">
@@ -444,7 +550,7 @@
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
-            
+
         </center>
     </ui:define>
 </ui:composition>

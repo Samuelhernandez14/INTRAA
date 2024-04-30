@@ -7,7 +7,9 @@
                 xmlns:ui="http://java.sun.com/jsf/facelets"
                 xmlns:p="http://primefaces.org/ui">
     <ui:define name="bodyJR">
+        <h:outputStylesheet name="css/modulo.css"/>
         <center>
+            <!-- Listar -->
             <h:form id="frmContrato">
                 <p:toolbar>
                     <f:facet name="left" >
@@ -185,131 +187,278 @@
                     <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
                 </p:confirmDialog>
             </h:form>
-
+            <!-- Datos Adicionales -->
             <p:dialog header="Datos adicionales" widgetVar="dialogoVer" appendTo="@(body)" width="60%"  modal="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmVer">
                         <div class="ui-fluid">
-                            <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" >
-                                <p:outputLabel style="font-weight: bold" value="Número del contrato"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.numContrato}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Modelo"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.modeloContratado}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Ips primaria"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.ipsPrimaria}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Aplica en auditoria concurrente"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.aplicaAuditoriaConcurrente}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Aplica en glosa extemporánea"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.aplicaGlosaExtemporanea}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Aplica en portabilidad"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.aplicaPortabilidad}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Días limite pago"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.diasLimitePago}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Recaudo"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.recaudoCopago}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Descuento en copago factura"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.descuentoCopagoFactura}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Tipo de autorización"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.tipoAutorizacion}"/>
-
+                            <p:panelGrid>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Número del contrato"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.numContrato}"/>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Modelo"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.modeloContratado}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Ips primaria"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.ipsPrimaria}"/>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Aplica en auditoria concurrente"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.aplicaAuditoriaConcurrente}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Aplica en glosa extemporánea"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.aplicaGlosaExtemporanea}"/>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Aplica en portabilidad"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.aplicaPortabilidad}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Días limite pago"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.diasLimitePago}"/>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Recaudo"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.recaudoCopago}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Descuento en copago factura"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.descuentoCopagoFactura}"/>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Tipo de autorización"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.tipoAutorizacion}"/>
+                                    </p:column>
+                                </p:row>
                             </p:panelGrid>    
                             <p:outputLabel  value="Información IPS" style="margin-top:20px;display:block;font-weight: bold; font-size:18px"/>
-                            <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" >
-                                <p:outputLabel style="font-weight: bold" value="Tipo documento representante IPS"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.tipoDocRepreLegalIps}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Documento representante IPS"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.numDocRepreLegalIps}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Nombre representante IPS"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.repreLegalIps}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Cargo representante IPS"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.cargoRepreLegalIps}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Email representante IPS"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.emailResponsableIps}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Entidad IPS"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.entidadFinanciera}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Cuenta IPS"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.cuentaIps}"/>
+                            <p:panelGrid>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Tipo documento representante IPS"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.tipoDocRepreLegalIps}"/>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Documento representante IPS"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.numDocRepreLegalIps}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Nombre representante IPS"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.repreLegalIps}"/>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Cargo representante IPS"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.cargoRepreLegalIps}"/>v
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Email representante IPS"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.emailResponsableIps}"/>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Entidad IPS"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.entidadFinanciera}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Cuenta IPS"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.cuentaIps}"/>
+                                    </p:column>
+                                </p:row>
                             </p:panelGrid>
                             <p:outputLabel  value="Información EPS" style="margin-top:20px;display:block;font-weight: bold; font-size:18px"/>
-                            <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid">
-                                <p:outputLabel style="font-weight: bold" value="Tipo documento representante EPS"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.tipoDocRepreLegalAdmin}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Documento representante EPS"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.numDocRepreLegalAdmin}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Nombre representante EPS"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.repreLegalAdmin}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Cargo representante EPS"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.cargoRepreLegalEps}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Email representante EPS"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.emailResponsableEps}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Entidad EPS"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.entidadFinancieraEps}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Cuenta EPS"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.cuentaEps}"/>
+                            <p:panelGrid>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Tipo documento representante EPS"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.tipoDocRepreLegalAdmin}"/>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Documento representante EPS"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.numDocRepreLegalAdmin}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Nombre representante EPS"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.repreLegalAdmin}"/>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Cargo representante EPS"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.cargoRepreLegalEps}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Email representante EPS"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.emailResponsableEps}"/>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Entidad EPS"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.entidadFinancieraEps}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Cuenta EPS"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.cuentaEps}"/>
+                                    </p:column>
+                                </p:row>
                             </p:panelGrid>
                             <p:outputLabel  value="Información General" style="margin-top:20px;display:block;font-weight: bold; font-size:18px"/>
-                            <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" >
-                                <p:outputLabel style="font-weight: bold" value="Mecanismo de verificación"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.mecanismoVerificacion}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Registro presupuestal"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.registroPresupuestal}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Certificado disponibilidad presupuestal"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.certPresupuestal}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Objeto contractual"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.objetoContractual}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Adición"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.numeroAdicion}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Número de afiliados"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.numAfiliados}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Cuantía"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.cuantia}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Monto"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.monto}"/>
+                            <p:panelGrid>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Mecanismo de verificación"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.mecanismoVerificacion}"/>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Registro presupuestal"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.registroPresupuestal}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Certificado disponibilidad presupuestal"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.certPresupuestal}"/>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Objeto contractual"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.objetoContractual}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Adición"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.numeroAdicion}"/>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Número de afiliados"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.numAfiliados}"/>
+                                    </p:column>
+                                </p:row>                                
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Cuantía"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.cuantia}"/>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Monto"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.monto}"/>
+                                    </p:column>
+                                </p:row>
                             </p:panelGrid>
                             <p:outputLabel  value="Observaciones" style="margin-top:20px;display:block;font-weight: bold; font-size:18px"/>
-                            <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" >
-                                <p:outputLabel style="font-weight: bold" value="Observación del modelo"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.obsModelo}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Observación general "/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.observacion}"/>
-
-                                <p:outputLabel style="font-weight: bold" value="Estado de caratula"/>
-                                <p:outputLabel value="#{contratoIpsBean.objeto.estadoCaratulaContrato}"/>
+                            <p:panelGrid>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Observación del modelo"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.obsModelo}"/>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Observación general "/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.observacion}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Estado de caratula"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{contratoIpsBean.objeto.estadoCaratulaContrato}"/>
+                                    </p:column>
+                                </p:row>
                             </p:panelGrid>
                         </div>
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
-
+            <!-- Detalle Servicios -->
             <p:dialog header="Detalle servicios" widgetVar="dialogoVerServiciosDetalle" appendTo="@(body)" width="90%" modal="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmVerServiciosDetalle">
@@ -364,7 +513,7 @@
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
-
+            <!-- Servicios Habilitados Contratados -->
             <p:dialog header="Servicios habilitados contratados" widgetVar="dialogoVerServicios" appendTo="@(body)" width="60%" modal="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmVerServicios">
@@ -390,7 +539,7 @@
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
-
+            <!-- Cobertura del contrato -->
             <p:dialog header="Cobertura del contrato" widgetVar="dialogoVerCobertura" appendTo="@(body)" width="60%" modal="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmVerCobertura">
@@ -426,94 +575,90 @@
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
-
-
-            <p:dialog header="Informacios IPS" widgetVar="dialogoVerIPS" appendTo="@(body)" width="90%" modal="true">
+            <!-- Informacion IPS -->
+            <p:dialog header="Informacion IPS" widgetVar="dialogoVerIPS" appendTo="@(body)" width="90%" modal="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmVerIPS">
-
-
-
                         <p:panelGrid columns="4" columnClasses="ui-g-12 ui-md-2,ui-g-12 ui-md-4,ui-g-12 ui-md-2,ui-g-12 ui-md-4" layout="grid" >
-                            <p:outputLabel style="font-weight: bold" value="NIT"/>
+                            <p:outputLabel value="NIT"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.nit}"/>
 
-                            <p:outputLabel style="font-weight: bold" value="Tipo de identificación"/>
+                            <p:outputLabel value="Tipo de identificación"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.tipoIdentificacion}"/>
 
-                            <p:outputLabel style="font-weight: bold" value="Digito de verificación"/>
+                            <p:outputLabel value="Digito de verificación"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.digitoChequeo}"/>
 
-                            <p:outputLabel style="font-weight: bold" value="Código de habilitación"/>
+                            <p:outputLabel value="Código de habilitación"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.codHabilitacionIps}"/>
 
-                            <p:outputLabel style="font-weight: bold" value="Razón social"/>
+                            <p:outputLabel value="Razón social"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.razonSocial}"/>
 
-                            <p:outputLabel style="font-weight: bold" value="Sector empresa"/>
+                            <p:outputLabel value="Sector empresa"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.sectorEmpresa}"/>
 
 
-                            <p:outputLabel style="font-weight: bold" value="Naturaleza jurídica"/>
+                            <p:outputLabel value="Naturaleza jurídica"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.tipoPersona}"/>
 
 
-                            <p:outputLabel style="font-weight: bold" value="Relación de IPS"/>
+                            <p:outputLabel value="Relación de IPS"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.relacionIps}"/>
 
 
-                            <p:outputLabel style="font-weight: bold" value="Clase de IPS"/>
+                            <p:outputLabel value="Clase de IPS"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.clasePrestador}"/>
 
-                            <p:outputLabel style="font-weight: bold" value="Carácter territorial"/>
+                            <p:outputLabel value="Carácter territorial"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.caracterTerritorial}"/>
 
-                            <p:outputLabel style="font-weight: bold" value="Nivel de complejidad"/>
+                            <p:outputLabel value="Nivel de complejidad"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.nivelComplejidad}"/>
 
-                            <p:outputLabel style="font-weight: bold" value="Actividad económica"/>
+                            <p:outputLabel value="Actividad económica"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.actividadEconomica}"/>
 
-                            <p:outputLabel style="font-weight: bold" value="Auditoria concurrente"/>
+                            <p:outputLabel value="Auditoria concurrente"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.auditoriaConcurrente}"/>
 
-                            <p:outputLabel style="font-weight: bold" value="Código del municipio"/>
+                            <p:outputLabel value="Código del municipio"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.municipio.codMunicipio}"/>
 
-                            <p:outputLabel style="font-weight: bold" value="Nombre del municipio"/>
+                            <p:outputLabel value="Nombre del municipio"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.municipio.nomMunicipio}"/>
 
-                            <p:outputLabel style="font-weight: bold" value="Dirección"/>
+                            <p:outputLabel value="Dirección"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.direccion}"/>
 
-                            <p:outputLabel style="font-weight: bold" value="Teléfono"/>
+                            <p:outputLabel value="Teléfono"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.telefono}"/>
 
-                            <p:outputLabel style="font-weight: bold" value="Fax"/>
+                            <p:outputLabel value="Fax"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.fax}"/>
 
-                            <p:outputLabel style="font-weight: bold" value="Correo electrónico"/>
+                            <p:outputLabel value="Correo electrónico"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.email}"/>
 
-                            <p:outputLabel style="font-weight: bold" value="Sitio web"/>
+                            <p:outputLabel value="Sitio web"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.sitioWeb}"/>
 
-                            <p:outputLabel style="font-weight: bold" value="Tipo identificación representante legal"/>
+                            <p:outputLabel value="Tipo identificación representante legal"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.tipoDocumentoRepresentanteLegal}"/>
 
-                            <p:outputLabel style="font-weight: bold" value="Documento representante legal"/>
+                            <p:outputLabel value="Documento representante legal"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.documentoRepresentanteLegal}"/>
 
-                            <p:outputLabel style="font-weight: bold" value="Nombre representante legal"/>
+                            <p:outputLabel value="Nombre representante legal"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.nombreCompletoRepresentanteLegal}"/>
 
-                            <p:outputLabel style="font-weight: bold" value="Cargo representante legal"/>
+                            <p:outputLabel value="Cargo representante legal"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.cargoRepresentanteLegal}"/>
 
-                            <p:outputLabel style="font-weight: bold" value="Giro directo"/>
+                            <p:outputLabel value="Giro directo"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.ipsCertificadaMinistroGiroDirecto}"/>
 
-                            <p:outputLabel style="font-weight: bold" value="Estado IPS"/>
+                            <p:outputLabel value="Estado IPS"/>
                             <p:outputLabel value="#{contratoIpsBean.objeto.ipsSede.idIps.estadoIps}"/>
                         </p:panelGrid>
                         <p:outputLabel  value="Lista de sedes" style="margin-top:20px;display:block;font-weight: bold; font-size:18px"/>
@@ -586,7 +731,7 @@
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
-
+            <!-- Archivos Anexos -->
             <p:dialog header="Archivos anexos" widgetVar="dialogoVerArchivosAnexos" appendTo="@(body)" width="90%" modal="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmVerArchivosAnexos">
@@ -629,11 +774,7 @@
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
-
-
-
-
-
+            <!-- Cobertura por municipios -->
             <p:dialog header="Cobertura por municipios" widgetVar="dialogoVerCoberturaMunicipios" appendTo="@(body)" width="90%" modal="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmVerMunicipios">
@@ -674,8 +815,8 @@
                         </p:dataTable>
                     </h:form>
                 </p:scrollPanel>
-            </p:dialog>
-            
+            </p:dialog>    
+            <!-- Extracciones -->
             <p:dialog header="Extracciones" widgetVar="dialogoExtracciones" appendTo="@(body)" width="60%"  modal="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmExtracciones">
@@ -721,7 +862,6 @@
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
-
         </center>
     </ui:define>
 </ui:composition>

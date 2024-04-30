@@ -7,7 +7,9 @@
                 xmlns:ui="http://java.sun.com/jsf/facelets"
                 xmlns:p="http://primefaces.org/ui">
     <ui:define name="bodyJR">
+        <h:outputStylesheet name="css/modulo.css"/>
         <center>
+            <!-- Listar -->
             <h:form id="frmAutorizacion">
                 <p:toolbar>
                     <f:facet name="left" >
@@ -264,7 +266,7 @@
                     <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
                 </p:confirmDialog>
             </h:form>
-
+            <!-- Datos Adicionales -->
             <p:dialog header="Datos adicionales" widgetVar="dialogoVer" appendTo="@(body)" width="60%"  modal="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmVer">
@@ -310,8 +312,7 @@
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
-
-            
+            <!-- Extracciones -->            
             <p:dialog header="Extracciones" widgetVar="dialogoExtracciones" appendTo="@(body)" width="60%"  modal="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmExtracciones">
@@ -357,8 +358,6 @@
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
-
-
         </center>
     </ui:define>
 </ui:composition>

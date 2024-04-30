@@ -7,6 +7,7 @@
                 xmlns:ui="http://java.sun.com/jsf/facelets"
                 xmlns:p="http://primefaces.org/ui">
     <ui:define name="bodyJR">
+        <h:outputStylesheet name="css/modulo.css"/>
         <center>
             <!-- Listar -->
             <h:form id="frmServicios">
@@ -68,37 +69,36 @@
                     <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
                     <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
                 </p:confirmDialog>
-            </h:form>
-            
+            </h:form>            
             <!-- Ver -->
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true">
                 <h:form id="frmVer">
                     <p:panelGrid id="panelVer" style="width: 550px;">                        
                         <p:row>
-                            <p:column styleClass="ui-widget-header">
+                            <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Id"/>
                             </p:column>
-                            <p:column>
+                            <p:column class="ui-g-4">
                                 <p:outputLabel value="#{msServicioBean.objeto.id}" title="#{msServicioBean.objeto.id}" />
                             </p:column>
-                            <p:column styleClass="ui-widget-header">
+                            <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Activo"/>
                             </p:column>
-                            <p:column>
+                            <p:column class="ui-g-4">
                                 <p:outputLabel value="#{msServicioBean.objeto.getStrActivo()}" title="#{msServicioBean.objeto.getStrActivo()}" />
                             </p:column>
                         </p:row>
                         <p:row>
-                            <p:column styleClass="ui-widget-header">
+                            <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Nombre"/>
                             </p:column>
-                            <p:column>
+                            <p:column class="ui-g-4">
                                 <p:outputLabel value="#{msServicioBean.objeto.nombre}" title="#{msServicioBean.objeto.nombre}" />
                             </p:column>
-                            <p:column styleClass="ui-widget-header">
+                            <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Descripción"/>
                             </p:column>
-                            <p:column>
+                            <p:column class="ui-g-4">
                                 <p:outputLabel value="#{msServicioBean.objeto.descripcion}" title="#{msServicioBean.objeto.descripcion}" />
                             </p:column>
                         </p:row>
@@ -111,25 +111,24 @@
                         </f:facet>
                     </p:panelGrid>
                 </h:form>
-            </p:dialog>
-            
+            </p:dialog>            
             <!-- Crear -->
             <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true">
                 <h:form id="frmCrear">
                     <p:panelGrid id="panelCrear">
                         <p:row>
-                            <p:column styleClass="ui-widget-header">
+                            <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Nombre" for="nombreCrear"/>
                             </p:column>
-                            <p:column colspan="2">
+                            <p:column class="ui-g-10">
                                 <p:inputText id="nombreCrear" title="Nombre" value="#{msServicioBean.objeto.nombre}" required="true" requiredMessage="Nombre: Este campo es requerido" />
                             </p:column>                            
                         </p:row>
                         <p:row>
-                            <p:column styleClass="ui-widget-header">
+                            <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Descripción" for="descripcionCrear"/>
                             </p:column>
-                            <p:column colspan="2">
+                            <p:column class="ui-g-10">
                                 <p:inputText id="descripcionCrear" title="Descripción" value="#{msServicioBean.objeto.descripcion}" required="true" requiredMessage="Descripción: Este campo es requerido" />
                             </p:column>
                         </p:row>
@@ -144,33 +143,32 @@
                         </f:facet>
                     </p:panelGrid>
                 </h:form>
-            </p:dialog>
-            
+            </p:dialog>            
             <!-- Editar -->
             <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true">
                 <h:form id="frmEditar">
                     <p:panelGrid id="panelEditar">
                         <p:row>
-                            <p:column styleClass="ui-widget-header">
+                            <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Nombre" for="nombreEditar"/>
                             </p:column>
-                            <p:column colspan="2">
+                            <p:column class="ui-g-10">
                                 <p:inputText id="nombreEditar" title="Nombre" value="#{msServicioBean.objeto.nombre}" required="true" requiredMessage="Nombre: Este campo es requerido" />
                             </p:column>                            
                         </p:row>
                         <p:row>
-                            <p:column styleClass="ui-widget-header">
+                            <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Descripción" for="descripcionEditar"/>
                             </p:column>
-                            <p:column colspan="2">
+                            <p:column class="ui-g-10">
                                 <p:inputText id="descripcionEditar" title="Descripción" value="#{msServicioBean.objeto.descripcion}" required="true" requiredMessage="Descripción: Este campo es requerido" />
                             </p:column>
                         </p:row>
                         <p:row>
-                            <p:column styleClass="ui-widget-header">
+                            <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Activo" for="activoEditar"/>
                             </p:column>
-                            <p:column colspan="2">
+                            <p:column class="ui-g-10">
                                 <p:selectOneMenu id="activoEditar" label="Activo" value="#{msServicioBean.objeto.activo}" editable="fase" style="width:400px;" filter="true" filterMatchMode="contains" required="true" requiredMessage="Activo: Esta campo es obligatorio" >
                                     <f:selectItem itemLabel=" No " itemValue="false" noSelectionOption="true"/>
                                     <f:selectItem itemLabel=" Si " itemValue="true"/>
