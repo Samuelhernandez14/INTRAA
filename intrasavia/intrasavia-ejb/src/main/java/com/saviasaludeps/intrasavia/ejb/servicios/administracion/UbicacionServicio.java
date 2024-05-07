@@ -140,13 +140,9 @@ public class UbicacionServicio extends GenericoServicio implements UbicacionRemo
     @Override
     public void actualizar(Ubicacion obj) throws Exception {
         try {
-//            getEntityManager().merge(castNegocioEntidad(obj));
             GnUbicaciones per = castNegocioEntidad(obj);
             String hql = "UPDATE GnUbicaciones SET "
                     + "nombre = :nombre, "
-                    + "maeRegionId = :maeRegionId, "
-                    + "maeRegionCodigo = :maeRegionCodigo, "
-                    + "maeRegionValor = :maeRegionValor, "
                     + "usuarioModifica = :usuarioModifica, "
                     + "terminalModifica = :terminalModifica, "
                     + "fechaHoraModifica = :fechaHoraModifica "

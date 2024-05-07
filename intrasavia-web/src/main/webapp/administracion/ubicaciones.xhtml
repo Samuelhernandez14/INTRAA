@@ -128,7 +128,7 @@
                                 <p:outputLabel value="Padre" for="padre"/>
                             </p:column>
                             <p:column class="ui-g-8">
-                                <p:autoComplete id="padre" value="#{ubicacionBean.objeto.ubicacionPadre}" completeMethod="#{ubicacionBean.completarPadre}" size="50" var="padre" itemLabel="#{padre.nombre}" itemValue="#{padre}" forceSelection="true"/>
+                                <p:autoComplete id="padre" value="#{ubicacionBean.objeto.ubicacionPadre}" converter="ubicacionConverter" completeMethod="#{ubicacionBean.completarPadre}" size="50" var="padre" itemLabel="#{padre.nombre}" itemValue="#{padre}" forceSelection="true"/>
                             </p:column>
                         </p:row>
                         <p:row>
@@ -152,7 +152,7 @@
                 </h:form>
             </p:dialog>
             <!-- Editar -->
-            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true">
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" width="70%">
                 <h:form id="frmEditar">
                     <p:panelGrid id="panelEditar">
                         <p:row>
@@ -173,7 +173,7 @@
                                 <p:outputLabel value="Padre" for="padre"/>
                             </p:column>
                             <p:column class="ui-g-8">
-                                <p:autoComplete id="padre" value="#{ubicacionBean.objeto.ubicacionPadre}" completeMethod="#{ubicacionBean.completarPadre}" size="50" var="padre" itemLabel="#{padre.nombre}" itemValue="#{padre}" forceSelection="true"/>
+                                <p:autoComplete id="padre" value="#{ubicacionBean.objeto.ubicacionPadre}" completeMethod="#{ubicacionBean.completarPadre}" style="width: 99%" var="padre" itemLabel="#{padre.nombre}" itemValue="#{padre}" forceSelection="true"/>
                             </p:column>
                         </p:row>
                         <p:row>

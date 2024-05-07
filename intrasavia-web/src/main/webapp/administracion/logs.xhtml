@@ -7,6 +7,7 @@
                 xmlns:ui="http://java.sun.com/jsf/facelets"
                 xmlns:p="http://primefaces.org/ui">
     <ui:define name="bodyJR">
+        <h:outputStylesheet name="css/modulo.css"/>
         <center>
             <h:form id="frmLogs">
                 <p:toolbar>
@@ -155,8 +156,17 @@
                                 </td>
                                 </tr>
                             </table>
-                        </h:panelGroup>
+                        </h:panelGroup>                        
                     </h:panelGrid>
+                    <p:panelGrid>
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="4" style="text-align: center">
+                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoVer').hide()" immediate="true" style="margin-left: 5px;"/>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
                 </h:form>
             </p:dialog>
         </center>

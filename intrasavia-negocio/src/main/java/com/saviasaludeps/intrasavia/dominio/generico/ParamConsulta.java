@@ -90,6 +90,12 @@ public class ParamConsulta implements Serializable{
 
     public void setListaOrden(Map<String, String> listaOrden) {
         this.listaOrden = listaOrden;
+        if (getListaOrden() != null) {
+            getListaOrden().forEach((k,v) -> {
+                orden = k;
+                ascendente = v.equals("ASC") ? true : false;
+            });
+        }
     }
 
     public Map<String, Object> getFiltros() {
