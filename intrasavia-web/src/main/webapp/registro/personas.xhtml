@@ -788,7 +788,7 @@
                         <p:commandButton rendered="#{personaBean.accionAdicional2}" immediate="true" action="#{personaBean.crearUsuario()}" icon="ui-icon-document" title="Crear"/>
                     </div>
                     <p:scrollPanel mode="native" style="max-height: 550px;" >
-                        <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="obj" value="#{personaBean.lazyUsuario}" rowKey="#{obj.id}"
+                        <p:dataTable id="tablaRegistros" widgetVar="tablaWidgetUsuarios" var="obj" value="#{personaBean.lazyUsuario}" rowKey="#{obj.id}"
                                      rows="#{personaBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
                                      currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                                      paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"

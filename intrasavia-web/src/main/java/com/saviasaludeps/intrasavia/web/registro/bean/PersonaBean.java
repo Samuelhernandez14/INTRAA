@@ -124,7 +124,7 @@ public class PersonaBean extends Url {
                     getParamConsultaUsuarios().setPrimerRegistro(primerRegistro);
                     getParamConsultaUsuarios().setRegistrosPagina(registrosPagina);
                     getParamConsultaUsuarios().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
-                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
+                    getParamConsultaUsuarios().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescarUsuario();
                     usuarios = getListaUsuarios();
                     setRowCount(getParamConsultaUsuarios().getCantidadRegistros());
@@ -397,13 +397,13 @@ public class PersonaBean extends Url {
     }
 
     public void listar() {
-        super.setAccion(Url.ACCION_LISTAR);
-        procesoFinal();
+        super.setAccion(Url.ACCION_LISTAR);        
     }
 
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
         getPersonaServicio().Accion(this);
+        procesoFinal();
     }
 
     public void refrescarUsuario() {
@@ -480,6 +480,7 @@ public class PersonaBean extends Url {
                     break;
                 case Url.ACCION_LISTAR:
                     crearLog(getObjeto().toString());
+                    PrimeFaces.current().ajax().update("frmPersonas");
                     break;
                 case Url.ACCION_ADICIONAL_1:
                     crearLog(getObjeto().toString());

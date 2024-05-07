@@ -252,7 +252,7 @@
                                         <p:outputLabel value="Area" for="area"/>
                                     </p:column>
                                      <p:column class="ui-g-4">
-                                         <p:selectOneMenu id="area" onchange="PF('tablaWidget').filter()" value="#{proyectoBean.objeto.area}" converter="areaConverterProyecto"
+                                         <p:selectOneMenu id="area" value="#{proyectoBean.objeto.area}" converter="areaConverterProyecto"
                                                               var="a" style="width:95%" filter="true" filterMatchMode="contains" required="true">
                                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                                 <f:selectItems value="#{proyectoBean.listaAreas}" var="area" itemLabel="#{area.nombre}" itemValue="#{area}" />
@@ -269,7 +269,7 @@
                                         <p:outputLabel value="Responsable" for="responsable"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:selectOneMenu id="responsable" onchange="PF('tablaWidget').filter()" value="#{proyectoBean.objeto.persona}"
+                                        <p:selectOneMenu id="responsable" value="#{proyectoBean.objeto.persona}"
                                                          converter="personaConverterProyecto"  var="p" style="width:95%" filter="true" filterMatchMode="contains">
                                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                                 <f:selectItems value="#{proyectoBean.listaPersonas}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona}" />
@@ -384,7 +384,7 @@
                                     </p:column>
                                     <p:column class="ui-g-4">
                                         <p:selectOneMenu id="area" onchange="PF('tablaWidget').filter()" value="#{proyectoBean.objeto.area}"
-                                                              var="a" style="width:95%" filter="true" filterMatchMode="contains">
+                                                              var="a" style="width:95%" converter="areaConverterProyecto" filter="true" filterMatchMode="contains">
                                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                                 <f:selectItems value="#{proyectoBean.listaAreas}" var="area" itemLabel="#{area.nombre}" itemValue="#{area}" />
                                                 <p:column>
@@ -401,7 +401,7 @@
                                     </p:column>
                                     <p:column class="ui-g-4">
                                         <p:selectOneMenu id="responsable" onchange="PF('tablaWidget').filter()" value="#{proyectoBean.objeto.persona}"
-                                                              var="p" style="width:95%" filter="true" filterMatchMode="contains">
+                                                              var="p" converter="personaConverterProyecto" style="width:95%" filter="true" filterMatchMode="contains">
                                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                                 <f:selectItems value="#{proyectoBean.listaPersonas}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona}" />
                                                 <p:column>

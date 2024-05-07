@@ -128,7 +128,6 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
             bean.setObjeto(new Proyecto());
             bean.setListaAgrupadores(new ArrayList());
             bean.setListaAgrupadores(new ArrayList());
-            bean.setListaPersonas(new ArrayList());
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }

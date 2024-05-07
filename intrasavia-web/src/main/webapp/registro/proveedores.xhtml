@@ -245,7 +245,7 @@
                             </p:column>
                             <p:column class="ui-g-10">
                                 <p:autoComplete id="ubicacion" dropdown="false" value="#{proveedorBean.objeto.ubicacion}" completeMethod="#{proveedorBean.completarUbicacion}"
-                                                var="ubicacion" itemLabel="#{proveedorBean.getUbicacionRecursiva(ubicacion.id)}" itemValue="#{ubicacion}" forceSelection="true" size="50"  required="true" requiredMessage="Ubicación: Este campo es obligatorio"> 
+                                                var="ubicacion" itemLabel="#{proveedorBean.getUbicacionRecursiva(ubicacion.id)}" converter="ubicacionConverterProveedor" itemValue="#{ubicacion}" forceSelection="true" size="50"  required="true" requiredMessage="Ubicación: Este campo es obligatorio"> 
                                 </p:autoComplete>
                             </p:column>
                         </p:row>
@@ -381,7 +381,7 @@
                             </p:column>
                             <p:column class="ui-g-10">
                                 <p:autoComplete id="ubicacion" dropdown="false" value="#{proveedorBean.objeto.ubicacion}" completeMethod="#{proveedorBean.completarUbicacion}"
-                                                var="ubicacion" itemLabel="#{proveedorBean.getUbicacionRecursiva(ubicacion.id)}" itemValue="#{ubicacion}" forceSelection="true" size="50"  required="true" requiredMessage="Ubicación: Este campo es obligatorio"> 
+                                                var="ubicacion" itemLabel="#{proveedorBean.getUbicacionRecursiva(ubicacion.id)}" itemValue="#{ubicacion}" converter="ubicacionConverterProveedor" forceSelection="true" size="50"  required="true" requiredMessage="Ubicación: Este campo es obligatorio"> 
                                 </p:autoComplete>
                             </p:column>
                         </p:row>
