@@ -701,4 +701,27 @@ public class ProyectoServicio extends GenericoServicio implements ProyectoLocal,
         return list.stream().filter(o -> o.getId() == id).findFirst().isPresent();
     }
 
+    @Override
+    public List<Proyecto> consultarTodosPorEmpresa(int empresaId) throws Exception {
+        List<Proyecto> listResult = new ArrayList();
+        try {
+            String strQuery = "SELECT p FROM GpProyectos p "
+                    + "WHERE p.empresasId.id = :empresa_id ";
+            strQuery += "ORDER BY p.nombre ASC";
+            Query query = getEntityManager().createQuery(strQuery);
+            query.setParameter("empresa_id", empresaId);
+            List<GpProyectos> list = query.getResultList();
+            for (GpProyectos per : list) {
+                listResult.add(castEntidadNegocio(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+
 }

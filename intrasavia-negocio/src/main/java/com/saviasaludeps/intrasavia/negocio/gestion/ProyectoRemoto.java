@@ -102,5 +102,13 @@ public interface ProyectoRemoto {
      * @throws Exception 
      */
     void actualizarAvance(int idProyecto) throws Exception;
+    
+    /**
+     * Listar todos los proyectos por empresa
+     * @param empresaId
+     * @return
+     * @throws Exception 
+     */
+    List<Proyecto> consultarTodosPorEmpresa(int empresaId) throws Exception;
 
 }

@@ -21,7 +21,7 @@
                         <span class="kanban_titulo_modulo" title="#{kanbanBean.modulo.descripcion}">#{kanbanBean.modulo.nombre}</span>
                         <div id="filtros_kanban">
                             <p:outputLabel value="Proyecto" style="float:left;padding-top:5px;"></p:outputLabel>
-                            <p:selectOneMenu value="#{kanbanBean.proyectoFiltro}"
+                            <p:selectOneMenu value="#{kanbanBean.proyectoFiltro}" converter="proyectoConverterKanban"
                                               var="p" style="float:left;padding-top:5px;margin-left: 6px;margin-right: 10px;" filter="true" filterMatchMode="contains">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                 <f:selectItems value="#{kanbanBean.listaProyectos}" var="proyecto" itemLabel="#{proyecto.nombre}" itemValue="#{proyecto}" />
@@ -35,13 +35,13 @@
                                 <p:ajax listener="#{kanbanBean.cargarAgrupacionesFiltro}" update="agrupadorFiltro" />
                             </p:selectOneMenu>
                             <p:outputLabel value="Carpeta"  style="float:left;padding-top:5px;"></p:outputLabel>
-                            <p:selectOneMenu id="agrupadorFiltro" label="Carpeta" value="#{kanbanBean.agrupadorFiltro}" editable="fase" style="width: 15%;float: left;margin-left: 12px;margin-right: 12px;">
+                            <p:selectOneMenu id="agrupadorFiltro" label="Carpeta" converter="agrupadorConverterKanbanFiltro" value="#{kanbanBean.agrupadorFiltro}" editable="fase" style="width: 15%;float: left;margin-left: 12px;margin-right: 12px;">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" />
                                 <f:selectItems value="#{kanbanBean.listaAgrupadoresFiltro}" var="agrupador" itemValue="#{agrupador}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
                                 <p:ajax listener="#{kanbanBean.refrescar}" oncomplete="remoteActualizarKanban()" />
                             </p:selectOneMenu>
                             <p:outputLabel value="Asignado" style="float:left;padding-top:5px;"></p:outputLabel>
-                            <p:selectOneMenu id="personasFiltro" value="#{kanbanBean.personaFiltro}"
+                            <p:selectOneMenu id="personasFiltro" value="#{kanbanBean.personaFiltro}" converter="personaConverterKanbanFiltro"
                                               var="per" style="float:left;padding-top:5px;margin-left: 6px;margin-right: 10px;" filter="true" filterMatchMode="contains">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                 <f:selectItems value="#{kanbanBean.listaPersonasFiltro}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona}" />
@@ -341,7 +341,7 @@
                                         <p:outputLabel value="Nombre" for="proyecto"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:selectOneMenu id="proyecto" value="#{kanbanBean.objeto.proyecto}"
+                                        <p:selectOneMenu id="proyecto" value="#{kanbanBean.objeto.proyecto}" converter="proyectoConverterKanban"
                                                           var="p" style="width:90%" filter="true" filterMatchMode="contains">
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                             <f:selectItems value="#{kanbanBean.listaProyectos}" var="proyecto" itemLabel="#{proyecto.nombre}" itemValue="#{proyecto}" />
@@ -408,7 +408,7 @@
                                     </p:column>
                                     <p:column class="ui-g-4">
                                         <p:selectOneMenu id="agrupadorCreacion" label="Agrupador" value="#{kanbanBean.objeto.agrupador}" 
-                                                          editable="fase" required="true" rendered="true"
+                                                         editable="fase" required="true" rendered="true" converter="agrupadorConverterKanban"
                                                          requiredMessage="Carpeta : Este campo es obligatorio." >  
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                             <f:selectItems value="#{kanbanBean.listaAgrupadores}" var="agrupador" itemValue="#{agrupador}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>

@@ -10,8 +10,7 @@
         <h:outputStylesheet name="css/modulo.css"/>
         <h:outputStylesheet name="css/gp.css"/>
         <h:outputScript name="js/calendar-localization.js"/>
-        <center>
-            
+        <center>            
             <!-- Lista Inicial -->
             <h:form id="frmSprints">
                 <p:toolbar>
@@ -229,8 +228,7 @@
                         </p:confirmDialog>
                     </p:scrollPanel>
                 </h:form>
-            </p:dialog>
-            
+            </p:dialog>            
             <!-- Ver -->
             <p:dialog header="Ver" widgetVar="dialogoVer" width="90%" appendTo="@(body)" modal="true" dynamic="true">
                 <h:form id="frmVer">
@@ -343,8 +341,7 @@
                         </p:panelGrid>
                     </p:scrollPanel>
                 </h:form>
-            </p:dialog>
-            
+            </p:dialog>            
             <!-- Editar -->
             <p:dialog header="Editar" widgetVar="dialogoEditar" width="90%" appendTo="@(body)" modal="true" dynamic="true">
                 <h:form id="frmEditar">
@@ -478,10 +475,9 @@
                         </p:panelGrid>                    
                     </p:scrollPanel>
                 </h:form>
-            </p:dialog>
-            
+            </p:dialog>            
             <!-- Lista Solicitudes -->
-            <p:dialog header="Consultar Solicitudes" widgetVar="dialogoSolicitudLista" appendTo="@(body)" modal="true" style="width: 90%;" dynamic="true" onShow="PF('tablaWidgetSolicitudes').filter()">
+            <p:dialog header="Consultar Solicitudes" widgetVar="dialogoSolicitudLista" appendTo="@(body)" modal="true" width="90%" dynamic="true" onShow="PF('tablaWidgetSolicitudes').filter()">
                 <p:scrollPanel mode="native" style="height: 500px;">
                     <h:form id="frmSolicitudLista">
                         <div align="right">

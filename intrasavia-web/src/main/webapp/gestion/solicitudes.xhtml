@@ -147,7 +147,6 @@
                     <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
                 </p:confirmDialog>
             </h:form>
-
             <!-- Ver -->
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" width="70%">
                 <h:form id="frmVer">
@@ -349,7 +348,6 @@
                     </p:panelGrid>
                 </h:form>
             </p:dialog>
-
             <!-- Crear -->
             <p:dialog header="Crear" widgetVar="dialogoCrear" class="modalCrudMediano" appendTo="@(body)" modal="true" width="70%">
                 <h:form id="frmCrear">
@@ -376,7 +374,7 @@
                                         <p:outputLabel value="Sistema" for="sistemaCreacion"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:selectOneMenu id="sistemaCreacion" label="Sistema" value="#{solicitudBean.objeto.sistemas}"  editable="fase" style="width:300px;" required="true" requiredMessage="Sistema: Este campo es obligatorio.">  
+                                        <p:selectOneMenu id="sistemaCreacion" label="Sistema" value="#{solicitudBean.objeto.sistemas}" converter="sistemaConverterSolicitante" editable="fase" style="width:300px;" required="true" requiredMessage="Sistema: Este campo es obligatorio.">  
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                             <f:selectItems value="#{solicitudBean.listaSistemas}" var="sistema" itemValue="#{sistema}" itemLabel="#{sistema.nombre}" itemDescription="#{sistema.nombre}"/>
                                             <p:ajax listener="#{solicitudBean.ajaxResponsableSistema()}" update="responsableCreacion" />
@@ -487,7 +485,6 @@
                     </p:panelGrid>
                 </h:form>
             </p:dialog>
-
             <!-- Editar -->
             <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" width="70%">
                 <h:form id="frmEditar">
@@ -505,7 +502,7 @@
                                     <p:outputLabel value="Jefe Solicitante" for="jefeSolModificacion"/>
                                 </p:column>
                                 <p:column class="ui-g-4">
-                                    <p:selectOneMenu id="jefeSolModificacion" label="Jefe Solicitante" value="#{solicitudBean.objeto.personaDirectivo}"  editable="fase" style="width:300px;" required="true" requiredMessage="Jefe Solicitante: Este campo es obligatorio.">  
+                                    <p:selectOneMenu id="jefeSolModificacion" label="Jefe Solicitante" value="#{solicitudBean.objeto.personaDirectivo}" converter="personaConverterSolicitanteJefe" editable="fase" style="width:300px;" required="true" requiredMessage="Jefe Solicitante: Este campo es obligatorio.">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItems value="#{solicitudBean.listaPersonasJefes}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
                                     </p:selectOneMenu>
@@ -517,7 +514,7 @@
                                     <p:outputLabel value="Sistema" for="sistemaModificacion"/>
                                 </p:column>
                                 <p:column class="ui-g-4">
-                                    <p:selectOneMenu id="sistemaModificacion" label="Sistema" value="#{solicitudBean.objeto.sistemas}"   style="width:300px;" required="true" requiredMessage="Sistema: Este campo es obligatorio." >  
+                                    <p:selectOneMenu id="sistemaModificacion" label="Sistema" value="#{solicitudBean.objeto.sistemas}" converter="sistemaConverterSolicitante"  style="width:300px;" required="true" requiredMessage="Sistema: Este campo es obligatorio." >  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItems value="#{solicitudBean.listaSistemas}" var="sistema" itemValue="#{sistema}" itemLabel="#{sistema.nombre}" itemDescription="#{sistema.nombre}"/>
                                         <p:ajax listener="#{solicitudBean.autoCompletarResponsableSistema()}" update="responsableModificacion,asignadoSistemaModificacion" />
@@ -527,7 +524,7 @@
                                     <p:outputLabel value="Responsable Sistema" for="responsableModificacion"/>
                                 </p:column>
                                 <p:column class="ui-g-4">
-                                    <p:selectOneMenu id="responsableModificacion" label="Responsable Sistema" value="#{solicitudBean.objeto.personaSistema}"  style="width:300px;" required="true" requiredMessage="Responsable Sistema: Este campo es obligatorio.">  
+                                    <p:selectOneMenu id="responsableModificacion" label="Responsable Sistema" value="#{solicitudBean.objeto.personaSistema}" converter="personaConverterSolicitanteSistema"  style="width:300px;" required="true" requiredMessage="Responsable Sistema: Este campo es obligatorio.">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItems value="#{solicitudBean.listaPersonasSistema}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
                                         <p:ajax listener="#{solicitudBean.autoCompletarAsignadoSistema()}" update="responsableModificacion,asignadoSistemaModificacion" />
@@ -540,7 +537,7 @@
                                     <p:outputLabel value="Persona Asignada" for="asignadoSistemaModificacion"/>
                                 </p:column>
                                 <p:column class="ui-g-4">
-                                    <p:selectOneMenu id="asignadoSistemaModificacion" label="Persona Asignada" value="#{solicitudBean.objeto.personaAsignada}"  style="width:300px;" required="true" requiredMessage="Persona Asignada: Este campo es obligatorio." filter="true" filterMatchMode="contains">  
+                                    <p:selectOneMenu id="asignadoSistemaModificacion" label="Persona Asignada" value="#{solicitudBean.objeto.personaAsignada}" converter="personaConverterSolicitanteSistema"  style="width:300px;" required="true" requiredMessage="Persona Asignada: Este campo es obligatorio." filter="true" filterMatchMode="contains">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItems value="#{solicitudBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
                                     </p:selectOneMenu>

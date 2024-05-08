@@ -472,7 +472,7 @@
                       width="50%"
                       modal="true">
                 <h:form enctype="multipart/form-data" id="frmAdjuntar">
-                    <h:panelGrid>
+                    <p:panelGrid>
                         <p:row>
                             <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Tipo adjunto" />
@@ -506,8 +506,8 @@
                                               widgetVar="archivoSubir"/>
                             </p:column>
                         </p:row>
-                    </h:panelGrid>
-                    <div align="right">
+                    </p:panelGrid>
+                    <div align="center">
                         <p:commandButton value="Guardar" process="@form" action="#{contratoBean.guardarAdjunto()}" />
                     </div>
                 </h:form>

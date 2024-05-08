@@ -63,8 +63,7 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "proyecto.id":
-                            Proyecto proyecto = (Proyecto) e.getValue();
-                            strQuery += "AND a.gpTareasId.gpAgrupadoresId.gpProyectosId.id = " + proyecto.getId() + " ";
+                            strQuery += "AND a.gpTareasId.gpAgrupadoresId.gpProyectosId.id = " + (String) e.getValue() + " ";
                             break;
                         case "agrupador.id":
                             strQuery += "AND a.gpTareasId.gpAgrupadoresId.id = " + (String) e.getValue() + " ";
@@ -134,8 +133,7 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "proyecto.id":
-                            Proyecto proyecto = (Proyecto) e.getValue();
-                            strQuery += "AND a.gpTareasId.gpAgrupadoresId.gpProyectosId.id = " + proyecto.getId() + " ";
+                            strQuery += "AND a.gpTareasId.gpAgrupadoresId.gpProyectosId.id = " + (String) e.getValue() + " ";
                             break;
                         case "agrupador.id":
                             strQuery += "AND a.gpTareasId.gpAgrupadoresId.id = " + (String) e.getValue() + " ";
@@ -330,27 +328,6 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
         return listResult;
     }
 
-//    public static Actividad castEntidadNegocio(Actividades per) {
-//        Actividad obj = new Actividad();
-//        obj.setId(per.getId());
-//        Proyecto proyecto = new Proyecto(per.getTareasId().getProyectosId().getId(), per.getTareasId().getProyectosId().getNombre(), per.getTareasId().getProyectosId().getDescripcion());
-//        Tarea tarea = new Tarea(per.getTareasId().getId(), per.getTareasId().getNombre(), per.getTareasId().getDescripcion());
-////        tarea.setProyecto(proyecto);
-//        obj.setProyecto(proyecto);
-//        obj.setTarea(tarea);
-//        obj.setPersona(new Persona(per.getPersonasId().getId(), per.getPersonasId().getNombreCompleto()));
-//        obj.setFechaHora(per.getFechaHora());
-//        obj.setTiempo(per.getTiempo());
-//        obj.setDescripcion(per.getDescripcion());
-//        //Auditoría
-//        obj.setUsuarioCrea(per.getUsuarioCrea());
-//        obj.setTerminalCrea(per.getTerminalCrea());
-//        obj.setFechaHoraCrea(per.getFechaHoraCrea());
-//        obj.setUsuarioModifica(per.getUsuarioModifica());
-//        obj.setTerminalModifica(per.getTerminalModifica());
-//        obj.setFechaHoraModifica(per.getFechaHoraModifica());
-//        return obj;
-//    }
     public static Actividad castEntidadNegocio(GpActividades per) {
         Actividad obj = new Actividad();
         obj.setId(per.getId());

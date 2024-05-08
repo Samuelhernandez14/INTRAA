@@ -10,160 +10,52 @@
     <ui:define name="bodyJR">
         <h:outputStylesheet name="css/gp-reportes.css"/>
         <h:outputScript name="js/calendar-localization.js"/>
-        <style type="text/css">
-            .responsivefix {overflow-y: scroll;max-height:100vh;max-width: 95%!important;margin-left: -2.5%!important;left: 5%!important;}
-            @media only screen and (max-width: 960px) { 
-                .responsivefix {height:90vh!important;}
-                .smallModal{
-                    width: 50%!important;
-                    left: 50%!important;
-                    margin-left: -25%!important;}
-            }
-
-        </style>
-
-        <div id="overlay">
-            <div class="loader">Cargando...</div>
-        </div>
         <center>
-            <h:form id="frmImpresionAutorizacion">
-                <p:remoteCommand name="remoteRefrescar" action="#{gpReporteBean.refrescar}" />
-                <p:toolbar>
-                    <f:facet name="left" >
-                        <div id="titulo_modulo">
-                            <div style="text-align: center;width: 100%;background:whitesmoke;" title="#{gpReporteBean.modulo.descripcion}">#{gpReporteBean.modulo.nombre}</div>
-                        </div>
-                        <div id="filtros_gp_reportes">
-                            <div id="fila1" class="d-flex">
-                                <div class="col-sm-4">
-                                    <p:outputLabel value="Desde" style="display:block;" for="fechaInicio" />
-                                    <p:calendar id="fechaInicio"
-                                                locale="es"
-                                                autocomplete="off"
-                                                navigator="true" showButtonPanel="true"
-                                                pattern="yyyy-MM-dd" class="calendario"
-                                                maxlength="10" showOn="both" binding="#{fechaDesde}"
-                                                value="#{gpReporteBean.paramConsulta.parametroConsulta2}">
-                                        <p:ajax event="dateSelect" listener="#{gpReporteBean.refrescar()}" update="barrasTarea" />
-                                        <f:validator validatorId="validarGpReporteFechaInicial" />
-                                        <f:attribute name="fechaHasta" value="#{fechaHasta}" />
-                                        <f:attribute name="tipoInforme" value="#{tipoInforme}" />
-                                    </p:calendar>
-                                </div>
-                                <div class="col-sm-4">
-                                    <p:outputLabel value="Hasta" style="display:block;" for="fechaFin" />
-                                    <p:calendar id="fechaFin" autocomplete="off" class="calendario"
-                                                locale="es" showButtonPanel="true"
-                                                navigator="true"
-                                                pattern="yyyy-MM-dd"
-                                                maxlength="10" showOn="both" binding="#{fechaHasta}"
-                                                value="#{gpReporteBean.paramConsulta.parametroConsulta3}">
-                                        <p:ajax event="dateSelect" listener="#{gpReporteBean.refrescar()}" update="barrasTarea" />
-                                        <f:validator validatorId="validarGpReporteFechaFinal" />
-                                        <f:attribute name="fechaDesde" value="#{fechaDesde}" />
-                                        <f:attribute name="tipoInforme" value="#{tipoInforme}" />
-                                    </p:calendar>
-                                </div>
-                                <div class="col-sm-4">
-                                    <p:outputLabel value="Asignado" style="display:block;"></p:outputLabel>
-                                    <p:selectOneMenu id="personasFiltro" value="#{gpReporteBean.personaFiltro}"
-                                                      var="per" style="float:left;" filter="true" filterMatchMode="startsWith">
-                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                        <f:selectItems value="#{gpReporteBean.listaPersonasFiltro}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona}" />
-                                        <p:ajax event="change" listener="#{gpReporteBean.refrescar()}" update="barrasTarea" />
-                                        <p:column>
-                                            <f:facet name="header">
-                                                <h:outputText value="Asignado"/>
-                                            </f:facet>
-                                            <h:outputText value="#{per.nombreCompleto}" />
-                                        </p:column>
-                                    </p:selectOneMenu>
-                                </div>
-                                <div class="col-sm-4">
-                                    <p:outputLabel value="Sede" style="padding-top:4px;"></p:outputLabel>
-                                    <p:selectOneMenu id="sedesFiltro" value="#{gpReporteBean.sedeFiltro}"
-                                                      var="s" style="float:left;" filter="true" filterMatchMode="startsWith">
-                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                        <f:selectItems value="#{gpReporteBean.listaSedes}" var="sede" itemLabel="#{sede.nombre}" itemValue="#{sede}" />
-                                        <p:ajax event="change" listener="#{gpReporteBean.refrescar()}" update="barrasTarea" />
-                                        <p:column>
-                                            <f:facet name="header">
-                                                <h:outputText value="Asignado"/>
-                                            </f:facet>
-                                            <h:outputText value="#{s.nombre}" />
-                                        </p:column>
-                                    </p:selectOneMenu>
-                                </div>
-                            </div>
-                            <div id="fila2" class="d-flex">
-                                <div class="col-sm-4">
-                                    <p:outputLabel value="Proyecto" style="display:block;"></p:outputLabel>
-                                    <p:selectOneMenu value="#{gpReporteBean.proyectoFiltro}"
-                                                      var="p" style="float:left;" filter="true" filterMatchMode="startsWith">
-                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                        <f:selectItems value="#{gpReporteBean.listaProyectos}" var="proyecto" itemLabel="#{proyecto.nombre}" itemValue="#{proyecto}" />
-                                        <p:ajax event="change" listener="#{gpReporteBean.refrescar()}" update="barrasTarea" />
-                                        <p:column>
-                                            <f:facet name="header">
-                                                <h:outputText value="Nombre del proyecto"/>
-                                            </f:facet>
-                                            <h:outputText value="#{p.nombre}" />
-                                        </p:column>
-                                        <p:ajax listener="#{gpReporteBean.cargarAgrupacionesFiltro}" update="agrupadorFiltro" />
-                                    </p:selectOneMenu>
-                                </div>
-                                <div class="col-sm-4">
-                                    <p:outputLabel value="Carpeta"  style="display:block;"></p:outputLabel>
-                                    <p:selectOneMenu id="agrupadorFiltro" label="Carpeta" value="#{gpReporteBean.agrupadorFiltro}" editable="fase" style="width: 100%;float: left;">
-                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" />
-                                        <f:selectItems value="#{gpReporteBean.listaAgrupadores}" var="agrupador" itemValue="#{agrupador}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
-                                        <p:ajax event="change" listener="#{gpReporteBean.refrescar()}" update="barrasTarea" />
-                                    </p:selectOneMenu>
-                                </div>
-                                <div class="col-sm-4">
-                                    <p:outputLabel value="Tipo" style="display:block;"/>
-                                    <p:selectOneMenu  value="#{gpReporteBean.tipo}" binding="#{tipoInforme}" >
-                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                        <f:selectItem itemLabel="Diario" itemValue="0"  />
-                                        <f:selectItem itemLabel="Mensual" itemValue="2" />
-                                        <f:selectItem itemLabel="Anual" itemValue="3" />
-                                        <p:ajax update="fechaFin" listener="#{gpReporteBean.refrescar()}" />
-                                    </p:selectOneMenu>
-                                </div>
-                                <div class="col-sm-4">
-                                    <p:outputLabel value="Área" style="display:block;" for="fechaFin" />
-                                    <p:selectOneMenu style="width: 85%;" value="#{gpReporteBean.paramConsulta.parametroConsulta9}">
-                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                        <f:selectItems value="#{gpReporteBean.listaAreas}" var="area" itemValue="#{area.id}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
-                                        <p:ajax event="change" listener="#{gpReporteBean.refrescar()}" update="barrasTarea" />
-                                    </p:selectOneMenu>
-                                </div>
-                            </div>
-                        </div>
-                    </f:facet>
-                </p:toolbar>
-                <div id="reportes" class="p-grid" style="padding:2px;">
-                    <div class="contenedor-grafica-tareas scrollbar style-1">
-                        <p:barChart id="barrasTarea" model="#{gpReporteBean.modeloTareas}" style="#{gpReporteBean.estiloModeloBarras}" />
-                    </div>
-                    <div class="contenedor-grafica-actividades scrollbar style-1">
-                        <p:barChart styleClass="grafica-actividades" id="barrasActividades" model="#{gpReporteBean.modeloActividades}" style="#{gpReporteBean.estiloModeloBarras}" />
-                    </div>
-                    <div style="width:25%;float:left;background: #e8e8e8; height:330px;">
-                        <div style="max-width:250px;"><p:pieChart model="#{gpReporteBean.modeloTorta}" style="width:100%;height:300px" /></div>
-                    </div>
-                </div>
-                <script>
-                    function extender() {
-                        this.cfg.seriesDefaults = {
-                            showMarker: true,
-                            renderer: $.jqplot.BarRenderer,
-                            pointLabels: {show: true, location: 'n', ypadding: 0, hideZeros: true}
-                        };
-                    }
-                </script>
+            <h:form id="frmImpresionAutorizacion" style="width: 85vw">
+                <p:panel header="Reportes de Gestiones">
+                    <p:panelGrid>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Desde" for="fechaInicio" />
+                            </p:column>
+                            <p:column class="ui-g-4">
+                                <p:datePicker id="fechaInicio" locale="es" showIcon="true" pattern="yyyy-MM-dd" 
+                                              yearNavigator="true" monthNavigator="true" 
+                                              value="#{gpReporteBean.paramConsulta.parametroConsulta1}" />
+                            </p:column>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Hasta" for="fechaFin" />
+                            </p:column>
+                            <p:column class="ui-g-4">
+                                <p:datePicker id="fechaFin" locale="es" showIcon="true" pattern="yyyy-MM-dd" 
+                                              yearNavigator="true" monthNavigator="true" 
+                                              value="#{gpReporteBean.paramConsulta.parametroConsulta2}" />
+                            </p:column>
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Asignado" for="asignado"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
+                                <p:selectOneMenu id="asignado" value="#{gpReporteBean.paramConsulta.parametroConsulta3}" style="width: 99%;" filter="true" filterMatchMode="startsWith">
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                    <f:selectItems value="#{gpReporteBean.listaPersonas}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona.id}" />
+                                </p:selectOneMenu>
+                            </p:column>
+                            <p:column class="ui-widget-header ui-g-2">
+                                <p:outputLabel value="Proyecto" for="proyecto"/>
+                            </p:column>
+                            <p:column class="ui-g-4">
+                                <p:selectOneMenu id="proyecto" value="#{gpReporteBean.paramConsulta.parametroConsulta4}"
+                                                 style="width: 99%;" filter="true" filterMatchMode="startsWith">
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                    <f:selectItems value="#{gpReporteBean.listaProyectos}" var="proyecto" itemLabel="#{proyecto.nombre}" itemValue="#{proyecto.id}" />
+                                </p:selectOneMenu>
+                            </p:column>
+                        </p:row>
+                    </p:panelGrid>
+                </p:panel>
             </h:form>
-
         </center>
     </ui:define>
 </ui:composition>

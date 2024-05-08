@@ -242,11 +242,11 @@ public class ActividadBean extends Url {
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
         getActividadServicio().Accion(this);
+        procesoFinal();
     }
 
     public void listar() {
-        super.setAccion(Url.ACCION_LISTAR);
-        procesoFinal();
+        super.setAccion(Url.ACCION_LISTAR);        
     }
 
     public void ver(int _id) {
@@ -288,13 +288,7 @@ public class ActividadBean extends Url {
         getObjeto().setId(_id);
         super.setAccion(ACCION_EDITAR);
         getActividadServicio().Accion(this);
-        /*if (getObjeto().getTarea() != null) {
-            getObjeto().setTarea(getHashTareas().get(getObjeto().getTarea().getId()));
-        }
-        if (getObjeto().getPersona() != null) {
-            getObjeto().setPersona(getHashPersonas().get(getObjeto().getPersona().getId()));
-        }*/
-        PrimeFaces.current().ajax().update("frmEditar:panelEditar");
+        PrimeFaces.current().ajax().update("frmEditar");
         PrimeFaces.current().executeScript("PF('dialogoEditar').show()");
         procesoFinal();
     }

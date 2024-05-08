@@ -33,7 +33,7 @@
                         <p:commandButton rendered="#{actividadBean.accionCrear}" title="Crear" actionListener="#{actividadBean.crear()}" icon="ui-icon-document"/>
                         <h:commandLink class="ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only">
                             <p:commandButton icon="ui-icon-excel"/>
-                            <p:dataExporter type="xls" preProcessor="#{actividadBean.postProcessXLS}" postProcessor="#{actividadBean.postProcessXLS}"
+                            <p:dataExporter type="csv"
                                             target="tablaRegistros" fileName="intrasavia-actividades" />
                         </h:commandLink>
                     </f:facet>
@@ -48,10 +48,10 @@
                              rowKey="#{obj.id}" reflow="true">
                     <p:column headerText="Proyecto" class="mw100" filterBy="#{obj.proyecto.id}" >
                         <f:facet name="filter" >
-                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" value="#{actividadBean.objeto.proyecto}"
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" value="#{actividadBean.objeto.proyecto.id}"
                                              var="p" style="width:88%" filter="true" filterMatchMode="startsWith">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItems value="#{actividadBean.listaProyectosFiltro}" var="proyecto" itemLabel="#{proyecto.nombre}" itemValue="#{proyecto}" />
+                                <f:selectItems value="#{actividadBean.listaProyectosFiltro}" var="proyecto" itemLabel="#{proyecto.nombre}" itemValue="#{proyecto.id}" />
                                 <p:column>
                                     <f:facet name="header">
                                         <h:outputText value="Nombre del proyecto"/>
@@ -198,7 +198,7 @@
                                 <p:outputLabel value="Proyecto" for="proyecto"/>
                             </p:column>
                             <p:column class="ui-g-10">
-                                <p:selectOneMenu id="proyecto" label="Proyecto" value="#{actividadBean.objeto.proyecto}" editable="fase" required="true" requiredMessage="Proyecto : Este campo es obligatorio." style="width:300px;">  
+                                <p:selectOneMenu id="proyecto" label="Proyecto" value="#{actividadBean.objeto.proyecto}" converter="proyectoConverterActividad" editable="fase" required="true" requiredMessage="Proyecto : Este campo es obligatorio." style="width:300px;">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{actividadBean.listaProyectos}" var="proyecto" itemValue="#{proyecto}" itemLabel="#{proyecto.nombre}" itemDescription="#{proyecto.descripcion}"/>
                                     <p:ajax listener="#{actividadBean.cargarTareas}" update="agrupadorTarea" />
@@ -210,7 +210,7 @@
                                 <p:outputLabel value="Tarea" for="agrupadorTarea"/>
                             </p:column>
                             <p:column class="ui-g-10">
-                                <p:selectOneMenu id="agrupadorTarea" required="true" style="width: 50%;" value="#{actividadBean.objeto.tarea}">
+                                <p:selectOneMenu id="agrupadorTarea" required="true" converter="tareaConverterActividad" style="width: 50%;" value="#{actividadBean.objeto.tarea}">
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                     <f:selectItems value="#{actividadBean.listaTareasCrear}" var="tarea" itemValue="#{tarea}" itemLabel="#{tarea.nombre}" itemDescription="#{tarea.descripcion}"/>
                                 </p:selectOneMenu>
@@ -229,9 +229,8 @@
                                 <p:outputLabel value="Tiempo" for="tiempo"/>
                             </p:column>
                             <p:column class="ui-g-4">
-                                <p:inputNumber id="tiempo" value="#{actividadBean.objeto.tiempo}" minValue="0" maxValue="1440" decimalPlaces="0" maxlength="4"
+                                <p:inputNumber id="tiempo" value="#{actividadBean.objeto.tiempo}" minValue="30" maxValue="1440" decimalPlaces="0" maxlength="4"
                                                symbol="min" symbolPosition="s" emptyValue="sign" required="true">
-                                    <f:validator validatorId="validarTiempoActividad" />
                                 </p:inputNumber>
                             </p:column>
                         </p:row>
@@ -261,7 +260,7 @@
             <p:dialog header="Editar" widgetVar="dialogoEditar" width="88%" appendTo="@(body)" modal="true">
                 <p:scrollPanel mode="native" >
                     <h:form id="frmEditar">
-                        <p:panelGrid id="panelEditar" style="width:98%;margin:5px 5px">
+                        <p:panelGrid id="panelEditar">
                             <h:inputHidden id="id" value="#{actividadBean.objeto.id}" />
                             <p:row>
                                 <p:column class="ui-widget-header ui-g-2">
@@ -295,7 +294,7 @@
                                     <p:outputLabel value="Tiempo" for="tiempo"/>
                                 </p:column>
                                 <p:column class="ui-g-2">
-                                    <p:inputNumber id="tiempo" value="#{actividadBean.objeto.tiempo}" minValue="1" maxValue="1440" decimalPlaces="0" maxlength="4"
+                                    <p:inputNumber id="tiempo" value="#{actividadBean.objeto.tiempo}" minValue="30" maxValue="1440" decimalPlaces="0" maxlength="4"
                                                    symbol="min" symbolPosition="s" emptyValue="sign" required="true" />
                                 </p:column>
                             </p:row>
@@ -304,7 +303,7 @@
                                     <p:outputLabel value="Descripción" for="descripcion"/>
                                 </p:column>
                                 <p:column class="ui-g-10">
-                                    <p:inputTextarea id="descripcion" label="Descripción" value="#{actividadBean.objeto.descripcion}" cols="135" maxlength="2048"/>
+                                    <p:inputTextarea id="descripcion" label="Descripción" value="#{actividadBean.objeto.descripcion}" cols="135" maxlength="2048" style="width: 99%"/>
                                 </p:column>
                             </p:row>
                             <f:facet name="footer">
