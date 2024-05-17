@@ -20,6 +20,7 @@ import com.saviasaludeps.intrasavia.ejb.entidades.GpTareas;
 import com.saviasaludeps.intrasavia.ejb.entidades.IntPersonas;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.gestion.TareaRemoto;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -822,6 +823,38 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
             cerrarEntityManager();
         }
         return pendientesCierre;
+    }
+
+    @Override
+    public List<Tarea> consultarParaReporte(ParamConsulta paramConsulta) throws Exception {
+        List<Tarea> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM GpTareas t "
+                    + "WHERE 1 = 1 ";
+
+            if (paramConsulta.getParametroConsulta1() != null) {
+                strQuery += " AND t.fechaInicio >= '" + (LocalDate) paramConsulta.getParametroConsulta1() + "'";
+            }
+            if (paramConsulta.getParametroConsulta3() != null) {
+                strQuery += " AND t.personasId.id = " + (String) paramConsulta.getParametroConsulta3();
+            }
+            if (paramConsulta.getParametroConsulta4() != null) {
+                strQuery += " AND t.gpAgrupadoresId.gpProyectosId.id = " + (String) paramConsulta.getParametroConsulta4();
+            }
+            strQuery += " ORDER BY t.id ASC";
+            Query query = getEntityManager().createQuery(strQuery);
+            List<GpTareas> list = query.getResultList();
+            for (GpTareas tarea : list) {
+                listResult.add(castEntidadNegocio(tarea));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
     }
 
 }

@@ -128,4 +128,12 @@ public interface TareaRemoto {
      */
     int validarPendientesPorTarea(int idAgrupador) throws Exception;
     
+    /**
+     * Consulta las tareas para reportes
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
+    List<Tarea> consultarParaReporte(ParamConsulta paramConsulta) throws Exception;
+    
 }

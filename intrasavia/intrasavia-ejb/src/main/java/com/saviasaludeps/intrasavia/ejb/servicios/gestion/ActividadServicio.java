@@ -16,6 +16,7 @@ import com.saviasaludeps.intrasavia.ejb.entidades.GpAgrupadores;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpProyectos;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpTareas;
 import com.saviasaludeps.intrasavia.ejb.entidades.IntPersonas;
+import static com.saviasaludeps.intrasavia.ejb.servicios.gestion.TareaServicio.castEntidadNegocio;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.gestion.ActividadRemoto;
 import java.util.ArrayList;
@@ -382,6 +383,35 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
         per.setTerminalModifica(obj.getTerminalModifica());
         per.setFechaHoraModifica(obj.getFechaHoraModifica());
         return per;
+    }
+
+    @Override
+    public List<Actividad> consultarParaReporte(ParamConsulta paramConsulta) throws java.lang.Exception {
+         List<Actividad> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM GpActividades a "
+                    + "WHERE 1 = 1 ";
+            
+            if (paramConsulta.getParametroConsulta1() != null) {
+                strQuery += "AND a.personaId >= '" + (String) paramConsulta.getParametroConsulta1();
+            }
+            if (paramConsulta.getParametroConsulta2() != null) {
+                strQuery += "AND a.fechaHora >= '" + (String) paramConsulta.getParametroConsulta2() +"'";
+            }
+            strQuery += "ORDER BY a.id ASC";
+            Query query = getEntityManager().createQuery(strQuery);
+            List<GpActividades> list = query.getResultList();
+            for (GpActividades per : list) {
+                listResult.add(castEntidadNegocio(per));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
     }
 
 }

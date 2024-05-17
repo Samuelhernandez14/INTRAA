@@ -78,5 +78,12 @@ public interface ActividadRemoto {
      * @throws Exception 
      */
     List<Actividad> consultarTodas(int empresaId, Integer proyectoId, Integer tareaId) throws Exception;
+    /**
+     * consultar las actividades para reporte
+     * @param paramConsulta
+     * @return
+     * @throws Exception 
+     */
+    List<Actividad> consultarParaReporte(ParamConsulta paramConsulta) throws Exception;
     
 }
