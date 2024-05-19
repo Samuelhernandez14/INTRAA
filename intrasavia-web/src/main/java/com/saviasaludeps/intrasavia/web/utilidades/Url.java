@@ -47,7 +47,7 @@ public class Url implements Serializable {
     public static final char ACCION_ADICIONAL_10 = 'Y';
     public static final char ACCION_ADICIONAL_11 = 'Z';
 
-    private ParamConsulta paramConsulta;
+    public ParamConsulta paramConsulta;
 
     public Url() {
         FacesContext context = javax.faces.context.FacesContext.getCurrentInstance();

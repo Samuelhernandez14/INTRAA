@@ -11,11 +11,9 @@ import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import com.saviasaludeps.intrasavia.web.gestion.servicio.GPReporteServicioIface;
-import java.io.Console;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -28,6 +26,7 @@ import org.primefaces.model.charts.axes.cartesian.CartesianScales;
 import org.primefaces.model.charts.axes.cartesian.linear.CartesianLinearAxes;
 import org.primefaces.model.charts.axes.cartesian.linear.CartesianLinearTicks;
 import org.primefaces.model.charts.bar.*;
+import org.primefaces.model.charts.pie.PieChartDataSet;
 import org.primefaces.model.charts.pie.PieChartModel;
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -42,13 +41,12 @@ public class GPReporteBean extends Url {
     private List<Proyecto> listaProyectos;
     private List<Tarea> listaTareas;
     private List<Actividad> listaActividad;
-    List<Number> listaEstados = new ArrayList<>();
     private BarChartModel graficaBarraTareas;
     private PieChartModel graficaTortaTareas;
     private boolean mostrarGraficas;
     private Date fechaInicio;
     private Date fechaFin;
-   
+
     //Listas Auxiliares
     public GPReporteBean() {
         this.setParamConsulta(new ParamConsulta());
@@ -83,55 +81,78 @@ public class GPReporteBean extends Url {
         this.graficaBarraTareas = new BarChartModel();
         ChartData dataBarra = new ChartData();
         this.graficaTortaTareas = new PieChartModel();
+        ChartData dataTorta = new ChartData();
+        List<Number> listaDataTorta = new ArrayList<>();
+        PieChartDataSet tortaConjunto = new PieChartDataSet();
+        List<String> titulosTorta = new ArrayList<>();
         List<String> titulos = new ArrayList();
         boolean agregarTitulo = true;
         Date fechaInicio = casterarLocalDateToDate((LocalDate) this.getParamConsulta().getParametroConsulta1());
-        Date fechaFin = casterarLocalDateToDate((LocalDate) this.getParamConsulta().getParametroConsulta2());  
+        Date fechaFin = casterarLocalDateToDate((LocalDate) this.getParamConsulta().getParametroConsulta2());
         int tipo = calcularTiempos(fechaInicio, fechaFin);
+        
+        //Colores
+        List<String> listaColores = new ArrayList<>();
+        listaColores.add("rgb(255, 99, 132)");
+        listaColores.add("rgb(75, 192, 192)");
+        listaColores.add("rgb(255, 205, 86)");
+        listaColores.add("rgb(201, 203, 207)");
+        listaColores.add("rgb(54, 162, 235)");
+        
         for (int i = 0; i <= 4; i++) {
             List<Number> listaDataBarraTareas = new ArrayList<>();
-            int contadorBarraTareas = 0;
-            Calendar calInicio = calcularTiempoCalendar(fechaInicio,0);
-            Calendar calFin = calcularTiempoCalendar(fechaFin,1);
-              while(calInicio.getTime().before(fechaFin)){
-                  for (Tarea tarea : getListaTareas()) {
-                      if (tarea.getFechaHoraCrea().after(calInicio.getTime())
-                              && tarea.getFechaHoraCrea().before(calFin.getTime())
-                              && tarea.getEstado() == i) {
-                          contadorBarraTareas++;
-                          contadorE(tarea.getEstado(), 0);
-                      }
-//                    if (tarea.getEstado() == i) {
-//                        //Llenar torta
-//                    }
+            Calendar calInicio = calcularTiempoCalendar(fechaInicio, 0);
+            Calendar calFin = calcularTiempoCalendar(fechaFin, 1);
+            int contadorTorta = 0;
+            boolean continuar = true;
+            while (continuar) {
+                if (!calInicio.getTime().before(fechaFin)) {
+                    continuar = false;
+                }
+                int contadorBarraTareas = 0;
+                for (Tarea tarea : getListaTareas()) {
+                    if (tarea.getFechaInicio().after(fechaFin)) {
+                        break;
+                    }
+                    long inicio = tarea.getFechaInicio().getTime();
+                    long inicioC = calInicio.getTimeInMillis();
+                    if (inicioC == inicio && tarea.getEstado() == i) {
+                        contadorBarraTareas++;
+                        contadorTorta++;
+                    }
                 }
                 listaDataBarraTareas.add(contadorBarraTareas);
                 if (tipo == 0) {
                     if (agregarTitulo) {
                         titulos.add(formatoMes.format(calInicio.getTime()));
-                        
-                    }                    
+                    }
                     calInicio.add(Calendar.MONTH, 1);
                     calFin.add(Calendar.MONTH, 1);
                 } else {
                     if (agregarTitulo) {
                         titulos.add(formatoDia.format(calInicio.getTime()));
-                    } 
+                    }
                     calInicio.add(Calendar.DAY_OF_WEEK, 1);
                     calFin.add(Calendar.DAY_OF_WEEK, 1);
                 }
             }
+            listaDataTorta.add(contadorTorta);
             BarChartDataSet barraConjunto = new BarChartDataSet();
-            barraConjunto.setLabel((obtenerLabelEstado(i)));
-            barraConjunto.setData(listaEstados);
+            barraConjunto.setBackgroundColor(listaColores.get(i));
+            String label = (obtenerLabelEstado(i));
+            barraConjunto.setLabel(label);
+            barraConjunto.setData(listaDataBarraTareas);
             dataBarra.addChartDataSet(barraConjunto);
+            titulosTorta.add(label);
             agregarTitulo = false;
         }
-    
+        
+        
+
         //opciones
         BarChartOptions options = new BarChartOptions();
         options.setMaintainAspectRatio(false);
-        
+
         CartesianScales cScales = new CartesianScales();
         CartesianLinearAxes linearAxes = new CartesianLinearAxes();
         CartesianLinearTicks ticks = new CartesianLinearTicks();
@@ -141,16 +162,24 @@ public class GPReporteBean extends Url {
         options.setScales(cScales);
         linearAxes.setBeginAtZero(true);
         
+        //Data para barra tareas
         dataBarra.setLabels(titulos);
         this.graficaBarraTareas.setData(dataBarra);
         this.graficaBarraTareas.setOptions(options);
+        
+        //Data para torta
+        tortaConjunto.setData(listaDataTorta);
+        tortaConjunto.setBackgroundColor(listaColores);
+        dataTorta.addChartDataSet(tortaConjunto);
+        dataTorta.setLabels(titulosTorta);
+        this.graficaTortaTareas.setData(dataTorta);
         setMostrarGraficas(true);
     }
-    
+
     public Date casterarLocalDateToDate(LocalDate local) {
         return Date.from(local.atStartOfDay(ZoneId.systemDefault()).toInstant());
     }
-    
+
     public Calendar calcularTiempoCalendar(Date fecha, int tipo) {
         Calendar cal = Calendar.getInstance();
         cal.setTime(fecha);
@@ -166,11 +195,11 @@ public class GPReporteBean extends Url {
             cal.set(Calendar.MILLISECOND, 999);
         }
         return cal;
-        
+
     }
-    
+
     public String obtenerLabelEstado(int estado) {
-        switch(estado) {
+        switch (estado) {
             case 0:
                 return "Pendiente";
             case 1:
@@ -286,38 +315,7 @@ public class GPReporteBean extends Url {
         this.fechaFin = fechaFin;
     }
 
-    private List<Number> contadorE(int numero, int tipo) {
-        int estado1 = 0;
-        int estado2 = 0;
-        int estado3 = 0;
-        int estado4 = 0;
-        int estado5 = 0;
+    
 
-        if (tipo == 0) {
-            // Diagrama de barras
-            if (numero == 0) {
-                estado1 += 1;
-            } else if (numero == 1) {
-                estado2 += 1;
-            } else if (numero == 2) {
-                estado3 += 1;
-            } else if (numero == 3) {
-                estado4 += 1;
-            } else if (numero == 4) {
-                estado5 += 1;
-            }
-
-            listaEstados.add(estado1);
-            listaEstados.add(estado2);
-            listaEstados.add(estado3);
-            listaEstados.add(estado4);
-            listaEstados.add(estado5);
-
-        } else {
-            //diagrama de tortas
-            
-        }
-        return listaEstados;
-    }
-
+    
 }

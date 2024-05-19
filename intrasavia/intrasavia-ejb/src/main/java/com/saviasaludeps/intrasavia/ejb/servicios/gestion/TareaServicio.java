@@ -841,11 +841,11 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
             if (paramConsulta.getParametroConsulta4() != null) {
                 strQuery += " AND t.gpAgrupadoresId.gpProyectosId.id = " + (String) paramConsulta.getParametroConsulta4();
             }
-            strQuery += " ORDER BY t.id ASC";
+            strQuery += " ORDER BY t.fechaInicio ASC";
             Query query = getEntityManager().createQuery(strQuery);
             List<GpTareas> list = query.getResultList();
             for (GpTareas tarea : list) {
-                listResult.add(castEntidadNegocio(tarea));
+                listResult.add(castEntidadNegocioReporte(tarea));
             }
         } catch (NoResultException e) {
             listResult = new ArrayList();
@@ -855,6 +855,14 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
             cerrarEntityManager();
         }
         return listResult;
+    }
+    
+    private Tarea castEntidadNegocioReporte(GpTareas entidad) {
+        Tarea negocio = new Tarea();
+        negocio.setEstado(entidad.getEstado());
+        negocio.setFechaInicio(entidad.getFechaInicio());
+        negocio.setFechaFin(entidad.getFechaFin());
+        return negocio;
     }
 
 }
