@@ -341,9 +341,8 @@ public class OrdenBean extends Url implements Serializable{
         super.setAccion(ACCION_VER);
         getOrdenServicio().Accion(this);
         listaDetalles = objeto.getListaOrdenDetalles();
-        PrimeFaces.current().ajax().update("frmVer:panelVer");
+        PrimeFaces.current().ajax().update("frmVer");
         PrimeFaces.current().executeScript("PF('dialogoVer').show()");
-//        PrimeFaces.current().ajax().update("frmVer:detalles");
         procesoFinal();
     }
     
@@ -401,7 +400,7 @@ public class OrdenBean extends Url implements Serializable{
         super.setAccion(ACCION_GUARDAR);
         getOrdenServicio().Accion(this);
         if (!super.isError()) {
-            PrimeFaces.current().ajax().update("PF('dialogoCrear').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoCrear').hide();");
         }
         procesoFinal();
     }
@@ -420,7 +419,7 @@ public class OrdenBean extends Url implements Serializable{
                 getObjeto().setProveedor(getHashProveedores().get(getObjeto().getProveedor().getId()));
             }
             inicialEncabezadoEditar();
-            PrimeFaces.current().ajax().update("frmEditar:panelEditar");
+            PrimeFaces.current().ajax().update("frmEditar");
             PrimeFaces.current().executeScript("PF('dialogoEditar').show()");
         } else {
             addError("Este registro no se puede editar");
@@ -463,7 +462,7 @@ public class OrdenBean extends Url implements Serializable{
             addError("Este registro no se puede editar");
         }
         if (!super.isError()) {
-            PrimeFaces.current().ajax().update("PF('dialogoEditar').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoEditar').hide();");
         }
         procesoFinal();
     }
@@ -494,7 +493,7 @@ public class OrdenBean extends Url implements Serializable{
             super.addError("No es posible adicionar detalle");
         }
         if (!super.isError()) {
-            PrimeFaces.current().ajax().update("PF('dialogoCrearDetalle').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoCrearDetalle').hide();");
             PrimeFaces.current().ajax().update("frmCrear:detalles");
             PrimeFaces.current().ajax().update("frmEditar:detalles");
         }

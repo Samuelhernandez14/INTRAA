@@ -44,14 +44,14 @@
                         </f:facet>
                         <h:outputText value="#{obj.estadoStr}" title="#{obj.estadoStr}"/>
                     </p:column>
-                    
+
                     <p:column headerText="Nombre" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}" style="text-align: center">
                         <f:facet name="filter">
                             <p:inputText label="Nombre" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
                         <h:outputText value="#{obj.nombre}" title="#{obj.nombre}"/>
                     </p:column>
-                    
+
                     <p:column headerText="Descripción" sortBy="#{obj.descripcion}" filterBy="#{obj.descripcion}">
                         <f:facet name="filter">
                             <p:inputText label="Descripción" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
@@ -64,13 +64,13 @@
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                         </h:outputText>
                     </p:column>
-                    
+
                     <p:column headerText="Fecha Final" sortBy="#{obj.fechaFinal}" style="width:70px;text-align: center;">                        
                         <h:outputText value="#{obj.fechaFinal}" title="Registro: #{obj.fechaFinal}">
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                         </h:outputText>
                     </p:column>
-                    
+
                     <p:column headerText="Fecha Despliegue" sortBy="#{obj.fechaDespliegue}" style="width:70px;text-align: center;">                        
                         <h:outputText value="#{obj.fechaDespliegue}" title="Registro: #{obj.fechaDespliegue}">
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
@@ -130,7 +130,7 @@
                                         <p:outputLabel value="Fecha Inicio" for="fechaInicio"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:calendar id="fechaInicio" label="Fecha Inicio" inputStyle="width: 40%"
+                                        <p:calendar id="fechaInicio" label="Fecha Inicio" inputStyle="width: 99%"
                                                     navigator="true" pattern="yyyy-MM-dd"  value="#{gpSprintBean.objeto.fechaInicio}" 
                                                     size="7" maxlength="10" required="true" requiredMessage="La fecha Inicio: este campo es obligatorio">
                                         </p:calendar>
@@ -139,7 +139,7 @@
                                         <p:outputLabel value="Fecha Final" for="fechaFinal"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:calendar id="fechaFinal" label="Fecha Final" inputStyle="width: 40%"
+                                        <p:calendar id="fechaFinal" label="Fecha Final" inputStyle="width: 99%"
                                                     navigator="true" pattern="yyyy-MM-dd"  value="#{gpSprintBean.objeto.fechaFinal}" 
                                                     size="7" maxlength="10">
                                         </p:calendar>
@@ -150,7 +150,7 @@
                                         <p:outputLabel value="Fecha Inicio Real" for="fechaInicioReal"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:calendar id="fechaInicioReal" label="Fecha Inicio Real" inputStyle="width: 40%"
+                                        <p:calendar id="fechaInicioReal" label="Fecha Inicio Real" inputStyle="width: 99%"
                                                     navigator="true" pattern="yyyy-MM-dd"  value="#{gpSprintBean.objeto.fechaInicioReal}" 
                                                     size="7" maxlength="10">
                                         </p:calendar>
@@ -159,7 +159,7 @@
                                         <p:outputLabel value="Fecha Fin Real" for="fechaFinReal"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:calendar id="fechaFinReal" label="Fecha Fin Real" inputStyle="width: 40%"
+                                        <p:calendar id="fechaFinReal" label="Fecha Fin Real" inputStyle="width: 99%"
                                                     navigator="true" pattern="yyyy-MM-dd"  value="#{gpSprintBean.objeto.fechaFinReal}" 
                                                     size="7" maxlength="10">
                                         </p:calendar>
@@ -170,7 +170,7 @@
                                         <p:outputLabel value="Fecha Despliegue" for="fechaDespliegue"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:calendar id="fechaDespliegue" label="Fecha Despliegue" inputStyle="width: 40%"
+                                        <p:calendar id="fechaDespliegue" label="Fecha Despliegue" inputStyle="width: 99%"
                                                     navigator="true" pattern="yyyy-MM-dd"  value="#{gpSprintBean.objeto.fechaDespliegue}" 
                                                     size="7" maxlength="10">
                                         </p:calendar>
@@ -381,7 +381,7 @@
                                         <p:outputLabel value="Fecha Inicio" for="fechaInicio"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:calendar id="fechaInicio" label="Fecha Inicio" inputStyle="width: 40%"
+                                        <p:calendar id="fechaInicio" label="Fecha Inicio" inputStyle="width: 99%"
                                                     navigator="true" pattern="yyyy-MM-dd"  value="#{gpSprintBean.objeto.fechaInicio}" 
                                                     size="7" maxlength="10" required="true" requiredMessage="La fecha Inicio: este campo es obligatorio">
                                         </p:calendar>
@@ -390,7 +390,7 @@
                                         <p:outputLabel value="Fecha Final" for="fechaFinal"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:calendar id="fechaFinal" label="Fecha Final" inputStyle="width: 50%"
+                                        <p:calendar id="fechaFinal" label="Fecha Final" inputStyle="width: 99%"
                                                     navigator="true" pattern="yyyy-MM-dd"  value="#{gpSprintBean.objeto.fechaFinal}" 
                                                     size="7" maxlength="10">
                                         </p:calendar>
@@ -401,7 +401,7 @@
                                         <p:outputLabel value="Fecha Inicio Real" for="fechaInicioReal"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:calendar id="fechaInicioReal" label="Fecha Inicio Real" inputStyle="width: 40%"
+                                        <p:calendar id="fechaInicioReal" label="Fecha Inicio Real" inputStyle="width: 99%"
                                                     navigator="true" pattern="yyyy-MM-dd"  value="#{gpSprintBean.objeto.fechaInicioReal}" 
                                                     size="7" maxlength="10">
                                         </p:calendar>
@@ -410,7 +410,7 @@
                                         <p:outputLabel value="Fecha Fin Real" for="fechaFinReal"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:calendar id="fechaFinReal" label="Fecha Fin Real" inputStyle="width: 50%"
+                                        <p:calendar id="fechaFinReal" label="Fecha Fin Real" inputStyle="width: 99%"
                                                     navigator="true" pattern="yyyy-MM-dd"  value="#{gpSprintBean.objeto.fechaFinReal}" 
                                                     size="7" maxlength="10">
                                         </p:calendar>
@@ -421,7 +421,7 @@
                                         <p:outputLabel value="Fecha Despliegue" for="fechaDespliegue"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:calendar id="fechaDespliegue" label="Fecha Despliegue" inputStyle="width: 40%"
+                                        <p:calendar id="fechaDespliegue" label="Fecha Despliegue" inputStyle="width: 99%"
                                                     navigator="true" pattern="yyyy-MM-dd"  value="#{gpSprintBean.objeto.fechaDespliegue}" 
                                                     size="7" maxlength="10">
                                         </p:calendar>
@@ -483,52 +483,48 @@
                         <div align="right">
                             <p:commandButton title="Refrescar" actionListener="#{gpSprintBean.refrescarSolicitudes()}" oncomplete="PF('tablaWidgetSolicitudes').filter()" icon="ui-icon-refresh"/>
                         </div>
-                        <p:panelGrid id="panelSolicitudLista" style="height:auto;" columns="10">
-                            <p:row>
-                                <p:dataTable id="tablaRegistrosSolicitudes" widgetVar="tablaWidgetSolicitudes" var="solicitud" value="#{gpSprintBean.lazySolicitudes}" rowKey="#{solicitud.id}"
-                                             rows="#{gpSprintBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
-                                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
-                                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                                             rowsPerPageTemplate="5,10,30,50,100" style="align-items: center"
-                                             emptyMessage="No se encontraron registros" selectionMode="single">
-                                    <p:ajax event="rowSelect" listener="#{gpSprintBean.onRowSelectSolicitud}" />
-                                    <p:column headerText="Id" sortBy="#{solicitud.id}" filterBy="#{solicitud.id}">
-                                        <f:facet name="filter">
-                                            <p:inputText label="Id" maxlength="128" style="width: 95%;" onchange="PF('tablaWidgetSolicitudes').filter()"/>
-                                        </f:facet>
-                                        <h:outputText value="#{solicitud.id}"/>
-                                    </p:column>
-                                    <p:column headerText="Nombre" sortBy="#{solicitud.nombre}" filterBy="#{solicitud.nombre}">
-                                        <f:facet name="filter">
-                                            <p:inputText label="Nombre" maxlength="128" style="width: 95%;" onchange="PF('tablaWidgetSolicitudes').filter()"/>
-                                        </f:facet>
-                                        <h:outputText value="#{solicitud.nombre}"/>
-                                    </p:column>
-                                    <p:column headerText="Tipo" sortBy="#{solicitud.tipo}" filterBy="#{solicitud.tipo}">
-                                        <f:facet name="filter">
-                                            <p:selectOneMenu onchange="PF('tablaWidgetSolicitudes').filter()">
-                                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                                <f:selectItem itemLabel=" Mejora " itemValue="1" />
-                                                <f:selectItem itemLabel=" Normativa " itemValue="2" />
-                                                <f:selectItem itemLabel=" Nueva " itemValue="3" />
-                                            </p:selectOneMenu>
-                                        </f:facet>
-                                        <h:outputText value="#{solicitud.tipoStr}"/>
-                                    </p:column>
-                                    <p:column headerText="Prioridad" sortBy="#{solicitud.prioridad}" filterBy="#{solicitud.prioridad}">
-                                        <f:facet name="filter">
-                                            <p:selectOneMenu onchange="PF('tablaWidgetSolicitudes').filter()">
-                                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                                <f:selectItem itemLabel=" Baja " itemValue="1" />
-                                                <f:selectItem itemLabel=" Media " itemValue="2" />
-                                                <f:selectItem itemLabel=" Alta " itemValue="3" />
-                                            </p:selectOneMenu>
-                                        </f:facet>
-                                        <h:outputText value="#{solicitud.prioridadStr}"/>
-                                    </p:column>
-                                </p:dataTable>
-                            </p:row>
-                        </p:panelGrid>
+                        <p:dataTable id="tablaRegistrosSolicitudes" widgetVar="tablaWidgetSolicitudes" var="solicitud" value="#{gpSprintBean.lazySolicitudes}" rowKey="#{solicitud.id}"
+                                     rows="#{gpSprintBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
+                                     currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                                     paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                     rowsPerPageTemplate="5,10,30,50,100" style="align-items: center"
+                                     emptyMessage="No se encontraron registros" selectionMode="single">
+                            <p:ajax event="rowSelect" listener="#{gpSprintBean.onRowSelectSolicitud}" />
+                            <p:column headerText="Id" sortBy="#{solicitud.id}" filterBy="#{solicitud.id}">
+                                <f:facet name="filter">
+                                    <p:inputText label="Id" maxlength="128" style="width: 95%;" onchange="PF('tablaWidgetSolicitudes').filter()"/>
+                                </f:facet>
+                                <h:outputText value="#{solicitud.id}"/>
+                            </p:column>
+                            <p:column headerText="Nombre" sortBy="#{solicitud.nombre}" filterBy="#{solicitud.nombre}">
+                                <f:facet name="filter">
+                                    <p:inputText label="Nombre" maxlength="128" style="width: 95%;" onchange="PF('tablaWidgetSolicitudes').filter()"/>
+                                </f:facet>
+                                <h:outputText value="#{solicitud.nombre}"/>
+                            </p:column>
+                            <p:column headerText="Tipo" sortBy="#{solicitud.tipo}" filterBy="#{solicitud.tipo}">
+                                <f:facet name="filter">
+                                    <p:selectOneMenu onchange="PF('tablaWidgetSolicitudes').filter()">
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItem itemLabel=" Mejora " itemValue="1" />
+                                        <f:selectItem itemLabel=" Normativa " itemValue="2" />
+                                        <f:selectItem itemLabel=" Nueva " itemValue="3" />
+                                    </p:selectOneMenu>
+                                </f:facet>
+                                <h:outputText value="#{solicitud.tipoStr}"/>
+                            </p:column>
+                            <p:column headerText="Prioridad" sortBy="#{solicitud.prioridad}" filterBy="#{solicitud.prioridad}">
+                                <f:facet name="filter">
+                                    <p:selectOneMenu onchange="PF('tablaWidgetSolicitudes').filter()">
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItem itemLabel=" Baja " itemValue="1" />
+                                        <f:selectItem itemLabel=" Media " itemValue="2" />
+                                        <f:selectItem itemLabel=" Alta " itemValue="3" />
+                                    </p:selectOneMenu>
+                                </f:facet>
+                                <h:outputText value="#{solicitud.prioridadStr}"/>
+                            </p:column>
+                        </p:dataTable>
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>

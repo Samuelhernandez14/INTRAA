@@ -51,6 +51,7 @@ public class GpSprintBean extends Url {
         } else {
             super.setModulo(mod);
             super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
+            setParamConsulta2(new ParamConsulta());
             lazyGpSprint = new LazyDataModel<GpSprint>() {
                 
                 private List<GpSprint> sprints;
@@ -100,7 +101,6 @@ public class GpSprintBean extends Url {
 
                 @Override
                 public List<Solicitud> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
-                    setParamConsulta2(new ParamConsulta());
                     getParamConsulta2().setPrimerRegistro(primerRegistro);
                     getParamConsulta2().setRegistrosPagina(registrosPagina);
                     getParamConsulta2().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));

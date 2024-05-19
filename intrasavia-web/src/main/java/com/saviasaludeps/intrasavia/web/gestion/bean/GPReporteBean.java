@@ -42,6 +42,7 @@ public class GPReporteBean extends Url {
     private List<Proyecto> listaProyectos;
     private List<Tarea> listaTareas;
     private List<Actividad> listaActividad;
+    List<Number> listaEstados = new ArrayList<>();
     private BarChartModel graficaBarraTareas;
     private PieChartModel graficaTortaTareas;
     private boolean mostrarGraficas;
@@ -97,6 +98,7 @@ public class GPReporteBean extends Url {
                       if (tarea.getFechaHoraCrea().after(calInicio.getTime())
                               && tarea.getFechaHoraCrea().before(calFin.getTime())
                               && tarea.getEstado() == i) {
+                          contadorBarraTareas++;
                           contadorE(tarea.getEstado(), 0);
                       }
 //                    if (tarea.getEstado() == i) {
@@ -121,7 +123,7 @@ public class GPReporteBean extends Url {
             }
             BarChartDataSet barraConjunto = new BarChartDataSet();
             barraConjunto.setLabel((obtenerLabelEstado(i)));
-            barraConjunto.setData(listaDataBarraTareas);
+            barraConjunto.setData(listaEstados);
             dataBarra.addChartDataSet(barraConjunto);
             agregarTitulo = false;
         }
@@ -284,14 +286,38 @@ public class GPReporteBean extends Url {
         this.fechaFin = fechaFin;
     }
 
-    private void contadorE(int numero, int tipo) {
-        
+    private List<Number> contadorE(int numero, int tipo) {
+        int estado1 = 0;
+        int estado2 = 0;
+        int estado3 = 0;
+        int estado4 = 0;
+        int estado5 = 0;
+
         if (tipo == 0) {
             // Diagrama de barras
-        }else{
+            if (numero == 0) {
+                estado1 += 1;
+            } else if (numero == 1) {
+                estado2 += 1;
+            } else if (numero == 2) {
+                estado3 += 1;
+            } else if (numero == 3) {
+                estado4 += 1;
+            } else if (numero == 4) {
+                estado5 += 1;
+            }
+
+            listaEstados.add(estado1);
+            listaEstados.add(estado2);
+            listaEstados.add(estado3);
+            listaEstados.add(estado4);
+            listaEstados.add(estado5);
+
+        } else {
             //diagrama de tortas
             
         }
+        return listaEstados;
     }
 
 }
