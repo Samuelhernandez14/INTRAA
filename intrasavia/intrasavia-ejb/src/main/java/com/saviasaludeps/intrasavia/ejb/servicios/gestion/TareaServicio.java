@@ -835,6 +835,9 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
             if (paramConsulta.getParametroConsulta1() != null) {
                 strQuery += " AND t.fechaInicio >= '" + (LocalDate) paramConsulta.getParametroConsulta1() + "'";
             }
+            if (paramConsulta.getParametroConsulta2() != null) {
+                strQuery += " AND t.fechaFin <= '" + (LocalDate) paramConsulta.getParametroConsulta2() + "'";
+            }
             if (paramConsulta.getParametroConsulta3() != null) {
                 strQuery += " AND t.personasId.id = " + (String) paramConsulta.getParametroConsulta3();
             }

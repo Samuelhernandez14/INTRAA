@@ -63,11 +63,11 @@
                     <p:panel id="pEditar" header="Datos Modulo" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                         <p:panelGrid id="panelEditar">
                             <p:row>
-                                <p:column class="ui-g-2">
+                                <p:column class="ui-g-2" >
                                     <p:outputLabel value="Padre" for="padre" style="font-weight:bold"/>
                                 </p:column>
                                 <p:column class="ui-g-4">
-                                    <p:selectOneMenu id="padre" label="Padre" value="#{moduloBean.objeto.moduloPadre.id}" editable="fase" required="true" style="width: 99%">
+                                    <p:selectOneMenu id="padre" label="Padre" value="#{moduloBean.objeto.moduloPadre.id}" editable="fase" required="true" style="width: 99%" rendered="#{moduloBean.objeto.moduloPadre != null}">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{moduloBean.modulosPadres}" var="pad" itemValue="#{pad.id}" itemLabel="#{pad.nombre} (#{pad.tipoStr})" itemDescription="#{pad.descripcion}" />
                                     </p:selectOneMenu>

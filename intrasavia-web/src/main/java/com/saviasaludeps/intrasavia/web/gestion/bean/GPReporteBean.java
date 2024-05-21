@@ -6,6 +6,7 @@ import com.saviasaludeps.intrasavia.dominio.gestion.Actividad;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
+import com.saviasaludeps.intrasavia.negocio.gestion.ActividadRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.TareaRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import javax.faces.bean.ManagedBean;
@@ -36,6 +37,7 @@ public class GPReporteBean extends Url {
 
     @Autowired
     private GPReporteServicioIface gpReporteServicio;
+    private ActividadRemoto actividadRemoto;
     private TareaRemoto tareaRemoto;
     private List<Persona> listaPersonas;
     private List<Proyecto> listaProyectos;
@@ -43,6 +45,7 @@ public class GPReporteBean extends Url {
     private List<Actividad> listaActividad;
     private BarChartModel graficaBarraTareas;
     private PieChartModel graficaTortaTareas;
+    private BarChartModel graficaBarraActividades;
     private boolean mostrarGraficas;
     private Date fechaInicio;
     private Date fechaFin;
@@ -73,13 +76,16 @@ public class GPReporteBean extends Url {
         getGpReporteServicio().listar(this);
         crearGraficas();
         PrimeFaces.current().ajax().update("frmImpresionAutorizacion:panelGraficas");
+
     }
 
     public void crearGraficas() {
         SimpleDateFormat formatoMes = new SimpleDateFormat("MM/yyyy");
         SimpleDateFormat formatoDia = new SimpleDateFormat("dd/MM/yyyy");
         this.graficaBarraTareas = new BarChartModel();
+        this.graficaBarraActividades = new BarChartModel();
         ChartData dataBarra = new ChartData();
+        ChartData dataBarraActividades = new ChartData();
         this.graficaTortaTareas = new PieChartModel();
         ChartData dataTorta = new ChartData();
         List<Number> listaDataTorta = new ArrayList<>();
@@ -90,7 +96,7 @@ public class GPReporteBean extends Url {
         Date fechaInicio = casterarLocalDateToDate((LocalDate) this.getParamConsulta().getParametroConsulta1());
         Date fechaFin = casterarLocalDateToDate((LocalDate) this.getParamConsulta().getParametroConsulta2());
         int tipo = calcularTiempos(fechaInicio, fechaFin);
-        
+
         //Colores
         List<String> listaColores = new ArrayList<>();
         listaColores.add("rgb(255, 99, 132)");
@@ -98,7 +104,12 @@ public class GPReporteBean extends Url {
         listaColores.add("rgb(255, 205, 86)");
         listaColores.add("rgb(201, 203, 207)");
         listaColores.add("rgb(54, 162, 235)");
-        
+        listaColores.add("rgb(255, 99, 132)");
+        listaColores.add("rgb(75, 192, 192)");
+        listaColores.add("rgb(255, 205, 86)");
+        listaColores.add("rgb(201, 203, 207)");
+        listaColores.add("rgb(54, 162, 235)");
+
         for (int i = 0; i <= 4; i++) {
             List<Number> listaDataBarraTareas = new ArrayList<>();
             Calendar calInicio = calcularTiempoCalendar(fechaInicio, 0);
@@ -121,6 +132,7 @@ public class GPReporteBean extends Url {
                         contadorTorta++;
                     }
                 }
+
                 listaDataBarraTareas.add(contadorBarraTareas);
                 if (tipo == 0) {
                     if (agregarTitulo) {
@@ -136,6 +148,7 @@ public class GPReporteBean extends Url {
                     calFin.add(Calendar.DAY_OF_WEEK, 1);
                 }
             }
+
             listaDataTorta.add(contadorTorta);
             BarChartDataSet barraConjunto = new BarChartDataSet();
             barraConjunto.setBackgroundColor(listaColores.get(i));
@@ -146,13 +159,52 @@ public class GPReporteBean extends Url {
             titulosTorta.add(label);
             agregarTitulo = false;
         }
-        
-        
+        for (int i = 0; i <= 6; i++) {
+            List<Number> listaDataBarraActividades = new ArrayList<>();
+            Calendar calInicio = calcularTiempoCalendar(fechaInicio, 0);
+            Calendar calFin = calcularTiempoCalendar(fechaFin, 1);
+            boolean continua = true;
+            while (continua) {
+                if (!calInicio.getTime().before(fechaFin)) {
+                    continua = false;
+                }
+                int contadorBarraActividad = 0;
+                for (Actividad act : getListaActividad()) {
+                    if (fechaInicio.after(fechaFin)) {
+                        break;
+                    }
+                    long inicio = fechaInicio.getTime();
+                    long inicioC = calInicio.getTimeInMillis();
+                    if (inicioC == inicio && act.getTipo() == i) {
+                        contadorBarraActividad++;
+                    }
+                }
 
+                listaDataBarraActividades.add(contadorBarraActividad);
+                if (tipo == 0) {
+                    if (agregarTitulo) {
+                        titulos.add(formatoMes.format(calInicio.getTime()));
+                    }
+                    calInicio.add(Calendar.MONTH, 1);
+                    calFin.add(Calendar.MONTH, 1);
+                } else {
+                    if (agregarTitulo) {
+                        titulos.add(formatoDia.format(calInicio.getTime()));
+                    }
+                    calInicio.add(Calendar.DAY_OF_WEEK, 1);
+                    calFin.add(Calendar.DAY_OF_WEEK, 1);
+                }
+            }
+            BarChartDataSet barraConjuntoActividad = new BarChartDataSet();
+            barraConjuntoActividad.setBackgroundColor(listaColores.get(i));
+            barraConjuntoActividad.setData(listaDataBarraActividades);
+            dataBarraActividades.addChartDataSet(barraConjuntoActividad);
+            String labelActividad = (obetenerLabelActividad(i));
+            barraConjuntoActividad.setLabel(labelActividad);
+        }
         //opciones
         BarChartOptions options = new BarChartOptions();
         options.setMaintainAspectRatio(false);
-
         CartesianScales cScales = new CartesianScales();
         CartesianLinearAxes linearAxes = new CartesianLinearAxes();
         CartesianLinearTicks ticks = new CartesianLinearTicks();
@@ -161,18 +213,23 @@ public class GPReporteBean extends Url {
         cScales.addYAxesData(linearAxes);
         options.setScales(cScales);
         linearAxes.setBeginAtZero(true);
-        
+
         //Data para barra tareas
         dataBarra.setLabels(titulos);
         this.graficaBarraTareas.setData(dataBarra);
         this.graficaBarraTareas.setOptions(options);
-        
+
         //Data para torta
         tortaConjunto.setData(listaDataTorta);
         tortaConjunto.setBackgroundColor(listaColores);
         dataTorta.addChartDataSet(tortaConjunto);
         dataTorta.setLabels(titulosTorta);
         this.graficaTortaTareas.setData(dataTorta);
+
+        //Data para barra Actividades
+        dataBarraActividades.setLabels(titulos);
+        this.graficaBarraActividades.setData(dataBarraActividades);
+        this.graficaBarraActividades.setOptions(options);
         setMostrarGraficas(true);
     }
 
@@ -212,6 +269,27 @@ public class GPReporteBean extends Url {
                 return "Cancelado";
             default:
                 return "";
+        }
+    }
+
+    private String obetenerLabelActividad(int actividad) {
+        switch (actividad) {
+            case 0:
+                return "Tiempo";
+            case 1:
+                return "Reasignación";
+            case 2:
+                return "Comentario";
+            case 3:
+                return "Cambio de estado";
+            case 4:
+                return "Registro";
+            case 5:
+                return "Inicial";
+            case 6:
+                return "Avance";
+            default:
+                return "N/A";
         }
     }
 
@@ -315,7 +393,20 @@ public class GPReporteBean extends Url {
         this.fechaFin = fechaFin;
     }
 
-    
+    public BarChartModel getGraficaBarraActividades() {
+        return graficaBarraActividades;
+    }
 
-    
+    public void setGraficaBarraActividades(BarChartModel graficaBarraActividades) {
+        this.graficaBarraActividades = graficaBarraActividades;
+    }
+
+    public ActividadRemoto getActividadRemoto() {
+        return actividadRemoto;
+    }
+
+    public void setActividadRemoto(ActividadRemoto actividadRemoto) {
+        this.actividadRemoto = actividadRemoto;
+    }
+
 }

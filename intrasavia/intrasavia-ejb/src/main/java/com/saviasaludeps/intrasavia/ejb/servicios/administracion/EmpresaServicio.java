@@ -47,7 +47,7 @@ public class EmpresaServicio extends GenericoServicio implements EmpresaRemoto {
                             strQuery += "AND e.nombreComercial LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "ciudad.id":
-                            strQuery += "AND e.ubicacionesId.id = " + e.getValue() + " ";
+                            strQuery += "AND e.gnUbicacionesId.id = " + e.getValue() + " ";
                             break;
                         case "activa":
                             strQuery += "AND e.activa = " + (String) e.getValue() + " ";
@@ -89,7 +89,7 @@ public class EmpresaServicio extends GenericoServicio implements EmpresaRemoto {
                             strQuery += "AND e.nombreComercial LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "ciudad.id":
-                            strQuery += "AND e.ubicacionesId.id = " + e.getValue() + " ";
+                            strQuery += "AND e.gnUbicacionesId.id = " + e.getValue() + " ";
                             break;
                         case "activa":
                             strQuery += "AND e.activa = " + (String) e.getValue() + " ";

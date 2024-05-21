@@ -341,137 +341,139 @@
             <!-- Editar -->
             <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" width="70%">
                 <h:form id="frmEditar">
-                    <p:panelGrid id="panelEditar">
-                        <p:row>
-                            <p:column class="ui-widget-header ui-g-2">
-                                <p:outputLabel value="Tipo Documento" for="tipoDocumento"/>
-                            </p:column>
-                            <p:column class="ui-g-4">
-                                <p:selectOneMenu id="tipoDocumento" label="Tipo Documento" value="#{proveedorBean.objeto.maeTipoDocumento}" editable="fase" required="true" requiredMessage="Tipo Documento : Este campo es obligatorio" style="width: 99%">
-                                    <f:selectItem itemLabel=" -- -- " itemValue="#{null}" />
-                                    <f:selectItems value="#{proveedorBean.listaTiposDocumento}" var="tr" itemLabel="#{tr.nombre}" itemValue="#{tr.id}" />
-                                </p:selectOneMenu>
-                            </p:column>
-                            <p:column class="ui-widget-header ui-g-2">
-                                <p:outputLabel value="Documento" for="documento"/>
-                            </p:column>
-                            <p:column class="ui-g-4">
-                                <p:inputText id="documento" label="Documento" value="#{proveedorBean.objeto.documento}"  maxlength="16" required="true" requiredMessage="Documento : Este campo es obligatorio" style="width: 99%" />
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column class="ui-widget-header ui-g-2">
-                                <p:outputLabel value="Razón Social" for="razonSocial"/>
-                            </p:column>
-                            <p:column class="ui-g-10">
-                                <p:inputText id="razonSocial" label="Razón Social" value="#{proveedorBean.objeto.razonSocial}"  maxlength="256" required="true" requiredMessage="Razón Social: Este campo es obligatorio" style="width: 99%" />
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column class="ui-widget-header ui-g-2">
-                                <p:outputLabel value="Nombre Comercial" for="nombreComercial"/>
-                            </p:column>
-                            <p:column class="ui-g-10">
-                                <p:inputText id="nombreComercial" label="Nombre Comercial" value="#{proveedorBean.objeto.nombreComercial}"  maxlength="128" required="true" requiredMessage="Nombre comercial: Este campo es obligatorio" style="width: 99%" />
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column class="ui-widget-header ui-g-2">
-                                <p:outputLabel value="Ubicación"  for="ubicacion"/>
-                            </p:column>
-                            <p:column class="ui-g-10">
-                                <p:autoComplete id="ubicacion" dropdown="false" value="#{proveedorBean.objeto.ubicacion}" completeMethod="#{proveedorBean.completarUbicacion}"
-                                                var="ubicacion" itemLabel="#{proveedorBean.getUbicacionRecursiva(ubicacion.id)}" itemValue="#{ubicacion}" converter="ubicacionConverterProveedor" forceSelection="true" size="50"  required="true" requiredMessage="Ubicación: Este campo es obligatorio"> 
-                                </p:autoComplete>
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column class="ui-widget-header ui-g-2">
-                                <p:outputLabel value="Telefono" for="telefono"/>
-                            </p:column>
-                            <p:column class="ui-g-10">
-                                <p:inputText id="telefono" label="Telefono" value="#{proveedorBean.objeto.telefono}"  maxlength="32" required="true" style="width: 99%" />
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column class="ui-widget-header ui-g-2">
-                                <p:outputLabel value="Direccion" for="direccion"/>
-                            </p:column>
-                            <p:column class="ui-g-10">
-                                <p:inputText id="direccion" label="Direccion" value="#{proveedorBean.objeto.direccion}"  maxlength="256" required="true" style="width: 99%" />
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column class="ui-widget-header ui-g-12" style="text-align: center;">
-                                <h4 style="flex: auto;">REPRESENTANTE LEGAL</h4>
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column class="ui-widget-header ui-g-2">
-                                <p:outputLabel value="Tipo Documento" for="tipoDocumentoRepresentante"/>
-                            </p:column>
-                            <p:column class="ui-g-4">
-                                <p:selectOneMenu id="tipoDocumentoRepresentante" label="Tipo Documento Representante" value="#{proveedorBean.objeto.maeTipoDocumentoRepresentante}" editable="fase" required="false" style="width: 99%">
-                                    <f:selectItem itemLabel=" -- -- " itemValue="#{null}" />
-                                    <f:selectItems value="#{proveedorBean.listaTiposDocumento}" var="tr" itemLabel="#{tr.nombre}" itemValue="#{tr.id}" />
-                                </p:selectOneMenu>
-                            </p:column>
-                            <p:column class="ui-widget-header ui-g-2">
-                                <p:outputLabel value="Documento" for="documentoRepresentante"/>
-                            </p:column>
-                            <p:column class="ui-g-4">
-                                <p:inputText id="documentoRepresentante" label="Documento Representante" value="#{proveedorBean.objeto.documentoRepresentante}"  maxlength="16" required="false" style="width: 99%" />
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column class="ui-widget-header ui-g-2">
-                                <p:outputLabel value="Nombres y Apellidos" for="nombreRepresentante"/>
-                            </p:column>
-                            <p:column class="ui-g-10">
-                                <p:inputText id="nombreRepresentante" label="Nombres y Apellidos Representante" value="#{proveedorBean.objeto.nombreRepresentante}"  maxlength="256" required="false" style="width: 99%"/>
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column class="ui-widget-header ui-g-12" style="text-align: center;">
-                                <h4 style="flex: auto;">CONTACTO</h4>
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column class="ui-widget-header ui-g-2">
-                                <p:outputLabel value="Nombres y Apellidos" for="contactoNombre"/>
-                            </p:column>
-                            <p:column class="ui-g-10">
-                                <p:inputText id="contactoNombre" label="Nombres y Apellidos Contacto" value="#{proveedorBean.objeto.contactoNombre}"  maxlength="128" required="false" style="width: 99%" />
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column class="ui-widget-header ui-g-2">
-                                <p:outputLabel value="Correo Electrónico" for="contactoCorreoElectronico"/>
-                            </p:column>
-                            <p:column class="ui-g-10">
-                                <p:inputText id="contactoCorreoElectronico" label="Correo Electrónico Contacto" value="#{proveedorBean.objeto.contactoCorreoElectronico}"  maxlength="128" required="false" style="width: 99%">
-                                    <f:validator validatorId="validarCorreo"/>
-                                </p:inputText>
-                            </p:column>
-                        </p:row>
-                        <p:row>
-                            <p:column class="ui-widget-header ui-g-2">
-                                <p:outputLabel value="Teléfono" for="contactoTelefono"/>     
-                            </p:column>
-                            <p:column class="ui-g-10">
-                                <p:inputText id="contactoTelefono" label="Teléfono Contacto" value="#{proveedorBean.objeto.contactoTelefono}"  maxlength="32" required="false" style="width: 99%"/>
-                            </p:column>
-                        </p:row>
-                        <f:facet name="footer">
+                    <p:scrollPanel mode="native">
+                        <p:panelGrid id="panelEditar">
                             <p:row>
-                                <p:column colspan="4" style="text-align: center">
-                                    <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true" style="width: 20%"/>
-                                    <p:remoteCommand name="modificarRemote" action="#{proveedorBean.modificar}" update="panelEditar" />
-                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px; width: 20%"/>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Tipo Documento" for="tipoDocumento"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:selectOneMenu id="tipoDocumento" label="Tipo Documento" value="#{proveedorBean.objeto.maeTipoDocumento}" editable="fase" required="true" requiredMessage="Tipo Documento : Este campo es obligatorio" style="width: 99%">
+                                        <f:selectItem itemLabel=" -- -- " itemValue="#{null}" />
+                                        <f:selectItems value="#{proveedorBean.listaTiposDocumento}" var="tr" itemLabel="#{tr.nombre}" itemValue="#{tr.id}" />
+                                    </p:selectOneMenu>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Documento" for="documento"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:inputText id="documento" label="Documento" value="#{proveedorBean.objeto.documento}"  maxlength="16" required="true" requiredMessage="Documento : Este campo es obligatorio" style="width: 99%" />
                                 </p:column>
                             </p:row>
-                        </f:facet>
-                    </p:panelGrid>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Razón Social" for="razonSocial"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:inputText id="razonSocial" label="Razón Social" value="#{proveedorBean.objeto.razonSocial}"  maxlength="256" required="true" requiredMessage="Razón Social: Este campo es obligatorio" style="width: 99%" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Nombre Comercial" for="nombreComercial"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:inputText id="nombreComercial" label="Nombre Comercial" value="#{proveedorBean.objeto.nombreComercial}"  maxlength="128" required="true" requiredMessage="Nombre comercial: Este campo es obligatorio" style="width: 99%" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Ubicación"  for="ubicacion"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:autoComplete id="ubicacion" dropdown="false" value="#{proveedorBean.objeto.ubicacion}" completeMethod="#{proveedorBean.completarUbicacion}"
+                                                    var="ubicacion" itemLabel="#{proveedorBean.getUbicacionRecursiva(ubicacion.id)}" itemValue="#{ubicacion}" converter="ubicacionConverterProveedor" forceSelection="true" size="50"  required="true" requiredMessage="Ubicación: Este campo es obligatorio"> 
+                                    </p:autoComplete>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Telefono" for="telefono"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:inputText id="telefono" label="Telefono" value="#{proveedorBean.objeto.telefono}"  maxlength="32" required="true" style="width: 99%" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Direccion" for="direccion"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:inputText id="direccion" label="Direccion" value="#{proveedorBean.objeto.direccion}"  maxlength="256" required="true" style="width: 99%" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-12" style="text-align: center;">
+                                    <h4 style="flex: auto;">REPRESENTANTE LEGAL</h4>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Tipo Documento" for="tipoDocumentoRepresentante"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:selectOneMenu id="tipoDocumentoRepresentante" label="Tipo Documento Representante" value="#{proveedorBean.objeto.maeTipoDocumentoRepresentante}" editable="fase" required="false" style="width: 99%">
+                                        <f:selectItem itemLabel=" -- -- " itemValue="#{null}" />
+                                        <f:selectItems value="#{proveedorBean.listaTiposDocumento}" var="tr" itemLabel="#{tr.nombre}" itemValue="#{tr.id}" />
+                                    </p:selectOneMenu>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Documento" for="documentoRepresentante"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:inputText id="documentoRepresentante" label="Documento Representante" value="#{proveedorBean.objeto.documentoRepresentante}"  maxlength="16" required="false" style="width: 99%" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Nombres y Apellidos" for="nombreRepresentante"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:inputText id="nombreRepresentante" label="Nombres y Apellidos Representante" value="#{proveedorBean.objeto.nombreRepresentante}"  maxlength="256" required="false" style="width: 99%"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-12" style="text-align: center;">
+                                    <h4 style="flex: auto;">CONTACTO</h4>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Nombres y Apellidos" for="contactoNombre"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:inputText id="contactoNombre" label="Nombres y Apellidos Contacto" value="#{proveedorBean.objeto.contactoNombre}"  maxlength="128" required="false" style="width: 99%" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Correo Electrónico" for="contactoCorreoElectronico"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:inputText id="contactoCorreoElectronico" label="Correo Electrónico Contacto" value="#{proveedorBean.objeto.contactoCorreoElectronico}"  maxlength="128" required="false" style="width: 99%">
+                                        <f:validator validatorId="validarCorreo"/>
+                                    </p:inputText>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Teléfono" for="contactoTelefono"/>     
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:inputText id="contactoTelefono" label="Teléfono Contacto" value="#{proveedorBean.objeto.contactoTelefono}"  maxlength="32" required="false" style="width: 99%"/>
+                                </p:column>
+                            </p:row>
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column colspan="4" style="text-align: center">
+                                        <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true" style="width: 20%"/>
+                                        <p:remoteCommand name="modificarRemote" action="#{proveedorBean.modificar}" update="panelEditar" />
+                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px; width: 20%"/>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                    </p:scrollPanel>  
                 </h:form>
             </p:dialog>
         </center>

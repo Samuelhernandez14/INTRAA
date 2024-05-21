@@ -8,6 +8,7 @@ package com.saviasaludeps.intrasavia.dominio.gestion;
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import java.util.Date;
+import java.util.List;
 
 public class Actividad extends Auditoria {
 
@@ -138,7 +139,7 @@ public class Actividad extends Auditoria {
     public void setAgrupador(Agrupador agrupador) {
         this.agrupador = agrupador;
     }
-    
+
     @Override
     public String toString() {
         return "Actividad{" + "id=" + id + ", tarea=" + tarea + ", persona=" + persona + ", fechaHora=" + fechaHora + ", tiempo=" + tiempo + ", descripcion=" + descripcion + '}';

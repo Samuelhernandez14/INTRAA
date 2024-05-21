@@ -19,6 +19,7 @@ import com.saviasaludeps.intrasavia.ejb.entidades.IntPersonas;
 import static com.saviasaludeps.intrasavia.ejb.servicios.gestion.TareaServicio.castEntidadNegocio;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.gestion.ActividadRemoto;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -307,7 +308,7 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
             }
             strQuery += "ORDER BY a.fechaHoraCrea DESC";
             Query query = getEntityManager().createQuery(strQuery);
-            query.setParameter("empresa_id", empresaId);            
+            query.setParameter("empresa_id", empresaId);
             if (proyectoId != null) {
                 query.setParameter("proyecto_id", proyectoId);
             }
@@ -386,23 +387,29 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
     }
 
     @Override
-    public List<Actividad> consultarParaReporte(ParamConsulta paramConsulta) throws java.lang.Exception {
-         List<Actividad> listResult = new ArrayList();
+    public List<Actividad> consultarParaReporte(ParamConsulta paramConsulta) throws Exception {
+        List<Actividad> listResult = new ArrayList();
         try {
             String strQuery = "FROM GpActividades a "
                     + "WHERE 1 = 1 ";
-            
+
             if (paramConsulta.getParametroConsulta1() != null) {
-                strQuery += "AND a.personaId >= '" + (String) paramConsulta.getParametroConsulta1();
+                strQuery += " AND a.fechaHora >= '" + (LocalDate) paramConsulta.getParametroConsulta1() + "'";
             }
             if (paramConsulta.getParametroConsulta2() != null) {
-                strQuery += "AND a.fechaHora >= '" + (String) paramConsulta.getParametroConsulta2() +"'";
+                strQuery += " AND a.fechaHora <= '" + (LocalDate) paramConsulta.getParametroConsulta2() + "'";
             }
-            strQuery += "ORDER BY a.id ASC";
+            if (paramConsulta.getParametroConsulta3() != null) {
+                strQuery += " AND a.personasId = " + (String) paramConsulta.getParametroConsulta3();
+            }
+            if (paramConsulta.getParametroConsulta4() != null) {
+                strQuery += " AND a.personasId = " + (String) paramConsulta.getParametroConsulta4();
+            }
+            strQuery += " ORDER BY a.fechaHora ASC";
             Query query = getEntityManager().createQuery(strQuery);
             List<GpActividades> list = query.getResultList();
-            for (GpActividades per : list) {
-                listResult.add(castEntidadNegocio(per));
+            for (GpActividades actividad : list) {
+                listResult.add(castEntidadNegocioReporte(actividad));
             }
         } catch (NoResultException e) {
             listResult = new ArrayList();
@@ -412,6 +419,14 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
             cerrarEntityManager();
         }
         return listResult;
+    }
+
+    private Actividad castEntidadNegocioReporte(GpActividades entidad) {
+        Actividad negocio = new Actividad();
+        negocio.setId(entidad.getId());
+        negocio.setFechaHora(entidad.getFechaHora());
+        negocio.setTipo(entidad.getTipo());
+        return negocio;
     }
 
 }
