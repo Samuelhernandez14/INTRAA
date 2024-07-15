@@ -148,17 +148,16 @@
                             </p:column>
                         </p:row>
                         <p:row>
-                            <p:column class="ui-widget-header ui-g-2">
-                                <p:outputLabel value="Accesos"/>
+                            <p:column class="ui-widget-header ui-g-12" style="text-align: center">
+                                <p:outputLabel value="Accesos" style="flex: auto;"/>
                             </p:column>
-                            <p:column class="ui-g-4">
-
-                            </p:column>
-                            <p:column class="ui-widget-header ui-g-2">
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-4">
                                 <p:outputLabel value="Roles"/>
                             </p:column>
-                            <p:column class="ui-g-4">
-                                <p:dataList value="#{usuarioBean.objeto.listaRoles}" var="rol" type="ordered" style="width: 350px;">
+                            <p:column class="ui-g-8">
+                                <p:dataList value="#{usuarioBean.objeto.listaRoles}" var="rol" type="ordered" style="width: 95%;">
                                     #{rol.rol.nombre}
                                 </p:dataList>
                             </p:column>
@@ -243,16 +242,15 @@
                             </p:column>
                         </p:row>
                         <p:row>
-                            <p:column class="ui-widget-header ui-g-2">
-                                <p:outputLabel value="Accesos"/>
+                            <p:column class="ui-widget-header ui-g-12" style="text-align: center">
+                                <p:outputLabel value="Accesos" style="flex: auto;"/>
                             </p:column>
-                            <p:column class="ui-g-4">
-
-                            </p:column>
-                            <p:column class="ui-widget-header ui-g-2">
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-4">
                                 <p:outputLabel value="Roles" for="roles"/>
                             </p:column>
-                            <p:column class="ui-g-4">
+                            <p:column class="ui-g-8">
                                 <p:selectCheckboxMenu id="roles" value="#{usuarioBean.seleccionRoles}" label="Roles" multiple="true"
                                                       filter="true" filterMatchMode="startsWith" panelStyle="width:250px" style="width: 99%">
                                     <f:selectItems value="#{usuarioBean.listaRoles}" var="rol" itemValue="#{rol.id}"  itemLabel="#{rol.nombre}" itemDescription="#{rol.descripcion}"   />
@@ -341,16 +339,15 @@
                             </p:column>
                         </p:row>
                         <p:row>
-                            <p:column class="ui-widget-header ui-g-2">
-                                <p:outputLabel value="Accesos" />
+                            <p:column class="ui-widget-header ui-g-12" style="text-align: center">
+                                <p:outputLabel value="Accesos" style="flex: auto;"/>
                             </p:column>
-                            <p:column class="ui-g-4">
-
-                            </p:column>
-                            <p:column class="ui-widget-header ui-g-2">
+                        </p:row>
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-4">
                                 <p:outputLabel value="Roles" for="roles"/>
                             </p:column>
-                            <p:column class="ui-g-4">
+                            <p:column class="ui-g-8">
                                 <p:selectCheckboxMenu id="roles" value="#{usuarioBean.seleccionRoles}" label="Roles" multiple="true"
                                                       filter="true" filterMatchMode="startsWith" panelStyle="width:250px" style="width: 99%">
                                     <f:selectItems value="#{usuarioBean.listaRoles}" var="rol" itemValue="#{rol.id}"  itemLabel="#{rol.nombre}" itemDescription="#{rol.descripcion}"   />
