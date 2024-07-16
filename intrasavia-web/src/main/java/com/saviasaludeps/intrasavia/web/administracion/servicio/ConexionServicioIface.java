@@ -79,6 +79,7 @@ public interface ConexionServicioIface {
     /**
      * Método para consultar el manual del sistema
      * @param id
+     * @param tipo
      * @return
      * @throws Exception 
      */

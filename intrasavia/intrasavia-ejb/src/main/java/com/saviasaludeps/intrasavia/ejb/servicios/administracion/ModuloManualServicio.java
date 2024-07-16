@@ -171,13 +171,13 @@ public class ModuloManualServicio extends GenericoServicio implements ModuloManu
     public ModuloManual consultarXModulo(int id, boolean actual, int tipo) throws Exception {
         ModuloManual ObjectResult = new ModuloManual();
 
-        String sql = "FROM GnModuloManuales mm WHERE mm.gnModulosId.id = :id AND mm.actual = :actual ";
+        String sql = "FROM GnModuloManuales mm WHERE mm.gnModulosId.id = :id AND mm.actual = :actual";
 
         try {
             Query query = getEntityManager().createQuery(sql);
             query.setParameter("id", id);
             query.setParameter("actual", actual);
-            query.setParameter("tipo", tipo);
+            //query.setParameter("tipo", tipo);
             List<GnModuloManuales> list = query.setMaxResults(1).getResultList();
 
             for (GnModuloManuales item : list) {
