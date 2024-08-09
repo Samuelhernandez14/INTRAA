@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <persistence version="1.0" xmlns="http://java.sun.com/xml/ns/persistence">
-  <persistence-unit name="mssqlConnection">
-    <jta-data-source>java:/ODS_SAVIA</jta-data-source>
+  <persistence-unit name="mssqlConnection" transaction-type="JTA">
+    <jta-data-source>java:jboss/datasources/ODS_SAVIA</jta-data-source>
     <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.MaDiagnosticos</class>
     <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.CmConciliacionesDetalles</class>
     <class>com.saviasaludeps.intrasavia.historico.ejb.entidades.MaTiposDocumentos</class>
