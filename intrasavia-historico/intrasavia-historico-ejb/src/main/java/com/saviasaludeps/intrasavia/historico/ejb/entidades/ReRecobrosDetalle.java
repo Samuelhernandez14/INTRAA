@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -9,6 +8,7 @@ import java.io.Serializable;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -21,7 +21,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "re_recobros_detalle")
@@ -73,7 +73,7 @@ public class ReRecobrosDetalle implements Serializable {
     @Column(name = "patologia_alto_costo")
     private String patologiaAltoCosto;
     @JoinColumn(name = "id_re_recobros", referencedColumnName = "id_re_recobros")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private ReRecobros idReRecobros;
 
     public ReRecobrosDetalle() {

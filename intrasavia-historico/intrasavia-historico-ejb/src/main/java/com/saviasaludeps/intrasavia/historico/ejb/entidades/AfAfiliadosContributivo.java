@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -11,6 +10,7 @@ import java.util.Date;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -25,7 +25,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "af_afiliados_contributivo")
@@ -123,7 +123,7 @@ public class AfAfiliadosContributivo implements Serializable {
     @Column(name = "estado_regimen_contributivo")
     private String estadoRegimenContributivo;
     @Column(name = "porc_discapacidad_contributivo")
-    private Float porcDiscapacidadContributivo;
+    private Double porcDiscapacidadContributivo;
     @Column(name = "fec_movilidad_subsidiado")
     @Temporal(TemporalType.DATE)
     private Date fecMovilidadSubsidiado;
@@ -167,10 +167,10 @@ public class AfAfiliadosContributivo implements Serializable {
     @Column(name = "valor_cotizacion")
     private BigDecimal valorCotizacion;
     @JoinColumn(name = "id_afiliado", referencedColumnName = "id_afiliado")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private AfAfiliados idAfiliado;
     @JoinColumn(name = "id_tipo_discapacidad", referencedColumnName = "id_tipo_discapacidad")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaTiposDiscapacidades idTipoDiscapacidad;
 
     public AfAfiliadosContributivo() {
@@ -321,11 +321,11 @@ public class AfAfiliadosContributivo implements Serializable {
         this.estadoRegimenContributivo = estadoRegimenContributivo;
     }
 
-    public Float getPorcDiscapacidadContributivo() {
+    public Double getPorcDiscapacidadContributivo() {
         return porcDiscapacidadContributivo;
     }
 
-    public void setPorcDiscapacidadContributivo(Float porcDiscapacidadContributivo) {
+    public void setPorcDiscapacidadContributivo(Double porcDiscapacidadContributivo) {
         this.porcDiscapacidadContributivo = porcDiscapacidadContributivo;
     }
 

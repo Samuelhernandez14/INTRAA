@@ -1,17 +1,16 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
 import java.io.Serializable;
-import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -28,7 +27,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "cm_conciliaciones_detalles")
@@ -61,19 +60,18 @@ public class CmConciliacionesDetalles implements Serializable {
     @NotNull
     @Column(name = "num_radica")
     private long numRadica;
-    // @Max(value=?)  @Min(value=?)//if you know range of your decimal fields consider using these annotations to enforce field validation
     @Basic(optional = false)
     @NotNull
     @Column(name = "valor_conciliar")
-    private BigDecimal valorConciliar;
+    private double valorConciliar;
     @Basic(optional = false)
     @NotNull
     @Column(name = "valor_aceptada_ips")
-    private BigDecimal valorAceptadaIps;
+    private double valorAceptadaIps;
     @Basic(optional = false)
     @NotNull
     @Column(name = "valor_a_favor_eps")
-    private BigDecimal valorAFavorEps;
+    private double valorAFavorEps;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 50)
@@ -90,11 +88,11 @@ public class CmConciliacionesDetalles implements Serializable {
     @Size(max = 5000)
     @Column(name = "obs_factura")
     private String obsFactura;
-    @OneToMany(mappedBy = "idConciliacionDetalle")
-    private List<CmConciliacionesDetallesItem> cmConciliacionesDetallesItemList;
     @JoinColumn(name = "id_cm_conciliacion", referencedColumnName = "id_cm_conciliacion")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private CmConciliaciones idCmConciliacion;
+    @OneToMany(mappedBy = "idConciliacionDetalle", fetch = FetchType.LAZY)
+    private List<CmConciliacionesDetallesItem> cmConciliacionesDetallesItemList;
 
     public CmConciliacionesDetalles() {
     }
@@ -103,7 +101,7 @@ public class CmConciliacionesDetalles implements Serializable {
         this.idCmConciliacionDetalle = idCmConciliacionDetalle;
     }
 
-    public CmConciliacionesDetalles(Integer idCmConciliacionDetalle, long numConciliacion, long numRadica, BigDecimal valorConciliar, BigDecimal valorAceptadaIps, BigDecimal valorAFavorEps, String notaCredito, String estadoFacturaConciliacion) {
+    public CmConciliacionesDetalles(Integer idCmConciliacionDetalle, long numConciliacion, long numRadica, double valorConciliar, double valorAceptadaIps, double valorAFavorEps, String notaCredito, String estadoFacturaConciliacion) {
         this.idCmConciliacionDetalle = idCmConciliacionDetalle;
         this.numConciliacion = numConciliacion;
         this.numRadica = numRadica;
@@ -138,27 +136,27 @@ public class CmConciliacionesDetalles implements Serializable {
         this.numRadica = numRadica;
     }
 
-    public BigDecimal getValorConciliar() {
+    public double getValorConciliar() {
         return valorConciliar;
     }
 
-    public void setValorConciliar(BigDecimal valorConciliar) {
+    public void setValorConciliar(double valorConciliar) {
         this.valorConciliar = valorConciliar;
     }
 
-    public BigDecimal getValorAceptadaIps() {
+    public double getValorAceptadaIps() {
         return valorAceptadaIps;
     }
 
-    public void setValorAceptadaIps(BigDecimal valorAceptadaIps) {
+    public void setValorAceptadaIps(double valorAceptadaIps) {
         this.valorAceptadaIps = valorAceptadaIps;
     }
 
-    public BigDecimal getValorAFavorEps() {
+    public double getValorAFavorEps() {
         return valorAFavorEps;
     }
 
-    public void setValorAFavorEps(BigDecimal valorAFavorEps) {
+    public void setValorAFavorEps(double valorAFavorEps) {
         this.valorAFavorEps = valorAFavorEps;
     }
 
@@ -194,6 +192,14 @@ public class CmConciliacionesDetalles implements Serializable {
         this.obsFactura = obsFactura;
     }
 
+    public CmConciliaciones getIdCmConciliacion() {
+        return idCmConciliacion;
+    }
+
+    public void setIdCmConciliacion(CmConciliaciones idCmConciliacion) {
+        this.idCmConciliacion = idCmConciliacion;
+    }
+
     @XmlTransient
     public List<CmConciliacionesDetallesItem> getCmConciliacionesDetallesItemList() {
         return cmConciliacionesDetallesItemList;
@@ -201,14 +207,6 @@ public class CmConciliacionesDetalles implements Serializable {
 
     public void setCmConciliacionesDetallesItemList(List<CmConciliacionesDetallesItem> cmConciliacionesDetallesItemList) {
         this.cmConciliacionesDetallesItemList = cmConciliacionesDetallesItemList;
-    }
-
-    public CmConciliaciones getIdCmConciliacion() {
-        return idCmConciliacion;
-    }
-
-    public void setIdCmConciliacion(CmConciliaciones idCmConciliacion) {
-        this.idCmConciliacion = idCmConciliacion;
     }
 
     @Override

@@ -1,16 +1,15 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
 import java.io.Serializable;
-import java.math.BigDecimal;
 import java.util.Date;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -25,7 +24,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "af_afiliados_plan")
@@ -63,7 +62,8 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "AfAfiliadosPlan.findByFecRetiro", query = "SELECT a FROM AfAfiliadosPlan a WHERE a.fecRetiro = :fecRetiro"),
     @NamedQuery(name = "AfAfiliadosPlan.findByFecActivacion", query = "SELECT a FROM AfAfiliadosPlan a WHERE a.fecActivacion = :fecActivacion"),
     @NamedQuery(name = "AfAfiliadosPlan.findByFecVerificacion", query = "SELECT a FROM AfAfiliadosPlan a WHERE a.fecVerificacion = :fecVerificacion"),
-    @NamedQuery(name = "AfAfiliadosPlan.findByRegimen", query = "SELECT a FROM AfAfiliadosPlan a WHERE a.regimen = :regimen")})
+    @NamedQuery(name = "AfAfiliadosPlan.findByRegimen", query = "SELECT a FROM AfAfiliadosPlan a WHERE a.regimen = :regimen"),
+    @NamedQuery(name = "AfAfiliadosPlan.findByIdDescCausa", query = "SELECT a FROM AfAfiliadosPlan a WHERE a.idDescCausa = :idDescCausa")})
 public class AfAfiliadosPlan implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -110,7 +110,7 @@ public class AfAfiliadosPlan implements Serializable {
     private String tipoAfiliado;
     // @Max(value=?)  @Min(value=?)//if you know range of your decimal fields consider using these annotations to enforce field validation
     @Column(name = "ing_base_cotizacion")
-    private BigDecimal ingBaseCotizacion;
+    private Double ingBaseCotizacion;
     @Size(max = 50)
     @Column(name = "parentesco")
     private String parentesco;
@@ -163,11 +163,13 @@ public class AfAfiliadosPlan implements Serializable {
     @Size(max = 20)
     @Column(name = "regimen")
     private String regimen;
+    @Column(name = "id_desc_causa")
+    private Integer idDescCausa;
     @JoinColumn(name = "id_afiliado", referencedColumnName = "id_afiliado")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private AfAfiliados idAfiliado;
     @JoinColumn(name = "id_ips_sede", referencedColumnName = "id_ips_sede")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private CoIpsSedes idIpsSede;
 
     public AfAfiliadosPlan() {
@@ -281,11 +283,11 @@ public class AfAfiliadosPlan implements Serializable {
         this.tipoAfiliado = tipoAfiliado;
     }
 
-    public BigDecimal getIngBaseCotizacion() {
+    public Double getIngBaseCotizacion() {
         return ingBaseCotizacion;
     }
 
-    public void setIngBaseCotizacion(BigDecimal ingBaseCotizacion) {
+    public void setIngBaseCotizacion(Double ingBaseCotizacion) {
         this.ingBaseCotizacion = ingBaseCotizacion;
     }
 
@@ -431,6 +433,14 @@ public class AfAfiliadosPlan implements Serializable {
 
     public void setRegimen(String regimen) {
         this.regimen = regimen;
+    }
+
+    public Integer getIdDescCausa() {
+        return idDescCausa;
+    }
+
+    public void setIdDescCausa(Integer idDescCausa) {
+        this.idDescCausa = idDescCausa;
     }
 
     public AfAfiliados getIdAfiliado() {

@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -10,6 +9,7 @@ import java.math.BigInteger;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -22,7 +22,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "cm_detalles_diagnosticos")
@@ -64,20 +64,20 @@ public class CmDetallesDiagnosticos implements Serializable {
     @Size(max = 10)
     @Column(name = "cod_diagnostico_relacionado_3")
     private String codDiagnosticoRelacionado3;
-    @JoinColumn(name = "id_cuenta_medica_detalle", referencedColumnName = "id_cuenta_medica_detalle")
-    @ManyToOne
-    private CmCuentasMedicasDetalles idCuentaMedicaDetalle;
     @JoinColumn(name = "id_diagnostico_ppal", referencedColumnName = "id_diagnostico")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaDiagnosticos idDiagnosticoPpal;
-    @JoinColumn(name = "id_diagnostico_rel1", referencedColumnName = "id_diagnostico")
-    @ManyToOne
-    private MaDiagnosticos idDiagnosticoRel1;
     @JoinColumn(name = "id_diagnostico_rel2", referencedColumnName = "id_diagnostico")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaDiagnosticos idDiagnosticoRel2;
+    @JoinColumn(name = "id_cuenta_medica_detalle", referencedColumnName = "id_cuenta_medica_detalle")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private CmCuentasMedicasDetalles idCuentaMedicaDetalle;
+    @JoinColumn(name = "id_diagnostico_rel1", referencedColumnName = "id_diagnostico")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MaDiagnosticos idDiagnosticoRel1;
     @JoinColumn(name = "id_diagnostico_rel3", referencedColumnName = "id_diagnostico")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaDiagnosticos idDiagnosticoRel3;
 
     public CmDetallesDiagnosticos() {
@@ -149,14 +149,6 @@ public class CmDetallesDiagnosticos implements Serializable {
         this.codDiagnosticoRelacionado3 = codDiagnosticoRelacionado3;
     }
 
-    public CmCuentasMedicasDetalles getIdCuentaMedicaDetalle() {
-        return idCuentaMedicaDetalle;
-    }
-
-    public void setIdCuentaMedicaDetalle(CmCuentasMedicasDetalles idCuentaMedicaDetalle) {
-        this.idCuentaMedicaDetalle = idCuentaMedicaDetalle;
-    }
-
     public MaDiagnosticos getIdDiagnosticoPpal() {
         return idDiagnosticoPpal;
     }
@@ -165,20 +157,28 @@ public class CmDetallesDiagnosticos implements Serializable {
         this.idDiagnosticoPpal = idDiagnosticoPpal;
     }
 
-    public MaDiagnosticos getIdDiagnosticoRel1() {
-        return idDiagnosticoRel1;
-    }
-
-    public void setIdDiagnosticoRel1(MaDiagnosticos idDiagnosticoRel1) {
-        this.idDiagnosticoRel1 = idDiagnosticoRel1;
-    }
-
     public MaDiagnosticos getIdDiagnosticoRel2() {
         return idDiagnosticoRel2;
     }
 
     public void setIdDiagnosticoRel2(MaDiagnosticos idDiagnosticoRel2) {
         this.idDiagnosticoRel2 = idDiagnosticoRel2;
+    }
+
+    public CmCuentasMedicasDetalles getIdCuentaMedicaDetalle() {
+        return idCuentaMedicaDetalle;
+    }
+
+    public void setIdCuentaMedicaDetalle(CmCuentasMedicasDetalles idCuentaMedicaDetalle) {
+        this.idCuentaMedicaDetalle = idCuentaMedicaDetalle;
+    }
+
+    public MaDiagnosticos getIdDiagnosticoRel1() {
+        return idDiagnosticoRel1;
+    }
+
+    public void setIdDiagnosticoRel1(MaDiagnosticos idDiagnosticoRel1) {
+        this.idDiagnosticoRel1 = idDiagnosticoRel1;
     }
 
     public MaDiagnosticos getIdDiagnosticoRel3() {

@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -11,6 +10,7 @@ import java.util.Date;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -25,7 +25,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "ac_auditorias_atenciones")
@@ -135,18 +135,18 @@ public class AcAuditoriasAtenciones implements Serializable {
     private String indiceCharlson;
     @Column(name = "peso")
     private Integer peso;
-    @JoinColumn(name = "id_auditoria", referencedColumnName = "id_auditoria")
-    @ManyToOne
-    private AcAuditorias idAuditoria;
-    @JoinColumn(name = "id_ips", referencedColumnName = "id_ips")
-    @ManyToOne
-    private CoIps idIps;
     @JoinColumn(name = "id_especialidad", referencedColumnName = "id_especialidad")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaEspecialidades idEspecialidad;
+    @JoinColumn(name = "id_auditoria", referencedColumnName = "id_auditoria")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private AcAuditorias idAuditoria;
     @JoinColumn(name = "id_usuario_sistema", referencedColumnName = "id_usuario_sistema")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaUsuariosSistema idUsuarioSistema;
+    @JoinColumn(name = "id_ips", referencedColumnName = "id_ips")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private CoIps idIps;
 
     public AcAuditoriasAtenciones() {
     }
@@ -355,22 +355,6 @@ public class AcAuditoriasAtenciones implements Serializable {
         this.peso = peso;
     }
 
-    public AcAuditorias getIdAuditoria() {
-        return idAuditoria;
-    }
-
-    public void setIdAuditoria(AcAuditorias idAuditoria) {
-        this.idAuditoria = idAuditoria;
-    }
-
-    public CoIps getIdIps() {
-        return idIps;
-    }
-
-    public void setIdIps(CoIps idIps) {
-        this.idIps = idIps;
-    }
-
     public MaEspecialidades getIdEspecialidad() {
         return idEspecialidad;
     }
@@ -379,12 +363,28 @@ public class AcAuditoriasAtenciones implements Serializable {
         this.idEspecialidad = idEspecialidad;
     }
 
+    public AcAuditorias getIdAuditoria() {
+        return idAuditoria;
+    }
+
+    public void setIdAuditoria(AcAuditorias idAuditoria) {
+        this.idAuditoria = idAuditoria;
+    }
+
     public MaUsuariosSistema getIdUsuarioSistema() {
         return idUsuarioSistema;
     }
 
     public void setIdUsuarioSistema(MaUsuariosSistema idUsuarioSistema) {
         this.idUsuarioSistema = idUsuarioSistema;
+    }
+
+    public CoIps getIdIps() {
+        return idIps;
+    }
+
+    public void setIdIps(CoIps idIps) {
+        this.idIps = idIps;
     }
 
     @Override

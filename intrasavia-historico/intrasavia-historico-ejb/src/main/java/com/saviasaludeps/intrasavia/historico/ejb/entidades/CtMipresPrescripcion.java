@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -11,6 +10,7 @@ import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -27,7 +27,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "ct_mipres_prescripcion")
@@ -197,34 +197,34 @@ public class CtMipresPrescripcion implements Serializable {
     @Size(max = 12)
     @Column(name = "regimen")
     private String regimen;
-    @OneToMany(mappedBy = "idMipresPrescripcion")
-    private List<CtMipresEvaluacionNutricionales> ctMipresEvaluacionNutricionalesList;
-    @OneToMany(mappedBy = "idMipresPrescripcion")
-    private List<CtMipresEvaluacionDispositivos> ctMipresEvaluacionDispositivosList;
-    @OneToMany(mappedBy = "idMipresPrescripcion")
-    private List<CtMipresEvaluacionMedicamentos> ctMipresEvaluacionMedicamentosList;
-    @OneToMany(mappedBy = "idMipresPrescripcion")
+    @OneToMany(mappedBy = "idMipresPrescripcion", fetch = FetchType.LAZY)
     private List<CtMipresEvaluacionProcedimientos> ctMipresEvaluacionProcedimientosList;
-    @JoinColumn(name = "id_ips", referencedColumnName = "id_ips")
-    @ManyToOne
-    private CoIps idIps;
     @JoinColumn(name = "id_ips_sede", referencedColumnName = "id_ips_sede")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private CoIpsSedes idIpsSede;
-    @JoinColumn(name = "id_diagnostico", referencedColumnName = "id_diagnostico")
-    @ManyToOne
-    private MaDiagnosticos idDiagnostico;
     @JoinColumn(name = "id_diagnostico1", referencedColumnName = "id_diagnostico")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaDiagnosticos idDiagnostico1;
-    @JoinColumn(name = "id_diagnostico2", referencedColumnName = "id_diagnostico")
-    @ManyToOne
-    private MaDiagnosticos idDiagnostico2;
     @JoinColumn(name = "id_municipio", referencedColumnName = "id_municipio")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaMunicipios idMunicipio;
-    @OneToMany(mappedBy = "idMipresPrescripcion")
+    @JoinColumn(name = "id_ips", referencedColumnName = "id_ips")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private CoIps idIps;
+    @JoinColumn(name = "id_diagnostico", referencedColumnName = "id_diagnostico")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MaDiagnosticos idDiagnostico;
+    @JoinColumn(name = "id_diagnostico2", referencedColumnName = "id_diagnostico")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MaDiagnosticos idDiagnostico2;
+    @OneToMany(mappedBy = "idMipresPrescripcion", fetch = FetchType.LAZY)
+    private List<CtMipresEvaluacionDispositivos> ctMipresEvaluacionDispositivosList;
+    @OneToMany(mappedBy = "idMipresPrescripcion", fetch = FetchType.LAZY)
+    private List<CtMipresEvaluacionMedicamentos> ctMipresEvaluacionMedicamentosList;
+    @OneToMany(mappedBy = "idMipresPrescripcion", fetch = FetchType.LAZY)
     private List<CtMipresEvaluacionComplementarios> ctMipresEvaluacionComplementariosList;
+    @OneToMany(mappedBy = "idMipresPrescripcion", fetch = FetchType.LAZY)
+    private List<CtMipresEvaluacionNutricionales> ctMipresEvaluacionNutricionalesList;
 
     public CtMipresPrescripcion() {
     }
@@ -551,12 +551,60 @@ public class CtMipresPrescripcion implements Serializable {
     }
 
     @XmlTransient
-    public List<CtMipresEvaluacionNutricionales> getCtMipresEvaluacionNutricionalesList() {
-        return ctMipresEvaluacionNutricionalesList;
+    public List<CtMipresEvaluacionProcedimientos> getCtMipresEvaluacionProcedimientosList() {
+        return ctMipresEvaluacionProcedimientosList;
     }
 
-    public void setCtMipresEvaluacionNutricionalesList(List<CtMipresEvaluacionNutricionales> ctMipresEvaluacionNutricionalesList) {
-        this.ctMipresEvaluacionNutricionalesList = ctMipresEvaluacionNutricionalesList;
+    public void setCtMipresEvaluacionProcedimientosList(List<CtMipresEvaluacionProcedimientos> ctMipresEvaluacionProcedimientosList) {
+        this.ctMipresEvaluacionProcedimientosList = ctMipresEvaluacionProcedimientosList;
+    }
+
+    public CoIpsSedes getIdIpsSede() {
+        return idIpsSede;
+    }
+
+    public void setIdIpsSede(CoIpsSedes idIpsSede) {
+        this.idIpsSede = idIpsSede;
+    }
+
+    public MaDiagnosticos getIdDiagnostico1() {
+        return idDiagnostico1;
+    }
+
+    public void setIdDiagnostico1(MaDiagnosticos idDiagnostico1) {
+        this.idDiagnostico1 = idDiagnostico1;
+    }
+
+    public MaMunicipios getIdMunicipio() {
+        return idMunicipio;
+    }
+
+    public void setIdMunicipio(MaMunicipios idMunicipio) {
+        this.idMunicipio = idMunicipio;
+    }
+
+    public CoIps getIdIps() {
+        return idIps;
+    }
+
+    public void setIdIps(CoIps idIps) {
+        this.idIps = idIps;
+    }
+
+    public MaDiagnosticos getIdDiagnostico() {
+        return idDiagnostico;
+    }
+
+    public void setIdDiagnostico(MaDiagnosticos idDiagnostico) {
+        this.idDiagnostico = idDiagnostico;
+    }
+
+    public MaDiagnosticos getIdDiagnostico2() {
+        return idDiagnostico2;
+    }
+
+    public void setIdDiagnostico2(MaDiagnosticos idDiagnostico2) {
+        this.idDiagnostico2 = idDiagnostico2;
     }
 
     @XmlTransient
@@ -578,69 +626,21 @@ public class CtMipresPrescripcion implements Serializable {
     }
 
     @XmlTransient
-    public List<CtMipresEvaluacionProcedimientos> getCtMipresEvaluacionProcedimientosList() {
-        return ctMipresEvaluacionProcedimientosList;
-    }
-
-    public void setCtMipresEvaluacionProcedimientosList(List<CtMipresEvaluacionProcedimientos> ctMipresEvaluacionProcedimientosList) {
-        this.ctMipresEvaluacionProcedimientosList = ctMipresEvaluacionProcedimientosList;
-    }
-
-    public CoIps getIdIps() {
-        return idIps;
-    }
-
-    public void setIdIps(CoIps idIps) {
-        this.idIps = idIps;
-    }
-
-    public CoIpsSedes getIdIpsSede() {
-        return idIpsSede;
-    }
-
-    public void setIdIpsSede(CoIpsSedes idIpsSede) {
-        this.idIpsSede = idIpsSede;
-    }
-
-    public MaDiagnosticos getIdDiagnostico() {
-        return idDiagnostico;
-    }
-
-    public void setIdDiagnostico(MaDiagnosticos idDiagnostico) {
-        this.idDiagnostico = idDiagnostico;
-    }
-
-    public MaDiagnosticos getIdDiagnostico1() {
-        return idDiagnostico1;
-    }
-
-    public void setIdDiagnostico1(MaDiagnosticos idDiagnostico1) {
-        this.idDiagnostico1 = idDiagnostico1;
-    }
-
-    public MaDiagnosticos getIdDiagnostico2() {
-        return idDiagnostico2;
-    }
-
-    public void setIdDiagnostico2(MaDiagnosticos idDiagnostico2) {
-        this.idDiagnostico2 = idDiagnostico2;
-    }
-
-    public MaMunicipios getIdMunicipio() {
-        return idMunicipio;
-    }
-
-    public void setIdMunicipio(MaMunicipios idMunicipio) {
-        this.idMunicipio = idMunicipio;
-    }
-
-    @XmlTransient
     public List<CtMipresEvaluacionComplementarios> getCtMipresEvaluacionComplementariosList() {
         return ctMipresEvaluacionComplementariosList;
     }
 
     public void setCtMipresEvaluacionComplementariosList(List<CtMipresEvaluacionComplementarios> ctMipresEvaluacionComplementariosList) {
         this.ctMipresEvaluacionComplementariosList = ctMipresEvaluacionComplementariosList;
+    }
+
+    @XmlTransient
+    public List<CtMipresEvaluacionNutricionales> getCtMipresEvaluacionNutricionalesList() {
+        return ctMipresEvaluacionNutricionalesList;
+    }
+
+    public void setCtMipresEvaluacionNutricionalesList(List<CtMipresEvaluacionNutricionales> ctMipresEvaluacionNutricionalesList) {
+        this.ctMipresEvaluacionNutricionalesList = ctMipresEvaluacionNutricionalesList;
     }
 
     @Override

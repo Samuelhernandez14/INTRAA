@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -10,8 +9,10 @@ import java.util.Date;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
+import javax.persistence.Lob;
 import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
@@ -24,7 +25,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "ct_ctc_medicamentos")
@@ -32,7 +33,6 @@ import javax.xml.bind.annotation.XmlRootElement;
 @NamedQueries({
     @NamedQuery(name = "CtCtcMedicamentos.findAll", query = "SELECT c FROM CtCtcMedicamentos c"),
     @NamedQuery(name = "CtCtcMedicamentos.findByIdCtcMedicamento", query = "SELECT c FROM CtCtcMedicamentos c WHERE c.idCtcMedicamento = :idCtcMedicamento"),
-    @NamedQuery(name = "CtCtcMedicamentos.findByIdServicioHomologo", query = "SELECT c FROM CtCtcMedicamentos c WHERE c.idServicioHomologo = :idServicioHomologo"),
     @NamedQuery(name = "CtCtcMedicamentos.findByNumActa", query = "SELECT c FROM CtCtcMedicamentos c WHERE c.numActa = :numActa"),
     @NamedQuery(name = "CtCtcMedicamentos.findByNumCaso", query = "SELECT c FROM CtCtcMedicamentos c WHERE c.numCaso = :numCaso"),
     @NamedQuery(name = "CtCtcMedicamentos.findByFecActa", query = "SELECT c FROM CtCtcMedicamentos c WHERE c.fecActa = :fecActa"),
@@ -48,7 +48,6 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "CtCtcMedicamentos.findByIpsSedeTratante", query = "SELECT c FROM CtCtcMedicamentos c WHERE c.ipsSedeTratante = :ipsSedeTratante"),
     @NamedQuery(name = "CtCtcMedicamentos.findByCodigoHabilitacion", query = "SELECT c FROM CtCtcMedicamentos c WHERE c.codigoHabilitacion = :codigoHabilitacion"),
     @NamedQuery(name = "CtCtcMedicamentos.findByNumeroHistoriaClinica", query = "SELECT c FROM CtCtcMedicamentos c WHERE c.numeroHistoriaClinica = :numeroHistoriaClinica"),
-    @NamedQuery(name = "CtCtcMedicamentos.findByResumenHistoriaClinica", query = "SELECT c FROM CtCtcMedicamentos c WHERE c.resumenHistoriaClinica = :resumenHistoriaClinica"),
     @NamedQuery(name = "CtCtcMedicamentos.findByAnalisisCaso", query = "SELECT c FROM CtCtcMedicamentos c WHERE c.analisisCaso = :analisisCaso"),
     @NamedQuery(name = "CtCtcMedicamentos.findByFecOrdenMedica", query = "SELECT c FROM CtCtcMedicamentos c WHERE c.fecOrdenMedica = :fecOrdenMedica"),
     @NamedQuery(name = "CtCtcMedicamentos.findByMedicoTratante", query = "SELECT c FROM CtCtcMedicamentos c WHERE c.medicoTratante = :medicoTratante"),
@@ -74,7 +73,6 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "CtCtcMedicamentos.findByCantidadHomologo", query = "SELECT c FROM CtCtcMedicamentos c WHERE c.cantidadHomologo = :cantidadHomologo"),
     @NamedQuery(name = "CtCtcMedicamentos.findByTiempoMesHomologo", query = "SELECT c FROM CtCtcMedicamentos c WHERE c.tiempoMesHomologo = :tiempoMesHomologo"),
     @NamedQuery(name = "CtCtcMedicamentos.findByObjetivo", query = "SELECT c FROM CtCtcMedicamentos c WHERE c.objetivo = :objetivo"),
-    @NamedQuery(name = "CtCtcMedicamentos.findByJustificacion", query = "SELECT c FROM CtCtcMedicamentos c WHERE c.justificacion = :justificacion"),
     @NamedQuery(name = "CtCtcMedicamentos.findByObservacion", query = "SELECT c FROM CtCtcMedicamentos c WHERE c.observacion = :observacion"),
     @NamedQuery(name = "CtCtcMedicamentos.findByConclusion", query = "SELECT c FROM CtCtcMedicamentos c WHERE c.conclusion = :conclusion"),
     @NamedQuery(name = "CtCtcMedicamentos.findByNumeroAutorizacion", query = "SELECT c FROM CtCtcMedicamentos c WHERE c.numeroAutorizacion = :numeroAutorizacion")})
@@ -86,8 +84,6 @@ public class CtCtcMedicamentos implements Serializable {
     @NotNull
     @Column(name = "id_ctc_medicamento")
     private Integer idCtcMedicamento;
-    @Column(name = "id_servicio_homologo")
-    private Integer idServicioHomologo;
     @Basic(optional = false)
     @NotNull
     @Column(name = "num_acta")
@@ -157,6 +153,7 @@ public class CtCtcMedicamentos implements Serializable {
     @Size(max = 20)
     @Column(name = "numero_historia_clinica")
     private String numeroHistoriaClinica;
+    @Lob
     @Size(max = 2147483647)
     @Column(name = "resumen_historia_clinica")
     private String resumenHistoriaClinica;
@@ -240,6 +237,7 @@ public class CtCtcMedicamentos implements Serializable {
     @Size(max = 80)
     @Column(name = "objetivo")
     private String objetivo;
+    @Lob
     @Size(max = 2147483647)
     @Column(name = "justificacion")
     private String justificacion;
@@ -254,27 +252,30 @@ public class CtCtcMedicamentos implements Serializable {
     @Size(max = 20)
     @Column(name = "numero_autorizacion")
     private String numeroAutorizacion;
-    @JoinColumn(name = "id_afiliado", referencedColumnName = "id_afiliado")
-    @ManyToOne
-    private AfAfiliados idAfiliado;
-    @JoinColumn(name = "id_anexo4", referencedColumnName = "id_anexo4")
-    @ManyToOne
-    private AuAnexo4 idAnexo4;
     @JoinColumn(name = "id_ips_sede", referencedColumnName = "id_ips_sede")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private CoIpsSedes idIpsSede;
     @JoinColumn(name = "id_diagnostico", referencedColumnName = "id_diagnostico")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaDiagnosticos idDiagnostico;
-    @JoinColumn(name = "id_especialidad", referencedColumnName = "id_especialidad")
-    @ManyToOne
-    private MaEspecialidades idEspecialidad;
     @JoinColumn(name = "id_municipio", referencedColumnName = "id_municipio")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaMunicipios idMunicipio;
+    @JoinColumn(name = "id_anexo4", referencedColumnName = "id_anexo4")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private AuAnexo4 idAnexo4;
+    @JoinColumn(name = "id_servicio_homologo", referencedColumnName = "id_servicio")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MaServicios idServicioHomologo;
+    @JoinColumn(name = "id_afiliado", referencedColumnName = "id_afiliado")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private AfAfiliados idAfiliado;
     @JoinColumn(name = "id_servicio", referencedColumnName = "id_servicio")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaServicios idServicio;
+    @JoinColumn(name = "id_especialidad", referencedColumnName = "id_especialidad")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MaEspecialidades idEspecialidad;
 
     public CtCtcMedicamentos() {
     }
@@ -312,14 +313,6 @@ public class CtCtcMedicamentos implements Serializable {
 
     public void setIdCtcMedicamento(Integer idCtcMedicamento) {
         this.idCtcMedicamento = idCtcMedicamento;
-    }
-
-    public Integer getIdServicioHomologo() {
-        return idServicioHomologo;
-    }
-
-    public void setIdServicioHomologo(Integer idServicioHomologo) {
-        this.idServicioHomologo = idServicioHomologo;
     }
 
     public int getNumActa() {
@@ -682,22 +675,6 @@ public class CtCtcMedicamentos implements Serializable {
         this.numeroAutorizacion = numeroAutorizacion;
     }
 
-    public AfAfiliados getIdAfiliado() {
-        return idAfiliado;
-    }
-
-    public void setIdAfiliado(AfAfiliados idAfiliado) {
-        this.idAfiliado = idAfiliado;
-    }
-
-    public AuAnexo4 getIdAnexo4() {
-        return idAnexo4;
-    }
-
-    public void setIdAnexo4(AuAnexo4 idAnexo4) {
-        this.idAnexo4 = idAnexo4;
-    }
-
     public CoIpsSedes getIdIpsSede() {
         return idIpsSede;
     }
@@ -714,14 +691,6 @@ public class CtCtcMedicamentos implements Serializable {
         this.idDiagnostico = idDiagnostico;
     }
 
-    public MaEspecialidades getIdEspecialidad() {
-        return idEspecialidad;
-    }
-
-    public void setIdEspecialidad(MaEspecialidades idEspecialidad) {
-        this.idEspecialidad = idEspecialidad;
-    }
-
     public MaMunicipios getIdMunicipio() {
         return idMunicipio;
     }
@@ -730,12 +699,44 @@ public class CtCtcMedicamentos implements Serializable {
         this.idMunicipio = idMunicipio;
     }
 
+    public AuAnexo4 getIdAnexo4() {
+        return idAnexo4;
+    }
+
+    public void setIdAnexo4(AuAnexo4 idAnexo4) {
+        this.idAnexo4 = idAnexo4;
+    }
+
+    public MaServicios getIdServicioHomologo() {
+        return idServicioHomologo;
+    }
+
+    public void setIdServicioHomologo(MaServicios idServicioHomologo) {
+        this.idServicioHomologo = idServicioHomologo;
+    }
+
+    public AfAfiliados getIdAfiliado() {
+        return idAfiliado;
+    }
+
+    public void setIdAfiliado(AfAfiliados idAfiliado) {
+        this.idAfiliado = idAfiliado;
+    }
+
     public MaServicios getIdServicio() {
         return idServicio;
     }
 
     public void setIdServicio(MaServicios idServicio) {
         this.idServicio = idServicio;
+    }
+
+    public MaEspecialidades getIdEspecialidad() {
+        return idEspecialidad;
+    }
+
+    public void setIdEspecialidad(MaEspecialidades idEspecialidad) {
+        this.idEspecialidad = idEspecialidad;
     }
 
     @Override

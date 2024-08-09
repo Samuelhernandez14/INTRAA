@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -10,6 +9,7 @@ import java.util.Date;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -24,7 +24,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "ct_mipres_evaluacion_complementarios")
@@ -101,15 +101,15 @@ public class CtMipresEvaluacionComplementarios implements Serializable {
     @Size(max = 4)
     @Column(name = "consecutivo_orden_asociada")
     private String consecutivoOrdenAsociada;
-    @JoinColumn(name = "id_mipres_prescripcion", referencedColumnName = "id_mipres_prescripcion")
-    @ManyToOne
-    private CtMipresPrescripcion idMipresPrescripcion;
-    @JoinColumn(name = "id_servicio", referencedColumnName = "id_servicio")
-    @ManyToOne
-    private MaServicios idServicio;
     @JoinColumn(name = "id_usuario_sistema", referencedColumnName = "id_usuario_sistema")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaUsuariosSistema idUsuarioSistema;
+    @JoinColumn(name = "id_servicio", referencedColumnName = "id_servicio")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MaServicios idServicio;
+    @JoinColumn(name = "id_mipres_prescripcion", referencedColumnName = "id_mipres_prescripcion")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private CtMipresPrescripcion idMipresPrescripcion;
 
     public CtMipresEvaluacionComplementarios() {
     }
@@ -252,12 +252,12 @@ public class CtMipresEvaluacionComplementarios implements Serializable {
         this.consecutivoOrdenAsociada = consecutivoOrdenAsociada;
     }
 
-    public CtMipresPrescripcion getIdMipresPrescripcion() {
-        return idMipresPrescripcion;
+    public MaUsuariosSistema getIdUsuarioSistema() {
+        return idUsuarioSistema;
     }
 
-    public void setIdMipresPrescripcion(CtMipresPrescripcion idMipresPrescripcion) {
-        this.idMipresPrescripcion = idMipresPrescripcion;
+    public void setIdUsuarioSistema(MaUsuariosSistema idUsuarioSistema) {
+        this.idUsuarioSistema = idUsuarioSistema;
     }
 
     public MaServicios getIdServicio() {
@@ -268,12 +268,12 @@ public class CtMipresEvaluacionComplementarios implements Serializable {
         this.idServicio = idServicio;
     }
 
-    public MaUsuariosSistema getIdUsuarioSistema() {
-        return idUsuarioSistema;
+    public CtMipresPrescripcion getIdMipresPrescripcion() {
+        return idMipresPrescripcion;
     }
 
-    public void setIdUsuarioSistema(MaUsuariosSistema idUsuarioSistema) {
-        this.idUsuarioSistema = idUsuarioSistema;
+    public void setIdMipresPrescripcion(CtMipresPrescripcion idMipresPrescripcion) {
+        this.idMipresPrescripcion = idMipresPrescripcion;
     }
 
     @Override

@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -12,8 +11,10 @@ import java.util.Date;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
+import javax.persistence.Lob;
 import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
@@ -26,7 +27,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "cm_cuentas_medicas_lote")
@@ -42,8 +43,7 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "CmCuentasMedicasLote.findByValorGlosaRadicada", query = "SELECT c FROM CmCuentasMedicasLote c WHERE c.valorGlosaRadicada = :valorGlosaRadicada"),
     @NamedQuery(name = "CmCuentasMedicasLote.findByDocumentoRespuestaGlosa", query = "SELECT c FROM CmCuentasMedicasLote c WHERE c.documentoRespuestaGlosa = :documentoRespuestaGlosa"),
     @NamedQuery(name = "CmCuentasMedicasLote.findByFecRadicacionGlosa", query = "SELECT c FROM CmCuentasMedicasLote c WHERE c.fecRadicacionGlosa = :fecRadicacionGlosa"),
-    @NamedQuery(name = "CmCuentasMedicasLote.findByRegimen", query = "SELECT c FROM CmCuentasMedicasLote c WHERE c.regimen = :regimen"),
-    @NamedQuery(name = "CmCuentasMedicasLote.findByObsLoteCuentaMedica", query = "SELECT c FROM CmCuentasMedicasLote c WHERE c.obsLoteCuentaMedica = :obsLoteCuentaMedica")})
+    @NamedQuery(name = "CmCuentasMedicasLote.findByRegimen", query = "SELECT c FROM CmCuentasMedicasLote c WHERE c.regimen = :regimen")})
 public class CmCuentasMedicasLote implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -81,11 +81,12 @@ public class CmCuentasMedicasLote implements Serializable {
     @Size(max = 50)
     @Column(name = "regimen")
     private String regimen;
+    @Lob
     @Size(max = 2147483647)
     @Column(name = "obs_lote_cuenta_medica")
     private String obsLoteCuentaMedica;
     @JoinColumn(name = "id_usuario", referencedColumnName = "id_usuario_sistema")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaUsuariosSistema idUsuario;
 
     public CmCuentasMedicasLote() {

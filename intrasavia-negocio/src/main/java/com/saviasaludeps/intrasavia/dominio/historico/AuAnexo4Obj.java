@@ -6,7 +6,6 @@
 package com.saviasaludeps.intrasavia.dominio.historico;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
-import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 
@@ -49,8 +48,8 @@ public class AuAnexo4Obj extends Auditoria {
     private String codDiagnostico;
     private String descrDiagnostico;
     private String codEspecialidad;
-    private BigDecimal valorCopago;
-    private BigDecimal valorCuotaModeradora;
+    private Double valorCopago;
+    private Double valorCuotaModeradora;
     private String nombreSolicitante;
     private String telefonoSolicitante;
     private String cargoSolicitante;
@@ -340,19 +339,19 @@ public class AuAnexo4Obj extends Auditoria {
         this.codEspecialidad = codEspecialidad;
     }
 
-    public BigDecimal getValorCopago() {
+    public Double getValorCopago() {
         return valorCopago;
     }
 
-    public void setValorCopago(BigDecimal valorCopago) {
+    public void setValorCopago(Double valorCopago) {
         this.valorCopago = valorCopago;
     }
 
-    public BigDecimal getValorCuotaModeradora() {
+    public Double getValorCuotaModeradora() {
         return valorCuotaModeradora;
     }
 
-    public void setValorCuotaModeradora(BigDecimal valorCuotaModeradora) {
+    public void setValorCuotaModeradora(Double valorCuotaModeradora) {
         this.valorCuotaModeradora = valorCuotaModeradora;
     }
 

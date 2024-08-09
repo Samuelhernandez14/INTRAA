@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -10,6 +9,7 @@ import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
@@ -22,7 +22,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "ma_novedades_afiliaciones")
@@ -54,13 +54,13 @@ public class MaNovedadesAfiliaciones implements Serializable {
     @Size(max = 5)
     @Column(name = "hom_195")
     private String hom195;
-    @Size(max = 5)
+    @Size(max = 10)
     @Column(name = "hom_1149")
     private String hom1149;
     @Size(max = 2)
     @Column(name = "mig_somos")
     private String migSomos;
-    @OneToMany(mappedBy = "idMaNovedadesAfiliaciones")
+    @OneToMany(mappedBy = "idMaNovedadesAfiliaciones", fetch = FetchType.LAZY)
     private List<AfAfiliadosNovedades> afAfiliadosNovedadesList;
 
     public MaNovedadesAfiliaciones() {

@@ -28,7 +28,7 @@ public class CrContactoDatoClinico extends Auditoria{
     private String obsDatosClinicos;
     private String frecuenciaCardiaca;
     private String frecuenciaRespiratoria;
-    private Float temperatura;
+    private Double temperatura;
     private String presionArterial;
     private String sistemaNeurologico;
     private String sistemaOrgSentidos;
@@ -166,11 +166,11 @@ public class CrContactoDatoClinico extends Auditoria{
         this.frecuenciaRespiratoria = frecuenciaRespiratoria;
     }
 
-    public Float getTemperatura() {
+    public Double getTemperatura() {
         return temperatura;
     }
 
-    public void setTemperatura(Float temperatura) {
+    public void setTemperatura(Double temperatura) {
         this.temperatura = temperatura;
     }
 

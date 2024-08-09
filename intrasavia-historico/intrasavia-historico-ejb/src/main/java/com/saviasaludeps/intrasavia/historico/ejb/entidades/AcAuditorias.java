@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -11,6 +10,7 @@ import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -27,7 +27,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "ac_auditorias")
@@ -104,29 +104,29 @@ public class AcAuditorias implements Serializable {
     @Size(max = 2)
     @Column(name = "auditoria_reabierta")
     private String auditoriaReabierta;
-    @OneToMany(mappedBy = "idAuditoria")
-    private List<AcAuditoriasEvoluciones> acAuditoriasEvolucionesList;
-    @OneToMany(mappedBy = "idAuditoria")
+    @OneToMany(mappedBy = "idAuditoria", fetch = FetchType.LAZY)
     private List<AcAuditoriasCambiosUbicaciones> acAuditoriasCambiosUbicacionesList;
-    @JoinColumn(name = "id_afiliado", referencedColumnName = "id_afiliado")
-    @ManyToOne
-    private AfAfiliados idAfiliado;
     @JoinColumn(name = "id_municipio", referencedColumnName = "id_municipio")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaMunicipios idMunicipio;
-    @JoinColumn(name = "id_usuario_sistema", referencedColumnName = "id_usuario_sistema")
-    @ManyToOne
-    private MaUsuariosSistema idUsuarioSistema;
+    @JoinColumn(name = "id_afiliado", referencedColumnName = "id_afiliado")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private AfAfiliados idAfiliado;
     @JoinColumn(name = "id_usuario_sistema_ultreg", referencedColumnName = "id_usuario_sistema")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaUsuariosSistema idUsuarioSistemaUltreg;
-    @OneToMany(mappedBy = "idAuditoria")
-    private List<AcAuditoriasAtenciones> acAuditoriasAtencionesList;
-    @OneToMany(mappedBy = "idAuditoria")
-    private List<AcAuditoriasEventosAdversos> acAuditoriasEventosAdversosList;
-    @OneToMany(mappedBy = "idAuditoria")
+    @JoinColumn(name = "id_usuario_sistema", referencedColumnName = "id_usuario_sistema")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MaUsuariosSistema idUsuarioSistema;
+    @OneToMany(mappedBy = "idAuditoria", fetch = FetchType.LAZY)
     private List<AcAuditoriasProcedimientos> acAuditoriasProcedimientosList;
-    @OneToMany(mappedBy = "idAuditoria")
+    @OneToMany(mappedBy = "idAuditoria", fetch = FetchType.LAZY)
+    private List<AcAuditoriasEvoluciones> acAuditoriasEvolucionesList;
+    @OneToMany(mappedBy = "idAuditoria", fetch = FetchType.LAZY)
+    private List<AcAuditoriasAtenciones> acAuditoriasAtencionesList;
+    @OneToMany(mappedBy = "idAuditoria", fetch = FetchType.LAZY)
+    private List<AcAuditoriasEventosAdversos> acAuditoriasEventosAdversosList;
+    @OneToMany(mappedBy = "idAuditoria", fetch = FetchType.LAZY)
     private List<AcAuditoriasObjecionesGlosas> acAuditoriasObjecionesGlosasList;
 
     public AcAuditorias() {
@@ -270,29 +270,12 @@ public class AcAuditorias implements Serializable {
     }
 
     @XmlTransient
-    public List<AcAuditoriasEvoluciones> getAcAuditoriasEvolucionesList() {
-        return acAuditoriasEvolucionesList;
-    }
-
-    public void setAcAuditoriasEvolucionesList(List<AcAuditoriasEvoluciones> acAuditoriasEvolucionesList) {
-        this.acAuditoriasEvolucionesList = acAuditoriasEvolucionesList;
-    }
-
-    @XmlTransient
     public List<AcAuditoriasCambiosUbicaciones> getAcAuditoriasCambiosUbicacionesList() {
         return acAuditoriasCambiosUbicacionesList;
     }
 
     public void setAcAuditoriasCambiosUbicacionesList(List<AcAuditoriasCambiosUbicaciones> acAuditoriasCambiosUbicacionesList) {
         this.acAuditoriasCambiosUbicacionesList = acAuditoriasCambiosUbicacionesList;
-    }
-
-    public AfAfiliados getIdAfiliado() {
-        return idAfiliado;
-    }
-
-    public void setIdAfiliado(AfAfiliados idAfiliado) {
-        this.idAfiliado = idAfiliado;
     }
 
     public MaMunicipios getIdMunicipio() {
@@ -303,12 +286,12 @@ public class AcAuditorias implements Serializable {
         this.idMunicipio = idMunicipio;
     }
 
-    public MaUsuariosSistema getIdUsuarioSistema() {
-        return idUsuarioSistema;
+    public AfAfiliados getIdAfiliado() {
+        return idAfiliado;
     }
 
-    public void setIdUsuarioSistema(MaUsuariosSistema idUsuarioSistema) {
-        this.idUsuarioSistema = idUsuarioSistema;
+    public void setIdAfiliado(AfAfiliados idAfiliado) {
+        this.idAfiliado = idAfiliado;
     }
 
     public MaUsuariosSistema getIdUsuarioSistemaUltreg() {
@@ -317,6 +300,32 @@ public class AcAuditorias implements Serializable {
 
     public void setIdUsuarioSistemaUltreg(MaUsuariosSistema idUsuarioSistemaUltreg) {
         this.idUsuarioSistemaUltreg = idUsuarioSistemaUltreg;
+    }
+
+    public MaUsuariosSistema getIdUsuarioSistema() {
+        return idUsuarioSistema;
+    }
+
+    public void setIdUsuarioSistema(MaUsuariosSistema idUsuarioSistema) {
+        this.idUsuarioSistema = idUsuarioSistema;
+    }
+
+    @XmlTransient
+    public List<AcAuditoriasProcedimientos> getAcAuditoriasProcedimientosList() {
+        return acAuditoriasProcedimientosList;
+    }
+
+    public void setAcAuditoriasProcedimientosList(List<AcAuditoriasProcedimientos> acAuditoriasProcedimientosList) {
+        this.acAuditoriasProcedimientosList = acAuditoriasProcedimientosList;
+    }
+
+    @XmlTransient
+    public List<AcAuditoriasEvoluciones> getAcAuditoriasEvolucionesList() {
+        return acAuditoriasEvolucionesList;
+    }
+
+    public void setAcAuditoriasEvolucionesList(List<AcAuditoriasEvoluciones> acAuditoriasEvolucionesList) {
+        this.acAuditoriasEvolucionesList = acAuditoriasEvolucionesList;
     }
 
     @XmlTransient
@@ -335,15 +344,6 @@ public class AcAuditorias implements Serializable {
 
     public void setAcAuditoriasEventosAdversosList(List<AcAuditoriasEventosAdversos> acAuditoriasEventosAdversosList) {
         this.acAuditoriasEventosAdversosList = acAuditoriasEventosAdversosList;
-    }
-
-    @XmlTransient
-    public List<AcAuditoriasProcedimientos> getAcAuditoriasProcedimientosList() {
-        return acAuditoriasProcedimientosList;
-    }
-
-    public void setAcAuditoriasProcedimientosList(List<AcAuditoriasProcedimientos> acAuditoriasProcedimientosList) {
-        this.acAuditoriasProcedimientosList = acAuditoriasProcedimientosList;
     }
 
     @XmlTransient

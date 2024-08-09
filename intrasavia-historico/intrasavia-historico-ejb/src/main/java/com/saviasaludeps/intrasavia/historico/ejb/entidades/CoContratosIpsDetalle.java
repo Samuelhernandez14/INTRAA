@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -11,6 +10,7 @@ import java.util.Date;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -25,7 +25,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "co_contratos_ips_detalle")
@@ -103,14 +103,14 @@ public class CoContratosIpsDetalle implements Serializable {
     @Size(min = 1, max = 8)
     @Column(name = "estado")
     private String estado;
-    @JoinColumn(name = "id_contrato_ips", referencedColumnName = "id_contrato_ips")
-    @ManyToOne
-    private CoContratosIps idContratoIps;
     @JoinColumn(name = "id_manual_tarifario", referencedColumnName = "id_manual_tarifario")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaManualesTarifarios idManualTarifario;
+    @JoinColumn(name = "id_contrato_ips", referencedColumnName = "id_contrato_ips")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private CoContratosIps idContratoIps;
     @JoinColumn(name = "id_servicio", referencedColumnName = "id_servicio")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaServicios idServicio;
 
     public CoContratosIpsDetalle() {
@@ -243,20 +243,20 @@ public class CoContratosIpsDetalle implements Serializable {
         this.estado = estado;
     }
 
-    public CoContratosIps getIdContratoIps() {
-        return idContratoIps;
-    }
-
-    public void setIdContratoIps(CoContratosIps idContratoIps) {
-        this.idContratoIps = idContratoIps;
-    }
-
     public MaManualesTarifarios getIdManualTarifario() {
         return idManualTarifario;
     }
 
     public void setIdManualTarifario(MaManualesTarifarios idManualTarifario) {
         this.idManualTarifario = idManualTarifario;
+    }
+
+    public CoContratosIps getIdContratoIps() {
+        return idContratoIps;
+    }
+
+    public void setIdContratoIps(CoContratosIps idContratoIps) {
+        this.idContratoIps = idContratoIps;
     }
 
     public MaServicios getIdServicio() {

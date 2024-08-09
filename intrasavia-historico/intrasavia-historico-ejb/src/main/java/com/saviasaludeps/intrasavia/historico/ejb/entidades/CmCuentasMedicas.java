@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -13,6 +12,7 @@ import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -29,7 +29,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "cm_cuentas_medicas")
@@ -68,7 +68,9 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CmCuentasMedicas.findByContratoIps", query = "SELECT c FROM CmCuentasMedicas c WHERE c.contratoIps = :contratoIps"),
     @NamedQuery(name = "CmCuentasMedicas.findByValorNotaDebito", query = "SELECT c FROM CmCuentasMedicas c WHERE c.valorNotaDebito = :valorNotaDebito"),
     @NamedQuery(name = "CmCuentasMedicas.findByValorNotaCredito", query = "SELECT c FROM CmCuentasMedicas c WHERE c.valorNotaCredito = :valorNotaCredito"),
-    @NamedQuery(name = "CmCuentasMedicas.findByTipoContrato", query = "SELECT c FROM CmCuentasMedicas c WHERE c.tipoContrato = :tipoContrato")})
+    @NamedQuery(name = "CmCuentasMedicas.findByTipoContrato", query = "SELECT c FROM CmCuentasMedicas c WHERE c.tipoContrato = :tipoContrato"),
+    @NamedQuery(name = "CmCuentasMedicas.findByNumFactura2", query = "SELECT c FROM CmCuentasMedicas c WHERE c.numFactura2 = :numFactura2"),
+    @NamedQuery(name = "CmCuentasMedicas.findByCodHabilitacionIps2", query = "SELECT c FROM CmCuentasMedicas c WHERE c.codHabilitacionIps2 = :codHabilitacionIps2")})
 public class CmCuentasMedicas implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -163,15 +165,23 @@ public class CmCuentasMedicas implements Serializable {
     @Size(max = 50)
     @Column(name = "tipo_contrato")
     private String tipoContrato;
-    @OneToMany(mappedBy = "idCuentaMedica")
-    private List<CmRespuestasGlosas> cmRespuestasGlosasList;
-    @OneToMany(mappedBy = "idCuentaMedica")
+    @Size(max = 20)
+    @Column(name = "num_factura2")
+    private String numFactura2;
+    @Size(max = 20)
+    @Column(name = "cod_habilitacion_ips2")
+    private String codHabilitacionIps2;
+    @OneToMany(mappedBy = "idCuentaMedica", fetch = FetchType.LAZY)
+    private List<CmRipsFacturas> cmRipsFacturasList;
+    @OneToMany(mappedBy = "idCuentaMedica", fetch = FetchType.LAZY)
     private List<CmCuentasMedicasLog> cmCuentasMedicasLogList;
     @JoinColumn(name = "id_ips", referencedColumnName = "id_ips")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private CoIps idIps;
-    @OneToMany(mappedBy = "idCuentaMedica")
+    @OneToMany(mappedBy = "idCuentaMedica", fetch = FetchType.LAZY)
     private List<CmCuentasMedicasDetalles> cmCuentasMedicasDetallesList;
+    @OneToMany(mappedBy = "idCuentaMedica", fetch = FetchType.LAZY)
+    private List<CmRespuestasGlosas> cmRespuestasGlosasList;
 
     public CmCuentasMedicas() {
     }
@@ -450,13 +460,29 @@ public class CmCuentasMedicas implements Serializable {
         this.tipoContrato = tipoContrato;
     }
 
-    @XmlTransient
-    public List<CmRespuestasGlosas> getCmRespuestasGlosasList() {
-        return cmRespuestasGlosasList;
+    public String getNumFactura2() {
+        return numFactura2;
     }
 
-    public void setCmRespuestasGlosasList(List<CmRespuestasGlosas> cmRespuestasGlosasList) {
-        this.cmRespuestasGlosasList = cmRespuestasGlosasList;
+    public void setNumFactura2(String numFactura2) {
+        this.numFactura2 = numFactura2;
+    }
+
+    public String getCodHabilitacionIps2() {
+        return codHabilitacionIps2;
+    }
+
+    public void setCodHabilitacionIps2(String codHabilitacionIps2) {
+        this.codHabilitacionIps2 = codHabilitacionIps2;
+    }
+
+    @XmlTransient
+    public List<CmRipsFacturas> getCmRipsFacturasList() {
+        return cmRipsFacturasList;
+    }
+
+    public void setCmRipsFacturasList(List<CmRipsFacturas> cmRipsFacturasList) {
+        this.cmRipsFacturasList = cmRipsFacturasList;
     }
 
     @XmlTransient
@@ -483,6 +509,15 @@ public class CmCuentasMedicas implements Serializable {
 
     public void setCmCuentasMedicasDetallesList(List<CmCuentasMedicasDetalles> cmCuentasMedicasDetallesList) {
         this.cmCuentasMedicasDetallesList = cmCuentasMedicasDetallesList;
+    }
+
+    @XmlTransient
+    public List<CmRespuestasGlosas> getCmRespuestasGlosasList() {
+        return cmRespuestasGlosasList;
+    }
+
+    public void setCmRespuestasGlosasList(List<CmRespuestasGlosas> cmRespuestasGlosasList) {
+        this.cmRespuestasGlosasList = cmRespuestasGlosasList;
     }
 
     @Override

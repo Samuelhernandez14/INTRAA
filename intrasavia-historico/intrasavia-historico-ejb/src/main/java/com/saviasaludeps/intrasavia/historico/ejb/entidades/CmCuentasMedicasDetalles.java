@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -13,6 +12,7 @@ import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -29,7 +29,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "cm_cuentas_medicas_detalles")
@@ -54,7 +54,6 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CmCuentasMedicasDetalles.findByValorCopagoSistema", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.valorCopagoSistema = :valorCopagoSistema"),
     @NamedQuery(name = "CmCuentasMedicasDetalles.findByValorAPagar", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.valorAPagar = :valorAPagar"),
     @NamedQuery(name = "CmCuentasMedicasDetalles.findByCantServicio", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.cantServicio = :cantServicio"),
-    @NamedQuery(name = "CmCuentasMedicasDetalles.findByIdAutorizacion", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.idAutorizacion = :idAutorizacion"),
     @NamedQuery(name = "CmCuentasMedicasDetalles.findByAutorizacionSistema", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.autorizacionSistema = :autorizacionSistema"),
     @NamedQuery(name = "CmCuentasMedicasDetalles.findByAutorizacionRegistrada", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.autorizacionRegistrada = :autorizacionRegistrada"),
     @NamedQuery(name = "CmCuentasMedicasDetalles.findByIdAmbitoAtencion", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.idAmbitoAtencion = :idAmbitoAtencion"),
@@ -73,7 +72,8 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CmCuentasMedicasDetalles.findByCodTipoDocAfiliadoItem", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.codTipoDocAfiliadoItem = :codTipoDocAfiliadoItem"),
     @NamedQuery(name = "CmCuentasMedicasDetalles.findByArchivoRips", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.archivoRips = :archivoRips"),
     @NamedQuery(name = "CmCuentasMedicasDetalles.findByDescServicioRips", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.descServicioRips = :descServicioRips"),
-    @NamedQuery(name = "CmCuentasMedicasDetalles.findByDescripcionServicio", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.descripcionServicio = :descripcionServicio")})
+    @NamedQuery(name = "CmCuentasMedicasDetalles.findByDescripcionServicio", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.descripcionServicio = :descripcionServicio"),
+    @NamedQuery(name = "CmCuentasMedicasDetalles.findByCodServicio2", query = "SELECT c FROM CmCuentasMedicasDetalles c WHERE c.codServicio2 = :codServicio2")})
 public class CmCuentasMedicasDetalles implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -126,8 +126,6 @@ public class CmCuentasMedicasDetalles implements Serializable {
     private BigDecimal valorAPagar;
     @Column(name = "cant_servicio")
     private Integer cantServicio;
-    @Column(name = "id_autorizacion")
-    private Integer idAutorizacion;
     @Size(max = 20)
     @Column(name = "autorizacion_sistema")
     private String autorizacionSistema;
@@ -175,16 +173,22 @@ public class CmCuentasMedicasDetalles implements Serializable {
     @Size(max = 300)
     @Column(name = "descripcion_servicio")
     private String descripcionServicio;
-    @OneToMany(mappedBy = "idCuentaMedicaDetalle")
-    private List<CmDetallesGlosas> cmDetallesGlosasList;
-    @OneToMany(mappedBy = "idCuentaMedicaDetalle")
+    @Size(max = 10)
+    @Column(name = "cod_servicio2")
+    private String codServicio2;
+    @OneToMany(mappedBy = "idCuentaMedicaDetalle", fetch = FetchType.LAZY)
     private List<CmDetallesDiagnosticos> cmDetallesDiagnosticosList;
+    @JoinColumn(name = "id_autorizacion", referencedColumnName = "id_anexo4")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private AuAnexo4 idAutorizacion;
     @JoinColumn(name = "id_concepto_contable", referencedColumnName = "id_concepto_contable")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private CmConceptosContables idConceptoContable;
     @JoinColumn(name = "id_cuenta_medica", referencedColumnName = "id_cuenta_medica")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private CmCuentasMedicas idCuentaMedica;
+    @OneToMany(mappedBy = "idCuentaMedicaDetalle", fetch = FetchType.LAZY)
+    private List<CmDetallesGlosas> cmDetallesGlosasList;
 
     public CmCuentasMedicasDetalles() {
     }
@@ -343,14 +347,6 @@ public class CmCuentasMedicasDetalles implements Serializable {
         this.cantServicio = cantServicio;
     }
 
-    public Integer getIdAutorizacion() {
-        return idAutorizacion;
-    }
-
-    public void setIdAutorizacion(Integer idAutorizacion) {
-        this.idAutorizacion = idAutorizacion;
-    }
-
     public String getAutorizacionSistema() {
         return autorizacionSistema;
     }
@@ -503,13 +499,12 @@ public class CmCuentasMedicasDetalles implements Serializable {
         this.descripcionServicio = descripcionServicio;
     }
 
-    @XmlTransient
-    public List<CmDetallesGlosas> getCmDetallesGlosasList() {
-        return cmDetallesGlosasList;
+    public String getCodServicio2() {
+        return codServicio2;
     }
 
-    public void setCmDetallesGlosasList(List<CmDetallesGlosas> cmDetallesGlosasList) {
-        this.cmDetallesGlosasList = cmDetallesGlosasList;
+    public void setCodServicio2(String codServicio2) {
+        this.codServicio2 = codServicio2;
     }
 
     @XmlTransient
@@ -519,6 +514,14 @@ public class CmCuentasMedicasDetalles implements Serializable {
 
     public void setCmDetallesDiagnosticosList(List<CmDetallesDiagnosticos> cmDetallesDiagnosticosList) {
         this.cmDetallesDiagnosticosList = cmDetallesDiagnosticosList;
+    }
+
+    public AuAnexo4 getIdAutorizacion() {
+        return idAutorizacion;
+    }
+
+    public void setIdAutorizacion(AuAnexo4 idAutorizacion) {
+        this.idAutorizacion = idAutorizacion;
     }
 
     public CmConceptosContables getIdConceptoContable() {
@@ -535,6 +538,15 @@ public class CmCuentasMedicasDetalles implements Serializable {
 
     public void setIdCuentaMedica(CmCuentasMedicas idCuentaMedica) {
         this.idCuentaMedica = idCuentaMedica;
+    }
+
+    @XmlTransient
+    public List<CmDetallesGlosas> getCmDetallesGlosasList() {
+        return cmDetallesGlosasList;
+    }
+
+    public void setCmDetallesGlosasList(List<CmDetallesGlosas> cmDetallesGlosasList) {
+        this.cmDetallesGlosasList = cmDetallesGlosasList;
     }
 
     @Override

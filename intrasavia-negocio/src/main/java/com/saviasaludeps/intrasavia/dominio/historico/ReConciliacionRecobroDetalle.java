@@ -6,7 +6,6 @@
 package com.saviasaludeps.intrasavia.dominio.historico;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
-import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -23,9 +22,9 @@ public class ReConciliacionRecobroDetalle extends Auditoria{
     private String contratoAfil;
     private MaConceptoContable codConceptoContable;
     private String crefi;
-    private BigDecimal valorRecobro;
-    private BigDecimal valorAPagar;
-    private BigDecimal valorConcepto;
+    private double valorRecobro;
+    private double valorAPagar;
+    private double valorConcepto;
     private Long notaDebito;
     private String observacion;
     private String contratoMunicipio;
@@ -45,7 +44,7 @@ public class ReConciliacionRecobroDetalle extends Auditoria{
         this.id = id;
     }
 
-    public ReConciliacionRecobroDetalle(Integer id, long numConciliacion, String tipoRecobro, int item, long numRadica, String numFactura, String contratoAfil, MaConceptoContable codConceptoContable, String crefi, BigDecimal valorRecobro, BigDecimal valorAPagar, BigDecimal valorConcepto, String gruServicio, String codServicio, String nomServicio, Date fecServicio) {
+    public ReConciliacionRecobroDetalle(Integer id, long numConciliacion, String tipoRecobro, int item, long numRadica, String numFactura, String contratoAfil, MaConceptoContable codConceptoContable, String crefi, double valorRecobro, double valorAPagar, double valorConcepto, String gruServicio, String codServicio, String nomServicio, Date fecServicio) {
         this.id = id;
         this.numConciliacion = numConciliacion;
         this.tipoRecobro = tipoRecobro;
@@ -136,27 +135,27 @@ public class ReConciliacionRecobroDetalle extends Auditoria{
         this.crefi = crefi;
     }
 
-    public BigDecimal getValorRecobro() {
+    public double getValorRecobro() {
         return valorRecobro;
     }
 
-    public void setValorRecobro(BigDecimal valorRecobro) {
+    public void setValorRecobro(double valorRecobro) {
         this.valorRecobro = valorRecobro;
     }
 
-    public BigDecimal getValorAPagar() {
+    public double getValorAPagar() {
         return valorAPagar;
     }
 
-    public void setValorAPagar(BigDecimal valorAPagar) {
+    public void setValorAPagar(double valorAPagar) {
         this.valorAPagar = valorAPagar;
     }
 
-    public BigDecimal getValorConcepto() {
+    public double getValorConcepto() {
         return valorConcepto;
     }
 
-    public void setValorConcepto(BigDecimal valorConcepto) {
+    public void setValorConcepto(double valorConcepto) {
         this.valorConcepto = valorConcepto;
     }
 

@@ -413,7 +413,7 @@ public class RecobroServicio extends GenericoServicio implements RecobroLocal, R
                     dataTipoRecobro = dataRow.createCell(7);
                     dataTipoRecobro.setCellValue(ReConciliacionRecobroDetalle.getTipoRecobro());
                     dataValorRecobro = dataRow.createCell(8);
-                    dataValorRecobro.setCellValue(ReConciliacionRecobroDetalle.getValorRecobro().toString());
+                    dataValorRecobro.setCellValue(""+ReConciliacionRecobroDetalle.getValorRecobro());
                     dataNotaDebito = dataRow.createCell(9);
                     dataNotaDebito.setCellValue(ReConciliacionRecobroDetalle.getNotaDebito());
                     dataConceptoContable = dataRow.createCell(10);

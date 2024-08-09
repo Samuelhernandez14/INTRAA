@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -10,6 +9,7 @@ import java.util.Date;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -24,7 +24,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "ct_mipres_prescripcion_tutelas")
@@ -206,24 +206,24 @@ public class CtMipresPrescripcionTutelas implements Serializable {
     @Size(max = 20)
     @Column(name = "documento_madre")
     private String documentoMadre;
-    @JoinColumn(name = "id_diagnostico", referencedColumnName = "id_diagnostico")
-    @ManyToOne
-    private MaDiagnosticos idDiagnostico;
-    @JoinColumn(name = "id_diagnostico1", referencedColumnName = "id_diagnostico")
-    @ManyToOne
-    private MaDiagnosticos idDiagnostico1;
-    @JoinColumn(name = "id_diagnostico2", referencedColumnName = "id_diagnostico")
-    @ManyToOne
-    private MaDiagnosticos idDiagnostico2;
-    @JoinColumn(name = "id_diagnostico_Mot", referencedColumnName = "id_diagnostico")
-    @ManyToOne
-    private MaDiagnosticos iddiagnosticoMot;
-    @JoinColumn(name = "id_diagnostico_MotS2", referencedColumnName = "id_diagnostico")
-    @ManyToOne
-    private MaDiagnosticos iddiagnosticoMotS2;
     @JoinColumn(name = "id_diagnostico_MotS3", referencedColumnName = "id_diagnostico")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaDiagnosticos iddiagnosticoMotS3;
+    @JoinColumn(name = "id_diagnostico", referencedColumnName = "id_diagnostico")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MaDiagnosticos idDiagnostico;
+    @JoinColumn(name = "id_diagnostico2", referencedColumnName = "id_diagnostico")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MaDiagnosticos idDiagnostico2;
+    @JoinColumn(name = "id_diagnostico_MotS2", referencedColumnName = "id_diagnostico")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MaDiagnosticos iddiagnosticoMotS2;
+    @JoinColumn(name = "id_diagnostico1", referencedColumnName = "id_diagnostico")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MaDiagnosticos idDiagnostico1;
+    @JoinColumn(name = "id_diagnostico_Mot", referencedColumnName = "id_diagnostico")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MaDiagnosticos iddiagnosticoMot;
 
     public CtMipresPrescripcionTutelas() {
     }
@@ -573,20 +573,20 @@ public class CtMipresPrescripcionTutelas implements Serializable {
         this.documentoMadre = documentoMadre;
     }
 
+    public MaDiagnosticos getIddiagnosticoMotS3() {
+        return iddiagnosticoMotS3;
+    }
+
+    public void setIddiagnosticoMotS3(MaDiagnosticos iddiagnosticoMotS3) {
+        this.iddiagnosticoMotS3 = iddiagnosticoMotS3;
+    }
+
     public MaDiagnosticos getIdDiagnostico() {
         return idDiagnostico;
     }
 
     public void setIdDiagnostico(MaDiagnosticos idDiagnostico) {
         this.idDiagnostico = idDiagnostico;
-    }
-
-    public MaDiagnosticos getIdDiagnostico1() {
-        return idDiagnostico1;
-    }
-
-    public void setIdDiagnostico1(MaDiagnosticos idDiagnostico1) {
-        this.idDiagnostico1 = idDiagnostico1;
     }
 
     public MaDiagnosticos getIdDiagnostico2() {
@@ -597,14 +597,6 @@ public class CtMipresPrescripcionTutelas implements Serializable {
         this.idDiagnostico2 = idDiagnostico2;
     }
 
-    public MaDiagnosticos getIddiagnosticoMot() {
-        return iddiagnosticoMot;
-    }
-
-    public void setIddiagnosticoMot(MaDiagnosticos iddiagnosticoMot) {
-        this.iddiagnosticoMot = iddiagnosticoMot;
-    }
-
     public MaDiagnosticos getIddiagnosticoMotS2() {
         return iddiagnosticoMotS2;
     }
@@ -613,12 +605,20 @@ public class CtMipresPrescripcionTutelas implements Serializable {
         this.iddiagnosticoMotS2 = iddiagnosticoMotS2;
     }
 
-    public MaDiagnosticos getIddiagnosticoMotS3() {
-        return iddiagnosticoMotS3;
+    public MaDiagnosticos getIdDiagnostico1() {
+        return idDiagnostico1;
     }
 
-    public void setIddiagnosticoMotS3(MaDiagnosticos iddiagnosticoMotS3) {
-        this.iddiagnosticoMotS3 = iddiagnosticoMotS3;
+    public void setIdDiagnostico1(MaDiagnosticos idDiagnostico1) {
+        this.idDiagnostico1 = idDiagnostico1;
+    }
+
+    public MaDiagnosticos getIddiagnosticoMot() {
+        return iddiagnosticoMot;
+    }
+
+    public void setIddiagnosticoMot(MaDiagnosticos iddiagnosticoMot) {
+        this.iddiagnosticoMot = iddiagnosticoMot;
     }
 
     @Override

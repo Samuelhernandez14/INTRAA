@@ -18,7 +18,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.Url;
  */
 public class CuentaMedicaServicioImpl extends AccionesBO implements CuentaMedicaServicioIface {
 
-    private CuentaMedicaRemoto getRecobrosRemotoHistorico() throws Exception {
+    private CuentaMedicaRemoto getCuentaMedicaRemotoHistorico() throws Exception {
         return (CuentaMedicaRemoto) RemotoEJB.getEJBRemotoHistorico("CuentaMedicaServicio", CuentaMedicaRemoto.class.getName());
     }
 
@@ -67,9 +67,8 @@ public class CuentaMedicaServicioImpl extends AccionesBO implements CuentaMedica
 
     private void listar(CuentaMedicaBean bean) {
         try {
-            bean.getParamConsulta().setCantidadRegistros(getRecobrosRemotoHistorico().consultarCantidadLista(bean.getParamConsulta()));
-            bean.setRegistros(getRecobrosRemotoHistorico().consultarLista(bean.getParamConsulta()));
-            //bean.setFiltroXConciliacion(getRecobrosRemotoHistorico().filtoXconciliacion(bean.getParamConsulta()));
+            bean.getParamConsulta().setCantidadRegistros(getCuentaMedicaRemotoHistorico().consultarCantidadLista(bean.getParamConsulta()));
+            bean.setRegistros(getCuentaMedicaRemotoHistorico().consultarLista(bean.getParamConsulta()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -77,7 +76,7 @@ public class CuentaMedicaServicioImpl extends AccionesBO implements CuentaMedica
 
     private void ver(CuentaMedicaBean bean) {
         try {
-            bean.setObjeto(getRecobrosRemotoHistorico().consultar(bean.getObjeto().getId()));
+            bean.setObjeto(getCuentaMedicaRemotoHistorico().consultar(bean.getObjeto().getId()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -85,7 +84,7 @@ public class CuentaMedicaServicioImpl extends AccionesBO implements CuentaMedica
     
     private void verGlosas(CuentaMedicaBean bean) {
         try {
-            bean.setObjeto(getRecobrosRemotoHistorico().consultarGlosas(bean.getObjeto().getId()));
+            bean.setObjeto(getCuentaMedicaRemotoHistorico().consultarGlosas(bean.getObjeto().getId()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -101,7 +100,7 @@ public class CuentaMedicaServicioImpl extends AccionesBO implements CuentaMedica
 
     private void editar(CuentaMedicaBean bean) {
         try {
-            bean.setObjeto(getRecobrosRemotoHistorico().consultar(bean.getObjeto().getId()));
+            bean.setObjeto(getCuentaMedicaRemotoHistorico().consultar(bean.getObjeto().getId()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -110,7 +109,7 @@ public class CuentaMedicaServicioImpl extends AccionesBO implements CuentaMedica
     private void guardar(CuentaMedicaBean bean) {
         try {
             bean.auditoriaGuardar(bean.getObjeto());
-            getRecobrosRemotoHistorico().insertar(bean.getObjeto());
+            getCuentaMedicaRemotoHistorico().insertar(bean.getObjeto());
             bean.addMensaje("Se creo un registro de manera exitosa");
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -120,7 +119,7 @@ public class CuentaMedicaServicioImpl extends AccionesBO implements CuentaMedica
     private void modificar(CuentaMedicaBean bean) {
         try {
             bean.auditoriaModificar(bean.getObjeto());
-            getRecobrosRemotoHistorico().actualizar(bean.getObjeto());
+            getCuentaMedicaRemotoHistorico().actualizar(bean.getObjeto());
             bean.addMensaje("Se actualizó un registro de manera exitosa");
         } catch (Exception e) {
             bean.addError(e.getMessage());
@@ -129,7 +128,7 @@ public class CuentaMedicaServicioImpl extends AccionesBO implements CuentaMedica
 
     private void borrar(CuentaMedicaBean bean) {
         try {
-            bean.setObjeto(getRecobrosRemotoHistorico().eliminar(bean.getObjeto().getId()));
+            bean.setObjeto(getCuentaMedicaRemotoHistorico().eliminar(bean.getObjeto().getId()));
             bean.addMensaje("Se eliminó un registro de manera exitosa");
         } catch (Exception e) {
             bean.addError(e.getMessage());

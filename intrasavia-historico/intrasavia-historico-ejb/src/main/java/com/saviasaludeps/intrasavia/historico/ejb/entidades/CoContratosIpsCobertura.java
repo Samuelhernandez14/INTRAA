@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -10,6 +9,7 @@ import java.util.Date;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -24,7 +24,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "co_contratos_ips_cobertura")
@@ -70,15 +70,15 @@ public class CoContratosIpsCobertura implements Serializable {
     @Size(max = 13)
     @Column(name = "cod_habilitacion_sede")
     private String codHabilitacionSede;
-    @JoinColumn(name = "id_contrato_ips", referencedColumnName = "id_contrato_ips")
-    @ManyToOne
-    private CoContratosIps idContratoIps;
     @JoinColumn(name = "id_ips_sede", referencedColumnName = "id_ips_sede")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private CoIpsSedes idIpsSede;
     @JoinColumn(name = "id_municipio", referencedColumnName = "id_municipio")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaMunicipios idMunicipio;
+    @JoinColumn(name = "id_contrato_ips", referencedColumnName = "id_contrato_ips")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private CoContratosIps idContratoIps;
 
     public CoContratosIpsCobertura() {
     }
@@ -159,14 +159,6 @@ public class CoContratosIpsCobertura implements Serializable {
         this.codHabilitacionSede = codHabilitacionSede;
     }
 
-    public CoContratosIps getIdContratoIps() {
-        return idContratoIps;
-    }
-
-    public void setIdContratoIps(CoContratosIps idContratoIps) {
-        this.idContratoIps = idContratoIps;
-    }
-
     public CoIpsSedes getIdIpsSede() {
         return idIpsSede;
     }
@@ -181,6 +173,14 @@ public class CoContratosIpsCobertura implements Serializable {
 
     public void setIdMunicipio(MaMunicipios idMunicipio) {
         this.idMunicipio = idMunicipio;
+    }
+
+    public CoContratosIps getIdContratoIps() {
+        return idContratoIps;
+    }
+
+    public void setIdContratoIps(CoContratosIps idContratoIps) {
+        this.idContratoIps = idContratoIps;
     }
 
     @Override

@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -10,6 +9,7 @@ import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
@@ -22,7 +22,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "ma_especialidades")
@@ -35,11 +35,6 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "MaEspecialidades.findByEstEspecialidad", query = "SELECT m FROM MaEspecialidades m WHERE m.estEspecialidad = :estEspecialidad"),
     @NamedQuery(name = "MaEspecialidades.findBySomEspecialidad", query = "SELECT m FROM MaEspecialidades m WHERE m.somEspecialidad = :somEspecialidad")})
 public class MaEspecialidades implements Serializable {
-
-    @OneToMany(mappedBy = "idEspecialidad")
-    private List<CtCtcMedicamentos> ctCtcMedicamentosList;
-    @OneToMany(mappedBy = "idEspecialidad")
-    private List<CtCtcProcedimientos> ctCtcProcedimientosList;
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -64,14 +59,18 @@ public class MaEspecialidades implements Serializable {
     private String estEspecialidad;
     @Column(name = "som_especialidad")
     private Integer somEspecialidad;
-    @OneToMany(mappedBy = "idEspecialidad")
-    private List<AcAuditoriasAtenciones> acAuditoriasAtencionesList;
-    @OneToMany(mappedBy = "idEspecialidad")
-    private List<AuAnexo4> auAnexo4List;
-    @OneToMany(mappedBy = "idEspecialidad")
+    @OneToMany(mappedBy = "idEspecialidad", fetch = FetchType.LAZY)
+    private List<CtCtcMedicamentos> ctCtcMedicamentosList;
+    @OneToMany(mappedBy = "idEspecialidad", fetch = FetchType.LAZY)
     private List<CrAcciones> crAccionesList;
-    @OneToMany(mappedBy = "idEspecialidad")
+    @OneToMany(mappedBy = "idEspecialidad", fetch = FetchType.LAZY)
+    private List<AcAuditoriasAtenciones> acAuditoriasAtencionesList;
+    @OneToMany(mappedBy = "idEspecialidad", fetch = FetchType.LAZY)
+    private List<AuAnexo4> auAnexo4List;
+    @OneToMany(mappedBy = "idEspecialidad", fetch = FetchType.LAZY)
     private List<CrContactosDatosClinicos> crContactosDatosClinicosList;
+    @OneToMany(mappedBy = "idEspecialidad", fetch = FetchType.LAZY)
+    private List<CtCtcProcedimientos> ctCtcProcedimientosList;
 
     public MaEspecialidades() {
     }
@@ -128,6 +127,24 @@ public class MaEspecialidades implements Serializable {
     }
 
     @XmlTransient
+    public List<CtCtcMedicamentos> getCtCtcMedicamentosList() {
+        return ctCtcMedicamentosList;
+    }
+
+    public void setCtCtcMedicamentosList(List<CtCtcMedicamentos> ctCtcMedicamentosList) {
+        this.ctCtcMedicamentosList = ctCtcMedicamentosList;
+    }
+
+    @XmlTransient
+    public List<CrAcciones> getCrAccionesList() {
+        return crAccionesList;
+    }
+
+    public void setCrAccionesList(List<CrAcciones> crAccionesList) {
+        this.crAccionesList = crAccionesList;
+    }
+
+    @XmlTransient
     public List<AcAuditoriasAtenciones> getAcAuditoriasAtencionesList() {
         return acAuditoriasAtencionesList;
     }
@@ -146,21 +163,21 @@ public class MaEspecialidades implements Serializable {
     }
 
     @XmlTransient
-    public List<CrAcciones> getCrAccionesList() {
-        return crAccionesList;
-    }
-
-    public void setCrAccionesList(List<CrAcciones> crAccionesList) {
-        this.crAccionesList = crAccionesList;
-    }
-
-    @XmlTransient
     public List<CrContactosDatosClinicos> getCrContactosDatosClinicosList() {
         return crContactosDatosClinicosList;
     }
 
     public void setCrContactosDatosClinicosList(List<CrContactosDatosClinicos> crContactosDatosClinicosList) {
         this.crContactosDatosClinicosList = crContactosDatosClinicosList;
+    }
+
+    @XmlTransient
+    public List<CtCtcProcedimientos> getCtCtcProcedimientosList() {
+        return ctCtcProcedimientosList;
+    }
+
+    public void setCtCtcProcedimientosList(List<CtCtcProcedimientos> ctCtcProcedimientosList) {
+        this.ctCtcProcedimientosList = ctCtcProcedimientosList;
     }
 
     @Override
@@ -186,24 +203,6 @@ public class MaEspecialidades implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.historico.ejb.entidades.MaEspecialidades[ idEspecialidad=" + idEspecialidad + " ]";
-    }
-
-    @XmlTransient
-    public List<CtCtcMedicamentos> getCtCtcMedicamentosList() {
-        return ctCtcMedicamentosList;
-    }
-
-    public void setCtCtcMedicamentosList(List<CtCtcMedicamentos> ctCtcMedicamentosList) {
-        this.ctCtcMedicamentosList = ctCtcMedicamentosList;
-    }
-
-    @XmlTransient
-    public List<CtCtcProcedimientos> getCtCtcProcedimientosList() {
-        return ctCtcProcedimientosList;
-    }
-
-    public void setCtCtcProcedimientosList(List<CtCtcProcedimientos> ctCtcProcedimientosList) {
-        this.ctCtcProcedimientosList = ctCtcProcedimientosList;
     }
     
 }

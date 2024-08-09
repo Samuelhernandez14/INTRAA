@@ -33,7 +33,7 @@ public class AfAfiliadoContributivo extends Auditoria{
     private BigDecimal salario;
     private String estadoRegimenContributivo;
     private Integer codTipoDiscapacidad;
-    private Float porcDiscapacidadContributivo;
+    private Double porcDiscapacidadContributivo;
     private Date fecMovilidadSubsidiado;
     private String obsContributivo;
     private String cargo;
@@ -58,7 +58,7 @@ public class AfAfiliadoContributivo extends Auditoria{
         this.id = id;
     }
 
-    public AfAfiliadoContributivo(Integer id, String contratoAfil, String tipoAfiliado, String tipoTraslado, String tipoCotizante, String cotizantePrincipal, String codTipoDocumentoAportante, String documentoAportante, Character digitoVerificacion, String actividadEconomica, String codTipoDocumentoCotizante, String documentoCotizante, String parentesco, Date fecMovilidadContributivo, String condicionBeneficiarioMayor18, BigDecimal salario, String estadoRegimenContributivo, Integer codTipoDiscapacidad, Float porcDiscapacidadContributivo, Date fecMovilidadSubsidiado, String obsContributivo, String cargo, String tipoContrato, String administradoraRiesgoLaboral, String fondoPension, String codMunicipioDesempenaCargo, String productorAgropecuario, String viviendaPropia, String nivelEducativo, String ultimoAnoAprobado, Date fecInicioLaboral, BigDecimal upcAdicional, BigDecimal valorIbc, BigDecimal valorCotizacion, AfAfiliado afiliado) {
+    public AfAfiliadoContributivo(Integer id, String contratoAfil, String tipoAfiliado, String tipoTraslado, String tipoCotizante, String cotizantePrincipal, String codTipoDocumentoAportante, String documentoAportante, Character digitoVerificacion, String actividadEconomica, String codTipoDocumentoCotizante, String documentoCotizante, String parentesco, Date fecMovilidadContributivo, String condicionBeneficiarioMayor18, BigDecimal salario, String estadoRegimenContributivo, Integer codTipoDiscapacidad, Double porcDiscapacidadContributivo, Date fecMovilidadSubsidiado, String obsContributivo, String cargo, String tipoContrato, String administradoraRiesgoLaboral, String fondoPension, String codMunicipioDesempenaCargo, String productorAgropecuario, String viviendaPropia, String nivelEducativo, String ultimoAnoAprobado, Date fecInicioLaboral, BigDecimal upcAdicional, BigDecimal valorIbc, BigDecimal valorCotizacion, AfAfiliado afiliado) {
         this.id = id;
         this.contratoAfil = contratoAfil;
         this.tipoAfiliado = tipoAfiliado;
@@ -240,11 +240,11 @@ public class AfAfiliadoContributivo extends Auditoria{
         this.codTipoDiscapacidad = codTipoDiscapacidad;
     }
 
-    public Float getPorcDiscapacidadContributivo() {
+    public Double getPorcDiscapacidadContributivo() {
         return porcDiscapacidadContributivo;
     }
 
-    public void setPorcDiscapacidadContributivo(Float porcDiscapacidadContributivo) {
+    public void setPorcDiscapacidadContributivo(Double porcDiscapacidadContributivo) {
         this.porcDiscapacidadContributivo = porcDiscapacidadContributivo;
     }
 

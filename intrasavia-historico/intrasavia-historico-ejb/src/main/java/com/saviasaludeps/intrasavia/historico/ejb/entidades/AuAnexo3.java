@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -11,6 +10,7 @@ import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -27,7 +27,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "au_anexo3")
@@ -218,28 +218,28 @@ public class AuAnexo3 implements Serializable {
     @Size(max = 40)
     @Column(name = "nombre_usuario_ingresa_al_sistema")
     private String nombreUsuarioIngresaAlSistema;
-    @JoinColumn(name = "id_afiliado", referencedColumnName = "id_afiliado")
-    @ManyToOne
-    private AfAfiliados idAfiliado;
-    @JoinColumn(name = "id_ips_sede", referencedColumnName = "id_ips_sede")
-    @ManyToOne
-    private CoIpsSedes idIpsSede;
-    @JoinColumn(name = "id_diagnostico", referencedColumnName = "id_diagnostico")
-    @ManyToOne
-    private MaDiagnosticos idDiagnostico;
-    @JoinColumn(name = "id_diagnostico1", referencedColumnName = "id_diagnostico")
-    @ManyToOne
-    private MaDiagnosticos idDiagnostico1;
-    @JoinColumn(name = "id_diagnostico2", referencedColumnName = "id_diagnostico")
-    @ManyToOne
-    private MaDiagnosticos idDiagnostico2;
     @JoinColumn(name = "id_municipio", referencedColumnName = "id_municipio")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaMunicipios idMunicipio;
+    @JoinColumn(name = "id_afiliado", referencedColumnName = "id_afiliado")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private AfAfiliados idAfiliado;
+    @JoinColumn(name = "id_diagnostico", referencedColumnName = "id_diagnostico")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MaDiagnosticos idDiagnostico;
+    @JoinColumn(name = "id_diagnostico2", referencedColumnName = "id_diagnostico")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MaDiagnosticos idDiagnostico2;
     @JoinColumn(name = "id_servicio", referencedColumnName = "id_servicio")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaServicios idServicio;
-    @OneToMany(mappedBy = "idAnexo3")
+    @JoinColumn(name = "id_ips_sede", referencedColumnName = "id_ips_sede")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private CoIpsSedes idIpsSede;
+    @JoinColumn(name = "id_diagnostico1", referencedColumnName = "id_diagnostico")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MaDiagnosticos idDiagnostico1;
+    @OneToMany(mappedBy = "idAnexo3", fetch = FetchType.LAZY)
     private List<AuAnexo4> auAnexo4List;
 
     public AuAnexo3() {
@@ -609,20 +609,20 @@ public class AuAnexo3 implements Serializable {
         this.nombreUsuarioIngresaAlSistema = nombreUsuarioIngresaAlSistema;
     }
 
+    public MaMunicipios getIdMunicipio() {
+        return idMunicipio;
+    }
+
+    public void setIdMunicipio(MaMunicipios idMunicipio) {
+        this.idMunicipio = idMunicipio;
+    }
+
     public AfAfiliados getIdAfiliado() {
         return idAfiliado;
     }
 
     public void setIdAfiliado(AfAfiliados idAfiliado) {
         this.idAfiliado = idAfiliado;
-    }
-
-    public CoIpsSedes getIdIpsSede() {
-        return idIpsSede;
-    }
-
-    public void setIdIpsSede(CoIpsSedes idIpsSede) {
-        this.idIpsSede = idIpsSede;
     }
 
     public MaDiagnosticos getIdDiagnostico() {
@@ -633,14 +633,6 @@ public class AuAnexo3 implements Serializable {
         this.idDiagnostico = idDiagnostico;
     }
 
-    public MaDiagnosticos getIdDiagnostico1() {
-        return idDiagnostico1;
-    }
-
-    public void setIdDiagnostico1(MaDiagnosticos idDiagnostico1) {
-        this.idDiagnostico1 = idDiagnostico1;
-    }
-
     public MaDiagnosticos getIdDiagnostico2() {
         return idDiagnostico2;
     }
@@ -649,20 +641,28 @@ public class AuAnexo3 implements Serializable {
         this.idDiagnostico2 = idDiagnostico2;
     }
 
-    public MaMunicipios getIdMunicipio() {
-        return idMunicipio;
-    }
-
-    public void setIdMunicipio(MaMunicipios idMunicipio) {
-        this.idMunicipio = idMunicipio;
-    }
-
     public MaServicios getIdServicio() {
         return idServicio;
     }
 
     public void setIdServicio(MaServicios idServicio) {
         this.idServicio = idServicio;
+    }
+
+    public CoIpsSedes getIdIpsSede() {
+        return idIpsSede;
+    }
+
+    public void setIdIpsSede(CoIpsSedes idIpsSede) {
+        this.idIpsSede = idIpsSede;
+    }
+
+    public MaDiagnosticos getIdDiagnostico1() {
+        return idDiagnostico1;
+    }
+
+    public void setIdDiagnostico1(MaDiagnosticos idDiagnostico1) {
+        this.idDiagnostico1 = idDiagnostico1;
     }
 
     @XmlTransient

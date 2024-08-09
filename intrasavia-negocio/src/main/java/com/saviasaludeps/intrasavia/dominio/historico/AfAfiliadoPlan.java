@@ -28,7 +28,7 @@ public class AfAfiliadoPlan extends Auditoria{
     private String tipoUsuario;
     private String tipoContratoAfiliado;
     private String tipoAfiliado;
-    private BigDecimal ingBaseCotizacion;
+    private Double ingBaseCotizacion;
     private String parentesco;
     private String fechaAfiliacionEps;
     private Long tiempoAfil;
@@ -52,7 +52,7 @@ public class AfAfiliadoPlan extends Auditoria{
     public AfAfiliadoPlan() {
     }
 
-    public AfAfiliadoPlan(Integer id, String contratoAfil, String nomRegional, String equ1149Estadoafil, String descEstadoAfiliado, String codHabilitacionIpsPrimaria, String descCausa, String codEps, String entidadPensional, String entidadAnterior, String tipoUsuario, String tipoContratoAfiliado, String tipoAfiliado, BigDecimal ingBaseCotizacion, String parentesco, String fechaAfiliacionEps, Long tiempoAfil, Long descuentoAfil, String origenAfiliado, String afiliadoMayor18Anios, String modeloLiquidacion, String modalidadDeCobro, String subsidioParcial, String obs, String existeEnBdua, String afiliadoAsociado, Date fecVencimiento, Date fecRegistroSistema, Date fecRetiro, Date fecActivacion, Date fecVerificacion, AfAfiliado afiliado) {
+    public AfAfiliadoPlan(Integer id, String contratoAfil, String nomRegional, String equ1149Estadoafil, String descEstadoAfiliado, String codHabilitacionIpsPrimaria, String descCausa, String codEps, String entidadPensional, String entidadAnterior, String tipoUsuario, String tipoContratoAfiliado, String tipoAfiliado, Double ingBaseCotizacion, String parentesco, String fechaAfiliacionEps, Long tiempoAfil, Long descuentoAfil, String origenAfiliado, String afiliadoMayor18Anios, String modeloLiquidacion, String modalidadDeCobro, String subsidioParcial, String obs, String existeEnBdua, String afiliadoAsociado, Date fecVencimiento, Date fecRegistroSistema, Date fecRetiro, Date fecActivacion, Date fecVerificacion, AfAfiliado afiliado) {
         this.id = id;
         this.contratoAfil = contratoAfil;
         this.nomRegional = nomRegional;
@@ -193,11 +193,11 @@ public class AfAfiliadoPlan extends Auditoria{
         this.tipoAfiliado = tipoAfiliado;
     }
 
-    public BigDecimal getIngBaseCotizacion() {
+    public Double getIngBaseCotizacion() {
         return ingBaseCotizacion;
     }
 
-    public void setIngBaseCotizacion(BigDecimal ingBaseCotizacion) {
+    public void setIngBaseCotizacion(Double ingBaseCotizacion) {
         this.ingBaseCotizacion = ingBaseCotizacion;
     }
 

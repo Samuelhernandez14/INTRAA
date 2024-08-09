@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -10,6 +9,7 @@ import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
@@ -22,7 +22,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "ma_servicios_habilitados")
@@ -31,7 +31,8 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "MaServiciosHabilitados.findAll", query = "SELECT m FROM MaServiciosHabilitados m"),
     @NamedQuery(name = "MaServiciosHabilitados.findByIdServicioHabilitado", query = "SELECT m FROM MaServiciosHabilitados m WHERE m.idServicioHabilitado = :idServicioHabilitado"),
     @NamedQuery(name = "MaServiciosHabilitados.findByNomServicioHabilitado", query = "SELECT m FROM MaServiciosHabilitados m WHERE m.nomServicioHabilitado = :nomServicioHabilitado"),
-    @NamedQuery(name = "MaServiciosHabilitados.findByCodServicioHabilitado", query = "SELECT m FROM MaServiciosHabilitados m WHERE m.codServicioHabilitado = :codServicioHabilitado")})
+    @NamedQuery(name = "MaServiciosHabilitados.findByCodServicioHabilitado", query = "SELECT m FROM MaServiciosHabilitados m WHERE m.codServicioHabilitado = :codServicioHabilitado"),
+    @NamedQuery(name = "MaServiciosHabilitados.findBySomServicioHabilitado", query = "SELECT m FROM MaServiciosHabilitados m WHERE m.somServicioHabilitado = :somServicioHabilitado")})
 public class MaServiciosHabilitados implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -47,7 +48,9 @@ public class MaServiciosHabilitados implements Serializable {
     private String nomServicioHabilitado;
     @Column(name = "cod_servicio_habilitado")
     private Integer codServicioHabilitado;
-    @OneToMany(mappedBy = "idMaServicioHabilitado")
+    @Column(name = "som_servicio_habilitado")
+    private Integer somServicioHabilitado;
+    @OneToMany(mappedBy = "idMaServicioHabilitado", fetch = FetchType.LAZY)
     private List<CoContratosIpsServiciosHabilitados> coContratosIpsServiciosHabilitadosList;
 
     public MaServiciosHabilitados() {
@@ -84,6 +87,14 @@ public class MaServiciosHabilitados implements Serializable {
 
     public void setCodServicioHabilitado(Integer codServicioHabilitado) {
         this.codServicioHabilitado = codServicioHabilitado;
+    }
+
+    public Integer getSomServicioHabilitado() {
+        return somServicioHabilitado;
+    }
+
+    public void setSomServicioHabilitado(Integer somServicioHabilitado) {
+        this.somServicioHabilitado = somServicioHabilitado;
     }
 
     @XmlTransient

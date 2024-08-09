@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -11,6 +10,7 @@ import javax.persistence.Basic;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
@@ -23,7 +23,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "ma_tipos_anexos")
@@ -56,13 +56,13 @@ public class MaTiposAnexos implements Serializable {
     @Size(min = 1, max = 100)
     @Column(name = "alt_tipo_anexo")
     private String altTipoAnexo;
-    @OneToMany(mappedBy = "idTipoAnexo")
+    @OneToMany(mappedBy = "idTipoAnexo", fetch = FetchType.LAZY)
     private List<AfAfiliadosAnexos> afAfiliadosAnexosList;
-    @OneToMany(mappedBy = "idTipoAnexo")
+    @OneToMany(mappedBy = "idTipoAnexo", fetch = FetchType.LAZY)
     private List<CrContactosAnexos> crContactosAnexosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idTipoAnexo")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idTipoAnexo", fetch = FetchType.LAZY)
     private List<CoContratosIpsAnexos> coContratosIpsAnexosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idTipoAnexo")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idTipoAnexo", fetch = FetchType.LAZY)
     private List<AuAnexo4Anexos> auAnexo4AnexosList;
 
     public MaTiposAnexos() {

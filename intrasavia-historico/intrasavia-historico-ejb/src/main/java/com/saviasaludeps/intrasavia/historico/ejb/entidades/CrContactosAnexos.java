@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -10,6 +9,7 @@ import java.util.Date;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -24,7 +24,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "cr_contactos_anexos")
@@ -36,6 +36,7 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "CrContactosAnexos.findByNomUsuario", query = "SELECT c FROM CrContactosAnexos c WHERE c.nomUsuario = :nomUsuario"),
     @NamedQuery(name = "CrContactosAnexos.findByTipoAnexo", query = "SELECT c FROM CrContactosAnexos c WHERE c.tipoAnexo = :tipoAnexo"),
     @NamedQuery(name = "CrContactosAnexos.findByRutAnexo", query = "SELECT c FROM CrContactosAnexos c WHERE c.rutAnexo = :rutAnexo"),
+    @NamedQuery(name = "CrContactosAnexos.findByRutAnexoOri", query = "SELECT c FROM CrContactosAnexos c WHERE c.rutAnexoOri = :rutAnexoOri"),
     @NamedQuery(name = "CrContactosAnexos.findByNomAnexo", query = "SELECT c FROM CrContactosAnexos c WHERE c.nomAnexo = :nomAnexo"),
     @NamedQuery(name = "CrContactosAnexos.findByFecAnexo", query = "SELECT c FROM CrContactosAnexos c WHERE c.fecAnexo = :fecAnexo"),
     @NamedQuery(name = "CrContactosAnexos.findByObsAnexo", query = "SELECT c FROM CrContactosAnexos c WHERE c.obsAnexo = :obsAnexo")})
@@ -64,6 +65,9 @@ public class CrContactosAnexos implements Serializable {
     @Size(min = 1, max = 300)
     @Column(name = "rut_anexo")
     private String rutAnexo;
+    @Size(max = 300)
+    @Column(name = "rut_anexo_ori")
+    private String rutAnexoOri;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 150)
@@ -77,15 +81,15 @@ public class CrContactosAnexos implements Serializable {
     @Size(max = 300)
     @Column(name = "obs_anexo")
     private String obsAnexo;
+    @JoinColumn(name = "id_usuario_sistema", referencedColumnName = "id_usuario_sistema")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MaUsuariosSistema idUsuarioSistema;
     @JoinColumn(name = "id_contacto", referencedColumnName = "id_contacto")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private CrContactos idContacto;
     @JoinColumn(name = "id_tipo_anexo", referencedColumnName = "id_tipo_anexo")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaTiposAnexos idTipoAnexo;
-    @JoinColumn(name = "id_usuario_sistema", referencedColumnName = "id_usuario_sistema")
-    @ManyToOne
-    private MaUsuariosSistema idUsuarioSistema;
 
     public CrContactosAnexos() {
     }
@@ -143,6 +147,14 @@ public class CrContactosAnexos implements Serializable {
         this.rutAnexo = rutAnexo;
     }
 
+    public String getRutAnexoOri() {
+        return rutAnexoOri;
+    }
+
+    public void setRutAnexoOri(String rutAnexoOri) {
+        this.rutAnexoOri = rutAnexoOri;
+    }
+
     public String getNomAnexo() {
         return nomAnexo;
     }
@@ -167,6 +179,14 @@ public class CrContactosAnexos implements Serializable {
         this.obsAnexo = obsAnexo;
     }
 
+    public MaUsuariosSistema getIdUsuarioSistema() {
+        return idUsuarioSistema;
+    }
+
+    public void setIdUsuarioSistema(MaUsuariosSistema idUsuarioSistema) {
+        this.idUsuarioSistema = idUsuarioSistema;
+    }
+
     public CrContactos getIdContacto() {
         return idContacto;
     }
@@ -181,14 +201,6 @@ public class CrContactosAnexos implements Serializable {
 
     public void setIdTipoAnexo(MaTiposAnexos idTipoAnexo) {
         this.idTipoAnexo = idTipoAnexo;
-    }
-
-    public MaUsuariosSistema getIdUsuarioSistema() {
-        return idUsuarioSistema;
-    }
-
-    public void setIdUsuarioSistema(MaUsuariosSistema idUsuarioSistema) {
-        this.idUsuarioSistema = idUsuarioSistema;
     }
 
     @Override

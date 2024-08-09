@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -11,6 +10,7 @@ import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -27,7 +27,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "re_conciliacion_recobros")
@@ -113,9 +113,9 @@ public class ReConciliacionRecobros implements Serializable {
     @Column(name = "observacion")
     private String observacion;
     @JoinColumn(name = "id_usuario_sistema", referencedColumnName = "id_usuario_sistema")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaUsuariosSistema idUsuarioSistema;
-    @OneToMany(mappedBy = "idReConciliacionRecobro")
+    @OneToMany(mappedBy = "idReConciliacionRecobro", fetch = FetchType.LAZY)
     private List<ReConciliacionRecobrosDetalles> reConciliacionRecobrosDetallesList;
 
     public ReConciliacionRecobros() {

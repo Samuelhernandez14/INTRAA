@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -11,6 +10,7 @@ import java.util.Date;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -25,7 +25,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "ac_auditorias_objeciones_glosas")
@@ -77,10 +77,10 @@ public class AcAuditoriasObjecionesGlosas implements Serializable {
     @Temporal(TemporalType.TIMESTAMP)
     private Date fecProcesoObjecion;
     @JoinColumn(name = "id_auditoria", referencedColumnName = "id_auditoria")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private AcAuditorias idAuditoria;
     @JoinColumn(name = "id_procedimiento", referencedColumnName = "id_procedimiento")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private AcAuditoriasProcedimientos idProcedimiento;
 
     public AcAuditoriasObjecionesGlosas() {

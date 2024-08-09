@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -11,6 +10,7 @@ import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -27,7 +27,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "re_recobros")
@@ -186,11 +186,11 @@ public class ReRecobros implements Serializable {
     @Size(min = 1, max = 5)
     @Column(name = "cod_municipio")
     private String codMunicipio;
-    @JoinColumn(name = "id_municipio", referencedColumnName = "id_municipio")
-    @ManyToOne
-    private MaMunicipios idMunicipio;
-    @OneToMany(mappedBy = "idReRecobros")
+    @OneToMany(mappedBy = "idReRecobros", fetch = FetchType.LAZY)
     private List<ReRecobrosDetalle> reRecobrosDetalleList;
+    @JoinColumn(name = "id_municipio", referencedColumnName = "id_municipio")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MaMunicipios idMunicipio;
 
     public ReRecobros() {
     }
@@ -460,14 +460,6 @@ public class ReRecobros implements Serializable {
         this.codMunicipio = codMunicipio;
     }
 
-    public MaMunicipios getIdMunicipio() {
-        return idMunicipio;
-    }
-
-    public void setIdMunicipio(MaMunicipios idMunicipio) {
-        this.idMunicipio = idMunicipio;
-    }
-
     @XmlTransient
     public List<ReRecobrosDetalle> getReRecobrosDetalleList() {
         return reRecobrosDetalleList;
@@ -475,6 +467,14 @@ public class ReRecobros implements Serializable {
 
     public void setReRecobrosDetalleList(List<ReRecobrosDetalle> reRecobrosDetalleList) {
         this.reRecobrosDetalleList = reRecobrosDetalleList;
+    }
+
+    public MaMunicipios getIdMunicipio() {
+        return idMunicipio;
+    }
+
+    public void setIdMunicipio(MaMunicipios idMunicipio) {
+        this.idMunicipio = idMunicipio;
     }
 
     @Override

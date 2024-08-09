@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -28,7 +27,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "cr_contactos")
@@ -113,26 +112,26 @@ public class CrContactos implements Serializable {
     @Size(max = 2)
     @Column(name = "remision_completa")
     private String remisionCompleta;
-    @OneToMany(mappedBy = "idContacto")
+    @OneToMany(mappedBy = "idContacto", fetch = FetchType.LAZY)
     private List<CrContactosFallidos> crContactosFallidosList;
-    @OneToMany(mappedBy = "idContacto")
-    private List<CrContactosAnexos> crContactosAnexosList;
-    @OneToMany(mappedBy = "idContacto")
+    @OneToMany(mappedBy = "idContacto", fetch = FetchType.LAZY)
     private List<CrAcciones> crAccionesList;
-    @OneToMany(mappedBy = "idContacto")
-    private List<CrContactosDatosClinicos> crContactosDatosClinicosList;
-    @JoinColumn(name = "id_afiliado", referencedColumnName = "id_afiliado")
-    @ManyToOne
-    private AfAfiliados idAfiliado;
-    @JoinColumn(name = "id_anexo4", referencedColumnName = "id_anexo4")
-    @ManyToOne
-    private AuAnexo4 idAnexo4;
     @JoinColumn(name = "id_ips_sede", referencedColumnName = "id_ips_sede")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private CoIpsSedes idIpsSede;
+    @JoinColumn(name = "id_anexo4", referencedColumnName = "id_anexo4")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private AuAnexo4 idAnexo4;
     @JoinColumn(name = "id_municipio", referencedColumnName = "id_municipio")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaMunicipios idMunicipio;
+    @JoinColumn(name = "id_afiliado", referencedColumnName = "id_afiliado")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private AfAfiliados idAfiliado;
+    @OneToMany(mappedBy = "idContacto", fetch = FetchType.LAZY)
+    private List<CrContactosAnexos> crContactosAnexosList;
+    @OneToMany(mappedBy = "idContacto", fetch = FetchType.LAZY)
+    private List<CrContactosDatosClinicos> crContactosDatosClinicosList;
 
     public CrContactos() {
     }
@@ -300,46 +299,12 @@ public class CrContactos implements Serializable {
     }
 
     @XmlTransient
-    public List<CrContactosAnexos> getCrContactosAnexosList() {
-        return crContactosAnexosList;
-    }
-
-    public void setCrContactosAnexosList(List<CrContactosAnexos> crContactosAnexosList) {
-        this.crContactosAnexosList = crContactosAnexosList;
-    }
-
-    @XmlTransient
     public List<CrAcciones> getCrAccionesList() {
         return crAccionesList;
     }
 
     public void setCrAccionesList(List<CrAcciones> crAccionesList) {
         this.crAccionesList = crAccionesList;
-    }
-
-    @XmlTransient
-    public List<CrContactosDatosClinicos> getCrContactosDatosClinicosList() {
-        return crContactosDatosClinicosList;
-    }
-
-    public void setCrContactosDatosClinicosList(List<CrContactosDatosClinicos> crContactosDatosClinicosList) {
-        this.crContactosDatosClinicosList = crContactosDatosClinicosList;
-    }
-
-    public AfAfiliados getIdAfiliado() {
-        return idAfiliado;
-    }
-
-    public void setIdAfiliado(AfAfiliados idAfiliado) {
-        this.idAfiliado = idAfiliado;
-    }
-
-    public AuAnexo4 getIdAnexo4() {
-        return idAnexo4;
-    }
-
-    public void setIdAnexo4(AuAnexo4 idAnexo4) {
-        this.idAnexo4 = idAnexo4;
     }
 
     public CoIpsSedes getIdIpsSede() {
@@ -350,12 +315,46 @@ public class CrContactos implements Serializable {
         this.idIpsSede = idIpsSede;
     }
 
+    public AuAnexo4 getIdAnexo4() {
+        return idAnexo4;
+    }
+
+    public void setIdAnexo4(AuAnexo4 idAnexo4) {
+        this.idAnexo4 = idAnexo4;
+    }
+
     public MaMunicipios getIdMunicipio() {
         return idMunicipio;
     }
 
     public void setIdMunicipio(MaMunicipios idMunicipio) {
         this.idMunicipio = idMunicipio;
+    }
+
+    public AfAfiliados getIdAfiliado() {
+        return idAfiliado;
+    }
+
+    public void setIdAfiliado(AfAfiliados idAfiliado) {
+        this.idAfiliado = idAfiliado;
+    }
+
+    @XmlTransient
+    public List<CrContactosAnexos> getCrContactosAnexosList() {
+        return crContactosAnexosList;
+    }
+
+    public void setCrContactosAnexosList(List<CrContactosAnexos> crContactosAnexosList) {
+        this.crContactosAnexosList = crContactosAnexosList;
+    }
+
+    @XmlTransient
+    public List<CrContactosDatosClinicos> getCrContactosDatosClinicosList() {
+        return crContactosDatosClinicosList;
+    }
+
+    public void setCrContactosDatosClinicosList(List<CrContactosDatosClinicos> crContactosDatosClinicosList) {
+        this.crContactosDatosClinicosList = crContactosDatosClinicosList;
     }
 
     @Override

@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -11,6 +10,7 @@ import java.util.Date;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -25,7 +25,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "cr_acciones")
@@ -132,18 +132,18 @@ public class CrAcciones implements Serializable {
     @Size(max = 30)
     @Column(name = "motivo_cancelacion")
     private String motivoCancelacion;
-    @JoinColumn(name = "id_ips_sede", referencedColumnName = "id_ips_sede")
-    @ManyToOne
-    private CoIpsSedes idIpsSede;
-    @JoinColumn(name = "id_contacto", referencedColumnName = "id_contacto")
-    @ManyToOne
-    private CrContactos idContacto;
     @JoinColumn(name = "id_especialidad", referencedColumnName = "id_especialidad")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaEspecialidades idEspecialidad;
     @JoinColumn(name = "id_municipio", referencedColumnName = "id_municipio")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaMunicipios idMunicipio;
+    @JoinColumn(name = "id_contacto", referencedColumnName = "id_contacto")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private CrContactos idContacto;
+    @JoinColumn(name = "id_ips_sede", referencedColumnName = "id_ips_sede")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private CoIpsSedes idIpsSede;
 
     public CrAcciones() {
     }
@@ -344,22 +344,6 @@ public class CrAcciones implements Serializable {
         this.motivoCancelacion = motivoCancelacion;
     }
 
-    public CoIpsSedes getIdIpsSede() {
-        return idIpsSede;
-    }
-
-    public void setIdIpsSede(CoIpsSedes idIpsSede) {
-        this.idIpsSede = idIpsSede;
-    }
-
-    public CrContactos getIdContacto() {
-        return idContacto;
-    }
-
-    public void setIdContacto(CrContactos idContacto) {
-        this.idContacto = idContacto;
-    }
-
     public MaEspecialidades getIdEspecialidad() {
         return idEspecialidad;
     }
@@ -374,6 +358,22 @@ public class CrAcciones implements Serializable {
 
     public void setIdMunicipio(MaMunicipios idMunicipio) {
         this.idMunicipio = idMunicipio;
+    }
+
+    public CrContactos getIdContacto() {
+        return idContacto;
+    }
+
+    public void setIdContacto(CrContactos idContacto) {
+        this.idContacto = idContacto;
+    }
+
+    public CoIpsSedes getIdIpsSede() {
+        return idIpsSede;
+    }
+
+    public void setIdIpsSede(CoIpsSedes idIpsSede) {
+        this.idIpsSede = idIpsSede;
     }
 
     @Override

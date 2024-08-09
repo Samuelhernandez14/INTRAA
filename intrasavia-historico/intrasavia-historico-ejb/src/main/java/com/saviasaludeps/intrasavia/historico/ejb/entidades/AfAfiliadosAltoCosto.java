@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -10,6 +9,7 @@ import java.util.Date;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -24,7 +24,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "af_afiliados_alto_costo")
@@ -54,15 +54,15 @@ public class AfAfiliadosAltoCosto implements Serializable {
     @Column(name = "fec_ingreso_alto_costo")
     @Temporal(TemporalType.DATE)
     private Date fecIngresoAltoCosto;
-    @JoinColumn(name = "id_afiliado", referencedColumnName = "id_afiliado")
-    @ManyToOne
-    private AfAfiliados idAfiliado;
     @JoinColumn(name = "id_diagnostico", referencedColumnName = "id_diagnostico")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaDiagnosticos idDiagnostico;
     @JoinColumn(name = "id_municipio", referencedColumnName = "id_municipio")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaMunicipios idMunicipio;
+    @JoinColumn(name = "id_afiliado", referencedColumnName = "id_afiliado")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private AfAfiliados idAfiliado;
 
     public AfAfiliadosAltoCosto() {
     }
@@ -108,14 +108,6 @@ public class AfAfiliadosAltoCosto implements Serializable {
         this.fecIngresoAltoCosto = fecIngresoAltoCosto;
     }
 
-    public AfAfiliados getIdAfiliado() {
-        return idAfiliado;
-    }
-
-    public void setIdAfiliado(AfAfiliados idAfiliado) {
-        this.idAfiliado = idAfiliado;
-    }
-
     public MaDiagnosticos getIdDiagnostico() {
         return idDiagnostico;
     }
@@ -130,6 +122,14 @@ public class AfAfiliadosAltoCosto implements Serializable {
 
     public void setIdMunicipio(MaMunicipios idMunicipio) {
         this.idMunicipio = idMunicipio;
+    }
+
+    public AfAfiliados getIdAfiliado() {
+        return idAfiliado;
+    }
+
+    public void setIdAfiliado(AfAfiliados idAfiliado) {
+        this.idAfiliado = idAfiliado;
     }
 
     @Override

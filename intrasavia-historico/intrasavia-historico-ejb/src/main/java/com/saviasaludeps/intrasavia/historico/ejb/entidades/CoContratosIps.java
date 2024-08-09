@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -12,8 +11,10 @@ import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
+import javax.persistence.Lob;
 import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
@@ -28,7 +29,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "co_contratos_ips")
@@ -54,7 +55,6 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CoContratosIps.findByDescuentoCopagoFactura", query = "SELECT c FROM CoContratosIps c WHERE c.descuentoCopagoFactura = :descuentoCopagoFactura"),
     @NamedQuery(name = "CoContratosIps.findByClaseContrato", query = "SELECT c FROM CoContratosIps c WHERE c.claseContrato = :claseContrato"),
     @NamedQuery(name = "CoContratosIps.findByMecanismoVerificacion", query = "SELECT c FROM CoContratosIps c WHERE c.mecanismoVerificacion = :mecanismoVerificacion"),
-    @NamedQuery(name = "CoContratosIps.findByObjetoContractual", query = "SELECT c FROM CoContratosIps c WHERE c.objetoContractual = :objetoContractual"),
     @NamedQuery(name = "CoContratosIps.findByEstadoCaratulaContrato", query = "SELECT c FROM CoContratosIps c WHERE c.estadoCaratulaContrato = :estadoCaratulaContrato"),
     @NamedQuery(name = "CoContratosIps.findByTipoMinuta", query = "SELECT c FROM CoContratosIps c WHERE c.tipoMinuta = :tipoMinuta"),
     @NamedQuery(name = "CoContratosIps.findByNivelAtencioninred", query = "SELECT c FROM CoContratosIps c WHERE c.nivelAtencioninred = :nivelAtencioninred"),
@@ -164,6 +164,7 @@ public class CoContratosIps implements Serializable {
     @Size(max = 64)
     @Column(name = "mecanismo_verificacion")
     private String mecanismoVerificacion;
+    @Lob
     @Size(max = 2147483647)
     @Column(name = "objeto_contractual")
     private String objetoContractual;
@@ -311,17 +312,17 @@ public class CoContratosIps implements Serializable {
     @Size(max = 1024)
     @Column(name = "obs_modelo")
     private String obsModelo;
-    @OneToMany(mappedBy = "idContratoIps")
-    private List<CoContratosIpsCobertura> coContratosIpsCoberturaList;
     @JoinColumn(name = "id_ips_sede", referencedColumnName = "id_ips_sede")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private CoIpsSedes idIpsSede;
-    @OneToMany(mappedBy = "idContratoIps")
-    private List<CoContratosIpsDetalle> coContratosIpsDetalleList;
-    @OneToMany(mappedBy = "idContratoIps")
-    private List<CoContratosIpsAnexos> coContratosIpsAnexosList;
-    @OneToMany(mappedBy = "idContratosIps")
+    @OneToMany(mappedBy = "idContratosIps", fetch = FetchType.LAZY)
     private List<CoContratosIpsServiciosHabilitados> coContratosIpsServiciosHabilitadosList;
+    @OneToMany(mappedBy = "idContratoIps", fetch = FetchType.LAZY)
+    private List<CoContratosIpsCobertura> coContratosIpsCoberturaList;
+    @OneToMany(mappedBy = "idContratoIps", fetch = FetchType.LAZY)
+    private List<CoContratosIpsDetalle> coContratosIpsDetalleList;
+    @OneToMany(mappedBy = "idContratoIps", fetch = FetchType.LAZY)
+    private List<CoContratosIpsAnexos> coContratosIpsAnexosList;
 
     public CoContratosIps() {
     }
@@ -882,6 +883,23 @@ public class CoContratosIps implements Serializable {
         this.obsModelo = obsModelo;
     }
 
+    public CoIpsSedes getIdIpsSede() {
+        return idIpsSede;
+    }
+
+    public void setIdIpsSede(CoIpsSedes idIpsSede) {
+        this.idIpsSede = idIpsSede;
+    }
+
+    @XmlTransient
+    public List<CoContratosIpsServiciosHabilitados> getCoContratosIpsServiciosHabilitadosList() {
+        return coContratosIpsServiciosHabilitadosList;
+    }
+
+    public void setCoContratosIpsServiciosHabilitadosList(List<CoContratosIpsServiciosHabilitados> coContratosIpsServiciosHabilitadosList) {
+        this.coContratosIpsServiciosHabilitadosList = coContratosIpsServiciosHabilitadosList;
+    }
+
     @XmlTransient
     public List<CoContratosIpsCobertura> getCoContratosIpsCoberturaList() {
         return coContratosIpsCoberturaList;
@@ -889,14 +907,6 @@ public class CoContratosIps implements Serializable {
 
     public void setCoContratosIpsCoberturaList(List<CoContratosIpsCobertura> coContratosIpsCoberturaList) {
         this.coContratosIpsCoberturaList = coContratosIpsCoberturaList;
-    }
-
-    public CoIpsSedes getIdIpsSede() {
-        return idIpsSede;
-    }
-
-    public void setIdIpsSede(CoIpsSedes idIpsSede) {
-        this.idIpsSede = idIpsSede;
     }
 
     @XmlTransient
@@ -915,15 +925,6 @@ public class CoContratosIps implements Serializable {
 
     public void setCoContratosIpsAnexosList(List<CoContratosIpsAnexos> coContratosIpsAnexosList) {
         this.coContratosIpsAnexosList = coContratosIpsAnexosList;
-    }
-
-    @XmlTransient
-    public List<CoContratosIpsServiciosHabilitados> getCoContratosIpsServiciosHabilitadosList() {
-        return coContratosIpsServiciosHabilitadosList;
-    }
-
-    public void setCoContratosIpsServiciosHabilitadosList(List<CoContratosIpsServiciosHabilitados> coContratosIpsServiciosHabilitadosList) {
-        this.coContratosIpsServiciosHabilitadosList = coContratosIpsServiciosHabilitadosList;
     }
 
     @Override

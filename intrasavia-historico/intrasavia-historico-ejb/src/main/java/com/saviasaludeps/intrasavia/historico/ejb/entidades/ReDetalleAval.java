@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -22,7 +21,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "re_detalle_aval")
@@ -72,7 +71,7 @@ public class ReDetalleAval implements Serializable {
     @Size(max = 50)
     @Column(name = "num_recobro")
     private String numRecobro;
-    @Column(name = "valor_recobro ")
+    @Column(name = "valor_recobro")
     private Long valorRecobro;
     @Column(name = "valor_total_objeciones")
     private Long valorTotalObjeciones;

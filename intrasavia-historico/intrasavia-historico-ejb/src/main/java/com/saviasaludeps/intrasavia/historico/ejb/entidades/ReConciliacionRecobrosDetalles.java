@@ -1,16 +1,16 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
+
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
 import java.io.Serializable;
-import java.math.BigDecimal;
 import java.util.Date;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -25,7 +25,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "re_conciliacion_recobros_detalles")
@@ -92,19 +92,18 @@ public class ReConciliacionRecobrosDetalles implements Serializable {
     @Size(min = 1, max = 6)
     @Column(name = "crefi")
     private String crefi;
-    // @Max(value=?)  @Min(value=?)//if you know range of your decimal fields consider using these annotations to enforce field validation
     @Basic(optional = false)
     @NotNull
     @Column(name = "valor_recobro")
-    private BigDecimal valorRecobro;
+    private double valorRecobro;
     @Basic(optional = false)
     @NotNull
     @Column(name = "valor_a_pagar")
-    private BigDecimal valorAPagar;
+    private double valorAPagar;
     @Basic(optional = false)
     @NotNull
     @Column(name = "valor_concepto")
-    private BigDecimal valorConcepto;
+    private double valorConcepto;
     @Column(name = "nota_debito")
     private Long notaDebito;
     @Size(max = 512)
@@ -140,10 +139,10 @@ public class ReConciliacionRecobrosDetalles implements Serializable {
     @Temporal(TemporalType.DATE)
     private Date fecServicio;
     @JoinColumn(name = "id_concepto_contable", referencedColumnName = "id_concepto_contable")
-    @ManyToOne(optional = false)
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private MaConceptosContables idConceptoContable;
     @JoinColumn(name = "id_re_conciliacion_recobro", referencedColumnName = "id_re_conciliacion_recobros")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private ReConciliacionRecobros idReConciliacionRecobro;
 
     public ReConciliacionRecobrosDetalles() {
@@ -153,7 +152,7 @@ public class ReConciliacionRecobrosDetalles implements Serializable {
         this.idReConciliacionRecobroDetalle = idReConciliacionRecobroDetalle;
     }
 
-    public ReConciliacionRecobrosDetalles(Integer idReConciliacionRecobroDetalle, long numConciliacion, String tipoRecobro, int item, long numRadica, String numFactura, String contratoAfil, String crefi, BigDecimal valorRecobro, BigDecimal valorAPagar, BigDecimal valorConcepto, String gruServicio, String codServicio, String nomServicio, Date fecServicio) {
+    public ReConciliacionRecobrosDetalles(Integer idReConciliacionRecobroDetalle, long numConciliacion, String tipoRecobro, int item, long numRadica, String numFactura, String contratoAfil, String crefi, double valorRecobro, double valorAPagar, double valorConcepto, String gruServicio, String codServicio, String nomServicio, Date fecServicio) {
         this.idReConciliacionRecobroDetalle = idReConciliacionRecobroDetalle;
         this.numConciliacion = numConciliacion;
         this.tipoRecobro = tipoRecobro;
@@ -235,27 +234,27 @@ public class ReConciliacionRecobrosDetalles implements Serializable {
         this.crefi = crefi;
     }
 
-    public BigDecimal getValorRecobro() {
+    public double getValorRecobro() {
         return valorRecobro;
     }
 
-    public void setValorRecobro(BigDecimal valorRecobro) {
+    public void setValorRecobro(double valorRecobro) {
         this.valorRecobro = valorRecobro;
     }
 
-    public BigDecimal getValorAPagar() {
+    public double getValorAPagar() {
         return valorAPagar;
     }
 
-    public void setValorAPagar(BigDecimal valorAPagar) {
+    public void setValorAPagar(double valorAPagar) {
         this.valorAPagar = valorAPagar;
     }
 
-    public BigDecimal getValorConcepto() {
+    public double getValorConcepto() {
         return valorConcepto;
     }
 
-    public void setValorConcepto(BigDecimal valorConcepto) {
+    public void setValorConcepto(double valorConcepto) {
         this.valorConcepto = valorConcepto;
     }
 
@@ -371,5 +370,5 @@ public class ReConciliacionRecobrosDetalles implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.historico.ejb.entidades.ReConciliacionRecobrosDetalles[ idReConciliacionRecobroDetalle=" + idReConciliacionRecobroDetalle + " ]";
     }
-    
+
 }

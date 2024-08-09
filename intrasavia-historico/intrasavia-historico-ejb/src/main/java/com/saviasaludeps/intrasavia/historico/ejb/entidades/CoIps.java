@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -10,6 +9,7 @@ import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -24,7 +24,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "co_ips")
@@ -64,9 +64,6 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "CoIps.findByCargoRepresentanteLegal", query = "SELECT c FROM CoIps c WHERE c.cargoRepresentanteLegal = :cargoRepresentanteLegal"),
     @NamedQuery(name = "CoIps.findByIpsCertificadaMinistroGiroDirecto", query = "SELECT c FROM CoIps c WHERE c.ipsCertificadaMinistroGiroDirecto = :ipsCertificadaMinistroGiroDirecto")})
 public class CoIps implements Serializable {
-
-    @OneToMany(mappedBy = "idIps")
-    private List<CtMipresPrescripcion> ctMipresPrescripcionList;
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -167,19 +164,21 @@ public class CoIps implements Serializable {
     @Size(max = 2)
     @Column(name = "ips_certificada_ministro_giro_directo")
     private String ipsCertificadaMinistroGiroDirecto;
-    @OneToMany(mappedBy = "idIps")
-    private List<AcAuditoriasAtenciones> acAuditoriasAtencionesList;
-    @OneToMany(mappedBy = "idIps")
+    @OneToMany(mappedBy = "idIps", fetch = FetchType.LAZY)
     private List<CoIpsSedes> coIpsSedesList;
-    @OneToMany(mappedBy = "idIps")
-    private List<CmConciliaciones> cmConciliacionesList;
-    @OneToMany(mappedBy = "idIps")
+    @OneToMany(mappedBy = "idIps", fetch = FetchType.LAZY)
     private List<CmCuentasMedicas> cmCuentasMedicasList;
+    @OneToMany(mappedBy = "idIps", fetch = FetchType.LAZY)
+    private List<CtMipresPrescripcion> ctMipresPrescripcionList;
+    @OneToMany(mappedBy = "idIps", fetch = FetchType.LAZY)
+    private List<AcAuditoriasAtenciones> acAuditoriasAtencionesList;
+    @OneToMany(mappedBy = "idIps", fetch = FetchType.LAZY)
+    private List<CmConciliaciones> cmConciliacionesList;
     @JoinColumn(name = "id_actividad_economica", referencedColumnName = "id_actividad_economica")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaActividadesEconomicas idActividadEconomica;
     @JoinColumn(name = "id_municipio", referencedColumnName = "id_municipio")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaMunicipios idMunicipio;
 
     public CoIps() {
@@ -446,15 +445,6 @@ public class CoIps implements Serializable {
     }
 
     @XmlTransient
-    public List<AcAuditoriasAtenciones> getAcAuditoriasAtencionesList() {
-        return acAuditoriasAtencionesList;
-    }
-
-    public void setAcAuditoriasAtencionesList(List<AcAuditoriasAtenciones> acAuditoriasAtencionesList) {
-        this.acAuditoriasAtencionesList = acAuditoriasAtencionesList;
-    }
-
-    @XmlTransient
     public List<CoIpsSedes> getCoIpsSedesList() {
         return coIpsSedesList;
     }
@@ -464,21 +454,39 @@ public class CoIps implements Serializable {
     }
 
     @XmlTransient
-    public List<CmConciliaciones> getCmConciliacionesList() {
-        return cmConciliacionesList;
-    }
-
-    public void setCmConciliacionesList(List<CmConciliaciones> cmConciliacionesList) {
-        this.cmConciliacionesList = cmConciliacionesList;
-    }
-
-    @XmlTransient
     public List<CmCuentasMedicas> getCmCuentasMedicasList() {
         return cmCuentasMedicasList;
     }
 
     public void setCmCuentasMedicasList(List<CmCuentasMedicas> cmCuentasMedicasList) {
         this.cmCuentasMedicasList = cmCuentasMedicasList;
+    }
+
+    @XmlTransient
+    public List<CtMipresPrescripcion> getCtMipresPrescripcionList() {
+        return ctMipresPrescripcionList;
+    }
+
+    public void setCtMipresPrescripcionList(List<CtMipresPrescripcion> ctMipresPrescripcionList) {
+        this.ctMipresPrescripcionList = ctMipresPrescripcionList;
+    }
+
+    @XmlTransient
+    public List<AcAuditoriasAtenciones> getAcAuditoriasAtencionesList() {
+        return acAuditoriasAtencionesList;
+    }
+
+    public void setAcAuditoriasAtencionesList(List<AcAuditoriasAtenciones> acAuditoriasAtencionesList) {
+        this.acAuditoriasAtencionesList = acAuditoriasAtencionesList;
+    }
+
+    @XmlTransient
+    public List<CmConciliaciones> getCmConciliacionesList() {
+        return cmConciliacionesList;
+    }
+
+    public void setCmConciliacionesList(List<CmConciliaciones> cmConciliacionesList) {
+        this.cmConciliacionesList = cmConciliacionesList;
     }
 
     public MaActividadesEconomicas getIdActividadEconomica() {
@@ -520,15 +528,6 @@ public class CoIps implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.historico.ejb.entidades.CoIps[ idIps=" + idIps + " ]";
-    }
-
-    @XmlTransient
-    public List<CtMipresPrescripcion> getCtMipresPrescripcionList() {
-        return ctMipresPrescripcionList;
-    }
-
-    public void setCtMipresPrescripcionList(List<CtMipresPrescripcion> ctMipresPrescripcionList) {
-        this.ctMipresPrescripcionList = ctMipresPrescripcionList;
     }
     
 }

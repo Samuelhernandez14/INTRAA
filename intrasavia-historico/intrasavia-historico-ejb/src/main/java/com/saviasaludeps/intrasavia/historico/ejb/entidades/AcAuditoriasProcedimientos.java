@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -13,6 +12,7 @@ import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -29,7 +29,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "ac_auditorias_procedimientos")
@@ -102,13 +102,13 @@ public class AcAuditoriasProcedimientos implements Serializable {
     // @Max(value=?)  @Min(value=?)//if you know range of your decimal fields consider using these annotations to enforce field validation
     @Column(name = "valor_servicio")
     private BigDecimal valorServicio;
-    @JoinColumn(name = "id_auditoria", referencedColumnName = "id_auditoria")
-    @ManyToOne
-    private AcAuditorias idAuditoria;
     @JoinColumn(name = "id_servicio", referencedColumnName = "id_servicio")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaServicios idServicio;
-    @OneToMany(mappedBy = "idProcedimiento")
+    @JoinColumn(name = "id_auditoria", referencedColumnName = "id_auditoria")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private AcAuditorias idAuditoria;
+    @OneToMany(mappedBy = "idProcedimiento", fetch = FetchType.LAZY)
     private List<AcAuditoriasObjecionesGlosas> acAuditoriasObjecionesGlosasList;
 
     public AcAuditoriasProcedimientos() {
@@ -244,20 +244,20 @@ public class AcAuditoriasProcedimientos implements Serializable {
         this.valorServicio = valorServicio;
     }
 
-    public AcAuditorias getIdAuditoria() {
-        return idAuditoria;
-    }
-
-    public void setIdAuditoria(AcAuditorias idAuditoria) {
-        this.idAuditoria = idAuditoria;
-    }
-
     public MaServicios getIdServicio() {
         return idServicio;
     }
 
     public void setIdServicio(MaServicios idServicio) {
         this.idServicio = idServicio;
+    }
+
+    public AcAuditorias getIdAuditoria() {
+        return idAuditoria;
+    }
+
+    public void setIdAuditoria(AcAuditorias idAuditoria) {
+        this.idAuditoria = idAuditoria;
     }
 
     @XmlTransient

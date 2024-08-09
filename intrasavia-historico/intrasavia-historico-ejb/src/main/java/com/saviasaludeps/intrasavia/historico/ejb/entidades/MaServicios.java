@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -10,6 +9,7 @@ import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -24,7 +24,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "ma_servicios")
@@ -52,21 +52,6 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "MaServicios.findByCodConceptoContableEvento", query = "SELECT m FROM MaServicios m WHERE m.codConceptoContableEvento = :codConceptoContableEvento"),
     @NamedQuery(name = "MaServicios.findByCodConceptoContableCapita", query = "SELECT m FROM MaServicios m WHERE m.codConceptoContableCapita = :codConceptoContableCapita")})
 public class MaServicios implements Serializable {
-
-    @OneToMany(mappedBy = "idServicio")
-    private List<CtMipresEvaluacionNutricionales> ctMipresEvaluacionNutricionalesList;
-    @OneToMany(mappedBy = "idServicio")
-    private List<CtMipresEvaluacionDispositivos> ctMipresEvaluacionDispositivosList;
-    @OneToMany(mappedBy = "idServicio")
-    private List<CtMipresEvaluacionMedicamentos> ctMipresEvaluacionMedicamentosList;
-    @OneToMany(mappedBy = "idServicio")
-    private List<CtMipresEvaluacionProcedimientos> ctMipresEvaluacionProcedimientosList;
-    @OneToMany(mappedBy = "idServicio")
-    private List<CtCtcMedicamentos> ctCtcMedicamentosList;
-    @OneToMany(mappedBy = "idServicio")
-    private List<CtMipresEvaluacionComplementarios> ctMipresEvaluacionComplementariosList;
-    @OneToMany(mappedBy = "idServicio")
-    private List<CtCtcProcedimientos> ctCtcProcedimientosList;
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -129,30 +114,50 @@ public class MaServicios implements Serializable {
     private Integer codConceptoContableEvento;
     @Column(name = "cod_concepto_contable_capita")
     private Integer codConceptoContableCapita;
+    @OneToMany(mappedBy = "idServicio", fetch = FetchType.LAZY)
+    private List<AuAnexo4LogAutorizaciones> auAnexo4LogAutorizacionesList;
+    @OneToMany(mappedBy = "idServicioHomologo", fetch = FetchType.LAZY)
+    private List<CtCtcMedicamentos> ctCtcMedicamentosList;
+    @OneToMany(mappedBy = "idServicio", fetch = FetchType.LAZY)
+    private List<CtCtcMedicamentos> ctCtcMedicamentosList1;
+    @OneToMany(mappedBy = "idServicio", fetch = FetchType.LAZY)
+    private List<CmRipsProcedimientos> cmRipsProcedimientosList;
+    @OneToMany(mappedBy = "idServicio", fetch = FetchType.LAZY)
+    private List<AcAuditoriasProcedimientos> acAuditoriasProcedimientosList;
+    @OneToMany(mappedBy = "idServicio", fetch = FetchType.LAZY)
+    private List<CtMipresEvaluacionProcedimientos> ctMipresEvaluacionProcedimientosList;
     @JoinColumn(name = "id_concepto_contable_evento", referencedColumnName = "id_concepto_contable")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaConceptosContables idConceptoContableEvento;
     @JoinColumn(name = "id_concepto_contable_capita", referencedColumnName = "id_concepto_contable")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaConceptosContables idConceptoContableCapita;
-    @OneToMany(mappedBy = "idServicio")
+    @OneToMany(mappedBy = "idServicio", fetch = FetchType.LAZY)
+    private List<CtMipresEvaluacionDispositivos> ctMipresEvaluacionDispositivosList;
+    @OneToMany(mappedBy = "idServicio", fetch = FetchType.LAZY)
+    private List<CtMipresEvaluacionMedicamentos> ctMipresEvaluacionMedicamentosList;
+    @OneToMany(mappedBy = "idServicio", fetch = FetchType.LAZY)
     private List<CmRespuestasGlosasDetalles> cmRespuestasGlosasDetallesList;
-    @OneToMany(mappedBy = "idServicio")
+    @OneToMany(mappedBy = "idServicio", fetch = FetchType.LAZY)
     private List<CmHomoloMedicamentos> cmHomoloMedicamentosList;
-    @OneToMany(mappedBy = "idServicio")
+    @OneToMany(mappedBy = "idServicio", fetch = FetchType.LAZY)
     private List<AcAuditoriasEvoluciones> acAuditoriasEvolucionesList;
-    @OneToMany(mappedBy = "idServicio")
+    @OneToMany(mappedBy = "idServicio", fetch = FetchType.LAZY)
     private List<AuAnexo3> auAnexo3List;
-    @OneToMany(mappedBy = "idServicio")
-    private List<AuAnexo4LogAutorizaciones> auAnexo4LogAutorizacionesList;
-    @OneToMany(mappedBy = "idServicio")
+    @OneToMany(mappedBy = "idServicio", fetch = FetchType.LAZY)
     private List<AuAnexo4LogAnulaciones> auAnexo4LogAnulacionesList;
-    @OneToMany(mappedBy = "idServicio")
-    private List<AcAuditoriasProcedimientos> acAuditoriasProcedimientosList;
-    @OneToMany(mappedBy = "idServicio")
+    @OneToMany(mappedBy = "idServicio", fetch = FetchType.LAZY)
+    private List<CtMipresEvaluacionComplementarios> ctMipresEvaluacionComplementariosList;
+    @OneToMany(mappedBy = "idServicio", fetch = FetchType.LAZY)
     private List<AuAnexo4> auAnexo4List;
-    @OneToMany(mappedBy = "idServicio")
+    @OneToMany(mappedBy = "idServicio", fetch = FetchType.LAZY)
+    private List<CtMipresEvaluacionNutricionales> ctMipresEvaluacionNutricionalesList;
+    @OneToMany(mappedBy = "idServicio", fetch = FetchType.LAZY)
     private List<CoContratosIpsDetalle> coContratosIpsDetalleList;
+    @OneToMany(mappedBy = "idServicioHomologo", fetch = FetchType.LAZY)
+    private List<CtCtcProcedimientos> ctCtcProcedimientosList;
+    @OneToMany(mappedBy = "idServicio", fetch = FetchType.LAZY)
+    private List<CtCtcProcedimientos> ctCtcProcedimientosList1;
 
     public MaServicios() {
     }
@@ -326,6 +331,60 @@ public class MaServicios implements Serializable {
         this.codConceptoContableCapita = codConceptoContableCapita;
     }
 
+    @XmlTransient
+    public List<AuAnexo4LogAutorizaciones> getAuAnexo4LogAutorizacionesList() {
+        return auAnexo4LogAutorizacionesList;
+    }
+
+    public void setAuAnexo4LogAutorizacionesList(List<AuAnexo4LogAutorizaciones> auAnexo4LogAutorizacionesList) {
+        this.auAnexo4LogAutorizacionesList = auAnexo4LogAutorizacionesList;
+    }
+
+    @XmlTransient
+    public List<CtCtcMedicamentos> getCtCtcMedicamentosList() {
+        return ctCtcMedicamentosList;
+    }
+
+    public void setCtCtcMedicamentosList(List<CtCtcMedicamentos> ctCtcMedicamentosList) {
+        this.ctCtcMedicamentosList = ctCtcMedicamentosList;
+    }
+
+    @XmlTransient
+    public List<CtCtcMedicamentos> getCtCtcMedicamentosList1() {
+        return ctCtcMedicamentosList1;
+    }
+
+    public void setCtCtcMedicamentosList1(List<CtCtcMedicamentos> ctCtcMedicamentosList1) {
+        this.ctCtcMedicamentosList1 = ctCtcMedicamentosList1;
+    }
+
+    @XmlTransient
+    public List<CmRipsProcedimientos> getCmRipsProcedimientosList() {
+        return cmRipsProcedimientosList;
+    }
+
+    public void setCmRipsProcedimientosList(List<CmRipsProcedimientos> cmRipsProcedimientosList) {
+        this.cmRipsProcedimientosList = cmRipsProcedimientosList;
+    }
+
+    @XmlTransient
+    public List<AcAuditoriasProcedimientos> getAcAuditoriasProcedimientosList() {
+        return acAuditoriasProcedimientosList;
+    }
+
+    public void setAcAuditoriasProcedimientosList(List<AcAuditoriasProcedimientos> acAuditoriasProcedimientosList) {
+        this.acAuditoriasProcedimientosList = acAuditoriasProcedimientosList;
+    }
+
+    @XmlTransient
+    public List<CtMipresEvaluacionProcedimientos> getCtMipresEvaluacionProcedimientosList() {
+        return ctMipresEvaluacionProcedimientosList;
+    }
+
+    public void setCtMipresEvaluacionProcedimientosList(List<CtMipresEvaluacionProcedimientos> ctMipresEvaluacionProcedimientosList) {
+        this.ctMipresEvaluacionProcedimientosList = ctMipresEvaluacionProcedimientosList;
+    }
+
     public MaConceptosContables getIdConceptoContableEvento() {
         return idConceptoContableEvento;
     }
@@ -340,6 +399,24 @@ public class MaServicios implements Serializable {
 
     public void setIdConceptoContableCapita(MaConceptosContables idConceptoContableCapita) {
         this.idConceptoContableCapita = idConceptoContableCapita;
+    }
+
+    @XmlTransient
+    public List<CtMipresEvaluacionDispositivos> getCtMipresEvaluacionDispositivosList() {
+        return ctMipresEvaluacionDispositivosList;
+    }
+
+    public void setCtMipresEvaluacionDispositivosList(List<CtMipresEvaluacionDispositivos> ctMipresEvaluacionDispositivosList) {
+        this.ctMipresEvaluacionDispositivosList = ctMipresEvaluacionDispositivosList;
+    }
+
+    @XmlTransient
+    public List<CtMipresEvaluacionMedicamentos> getCtMipresEvaluacionMedicamentosList() {
+        return ctMipresEvaluacionMedicamentosList;
+    }
+
+    public void setCtMipresEvaluacionMedicamentosList(List<CtMipresEvaluacionMedicamentos> ctMipresEvaluacionMedicamentosList) {
+        this.ctMipresEvaluacionMedicamentosList = ctMipresEvaluacionMedicamentosList;
     }
 
     @XmlTransient
@@ -379,15 +456,6 @@ public class MaServicios implements Serializable {
     }
 
     @XmlTransient
-    public List<AuAnexo4LogAutorizaciones> getAuAnexo4LogAutorizacionesList() {
-        return auAnexo4LogAutorizacionesList;
-    }
-
-    public void setAuAnexo4LogAutorizacionesList(List<AuAnexo4LogAutorizaciones> auAnexo4LogAutorizacionesList) {
-        this.auAnexo4LogAutorizacionesList = auAnexo4LogAutorizacionesList;
-    }
-
-    @XmlTransient
     public List<AuAnexo4LogAnulaciones> getAuAnexo4LogAnulacionesList() {
         return auAnexo4LogAnulacionesList;
     }
@@ -397,12 +465,12 @@ public class MaServicios implements Serializable {
     }
 
     @XmlTransient
-    public List<AcAuditoriasProcedimientos> getAcAuditoriasProcedimientosList() {
-        return acAuditoriasProcedimientosList;
+    public List<CtMipresEvaluacionComplementarios> getCtMipresEvaluacionComplementariosList() {
+        return ctMipresEvaluacionComplementariosList;
     }
 
-    public void setAcAuditoriasProcedimientosList(List<AcAuditoriasProcedimientos> acAuditoriasProcedimientosList) {
-        this.acAuditoriasProcedimientosList = acAuditoriasProcedimientosList;
+    public void setCtMipresEvaluacionComplementariosList(List<CtMipresEvaluacionComplementarios> ctMipresEvaluacionComplementariosList) {
+        this.ctMipresEvaluacionComplementariosList = ctMipresEvaluacionComplementariosList;
     }
 
     @XmlTransient
@@ -415,12 +483,39 @@ public class MaServicios implements Serializable {
     }
 
     @XmlTransient
+    public List<CtMipresEvaluacionNutricionales> getCtMipresEvaluacionNutricionalesList() {
+        return ctMipresEvaluacionNutricionalesList;
+    }
+
+    public void setCtMipresEvaluacionNutricionalesList(List<CtMipresEvaluacionNutricionales> ctMipresEvaluacionNutricionalesList) {
+        this.ctMipresEvaluacionNutricionalesList = ctMipresEvaluacionNutricionalesList;
+    }
+
+    @XmlTransient
     public List<CoContratosIpsDetalle> getCoContratosIpsDetalleList() {
         return coContratosIpsDetalleList;
     }
 
     public void setCoContratosIpsDetalleList(List<CoContratosIpsDetalle> coContratosIpsDetalleList) {
         this.coContratosIpsDetalleList = coContratosIpsDetalleList;
+    }
+
+    @XmlTransient
+    public List<CtCtcProcedimientos> getCtCtcProcedimientosList() {
+        return ctCtcProcedimientosList;
+    }
+
+    public void setCtCtcProcedimientosList(List<CtCtcProcedimientos> ctCtcProcedimientosList) {
+        this.ctCtcProcedimientosList = ctCtcProcedimientosList;
+    }
+
+    @XmlTransient
+    public List<CtCtcProcedimientos> getCtCtcProcedimientosList1() {
+        return ctCtcProcedimientosList1;
+    }
+
+    public void setCtCtcProcedimientosList1(List<CtCtcProcedimientos> ctCtcProcedimientosList1) {
+        this.ctCtcProcedimientosList1 = ctCtcProcedimientosList1;
     }
 
     @Override
@@ -446,69 +541,6 @@ public class MaServicios implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.historico.ejb.entidades.MaServicios[ idServicio=" + idServicio + " ]";
-    }
-
-    @XmlTransient
-    public List<CtMipresEvaluacionNutricionales> getCtMipresEvaluacionNutricionalesList() {
-        return ctMipresEvaluacionNutricionalesList;
-    }
-
-    public void setCtMipresEvaluacionNutricionalesList(List<CtMipresEvaluacionNutricionales> ctMipresEvaluacionNutricionalesList) {
-        this.ctMipresEvaluacionNutricionalesList = ctMipresEvaluacionNutricionalesList;
-    }
-
-    @XmlTransient
-    public List<CtMipresEvaluacionDispositivos> getCtMipresEvaluacionDispositivosList() {
-        return ctMipresEvaluacionDispositivosList;
-    }
-
-    public void setCtMipresEvaluacionDispositivosList(List<CtMipresEvaluacionDispositivos> ctMipresEvaluacionDispositivosList) {
-        this.ctMipresEvaluacionDispositivosList = ctMipresEvaluacionDispositivosList;
-    }
-
-    @XmlTransient
-    public List<CtMipresEvaluacionMedicamentos> getCtMipresEvaluacionMedicamentosList() {
-        return ctMipresEvaluacionMedicamentosList;
-    }
-
-    public void setCtMipresEvaluacionMedicamentosList(List<CtMipresEvaluacionMedicamentos> ctMipresEvaluacionMedicamentosList) {
-        this.ctMipresEvaluacionMedicamentosList = ctMipresEvaluacionMedicamentosList;
-    }
-
-    @XmlTransient
-    public List<CtMipresEvaluacionProcedimientos> getCtMipresEvaluacionProcedimientosList() {
-        return ctMipresEvaluacionProcedimientosList;
-    }
-
-    public void setCtMipresEvaluacionProcedimientosList(List<CtMipresEvaluacionProcedimientos> ctMipresEvaluacionProcedimientosList) {
-        this.ctMipresEvaluacionProcedimientosList = ctMipresEvaluacionProcedimientosList;
-    }
-
-    @XmlTransient
-    public List<CtCtcMedicamentos> getCtCtcMedicamentosList() {
-        return ctCtcMedicamentosList;
-    }
-
-    public void setCtCtcMedicamentosList(List<CtCtcMedicamentos> ctCtcMedicamentosList) {
-        this.ctCtcMedicamentosList = ctCtcMedicamentosList;
-    }
-
-    @XmlTransient
-    public List<CtMipresEvaluacionComplementarios> getCtMipresEvaluacionComplementariosList() {
-        return ctMipresEvaluacionComplementariosList;
-    }
-
-    public void setCtMipresEvaluacionComplementariosList(List<CtMipresEvaluacionComplementarios> ctMipresEvaluacionComplementariosList) {
-        this.ctMipresEvaluacionComplementariosList = ctMipresEvaluacionComplementariosList;
-    }
-
-    @XmlTransient
-    public List<CtCtcProcedimientos> getCtCtcProcedimientosList() {
-        return ctCtcProcedimientosList;
-    }
-
-    public void setCtCtcProcedimientosList(List<CtCtcProcedimientos> ctCtcProcedimientosList) {
-        this.ctCtcProcedimientosList = ctCtcProcedimientosList;
     }
     
 }

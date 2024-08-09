@@ -292,7 +292,7 @@ public class CtcServicio extends GenericoServicio implements CtcLocal, CtcRemoto
     public static CtCtcMedicamento castEntidadNegocio(CtCtcMedicamentos ent) {
         CtCtcMedicamento obj = new CtCtcMedicamento();
         obj.setId(ent.getIdCtcMedicamento());
-        obj.setIdServicioHomologo(ent.getIdServicioHomologo());
+        obj.setIdServicioHomologo(ent.getIdServicioHomologo().getIdServicio());
         obj.setNumActa(ent.getNumActa());
         obj.setNumCaso(ent.getNumCaso());
         obj.setFecActa(ent.getFecActa());
@@ -400,7 +400,7 @@ public class CtcServicio extends GenericoServicio implements CtcLocal, CtcRemoto
         obj.setEspecialidad(MipresServicio.castEntidadNegocio(ent.getIdEspecialidad()));
         obj.setMunicipio(MipresServicio.castEntidadNegocio(ent.getIdMunicipio()));
         obj.setServicio(MipresServicio.castEntidadNegocio(ent.getIdServicio()));
-        obj.setIdServicioHomologo(ent.getIdServicioHomologo());
+        obj.setIdServicioHomologo(ent.getIdServicioHomologo().getIdServicio());
         return obj;
     }
 

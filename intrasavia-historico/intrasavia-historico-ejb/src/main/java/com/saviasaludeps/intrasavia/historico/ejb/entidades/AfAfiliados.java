@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -13,6 +12,7 @@ import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -29,7 +29,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "af_afiliados")
@@ -85,11 +85,6 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "AfAfiliados.findByIdMunicipioNacimiento", query = "SELECT a FROM AfAfiliados a WHERE a.idMunicipioNacimiento = :idMunicipioNacimiento"),
     @NamedQuery(name = "AfAfiliados.findByVictimaLey1448", query = "SELECT a FROM AfAfiliados a WHERE a.victimaLey1448 = :victimaLey1448")})
 public class AfAfiliados implements Serializable {
-
-    @OneToMany(mappedBy = "idAfiliado")
-    private List<CtCtcMedicamentos> ctCtcMedicamentosList;
-    @OneToMany(mappedBy = "idAfiliado")
-    private List<CtCtcProcedimientos> ctCtcProcedimientosList;
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -239,45 +234,51 @@ public class AfAfiliados implements Serializable {
     @Size(max = 2)
     @Column(name = "victima_ley1448")
     private String victimaLey1448;
-    @OneToMany(mappedBy = "idAfiliado")
+    @OneToMany(mappedBy = "idAfiliado", fetch = FetchType.LAZY)
     private List<AfAfiliadosAltoCosto> afAfiliadosAltoCostoList;
-    @JoinColumn(name = "id_grupo_etnico", referencedColumnName = "id_grupo_etnico")
-    @ManyToOne
-    private MaGruposEtnicos idGrupoEtnico;
-    @JoinColumn(name = "id_grupo_poblacional", referencedColumnName = "id_grupo_poblacional")
-    @ManyToOne
-    private MaGruposPoblacionales idGrupoPoblacional;
-    @JoinColumn(name = "id_cod_municipio", referencedColumnName = "id_municipio")
-    @ManyToOne
-    private MaMunicipios idCodMunicipio;
-    @JoinColumn(name = "id_tipo_discapacidad", referencedColumnName = "id_tipo_discapacidad")
-    @ManyToOne
-    private MaTiposDiscapacidades idTipoDiscapacidad;
-    @JoinColumn(name = "id_tipo_documento", referencedColumnName = "id_tipo_documento")
-    @ManyToOne
-    private MaTiposDocumentos idTipoDocumento;
-    @OneToMany(mappedBy = "idAfiliado")
+    @OneToMany(mappedBy = "idAfiliado", fetch = FetchType.LAZY)
     private List<AcAuditorias> acAuditoriasList;
-    @OneToMany(mappedBy = "idAfiliado")
-    private List<AuAnexo3> auAnexo3List;
-    @OneToMany(mappedBy = "idAfiliado")
+    @OneToMany(mappedBy = "idAfiliado", fetch = FetchType.LAZY)
     private List<CrContactosFallidos> crContactosFallidosList;
-    @OneToMany(mappedBy = "idAfiliado")
+    @OneToMany(mappedBy = "idAfiliado", fetch = FetchType.LAZY)
     private List<AfAfiliadosNovedades> afAfiliadosNovedadesList;
-    @OneToMany(mappedBy = "idAfiliado")
-    private List<AfAfiliadosAnexos> afAfiliadosAnexosList;
-    @OneToMany(mappedBy = "idAfiliado")
+    @OneToMany(mappedBy = "idAfiliado", fetch = FetchType.LAZY)
+    private List<CtCtcMedicamentos> ctCtcMedicamentosList;
+    @OneToMany(mappedBy = "idAfiliado", fetch = FetchType.LAZY)
     private List<AfAfiliadosContributivo> afAfiliadosContributivoList;
-    @OneToMany(mappedBy = "idAfiliado")
+    @OneToMany(mappedBy = "idAfiliado", fetch = FetchType.LAZY)
     private List<AfAfiliadosPortabilidad> afAfiliadosPortabilidadList;
-    @OneToMany(mappedBy = "idAfiliado")
+    @OneToMany(mappedBy = "idAfiliado", fetch = FetchType.LAZY)
     private List<AfAfiliadosPlan> afAfiliadosPlanList;
-    @OneToMany(mappedBy = "idAfiliado")
-    private List<AuAnexo4> auAnexo4List;
-    @OneToMany(mappedBy = "idAfiliado")
-    private List<AfAfiliadosDatosAdicionales> afAfiliadosDatosAdicionalesList;
-    @OneToMany(mappedBy = "idAfiliado")
+    @OneToMany(mappedBy = "idAfiliado", fetch = FetchType.LAZY)
     private List<CrContactos> crContactosList;
+    @JoinColumn(name = "id_cod_municipio", referencedColumnName = "id_municipio")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MaMunicipios idCodMunicipio;
+    @JoinColumn(name = "id_grupo_etnico", referencedColumnName = "id_grupo_etnico")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MaGruposEtnicos idGrupoEtnico;
+    @JoinColumn(name = "id_tipo_documento", referencedColumnName = "id_tipo_documento")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MaTiposDocumentos idTipoDocumento;
+    @JoinColumn(name = "id_grupo_poblacional", referencedColumnName = "id_grupo_poblacional")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MaGruposPoblacionales idGrupoPoblacional;
+    @JoinColumn(name = "id_tipo_discapacidad", referencedColumnName = "id_tipo_discapacidad")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MaTiposDiscapacidades idTipoDiscapacidad;
+    @OneToMany(mappedBy = "idAfiliado", fetch = FetchType.LAZY)
+    private List<CmRespuestasGlosasDetalles> cmRespuestasGlosasDetallesList;
+    @OneToMany(mappedBy = "idAfiliado", fetch = FetchType.LAZY)
+    private List<AuAnexo3> auAnexo3List;
+    @OneToMany(mappedBy = "idAfiliado", fetch = FetchType.LAZY)
+    private List<AfAfiliadosAnexos> afAfiliadosAnexosList;
+    @OneToMany(mappedBy = "idAfiliado", fetch = FetchType.LAZY)
+    private List<AuAnexo4> auAnexo4List;
+    @OneToMany(mappedBy = "idAfiliado", fetch = FetchType.LAZY)
+    private List<AfAfiliadosDatosAdicionales> afAfiliadosDatosAdicionalesList;
+    @OneToMany(mappedBy = "idAfiliado", fetch = FetchType.LAZY)
+    private List<CtCtcProcedimientos> ctCtcProcedimientosList;
 
     public AfAfiliados() {
     }
@@ -688,46 +689,6 @@ public class AfAfiliados implements Serializable {
         this.afAfiliadosAltoCostoList = afAfiliadosAltoCostoList;
     }
 
-    public MaGruposEtnicos getIdGrupoEtnico() {
-        return idGrupoEtnico;
-    }
-
-    public void setIdGrupoEtnico(MaGruposEtnicos idGrupoEtnico) {
-        this.idGrupoEtnico = idGrupoEtnico;
-    }
-
-    public MaGruposPoblacionales getIdGrupoPoblacional() {
-        return idGrupoPoblacional;
-    }
-
-    public void setIdGrupoPoblacional(MaGruposPoblacionales idGrupoPoblacional) {
-        this.idGrupoPoblacional = idGrupoPoblacional;
-    }
-
-    public MaMunicipios getIdCodMunicipio() {
-        return idCodMunicipio;
-    }
-
-    public void setIdCodMunicipio(MaMunicipios idCodMunicipio) {
-        this.idCodMunicipio = idCodMunicipio;
-    }
-
-    public MaTiposDiscapacidades getIdTipoDiscapacidad() {
-        return idTipoDiscapacidad;
-    }
-
-    public void setIdTipoDiscapacidad(MaTiposDiscapacidades idTipoDiscapacidad) {
-        this.idTipoDiscapacidad = idTipoDiscapacidad;
-    }
-
-    public MaTiposDocumentos getIdTipoDocumento() {
-        return idTipoDocumento;
-    }
-
-    public void setIdTipoDocumento(MaTiposDocumentos idTipoDocumento) {
-        this.idTipoDocumento = idTipoDocumento;
-    }
-
     @XmlTransient
     public List<AcAuditorias> getAcAuditoriasList() {
         return acAuditoriasList;
@@ -735,15 +696,6 @@ public class AfAfiliados implements Serializable {
 
     public void setAcAuditoriasList(List<AcAuditorias> acAuditoriasList) {
         this.acAuditoriasList = acAuditoriasList;
-    }
-
-    @XmlTransient
-    public List<AuAnexo3> getAuAnexo3List() {
-        return auAnexo3List;
-    }
-
-    public void setAuAnexo3List(List<AuAnexo3> auAnexo3List) {
-        this.auAnexo3List = auAnexo3List;
     }
 
     @XmlTransient
@@ -765,12 +717,12 @@ public class AfAfiliados implements Serializable {
     }
 
     @XmlTransient
-    public List<AfAfiliadosAnexos> getAfAfiliadosAnexosList() {
-        return afAfiliadosAnexosList;
+    public List<CtCtcMedicamentos> getCtCtcMedicamentosList() {
+        return ctCtcMedicamentosList;
     }
 
-    public void setAfAfiliadosAnexosList(List<AfAfiliadosAnexos> afAfiliadosAnexosList) {
-        this.afAfiliadosAnexosList = afAfiliadosAnexosList;
+    public void setCtCtcMedicamentosList(List<CtCtcMedicamentos> ctCtcMedicamentosList) {
+        this.ctCtcMedicamentosList = ctCtcMedicamentosList;
     }
 
     @XmlTransient
@@ -801,6 +753,82 @@ public class AfAfiliados implements Serializable {
     }
 
     @XmlTransient
+    public List<CrContactos> getCrContactosList() {
+        return crContactosList;
+    }
+
+    public void setCrContactosList(List<CrContactos> crContactosList) {
+        this.crContactosList = crContactosList;
+    }
+
+    public MaMunicipios getIdCodMunicipio() {
+        return idCodMunicipio;
+    }
+
+    public void setIdCodMunicipio(MaMunicipios idCodMunicipio) {
+        this.idCodMunicipio = idCodMunicipio;
+    }
+
+    public MaGruposEtnicos getIdGrupoEtnico() {
+        return idGrupoEtnico;
+    }
+
+    public void setIdGrupoEtnico(MaGruposEtnicos idGrupoEtnico) {
+        this.idGrupoEtnico = idGrupoEtnico;
+    }
+
+    public MaTiposDocumentos getIdTipoDocumento() {
+        return idTipoDocumento;
+    }
+
+    public void setIdTipoDocumento(MaTiposDocumentos idTipoDocumento) {
+        this.idTipoDocumento = idTipoDocumento;
+    }
+
+    public MaGruposPoblacionales getIdGrupoPoblacional() {
+        return idGrupoPoblacional;
+    }
+
+    public void setIdGrupoPoblacional(MaGruposPoblacionales idGrupoPoblacional) {
+        this.idGrupoPoblacional = idGrupoPoblacional;
+    }
+
+    public MaTiposDiscapacidades getIdTipoDiscapacidad() {
+        return idTipoDiscapacidad;
+    }
+
+    public void setIdTipoDiscapacidad(MaTiposDiscapacidades idTipoDiscapacidad) {
+        this.idTipoDiscapacidad = idTipoDiscapacidad;
+    }
+
+    @XmlTransient
+    public List<CmRespuestasGlosasDetalles> getCmRespuestasGlosasDetallesList() {
+        return cmRespuestasGlosasDetallesList;
+    }
+
+    public void setCmRespuestasGlosasDetallesList(List<CmRespuestasGlosasDetalles> cmRespuestasGlosasDetallesList) {
+        this.cmRespuestasGlosasDetallesList = cmRespuestasGlosasDetallesList;
+    }
+
+    @XmlTransient
+    public List<AuAnexo3> getAuAnexo3List() {
+        return auAnexo3List;
+    }
+
+    public void setAuAnexo3List(List<AuAnexo3> auAnexo3List) {
+        this.auAnexo3List = auAnexo3List;
+    }
+
+    @XmlTransient
+    public List<AfAfiliadosAnexos> getAfAfiliadosAnexosList() {
+        return afAfiliadosAnexosList;
+    }
+
+    public void setAfAfiliadosAnexosList(List<AfAfiliadosAnexos> afAfiliadosAnexosList) {
+        this.afAfiliadosAnexosList = afAfiliadosAnexosList;
+    }
+
+    @XmlTransient
     public List<AuAnexo4> getAuAnexo4List() {
         return auAnexo4List;
     }
@@ -819,12 +847,12 @@ public class AfAfiliados implements Serializable {
     }
 
     @XmlTransient
-    public List<CrContactos> getCrContactosList() {
-        return crContactosList;
+    public List<CtCtcProcedimientos> getCtCtcProcedimientosList() {
+        return ctCtcProcedimientosList;
     }
 
-    public void setCrContactosList(List<CrContactos> crContactosList) {
-        this.crContactosList = crContactosList;
+    public void setCtCtcProcedimientosList(List<CtCtcProcedimientos> ctCtcProcedimientosList) {
+        this.ctCtcProcedimientosList = ctCtcProcedimientosList;
     }
 
     @Override
@@ -850,24 +878,6 @@ public class AfAfiliados implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.historico.ejb.entidades.AfAfiliados[ idAfiliado=" + idAfiliado + " ]";
-    }
-
-    @XmlTransient
-    public List<CtCtcMedicamentos> getCtCtcMedicamentosList() {
-        return ctCtcMedicamentosList;
-    }
-
-    public void setCtCtcMedicamentosList(List<CtCtcMedicamentos> ctCtcMedicamentosList) {
-        this.ctCtcMedicamentosList = ctCtcMedicamentosList;
-    }
-
-    @XmlTransient
-    public List<CtCtcProcedimientos> getCtCtcProcedimientosList() {
-        return ctCtcProcedimientosList;
-    }
-
-    public void setCtCtcProcedimientosList(List<CtCtcProcedimientos> ctCtcProcedimientosList) {
-        this.ctCtcProcedimientosList = ctCtcProcedimientosList;
     }
     
 }

@@ -1,17 +1,16 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
 import java.io.Serializable;
-import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -28,7 +27,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "au_anexo4")
@@ -81,13 +80,9 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "AuAnexo4.findByUsuarioAutoriza", query = "SELECT a FROM AuAnexo4 a WHERE a.usuarioAutoriza = :usuarioAutoriza"),
     @NamedQuery(name = "AuAnexo4.findByOrdenPaga", query = "SELECT a FROM AuAnexo4 a WHERE a.ordenPaga = :ordenPaga"),
     @NamedQuery(name = "AuAnexo4.findByNotaAuditor", query = "SELECT a FROM AuAnexo4 a WHERE a.notaAuditor = :notaAuditor"),
-    @NamedQuery(name = "AuAnexo4.findByFechaProcesoNota", query = "SELECT a FROM AuAnexo4 a WHERE a.fechaProcesoNota = :fechaProcesoNota")})
+    @NamedQuery(name = "AuAnexo4.findByFechaProcesoNota", query = "SELECT a FROM AuAnexo4 a WHERE a.fechaProcesoNota = :fechaProcesoNota"),
+    @NamedQuery(name = "AuAnexo4.findByCostoServicio", query = "SELECT a FROM AuAnexo4 a WHERE a.costoServicio = :costoServicio")})
 public class AuAnexo4 implements Serializable {
-
-    @OneToMany(mappedBy = "idAnexo4")
-    private List<CtCtcMedicamentos> ctCtcMedicamentosList;
-    @OneToMany(mappedBy = "idAnexo4")
-    private List<CtCtcProcedimientos> ctCtcProcedimientosList;
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -195,9 +190,9 @@ public class AuAnexo4 implements Serializable {
     private String codEspecialidad;
     // @Max(value=?)  @Min(value=?)//if you know range of your decimal fields consider using these annotations to enforce field validation
     @Column(name = "valor_copago")
-    private BigDecimal valorCopago;
+    private Double valorCopago;
     @Column(name = "valor_cuota_moderadora")
-    private BigDecimal valorCuotaModeradora;
+    private Double valorCuotaModeradora;
     @Size(max = 150)
     @Column(name = "nombre_solicitante")
     private String nombreSolicitante;
@@ -230,35 +225,43 @@ public class AuAnexo4 implements Serializable {
     @Column(name = "fecha_proceso_nota")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaProcesoNota;
-    @OneToMany(mappedBy = "idAnexo4")
+    @Column(name = "costo_servicio")
+    private Long costoServicio;
+    @OneToMany(mappedBy = "idAnexo4", fetch = FetchType.LAZY)
     private List<AuAnexo4LogAutorizaciones> auAnexo4LogAutorizacionesList;
-    @OneToMany(mappedBy = "idAnexo4")
-    private List<AuAnexo4LogAnulaciones> auAnexo4LogAnulacionesList;
-    @JoinColumn(name = "id_afiliado", referencedColumnName = "id_afiliado")
-    @ManyToOne
-    private AfAfiliados idAfiliado;
-    @JoinColumn(name = "id_anexo3", referencedColumnName = "id_anexo3")
-    @ManyToOne
-    private AuAnexo3 idAnexo3;
-    @JoinColumn(name = "id_ips_sede", referencedColumnName = "id_ips_sede")
-    @ManyToOne
-    private CoIpsSedes idIpsSede;
-    @JoinColumn(name = "id_diagnostico", referencedColumnName = "id_diagnostico")
-    @ManyToOne
-    private MaDiagnosticos idDiagnostico;
-    @JoinColumn(name = "id_especialidad", referencedColumnName = "id_especialidad")
-    @ManyToOne
-    private MaEspecialidades idEspecialidad;
-    @JoinColumn(name = "id_municipio", referencedColumnName = "id_municipio")
-    @ManyToOne
-    private MaMunicipios idMunicipio;
-    @JoinColumn(name = "id_servicio", referencedColumnName = "id_servicio")
-    @ManyToOne
-    private MaServicios idServicio;
-    @OneToMany(mappedBy = "idAnexo4")
-    private List<AuAnexo4Anexos> auAnexo4AnexosList;
-    @OneToMany(mappedBy = "idAnexo4")
+    @OneToMany(mappedBy = "idAnexo4", fetch = FetchType.LAZY)
+    private List<CtCtcMedicamentos> ctCtcMedicamentosList;
+    @OneToMany(mappedBy = "idAutorizacion", fetch = FetchType.LAZY)
+    private List<CmCuentasMedicasDetalles> cmCuentasMedicasDetallesList;
+    @OneToMany(mappedBy = "idAnexo4", fetch = FetchType.LAZY)
     private List<CrContactos> crContactosList;
+    @OneToMany(mappedBy = "idAnexo4", fetch = FetchType.LAZY)
+    private List<AuAnexo4LogAnulaciones> auAnexo4LogAnulacionesList;
+    @JoinColumn(name = "id_especialidad", referencedColumnName = "id_especialidad")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MaEspecialidades idEspecialidad;
+    @JoinColumn(name = "id_servicio", referencedColumnName = "id_servicio")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MaServicios idServicio;
+    @JoinColumn(name = "id_anexo3", referencedColumnName = "id_anexo3")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private AuAnexo3 idAnexo3;
+    @JoinColumn(name = "id_diagnostico", referencedColumnName = "id_diagnostico")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MaDiagnosticos idDiagnostico;
+    @JoinColumn(name = "id_municipio", referencedColumnName = "id_municipio")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MaMunicipios idMunicipio;
+    @JoinColumn(name = "id_afiliado", referencedColumnName = "id_afiliado")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private AfAfiliados idAfiliado;
+    @JoinColumn(name = "id_ips_sede", referencedColumnName = "id_ips_sede")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private CoIpsSedes idIpsSede;
+    @OneToMany(mappedBy = "idAnexo4", fetch = FetchType.LAZY)
+    private List<AuAnexo4Anexos> auAnexo4AnexosList;
+    @OneToMany(mappedBy = "idAnexo4", fetch = FetchType.LAZY)
+    private List<CtCtcProcedimientos> ctCtcProcedimientosList;
 
     public AuAnexo4() {
     }
@@ -539,19 +542,19 @@ public class AuAnexo4 implements Serializable {
         this.codEspecialidad = codEspecialidad;
     }
 
-    public BigDecimal getValorCopago() {
+    public Double getValorCopago() {
         return valorCopago;
     }
 
-    public void setValorCopago(BigDecimal valorCopago) {
+    public void setValorCopago(Double valorCopago) {
         this.valorCopago = valorCopago;
     }
 
-    public BigDecimal getValorCuotaModeradora() {
+    public Double getValorCuotaModeradora() {
         return valorCuotaModeradora;
     }
 
-    public void setValorCuotaModeradora(BigDecimal valorCuotaModeradora) {
+    public void setValorCuotaModeradora(Double valorCuotaModeradora) {
         this.valorCuotaModeradora = valorCuotaModeradora;
     }
 
@@ -643,6 +646,14 @@ public class AuAnexo4 implements Serializable {
         this.fechaProcesoNota = fechaProcesoNota;
     }
 
+    public Long getCostoServicio() {
+        return costoServicio;
+    }
+
+    public void setCostoServicio(Long costoServicio) {
+        this.costoServicio = costoServicio;
+    }
+
     @XmlTransient
     public List<AuAnexo4LogAutorizaciones> getAuAnexo4LogAutorizacionesList() {
         return auAnexo4LogAutorizacionesList;
@@ -650,6 +661,33 @@ public class AuAnexo4 implements Serializable {
 
     public void setAuAnexo4LogAutorizacionesList(List<AuAnexo4LogAutorizaciones> auAnexo4LogAutorizacionesList) {
         this.auAnexo4LogAutorizacionesList = auAnexo4LogAutorizacionesList;
+    }
+
+    @XmlTransient
+    public List<CtCtcMedicamentos> getCtCtcMedicamentosList() {
+        return ctCtcMedicamentosList;
+    }
+
+    public void setCtCtcMedicamentosList(List<CtCtcMedicamentos> ctCtcMedicamentosList) {
+        this.ctCtcMedicamentosList = ctCtcMedicamentosList;
+    }
+
+    @XmlTransient
+    public List<CmCuentasMedicasDetalles> getCmCuentasMedicasDetallesList() {
+        return cmCuentasMedicasDetallesList;
+    }
+
+    public void setCmCuentasMedicasDetallesList(List<CmCuentasMedicasDetalles> cmCuentasMedicasDetallesList) {
+        this.cmCuentasMedicasDetallesList = cmCuentasMedicasDetallesList;
+    }
+
+    @XmlTransient
+    public List<CrContactos> getCrContactosList() {
+        return crContactosList;
+    }
+
+    public void setCrContactosList(List<CrContactos> crContactosList) {
+        this.crContactosList = crContactosList;
     }
 
     @XmlTransient
@@ -661,12 +699,20 @@ public class AuAnexo4 implements Serializable {
         this.auAnexo4LogAnulacionesList = auAnexo4LogAnulacionesList;
     }
 
-    public AfAfiliados getIdAfiliado() {
-        return idAfiliado;
+    public MaEspecialidades getIdEspecialidad() {
+        return idEspecialidad;
     }
 
-    public void setIdAfiliado(AfAfiliados idAfiliado) {
-        this.idAfiliado = idAfiliado;
+    public void setIdEspecialidad(MaEspecialidades idEspecialidad) {
+        this.idEspecialidad = idEspecialidad;
+    }
+
+    public MaServicios getIdServicio() {
+        return idServicio;
+    }
+
+    public void setIdServicio(MaServicios idServicio) {
+        this.idServicio = idServicio;
     }
 
     public AuAnexo3 getIdAnexo3() {
@@ -677,28 +723,12 @@ public class AuAnexo4 implements Serializable {
         this.idAnexo3 = idAnexo3;
     }
 
-    public CoIpsSedes getIdIpsSede() {
-        return idIpsSede;
-    }
-
-    public void setIdIpsSede(CoIpsSedes idIpsSede) {
-        this.idIpsSede = idIpsSede;
-    }
-
     public MaDiagnosticos getIdDiagnostico() {
         return idDiagnostico;
     }
 
     public void setIdDiagnostico(MaDiagnosticos idDiagnostico) {
         this.idDiagnostico = idDiagnostico;
-    }
-
-    public MaEspecialidades getIdEspecialidad() {
-        return idEspecialidad;
-    }
-
-    public void setIdEspecialidad(MaEspecialidades idEspecialidad) {
-        this.idEspecialidad = idEspecialidad;
     }
 
     public MaMunicipios getIdMunicipio() {
@@ -709,12 +739,20 @@ public class AuAnexo4 implements Serializable {
         this.idMunicipio = idMunicipio;
     }
 
-    public MaServicios getIdServicio() {
-        return idServicio;
+    public AfAfiliados getIdAfiliado() {
+        return idAfiliado;
     }
 
-    public void setIdServicio(MaServicios idServicio) {
-        this.idServicio = idServicio;
+    public void setIdAfiliado(AfAfiliados idAfiliado) {
+        this.idAfiliado = idAfiliado;
+    }
+
+    public CoIpsSedes getIdIpsSede() {
+        return idIpsSede;
+    }
+
+    public void setIdIpsSede(CoIpsSedes idIpsSede) {
+        this.idIpsSede = idIpsSede;
     }
 
     @XmlTransient
@@ -727,12 +765,12 @@ public class AuAnexo4 implements Serializable {
     }
 
     @XmlTransient
-    public List<CrContactos> getCrContactosList() {
-        return crContactosList;
+    public List<CtCtcProcedimientos> getCtCtcProcedimientosList() {
+        return ctCtcProcedimientosList;
     }
 
-    public void setCrContactosList(List<CrContactos> crContactosList) {
-        this.crContactosList = crContactosList;
+    public void setCtCtcProcedimientosList(List<CtCtcProcedimientos> ctCtcProcedimientosList) {
+        this.ctCtcProcedimientosList = ctCtcProcedimientosList;
     }
 
     @Override
@@ -758,24 +796,6 @@ public class AuAnexo4 implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.historico.ejb.entidades.AuAnexo4[ idAnexo4=" + idAnexo4 + " ]";
-    }
-
-    @XmlTransient
-    public List<CtCtcMedicamentos> getCtCtcMedicamentosList() {
-        return ctCtcMedicamentosList;
-    }
-
-    public void setCtCtcMedicamentosList(List<CtCtcMedicamentos> ctCtcMedicamentosList) {
-        this.ctCtcMedicamentosList = ctCtcMedicamentosList;
-    }
-
-    @XmlTransient
-    public List<CtCtcProcedimientos> getCtCtcProcedimientosList() {
-        return ctCtcProcedimientosList;
-    }
-
-    public void setCtCtcProcedimientosList(List<CtCtcProcedimientos> ctCtcProcedimientosList) {
-        this.ctCtcProcedimientosList = ctCtcProcedimientosList;
     }
     
 }

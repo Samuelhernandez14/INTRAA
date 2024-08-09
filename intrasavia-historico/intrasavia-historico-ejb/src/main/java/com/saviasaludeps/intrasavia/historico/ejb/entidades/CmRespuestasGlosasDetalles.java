@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -12,6 +11,7 @@ import java.util.Date;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -26,7 +26,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "cm_respuestas_glosas_detalles")
@@ -37,7 +37,6 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "CmRespuestasGlosasDetalles.findByNumRadicaGlosa", query = "SELECT c FROM CmRespuestasGlosasDetalles c WHERE c.numRadicaGlosa = :numRadicaGlosa"),
     @NamedQuery(name = "CmRespuestasGlosasDetalles.findByItemGlosa", query = "SELECT c FROM CmRespuestasGlosasDetalles c WHERE c.itemGlosa = :itemGlosa"),
     @NamedQuery(name = "CmRespuestasGlosasDetalles.findByItem", query = "SELECT c FROM CmRespuestasGlosasDetalles c WHERE c.item = :item"),
-    @NamedQuery(name = "CmRespuestasGlosasDetalles.findByIdAfiliado", query = "SELECT c FROM CmRespuestasGlosasDetalles c WHERE c.idAfiliado = :idAfiliado"),
     @NamedQuery(name = "CmRespuestasGlosasDetalles.findByContratoAfil", query = "SELECT c FROM CmRespuestasGlosasDetalles c WHERE c.contratoAfil = :contratoAfil"),
     @NamedQuery(name = "CmRespuestasGlosasDetalles.findByCodGrupo", query = "SELECT c FROM CmRespuestasGlosasDetalles c WHERE c.codGrupo = :codGrupo"),
     @NamedQuery(name = "CmRespuestasGlosasDetalles.findByCodServicio", query = "SELECT c FROM CmRespuestasGlosasDetalles c WHERE c.codServicio = :codServicio"),
@@ -74,8 +73,6 @@ public class CmRespuestasGlosasDetalles implements Serializable {
     @NotNull
     @Column(name = "item")
     private int item;
-    @Column(name = "id_afiliado")
-    private Integer idAfiliado;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 20)
@@ -139,15 +136,18 @@ public class CmRespuestasGlosasDetalles implements Serializable {
     @Size(max = 6000)
     @Column(name = "obs_glosa_detalle")
     private String obsGlosaDetalle;
+    @JoinColumn(name = "id_servicio", referencedColumnName = "id_servicio")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MaServicios idServicio;
+    @JoinColumn(name = "id_afiliado", referencedColumnName = "id_afiliado")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private AfAfiliados idAfiliado;
     @JoinColumn(name = "id_respuesta_glosa", referencedColumnName = "id_respuestas_glosas")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private CmRespuestasGlosas idRespuestaGlosa;
     @JoinColumn(name = "id_ambito_atencion", referencedColumnName = "id_ambito_atencion")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaAmbitosAtencion idAmbitoAtencion;
-    @JoinColumn(name = "id_servicio", referencedColumnName = "id_servicio")
-    @ManyToOne
-    private MaServicios idServicio;
 
     public CmRespuestasGlosasDetalles() {
     }
@@ -203,14 +203,6 @@ public class CmRespuestasGlosasDetalles implements Serializable {
 
     public void setItem(int item) {
         this.item = item;
-    }
-
-    public Integer getIdAfiliado() {
-        return idAfiliado;
-    }
-
-    public void setIdAfiliado(Integer idAfiliado) {
-        this.idAfiliado = idAfiliado;
     }
 
     public String getContratoAfil() {
@@ -341,6 +333,22 @@ public class CmRespuestasGlosasDetalles implements Serializable {
         this.obsGlosaDetalle = obsGlosaDetalle;
     }
 
+    public MaServicios getIdServicio() {
+        return idServicio;
+    }
+
+    public void setIdServicio(MaServicios idServicio) {
+        this.idServicio = idServicio;
+    }
+
+    public AfAfiliados getIdAfiliado() {
+        return idAfiliado;
+    }
+
+    public void setIdAfiliado(AfAfiliados idAfiliado) {
+        this.idAfiliado = idAfiliado;
+    }
+
     public CmRespuestasGlosas getIdRespuestaGlosa() {
         return idRespuestaGlosa;
     }
@@ -355,14 +363,6 @@ public class CmRespuestasGlosasDetalles implements Serializable {
 
     public void setIdAmbitoAtencion(MaAmbitosAtencion idAmbitoAtencion) {
         this.idAmbitoAtencion = idAmbitoAtencion;
-    }
-
-    public MaServicios getIdServicio() {
-        return idServicio;
-    }
-
-    public void setIdServicio(MaServicios idServicio) {
-        this.idServicio = idServicio;
     }
 
     @Override

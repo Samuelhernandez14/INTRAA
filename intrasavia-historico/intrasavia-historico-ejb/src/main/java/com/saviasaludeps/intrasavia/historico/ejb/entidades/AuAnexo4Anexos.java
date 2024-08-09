@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -10,6 +9,7 @@ import java.util.Date;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -24,7 +24,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "au_anexo4_anexos")
@@ -34,6 +34,7 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "AuAnexo4Anexos.findByIdAnexo4Anexo", query = "SELECT a FROM AuAnexo4Anexos a WHERE a.idAnexo4Anexo = :idAnexo4Anexo"),
     @NamedQuery(name = "AuAnexo4Anexos.findByNumAutorizacion", query = "SELECT a FROM AuAnexo4Anexos a WHERE a.numAutorizacion = :numAutorizacion"),
     @NamedQuery(name = "AuAnexo4Anexos.findByRutAnexo", query = "SELECT a FROM AuAnexo4Anexos a WHERE a.rutAnexo = :rutAnexo"),
+    @NamedQuery(name = "AuAnexo4Anexos.findByRutAnexoOri", query = "SELECT a FROM AuAnexo4Anexos a WHERE a.rutAnexoOri = :rutAnexoOri"),
     @NamedQuery(name = "AuAnexo4Anexos.findByNomAnexo", query = "SELECT a FROM AuAnexo4Anexos a WHERE a.nomAnexo = :nomAnexo"),
     @NamedQuery(name = "AuAnexo4Anexos.findByFecAnexo", query = "SELECT a FROM AuAnexo4Anexos a WHERE a.fecAnexo = :fecAnexo"),
     @NamedQuery(name = "AuAnexo4Anexos.findByObsAnexo", query = "SELECT a FROM AuAnexo4Anexos a WHERE a.obsAnexo = :obsAnexo")})
@@ -55,6 +56,9 @@ public class AuAnexo4Anexos implements Serializable {
     @Size(min = 1, max = 300)
     @Column(name = "rut_anexo")
     private String rutAnexo;
+    @Size(max = 300)
+    @Column(name = "rut_anexo_ori")
+    private String rutAnexoOri;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 150)
@@ -68,15 +72,15 @@ public class AuAnexo4Anexos implements Serializable {
     @Size(max = 300)
     @Column(name = "obs_anexo")
     private String obsAnexo;
-    @JoinColumn(name = "id_anexo4", referencedColumnName = "id_anexo4")
-    @ManyToOne
-    private AuAnexo4 idAnexo4;
-    @JoinColumn(name = "id_tipo_anexo", referencedColumnName = "id_tipo_anexo")
-    @ManyToOne(optional = false)
-    private MaTiposAnexos idTipoAnexo;
     @JoinColumn(name = "id_usuario_sistema", referencedColumnName = "id_usuario_sistema")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaUsuariosSistema idUsuarioSistema;
+    @JoinColumn(name = "id_tipo_anexo", referencedColumnName = "id_tipo_anexo")
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    private MaTiposAnexos idTipoAnexo;
+    @JoinColumn(name = "id_anexo4", referencedColumnName = "id_anexo4")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private AuAnexo4 idAnexo4;
 
     public AuAnexo4Anexos() {
     }
@@ -117,6 +121,14 @@ public class AuAnexo4Anexos implements Serializable {
         this.rutAnexo = rutAnexo;
     }
 
+    public String getRutAnexoOri() {
+        return rutAnexoOri;
+    }
+
+    public void setRutAnexoOri(String rutAnexoOri) {
+        this.rutAnexoOri = rutAnexoOri;
+    }
+
     public String getNomAnexo() {
         return nomAnexo;
     }
@@ -141,12 +153,12 @@ public class AuAnexo4Anexos implements Serializable {
         this.obsAnexo = obsAnexo;
     }
 
-    public AuAnexo4 getIdAnexo4() {
-        return idAnexo4;
+    public MaUsuariosSistema getIdUsuarioSistema() {
+        return idUsuarioSistema;
     }
 
-    public void setIdAnexo4(AuAnexo4 idAnexo4) {
-        this.idAnexo4 = idAnexo4;
+    public void setIdUsuarioSistema(MaUsuariosSistema idUsuarioSistema) {
+        this.idUsuarioSistema = idUsuarioSistema;
     }
 
     public MaTiposAnexos getIdTipoAnexo() {
@@ -157,12 +169,12 @@ public class AuAnexo4Anexos implements Serializable {
         this.idTipoAnexo = idTipoAnexo;
     }
 
-    public MaUsuariosSistema getIdUsuarioSistema() {
-        return idUsuarioSistema;
+    public AuAnexo4 getIdAnexo4() {
+        return idAnexo4;
     }
 
-    public void setIdUsuarioSistema(MaUsuariosSistema idUsuarioSistema) {
-        this.idUsuarioSistema = idUsuarioSistema;
+    public void setIdAnexo4(AuAnexo4 idAnexo4) {
+        this.idAnexo4 = idAnexo4;
     }
 
     @Override

@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -11,6 +10,7 @@ import javax.persistence.Basic;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
@@ -23,7 +23,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "ma_conceptos_contables")
@@ -51,13 +51,13 @@ public class MaConceptosContables implements Serializable {
     private String nomConceptoContable;
     @Column(name = "res019_a1")
     private Integer res019A1;
-    @OneToMany(mappedBy = "idConceptoContableEvento")
-    private List<MaServicios> maServiciosList;
-    @OneToMany(mappedBy = "idConceptoContableCapita")
-    private List<MaServicios> maServiciosList1;
-    @OneToMany(mappedBy = "idMaConceptoContable")
+    @OneToMany(mappedBy = "idMaConceptoContable", fetch = FetchType.LAZY)
     private List<CmConceptosContables> cmConceptosContablesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idConceptoContable")
+    @OneToMany(mappedBy = "idConceptoContableEvento", fetch = FetchType.LAZY)
+    private List<MaServicios> maServiciosList;
+    @OneToMany(mappedBy = "idConceptoContableCapita", fetch = FetchType.LAZY)
+    private List<MaServicios> maServiciosList1;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idConceptoContable", fetch = FetchType.LAZY)
     private List<ReConciliacionRecobrosDetalles> reConciliacionRecobrosDetallesList;
 
     public MaConceptosContables() {
@@ -105,6 +105,15 @@ public class MaConceptosContables implements Serializable {
     }
 
     @XmlTransient
+    public List<CmConceptosContables> getCmConceptosContablesList() {
+        return cmConceptosContablesList;
+    }
+
+    public void setCmConceptosContablesList(List<CmConceptosContables> cmConceptosContablesList) {
+        this.cmConceptosContablesList = cmConceptosContablesList;
+    }
+
+    @XmlTransient
     public List<MaServicios> getMaServiciosList() {
         return maServiciosList;
     }
@@ -120,15 +129,6 @@ public class MaConceptosContables implements Serializable {
 
     public void setMaServiciosList1(List<MaServicios> maServiciosList1) {
         this.maServiciosList1 = maServiciosList1;
-    }
-
-    @XmlTransient
-    public List<CmConceptosContables> getCmConceptosContablesList() {
-        return cmConceptosContablesList;
-    }
-
-    public void setCmConceptosContablesList(List<CmConceptosContables> cmConceptosContablesList) {
-        this.cmConceptosContablesList = cmConceptosContablesList;
     }
 
     @XmlTransient

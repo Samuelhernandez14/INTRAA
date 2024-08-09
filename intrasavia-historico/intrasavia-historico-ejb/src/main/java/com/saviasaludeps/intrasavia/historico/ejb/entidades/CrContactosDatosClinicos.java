@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -10,8 +9,10 @@ import java.math.BigInteger;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
+import javax.persistence.Lob;
 import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
@@ -22,7 +23,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "cr_contactos_datos_clinicos")
@@ -40,20 +41,10 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "CrContactosDatosClinicos.findByCodDiagnosticoRelacionado2", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.codDiagnosticoRelacionado2 = :codDiagnosticoRelacionado2"),
     @NamedQuery(name = "CrContactosDatosClinicos.findByCodEspecialidad", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.codEspecialidad = :codEspecialidad"),
     @NamedQuery(name = "CrContactosDatosClinicos.findByTipoRemision", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.tipoRemision = :tipoRemision"),
-    @NamedQuery(name = "CrContactosDatosClinicos.findByObsDatosClinicos", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.obsDatosClinicos = :obsDatosClinicos"),
     @NamedQuery(name = "CrContactosDatosClinicos.findByFrecuenciaCardiaca", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.frecuenciaCardiaca = :frecuenciaCardiaca"),
     @NamedQuery(name = "CrContactosDatosClinicos.findByFrecuenciaRespiratoria", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.frecuenciaRespiratoria = :frecuenciaRespiratoria"),
     @NamedQuery(name = "CrContactosDatosClinicos.findByTemperatura", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.temperatura = :temperatura"),
     @NamedQuery(name = "CrContactosDatosClinicos.findByPresionArterial", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.presionArterial = :presionArterial"),
-    @NamedQuery(name = "CrContactosDatosClinicos.findBySistemaNeurologico", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.sistemaNeurologico = :sistemaNeurologico"),
-    @NamedQuery(name = "CrContactosDatosClinicos.findBySistemaOrgSentidos", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.sistemaOrgSentidos = :sistemaOrgSentidos"),
-    @NamedQuery(name = "CrContactosDatosClinicos.findBySistemaCardiovascular", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.sistemaCardiovascular = :sistemaCardiovascular"),
-    @NamedQuery(name = "CrContactosDatosClinicos.findBySistemaRespiratorio", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.sistemaRespiratorio = :sistemaRespiratorio"),
-    @NamedQuery(name = "CrContactosDatosClinicos.findBySistemaDigestivo", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.sistemaDigestivo = :sistemaDigestivo"),
-    @NamedQuery(name = "CrContactosDatosClinicos.findBySistemaGenitoUrinario", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.sistemaGenitoUrinario = :sistemaGenitoUrinario"),
-    @NamedQuery(name = "CrContactosDatosClinicos.findBySistemaOsteomuscular", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.sistemaOsteomuscular = :sistemaOsteomuscular"),
-    @NamedQuery(name = "CrContactosDatosClinicos.findByAyudaDiagnostica", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.ayudaDiagnostica = :ayudaDiagnostica"),
-    @NamedQuery(name = "CrContactosDatosClinicos.findByTratamiento", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.tratamiento = :tratamiento"),
     @NamedQuery(name = "CrContactosDatosClinicos.findByConductaRemision", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.conductaRemision = :conductaRemision"),
     @NamedQuery(name = "CrContactosDatosClinicos.findByPresionArterialDiastolica", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.presionArterialDiastolica = :presionArterialDiastolica"),
     @NamedQuery(name = "CrContactosDatosClinicos.findByTalla", query = "SELECT c FROM CrContactosDatosClinicos c WHERE c.talla = :talla"),
@@ -97,7 +88,8 @@ public class CrContactosDatosClinicos implements Serializable {
     @Size(max = 20)
     @Column(name = "tipo_remision")
     private String tipoRemision;
-    @Size(max = 5000)
+    @Lob
+    @Size(max = 2147483647)
     @Column(name = "obs_datos_clinicos")
     private String obsDatosClinicos;
     @Size(max = 20)
@@ -108,35 +100,44 @@ public class CrContactosDatosClinicos implements Serializable {
     private String frecuenciaRespiratoria;
     // @Max(value=?)  @Min(value=?)//if you know range of your decimal fields consider using these annotations to enforce field validation
     @Column(name = "temperatura")
-    private Float temperatura;
+    private Double temperatura;
     @Size(max = 10)
     @Column(name = "presion_arterial")
     private String presionArterial;
-    @Size(max = 2000)
+    @Lob
+    @Size(max = 2147483647)
     @Column(name = "sistema_neurologico")
     private String sistemaNeurologico;
-    @Size(max = 2000)
+    @Lob
+    @Size(max = 2147483647)
     @Column(name = "sistema_org_sentidos")
     private String sistemaOrgSentidos;
-    @Size(max = 2000)
+    @Lob
+    @Size(max = 2147483647)
     @Column(name = "sistema_cardiovascular")
     private String sistemaCardiovascular;
-    @Size(max = 2000)
+    @Lob
+    @Size(max = 2147483647)
     @Column(name = "sistema_respiratorio")
     private String sistemaRespiratorio;
-    @Size(max = 2000)
+    @Lob
+    @Size(max = 2147483647)
     @Column(name = "sistema_digestivo")
     private String sistemaDigestivo;
-    @Size(max = 2000)
+    @Lob
+    @Size(max = 2147483647)
     @Column(name = "sistema_genito_urinario")
     private String sistemaGenitoUrinario;
-    @Size(max = 2000)
+    @Lob
+    @Size(max = 2147483647)
     @Column(name = "sistema_osteomuscular")
     private String sistemaOsteomuscular;
-    @Size(max = 2000)
+    @Lob
+    @Size(max = 2147483647)
     @Column(name = "ayuda_diagnostica")
     private String ayudaDiagnostica;
-    @Size(max = 2000)
+    @Lob
+    @Size(max = 2147483647)
     @Column(name = "tratamiento")
     private String tratamiento;
     @Size(max = 50)
@@ -157,21 +158,21 @@ public class CrContactosDatosClinicos implements Serializable {
     @Size(max = 2)
     @Column(name = "neonato")
     private String neonato;
-    @JoinColumn(name = "id_contacto", referencedColumnName = "id_contacto")
-    @ManyToOne
-    private CrContactos idContacto;
-    @JoinColumn(name = "id_diagnostico", referencedColumnName = "id_diagnostico")
-    @ManyToOne
-    private MaDiagnosticos idDiagnostico;
-    @JoinColumn(name = "id_diagnostico1", referencedColumnName = "id_diagnostico")
-    @ManyToOne
-    private MaDiagnosticos idDiagnostico1;
     @JoinColumn(name = "id_diagnostico2", referencedColumnName = "id_diagnostico")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaDiagnosticos idDiagnostico2;
+    @JoinColumn(name = "id_diagnostico", referencedColumnName = "id_diagnostico")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MaDiagnosticos idDiagnostico;
+    @JoinColumn(name = "id_contacto", referencedColumnName = "id_contacto")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private CrContactos idContacto;
     @JoinColumn(name = "id_especialidad", referencedColumnName = "id_especialidad")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MaEspecialidades idEspecialidad;
+    @JoinColumn(name = "id_diagnostico1", referencedColumnName = "id_diagnostico")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MaDiagnosticos idDiagnostico1;
 
     public CrContactosDatosClinicos() {
     }
@@ -292,11 +293,11 @@ public class CrContactosDatosClinicos implements Serializable {
         this.frecuenciaRespiratoria = frecuenciaRespiratoria;
     }
 
-    public Float getTemperatura() {
+    public Double getTemperatura() {
         return temperatura;
     }
 
-    public void setTemperatura(Float temperatura) {
+    public void setTemperatura(Double temperatura) {
         this.temperatura = temperatura;
     }
 
@@ -428,12 +429,12 @@ public class CrContactosDatosClinicos implements Serializable {
         this.neonato = neonato;
     }
 
-    public CrContactos getIdContacto() {
-        return idContacto;
+    public MaDiagnosticos getIdDiagnostico2() {
+        return idDiagnostico2;
     }
 
-    public void setIdContacto(CrContactos idContacto) {
-        this.idContacto = idContacto;
+    public void setIdDiagnostico2(MaDiagnosticos idDiagnostico2) {
+        this.idDiagnostico2 = idDiagnostico2;
     }
 
     public MaDiagnosticos getIdDiagnostico() {
@@ -444,20 +445,12 @@ public class CrContactosDatosClinicos implements Serializable {
         this.idDiagnostico = idDiagnostico;
     }
 
-    public MaDiagnosticos getIdDiagnostico1() {
-        return idDiagnostico1;
+    public CrContactos getIdContacto() {
+        return idContacto;
     }
 
-    public void setIdDiagnostico1(MaDiagnosticos idDiagnostico1) {
-        this.idDiagnostico1 = idDiagnostico1;
-    }
-
-    public MaDiagnosticos getIdDiagnostico2() {
-        return idDiagnostico2;
-    }
-
-    public void setIdDiagnostico2(MaDiagnosticos idDiagnostico2) {
-        this.idDiagnostico2 = idDiagnostico2;
+    public void setIdContacto(CrContactos idContacto) {
+        this.idContacto = idContacto;
     }
 
     public MaEspecialidades getIdEspecialidad() {
@@ -466,6 +459,14 @@ public class CrContactosDatosClinicos implements Serializable {
 
     public void setIdEspecialidad(MaEspecialidades idEspecialidad) {
         this.idEspecialidad = idEspecialidad;
+    }
+
+    public MaDiagnosticos getIdDiagnostico1() {
+        return idDiagnostico1;
+    }
+
+    public void setIdDiagnostico1(MaDiagnosticos idDiagnostico1) {
+        this.idDiagnostico1 = idDiagnostico1;
     }
 
     @Override

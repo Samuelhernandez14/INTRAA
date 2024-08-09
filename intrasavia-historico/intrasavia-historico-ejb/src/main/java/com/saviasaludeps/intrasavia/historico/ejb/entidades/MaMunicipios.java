@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -10,6 +9,7 @@ import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -24,7 +24,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "ma_municipios")
@@ -37,17 +37,6 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "MaMunicipios.findByDescRegion", query = "SELECT m FROM MaMunicipios m WHERE m.descRegion = :descRegion"),
     @NamedQuery(name = "MaMunicipios.findByCodDepartamento", query = "SELECT m FROM MaMunicipios m WHERE m.codDepartamento = :codDepartamento")})
 public class MaMunicipios implements Serializable {
-
-    @OneToMany(mappedBy = "idMunicipio")
-    private List<CtMipresPrescripcion> ctMipresPrescripcionList;
-    @OneToMany(mappedBy = "idMunicipio")
-    private List<CtCtcMedicamentos> ctCtcMedicamentosList;
-    @OneToMany(mappedBy = "idMunicipio")
-    private List<CtCtcProcedimientos> ctCtcProcedimientosList;
-
-    @JoinColumn(name = "id_departamento", referencedColumnName = "id_departamento")
-    @ManyToOne
-    private MaDepartamentos idDepartamento;
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -75,32 +64,41 @@ public class MaMunicipios implements Serializable {
     @Size(min = 1, max = 2)
     @Column(name = "cod_departamento")
     private String codDepartamento;
-    @OneToMany(mappedBy = "idMunicipio")
+    @OneToMany(mappedBy = "idMunicipio", fetch = FetchType.LAZY)
     private List<AfAfiliadosAltoCosto> afAfiliadosAltoCostoList;
-    @OneToMany(mappedBy = "idCodMunicipio")
-    private List<AfAfiliados> afAfiliadosList;
-    @OneToMany(mappedBy = "idMunicipio")
-    private List<CoContratosIpsCobertura> coContratosIpsCoberturaList;
-    @OneToMany(mappedBy = "idMunicipio")
-    private List<ReRecobros> reRecobrosList;
-    @OneToMany(mappedBy = "idMunicipio")
+    @OneToMany(mappedBy = "idMunicipio", fetch = FetchType.LAZY)
     private List<AcAuditorias> acAuditoriasList;
-    @OneToMany(mappedBy = "idMunicipio")
-    private List<AuAnexo3> auAnexo3List;
-    @OneToMany(mappedBy = "idMunicipio")
+    @OneToMany(mappedBy = "idMunicipio", fetch = FetchType.LAZY)
     private List<CrContactosFallidos> crContactosFallidosList;
-    @OneToMany(mappedBy = "idMunicipio")
+    @OneToMany(mappedBy = "idMunicipio", fetch = FetchType.LAZY)
     private List<CoIpsSedes> coIpsSedesList;
-    @OneToMany(mappedBy = "idMunicipio")
+    @OneToMany(mappedBy = "idMunicipio", fetch = FetchType.LAZY)
+    private List<CtCtcMedicamentos> ctCtcMedicamentosList;
+    @JoinColumn(name = "id_departamento", referencedColumnName = "id_departamento")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MaDepartamentos idDepartamento;
+    @OneToMany(mappedBy = "idMunicipio", fetch = FetchType.LAZY)
     private List<AfAfiliadosPortabilidad> afAfiliadosPortabilidadList;
-    @OneToMany(mappedBy = "idMunicipio")
-    private List<AuAnexo4> auAnexo4List;
-    @OneToMany(mappedBy = "idMunicipio")
-    private List<CoIps> coIpsList;
-    @OneToMany(mappedBy = "idMunicipio")
+    @OneToMany(mappedBy = "idMunicipio", fetch = FetchType.LAZY)
+    private List<CtMipresPrescripcion> ctMipresPrescripcionList;
+    @OneToMany(mappedBy = "idMunicipio", fetch = FetchType.LAZY)
     private List<CrAcciones> crAccionesList;
-    @OneToMany(mappedBy = "idMunicipio")
+    @OneToMany(mappedBy = "idMunicipio", fetch = FetchType.LAZY)
     private List<CrContactos> crContactosList;
+    @OneToMany(mappedBy = "idCodMunicipio", fetch = FetchType.LAZY)
+    private List<AfAfiliados> afAfiliadosList;
+    @OneToMany(mappedBy = "idMunicipio", fetch = FetchType.LAZY)
+    private List<CoContratosIpsCobertura> coContratosIpsCoberturaList;
+    @OneToMany(mappedBy = "idMunicipio", fetch = FetchType.LAZY)
+    private List<ReRecobros> reRecobrosList;
+    @OneToMany(mappedBy = "idMunicipio", fetch = FetchType.LAZY)
+    private List<AuAnexo3> auAnexo3List;
+    @OneToMany(mappedBy = "idMunicipio", fetch = FetchType.LAZY)
+    private List<AuAnexo4> auAnexo4List;
+    @OneToMany(mappedBy = "idMunicipio", fetch = FetchType.LAZY)
+    private List<CoIps> coIpsList;
+    @OneToMany(mappedBy = "idMunicipio", fetch = FetchType.LAZY)
+    private List<CtCtcProcedimientos> ctCtcProcedimientosList;
 
     public MaMunicipios() {
     }
@@ -167,6 +165,86 @@ public class MaMunicipios implements Serializable {
     }
 
     @XmlTransient
+    public List<AcAuditorias> getAcAuditoriasList() {
+        return acAuditoriasList;
+    }
+
+    public void setAcAuditoriasList(List<AcAuditorias> acAuditoriasList) {
+        this.acAuditoriasList = acAuditoriasList;
+    }
+
+    @XmlTransient
+    public List<CrContactosFallidos> getCrContactosFallidosList() {
+        return crContactosFallidosList;
+    }
+
+    public void setCrContactosFallidosList(List<CrContactosFallidos> crContactosFallidosList) {
+        this.crContactosFallidosList = crContactosFallidosList;
+    }
+
+    @XmlTransient
+    public List<CoIpsSedes> getCoIpsSedesList() {
+        return coIpsSedesList;
+    }
+
+    public void setCoIpsSedesList(List<CoIpsSedes> coIpsSedesList) {
+        this.coIpsSedesList = coIpsSedesList;
+    }
+
+    @XmlTransient
+    public List<CtCtcMedicamentos> getCtCtcMedicamentosList() {
+        return ctCtcMedicamentosList;
+    }
+
+    public void setCtCtcMedicamentosList(List<CtCtcMedicamentos> ctCtcMedicamentosList) {
+        this.ctCtcMedicamentosList = ctCtcMedicamentosList;
+    }
+
+    public MaDepartamentos getIdDepartamento() {
+        return idDepartamento;
+    }
+
+    public void setIdDepartamento(MaDepartamentos idDepartamento) {
+        this.idDepartamento = idDepartamento;
+    }
+
+    @XmlTransient
+    public List<AfAfiliadosPortabilidad> getAfAfiliadosPortabilidadList() {
+        return afAfiliadosPortabilidadList;
+    }
+
+    public void setAfAfiliadosPortabilidadList(List<AfAfiliadosPortabilidad> afAfiliadosPortabilidadList) {
+        this.afAfiliadosPortabilidadList = afAfiliadosPortabilidadList;
+    }
+
+    @XmlTransient
+    public List<CtMipresPrescripcion> getCtMipresPrescripcionList() {
+        return ctMipresPrescripcionList;
+    }
+
+    public void setCtMipresPrescripcionList(List<CtMipresPrescripcion> ctMipresPrescripcionList) {
+        this.ctMipresPrescripcionList = ctMipresPrescripcionList;
+    }
+
+    @XmlTransient
+    public List<CrAcciones> getCrAccionesList() {
+        return crAccionesList;
+    }
+
+    public void setCrAccionesList(List<CrAcciones> crAccionesList) {
+        this.crAccionesList = crAccionesList;
+    }
+
+    @XmlTransient
+    public List<CrContactos> getCrContactosList() {
+        return crContactosList;
+    }
+
+    public void setCrContactosList(List<CrContactos> crContactosList) {
+        this.crContactosList = crContactosList;
+    }
+
+    @XmlTransient
     public List<AfAfiliados> getAfAfiliadosList() {
         return afAfiliadosList;
     }
@@ -194,48 +272,12 @@ public class MaMunicipios implements Serializable {
     }
 
     @XmlTransient
-    public List<AcAuditorias> getAcAuditoriasList() {
-        return acAuditoriasList;
-    }
-
-    public void setAcAuditoriasList(List<AcAuditorias> acAuditoriasList) {
-        this.acAuditoriasList = acAuditoriasList;
-    }
-
-    @XmlTransient
     public List<AuAnexo3> getAuAnexo3List() {
         return auAnexo3List;
     }
 
     public void setAuAnexo3List(List<AuAnexo3> auAnexo3List) {
         this.auAnexo3List = auAnexo3List;
-    }
-
-    @XmlTransient
-    public List<CrContactosFallidos> getCrContactosFallidosList() {
-        return crContactosFallidosList;
-    }
-
-    public void setCrContactosFallidosList(List<CrContactosFallidos> crContactosFallidosList) {
-        this.crContactosFallidosList = crContactosFallidosList;
-    }
-
-    @XmlTransient
-    public List<CoIpsSedes> getCoIpsSedesList() {
-        return coIpsSedesList;
-    }
-
-    public void setCoIpsSedesList(List<CoIpsSedes> coIpsSedesList) {
-        this.coIpsSedesList = coIpsSedesList;
-    }
-
-    @XmlTransient
-    public List<AfAfiliadosPortabilidad> getAfAfiliadosPortabilidadList() {
-        return afAfiliadosPortabilidadList;
-    }
-
-    public void setAfAfiliadosPortabilidadList(List<AfAfiliadosPortabilidad> afAfiliadosPortabilidadList) {
-        this.afAfiliadosPortabilidadList = afAfiliadosPortabilidadList;
     }
 
     @XmlTransient
@@ -257,21 +299,12 @@ public class MaMunicipios implements Serializable {
     }
 
     @XmlTransient
-    public List<CrAcciones> getCrAccionesList() {
-        return crAccionesList;
+    public List<CtCtcProcedimientos> getCtCtcProcedimientosList() {
+        return ctCtcProcedimientosList;
     }
 
-    public void setCrAccionesList(List<CrAcciones> crAccionesList) {
-        this.crAccionesList = crAccionesList;
-    }
-
-    @XmlTransient
-    public List<CrContactos> getCrContactosList() {
-        return crContactosList;
-    }
-
-    public void setCrContactosList(List<CrContactos> crContactosList) {
-        this.crContactosList = crContactosList;
+    public void setCtCtcProcedimientosList(List<CtCtcProcedimientos> ctCtcProcedimientosList) {
+        this.ctCtcProcedimientosList = ctCtcProcedimientosList;
     }
 
     @Override
@@ -297,41 +330,6 @@ public class MaMunicipios implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.historico.ejb.entidades.MaMunicipios[ idMunicipio=" + idMunicipio + " ]";
-    }
-
-    public MaDepartamentos getIdDepartamento() {
-        return idDepartamento;
-    }
-
-    public void setIdDepartamento(MaDepartamentos idDepartamento) {
-        this.idDepartamento = idDepartamento;
-    }
-
-    @XmlTransient
-    public List<CtMipresPrescripcion> getCtMipresPrescripcionList() {
-        return ctMipresPrescripcionList;
-    }
-
-    public void setCtMipresPrescripcionList(List<CtMipresPrescripcion> ctMipresPrescripcionList) {
-        this.ctMipresPrescripcionList = ctMipresPrescripcionList;
-    }
-
-    @XmlTransient
-    public List<CtCtcMedicamentos> getCtCtcMedicamentosList() {
-        return ctCtcMedicamentosList;
-    }
-
-    public void setCtCtcMedicamentosList(List<CtCtcMedicamentos> ctCtcMedicamentosList) {
-        this.ctCtcMedicamentosList = ctCtcMedicamentosList;
-    }
-
-    @XmlTransient
-    public List<CtCtcProcedimientos> getCtCtcProcedimientosList() {
-        return ctCtcProcedimientosList;
-    }
-
-    public void setCtCtcProcedimientosList(List<CtCtcProcedimientos> ctCtcProcedimientosList) {
-        this.ctCtcProcedimientosList = ctCtcProcedimientosList;
     }
     
 }

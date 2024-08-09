@@ -1,29 +1,33 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.math.BigInteger;
+import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
+import javax.persistence.Lob;
 import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "cm_detalles_glosas")
@@ -38,13 +42,6 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "CmDetallesGlosas.findByClaseGlosa", query = "SELECT c FROM CmDetallesGlosas c WHERE c.claseGlosa = :claseGlosa"),
     @NamedQuery(name = "CmDetallesGlosas.findByValorGlosa", query = "SELECT c FROM CmDetallesGlosas c WHERE c.valorGlosa = :valorGlosa"),
     @NamedQuery(name = "CmDetallesGlosas.findByValorPorcentajeGlosa", query = "SELECT c FROM CmDetallesGlosas c WHERE c.valorPorcentajeGlosa = :valorPorcentajeGlosa"),
-    @NamedQuery(name = "CmDetallesGlosas.findByObsGlosa", query = "SELECT c FROM CmDetallesGlosas c WHERE c.obsGlosa = :obsGlosa"),
-    @NamedQuery(name = "CmDetallesGlosas.findByObsGlosa1", query = "SELECT c FROM CmDetallesGlosas c WHERE c.obsGlosa1 = :obsGlosa1"),
-    @NamedQuery(name = "CmDetallesGlosas.findByObsGlosa2", query = "SELECT c FROM CmDetallesGlosas c WHERE c.obsGlosa2 = :obsGlosa2"),
-    @NamedQuery(name = "CmDetallesGlosas.findByObsGlosa3", query = "SELECT c FROM CmDetallesGlosas c WHERE c.obsGlosa3 = :obsGlosa3"),
-    @NamedQuery(name = "CmDetallesGlosas.findByObsGlosa4", query = "SELECT c FROM CmDetallesGlosas c WHERE c.obsGlosa4 = :obsGlosa4"),
-    @NamedQuery(name = "CmDetallesGlosas.findByObsGlosa5", query = "SELECT c FROM CmDetallesGlosas c WHERE c.obsGlosa5 = :obsGlosa5"),
-    @NamedQuery(name = "CmDetallesGlosas.findByObsGlosa6", query = "SELECT c FROM CmDetallesGlosas c WHERE c.obsGlosa6 = :obsGlosa6"),
     @NamedQuery(name = "CmDetallesGlosas.findByObsGlosaParcial", query = "SELECT c FROM CmDetallesGlosas c WHERE c.obsGlosaParcial = :obsGlosaParcial"),
     @NamedQuery(name = "CmDetallesGlosas.findByObsGlosaTotal", query = "SELECT c FROM CmDetallesGlosas c WHERE c.obsGlosaTotal = :obsGlosaTotal")})
 public class CmDetallesGlosas implements Serializable {
@@ -76,24 +73,31 @@ public class CmDetallesGlosas implements Serializable {
     private BigDecimal valorGlosa;
     @Column(name = "valor_porcentaje_glosa")
     private BigDecimal valorPorcentajeGlosa;
+    @Lob
     @Size(max = 2147483647)
     @Column(name = "obs_glosa")
     private String obsGlosa;
+    @Lob
     @Size(max = 2147483647)
     @Column(name = "obs_glosa_1")
     private String obsGlosa1;
+    @Lob
     @Size(max = 2147483647)
     @Column(name = "obs_glosa_2")
     private String obsGlosa2;
+    @Lob
     @Size(max = 2147483647)
     @Column(name = "obs_glosa_3")
     private String obsGlosa3;
+    @Lob
     @Size(max = 2147483647)
     @Column(name = "obs_glosa_4")
     private String obsGlosa4;
+    @Lob
     @Size(max = 2147483647)
     @Column(name = "obs_glosa_5")
     private String obsGlosa5;
+    @Lob
     @Size(max = 2147483647)
     @Column(name = "obs_glosa_6")
     private String obsGlosa6;
@@ -103,8 +107,10 @@ public class CmDetallesGlosas implements Serializable {
     @Size(max = 2000)
     @Column(name = "obs_glosa_total")
     private String obsGlosaTotal;
+    @OneToMany(mappedBy = "idDetalleGlosa", fetch = FetchType.LAZY)
+    private List<CmConciliacionesDetallesItem> cmConciliacionesDetallesItemList;
     @JoinColumn(name = "id_cuenta_medica_detalle", referencedColumnName = "id_cuenta_medica_detalle")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private CmCuentasMedicasDetalles idCuentaMedicaDetalle;
 
     public CmDetallesGlosas() {
@@ -254,6 +260,15 @@ public class CmDetallesGlosas implements Serializable {
 
     public void setObsGlosaTotal(String obsGlosaTotal) {
         this.obsGlosaTotal = obsGlosaTotal;
+    }
+
+    @XmlTransient
+    public List<CmConciliacionesDetallesItem> getCmConciliacionesDetallesItemList() {
+        return cmConciliacionesDetallesItemList;
+    }
+
+    public void setCmConciliacionesDetallesItemList(List<CmConciliacionesDetallesItem> cmConciliacionesDetallesItemList) {
+        this.cmConciliacionesDetallesItemList = cmConciliacionesDetallesItemList;
     }
 
     public CmCuentasMedicasDetalles getIdCuentaMedicaDetalle() {

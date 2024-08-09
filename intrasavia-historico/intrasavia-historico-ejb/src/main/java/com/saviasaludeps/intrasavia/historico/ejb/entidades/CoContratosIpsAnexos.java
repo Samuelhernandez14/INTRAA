@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -10,6 +9,7 @@ import java.util.Date;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -24,7 +24,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "co_contratos_ips_anexos")
@@ -34,6 +34,7 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "CoContratosIpsAnexos.findByIdCoAnexos", query = "SELECT c FROM CoContratosIpsAnexos c WHERE c.idCoAnexos = :idCoAnexos"),
     @NamedQuery(name = "CoContratosIpsAnexos.findByNumContrato", query = "SELECT c FROM CoContratosIpsAnexos c WHERE c.numContrato = :numContrato"),
     @NamedQuery(name = "CoContratosIpsAnexos.findByRutAnexo", query = "SELECT c FROM CoContratosIpsAnexos c WHERE c.rutAnexo = :rutAnexo"),
+    @NamedQuery(name = "CoContratosIpsAnexos.findByRutAnexoOri", query = "SELECT c FROM CoContratosIpsAnexos c WHERE c.rutAnexoOri = :rutAnexoOri"),
     @NamedQuery(name = "CoContratosIpsAnexos.findByNomAnexo", query = "SELECT c FROM CoContratosIpsAnexos c WHERE c.nomAnexo = :nomAnexo"),
     @NamedQuery(name = "CoContratosIpsAnexos.findByFecAnexo", query = "SELECT c FROM CoContratosIpsAnexos c WHERE c.fecAnexo = :fecAnexo"),
     @NamedQuery(name = "CoContratosIpsAnexos.findByObsAnexo", query = "SELECT c FROM CoContratosIpsAnexos c WHERE c.obsAnexo = :obsAnexo")})
@@ -55,6 +56,9 @@ public class CoContratosIpsAnexos implements Serializable {
     @Size(min = 1, max = 300)
     @Column(name = "rut_anexo")
     private String rutAnexo;
+    @Size(max = 300)
+    @Column(name = "rut_anexo_ori")
+    private String rutAnexoOri;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 150)
@@ -68,15 +72,15 @@ public class CoContratosIpsAnexos implements Serializable {
     @Size(max = 300)
     @Column(name = "obs_anexo")
     private String obsAnexo;
+    @JoinColumn(name = "id_usuario_sistema", referencedColumnName = "id_usuario_sistema")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MaUsuariosSistema idUsuarioSistema;
     @JoinColumn(name = "id_contrato_ips", referencedColumnName = "id_contrato_ips")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private CoContratosIps idContratoIps;
     @JoinColumn(name = "id_tipo_anexo", referencedColumnName = "id_tipo_anexo")
-    @ManyToOne(optional = false)
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private MaTiposAnexos idTipoAnexo;
-    @JoinColumn(name = "id_usuario_sistema", referencedColumnName = "id_usuario_sistema")
-    @ManyToOne
-    private MaUsuariosSistema idUsuarioSistema;
 
     public CoContratosIpsAnexos() {
     }
@@ -117,6 +121,14 @@ public class CoContratosIpsAnexos implements Serializable {
         this.rutAnexo = rutAnexo;
     }
 
+    public String getRutAnexoOri() {
+        return rutAnexoOri;
+    }
+
+    public void setRutAnexoOri(String rutAnexoOri) {
+        this.rutAnexoOri = rutAnexoOri;
+    }
+
     public String getNomAnexo() {
         return nomAnexo;
     }
@@ -141,6 +153,14 @@ public class CoContratosIpsAnexos implements Serializable {
         this.obsAnexo = obsAnexo;
     }
 
+    public MaUsuariosSistema getIdUsuarioSistema() {
+        return idUsuarioSistema;
+    }
+
+    public void setIdUsuarioSistema(MaUsuariosSistema idUsuarioSistema) {
+        this.idUsuarioSistema = idUsuarioSistema;
+    }
+
     public CoContratosIps getIdContratoIps() {
         return idContratoIps;
     }
@@ -155,14 +175,6 @@ public class CoContratosIpsAnexos implements Serializable {
 
     public void setIdTipoAnexo(MaTiposAnexos idTipoAnexo) {
         this.idTipoAnexo = idTipoAnexo;
-    }
-
-    public MaUsuariosSistema getIdUsuarioSistema() {
-        return idUsuarioSistema;
-    }
-
-    public void setIdUsuarioSistema(MaUsuariosSistema idUsuarioSistema) {
-        this.idUsuarioSistema = idUsuarioSistema;
     }
 
     @Override

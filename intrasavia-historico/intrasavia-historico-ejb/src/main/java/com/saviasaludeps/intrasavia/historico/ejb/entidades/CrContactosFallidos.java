@@ -1,7 +1,6 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
@@ -10,6 +9,7 @@ import java.util.Date;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -24,7 +24,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author Fabian Coronel
+ * @author stive
  */
 @Entity
 @Table(name = "cr_contactos_fallidos")
@@ -111,18 +111,18 @@ public class CrContactosFallidos implements Serializable {
     @Size(max = 2000)
     @Column(name = "obs_contacto_fallido")
     private String obsContactoFallido;
+    @JoinColumn(name = "id_municipio", referencedColumnName = "id_municipio")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MaMunicipios idMunicipio;
+    @JoinColumn(name = "id_contacto", referencedColumnName = "id_contacto")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private CrContactos idContacto;
     @JoinColumn(name = "id_afiliado", referencedColumnName = "id_afiliado")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private AfAfiliados idAfiliado;
     @JoinColumn(name = "id_ips_sede", referencedColumnName = "id_ips_sede")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private CoIpsSedes idIpsSede;
-    @JoinColumn(name = "id_contacto", referencedColumnName = "id_contacto")
-    @ManyToOne
-    private CrContactos idContacto;
-    @JoinColumn(name = "id_municipio", referencedColumnName = "id_municipio")
-    @ManyToOne
-    private MaMunicipios idMunicipio;
 
     public CrContactosFallidos() {
     }
@@ -281,6 +281,22 @@ public class CrContactosFallidos implements Serializable {
         this.obsContactoFallido = obsContactoFallido;
     }
 
+    public MaMunicipios getIdMunicipio() {
+        return idMunicipio;
+    }
+
+    public void setIdMunicipio(MaMunicipios idMunicipio) {
+        this.idMunicipio = idMunicipio;
+    }
+
+    public CrContactos getIdContacto() {
+        return idContacto;
+    }
+
+    public void setIdContacto(CrContactos idContacto) {
+        this.idContacto = idContacto;
+    }
+
     public AfAfiliados getIdAfiliado() {
         return idAfiliado;
     }
@@ -295,22 +311,6 @@ public class CrContactosFallidos implements Serializable {
 
     public void setIdIpsSede(CoIpsSedes idIpsSede) {
         this.idIpsSede = idIpsSede;
-    }
-
-    public CrContactos getIdContacto() {
-        return idContacto;
-    }
-
-    public void setIdContacto(CrContactos idContacto) {
-        this.idContacto = idContacto;
-    }
-
-    public MaMunicipios getIdMunicipio() {
-        return idMunicipio;
-    }
-
-    public void setIdMunicipio(MaMunicipios idMunicipio) {
-        this.idMunicipio = idMunicipio;
     }
 
     @Override
