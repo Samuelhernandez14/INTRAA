@@ -245,8 +245,8 @@
 .kanban_icono_estado {
     max-width: 10px;
     position: absolute;
-    left: 13px;
-    top: 13px;
+    left: 5px;
+    top: 10px;
 }
 
 .tooltip {
@@ -302,4 +302,8 @@
 }
 .ui-selectonemenu-panel .ui-selectonemenu-filter-container .ui-icon {
     right: 4px;
+}
+
+.ui-button-icon-left {
+     left: 0em;
 }

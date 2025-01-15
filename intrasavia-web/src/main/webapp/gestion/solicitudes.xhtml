@@ -95,7 +95,7 @@
                         </f:facet>
                         <h:outputText value="#{obj.gpSprintNombre}" title="#{obj.gpSprintNombre}"/>
                     </p:column>
-                    
+
                     <p:column headerText="Prioridad" filterBy="#{obj.prioridad}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
@@ -226,7 +226,7 @@
                                     <p:outputLabel value="#{solicitudBean.objeto.orden}" title="#{solicitudBean.objeto.orden}" />
                                 </p:column>                            
                             </p:row>
-                            
+
                             <p:row>
                                 <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Sprint"/>
@@ -899,9 +899,9 @@
                                         <p:outputLabel value="Persona Asignada" for="asignadoSistemaModificacion"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:selectOneMenu id="asignadoSistemaModificacion" label="Persona Asignada" value="#{solicitudBean.objeto.personaAsignada}" style="width:300px;" required="true" requiredMessage="Persona Asignada: Este campo es obligatorio.">  
+                                        <p:selectOneMenu id="asignadoSistemaModificacion" label="Persona Asignada" value="#{solicitudBean.objeto.personaAsignada.id}" style="width:300px;" required="true" requiredMessage="Persona Asignada: Este campo es obligatorio.">  
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                            <f:selectItems value="#{solicitudBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
+                                            <f:selectItems value="#{solicitudBean.listaPersonas}" var="persona" itemValue="#{persona.id}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
                                         </p:selectOneMenu>
                                     </p:column>   
                                     <p:column class="ui-widget-header ui-g-2">
@@ -926,16 +926,16 @@
                                     </p:column>
                                 </p:row>
                                 <p:row>                        
-                                <p:column class="ui-widget-header ui-g-2">
-                                    <p:outputLabel value="Estado" for="estadoGestionar"/>
-                                </p:column>
-                                <p:column class="ui-g-10">
-                                    <p:selectOneMenu id="estadoGestionar" label="Estado" value="#{solicitudBean.objeto.maeEstado}" editable="fase" required="true" requiredMessage="Estado: Este campo es obligatorio." disabled="#{solicitudBean.habilitarEdicionEstado()}">  
-                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                        <f:selectItems value="#{solicitudBean.listaTipoEstadoSolicitud}" var="tipoSolicitud" itemValue="#{tipoSolicitud.id}" itemLabel="#{tipoSolicitud.nombre}" itemDescription="#{tipoSolicitud.descripcion}"/>
-                                    </p:selectOneMenu>
-                                </p:column>                             
-                            </p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Estado" for="estadoGestionar"/>
+                                    </p:column>
+                                    <p:column class="ui-g-10">
+                                        <p:selectOneMenu id="estadoGestionar" label="Estado" value="#{solicitudBean.objeto.maeEstado}" editable="fase" required="true" requiredMessage="Estado: Este campo es obligatorio." disabled="#{solicitudBean.habilitarEdicionEstado()}">  
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                            <f:selectItems value="#{solicitudBean.listaTipoEstadoSolicitud}" var="tipoSolicitud" itemValue="#{tipoSolicitud.id}" itemLabel="#{tipoSolicitud.nombre}" itemDescription="#{tipoSolicitud.descripcion}"/>
+                                        </p:selectOneMenu>
+                                    </p:column>                             
+                                </p:row>
                             </p:panelGrid>
                         </p:panel>
                         <p:panel id="pQue" header="Que *" style="margin-bottom:10px;" collapsed="false" toggleable="true">
@@ -970,7 +970,7 @@
                                     </h:outputText>
                                 </p:column>
                             </p:dataTable>
-                            
+
                         </p:panel>
                         <p:panel id="pAdjuntos" style="" class="tblModal" header="Adjuntos" collapsed="false" toggleable="true">
                             <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{solicitudBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros">
@@ -1020,7 +1020,7 @@
                     </p:scrollPanel>
                 </h:form>
             </p:dialog>
-            
+
             <!-- Lista Sprints -->
             <p:dialog header="Consultar Sprints" widgetVar="dialogoSprintLista" appendTo="@(body)" modal="true" style="width: 90%;max-height: 90%;" dynamic="true" onShow="PF('tablaWidgetSprints').filter()">
                 <p:scrollPanel mode="native" style="max-height: 550px;">
@@ -1028,44 +1028,40 @@
                         <div align="right">
                             <p:commandButton title="Refrescar" actionListener="#{solicitudBean.refrescarSprints()}" oncomplete="PF('tablaWidgetSprints').filter()" icon="ui-icon-refresh"/>
                         </div>
-                        <p:panelGrid id="panelSprintsLista" style="height:auto;" columns="10">
-                            <p:row>
-                                <p:dataTable id="tablaRegistrosSprints" widgetVar="tablaWidgetSprints" var="sprint" value="#{solicitudBean.lazySprints}" rowKey="#{sprint.id}"
-                                             rows="#{solicitudBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
-                                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
-                                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                                             rowsPerPageTemplate="5,10,30,50,100" style="align-items: center"
-                                             emptyMessage="No se encontraron registros" selectionMode="single">
-                                    <p:ajax event="rowSelect" listener="#{solicitudBean.onRowSelectSprint}" />
-                                    <p:column headerText="Id" sortBy="#{sprint.id}" filterBy="#{sprint.id}">
-                                        <f:facet name="filter">
-                                            <p:inputText label="Id" maxlength="128" style="width: 95%;" onchange="PF('tablaWidgetSprints').filter()"/>
-                                        </f:facet>
-                                        <h:outputText value="#{sprint.id}"/>
-                                    </p:column>
-                                    <p:column headerText="Nombre" sortBy="#{sprint.nombre}" filterBy="#{sprint.nombre}">
-                                        <f:facet name="filter">
-                                            <p:inputText label="Nombre" maxlength="128" style="width: 95%;" onchange="PF('tablaWidgetSprints').filter()"/>
-                                        </f:facet>
-                                        <h:outputText value="#{sprint.nombre}"/>
-                                    </p:column>
-                                    <p:column headerText="Estado" sortBy="#{sprint.estado}" filterBy="#{sprint.estado}">
-                                        <f:facet name="filter">
-                                            <p:selectOneMenu onchange="PF('tablaWidgetSolicitudes').filter()">
-                                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                                <f:selectItem itemLabel=" Planeado " itemValue="0" />
-                                                <f:selectItem itemLabel=" En ejecución " itemValue="1" />
-                                            </p:selectOneMenu>
-                                        </f:facet>
-                                        <h:outputText value="#{sprint.estadoStr}"/>
-                                    </p:column>
-                                </p:dataTable>
-                            </p:row>
-                        </p:panelGrid>
+                        <p:dataTable id="tablaRegistrosSprints" widgetVar="tablaWidgetSprints" var="sprint" value="#{solicitudBean.lazySprints}" rowKey="#{sprint.id}"
+                                     rows="#{solicitudBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
+                                     currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                                     paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                     rowsPerPageTemplate="5,10,30,50,100" style="align-items: center"
+                                     emptyMessage="No se encontraron registros" selectionMode="single">
+                            <p:ajax event="rowSelect" listener="#{solicitudBean.onRowSelectSprint}" />
+                            <p:column headerText="Id" sortBy="#{sprint.id}" filterBy="#{sprint.id}">
+                                <f:facet name="filter">
+                                    <p:inputText label="Id" maxlength="128" style="width: 95%;" onchange="PF('tablaWidgetSprints').filter()"/>
+                                </f:facet>
+                                <h:outputText value="#{sprint.id}"/>
+                            </p:column>
+                            <p:column headerText="Nombre" sortBy="#{sprint.nombre}" filterBy="#{sprint.nombre}">
+                                <f:facet name="filter">
+                                    <p:inputText label="Nombre" maxlength="128" style="width: 95%;" onchange="PF('tablaWidgetSprints').filter()"/>
+                                </f:facet>
+                                <h:outputText value="#{sprint.nombre}"/>
+                            </p:column>
+                            <p:column headerText="Estado" sortBy="#{sprint.estado}" filterBy="#{sprint.estado}">
+                                <f:facet name="filter">
+                                    <p:selectOneMenu onchange="PF('tablaWidgetSolicitudes').filter()">
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItem itemLabel=" Planeado " itemValue="0" />
+                                        <f:selectItem itemLabel=" En ejecución " itemValue="1" />
+                                    </p:selectOneMenu>
+                                </f:facet>
+                                <h:outputText value="#{sprint.estadoStr}"/>
+                            </p:column>
+                        </p:dataTable>
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
-            
+
             <!-- Comentario -->
             <p:dialog  header="Comentario" widgetVar="dialogoComentario" appendTo="@(body)" modal="true" style="width: 90%;max-height: 90%" dynamic="true">
                 <h:form id="frmComentario">

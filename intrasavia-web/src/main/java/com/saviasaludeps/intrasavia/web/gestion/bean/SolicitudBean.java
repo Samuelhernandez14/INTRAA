@@ -86,7 +86,9 @@ public class SolicitudBean extends Url {
 
     public SolicitudBean() {
         this.objeto = new Solicitud();
+        getObjeto().setPersonaAsignada(new Persona());
         Modulo mod = super.validarModulo(Modulo.ID_SOLICITUDES);
+        setParamConsulta2(new ParamConsulta());
         if (mod == null) {
             super.redireccionar("/intrasavia/home.faces");
         } else {
@@ -146,10 +148,10 @@ public class SolicitudBean extends Url {
                     getParamConsulta2().setPrimerRegistro(primerRegistro);
                     getParamConsulta2().setRegistrosPagina(registrosPagina);
                     getParamConsulta2().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
-                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
+                    getParamConsulta2().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
                     refrescarSprints();
                     sprints = getListaSprints();
-                    setRowCount(getParamConsulta().getCantidadRegistros());
+                    setRowCount(getParamConsulta2().getCantidadRegistros());
                     return sprints;
                 }
 

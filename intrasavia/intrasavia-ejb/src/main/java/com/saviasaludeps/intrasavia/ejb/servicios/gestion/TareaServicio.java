@@ -96,16 +96,10 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "proyecto.id":
-                            Proyecto proyecto = (Proyecto) e.getValue();
-                            strQuery += "AND t.gpAgrupadoresId.gpProyectosId.id = " + proyecto.getId() + " ";
+                            strQuery += "AND t.gpAgrupadoresId.gpProyectosId.id = " + (String) e.getValue() + " ";
                             break;
                         case "persona.id":
-                            if (e.getValue() instanceof Persona) {
-                                Persona persona = (Persona) e.getValue();
-                                strQuery += "AND t.personasId.id = " + persona.getId() + " ";
-                            } else {
-                                strQuery += "AND t.personasId.id = " + e.getValue() + " ";
-                            }
+                            strQuery += "AND t.personasId.id = " + (String) e.getValue() + " ";
                             break;
                         case "nombre":
                             strQuery += "AND t.nombre LIKE '%" + (String) e.getValue() + "%' ";
@@ -230,19 +224,13 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "proyecto.id":
-                            Proyecto proyecto = (Proyecto) e.getValue();
-                            strQuery += "AND t.gpAgrupadoresId.gpProyectosId.id = " + proyecto.getId() + " ";
+                            strQuery += "AND t.gpAgrupadoresId.gpProyectosId.id = " + (String) e.getValue() + " ";
                             break;
                         case "persona.area.id":
-                            strQuery += "AND t.personasId.areasId.id = " + e.getValue() + " ";
+                            strQuery += "AND t.personasId.areasId.id = " + (String) e.getValue() + " ";
                             break;
                         case "persona.id":
-                            if (e.getValue() instanceof Persona) {
-                                Persona persona = (Persona) e.getValue();
-                                strQuery += "AND t.personasId.id = " + persona.getId() + " ";
-                            } else {
-                                strQuery += "AND t.personasId.id = " + e.getValue() + " ";
-                            }
+                            strQuery += "AND t.personasId.id = " + e.getValue() + " ";
                             break;
                         case "nombre":
                             strQuery += "AND t.nombre LIKE '%" + (String) e.getValue() + "%' ";
@@ -859,7 +847,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
         }
         return listResult;
     }
-    
+
     private Tarea castEntidadNegocioReporte(GpTareas entidad) {
         Tarea negocio = new Tarea();
         negocio.setEstado(entidad.getEstado());

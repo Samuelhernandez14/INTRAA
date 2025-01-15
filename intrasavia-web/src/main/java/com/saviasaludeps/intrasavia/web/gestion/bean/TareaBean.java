@@ -481,15 +481,19 @@ public class TareaBean extends Url {
     }
 
     public void guardarActividad() {
+        if (actividad.getTipo() == 0) {
+            if (actividad.getTiempo()<Actividad.TIEMPO_MINIMO) {
+                addError("El tiempo minimo para una actividad es de 30 minutos");
+                generarMensajes();
+                return;
+            }
+        }
         int idInsertar = 1;
         for (Actividad activ : listaActividades) {
             if (activ.getIdInsertar() != null && idInsertar <= activ.getIdInsertar()) {
                 idInsertar = activ.getIdInsertar() + 1;
             }
         }
-//        if (this.tipoActividadTiempo == false) {
-//            actividad.setTipo(2);
-//        }
         actividad.setIdInsertar(idInsertar);
         actividad.setPersona(getConexion().getUsuario().getPersona());
         auditoriaGuardar(actividad);

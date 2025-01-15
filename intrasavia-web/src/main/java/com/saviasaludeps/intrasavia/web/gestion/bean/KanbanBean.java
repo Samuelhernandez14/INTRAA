@@ -43,8 +43,9 @@ import org.primefaces.event.FileUploadEvent;
 import org.primefaces.event.ToggleEvent;
 import org.primefaces.model.dashboard.DashboardColumn;
 import org.primefaces.model.dashboard.DashboardModel;
-import org.primefaces.model.dashboard.DefaultDashboardColumn;
+import org.primefaces.model.dashboard.DashboardWidget;
 import org.primefaces.model.dashboard.DefaultDashboardModel;
+import org.primefaces.model.dashboard.DefaultDashboardWidget;
 import org.primefaces.model.file.UploadedFile;
 
 @ManagedBean
@@ -202,9 +203,9 @@ public class KanbanBean extends Url {
         dashboard.setId("dashboard");
         model = new DefaultDashboardModel();
         for (int i = 0; i < COLUMNAS; i++) {
-            DefaultDashboardColumn column = new DefaultDashboardColumn();
-            column.setStyleClass("col" + i);
-            model.addColumn(column);
+            DefaultDashboardWidget widget = new DefaultDashboardWidget();
+            widget.setStyleClass("col" + i);
+            model.getWidgets().add(widget);
         }
         dashboard.setModel(model);
         if (!isAccionAdicional2()) {
@@ -255,37 +256,37 @@ public class KanbanBean extends Url {
                         panel.setStyleClass("kanban_tarea kanban_amarillo tooltip");
                     }
                 }
-                DashboardColumn columna;
+                DashboardWidget widget;
                 switch (tarea.getEstado()) {
                     case Tarea.ESTADO_PENDIENTE:
-                        //columna = model.getWidget(Tarea.ESTADO_PENDIENTE);
+                        widget = model.getWidget(Tarea.ESTADO_PENDIENTE);
                         panel.setCollapsed(collapseAll);
                         break;
                     case Tarea.ESTADO_EN_PROCESO:
-                        //columna = model.getColumn(Tarea.ESTADO_EN_PROCESO);
+                        widget = model.getWidget(Tarea.ESTADO_EN_PROCESO);
                         panel.setCollapsed(collapseAll);
                         break;
                     case Tarea.ESTADO_SUSPENDIDO:
-                        //columna = model.getColumn(Tarea.ESTADO_SUSPENDIDO);
+                        widget = model.getWidget(Tarea.ESTADO_SUSPENDIDO);
                         panel.setCollapsed(collapseAll);
                         break;
                     case Tarea.ESTADO_FINALIZADO:
-                        //columna = model.getColumn(Tarea.ESTADO_FINALIZADO);
+                        widget = model.getWidget(Tarea.ESTADO_FINALIZADO);
                         panel.setCollapsed(collapseAll);
                         break;
                     case Tarea.ESTADO_CANCELADO:
-                        //columna = model.getColumn(Tarea.ESTADO_CANCELADO);
+                        widget = model.getWidget(Tarea.ESTADO_CANCELADO);
                         panel.setCollapsed(collapseAll);
                         break;
                     default:
-                        //columna = model.getColumn(Tarea.ESTADO_PENDIENTE);
+                        widget = model.getWidget(Tarea.ESTADO_PENDIENTE);
                         panel.setCollapsed(collapseAll);
                         break;
                 }
                 //Agregar panel del dashboard
                 dashboard.getChildren().add(panel);
                 //Descripción tarea
-                //columna.addWidget(panel.getId());
+                widget.addWidget(panel.getId());
                 HtmlOutputText descripcion = new HtmlOutputText();
                 int longitudDescripcion = (tarea.getDescripcion().length() < MAX_CHAR_DESCRIPCION) ? tarea.getDescripcion().length() : MAX_CHAR_DESCRIPCION;
                 descripcion.setValue(tarea.getDescripcion().substring(0, longitudDescripcion) + "...");
