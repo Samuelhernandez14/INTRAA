@@ -41,7 +41,6 @@ import org.primefaces.event.CloseEvent;
 import org.primefaces.event.DashboardReorderEvent;
 import org.primefaces.event.FileUploadEvent;
 import org.primefaces.event.ToggleEvent;
-import org.primefaces.model.dashboard.DashboardColumn;
 import org.primefaces.model.dashboard.DashboardModel;
 import org.primefaces.model.dashboard.DashboardWidget;
 import org.primefaces.model.dashboard.DefaultDashboardModel;

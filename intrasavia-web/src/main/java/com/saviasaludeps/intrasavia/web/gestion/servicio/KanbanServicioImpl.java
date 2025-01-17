@@ -156,7 +156,7 @@ public class KanbanServicioImpl extends AccionesBO implements KanbanServicioIfac
             if (bean.getObjeto() != null) {
                 if (bean.getProyectoFiltro() != null) {
                     if (bean.getProyectoFiltro().getId() != null) {
-                        bean.getParamConsulta().getFiltros().put("proyecto.id", bean.getProyectoFiltro());
+                        bean.getParamConsulta().getFiltros().put("proyecto.id", bean.getProyectoFiltro().getId());
                     }
                 }
                 if (bean.getAgrupadorFiltro() != null) {
