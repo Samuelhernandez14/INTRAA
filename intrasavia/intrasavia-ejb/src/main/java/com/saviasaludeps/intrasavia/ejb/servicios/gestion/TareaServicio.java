@@ -224,10 +224,10 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "proyecto.id":
-                            strQuery += "AND t.gpAgrupadoresId.gpProyectosId.id = " + (String) e.getValue() + " ";
+                            strQuery += "AND t.gpAgrupadoresId.gpProyectosId.id = " + e.getValue() + " ";
                             break;
                         case "persona.area.id":
-                            strQuery += "AND t.personasId.areasId.id = " + (String) e.getValue() + " ";
+                            strQuery += "AND t.personasId.areasId.id = " + e.getValue() + " ";
                             break;
                         case "persona.id":
                             strQuery += "AND t.personasId.id = " + e.getValue() + " ";
