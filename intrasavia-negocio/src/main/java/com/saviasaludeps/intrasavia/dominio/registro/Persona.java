@@ -42,7 +42,7 @@ public class Persona extends Auditoria implements Serializable{
     private Zona zona;
     private int maeTipo;
     private int maeTipoDocumento;
-    private int maeEstado;
+    private Integer maeEstado;
     private boolean modProyectos;
     private boolean modContratos;
     private boolean modSistemas; 
@@ -271,11 +271,11 @@ public class Persona extends Auditoria implements Serializable{
         this.listaTareas = listaTareas;
     }
 
-    public int getMaeEstado() {
+    public Integer getMaeEstado() {
         return maeEstado;
     }
 
-    public void setMaeEstado(int maeEstado) {
+    public void setMaeEstado(Integer maeEstado) {
         this.maeEstado = maeEstado;
     }
 
