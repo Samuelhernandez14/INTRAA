@@ -30,6 +30,7 @@ import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
 import javax.persistence.Query;
 import javax.persistence.TemporalType;
+import org.hibernate.Session;
 
 /**
  *
@@ -227,47 +228,25 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
     @Override
     public void actualizar(Actividad obj) throws Exception {
         try {
-            //getEntityManager().merge(castNegocioEntidad(obj));             
-            GpActividades actividades = castNegocioEntidad(obj);
-            String hql = "UPDATE GpActividades SET "
-                    + " fechaHora = :fechaHora,"
-                    + " tiempo = :tiempo, "
-                    + " descripcion = :descripcion,";
-            if (actividades.getGpTareasId() != null && actividades.getGpTareasId().getId() > 0) {
-                hql += "gpTareasId.id = :gpTareasId, ";
-            }
-            if (actividades.getPersonasId() != null
-                    && actividades.getPersonasId().getId() > 0) {
-                hql += "personasId.id = :personasId ,";
-            }
-            hql += " usuarioCrea = :usuarioCrea,"
-                    + " terminalCrea = :terminalCrea,"
-                    + " fechaHoraCrea = :fechaHoraCrea,"
-                    + " usuarioModifica = :usuarioModifica,"
-                    + " terminalModifica = :terminalModifica,"
-                    + " fechaHoraModifica = :fechaHoraModifica "
-                    + " WHERE id = :id";
-            Query query = getEntityManager().createQuery(hql);
-            query.setParameter("fechaHora", actividades.getFechaHora());
-            query.setParameter("tiempo", actividades.getTiempo());
-            query.setParameter("descripcion", actividades.getDescripcion());
-            if (actividades.getGpTareasId() != null && actividades.getGpTareasId().getId() > 0) {
-                query.setParameter("gpTareasId", actividades.getGpTareasId().getId());
-            }
-            if (actividades.getPersonasId() != null
-                    && actividades.getPersonasId().getId() > 0) {
-                query.setParameter("personasId", actividades.getPersonasId().getId());
-            }
-            query.setParameter("usuarioCrea", actividades.getUsuarioCrea());
-            query.setParameter("terminalCrea", actividades.getTerminalCrea());
-            query.setParameter("fechaHoraCrea", actividades.getFechaHoraCrea());
-            query.setParameter("usuarioModifica", actividades.getUsuarioModifica());
-            query.setParameter("terminalModifica", actividades.getTerminalModifica());
-            query.setParameter("fechaHoraModifica", actividades.getFechaHoraModifica());
-            query.setParameter("id", actividades.getId());
+            //getEntityManager().merge(castNegocioEntidad(obj));
+            Session session = getEntityManager().unwrap(Session.class);
+            String hql = "UPDATE GpActividades a SET "
+                    + " a.fechaHora = :fechaHora,"
+                    + " a.tiempo = :tiempo, "
+                    + " a.descripcion = :descripcion,"
+                    + " a.usuarioModifica = :usuarioModifica,"
+                    + " a.terminalModifica = :terminalModifica,"
+                    + " a.fechaHoraModifica = :fechaHoraModifica "
+                    + " WHERE a.id = :id";
+            Query query = session.createQuery(hql);
+            query.setParameter("fechaHora", obj.getFechaHora());
+            query.setParameter("tiempo", obj.getTiempo());
+            query.setParameter("descripcion", obj.getDescripcion());
+            query.setParameter("usuarioModifica", obj.getUsuarioModifica());
+            query.setParameter("terminalModifica", obj.getTerminalModifica());
+            query.setParameter("fechaHoraModifica", obj.getFechaHoraModifica());
+            query.setParameter("id", obj.getId());
             query.executeUpdate();
-        } catch (NoResultException e) {
-
         } catch (Exception e) {
             Exception(ACTUALIZAR, e);
         } finally {

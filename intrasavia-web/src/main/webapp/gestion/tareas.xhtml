@@ -820,7 +820,7 @@
                                         <p:outputLabel value="Avance" for="avance"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:inputNumber id="avance" label="Avance" value="#{tareaBean.objeto.avance}" minValue="0" maxValue="100" decimalPlaces="0" symbol="%" symbolPosition="s" emptyValue="sign" required="true">  
+                                        <p:inputNumber id="avance" label="Avance" value="#{tareaBean.objeto.avance}" minValue="0" maxValue="100" decimalPlaces="0" symbol="%" symbolPosition="s" emptyValue="always" required="true">  
                                         </p:inputNumber>
                                     </p:column>
                                 </p:row>
@@ -1253,7 +1253,7 @@
                                         <p:outputLabel rendered="#{tareaBean.objeto.recurrencia == 0}" value="Avance" for="avance"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:inputNumber rendered="#{tareaBean.objeto.recurrencia == 0}" id="avance" label="Avance" value="#{tareaBean.objeto.avance}" minValue="0" maxValue="100" decimalPlaces="0" symbol="%" symbolPosition="s" emptyValue="sign" required="true">  
+                                        <p:inputNumber rendered="#{tareaBean.objeto.recurrencia == 0}" id="avance" label="Avance" value="#{tareaBean.objeto.avance}" minValue="0" maxValue="100" decimalPlaces="0" symbol="%" symbolPosition="s" emptyValue="always" required="true">  
                                         </p:inputNumber>
                                     </p:column>
                                 </p:row>
