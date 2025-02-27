@@ -5,20 +5,24 @@
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
 import java.io.Serializable;
+import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author stive
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "ma_areas_causantes")
@@ -38,6 +42,8 @@ public class MaAreasCausantes implements Serializable {
     @Size(max = 50)
     @Column(name = "nom_area_causante")
     private String nomAreaCausante;
+    @OneToMany(mappedBy = "idAreaCausante", fetch = FetchType.LAZY)
+    private List<PqeCasos> pqeCasosList;
 
     public MaAreasCausantes() {
     }
@@ -60,6 +66,15 @@ public class MaAreasCausantes implements Serializable {
 
     public void setNomAreaCausante(String nomAreaCausante) {
         this.nomAreaCausante = nomAreaCausante;
+    }
+
+    @XmlTransient
+    public List<PqeCasos> getPqeCasosList() {
+        return pqeCasosList;
+    }
+
+    public void setPqeCasosList(List<PqeCasos> pqeCasosList) {
+        this.pqeCasosList = pqeCasosList;
     }
 
     @Override

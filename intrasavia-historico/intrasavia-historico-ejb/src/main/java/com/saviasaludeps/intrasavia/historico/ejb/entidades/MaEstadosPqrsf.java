@@ -5,20 +5,25 @@
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
 import java.io.Serializable;
+import java.util.List;
 import javax.persistence.Basic;
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author stive
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "ma_estados_pqrsf")
@@ -40,6 +45,10 @@ public class MaEstadosPqrsf implements Serializable {
     @Size(min = 1, max = 200)
     @Column(name = "nom_estado_pqrsf")
     private String nomEstadoPqrsf;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idEstadoPqrsf", fetch = FetchType.LAZY)
+    private List<PqeCasosSeguimiento> pqeCasosSeguimientoList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idEstadoPqrsf", fetch = FetchType.LAZY)
+    private List<PqeCasos> pqeCasosList;
 
     public MaEstadosPqrsf() {
     }
@@ -67,6 +76,24 @@ public class MaEstadosPqrsf implements Serializable {
 
     public void setNomEstadoPqrsf(String nomEstadoPqrsf) {
         this.nomEstadoPqrsf = nomEstadoPqrsf;
+    }
+
+    @XmlTransient
+    public List<PqeCasosSeguimiento> getPqeCasosSeguimientoList() {
+        return pqeCasosSeguimientoList;
+    }
+
+    public void setPqeCasosSeguimientoList(List<PqeCasosSeguimiento> pqeCasosSeguimientoList) {
+        this.pqeCasosSeguimientoList = pqeCasosSeguimientoList;
+    }
+
+    @XmlTransient
+    public List<PqeCasos> getPqeCasosList() {
+        return pqeCasosList;
+    }
+
+    public void setPqeCasosList(List<PqeCasos> pqeCasosList) {
+        this.pqeCasosList = pqeCasosList;
     }
 
     @Override

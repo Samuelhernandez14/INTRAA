@@ -22,7 +22,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author stive
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "ma_usuarios_sistema")
@@ -60,6 +60,8 @@ public class MaUsuariosSistema implements Serializable {
     private List<AuAnexo4LogAutorizaciones> auAnexo4LogAutorizacionesList;
     @OneToMany(mappedBy = "idUsuarioSistema", fetch = FetchType.LAZY)
     private List<ReConciliacionRecobros> reConciliacionRecobrosList;
+    @OneToMany(mappedBy = "idUsuarioSistema", fetch = FetchType.LAZY)
+    private List<RexConciliacionesRecobros> rexConciliacionesRecobrosList;
     @OneToMany(mappedBy = "idUsuario", fetch = FetchType.LAZY)
     private List<CmCuentasMedicasLote> cmCuentasMedicasLoteList;
     @OneToMany(mappedBy = "idUsuarioSistema", fetch = FetchType.LAZY)
@@ -167,6 +169,15 @@ public class MaUsuariosSistema implements Serializable {
 
     public void setReConciliacionRecobrosList(List<ReConciliacionRecobros> reConciliacionRecobrosList) {
         this.reConciliacionRecobrosList = reConciliacionRecobrosList;
+    }
+
+    @XmlTransient
+    public List<RexConciliacionesRecobros> getRexConciliacionesRecobrosList() {
+        return rexConciliacionesRecobrosList;
+    }
+
+    public void setRexConciliacionesRecobrosList(List<RexConciliacionesRecobros> rexConciliacionesRecobrosList) {
+        this.rexConciliacionesRecobrosList = rexConciliacionesRecobrosList;
     }
 
     @XmlTransient

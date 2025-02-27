@@ -24,7 +24,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author stive
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "co_ips_sedes")
@@ -174,6 +174,18 @@ public class CoIpsSedes implements Serializable {
     private List<AfAfiliadosPlan> afAfiliadosPlanList;
     @OneToMany(mappedBy = "idIpsSede", fetch = FetchType.LAZY)
     private List<CtMipresPrescripcion> ctMipresPrescripcionList;
+    @OneToMany(mappedBy = "idIpsSedeCc", fetch = FetchType.LAZY)
+    private List<GrCargasArchivos4505Detalles> grCargasArchivos4505DetallesList;
+    @OneToMany(mappedBy = "idIpsSedeMamog", fetch = FetchType.LAZY)
+    private List<GrCargasArchivos4505Detalles> grCargasArchivos4505DetallesList1;
+    @OneToMany(mappedBy = "idIpsSede", fetch = FetchType.LAZY)
+    private List<GrCargasArchivos4505Detalles> grCargasArchivos4505DetallesList2;
+    @OneToMany(mappedBy = "idIpsSedeBioSen", fetch = FetchType.LAZY)
+    private List<GrCargasArchivos4505Detalles> grCargasArchivos4505DetallesList3;
+    @OneToMany(mappedBy = "idIpsSedeCol", fetch = FetchType.LAZY)
+    private List<GrCargasArchivos4505Detalles> grCargasArchivos4505DetallesList4;
+    @OneToMany(mappedBy = "idIpsSedeBiCer", fetch = FetchType.LAZY)
+    private List<GrCargasArchivos4505Detalles> grCargasArchivos4505DetallesList5;
     @OneToMany(mappedBy = "idIpsSede", fetch = FetchType.LAZY)
     private List<CrAcciones> crAccionesList;
     @OneToMany(mappedBy = "idIpsSede", fetch = FetchType.LAZY)
@@ -516,6 +528,60 @@ public class CoIpsSedes implements Serializable {
 
     public void setCtMipresPrescripcionList(List<CtMipresPrescripcion> ctMipresPrescripcionList) {
         this.ctMipresPrescripcionList = ctMipresPrescripcionList;
+    }
+
+    @XmlTransient
+    public List<GrCargasArchivos4505Detalles> getGrCargasArchivos4505DetallesList() {
+        return grCargasArchivos4505DetallesList;
+    }
+
+    public void setGrCargasArchivos4505DetallesList(List<GrCargasArchivos4505Detalles> grCargasArchivos4505DetallesList) {
+        this.grCargasArchivos4505DetallesList = grCargasArchivos4505DetallesList;
+    }
+
+    @XmlTransient
+    public List<GrCargasArchivos4505Detalles> getGrCargasArchivos4505DetallesList1() {
+        return grCargasArchivos4505DetallesList1;
+    }
+
+    public void setGrCargasArchivos4505DetallesList1(List<GrCargasArchivos4505Detalles> grCargasArchivos4505DetallesList1) {
+        this.grCargasArchivos4505DetallesList1 = grCargasArchivos4505DetallesList1;
+    }
+
+    @XmlTransient
+    public List<GrCargasArchivos4505Detalles> getGrCargasArchivos4505DetallesList2() {
+        return grCargasArchivos4505DetallesList2;
+    }
+
+    public void setGrCargasArchivos4505DetallesList2(List<GrCargasArchivos4505Detalles> grCargasArchivos4505DetallesList2) {
+        this.grCargasArchivos4505DetallesList2 = grCargasArchivos4505DetallesList2;
+    }
+
+    @XmlTransient
+    public List<GrCargasArchivos4505Detalles> getGrCargasArchivos4505DetallesList3() {
+        return grCargasArchivos4505DetallesList3;
+    }
+
+    public void setGrCargasArchivos4505DetallesList3(List<GrCargasArchivos4505Detalles> grCargasArchivos4505DetallesList3) {
+        this.grCargasArchivos4505DetallesList3 = grCargasArchivos4505DetallesList3;
+    }
+
+    @XmlTransient
+    public List<GrCargasArchivos4505Detalles> getGrCargasArchivos4505DetallesList4() {
+        return grCargasArchivos4505DetallesList4;
+    }
+
+    public void setGrCargasArchivos4505DetallesList4(List<GrCargasArchivos4505Detalles> grCargasArchivos4505DetallesList4) {
+        this.grCargasArchivos4505DetallesList4 = grCargasArchivos4505DetallesList4;
+    }
+
+    @XmlTransient
+    public List<GrCargasArchivos4505Detalles> getGrCargasArchivos4505DetallesList5() {
+        return grCargasArchivos4505DetallesList5;
+    }
+
+    public void setGrCargasArchivos4505DetallesList5(List<GrCargasArchivos4505Detalles> grCargasArchivos4505DetallesList5) {
+        this.grCargasArchivos4505DetallesList5 = grCargasArchivos4505DetallesList5;
     }
 
     @XmlTransient

@@ -29,7 +29,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author stive
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "af_afiliados")
@@ -237,6 +237,8 @@ public class AfAfiliados implements Serializable {
     @OneToMany(mappedBy = "idAfiliado", fetch = FetchType.LAZY)
     private List<AfAfiliadosAltoCosto> afAfiliadosAltoCostoList;
     @OneToMany(mappedBy = "idAfiliado", fetch = FetchType.LAZY)
+    private List<PqeCasos> pqeCasosList;
+    @OneToMany(mappedBy = "idAfiliado", fetch = FetchType.LAZY)
     private List<AcAuditorias> acAuditoriasList;
     @OneToMany(mappedBy = "idAfiliado", fetch = FetchType.LAZY)
     private List<CrContactosFallidos> crContactosFallidosList;
@@ -250,6 +252,8 @@ public class AfAfiliados implements Serializable {
     private List<AfAfiliadosPortabilidad> afAfiliadosPortabilidadList;
     @OneToMany(mappedBy = "idAfiliado", fetch = FetchType.LAZY)
     private List<AfAfiliadosPlan> afAfiliadosPlanList;
+    @OneToMany(mappedBy = "idAfiliado", fetch = FetchType.LAZY)
+    private List<GrCargasArchivos4505Detalles> grCargasArchivos4505DetallesList;
     @OneToMany(mappedBy = "idAfiliado", fetch = FetchType.LAZY)
     private List<CrContactos> crContactosList;
     @JoinColumn(name = "id_cod_municipio", referencedColumnName = "id_municipio")
@@ -690,6 +694,15 @@ public class AfAfiliados implements Serializable {
     }
 
     @XmlTransient
+    public List<PqeCasos> getPqeCasosList() {
+        return pqeCasosList;
+    }
+
+    public void setPqeCasosList(List<PqeCasos> pqeCasosList) {
+        this.pqeCasosList = pqeCasosList;
+    }
+
+    @XmlTransient
     public List<AcAuditorias> getAcAuditoriasList() {
         return acAuditoriasList;
     }
@@ -750,6 +763,15 @@ public class AfAfiliados implements Serializable {
 
     public void setAfAfiliadosPlanList(List<AfAfiliadosPlan> afAfiliadosPlanList) {
         this.afAfiliadosPlanList = afAfiliadosPlanList;
+    }
+
+    @XmlTransient
+    public List<GrCargasArchivos4505Detalles> getGrCargasArchivos4505DetallesList() {
+        return grCargasArchivos4505DetallesList;
+    }
+
+    public void setGrCargasArchivos4505DetallesList(List<GrCargasArchivos4505Detalles> grCargasArchivos4505DetallesList) {
+        this.grCargasArchivos4505DetallesList = grCargasArchivos4505DetallesList;
     }
 
     @XmlTransient

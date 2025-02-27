@@ -13,7 +13,7 @@ import javax.validation.constraints.Size;
 
 /**
  *
- * @author stive
+ * @author sgiraldov
  */
 @Embeddable
 public class MaComunasPK implements Serializable {

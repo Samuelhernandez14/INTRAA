@@ -24,7 +24,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author stive
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "ma_servicios")
@@ -126,6 +126,8 @@ public class MaServicios implements Serializable {
     private List<AcAuditoriasProcedimientos> acAuditoriasProcedimientosList;
     @OneToMany(mappedBy = "idServicio", fetch = FetchType.LAZY)
     private List<CtMipresEvaluacionProcedimientos> ctMipresEvaluacionProcedimientosList;
+    @OneToMany(mappedBy = "idServicio", fetch = FetchType.LAZY)
+    private List<RexConciliacionesRecobrosDetalles> rexConciliacionesRecobrosDetallesList;
     @JoinColumn(name = "id_concepto_contable_evento", referencedColumnName = "id_concepto_contable")
     @ManyToOne(fetch = FetchType.LAZY)
     private MaConceptosContables idConceptoContableEvento;
@@ -136,6 +138,8 @@ public class MaServicios implements Serializable {
     private List<CtMipresEvaluacionDispositivos> ctMipresEvaluacionDispositivosList;
     @OneToMany(mappedBy = "idServicio", fetch = FetchType.LAZY)
     private List<CtMipresEvaluacionMedicamentos> ctMipresEvaluacionMedicamentosList;
+    @OneToMany(mappedBy = "idServicio", fetch = FetchType.LAZY)
+    private List<RexRecobros> rexRecobrosList;
     @OneToMany(mappedBy = "idServicio", fetch = FetchType.LAZY)
     private List<CmRespuestasGlosasDetalles> cmRespuestasGlosasDetallesList;
     @OneToMany(mappedBy = "idServicio", fetch = FetchType.LAZY)
@@ -385,6 +389,15 @@ public class MaServicios implements Serializable {
         this.ctMipresEvaluacionProcedimientosList = ctMipresEvaluacionProcedimientosList;
     }
 
+    @XmlTransient
+    public List<RexConciliacionesRecobrosDetalles> getRexConciliacionesRecobrosDetallesList() {
+        return rexConciliacionesRecobrosDetallesList;
+    }
+
+    public void setRexConciliacionesRecobrosDetallesList(List<RexConciliacionesRecobrosDetalles> rexConciliacionesRecobrosDetallesList) {
+        this.rexConciliacionesRecobrosDetallesList = rexConciliacionesRecobrosDetallesList;
+    }
+
     public MaConceptosContables getIdConceptoContableEvento() {
         return idConceptoContableEvento;
     }
@@ -417,6 +430,15 @@ public class MaServicios implements Serializable {
 
     public void setCtMipresEvaluacionMedicamentosList(List<CtMipresEvaluacionMedicamentos> ctMipresEvaluacionMedicamentosList) {
         this.ctMipresEvaluacionMedicamentosList = ctMipresEvaluacionMedicamentosList;
+    }
+
+    @XmlTransient
+    public List<RexRecobros> getRexRecobrosList() {
+        return rexRecobrosList;
+    }
+
+    public void setRexRecobrosList(List<RexRecobros> rexRecobrosList) {
+        this.rexRecobrosList = rexRecobrosList;
     }
 
     @XmlTransient

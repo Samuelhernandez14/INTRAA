@@ -5,20 +5,25 @@
 package com.saviasaludeps.intrasavia.historico.ejb.entidades;
 
 import java.io.Serializable;
+import java.util.List;
 import javax.persistence.Basic;
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author stive
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "ma_patologias")
@@ -56,6 +61,8 @@ public class MaPatologias implements Serializable {
     @Size(max = 100)
     @Column(name = "nom_programa")
     private String nomPrograma;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idPatologia", fetch = FetchType.LAZY)
+    private List<RexRecobrosDetalles> rexRecobrosDetallesList;
 
     public MaPatologias() {
     }
@@ -109,6 +116,15 @@ public class MaPatologias implements Serializable {
 
     public void setNomPrograma(String nomPrograma) {
         this.nomPrograma = nomPrograma;
+    }
+
+    @XmlTransient
+    public List<RexRecobrosDetalles> getRexRecobrosDetallesList() {
+        return rexRecobrosDetallesList;
+    }
+
+    public void setRexRecobrosDetallesList(List<RexRecobrosDetalles> rexRecobrosDetallesList) {
+        this.rexRecobrosDetallesList = rexRecobrosDetallesList;
     }
 
     @Override

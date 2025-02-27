@@ -24,7 +24,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author stive
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "ma_municipios")
@@ -67,6 +67,8 @@ public class MaMunicipios implements Serializable {
     @OneToMany(mappedBy = "idMunicipio", fetch = FetchType.LAZY)
     private List<AfAfiliadosAltoCosto> afAfiliadosAltoCostoList;
     @OneToMany(mappedBy = "idMunicipio", fetch = FetchType.LAZY)
+    private List<PqeCasos> pqeCasosList;
+    @OneToMany(mappedBy = "idMunicipio", fetch = FetchType.LAZY)
     private List<AcAuditorias> acAuditoriasList;
     @OneToMany(mappedBy = "idMunicipio", fetch = FetchType.LAZY)
     private List<CrContactosFallidos> crContactosFallidosList;
@@ -80,6 +82,10 @@ public class MaMunicipios implements Serializable {
     @OneToMany(mappedBy = "idMunicipio", fetch = FetchType.LAZY)
     private List<AfAfiliadosPortabilidad> afAfiliadosPortabilidadList;
     @OneToMany(mappedBy = "idMunicipio", fetch = FetchType.LAZY)
+    private List<RexConciliacionesRecobros> rexConciliacionesRecobrosList;
+    @OneToMany(mappedBy = "idMunicipio", fetch = FetchType.LAZY)
+    private List<RexConciliacionesRecobrosDetalles> rexConciliacionesRecobrosDetallesList;
+    @OneToMany(mappedBy = "idMunicipio", fetch = FetchType.LAZY)
     private List<CtMipresPrescripcion> ctMipresPrescripcionList;
     @OneToMany(mappedBy = "idMunicipio", fetch = FetchType.LAZY)
     private List<CrAcciones> crAccionesList;
@@ -89,6 +95,8 @@ public class MaMunicipios implements Serializable {
     private List<AfAfiliados> afAfiliadosList;
     @OneToMany(mappedBy = "idMunicipio", fetch = FetchType.LAZY)
     private List<CoContratosIpsCobertura> coContratosIpsCoberturaList;
+    @OneToMany(mappedBy = "idMunicipio", fetch = FetchType.LAZY)
+    private List<RexRecobros> rexRecobrosList;
     @OneToMany(mappedBy = "idMunicipio", fetch = FetchType.LAZY)
     private List<ReRecobros> reRecobrosList;
     @OneToMany(mappedBy = "idMunicipio", fetch = FetchType.LAZY)
@@ -165,6 +173,15 @@ public class MaMunicipios implements Serializable {
     }
 
     @XmlTransient
+    public List<PqeCasos> getPqeCasosList() {
+        return pqeCasosList;
+    }
+
+    public void setPqeCasosList(List<PqeCasos> pqeCasosList) {
+        this.pqeCasosList = pqeCasosList;
+    }
+
+    @XmlTransient
     public List<AcAuditorias> getAcAuditoriasList() {
         return acAuditoriasList;
     }
@@ -218,6 +235,24 @@ public class MaMunicipios implements Serializable {
     }
 
     @XmlTransient
+    public List<RexConciliacionesRecobros> getRexConciliacionesRecobrosList() {
+        return rexConciliacionesRecobrosList;
+    }
+
+    public void setRexConciliacionesRecobrosList(List<RexConciliacionesRecobros> rexConciliacionesRecobrosList) {
+        this.rexConciliacionesRecobrosList = rexConciliacionesRecobrosList;
+    }
+
+    @XmlTransient
+    public List<RexConciliacionesRecobrosDetalles> getRexConciliacionesRecobrosDetallesList() {
+        return rexConciliacionesRecobrosDetallesList;
+    }
+
+    public void setRexConciliacionesRecobrosDetallesList(List<RexConciliacionesRecobrosDetalles> rexConciliacionesRecobrosDetallesList) {
+        this.rexConciliacionesRecobrosDetallesList = rexConciliacionesRecobrosDetallesList;
+    }
+
+    @XmlTransient
     public List<CtMipresPrescripcion> getCtMipresPrescripcionList() {
         return ctMipresPrescripcionList;
     }
@@ -260,6 +295,15 @@ public class MaMunicipios implements Serializable {
 
     public void setCoContratosIpsCoberturaList(List<CoContratosIpsCobertura> coContratosIpsCoberturaList) {
         this.coContratosIpsCoberturaList = coContratosIpsCoberturaList;
+    }
+
+    @XmlTransient
+    public List<RexRecobros> getRexRecobrosList() {
+        return rexRecobrosList;
+    }
+
+    public void setRexRecobrosList(List<RexRecobros> rexRecobrosList) {
+        this.rexRecobrosList = rexRecobrosList;
     }
 
     @XmlTransient
