@@ -234,7 +234,7 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
                         if (getTareaRemoto().validarPendientesPorTarea(agrupadorOriginal.getId()) > 0) {
                             throw new Exception("No se borro la carpeta '" + agrupadorOriginal.getNombre() + "' dado que tiene tareas asignadas");
                         }
-                        if (getAgrupadorRemoto().consultarTodos(bean.getObjeto().getId(), null).size() == 1){
+                        if (getAgrupadorRemoto().consultarTodos(bean.getObjeto().getId(), null).size() == 1) {
                             throw new Exception("No se borro la carpeta '" + agrupadorOriginal.getNombre() + "' dado que es la única en este proyecto");
                         }
                         getAgrupadorRemoto().eliminar(agrupadorOriginal.getId());
@@ -294,9 +294,15 @@ public class ProyectoServicioImpl extends AccionesBO implements ProyectoServicio
         try {
             Persona objPersona = bean.getConexion().getUsuario().getPersona();
             Area objArea = getAreaRemoto().consultarPorPersona(objPersona.getId());
-            bean.setArea(objArea);
-            Area objAreaCargo = objArea.getArea();
-            bean.setAreaCargo(objAreaCargo);
+            if (objArea != null) {
+                bean.setArea(objArea);
+            }
+            Area objAreaCargo = objArea != null ? objArea.getArea() : null;
+
+            if (objAreaCargo != null) {
+                bean.setAreaCargo(objAreaCargo);
+            }
+
             //--------------------------------------
             //CARGAR PERSONAS (Depende del permiso adicional 1)
             //GENERAL --> Solo las personas de mi área
