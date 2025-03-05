@@ -697,7 +697,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             //Validar datos necesarios
             if (!Validacion.validarAreaPersona(objPersona, objArea)) {
                 bean.addError("Su usuario no cuenta con un área o persona asociada");
-                return;
+//                return;
             }
             Area objAreaCargo = objArea != null ? objArea.getArea() : null;
             //--------------------------------------
