@@ -292,8 +292,10 @@ public class TareaBean extends Url {
     ------------------------*/
     public void cargarAgrupacionesFiltro() {
         try {
-            Proyecto proyecto = (Proyecto) getParamConsulta().getFiltros().get("proyecto.id");
-            listaAgrupadoresFiltro = getTareaServicio().consultarAgrupadoresPorProyecto((proyecto == null) ? null : proyecto.getId());
+            Integer proyectoId = Integer.parseInt(getParamConsulta().getFiltros().get("proyecto.id").toString());
+            if (proyectoId != null) {
+                listaAgrupadoresFiltro = getTareaServicio().consultarAgrupadoresPorProyecto(proyectoId);
+            }            
         } catch (Exception ex) {
             addError("Error cargando las carpetas: " + ex.toString());
         }

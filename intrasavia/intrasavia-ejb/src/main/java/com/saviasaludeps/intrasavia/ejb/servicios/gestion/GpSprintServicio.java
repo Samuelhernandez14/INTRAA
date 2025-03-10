@@ -52,6 +52,9 @@ public class GpSprintServicio extends GenericoServicio implements GpSprintRemoto
                         case "estado":
                             strQuery += "AND s.estado = " + e.getValue() + " ";
                             break;
+                        case "descripcion":
+                            strQuery += "AND s.descripcion LIKE '%" + (String) e.getValue() +"%' ";
+                            break;
                     }
                 }
             }
@@ -94,6 +97,9 @@ public class GpSprintServicio extends GenericoServicio implements GpSprintRemoto
                             break;
                         case "estado":
                             strQuery += "AND s.estado = " + e.getValue() + " ";
+                            break;
+                        case "descripcion":
+                            strQuery += "AND s.descripcion LIKE '%" + (String) e.getValue() +"%' ";
                             break;
                     }
                 }

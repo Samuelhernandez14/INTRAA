@@ -408,25 +408,15 @@ public class SolicitudBean extends Url {
     }
 
     private void procesoFinal() {
-        if (!super.isError()) {
-            crearLog(getObjeto().toString());
+        if (!super.isError()) {            
             switch (getAccion()) {
-                case Url.ACCION_GUARDAR:
-                    PrimeFaces.current().ajax().update("frmSolicitudes");
-                case Url.ACCION_MODIFICAR:
-                    break;
-                case Url.ACCION_BORRAR:
-                    PrimeFaces.current().ajax().update("frmSolicitudes");
-                    break;
                 case Url.ACCION_LISTAR:
-                    break;
+                case Url.ACCION_GUARDAR:
+                case Url.ACCION_MODIFICAR:
+                case Url.ACCION_BORRAR:
                 case Url.ACCION_ADICIONAL_2:
                     PrimeFaces.current().ajax().update("frmSolicitudes");
                     break;
-            }
-        } else {
-            if (getAccion() == Url.ACCION_LISTAR) {
-                PrimeFaces.current().ajax().update("frmSolicitudes");
             }
         }
         generarMensajes();
