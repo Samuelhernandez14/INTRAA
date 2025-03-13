@@ -374,7 +374,7 @@
                                     <p:outputLabel value="Estado" for="estado"/>
                                 </p:column>
                                 <p:column class="ui-g-10">
-                                    <p:selectOneButton id="estado" value="#{ordenBean.objeto.estado}" required="true">
+                                    <p:selectOneButton id="estado" value="#{ordenBean.objeto.estado}" required="true" requiredMessage="Estado: Este campo es obligatorio">
                                         <f:selectItems value="#{ordenBean.estados}" />
                                     </p:selectOneButton>
                                 </p:column>
