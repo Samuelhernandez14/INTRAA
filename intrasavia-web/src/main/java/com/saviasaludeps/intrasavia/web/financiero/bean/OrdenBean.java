@@ -388,7 +388,7 @@ public class OrdenBean extends Url implements Serializable{
         getOrdenServicio().Accion(this);
         getObjeto().setEstado(Orden.ESTADO_SOLICITADO);
         inicialEncabezadoCrear();
-        PrimeFaces.current().ajax().update("frmCrear:Crear");
+        PrimeFaces.current().ajax().update("frmCrear");
         PrimeFaces.current().executeScript("PF('dialogoCrear').show()");
 //        PrimeFaces.current().ajax().update("frmCrear:detalles");
         procesoFinal();
