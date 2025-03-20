@@ -16,12 +16,11 @@ import com.saviasaludeps.intrasavia.ejb.entidades.GpAgrupadores;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpProyectos;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpTareas;
 import com.saviasaludeps.intrasavia.ejb.entidades.IntPersonas;
-import static com.saviasaludeps.intrasavia.ejb.servicios.gestion.TareaServicio.castEntidadNegocio;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.gestion.ActividadRemoto;
+import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import javax.ejb.Local;
@@ -29,7 +28,6 @@ import javax.ejb.Remote;
 import javax.ejb.Stateless;
 import javax.persistence.NoResultException;
 import javax.persistence.Query;
-import javax.persistence.TemporalType;
 import org.hibernate.Session;
 
 /**
@@ -40,6 +38,8 @@ import org.hibernate.Session;
 @Remote(ActividadRemoto.class)
 @Local(ActividadLocal.class)
 public class ActividadServicio extends GenericoServicio implements ActividadLocal, ActividadRemoto {
+    
+    private static final SimpleDateFormat formatoCorto = new SimpleDateFormat("yyyy-MM-dd");
 
     @Override
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws Exception {
@@ -53,11 +53,12 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
             }
             if (paramConsulta.getParametroConsulta1() != null
                     && paramConsulta.getParametroConsulta2() != null) {
-                strQuery += "AND a.fechaHora BETWEEN :fh_inicio AND :fh_fin ";
+                strQuery += "AND a.fechaHora BETWEEN '"+formatoCorto.format(paramConsulta.getParametroConsulta1())+" 00:00:00'"
+                        + " AND '"+formatoCorto.format(paramConsulta.getParametroConsulta2())+" 23:59:59' ";
             } else if (paramConsulta.getParametroConsulta1() != null) {
-                strQuery += "AND a.fechaHora >= :fh_inicio ";
+                strQuery += "AND a.fechaHora >= '"+formatoCorto.format(paramConsulta.getParametroConsulta1())+" 00:00:00'";
             } else if (paramConsulta.getParametroConsulta2() != null) {
-                strQuery += "AND a.fechaHora <= :fh_fin ";
+                strQuery += "AND a.fechaHora <= '"+formatoCorto.format(paramConsulta.getParametroConsulta2())+" 23:59:59' ";
             }
             if (paramConsulta.getUsuarioId() != null) {
                 strQuery += "AND a.personasId.usuariosId.id = :usuario_id ";
@@ -90,15 +91,6 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
             if (paramConsulta.getParametroConsulta3() != null) {
                 query.setParameter("tipo", paramConsulta.getParametroConsulta3());
             }
-            if (paramConsulta.getParametroConsulta1() != null
-                    && paramConsulta.getParametroConsulta2() != null) {
-                query.setParameter("fh_inicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP);
-                query.setParameter("fh_fin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
-            } else if (paramConsulta.getParametroConsulta1() != null) {
-                query.setParameter("fh_inicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP);
-            } else if (paramConsulta.getParametroConsulta2() != null) {
-                query.setParameter("fh_fin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
-            }
 
             cant = (int) (long) query.getSingleResult();
         } catch (NoResultException e) {
@@ -123,11 +115,12 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
             }
             if (paramConsulta.getParametroConsulta1() != null
                     && paramConsulta.getParametroConsulta2() != null) {
-                strQuery += "AND a.fechaHora BETWEEN :fh_inicio AND :fh_fin ";
+                strQuery += "AND a.fechaHora BETWEEN '"+formatoCorto.format(paramConsulta.getParametroConsulta1())+" 00:00:00'"
+                        + " AND '"+formatoCorto.format(paramConsulta.getParametroConsulta2())+" 23:59:59' ";
             } else if (paramConsulta.getParametroConsulta1() != null) {
-                strQuery += "AND a.fechaHora >= :fh_inicio ";
+                strQuery += "AND a.fechaHora >= '"+formatoCorto.format(paramConsulta.getParametroConsulta1())+" 00:00:00'";
             } else if (paramConsulta.getParametroConsulta2() != null) {
-                strQuery += "AND a.fechaHora <= :fh_fin ";
+                strQuery += "AND a.fechaHora <= '"+formatoCorto.format(paramConsulta.getParametroConsulta2())+" 23:59:59' ";
             }
             if (paramConsulta.getUsuarioId() != null) {
                 strQuery += "AND a.personasId.usuariosId.id = :usuario_id ";
@@ -166,15 +159,6 @@ public class ActividadServicio extends GenericoServicio implements ActividadLoca
             }
             if (paramConsulta.getParametroConsulta3() != null) {
                 query.setParameter("tipo", paramConsulta.getParametroConsulta3());
-            }
-            if (paramConsulta.getParametroConsulta1() != null
-                    && paramConsulta.getParametroConsulta2() != null) {
-                query.setParameter("fh_inicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP);
-                query.setParameter("fh_fin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
-            } else if (paramConsulta.getParametroConsulta1() != null) {
-                query.setParameter("fh_inicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP);
-            } else if (paramConsulta.getParametroConsulta2() != null) {
-                query.setParameter("fh_fin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP);
             }
 
             List<GpActividades> list = query

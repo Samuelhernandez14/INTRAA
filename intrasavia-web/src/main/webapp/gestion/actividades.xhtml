@@ -18,14 +18,18 @@
                         <p:spacer width="30"/>                        
                         <p:outputLabel value="Desde"/>
 
-                        <p:calendar locale="es" id="fInicial" value="#{actividadBean.paramConsulta.parametroConsulta1}" style="width: 115px;" pattern="yyyy-MM-dd HH:mm">
+                        <p:calendar locale="es" id="fInicial" value="#{actividadBean.paramConsulta.parametroConsulta1}" style="width: 180px;" 
+                                    pattern="yyyy-MM-dd"  yearRange="c-100:c" type="localDate" navigator="true">
                             <p:ajax event="dateSelect" update="tablaRegistros"/>
+                            <f:convertDateTime pattern="yyyy-MM-dd" type="both" timeZone="America/Bogota"/>
                         </p:calendar>
-                        <p:spacer width="10"/>                        
+                        <p:spacer width="10"/>             
                         <p:outputLabel value="Hasta"/>
                         <p:spacer width="5"/>
-                        <p:calendar locale="es" id="fFinal" value="#{actividadBean.paramConsulta.parametroConsulta2}" style="width: 115px;" pattern="yyyy-MM-dd HH:mm">
+                        <p:calendar locale="es" id="fFinal" value="#{actividadBean.paramConsulta.parametroConsulta2}" style="width: 180px;" 
+                                    pattern="yyyy-MM-dd"  yearRange="c-100:c" type="localDate" navigator="true">
                             <p:ajax event="dateSelect" update="tablaRegistros"/>
+                            <f:convertDateTime pattern="yyyy-MM-dd" type="both" timeZone="America/Bogota"/>
                         </p:calendar>
                     </f:facet>
                     <f:facet name="right">

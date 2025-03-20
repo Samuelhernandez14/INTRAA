@@ -114,5 +114,8 @@
     <class>com.saviasaludeps.intrasavia.ejb.entidades.WsExternoUsuarios</class>
     <class>com.saviasaludeps.intrasavia.ejb.entidades.WsTransacciones</class>
     <class>com.saviasaludeps.intrasavia.ejb.entidades.FeProveedores</class>
+    <properties>
+      <property name="hibernate.dialect" value="org.hibernate.dialect.MySQLInnoDBDialect"/>
+    </properties>
   </persistence-unit>
 </persistence>

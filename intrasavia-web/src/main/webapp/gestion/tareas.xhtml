@@ -26,31 +26,20 @@
                                     <p:outputLabel value="Desde" for="fechaFin" />
                                 </p:column>
                                 <p:column class="ui-g-4">
-                                    <p:calendar id="fechaInicio"
-                                                locale="es"
-                                                autocomplete="off"
-                                                navigator="true"
-                                                pattern="yyyy-MM-dd"
-                                                size="30"
-                                                maxlength="10"
-                                                style="width: 90px;padding-right:17px;"
-                                                value="#{tareaBean.paramConsulta.parametroConsulta5}">
+                                    <p:calendar id="fechaInicio" locale="es" style="width: 180px;"pattern="yyyy-MM-dd"  yearRange="c-100:c" type="localDate" 
+                                                navigator="true" value="#{tareaBean.paramConsulta.parametroConsulta5}">
                                         <p:ajax event="dateSelect" update="tablaRegistros"/>
+                                        <f:convertDateTime pattern="yyyy-MM-dd" type="both" timeZone="America/Bogota"/>
                                     </p:calendar>
                                 </p:column>
                                 <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Hasta" for="fechaFin" />
                                 </p:column>
                                 <p:column class="ui-g-4">
-                                    <p:calendar id="fechaFin" autocomplete="off"
-                                                locale="es"
-                                                navigator="true"
-                                                pattern="yyyy-MM-dd"
-                                                size="30"
-                                                maxlength="10"
-                                                style="width: 90px;"
-                                                value="#{tareaBean.paramConsulta.parametroConsulta6}">
+                                    <p:calendar id="fechaFin" locale="es" style="width: 180px;"pattern="yyyy-MM-dd"  yearRange="c-100:c" type="localDate" 
+                                                navigator="true" value="#{tareaBean.paramConsulta.parametroConsulta6}">>
                                         <p:ajax event="dateSelect" update="tablaRegistros"/>
+                                        <f:convertDateTime pattern="yyyy-MM-dd" type="both" timeZone="America/Bogota"/>
                                     </p:calendar>
                                 </p:column>
                             </p:row>
