@@ -134,12 +134,12 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
             //Fecha
             if (paramConsulta.getParametroConsulta5() != null
                     && paramConsulta.getParametroConsulta6() != null) {
-                strQuery += "AND a.fechaHora BETWEEN '"+formatoCorto.format(paramConsulta.getParametroConsulta5())+" 00:00:00'"
+                strQuery += "AND t.fechaHoraCrea BETWEEN '"+formatoCorto.format(paramConsulta.getParametroConsulta5())+" 00:00:00'"
                         + " AND '"+formatoCorto.format(paramConsulta.getParametroConsulta6())+" 23:59:59' ";
             } else if (paramConsulta.getParametroConsulta5() != null) {
-                strQuery += "AND a.fechaHora >= '"+formatoCorto.format(paramConsulta.getParametroConsulta5())+" 00:00:00'";
+                strQuery += "AND t.fechaHoraCrea >= '"+formatoCorto.format(paramConsulta.getParametroConsulta5())+" 00:00:00'";
             } else if (paramConsulta.getParametroConsulta6() != null) {
-                strQuery += "AND a.fechaHora <= '"+formatoCorto.format(paramConsulta.getParametroConsulta6())+" 23:59:59' ";
+                strQuery += "AND t.fechaHoraCrea <= '"+formatoCorto.format(paramConsulta.getParametroConsulta6())+" 23:59:59' ";
             }
 
             Query query = getEntityManager().createQuery(strQuery);
@@ -261,12 +261,12 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
             //Fecha
             if (paramConsulta.getParametroConsulta5() != null
                     && paramConsulta.getParametroConsulta6() != null) {
-                strQuery += "AND a.fechaHora BETWEEN '"+formatoCorto.format(paramConsulta.getParametroConsulta5())+" 00:00:00'"
+                strQuery += "AND t.fechaHoraCrea BETWEEN '"+formatoCorto.format(paramConsulta.getParametroConsulta5())+" 00:00:00'"
                         + " AND '"+formatoCorto.format(paramConsulta.getParametroConsulta6())+" 23:59:59' ";
             } else if (paramConsulta.getParametroConsulta5() != null) {
-                strQuery += "AND a.fechaHora >= '"+formatoCorto.format(paramConsulta.getParametroConsulta5())+" 00:00:00'";
+                strQuery += "AND t.fechaHoraCrea >= '"+formatoCorto.format(paramConsulta.getParametroConsulta5())+" 00:00:00'";
             } else if (paramConsulta.getParametroConsulta6() != null) {
-                strQuery += "AND a.fechaHora <= '"+formatoCorto.format(paramConsulta.getParametroConsulta6())+" 23:59:59' ";
+                strQuery += "AND t.fechaHoraCrea <= '"+formatoCorto.format(paramConsulta.getParametroConsulta6())+" 23:59:59' ";
             }
             
             strQuery += "ORDER BY ";
