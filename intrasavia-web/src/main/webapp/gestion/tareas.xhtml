@@ -26,7 +26,7 @@
                                     <p:outputLabel value="Desde" for="fechaFin" />
                                 </p:column>
                                 <p:column class="ui-g-4">
-                                    <p:calendar id="fechaInicio" locale="es" style="width: 180px;"pattern="yyyy-MM-dd"  yearRange="c-100:c" type="localDate" 
+                                    <p:calendar id="fechaInicio" locale="es" style="width: 180px;" pattern="yyyy-MM-dd"  yearRange="c-100:c" type="localDate" 
                                                 navigator="true" value="#{tareaBean.paramConsulta.parametroConsulta5}">
                                         <p:ajax event="dateSelect" update="tablaRegistros"/>
                                         <f:convertDateTime pattern="yyyy-MM-dd" type="both" timeZone="America/Bogota"/>
@@ -36,8 +36,8 @@
                                     <p:outputLabel value="Hasta" for="fechaFin" />
                                 </p:column>
                                 <p:column class="ui-g-4">
-                                    <p:calendar id="fechaFin" locale="es" style="width: 180px;"pattern="yyyy-MM-dd"  yearRange="c-100:c" type="localDate" 
-                                                navigator="true" value="#{tareaBean.paramConsulta.parametroConsulta6}">>
+                                    <p:calendar id="fechaFin" locale="es" style="width: 180px;" pattern="yyyy-MM-dd"  yearRange="c-100:c" type="localDate" 
+                                                navigator="true" value="#{tareaBean.paramConsulta.parametroConsulta6}">
                                         <p:ajax event="dateSelect" update="tablaRegistros"/>
                                         <f:convertDateTime pattern="yyyy-MM-dd" type="both" timeZone="America/Bogota"/>
                                     </p:calendar>
