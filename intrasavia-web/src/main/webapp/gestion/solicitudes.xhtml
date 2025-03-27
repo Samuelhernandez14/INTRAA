@@ -502,7 +502,10 @@
                                     <p:outputLabel value="Jefe Solicitante" for="jefeSolModificacion"/>
                                 </p:column>
                                 <p:column class="ui-g-4">
-                                    <p:selectOneMenu id="jefeSolModificacion" label="Jefe Solicitante" value="#{solicitudBean.objeto.personaDirectivo}" converter="personaConverterSolicitanteJefe" editable="fase" style="width:300px;" required="true" requiredMessage="Jefe Solicitante: Este campo es obligatorio.">  
+                                    <p:selectOneMenu id="jefeSolModificacion" label="Jefe Solicitante" value="#{solicitudBean.objeto.personaDirectivo}" 
+                                                     converter="personaConverterSolicitanteJefe" editable="fase" style="width:300px;" 
+                                                     required="true" requiredMessage="Jefe Solicitante: Este campo es obligatorio."
+                                                     filter="true" filterMatchMode="contains">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItems value="#{solicitudBean.listaPersonasJefes}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
                                     </p:selectOneMenu>
@@ -537,9 +540,9 @@
                                     <p:outputLabel value="Persona Asignada" for="asignadoSistemaModificacion"/>
                                 </p:column>
                                 <p:column class="ui-g-4">
-                                    <p:selectOneMenu id="asignadoSistemaModificacion" label="Persona Asignada" value="#{solicitudBean.objeto.personaAsignada}" converter="personaConverterSolicitanteSistema"  style="width:300px;" required="true" requiredMessage="Persona Asignada: Este campo es obligatorio." filter="true" filterMatchMode="contains">  
+                                    <p:selectOneMenu id="asignadoSistemaModificacion" label="Persona Asignada" value="#{solicitudBean.objeto.personaAsignada.id}" style="width:300px;" required="true" requiredMessage="Persona Asignada: Este campo es obligatorio." filter="true" filterMatchMode="contains">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                        <f:selectItems value="#{solicitudBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
+                                        <f:selectItems value="#{solicitudBean.listaPersonas}" var="persona" itemValue="#{persona.id}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
                                     </p:selectOneMenu>
                                 </p:column>   
                                 <p:column class="ui-widget-header ui-g-2">

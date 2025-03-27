@@ -8,7 +8,6 @@ package com.saviasaludeps.intrasavia.negocio.gestion;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.gestion.Adjunto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
-import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import java.util.List;
 
 /**

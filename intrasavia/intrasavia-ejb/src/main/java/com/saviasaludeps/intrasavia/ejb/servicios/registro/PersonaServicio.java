@@ -836,7 +836,7 @@ public class PersonaServicio extends GenericoServicio implements PersonaLocal, P
         List<Persona> listResult = new ArrayList();
         try {
             String strQuery = "SELECT p "
-                    + "FROM Areas a "
+                    + "FROM IntAreas a "
                     + "INNER JOIN a.personasId p "
                     + "WHERE p.empresasId.id = :empresaid ";
             if (modulo != null) {
