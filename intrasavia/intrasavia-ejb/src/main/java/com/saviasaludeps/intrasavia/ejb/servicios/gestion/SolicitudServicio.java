@@ -96,7 +96,7 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
                         case "prioridad":
                             strQuery += "AND s.prioridad = " + e.getValue() + " ";
                             break;
-                        case "gpSprintId.id" :
+                        case "gpSprintId.id":
                             strQuery += "AND s.gpSprintsId.id = " + e.getValue() + " ";
                             break;
                     }
@@ -180,7 +180,7 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
                         case "prioridad":
                             strQuery += "AND s.prioridad = " + e.getValue() + " ";
                             break;
-                        case "gpSprintId.id" :
+                        case "gpSprintId.id":
                             strQuery += "AND s.gpSprintsId.id = " + e.getValue() + " ";
                             break;
                     }
@@ -253,8 +253,6 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
     @Override
     public void actualizar(Solicitud obj) throws Exception {
         try {
-            GpSolicitudes gpSolicitudes = castNegocioEntidad(obj);
-
             String hql = "UPDATE GpSolicitudes SET"
                     + " nombre = :nombre,"
                     + " tipo  = :tipo,"
@@ -271,39 +269,33 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
                     + " sistemaPersonasId.id = :sistemaPersonasId,"
                     + " solicitantePersonasId.id = :solicitantePersonasId,"
                     + " asignadoPersonasId.id = :asignadoPersonasId,"
-                    + " usuarioCrear = :usuarioCrear,"
-                    + " terminalCrea = :terminalCrea,"
-                    + " fechaHoraCrea = :fechaHoraCrea,"
                     + " usuarioModifica = :usuarioModifica,"
                     + " terminalModifica = :terminalModifica,"
                     + " fechaHoraModifica = :fechaHoraModifica "
                     + " WHERE id = :id";
 
             Query query = getEntityManager().createQuery(hql);
-            query.setParameter("nombre", gpSolicitudes.getNombre());
-            query.setParameter("tipo", gpSolicitudes.getTipo());
-            query.setParameter("que", gpSolicitudes.getQue());
-            query.setParameter("para", gpSolicitudes.getPara());
-            query.setParameter("como", gpSolicitudes.getComo());
-            query.setParameter("criteriosAceptacion", gpSolicitudes.getCriteriosAceptacion());
-            query.setParameter("procesosAfectados", gpSolicitudes.getProcesosAfectados());
-            query.setParameter("prioridad", gpSolicitudes.getPrioridad());
-            query.setParameter("maeEstado", gpSolicitudes.getMaeEstado());
-            query.setParameter("orden", gpSolicitudes.getOrden());
+            query.setParameter("nombre", obj.getNombre());
+            query.setParameter("tipo", obj.getTipo());
+            query.setParameter("que", obj.getQue());
+            query.setParameter("para", obj.getPara());
+            query.setParameter("como", obj.getComo());
+            query.setParameter("criteriosAceptacion", obj.getCriteriosAceptacion());
+            query.setParameter("procesosAfectados", obj.getProcesosAfectados());
+            query.setParameter("prioridad", obj.getPrioridad());
+            query.setParameter("maeEstado", obj.getMaeEstado());
+            query.setParameter("orden", obj.getOrden());
 
-            query.setParameter("sistemasId", gpSolicitudes.getSistemasId().getId());
-            query.setParameter("directivoPersonasId", gpSolicitudes.getDirectivoPersonasId().getId());
-            query.setParameter("sistemaPersonasId", gpSolicitudes.getSistemaPersonasId().getId());
-            query.setParameter("solicitantePersonasId", gpSolicitudes.getSolicitantePersonasId().getId());
-            query.setParameter("asignadoPersonasId", gpSolicitudes.getAsignadoPersonasId().getId());
+            query.setParameter("sistemasId", obj.getSistemas().getId());
+            query.setParameter("directivoPersonasId", obj.getPersonaDirectivo().getId());
+            query.setParameter("sistemaPersonasId", obj.getPersonaSistema().getId());
+            query.setParameter("solicitantePersonasId", obj.getPersonaSolicitante().getId());
+            query.setParameter("asignadoPersonasId", obj.getPersonaAsignada().getId());
 
-            query.setParameter("usuarioCrear", gpSolicitudes.getUsuarioCrear());
-            query.setParameter("terminalCrea", gpSolicitudes.getTerminalCrea());
-            query.setParameter("fechaHoraCrea", gpSolicitudes.getFechaHoraCrea());
-            query.setParameter("usuarioModifica", gpSolicitudes.getUsuarioModifica());
-            query.setParameter("terminalModifica", gpSolicitudes.getTerminalModifica());
-            query.setParameter("fechaHoraModifica", gpSolicitudes.getFechaHoraModifica());
-            query.setParameter("id", gpSolicitudes.getId());
+            query.setParameter("usuarioModifica", obj.getUsuarioModifica());
+            query.setParameter("terminalModifica", obj.getTerminalModifica());
+            query.setParameter("fechaHoraModifica", obj.getFechaHoraModifica());
+            query.setParameter("id", obj.getId());
 
             query.executeUpdate();
 
@@ -437,12 +429,12 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
             ));
             if (obj.getSistemas().getPersona() != null) {
                 obj.getSistemas().setPersona(new Persona(
-                    per.getSistemasId().getPersonasId().getId(),
-                    per.getSistemasId().getPersonasId().getNombreCompleto(),
-                    per.getSistemasId().getPersonasId().getMaeEstadoId()
+                        per.getSistemasId().getPersonasId().getId(),
+                        per.getSistemasId().getPersonasId().getNombreCompleto(),
+                        per.getSistemasId().getPersonasId().getMaeEstadoId()
                 ));
             }
-            
+
         }
         if (per.getSistemaPersonasId() != null) {
             obj.setPersonaSistema(new Persona(
@@ -458,7 +450,7 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
                     per.getAsignadoPersonasId().getMaeEstadoId()
             ));
         }
-        
+
         if (per.getGpSprintsId() != null) {
             obj.setGpSprintId(new GpSprint(
                     per.getGpSprintsId().getId(),

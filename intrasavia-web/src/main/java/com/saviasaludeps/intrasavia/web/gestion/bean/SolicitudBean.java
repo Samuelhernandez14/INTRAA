@@ -98,7 +98,7 @@ public class SolicitudBean extends Url {
             lazySolicitud = new LazyDataModel<Solicitud>() {
 
                 private List<Solicitud> solicitudes;
-                
+
                 @Override
                 public int count(Map<String, FilterMeta> filtros) {
                     return getParamConsulta().getCantidadRegistros();
@@ -134,9 +134,9 @@ public class SolicitudBean extends Url {
             };
             //Sprints
             lazySprints = new LazyDataModel<GpSprint>() {
-                
+
                 private List<GpSprint> sprints;
-                
+
                 @Override
                 public int count(Map<String, FilterMeta> filtros) {
                     return getParamConsulta2().getCantidadRegistros();
@@ -332,12 +332,6 @@ public class SolicitudBean extends Url {
         super.setAccion(ACCION_EDITAR);
         setListaAdjuntos(new ArrayList());
         getSolicitudServicio().Accion(this);
-        if (!isError()) {
-            PrimeFaces.current().ajax().update("frmEditar");
-            //PrimeFaces.current().ajax().update("frmEditar:panelEditar");
-            //PrimeFaces.current().ajax().update("frmEditar:pAdjuntos");
-            PrimeFaces.current().executeScript("PF('dialogoEditar').show()");
-        }
         procesoFinal();
     }
 
@@ -408,7 +402,7 @@ public class SolicitudBean extends Url {
     }
 
     private void procesoFinal() {
-        if (!super.isError()) {            
+        if (!super.isError()) {
             switch (getAccion()) {
                 case Url.ACCION_LISTAR:
                 case Url.ACCION_GUARDAR:
@@ -416,6 +410,10 @@ public class SolicitudBean extends Url {
                 case Url.ACCION_BORRAR:
                 case Url.ACCION_ADICIONAL_2:
                     PrimeFaces.current().ajax().update("frmSolicitudes");
+                    break;
+                case Url.ACCION_EDITAR:
+                    PrimeFaces.current().ajax().update("frmEditar");
+                    PrimeFaces.current().executeScript("PF('dialogoEditar').show()");
                     break;
             }
         }
@@ -472,19 +470,13 @@ public class SolicitudBean extends Url {
 
     public void autoCompletarResponsableSistema() {
         try {
-            //        super.setAccion(ACCION_CREAR);
-//        super.setDoAccion(ACCION_ADICIONAL_1);
-//        getSolicitudServicio().Accion(this);
-//            getSolicitudServicio().autoCompletarPersonaAsignada(this);
+
         } catch (Exception ex) {
 
         }
     }
 
     public void autoCompletarAsignadoSistema() {
-//        super.setAccion(ACCION_CREAR);
-//        super.setDoAccion(ACCION_ADICIONAL_2);
-//        getSolicitudServicio().Accion(this);
         getSolicitudServicio().autoCompletarPersonaSistema(this);
         objeto.setPersonaAsignada(getHashPersonas().get(objeto.getPersonaAsignada()));
     }
@@ -494,10 +486,6 @@ public class SolicitudBean extends Url {
     }
 
     public boolean isAccionAutorizar(int idPersonaDirectivo, int estado) {
-        //SI tengo permiso adicional 2, soy directivo y solicitud en estado creada
-        //O tengo permiso adicional 1 (Vero todos) y soliciotud en estado creada        
-        /*return (isAccionAdicional2() && idPersonaDirectivo == getConexion().getUsuario().getPersona().getId() && estado == Solicitud.ESTADO_MAE_CREADO) 
-                || (isAccionAdicional1() && estado == Solicitud.ESTADO_MAE_CREADO);*/
         return estado == Solicitud.ESTADO_MAE_CREADO && ((isAccionAdicional2() && idPersonaDirectivo == getConexion().getUsuario().getPersona().getId())
                 || (isAccionAdicional1()));
 
@@ -506,7 +494,7 @@ public class SolicitudBean extends Url {
     public boolean isAccionGestionar(int idPersonaAsignada, int idPersonaSistema, int estado) {
         return (isAccionAdicional3()
                 && (idPersonaAsignada == getConexion().getUsuario().getPersona().getId() || idPersonaSistema == getConexion().getUsuario().getPersona().getId())
-                && (estado == Solicitud.ESTADO_MAE_AUTORIZADO )) //|| estado == Solicitud.ESTADO_MAE_PRIORIZADO || estado == Solicitud.ESTADO_MAE_TERMINADO))
+                && (estado == Solicitud.ESTADO_MAE_AUTORIZADO)) //|| estado == Solicitud.ESTADO_MAE_PRIORIZADO || estado == Solicitud.ESTADO_MAE_TERMINADO))
                 || (isAccionAdicional1() && estado == Solicitud.ESTADO_MAE_CREADO);
     }
 
@@ -710,7 +698,7 @@ public class SolicitudBean extends Url {
         getSolicitudServicio().Accion(this);
         generarMensajes();
     }
-    
+
     public void onRowSelectSprint(SelectEvent event) {
         GpSprint sprint = (GpSprint) event.getObject();
         getObjeto().setGpSprintId(sprint);
@@ -719,12 +707,12 @@ public class SolicitudBean extends Url {
         getSolicitudServicio().Accion(this);
         if (!isError()) {
             PrimeFaces.current().ajax().update("frmSolicitudes");
-            PrimeFaces.current().executeScript("PF('dialogoSprintLista').hide()");  
+            PrimeFaces.current().executeScript("PF('dialogoSprintLista').hide()");
         }
         generarMensajes();
-              
+
     }
-    
+
     public String obtenerEstadoSolicitud(int estado) {
         try {
             return getHashTipoEstadoSolicitud().get(estado).getNombre();
@@ -732,7 +720,7 @@ public class SolicitudBean extends Url {
             return "";
         }
     }
-    
+
     public boolean validarEstadoSprint(int estado) {
         if (estado == Solicitud.ESTADO_MAE_AUTORIZADO || estado == Solicitud.ESTADO_MAE_PRIORIZADO) {
             return true;
@@ -740,7 +728,7 @@ public class SolicitudBean extends Url {
             return false;
         }
     }
-    
+
     public void ventanaComentario() {
         SolicitudHistorico historico = new SolicitudHistorico();
         historico.setTipo(SolicitudHistorico.TIPO_HISTORICO_COMENTARIO);
@@ -751,7 +739,7 @@ public class SolicitudBean extends Url {
         PrimeFaces.current().ajax().update("frmComentario");
         PrimeFaces.current().executeScript("PF('dialogoComentario').show()");
     }
-    
+
     public void agregarComentario() {
         getObjeto().getListaSolicitudHistoricos().add(getObjetoHistorico());
         PrimeFaces.current().ajax().update("frmGestionar:pHistorico");
