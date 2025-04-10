@@ -11,7 +11,6 @@ import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestro;
 import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroRelacion;
 import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroTipo;
 import com.saviasaludeps.intrasavia.dominio.administracion.GnMaestroTipoRelacion;
-import com.saviasaludeps.intrasavia.web.administracion.servicio.MaestroServicioImpl;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.List;
 import java.util.Map;
@@ -60,7 +59,7 @@ public class MaestroBean extends Url {
 
     public MaestroBean() {
         this.objeto = new GnMaestro();
-        listaMaestrosConsultados = new ArrayList<>();
+        listaMaestrosConsultados = new ArrayList<GnMaestro>();
         Modulo _mod = super.validarModulo(Modulo.ID_MAESTROS);
         if (_mod == null) {
             super.redireccionar("/savia/home.faces");

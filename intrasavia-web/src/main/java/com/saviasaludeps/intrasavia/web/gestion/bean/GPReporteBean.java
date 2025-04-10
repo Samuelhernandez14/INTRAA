@@ -88,9 +88,9 @@ public class GPReporteBean extends Url {
         ChartData dataBarraActividades = new ChartData();
         this.graficaTortaTareas = new PieChartModel();
         ChartData dataTorta = new ChartData();
-        List<Number> listaDataTorta = new ArrayList<>();
+        List<Number> listaDataTorta = new ArrayList<Number>();
         PieChartDataSet tortaConjunto = new PieChartDataSet();
-        List<String> titulosTorta = new ArrayList<>();
+        List<String> titulosTorta = new ArrayList<String>();
         List<String> titulos = new ArrayList();
         boolean agregarTitulo = true;
         Date fechaInicio = casterarLocalDateToDate((LocalDate) this.getParamConsulta().getParametroConsulta1());
@@ -98,7 +98,7 @@ public class GPReporteBean extends Url {
         int tipo = calcularTiempos(fechaInicio, fechaFin);
 
         //Colores
-        List<String> listaColores = new ArrayList<>();
+        List<String> listaColores = new ArrayList<String>();
         listaColores.add("rgb(255, 99, 132)");
         listaColores.add("rgb(75, 192, 192)");
         listaColores.add("rgb(255, 205, 86)");
@@ -111,7 +111,7 @@ public class GPReporteBean extends Url {
         listaColores.add("rgb(54, 162, 235)");
 
         for (int i = 0; i <= 4; i++) {
-            List<Number> listaDataBarraTareas = new ArrayList<>();
+            List<Number> listaDataBarraTareas = new ArrayList<Number>();
             Calendar calInicio = calcularTiempoCalendar(fechaInicio, 0);
             Calendar calFin = calcularTiempoCalendar(fechaFin, 1);
             int contadorTorta = 0;
@@ -160,7 +160,7 @@ public class GPReporteBean extends Url {
             agregarTitulo = false;
         }
         for (int i = 0; i <= 6; i++) {
-            List<Number> listaDataBarraActividades = new ArrayList<>();
+            List<Number> listaDataBarraActividades = new ArrayList<Number>();
             Calendar calInicio = calcularTiempoCalendar(fechaInicio, 0);
             Calendar calFin = calcularTiempoCalendar(fechaFin, 1);
             boolean continua = true;
