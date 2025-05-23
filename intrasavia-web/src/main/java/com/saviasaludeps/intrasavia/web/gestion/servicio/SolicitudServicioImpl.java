@@ -559,16 +559,17 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
         }
     }
 
-    private SolicitudHistorico generarInformacionHistorico(Solicitud sol, int tipo, int idPersona) {
+    private SolicitudHistorico generarInformacionHistorico(Solicitud sol, int tipo, int idPersona) throws Exception {
         SolicitudHistorico historico = new SolicitudHistorico();
         historico.setSolicitud(new Solicitud(sol.getId()));
-        historico.setPersona(new Persona(idPersona));
+        Persona persona = getPersonaRemoto().consultar(idPersona);
+        historico.setPersona(persona);
         historico.setMaeEstado(sol.getMaeEstado());
         if (historico.getMaeEstado() == ESTADO_MAE_AUTORIZADO) {
-            historico.setDescripcion("Autorizado por " + sol.getPersonaSistema().getNombreCompleto());
+            historico.setDescripcion("Autorizado por " + persona.getNombreCompleto());
         }
         if (historico.getMaeEstado() == ESTADO_MAE_CANCELADO) {
-            historico.setDescripcion("Rechazado por " + sol.getPersonaSistema().getNombreCompleto());
+            historico.setDescripcion("Rechazado por " + persona.getNombreCompleto());
         }
         historico.setTipo(tipo);
         return historico;
