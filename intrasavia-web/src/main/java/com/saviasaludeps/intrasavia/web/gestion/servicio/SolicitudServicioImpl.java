@@ -563,7 +563,7 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
         SolicitudHistorico historico = new SolicitudHistorico();
         historico.setSolicitud(new Solicitud(sol.getId()));
         Persona persona = getPersonaRemoto().consultar(idPersona);
-        historico.setPersona(new Persona(idPersona));
+        historico.setPersona(persona);
         historico.setMaeEstado(sol.getMaeEstado());
         if (historico.getMaeEstado() == ESTADO_MAE_AUTORIZADO) {
             historico.setDescripcion("Autorizado por " + persona.getNombreCompleto());
