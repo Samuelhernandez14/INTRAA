@@ -368,6 +368,9 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
         try {
             bean.setObjeto(getSolicitudRemoto().consultar(bean.getObjeto().getId()));
             bean.getObjeto().setListaSolicitudHistoricos(getSolicitudHistoricoRemoto().listarPorIdSolicitud(bean.getObjeto().getId()));
+            bean.getObjeto().setListaSolicitudAdjuntos(getSolicitudRemoto().consultarAdjuntos(bean.getObjeto().getId()));
+            // Sincronizar la lista de adjuntos con el bean
+            bean.setListaAdjuntos(new ArrayList<>(bean.getObjeto().getListaSolicitudAdjuntos()));
             //CARGAR JEFE(S)
             HashMap<Integer, Persona> hashJefes = new HashMap();
             List<Persona> listaPersonasJefes;
