@@ -787,14 +787,14 @@
                         <p:commandButton rendered="#{personaBean.accionAdicional1}" title="Refrescar" actionListener="#{personaBean.refrescarUsuario()}" oncomplete="PF('tablaWidget').filter()" icon="ui-icon-refresh"/>
                         <p:commandButton rendered="#{personaBean.accionAdicional2}" immediate="true" action="#{personaBean.crearUsuario()}" icon="ui-icon-document" title="Crear"/>
                     </div>
-                    <p:scrollPanel mode="native" style="max-height: 550px;" >
-                        <p:dataTable id="tablaRegistros" widgetVar="tablaWidgetUsuarios" var="obj" value="#{personaBean.lazyUsuario}" rowKey="#{obj.id}"
+                    <p:scrollPanel mode="native" style="max-height: 550px;">
+                        <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="obj" value="#{personaBean.lazyUsuario}" rowKey="#{obj.id}"
                                      rows="#{personaBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
                                      currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                                      paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                                      rowsPerPageTemplate="5,10,30,50,100" 
                                      emptyMessage="No se encontraron registros" selectionMode="single">
-                            <p:ajax event="rowSelect" listener="#{personaBean.onRowSelectCrear}" />
+                            <p:ajax event="rowSelect" listener="#{personaBean.onRowSelectEditar}" />
                             <p:column headerText="Usuario" sortBy="#{obj.usuario}" filterBy="#{obj.usuario}">
                                 <f:facet name="filter">
                                     <p:inputText label="Usuario" maxlength="128" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
@@ -823,7 +823,7 @@
                                 </f:facet>
                                 <h:outputText value="#{obj.activoStr}"/>
                             </p:column>
-                        </p:dataTable>
+                        </p:dataTable>     
                     </p:scrollPanel>
                 </h:form>
             </p:dialog>
