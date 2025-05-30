@@ -5,7 +5,6 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.gestion;
 
-
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.gestion.Solicitud;
 import com.saviasaludeps.intrasavia.dominio.gestion.SolicitudHistorico;
@@ -39,7 +38,7 @@ public class SolicitudHistoricoServicio extends GenericoServicio implements Soli
         try {
             String strQuery = "SELECT COUNT(s) FROM GpSolicitudHistoricos s "
                     + "WHERE 1 = 1 ";
-            
+
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
@@ -49,15 +48,16 @@ public class SolicitudHistoricoServicio extends GenericoServicio implements Soli
                         case "area.id":
                             strQuery += "AND s.areasId.id = " + e.getValue() + " ";
                             break;
+                        case "gpSolicitudesId":
+                            strQuery += "AND s.gpSolicitudesId = " + e.getValue() + "";
+                            break;
                     }
                 }
             }
-       
+
             Query query = getEntityManager().createQuery(strQuery);
-      
-           
-            cant = (int) (long) query.getSingleResult();
-            
+
+            cant = ((Long) query.getSingleResult()).intValue();
         } catch (NoResultException e) {
             cant = 0;
         } catch (Exception e) {
@@ -73,8 +73,8 @@ public class SolicitudHistoricoServicio extends GenericoServicio implements Soli
         List<SolicitudHistorico> listResult = new ArrayList();
         try {
             String strQuery = " FROM GpSolicitudHistoricos s "
-                    + "WHERE 1 = 1 ";  
-          
+                    + "WHERE 1 = 1 ";
+
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
@@ -94,16 +94,15 @@ public class SolicitudHistoricoServicio extends GenericoServicio implements Soli
             } else {
                 strQuery += " s.fechaHoraCrea DESC";
             }
-            
+
             Query query = getEntityManager().createQuery(strQuery);
-            
-            
+
             List<GpSolicitudHistoricos> list = query
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     .getResultList();
             for (GpSolicitudHistoricos per : list) {
-                SolicitudHistorico solicitud  = castEntidadNegocio(per);
+                SolicitudHistorico solicitud = castEntidadNegocio(per);
                 listResult.add(solicitud);
             }
         } catch (NoResultException e) {
@@ -115,7 +114,7 @@ public class SolicitudHistoricoServicio extends GenericoServicio implements Soli
         }
         return listResult;
     }
-      
+
     @Override
     public SolicitudHistorico consultar(int id) throws Exception {
         SolicitudHistorico objRes = null;
@@ -152,7 +151,7 @@ public class SolicitudHistoricoServicio extends GenericoServicio implements Soli
         try {
             //getEntityManager().merge(castNegocioEntidad(obj));
             GpSolicitudHistoricos solicitudHistorico = castNegocioEntidad(obj);
-             String hql = "UPDATE GpSolicitudHistoricos SET"
+            String hql = "UPDATE GpSolicitudHistoricos SET"
                     + " tipo = :tipo,"
                     + " maeEstado  = :maeEstado,"
                     + " descripcion = :descripcion,"
@@ -163,7 +162,7 @@ public class SolicitudHistoricoServicio extends GenericoServicio implements Soli
                     + " fechaHoraCrea = :fechaHoraCrea"
                     + " WHERE id = :id";
             Query query = getEntityManager().createQuery(hql);
-            
+
             query.setParameter("tipo", solicitudHistorico.getTipo());
             query.setParameter("maeEstado", solicitudHistorico.getMaeEstado());
             query.setParameter("descripcion", solicitudHistorico.getDescripcion());
@@ -175,7 +174,7 @@ public class SolicitudHistoricoServicio extends GenericoServicio implements Soli
             query.setParameter("id", solicitudHistorico.getId());
 
             query.executeUpdate();
-            
+
         } catch (NoResultException e) {
 
         } catch (Exception e) {
@@ -208,19 +207,19 @@ public class SolicitudHistoricoServicio extends GenericoServicio implements Soli
     public List<SolicitudHistorico> consultarTodos(int empresaId, Integer usuarioId) throws Exception {
         List<SolicitudHistorico> listResult = new ArrayList();
         try {
-            
+
             String strQuery = "FROM GpSolicitudHistoricos s "
                     + "WHERE 1 = 1 ";
-      
+
             strQuery += "ORDER BY s.fechaHoraCrea ASC";
-                   
+
             Query query = getEntityManager().createQuery(strQuery);
-     
+
             List<GpSolicitudHistoricos> list = query.getResultList();
             for (GpSolicitudHistoricos per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
-          
+
         } catch (NoResultException e) {
             listResult = new ArrayList();
         } catch (Exception e) {
@@ -244,10 +243,10 @@ public class SolicitudHistoricoServicio extends GenericoServicio implements Soli
         negocio.setFechaHoraCrea(entidad.getFechaHoraCrea());
         return negocio;
     }
-    
+
     public static GpSolicitudHistoricos castNegocioEntidad(SolicitudHistorico negocio) {
         GpSolicitudHistoricos entidad = new GpSolicitudHistoricos();
-        entidad.setId( negocio.getId() );
+        entidad.setId(negocio.getId());
         entidad.setPersonasId(new IntPersonas(negocio.getPersona().getId()));
         entidad.setGpSolicitudesId(new GpSolicitudes(negocio.getSolicitud().getId()));
         entidad.setTipo(negocio.getTipo());
@@ -263,19 +262,19 @@ public class SolicitudHistoricoServicio extends GenericoServicio implements Soli
     public List<SolicitudHistorico> listarPorIdSolicitud(int idSolicitud) throws Exception {
         List<SolicitudHistorico> listResult = new ArrayList();
         try {
-            
+
             String strQuery = "FROM GpSolicitudHistoricos s "
                     + "WHERE s.gpSolicitudesId.id =  " + idSolicitud;
-      
-            strQuery += "ORDER BY s.fechaHoraCrea ASC";
-                   
+
+            strQuery += "ORDER BY s.fechaHoraCrea Desc";
+
             Query query = getEntityManager().createQuery(strQuery);
-     
+
             List<GpSolicitudHistoricos> list = query.getResultList();
             for (GpSolicitudHistoricos per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
-          
+
         } catch (NoResultException e) {
             listResult = new ArrayList();
         } catch (Exception e) {
@@ -285,6 +284,5 @@ public class SolicitudHistoricoServicio extends GenericoServicio implements Soli
         }
         return listResult;
     }
-
 
 }
