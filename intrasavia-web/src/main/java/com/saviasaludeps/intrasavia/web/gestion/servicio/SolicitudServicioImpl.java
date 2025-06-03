@@ -699,6 +699,7 @@ public class SolicitudServicioImpl extends AccionesBO implements SolicitudServic
         } catch (Exception e) {
             bean.addError("Hubo un fallo actualizando la solicitud, favor comunicarse con el adminitrador");
         }
+        
     }
 
 }
