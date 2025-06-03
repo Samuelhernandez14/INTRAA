@@ -71,7 +71,6 @@ public class SolicitudBean extends Url {
     private List<SolicitudAdjunto> listaAdjuntos;
     public final static int ESTADO_MAE_AUTORIZADO = 128;
     public final static int ESTADO_MAE_CANCELADO = 418;
-    private LazyDataModel<SolicitudHistorico> lazyHistorico;
 
     //Variables para sprint
     private ParamConsulta paramConsulta2;
@@ -133,7 +132,6 @@ public class SolicitudBean extends Url {
                     return null;
                 }
             };
-
             //Sprints
             lazySprints = new LazyDataModel<GpSprint>() {
 
@@ -173,33 +171,7 @@ public class SolicitudBean extends Url {
                     return null;
                 }
             };
-
         }
-    }
-
-    public LazyDataModel<SolicitudHistorico> getLazyHistorico() {
-        if (lazyHistorico == null) {
-            lazyHistorico = new LazyDataModel<SolicitudHistorico>() {
-                @Override
-                public List<SolicitudHistorico> load(int first, int pageSize, Map<String, SortMeta> sortBy, Map<String, FilterMeta> filterBy) {
-                    int pagina = (first / pageSize) + 1;
-                    try {
-                        // Llama tu servicio EJB con paginación y orden DESC
-                        return solicitudHistoricoServicio.listarPorIdSolicitud(objeto.getId(), pagina, pageSize);
-                    } catch (Exception e) {
-                        return new ArrayList<>();
-                    }
-                }
-
-                @Override
-                public int count(Map<String, FilterMeta> filterBy) {
-                    throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-                }
-            };
-            // Si tienes un método para contar el total de históricos:
-            lazyHistorico.setRowCount(solicitudHistoricoServicio.consultarCantidadPorIdSolicitud(objeto.getId()));
-        }
-        return lazyHistorico;
     }
 
     @PostConstruct
