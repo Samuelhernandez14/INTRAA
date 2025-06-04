@@ -154,6 +154,14 @@
                         <p:panelGrid id="panelVer" style="width: 100%;">
                             <p:row>
                                 <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Id Solicitud"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:outputLabel value="#{solicitudBean.objeto.id}" title="#{solicitudBean.objeto.id}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Persona Solicitante"/>
                                 </p:column>
                                 <p:column class="ui-g-4">
@@ -300,11 +308,7 @@
                             </p:row>
                         </p:panelGrid>
                         <p:panel id="pHistorico" style="" class="tblModal" header="Historicos" collapsed="false" toggleable="true">
-                            <p:dataTable id="tablaHistoricos" var="historico" value="#{solicitudBean.objeto.listaSolicitudHistoricos}" widgetVar="tablaWidgetHistoricos" scrollable="true"               rows="10"
-                                         paginator="true" 
-                                         currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
-                                         paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}  {RowsPerPageDropdown}"
-                                         rowsPerPageTemplate="5,10,15" lazy="false" emptyMessage="No se encontraron registros">
+                            <p:dataTable id="tablaHistoricos" var="historico" value="#{solicitudBean.objeto.listaSolicitudHistoricos}" widgetVar="tablaWidgetHistoricos" scrollable="true"               rows="10"                                         paginator="true"                                          currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"                                         paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}  {RowsPerPageDropdown}"                                         rowsPerPageTemplate="5,10,15" lazy="false" emptyMessage="No se encontraron registros">
                                 <p:column headerText="Tipo">
                                     <h:outputText value="#{historico.tipoStr}"/>
                                 </p:column>
@@ -414,8 +418,8 @@
                                         <p:outputLabel value="Nombre" for="nombre" />
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:inputTextarea id="nombre" class="txtInputText" label="Nombre" value="#{solicitudBean.objeto.nombre}" size="30" maxlength="45" required="true" requiredMessage="Nombre: Este campo es obligatorio.">
-                                        </p:inputTextarea>
+                                        <p:inputText id="nombre" class="txtInputText" label="Nombre" value="#{solicitudBean.objeto.nombre}" maxlength="45" required="true" requiredMessage="Nombre: Este campo es obligatorio.">
+                                        </p:inputText>
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Tipo" for="tipoSolicitudCreacion"/>
@@ -494,7 +498,14 @@
                 <h:form id="frmEditar">
                     <p:scrollPanel mode="native" style="height:500px">
                         <p:panelGrid id="panelEditar" style="width: 100%;">
-                            <h:inputHidden id="id" value="#{solicitudBean.objeto.id}" />
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Id Solicitud"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:outputLabel value="#{solicitudBean.objeto.id}" title="#{solicitudBean.objeto.id}" />
+                                </p:column>
+                            </p:row>
                             <p:row>
                                 <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Persona Solicitante" for="solicitanteModificacion"/>
@@ -678,6 +689,14 @@
                     <p:scrollPanel mode="native" style="height:500px">
                         <p:panelGrid id="panelAutorizar" style="width: 100%;">
                             <p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Id Solicitud"/>
+                                    </p:column>
+                                    <p:column class="ui-g-10">
+                                        <p:outputLabel value="#{solicitudBean.objeto.id}" title="#{solicitudBean.objeto.id}" />
+                                    </p:column>
+                                </p:row>
                                 <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Persona Solicitante"/>
                                 </p:column>
@@ -879,7 +898,14 @@
                     <p:scrollPanel mode="native" style="height:500px">
                         <p:panel id="pSolicitud" header="Solicitud" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                             <p:panelGrid id="panelGestionarEncabezado">
-                                <h:inputHidden id="id" value="#{solicitudBean.objeto.id}" />
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Id Solicitud"/>
+                                    </p:column>
+                                    <p:column class="ui-g-10">
+                                        <p:outputLabel value="#{solicitudBean.objeto.id}" title="#{solicitudBean.objeto.id}" />
+                                    </p:column>
+                                </p:row>
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Persona Solicitante"/>
