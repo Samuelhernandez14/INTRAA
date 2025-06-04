@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author stive
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "gn_maestros")
@@ -104,11 +104,11 @@ public class GnMaestros implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnMaestrosId", fetch = FetchType.LAZY)
+    private List<GnMaestroAccionRelaciones> gnMaestroAccionRelacionesList;
     @JoinColumn(name = "gn_perfiles_id", referencedColumnName = "id")
     @ManyToOne(fetch = FetchType.LAZY)
     private GnPerfiles gnPerfilesId;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnMaestrosId", fetch = FetchType.LAZY)
-    private List<GnMaestroAccionRelaciones> gnMaestroAccionRelacionesList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnMaestrosIdPadre", fetch = FetchType.LAZY)
     private List<GnMaestroRelaciones> gnMaestroRelacionesList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnMaestrosIdHijo", fetch = FetchType.LAZY)
@@ -235,14 +235,6 @@ public class GnMaestros implements Serializable {
         this.fechaHoraModifica = fechaHoraModifica;
     }
 
-    public GnPerfiles getGnPerfilesId() {
-        return gnPerfilesId;
-    }
-
-    public void setGnPerfilesId(GnPerfiles gnPerfilesId) {
-        this.gnPerfilesId = gnPerfilesId;
-    }
-
     @XmlTransient
     public List<GnMaestroAccionRelaciones> getGnMaestroAccionRelacionesList() {
         return gnMaestroAccionRelacionesList;
@@ -250,6 +242,14 @@ public class GnMaestros implements Serializable {
 
     public void setGnMaestroAccionRelacionesList(List<GnMaestroAccionRelaciones> gnMaestroAccionRelacionesList) {
         this.gnMaestroAccionRelacionesList = gnMaestroAccionRelacionesList;
+    }
+
+    public GnPerfiles getGnPerfilesId() {
+        return gnPerfilesId;
+    }
+
+    public void setGnPerfilesId(GnPerfiles gnPerfilesId) {
+        this.gnPerfilesId = gnPerfilesId;
     }
 
     @XmlTransient

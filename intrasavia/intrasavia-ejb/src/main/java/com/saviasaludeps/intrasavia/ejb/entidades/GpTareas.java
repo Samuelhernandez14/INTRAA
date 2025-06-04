@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author stive
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "gp_tareas")
@@ -79,7 +79,7 @@ public class GpTareas implements Serializable {
     private int estado;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 64)
+    @Size(min = 1, max = 256)
     @Column(name = "nombre")
     private String nombre;
     @Size(max = 2048)
@@ -149,9 +149,10 @@ public class GpTareas implements Serializable {
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpTareasId", fetch = FetchType.LAZY)
     private List<GpItems> gpItemsList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpTareasId", fetch = FetchType.LAZY)
-    private List<GpActividades> gpActividadesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpTareasId", fetch = FetchType.LAZY)
     private List<GpAdjuntos> gpAdjuntosList;
+    @JoinColumn(name = "gp_solicitudes_id", referencedColumnName = "id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private GpSolicitudes gpSolicitudesId;
     @JoinColumn(name = "gp_agrupadores_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private GpAgrupadores gpAgrupadoresId;
@@ -165,6 +166,8 @@ public class GpTareas implements Serializable {
     private List<GpTareaDependencias> gpTareaDependenciasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpTareasHijoId", fetch = FetchType.LAZY)
     private List<GpTareaDependencias> gpTareaDependenciasList1;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpTareasId", fetch = FetchType.LAZY)
+    private List<GpActividades> gpActividadesList;
 
     public GpTareas() {
     }
@@ -375,21 +378,20 @@ public class GpTareas implements Serializable {
     }
 
     @XmlTransient
-    public List<GpActividades> getGpActividadesList() {
-        return gpActividadesList;
-    }
-
-    public void setGpActividadesList(List<GpActividades> gpActividadesList) {
-        this.gpActividadesList = gpActividadesList;
-    }
-
-    @XmlTransient
     public List<GpAdjuntos> getGpAdjuntosList() {
         return gpAdjuntosList;
     }
 
     public void setGpAdjuntosList(List<GpAdjuntos> gpAdjuntosList) {
         this.gpAdjuntosList = gpAdjuntosList;
+    }
+
+    public GpSolicitudes getGpSolicitudesId() {
+        return gpSolicitudesId;
+    }
+
+    public void setGpSolicitudesId(GpSolicitudes gpSolicitudesId) {
+        this.gpSolicitudesId = gpSolicitudesId;
     }
 
     public GpAgrupadores getGpAgrupadoresId() {
@@ -432,6 +434,15 @@ public class GpTareas implements Serializable {
 
     public void setGpTareaDependenciasList1(List<GpTareaDependencias> gpTareaDependenciasList1) {
         this.gpTareaDependenciasList1 = gpTareaDependenciasList1;
+    }
+
+    @XmlTransient
+    public List<GpActividades> getGpActividadesList() {
+        return gpActividadesList;
+    }
+
+    public void setGpActividadesList(List<GpActividades> gpActividadesList) {
+        this.gpActividadesList = gpActividadesList;
     }
 
     @Override

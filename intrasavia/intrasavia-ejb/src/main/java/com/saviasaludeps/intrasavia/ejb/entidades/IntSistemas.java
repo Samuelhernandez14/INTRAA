@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author stive
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "int_sistemas")
@@ -100,11 +100,11 @@ public class IntSistemas implements Serializable {
     @ManyToOne(fetch = FetchType.LAZY)
     private IntPersonas personasId;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "sistemasId", fetch = FetchType.LAZY)
-    private List<GpSolicitudes> gpSolicitudesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "sistemasId", fetch = FetchType.LAZY)
     private List<IntRecursos> intRecursosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "sistemasId", fetch = FetchType.LAZY)
     private List<IntSistemaModulos> intSistemaModulosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "sistemasId", fetch = FetchType.LAZY)
+    private List<GpSolicitudes> gpSolicitudesList;
 
     public IntSistemas() {
     }
@@ -228,15 +228,6 @@ public class IntSistemas implements Serializable {
     }
 
     @XmlTransient
-    public List<GpSolicitudes> getGpSolicitudesList() {
-        return gpSolicitudesList;
-    }
-
-    public void setGpSolicitudesList(List<GpSolicitudes> gpSolicitudesList) {
-        this.gpSolicitudesList = gpSolicitudesList;
-    }
-
-    @XmlTransient
     public List<IntRecursos> getIntRecursosList() {
         return intRecursosList;
     }
@@ -252,6 +243,15 @@ public class IntSistemas implements Serializable {
 
     public void setIntSistemaModulosList(List<IntSistemaModulos> intSistemaModulosList) {
         this.intSistemaModulosList = intSistemaModulosList;
+    }
+
+    @XmlTransient
+    public List<GpSolicitudes> getGpSolicitudesList() {
+        return gpSolicitudesList;
+    }
+
+    public void setGpSolicitudesList(List<GpSolicitudes> gpSolicitudesList) {
+        this.gpSolicitudesList = gpSolicitudesList;
     }
 
     @Override

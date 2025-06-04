@@ -12,7 +12,7 @@ import javax.validation.constraints.NotNull;
 
 /**
  *
- * @author stive
+ * @author sgiraldov
  */
 @Embeddable
 public class MsAdjuntosPK implements Serializable {

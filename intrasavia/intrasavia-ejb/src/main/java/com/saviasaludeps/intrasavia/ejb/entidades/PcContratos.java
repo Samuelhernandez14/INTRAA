@@ -31,7 +31,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author stive
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "pc_contratos")
@@ -125,26 +125,28 @@ public class PcContratos implements Serializable {
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId", fetch = FetchType.LAZY)
     private List<PcContratoHistoricos> pcContratoHistoricosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId", fetch = FetchType.LAZY)
-    private List<PcContratoAdjuntos> pcContratoAdjuntosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId", fetch = FetchType.LAZY)
     private List<PcContratoSupervisiones> pcContratoSupervisionesList;
     @OneToMany(mappedBy = "pcContratosId", fetch = FetchType.LAZY)
     private List<GpProyectos> gpProyectosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId", fetch = FetchType.LAZY)
-    private List<PcContratoObligaciones> pcContratoObligacionesList;
+    @OneToMany(mappedBy = "pcContratosId", fetch = FetchType.LAZY)
+    private List<Proyectos> proyectosList;
+    @JoinColumn(name = "gn_empresas_id", referencedColumnName = "id")
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    private GnEmpresas gnEmpresasId;
+    @JoinColumn(name = "int_proveedores_id", referencedColumnName = "id")
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    private IntProveedores intProveedoresId;
+    @JoinColumn(name = "int_personas_id", referencedColumnName = "id")
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    private IntPersonas intPersonasId;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId", fetch = FetchType.LAZY)
     private List<PcContratoPagos> pcContratoPagosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId", fetch = FetchType.LAZY)
+    private List<PcContratoAdjuntos> pcContratoAdjuntosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId", fetch = FetchType.LAZY)
+    private List<PcContratoObligaciones> pcContratoObligacionesList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId", fetch = FetchType.LAZY)
     private List<PcContratoSupervisores> pcContratoSupervisoresList;
-    @JoinColumn(name = "empresas_id", referencedColumnName = "id")
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    private GnEmpresas empresasId;
-    @JoinColumn(name = "proveedores_id", referencedColumnName = "id")
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    private IntProveedores proveedoresId;
-    @JoinColumn(name = "personas_id", referencedColumnName = "id")
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    private IntPersonas personasId;
 
     public PcContratos() {
     }
@@ -297,15 +299,6 @@ public class PcContratos implements Serializable {
     }
 
     @XmlTransient
-    public List<PcContratoAdjuntos> getPcContratoAdjuntosList() {
-        return pcContratoAdjuntosList;
-    }
-
-    public void setPcContratoAdjuntosList(List<PcContratoAdjuntos> pcContratoAdjuntosList) {
-        this.pcContratoAdjuntosList = pcContratoAdjuntosList;
-    }
-
-    @XmlTransient
     public List<PcContratoSupervisiones> getPcContratoSupervisionesList() {
         return pcContratoSupervisionesList;
     }
@@ -324,12 +317,36 @@ public class PcContratos implements Serializable {
     }
 
     @XmlTransient
-    public List<PcContratoObligaciones> getPcContratoObligacionesList() {
-        return pcContratoObligacionesList;
+    public List<Proyectos> getProyectosList() {
+        return proyectosList;
     }
 
-    public void setPcContratoObligacionesList(List<PcContratoObligaciones> pcContratoObligacionesList) {
-        this.pcContratoObligacionesList = pcContratoObligacionesList;
+    public void setProyectosList(List<Proyectos> proyectosList) {
+        this.proyectosList = proyectosList;
+    }
+
+    public GnEmpresas getGnEmpresasId() {
+        return gnEmpresasId;
+    }
+
+    public void setGnEmpresasId(GnEmpresas gnEmpresasId) {
+        this.gnEmpresasId = gnEmpresasId;
+    }
+
+    public IntProveedores getIntProveedoresId() {
+        return intProveedoresId;
+    }
+
+    public void setIntProveedoresId(IntProveedores intProveedoresId) {
+        this.intProveedoresId = intProveedoresId;
+    }
+
+    public IntPersonas getIntPersonasId() {
+        return intPersonasId;
+    }
+
+    public void setIntPersonasId(IntPersonas intPersonasId) {
+        this.intPersonasId = intPersonasId;
     }
 
     @XmlTransient
@@ -342,36 +359,30 @@ public class PcContratos implements Serializable {
     }
 
     @XmlTransient
+    public List<PcContratoAdjuntos> getPcContratoAdjuntosList() {
+        return pcContratoAdjuntosList;
+    }
+
+    public void setPcContratoAdjuntosList(List<PcContratoAdjuntos> pcContratoAdjuntosList) {
+        this.pcContratoAdjuntosList = pcContratoAdjuntosList;
+    }
+
+    @XmlTransient
+    public List<PcContratoObligaciones> getPcContratoObligacionesList() {
+        return pcContratoObligacionesList;
+    }
+
+    public void setPcContratoObligacionesList(List<PcContratoObligaciones> pcContratoObligacionesList) {
+        this.pcContratoObligacionesList = pcContratoObligacionesList;
+    }
+
+    @XmlTransient
     public List<PcContratoSupervisores> getPcContratoSupervisoresList() {
         return pcContratoSupervisoresList;
     }
 
     public void setPcContratoSupervisoresList(List<PcContratoSupervisores> pcContratoSupervisoresList) {
         this.pcContratoSupervisoresList = pcContratoSupervisoresList;
-    }
-
-    public GnEmpresas getEmpresasId() {
-        return empresasId;
-    }
-
-    public void setEmpresasId(GnEmpresas empresasId) {
-        this.empresasId = empresasId;
-    }
-
-    public IntProveedores getProveedoresId() {
-        return proveedoresId;
-    }
-
-    public void setProveedoresId(IntProveedores proveedoresId) {
-        this.proveedoresId = proveedoresId;
-    }
-
-    public IntPersonas getPersonasId() {
-        return personasId;
-    }
-
-    public void setPersonasId(IntPersonas personasId) {
-        this.personasId = personasId;
     }
 
     @Override

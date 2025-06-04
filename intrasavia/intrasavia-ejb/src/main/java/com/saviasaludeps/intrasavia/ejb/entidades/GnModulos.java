@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author stive
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "gn_modulos")
@@ -116,37 +116,37 @@ public class GnModulos implements Serializable {
     @Column(name = "fecha_version")
     @Temporal(TemporalType.DATE)
     private Date fechaVersion;
-    @Size(max = 32)
+    @Size(max = 45)
     @Column(name = "adicional1_nombre")
     private String adicional1Nombre;
-    @Size(max = 32)
+    @Size(max = 45)
     @Column(name = "adicional2_nombre")
     private String adicional2Nombre;
-    @Size(max = 32)
+    @Size(max = 45)
     @Column(name = "adicional3_nombre")
     private String adicional3Nombre;
-    @Size(max = 32)
+    @Size(max = 45)
     @Column(name = "adicional4_nombre")
     private String adicional4Nombre;
-    @Size(max = 32)
+    @Size(max = 45)
     @Column(name = "adicional5_nombre")
     private String adicional5Nombre;
-    @Size(max = 32)
+    @Size(max = 45)
     @Column(name = "adicional6_nombre")
     private String adicional6Nombre;
-    @Size(max = 32)
+    @Size(max = 45)
     @Column(name = "adicional7_nombre")
     private String adicional7Nombre;
-    @Size(max = 32)
+    @Size(max = 45)
     @Column(name = "adicional8_nombre")
     private String adicional8Nombre;
-    @Size(max = 32)
+    @Size(max = 45)
     @Column(name = "adicional9_nombre")
     private String adicional9Nombre;
-    @Size(max = 32)
+    @Size(max = 45)
     @Column(name = "adicional10_nombre")
     private String adicional10Nombre;
-    @Size(max = 32)
+    @Size(max = 45)
     @Column(name = "adicional11_nombre")
     private String adicional11Nombre;
     @Basic(optional = false)
@@ -175,6 +175,8 @@ public class GnModulos implements Serializable {
     private Date fechaHoraModifica;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnModulosId", fetch = FetchType.LAZY)
     private List<GnModuloManuales> gnModuloManualesList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnModulos", fetch = FetchType.LAZY)
+    private List<GnPermisos> gnPermisosList;
     @OneToMany(mappedBy = "gnModulosId", fetch = FetchType.LAZY)
     private List<GnModulos> gnModulosList;
     @JoinColumn(name = "gn_modulos_id", referencedColumnName = "id")
@@ -182,8 +184,6 @@ public class GnModulos implements Serializable {
     private GnModulos gnModulosId;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnModulosId", fetch = FetchType.LAZY)
     private List<GnModuloVersiones> gnModuloVersionesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnModulos", fetch = FetchType.LAZY)
-    private List<GnPermisos> gnPermisosList;
 
     public GnModulos() {
     }
@@ -447,6 +447,15 @@ public class GnModulos implements Serializable {
     }
 
     @XmlTransient
+    public List<GnPermisos> getGnPermisosList() {
+        return gnPermisosList;
+    }
+
+    public void setGnPermisosList(List<GnPermisos> gnPermisosList) {
+        this.gnPermisosList = gnPermisosList;
+    }
+
+    @XmlTransient
     public List<GnModulos> getGnModulosList() {
         return gnModulosList;
     }
@@ -470,15 +479,6 @@ public class GnModulos implements Serializable {
 
     public void setGnModuloVersionesList(List<GnModuloVersiones> gnModuloVersionesList) {
         this.gnModuloVersionesList = gnModuloVersionesList;
-    }
-
-    @XmlTransient
-    public List<GnPermisos> getGnPermisosList() {
-        return gnPermisosList;
-    }
-
-    public void setGnPermisosList(List<GnPermisos> gnPermisosList) {
-        this.gnPermisosList = gnPermisosList;
     }
 
     @Override

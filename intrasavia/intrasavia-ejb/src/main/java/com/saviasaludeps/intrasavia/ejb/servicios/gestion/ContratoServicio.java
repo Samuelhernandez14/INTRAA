@@ -212,9 +212,9 @@ public class ContratoServicio extends GenericoServicio implements ContratoLocal,
     public static Contrato castEntidadNegocio(PcContratos per) {
         Contrato obj = new Contrato();
         obj.setId(per.getId());
-        obj.setEmpresa(new GnEmpresa(per.getEmpresasId().getId()));
-        obj.setProveedor(new Proveedor(per.getProveedoresId().getId(), per.getProveedoresId().getRazonSocial(), per.getProveedoresId().getNombreComercial()));
-        obj.setPersona(new Persona(per.getPersonasId().getId(), per.getPersonasId().getNombreCompleto()));
+        obj.setEmpresa(new GnEmpresa(per.getGnEmpresasId().getId()));
+        obj.setProveedor(new Proveedor(per.getIntProveedoresId().getId(), per.getIntProveedoresId().getRazonSocial(), per.getIntProveedoresId().getNombreComercial()));
+        obj.setPersona(new Persona(per.getIntPersonasId().getId(), per.getIntPersonasId().getNombreCompleto()));
         obj.setNumero(per.getNumero());
         obj.setTipoContrato(per.getTipoContrato());
         obj.setObjeto(per.getObjeto());
@@ -236,9 +236,9 @@ public class ContratoServicio extends GenericoServicio implements ContratoLocal,
     public static PcContratos castNegocioEntidad(Contrato obj) {
         PcContratos per = new PcContratos();
         per.setId(obj.getId());
-        per.setEmpresasId(new GnEmpresas(obj.getEmpresa().getId()));
-        per.setProveedoresId(new IntProveedores(obj.getProveedor().getId()));
-        per.setPersonasId(new IntPersonas(obj.getPersona().getId()));
+        per.setGnEmpresasId(new GnEmpresas(obj.getEmpresa().getId()));
+        per.setIntProveedoresId(new IntProveedores(obj.getProveedor().getId()));
+        per.setIntPersonasId(new IntPersonas(obj.getPersona().getId()));
         per.setNumero(obj.getNumero());
         per.setTipoContrato(obj.getTipoContrato());
         per.setObjeto(obj.getObjeto());

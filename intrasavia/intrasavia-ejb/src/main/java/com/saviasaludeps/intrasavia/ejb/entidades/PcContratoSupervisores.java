@@ -26,7 +26,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author stive
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "pc_contrato_supervisores")
@@ -71,7 +71,7 @@ public class PcContratoSupervisores implements Serializable {
     private PcContratos pcContratosId;
     @JoinColumn(name = "personas_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    private IntPersonas personasId;
+    private Personas personasId;
 
     public PcContratoSupervisores() {
     }
@@ -136,11 +136,11 @@ public class PcContratoSupervisores implements Serializable {
         this.pcContratosId = pcContratosId;
     }
 
-    public IntPersonas getPersonasId() {
+    public Personas getPersonasId() {
         return personasId;
     }
 
-    public void setPersonasId(IntPersonas personasId) {
+    public void setPersonasId(Personas personasId) {
         this.personasId = personasId;
     }
 

@@ -29,7 +29,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author stive
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "int_sistema_modulos")
@@ -85,14 +85,14 @@ public class IntSistemaModulos implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
-    @OneToMany(mappedBy = "sistemaModulosId", fetch = FetchType.LAZY)
-    private List<GpSolicitudes> gpSolicitudesList;
     @JoinColumn(name = "personas_id", referencedColumnName = "id")
     @ManyToOne(fetch = FetchType.LAZY)
     private IntPersonas personasId;
     @JoinColumn(name = "sistemas_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private IntSistemas sistemasId;
+    @OneToMany(mappedBy = "sistemaModulosId", fetch = FetchType.LAZY)
+    private List<GpSolicitudes> gpSolicitudesList;
 
     public IntSistemaModulos() {
     }
@@ -181,15 +181,6 @@ public class IntSistemaModulos implements Serializable {
         this.fechaHoraModifica = fechaHoraModifica;
     }
 
-    @XmlTransient
-    public List<GpSolicitudes> getGpSolicitudesList() {
-        return gpSolicitudesList;
-    }
-
-    public void setGpSolicitudesList(List<GpSolicitudes> gpSolicitudesList) {
-        this.gpSolicitudesList = gpSolicitudesList;
-    }
-
     public IntPersonas getPersonasId() {
         return personasId;
     }
@@ -204,6 +195,15 @@ public class IntSistemaModulos implements Serializable {
 
     public void setSistemasId(IntSistemas sistemasId) {
         this.sistemasId = sistemasId;
+    }
+
+    @XmlTransient
+    public List<GpSolicitudes> getGpSolicitudesList() {
+        return gpSolicitudesList;
+    }
+
+    public void setGpSolicitudesList(List<GpSolicitudes> gpSolicitudesList) {
+        this.gpSolicitudesList = gpSolicitudesList;
     }
 
     @Override

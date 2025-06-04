@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author stive
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "int_areas")
@@ -90,9 +90,9 @@ public class IntAreas implements Serializable {
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "areasId", fetch = FetchType.LAZY)
     private List<FiOrdenes> fiOrdenesList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "areasId", fetch = FetchType.LAZY)
-    private List<IntPersonas> intPersonasList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "areasId", fetch = FetchType.LAZY)
     private List<GpProyectos> gpProyectosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "areasId", fetch = FetchType.LAZY)
+    private List<IntPersonas> intPersonasList;
     @OneToMany(mappedBy = "areasId", fetch = FetchType.LAZY)
     private List<IntAreas> intAreasList;
     @JoinColumn(name = "areas_id", referencedColumnName = "id")
@@ -209,21 +209,21 @@ public class IntAreas implements Serializable {
     }
 
     @XmlTransient
-    public List<IntPersonas> getIntPersonasList() {
-        return intPersonasList;
-    }
-
-    public void setIntPersonasList(List<IntPersonas> intPersonasList) {
-        this.intPersonasList = intPersonasList;
-    }
-
-    @XmlTransient
     public List<GpProyectos> getGpProyectosList() {
         return gpProyectosList;
     }
 
     public void setGpProyectosList(List<GpProyectos> gpProyectosList) {
         this.gpProyectosList = gpProyectosList;
+    }
+
+    @XmlTransient
+    public List<IntPersonas> getIntPersonasList() {
+        return intPersonasList;
+    }
+
+    public void setIntPersonasList(List<IntPersonas> intPersonasList) {
+        this.intPersonasList = intPersonasList;
     }
 
     @XmlTransient

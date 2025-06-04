@@ -9,12 +9,9 @@ import java.util.Date;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
-import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
 import javax.persistence.Table;
@@ -26,7 +23,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author stive
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "hist_descargas")
@@ -34,6 +31,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 @NamedQueries({
     @NamedQuery(name = "HistDescargas.findAll", query = "SELECT h FROM HistDescargas h"),
     @NamedQuery(name = "HistDescargas.findById", query = "SELECT h FROM HistDescargas h WHERE h.id = :id"),
+    @NamedQuery(name = "HistDescargas.findByGnUsuariosId", query = "SELECT h FROM HistDescargas h WHERE h.gnUsuariosId = :gnUsuariosId"),
     @NamedQuery(name = "HistDescargas.findByTipo", query = "SELECT h FROM HistDescargas h WHERE h.tipo = :tipo"),
     @NamedQuery(name = "HistDescargas.findByEstado", query = "SELECT h FROM HistDescargas h WHERE h.estado = :estado"),
     @NamedQuery(name = "HistDescargas.findByFechaHoraSolicitud", query = "SELECT h FROM HistDescargas h WHERE h.fechaHoraSolicitud = :fechaHoraSolicitud"),
@@ -52,6 +50,10 @@ public class HistDescargas implements Serializable {
     @Basic(optional = false)
     @Column(name = "id")
     private Integer id;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "gn_usuarios_id")
+    private int gnUsuariosId;
     @Basic(optional = false)
     @NotNull
     @Column(name = "tipo")
@@ -86,9 +88,6 @@ public class HistDescargas implements Serializable {
     @Size(max = 128)
     @Column(name = "nombre")
     private String nombre;
-    @JoinColumn(name = "usuarios_id", referencedColumnName = "id")
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    private GnUsuarios usuariosId;
 
     public HistDescargas() {
     }
@@ -97,8 +96,9 @@ public class HistDescargas implements Serializable {
         this.id = id;
     }
 
-    public HistDescargas(Integer id, int tipo, int estado, int resgistrosTotal, int registrosProceso) {
+    public HistDescargas(Integer id, int gnUsuariosId, int tipo, int estado, int resgistrosTotal, int registrosProceso) {
         this.id = id;
+        this.gnUsuariosId = gnUsuariosId;
         this.tipo = tipo;
         this.estado = estado;
         this.resgistrosTotal = resgistrosTotal;
@@ -111,6 +111,14 @@ public class HistDescargas implements Serializable {
 
     public void setId(Integer id) {
         this.id = id;
+    }
+
+    public int getGnUsuariosId() {
+        return gnUsuariosId;
+    }
+
+    public void setGnUsuariosId(int gnUsuariosId) {
+        this.gnUsuariosId = gnUsuariosId;
     }
 
     public int getTipo() {
@@ -191,14 +199,6 @@ public class HistDescargas implements Serializable {
 
     public void setNombre(String nombre) {
         this.nombre = nombre;
-    }
-
-    public GnUsuarios getUsuariosId() {
-        return usuariosId;
-    }
-
-    public void setUsuariosId(GnUsuarios usuariosId) {
-        this.usuariosId = usuariosId;
     }
 
     @Override

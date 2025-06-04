@@ -29,7 +29,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author stive
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "int_tareas")
@@ -104,12 +104,12 @@ public class IntTareas implements Serializable {
     private Date fechaHoraModifica;
     @OneToMany(mappedBy = "intTareasId", fetch = FetchType.LAZY)
     private List<IntRecursoHistoricos> intRecursoHistoricosList;
-    @JoinColumn(name = "int_recursos_id", referencedColumnName = "id")
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    private IntRecursos intRecursosId;
     @JoinColumn(name = "personas_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private IntPersonas personasId;
+    @JoinColumn(name = "int_recursos_id", referencedColumnName = "id")
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    private IntRecursos intRecursosId;
 
     public IntTareas() {
     }
@@ -235,20 +235,20 @@ public class IntTareas implements Serializable {
         this.intRecursoHistoricosList = intRecursoHistoricosList;
     }
 
-    public IntRecursos getIntRecursosId() {
-        return intRecursosId;
-    }
-
-    public void setIntRecursosId(IntRecursos intRecursosId) {
-        this.intRecursosId = intRecursosId;
-    }
-
     public IntPersonas getPersonasId() {
         return personasId;
     }
 
     public void setPersonasId(IntPersonas personasId) {
         this.personasId = personasId;
+    }
+
+    public IntRecursos getIntRecursosId() {
+        return intRecursosId;
+    }
+
+    public void setIntRecursosId(IntRecursos intRecursosId) {
+        this.intRecursosId = intRecursosId;
     }
 
     @Override

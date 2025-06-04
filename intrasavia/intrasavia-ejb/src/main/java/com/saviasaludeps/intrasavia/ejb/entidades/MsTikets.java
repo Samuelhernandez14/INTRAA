@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author stive
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "ms_tikets")
@@ -132,8 +132,6 @@ public class MsTikets implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "msTiketsId", fetch = FetchType.LAZY)
-    private List<MsHistoricos> msHistoricosList;
     @JoinColumn(name = "gn_usuarios_id_responsable", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private GnUsuarios gnUsuariosIdResponsable;
@@ -149,10 +147,12 @@ public class MsTikets implements Serializable {
     @JoinColumn(name = "ms_solicitudes_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private MsSolicitudes msSolicitudesId;
-    @OneToMany(mappedBy = "msTiketsId", fetch = FetchType.LAZY)
-    private List<MsGestiones> msGestionesList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "msTiketsId", fetch = FetchType.LAZY)
+    private List<MsHistoricos> msHistoricosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "msTiketsId", fetch = FetchType.LAZY)
     private List<MsTiketCumplimientos> msTiketCumplimientosList;
+    @OneToMany(mappedBy = "msTiketsId", fetch = FetchType.LAZY)
+    private List<MsGestiones> msGestionesList;
     @OneToMany(mappedBy = "msTiketsId", fetch = FetchType.LAZY)
     private List<MsAdjuntos> msAdjuntosList;
 
@@ -328,15 +328,6 @@ public class MsTikets implements Serializable {
         this.fechaHoraModifica = fechaHoraModifica;
     }
 
-    @XmlTransient
-    public List<MsHistoricos> getMsHistoricosList() {
-        return msHistoricosList;
-    }
-
-    public void setMsHistoricosList(List<MsHistoricos> msHistoricosList) {
-        this.msHistoricosList = msHistoricosList;
-    }
-
     public GnUsuarios getGnUsuariosIdResponsable() {
         return gnUsuariosIdResponsable;
     }
@@ -378,12 +369,12 @@ public class MsTikets implements Serializable {
     }
 
     @XmlTransient
-    public List<MsGestiones> getMsGestionesList() {
-        return msGestionesList;
+    public List<MsHistoricos> getMsHistoricosList() {
+        return msHistoricosList;
     }
 
-    public void setMsGestionesList(List<MsGestiones> msGestionesList) {
-        this.msGestionesList = msGestionesList;
+    public void setMsHistoricosList(List<MsHistoricos> msHistoricosList) {
+        this.msHistoricosList = msHistoricosList;
     }
 
     @XmlTransient
@@ -393,6 +384,15 @@ public class MsTikets implements Serializable {
 
     public void setMsTiketCumplimientosList(List<MsTiketCumplimientos> msTiketCumplimientosList) {
         this.msTiketCumplimientosList = msTiketCumplimientosList;
+    }
+
+    @XmlTransient
+    public List<MsGestiones> getMsGestionesList() {
+        return msGestionesList;
+    }
+
+    public void setMsGestionesList(List<MsGestiones> msGestionesList) {
+        this.msGestionesList = msGestionesList;
     }
 
     @XmlTransient

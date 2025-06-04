@@ -31,7 +31,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author stive
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "fi_ordenes")
@@ -197,12 +197,12 @@ public class FiOrdenes implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
-    @JoinColumn(name = "areas_id", referencedColumnName = "id")
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    private IntAreas areasId;
     @JoinColumn(name = "empresas_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private GnEmpresas empresasId;
+    @JoinColumn(name = "areas_id", referencedColumnName = "id")
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    private IntAreas areasId;
     @JoinColumn(name = "solicita_id", referencedColumnName = "id")
     @ManyToOne(fetch = FetchType.LAZY)
     private IntPersonas solicitaId;
@@ -216,9 +216,9 @@ public class FiOrdenes implements Serializable {
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private IntProveedores proveedoresId;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "fiOrdenesId", fetch = FetchType.LAZY)
-    private List<FiAdjuntos> fiAdjuntosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "fiOrdenesId", fetch = FetchType.LAZY)
     private List<FiOrdenDetalles> fiOrdenDetallesList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "fiOrdenesId", fetch = FetchType.LAZY)
+    private List<FiAdjuntos> fiAdjuntosList;
 
     public FiOrdenes() {
     }
@@ -513,20 +513,20 @@ public class FiOrdenes implements Serializable {
         this.fechaHoraModifica = fechaHoraModifica;
     }
 
-    public IntAreas getAreasId() {
-        return areasId;
-    }
-
-    public void setAreasId(IntAreas areasId) {
-        this.areasId = areasId;
-    }
-
     public GnEmpresas getEmpresasId() {
         return empresasId;
     }
 
     public void setEmpresasId(GnEmpresas empresasId) {
         this.empresasId = empresasId;
+    }
+
+    public IntAreas getAreasId() {
+        return areasId;
+    }
+
+    public void setAreasId(IntAreas areasId) {
+        this.areasId = areasId;
     }
 
     public IntPersonas getSolicitaId() {
@@ -562,21 +562,21 @@ public class FiOrdenes implements Serializable {
     }
 
     @XmlTransient
-    public List<FiAdjuntos> getFiAdjuntosList() {
-        return fiAdjuntosList;
-    }
-
-    public void setFiAdjuntosList(List<FiAdjuntos> fiAdjuntosList) {
-        this.fiAdjuntosList = fiAdjuntosList;
-    }
-
-    @XmlTransient
     public List<FiOrdenDetalles> getFiOrdenDetallesList() {
         return fiOrdenDetallesList;
     }
 
     public void setFiOrdenDetallesList(List<FiOrdenDetalles> fiOrdenDetallesList) {
         this.fiOrdenDetallesList = fiOrdenDetallesList;
+    }
+
+    @XmlTransient
+    public List<FiAdjuntos> getFiAdjuntosList() {
+        return fiAdjuntosList;
+    }
+
+    public void setFiAdjuntosList(List<FiAdjuntos> fiAdjuntosList) {
+        this.fiAdjuntosList = fiAdjuntosList;
     }
 
     @Override

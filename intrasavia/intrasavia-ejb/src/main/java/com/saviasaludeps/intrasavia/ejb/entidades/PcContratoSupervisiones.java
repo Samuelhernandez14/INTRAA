@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author stive
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "pc_contrato_supervisiones")
@@ -94,7 +94,7 @@ public class PcContratoSupervisiones implements Serializable {
     private Date fechaHoraModifica;
     @JoinColumn(name = "personas_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    private IntPersonas personasId;
+    private Personas personasId;
     @JoinColumn(name = "pc_contratos_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private PcContratos pcContratosId;
@@ -197,11 +197,11 @@ public class PcContratoSupervisiones implements Serializable {
         this.fechaHoraModifica = fechaHoraModifica;
     }
 
-    public IntPersonas getPersonasId() {
+    public Personas getPersonasId() {
         return personasId;
     }
 
-    public void setPersonasId(IntPersonas personasId) {
+    public void setPersonasId(Personas personasId) {
         this.personasId = personasId;
     }
 

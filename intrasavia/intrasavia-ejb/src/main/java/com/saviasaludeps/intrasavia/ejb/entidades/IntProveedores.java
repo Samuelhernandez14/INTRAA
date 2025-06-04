@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author stive
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "int_proveedores")
@@ -144,7 +144,7 @@ public class IntProveedores implements Serializable {
     private List<FiOrdenes> fiOrdenesList;
     @OneToMany(mappedBy = "proveedoresId", fetch = FetchType.LAZY)
     private List<GpProyectos> gpProyectosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "proveedoresId", fetch = FetchType.LAZY)
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "intProveedoresId", fetch = FetchType.LAZY)
     private List<PcContratos> pcContratosList;
 
     public IntProveedores() {

@@ -318,7 +318,7 @@ public class HistDescargasServicio extends GenericoServicio implements HistDesca
             default:
                 break;
         }
-        obj.setUsuariosId(new Usuario(ent.getUsuariosId().getId()));
+        obj.setUsuariosId(new Usuario(ent.getGnUsuariosId()));
         obj.setEstadoStr(estado);
         obj.setFechaHoraSolicitud(ent.getFechaHoraSolicitud());
         obj.setFechaHoraInicio(ent.getFechaHoraInicio());
@@ -334,7 +334,7 @@ public class HistDescargasServicio extends GenericoServicio implements HistDesca
     public static HistDescargas castNegocioEntidad(HistDescarga obj) {
         HistDescargas per = new HistDescargas();
         per.setId(obj.getId());
-        per.setUsuariosId(new GnUsuarios(obj.getUsuariosId().getId()));
+        per.setGnUsuariosId(obj.getUsuariosId().getId());
         per.setTipo(obj.getTipo());
         per.setEstado(obj.getEstado());
         per.setFechaHoraInicio(obj.getFechaHoraInicio());

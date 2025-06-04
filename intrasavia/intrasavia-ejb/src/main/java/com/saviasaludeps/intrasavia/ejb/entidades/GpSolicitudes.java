@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author stive
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "gp_solicitudes")
@@ -64,7 +64,7 @@ public class GpSolicitudes implements Serializable {
     private Integer id;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 45)
+    @Size(min = 1, max = 256)
     @Column(name = "nombre")
     private String nombre;
     @Basic(optional = false)
@@ -129,9 +129,11 @@ public class GpSolicitudes implements Serializable {
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpSolicitudesId", fetch = FetchType.LAZY)
-    private List<GpSolicitudAdjuntos> gpSolicitudAdjuntosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpSolicitudesId", fetch = FetchType.LAZY)
     private List<GpSolicitudHistoricos> gpSolicitudHistoricosList;
+    @OneToMany(mappedBy = "gpSolicitudesId", fetch = FetchType.LAZY)
+    private List<GpTareas> gpTareasList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpSolicitudesId", fetch = FetchType.LAZY)
+    private List<GpSolicitudAdjuntos> gpSolicitudAdjuntosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpSolicitudesId", fetch = FetchType.LAZY)
     private List<GpSolicitudComentartios> gpSolicitudComentartiosList;
     @JoinColumn(name = "gp_sprints_id", referencedColumnName = "id")
@@ -315,21 +317,30 @@ public class GpSolicitudes implements Serializable {
     }
 
     @XmlTransient
-    public List<GpSolicitudAdjuntos> getGpSolicitudAdjuntosList() {
-        return gpSolicitudAdjuntosList;
-    }
-
-    public void setGpSolicitudAdjuntosList(List<GpSolicitudAdjuntos> gpSolicitudAdjuntosList) {
-        this.gpSolicitudAdjuntosList = gpSolicitudAdjuntosList;
-    }
-
-    @XmlTransient
     public List<GpSolicitudHistoricos> getGpSolicitudHistoricosList() {
         return gpSolicitudHistoricosList;
     }
 
     public void setGpSolicitudHistoricosList(List<GpSolicitudHistoricos> gpSolicitudHistoricosList) {
         this.gpSolicitudHistoricosList = gpSolicitudHistoricosList;
+    }
+
+    @XmlTransient
+    public List<GpTareas> getGpTareasList() {
+        return gpTareasList;
+    }
+
+    public void setGpTareasList(List<GpTareas> gpTareasList) {
+        this.gpTareasList = gpTareasList;
+    }
+
+    @XmlTransient
+    public List<GpSolicitudAdjuntos> getGpSolicitudAdjuntosList() {
+        return gpSolicitudAdjuntosList;
+    }
+
+    public void setGpSolicitudAdjuntosList(List<GpSolicitudAdjuntos> gpSolicitudAdjuntosList) {
+        this.gpSolicitudAdjuntosList = gpSolicitudAdjuntosList;
     }
 
     @XmlTransient
