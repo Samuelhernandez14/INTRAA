@@ -154,6 +154,14 @@
                         <p:panelGrid id="panelVer" style="width: 100%;">
                             <p:row>
                                 <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Id Solicitud"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:outputLabel value="#{solicitudBean.objeto.id}" title="#{solicitudBean.objeto.id}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Persona Solicitante"/>
                                 </p:column>
                                 <p:column class="ui-g-4">
@@ -410,7 +418,7 @@
                                         <p:outputLabel value="Nombre" for="nombre" />
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:inputText id="nombre" class="txtInputText" label="Nombre" value="#{solicitudBean.objeto.nombre}" size="30" maxlength="45" required="true" requiredMessage="Nombre: Este campo es obligatorio.">
+                                        <p:inputText id="nombre" class="txtInputText" label="Nombre" value="#{solicitudBean.objeto.nombre}" maxlength="45" required="true" requiredMessage="Nombre: Este campo es obligatorio.">
                                         </p:inputText>
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
@@ -490,7 +498,14 @@
                 <h:form id="frmEditar">
                     <p:scrollPanel mode="native" style="height:500px">
                         <p:panelGrid id="panelEditar" style="width: 100%;">
-                            <h:inputHidden id="id" value="#{solicitudBean.objeto.id}" />
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Id Solicitud"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:outputLabel value="#{solicitudBean.objeto.id}" title="#{solicitudBean.objeto.id}" />
+                                </p:column>
+                            </p:row>
                             <p:row>
                                 <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Persona Solicitante" for="solicitanteModificacion"/>
@@ -670,6 +685,14 @@
                     <p:scrollPanel mode="native" style="height:500px">
                         <p:panelGrid id="panelAutorizar" style="width: 100%;">
                             <p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Id Solicitud"/>
+                                    </p:column>
+                                    <p:column class="ui-g-10">
+                                        <p:outputLabel value="#{solicitudBean.objeto.id}" title="#{solicitudBean.objeto.id}" />
+                                    </p:column>
+                                </p:row>
                                 <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Persona Solicitante"/>
                                 </p:column>
@@ -867,7 +890,14 @@
                     <p:scrollPanel mode="native" style="height:500px">
                         <p:panel id="pSolicitud" header="Solicitud" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                             <p:panelGrid id="panelGestionarEncabezado">
-                                <h:inputHidden id="id" value="#{solicitudBean.objeto.id}" />
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Id Solicitud"/>
+                                    </p:column>
+                                    <p:column class="ui-g-10">
+                                        <p:outputLabel value="#{solicitudBean.objeto.id}" title="#{solicitudBean.objeto.id}" />
+                                    </p:column>
+                                </p:row>
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Persona Solicitante"/>
