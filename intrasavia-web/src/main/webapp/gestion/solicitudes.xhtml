@@ -300,7 +300,11 @@
                             </p:row>
                         </p:panelGrid>
                         <p:panel id="pHistorico" style="" class="tblModal" header="Historicos" collapsed="false" toggleable="true">
-                            <p:dataTable id="tablaHistoricos" var="historico" value="#{solicitudBean.objeto.listaSolicitudHistoricos}" widgetVar="tablaWidgetHistoricos" scrollable="true" emptyMessage="No se encontraron registros">
+                            <p:dataTable id="tablaHistoricos" var="historico" value="#{solicitudBean.objeto.listaSolicitudHistoricos}" widgetVar="tablaWidgetHistoricos" scrollable="true"               rows="10"
+                                         paginator="true" 
+                                         currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                                         paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}  {RowsPerPageDropdown}"
+                                         rowsPerPageTemplate="5,10,15" lazy="false" emptyMessage="No se encontraron registros">
                                 <p:column headerText="Tipo">
                                     <h:outputText value="#{historico.tipoStr}"/>
                                 </p:column>
@@ -410,8 +414,8 @@
                                         <p:outputLabel value="Nombre" for="nombre" />
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:inputText id="nombre" class="txtInputText" label="Nombre" value="#{solicitudBean.objeto.nombre}" size="30" maxlength="45" required="true" requiredMessage="Nombre: Este campo es obligatorio.">
-                                        </p:inputText>
+                                        <p:inputTextarea id="nombre" class="txtInputText" label="Nombre" value="#{solicitudBean.objeto.nombre}" size="30" maxlength="45" required="true" requiredMessage="Nombre: Este campo es obligatorio.">
+                                        </p:inputTextarea>
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Tipo" for="tipoSolicitudCreacion"/>
@@ -599,8 +603,12 @@
                         <p:panel id="pProcesos" header="Procesos afectados *" style="margin-bottom:10px;" collapsed="true" toggleable="true">
                             <p:inputTextarea id="procesoAfectadosCreacion" class="txtInputArea" label="Procesos Afectados" value="#{solicitudBean.objeto.procesosAfectados}" maxlength="1024" cols="100"/>
                         </p:panel>
-                        <p:panel id="pHistorico" style="" class="tblModal" header="Historicos" collapsed="false" toggleable="true">
-                            <p:dataTable id="tablaHistoricos" var="historico" value="#{solicitudBean.objeto.listaSolicitudHistoricos}" widgetVar="tablaWidgetHistoricos" scrollable="true" emptyMessage="No se encontraron registros">
+                        <p:panel id="pHistorico" class="tblModal" header="Historicos" collapsed="false" toggleable="true">
+                            <p:dataTable id="tablaHistoricos" var="historico" value="#{solicitudBean.objeto.listaSolicitudHistoricos}" widgetVar="tablaWidgetHistoricos" scrollable="true"               rows="10"
+                                         paginator="true" 
+                                         currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                                         paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}  {RowsPerPageDropdown}"
+                                         rowsPerPageTemplate="5,10,15" lazy="false" emptyMessage="No se encontraron registros">
                                 <p:column headerText="Tipo">
                                     <h:outputText value="#{historico.tipoStr}"/>
                                 </p:column>
@@ -808,7 +816,11 @@
                             </p:row>
                         </p:panelGrid>
                         <p:panel id="pHistorico" style="" class="tblModal" header="Historicos" collapsed="false" toggleable="true">
-                            <p:dataTable id="tablaHistoricos" var="historico" value="#{solicitudBean.objeto.listaSolicitudHistoricos}" widgetVar="tablaWidgetHistoricos" scrollable="true" emptyMessage="No se encontraron registros">
+                            <p:dataTable id="tablaHistoricos" var="historico" value="#{solicitudBean.objeto.listaSolicitudHistoricos}" widgetVar="tablaWidgetHistoricos" scrollable="true"               rows="10"
+                                         paginator="true" 
+                                         currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                                         paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}  {RowsPerPageDropdown}"
+                                         rowsPerPageTemplate="5,10,15" lazy="false" emptyMessage="No se encontraron registros">
                                 <p:column headerText="Tipo">
                                     <h:outputText value="#{historico.tipoStr}"/>
                                 </p:column>
@@ -959,7 +971,11 @@
                             <div align="right">
                                 <p:commandButton immediate="true" action="#{solicitudBean.ventanaComentario()}" icon="ui-icon-comment" value="Comentario" title="Agregar Comentario"/>
                             </div>
-                            <p:dataTable id="tablaHistoricos" var="historico" value="#{solicitudBean.objeto.listaSolicitudHistoricos}" widgetVar="tablaWidgetHistoricos" scrollable="true" emptyMessage="No se encontraron registros">
+                            <p:dataTable id="tablaHistoricos" var="historico" value="#{solicitudBean.objeto.listaSolicitudHistoricos}" widgetVar="tablaWidgetHistoricos" scrollable="true"               rows="10"
+                                         paginator="true" 
+                                         currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                                         paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}  {RowsPerPageDropdown}"
+                                         rowsPerPageTemplate="5,10,15" lazy="false" emptyMessage="No se encontraron registros">
                                 <p:column headerText="Tipo">
                                     <h:outputText value="#{historico.tipoStr}"/>
                                 </p:column>
