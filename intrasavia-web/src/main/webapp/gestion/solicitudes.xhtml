@@ -418,8 +418,8 @@
                                         <p:outputLabel value="Nombre" for="nombre" />
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:inputText id="nombre" class="txtInputText" label="Nombre" value="#{solicitudBean.objeto.nombre}" maxlength="45" required="true" requiredMessage="Nombre: Este campo es obligatorio.">
-                                        </p:inputText>
+                                        <p:inputTextarea id="nombre" class="txtInputText" label="Nombre" value="#{solicitudBean.objeto.nombre}" maxlength="128" required="true" requiredMessage="Nombre: Este campo es obligatorio.">
+                                        </p:inputTextarea>
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Tipo" for="tipoSolicitudCreacion"/>
@@ -689,14 +689,14 @@
                     <p:scrollPanel mode="native" style="height:500px">
                         <p:panelGrid id="panelAutorizar" style="width: 100%;">
                             <p:row>
-                                <p:row>
-                                    <p:column class="ui-widget-header ui-g-2">
-                                        <p:outputLabel value="Id Solicitud"/>
-                                    </p:column>
-                                    <p:column class="ui-g-10">
-                                        <p:outputLabel value="#{solicitudBean.objeto.id}" title="#{solicitudBean.objeto.id}" />
-                                    </p:column>
-                                </p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Id Solicitud"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:outputLabel value="#{solicitudBean.objeto.id}" title="#{solicitudBean.objeto.id}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
                                 <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Persona Solicitante"/>
                                 </p:column>
