@@ -70,7 +70,7 @@ public class SolicitudBean extends Url {
     private SolicitudAdjunto adjunto;
     private List<SolicitudAdjunto> listaAdjuntos;
     public final static int ESTADO_MAE_AUTORIZADO = 128;
-    public final static int ESTADO_MAE_CANCELADO = 418;
+    public final static int ESTADO_MAE_CANCELADO = 485;
 
     //Variables para sprint
     private ParamConsulta paramConsulta2;
