@@ -29,6 +29,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import javax.annotation.PostConstruct;
+import javax.faces.application.FacesMessage;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import javax.faces.context.ExternalContext;
@@ -382,8 +383,15 @@ public class SolicitudBean extends Url {
             this.objeto.setMaeEstado(ESTADO_MAE_AUTORIZADO);
             this.objeto.setPersonaAsignada(this.objeto.getPersonaSistema());
         } else {
-            this.objeto.setMaeEstado(ESTADO_MAE_CANCELADO);
-            this.objeto.setPersonaAsignada(this.objeto.getPersonaSolicitante());
+            if (objeto.getMaeEstado() != 129) {
+                this.objeto.setMaeEstado(ESTADO_MAE_CANCELADO);
+                this.objeto.setPersonaAsignada(this.objeto.getPersonaSolicitante());
+            } else {
+                FacesContext.getCurrentInstance().addMessage(null,
+                        new FacesMessage(FacesMessage.SEVERITY_WARN,
+                                "No se puede rechazar una solicitud autorizada", ""));
+                return;
+            }
         }
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_GUARDAR);

@@ -38,7 +38,7 @@ import org.apache.poi.util.IOUtils;
 public class SolicitudServicioImpl extends AccionesBO implements SolicitudServicioIface {
 
     public final static int ESTADO_MAE_AUTORIZADO = 128;
-    public final static int ESTADO_MAE_CANCELADO = 418;
+    public final static int ESTADO_MAE_CANCELADO = 485;
 
     private PersonaRemoto getPersonaRemoto() throws Exception {
         return (PersonaRemoto) RemotoEJB.getEJBRemoto("PersonaServicio", PersonaRemoto.class.getName());
