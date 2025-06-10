@@ -249,7 +249,7 @@
                                     <p:outputLabel value="Que" />
                                 </p:column>
                                 <p:column class="ui-g-10">
-                                    <p:outputLabel value="#{solicitudBean.objeto.que}" style="width: 100%"/>
+                                    <p:inputTextarea readonly="true" value="#{solicitudBean.objeto.que}" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
@@ -258,7 +258,7 @@
                                     <p:outputLabel value="Para" />
                                 </p:column>
                                 <p:column class="ui-g-10">
-                                    <p:outputLabel value="#{solicitudBean.objeto.para}" style="width: 100%"/>
+                                    <p:inputTextarea readonly="true" value="#{solicitudBean.objeto.para}" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
@@ -267,7 +267,7 @@
                                     <p:outputLabel value="Como" />
                                 </p:column>
                                 <p:column class="ui-g-10">
-                                    <p:outputLabel value="#{solicitudBean.objeto.como}" style="width: 100%"/>
+                                    <p:inputTextarea readonly="true" value="#{solicitudBean.objeto.como}" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
@@ -276,7 +276,7 @@
                                     <p:outputLabel value="Criterios de aceptación" />
                                 </p:column>
                                 <p:column class="ui-g-10">
-                                    <p:outputLabel value="#{solicitudBean.objeto.criteriosAceptacion}" style="width: 100%"/>
+                                    <p:inputTextarea readonly="true" value="#{solicitudBean.objeto.criteriosAceptacion}" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
@@ -285,7 +285,7 @@
                                     <p:outputLabel value="Procesos Afectados" />
                                 </p:column>
                                 <p:column class="ui-g-10">
-                                    <p:outputLabel value="#{solicitudBean.objeto.procesosAfectados}" style="width: 100%" />
+                                    <p:inputTextarea readonly="true" value="#{solicitudBean.objeto.procesosAfectados}" style="width: 100%" />
                                 </p:column>
                             </p:row>
 
@@ -684,7 +684,7 @@
             </p:dialog>
 
             <!-- Autorizar -->
-            <p:dialog header="Autorizar" widgetVar="dialogoAutorizar" appendTo="@(body)" modal="true">
+            <p:dialog header="Autorizar" widgetVar="dialogoAutorizar" appendTo="@(body)" modal="true" width="70%">
                 <h:form id="frmAutorizar">
                     <p:scrollPanel mode="native" style="height:500px">
                         <p:panelGrid id="panelAutorizar" style="width: 100%;">
@@ -773,10 +773,19 @@
 
                             <p:row>
                                 <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Sprint"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:outputLabel value="#{solicitudBean.objeto.gpSprintNombre}" title="#{solicitudBean.objeto.gpSprintNombre}" />
+                                </p:column>                          
+                            </p:row>
+
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Que" />
                                 </p:column>
                                 <p:column class="ui-g-10">
-                                    <p:outputLabel value="#{solicitudBean.objeto.que}" style="width: 100%"/>
+                                    <p:inputTextarea readonly="true" value="#{solicitudBean.objeto.que}" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
@@ -785,7 +794,7 @@
                                     <p:outputLabel value="Para" />
                                 </p:column>
                                 <p:column class="ui-g-10">
-                                    <p:outputLabel value="#{solicitudBean.objeto.para}" style="width: 100%"/>
+                                    <p:inputTextarea readonly="true" value="#{solicitudBean.objeto.para}" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
@@ -794,7 +803,7 @@
                                     <p:outputLabel value="Como" />
                                 </p:column>
                                 <p:column class="ui-g-10">
-                                    <p:outputLabel value="#{solicitudBean.objeto.como}" style="width: 100%"/>
+                                    <p:inputTextarea readonly="true" value="#{solicitudBean.objeto.como}" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
@@ -803,7 +812,7 @@
                                     <p:outputLabel value="Criterios de aceptación" />
                                 </p:column>
                                 <p:column class="ui-g-10">
-                                    <p:outputLabel value="#{solicitudBean.objeto.criteriosAceptacion}" style="width: 100%"/>
+                                    <p:inputTextarea readonly="true" value="#{solicitudBean.objeto.criteriosAceptacion}" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
@@ -812,7 +821,7 @@
                                     <p:outputLabel value="Procesos Afectados" />
                                 </p:column>
                                 <p:column class="ui-g-10">
-                                    <p:outputLabel value="#{solicitudBean.objeto.procesosAfectados}" style="width: 100%" />
+                                    <p:inputTextarea readonly="true" value="#{solicitudBean.objeto.procesosAfectados}" style="width: 100%" />
                                 </p:column>
                             </p:row>
 
