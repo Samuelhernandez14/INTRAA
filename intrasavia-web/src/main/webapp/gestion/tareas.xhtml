@@ -101,7 +101,7 @@
                             <p:column colspan="1" headerText="Asignado" class="leftAlign mw100" filterBy="#{obj.persona.id}">
                                 <f:facet name="filter" >
                                     <p:selectOneMenu id="personasFiltro" onchange="PF('tablaWidget').filter()"
-                                                      style="width:95%" filter="true" filterMatchMode="contains">
+                                                     style="width:95%" filter="true" filterMatchMode="contains">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{tareaBean.listaPersonasFiltro}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona.id}" />
                                     </p:selectOneMenu>
@@ -465,7 +465,7 @@
                                     </p:column>
                                     <p:column class="ui-g-4">
                                         <p:selectOneMenu id="proyecto" value="#{tareaBean.objeto.proyecto}" converter="proyectoConverterTarea"
-                                                          var="p" style="width:95%" filter="true" filterMatchMode="contains">
+                                                         var="p" style="width:95%" filter="true" filterMatchMode="contains">
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                             <f:selectItems value="#{tareaBean.listaProyectos}" var="proyecto" itemLabel="#{proyecto.nombre}" itemValue="#{proyecto}" />
                                             <p:column>
@@ -531,7 +531,7 @@
                                     </p:column>
                                     <p:column class="ui-g-4">
                                         <p:selectOneMenu id="agrupadorCreacion" label="Agrupador" value="#{tareaBean.objeto.agrupador}" converter="agrupadorConverterTarea"
-                                                          editable="fase" required="true" rendered="true"
+                                                         editable="fase" required="true" rendered="true"
                                                          requiredMessage="Carpeta : Este campo es obligatorio." >  
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                             <f:selectItems value="#{tareaBean.listaAgrupadores}" var="agrupador" itemValue="#{agrupador}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
@@ -579,9 +579,9 @@
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Nombre" for="nombre" />
                                     </p:column>
-                                    <p:column class="ui-g-4">
+                                    <p:column class="ui-g-10">
                                         <p:inputTextarea id="nombre" label="Nombre" value="#{tareaBean.objeto.nombre}" maxlength="128"
-                                                     required="true" style="width:98%;padding-right:3px;">
+                                                         required="true" style="width:98%;padding-right:3px;">
                                         </p:inputTextarea>
                                     </p:column>
                                 </p:row>
@@ -594,7 +594,7 @@
                                                          actionListener="#{tareaBean.editarAsignado()}" value="Seleccionar" icon="ui-icon-clock" immediate="true">
                                             <p:confirm header="Confirmación" message="Usted ya ha seleccionado el responsable para esta tarea si continua deberá elegir nuevamente, ¿Está seguro que desea continuar?  " icon="ui-icon-alert" disabled="#{tareaBean.confirmarPersona}" />
                                         </p:commandButton>
-                                            <p:outputLabel value="#{tareaBean.personasSeleccionadasLength} persona(s) seleccionada(s)" id="textoAsignado"/>
+                                        <p:outputLabel value="#{tareaBean.personasSeleccionadasLength} persona(s) seleccionada(s)" id="textoAsignado"/>
                                     </p:column>
                                 </p:row>
                                 <p:row>                            
@@ -773,10 +773,12 @@
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Nombre" for="nombre" />
                                     </p:column>
-                                    <p:column class="ui-g-4">
-                                        <p:inputText id="nombre" label="Nombre" value="#{tareaBean.objeto.nombre}" size="64" maxlength="64" required="true">
-                                        </p:inputText>
+                                    <p:column class="ui-g-10">
+                                        <p:inputTextarea id="nombre" label="Nombre" value="#{tareaBean.objeto.nombre}" maxlength="128" required="true">
+                                        </p:inputTextarea>
                                     </p:column>
+                                </p:row>
+                                <p:row>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Asignado" for="asignado"/>
                                     </p:column>
@@ -1541,7 +1543,7 @@
                                 </p:column>
                                 <p:column class="ui-g-10">
                                     <p:selectOneMenu id="areas" value="#{tareaBean.objeto.area}"
-                                                      var="a" style="width:95%;min-width:100px;" filter="true" filterMatchMode="contains" converter="areaConverterTarea">
+                                                     var="a" style="width:95%;min-width:100px;" filter="true" filterMatchMode="contains" converter="areaConverterTarea">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{tareaBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}"/>
                                         <p:ajax listener="#{tareaBean.cargarPersonasFiltro(tareaBean.objeto.area.id)}" update="personasFiltro" />
@@ -1561,7 +1563,7 @@
                                 </p:column>
                                 <p:column class="ui-g-10">
                                     <p:selectOneMenu id="personasFiltro" value="#{tareaBean.objeto.persona}" required="true"
-                                                      var="per" style="width:99%;min-width:100px;" filter="true" filterMatchMode="contains" converter="personaConverterTarea">
+                                                     var="per" style="width:99%;min-width:100px;" filter="true" filterMatchMode="contains" converter="personaConverterTarea">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{tareaBean.listaPersonas}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona}" />
                                         <p:ajax update="datosNuevoAsignado" />

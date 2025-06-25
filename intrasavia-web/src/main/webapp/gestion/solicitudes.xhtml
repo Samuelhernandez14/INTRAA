@@ -1126,7 +1126,7 @@
                                         <p:outputLabel value="Descripcion" for="descripcionComentario" />
                                     </p:column>
                                     <p:column class="ui-g-10">
-                                        <p:inputTextarea id="descripcionComentario" rows="3" cols="100" label="Descripción" value="#{solicitudBean.objetoHistorico.descripcion}"  required="true" requiredMessage="Descripción: Este campo es obligatorio.">
+                                        <p:inputTextarea id="descripcionComentario" rows="3" cols="100" label="Descripción" value="#{solicitudBean.objetoHistorico.descripcion}"  required="true" requiredMessage="Descripción: Este campo es obligatorio." maxlength="4096">
                                         </p:inputTextarea>
                                     </p:column>
                                 </p:row>
