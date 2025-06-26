@@ -1,4 +1,3 @@
-
 package com.saviasaludeps.intrasavia.web.gestion.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.gestion.Actividad;
@@ -550,6 +549,17 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
     private void gestionar(TareaBean bean) {
         try {
             Tarea tarea = getTareaRemoto().consultar(bean.getObjeto().getId());
+            if (tarea.getSolicitud() != null && tarea.getSolicitud().getId() != null) {
+                try {
+                    SolicitudRemoto solicitudRemoto = getSolicitudRemoto();
+                    Solicitud solicitudCompleta = solicitudRemoto.consultar(tarea.getSolicitud().getId());
+                    if (solicitudCompleta != null) {
+                        tarea.setSolicitud(solicitudCompleta);
+                    }
+                } catch (Exception ex) {
+                    bean.addError("No se pudo cargar la información de la solicitud: " + ex.getMessage());
+                }
+            }
             bean.setEstadoAnterior(tarea.getEstado());
             //ACTIVIDADES
             List<Actividad> listaActividades = getActividadRemoto().consultarTodas(
