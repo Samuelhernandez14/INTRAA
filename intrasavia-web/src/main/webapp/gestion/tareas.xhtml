@@ -278,6 +278,51 @@
                             </p:panelGrid>
                         </p:panel>
 
+                        <!-- PANEL VER SOLIICITUD-->
+                        <p:panel id="pnlSolicitud" header="Solicitud" style="margin-bottom:10px;" toggleable="true">
+                            <div align="right">
+                                <p:commandButton rendered="#{tareaBean.accionAdicional1}" immediate="true" action="#{tareaBean.listarSolicitudCrear()}" icon="ui-icon-script " title="Solicitud"/>
+                            </div>
+                            <p:panelGrid id="panelCrearSolicitud">
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Nombre" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.nombre}" />
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Prioridad" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.prioridadStr}" />
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Tipo" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.tipoStr}" />
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Estado" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{tareaBean.getNombreEstadoSolicitud(tareaBean.objeto.solicitud.maeEstado)}" />
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Persona Asignada" />
+                                    </p:column>
+                                    <p:column class="ui-g-10">
+                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.personaAsignada.nombreCompleto}" />
+                                    </p:column>
+                                </p:row>
+                            </p:panelGrid>
+                        </p:panel>
+
                         <p:panel id="pTarea" header="Tarea" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                             <p:panelGrid id="panelTarea" style="width:100%;margin:10px 0px;">
                                 <p:row>

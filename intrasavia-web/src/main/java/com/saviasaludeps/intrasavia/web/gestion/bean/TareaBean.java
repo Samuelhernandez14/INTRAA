@@ -82,6 +82,7 @@ public class TareaBean extends Url {
     private List<Solicitud> listaSolicitudes;
     private HashMap<Integer, Solicitud> hashSolicitudes;
     private LazyDataModel<Solicitud> lazySolicitud;
+    private Solicitud solicitud;
 
     public TareaBean() {
         this.objeto = new Tarea();
@@ -960,5 +961,15 @@ public class TareaBean extends Url {
     public void setLazySolicitud(LazyDataModel<Solicitud> lazySolicitud) {
         this.lazySolicitud = lazySolicitud;
     }
+
+    public Solicitud getSolicitud() {
+        return solicitud;
+    }
+
+    public void setSolicitud(Solicitud solicitud) {
+        this.solicitud = solicitud;
+    }
+    
+    
 
 }

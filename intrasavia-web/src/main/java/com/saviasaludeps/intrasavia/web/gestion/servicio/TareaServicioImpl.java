@@ -209,6 +209,18 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                 }
             }
             bean.setListaPersonaActividades(listaPersonasActividad);
+            // ASignar solicitud
+            if (tarea.getSolicitud() != null && tarea.getSolicitud().getId() != null) {
+                try {
+                    SolicitudRemoto solicitudRemoto = getSolicitudRemoto();
+                    Solicitud solicitudCompleta = solicitudRemoto.consultar(tarea.getSolicitud().getId());
+                    if (solicitudCompleta != null) {
+                        tarea.setSolicitud(solicitudCompleta);
+                    }
+                } catch (Exception ex) {
+                    bean.addError("No se pudo cargar la información de la solicitud: " + ex.getMessage());
+                }
+            }
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
