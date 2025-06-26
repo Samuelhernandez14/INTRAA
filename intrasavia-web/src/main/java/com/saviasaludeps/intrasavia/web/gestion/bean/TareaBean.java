@@ -215,6 +215,15 @@ public class TareaBean extends Url {
         PrimeFaces.current().executeScript("PF('dialogoSolicitudCrear').show()");
     }
 
+    public void listarSolicitudEditar() {
+        super.setAccion(Url.ACCION_ADICIONAL_1);
+        super.setDoAccion(Url.ACCION_LISTAR);
+        consultarSolicitud();
+        getTareaServicio().Accion(this);
+        PrimeFaces.current().ajax().update("frmSolicitudEditar");
+        PrimeFaces.current().executeScript("PF('dialogoSolicitudEditar').show()");
+    }
+
     public void consultarSolicitud() {
         this.setParamConsultaSolicitudes(new ParamConsulta());
         this.getParamConsultaSolicitudes().setEmpresaId(super.getConexion().getEmpresa().getId());
@@ -234,6 +243,22 @@ public class TareaBean extends Url {
         PrimeFaces.current().executeScript("PF('tablaWidget').clearFilters();");
         PrimeFaces.current().executeScript("PF('dialogoSolicitudCrear').hide();");
         PrimeFaces.current().ajax().update("frmCrear:pnlSolicitud");
+    }
+
+    public void onRowSelectEditar(SelectEvent event) {
+        Solicitud solicitud = (Solicitud) event.getObject();
+        this.getObjeto().setSolicitud(solicitud);
+        super.setAccion(ACCION_ADICIONAL_1);
+        super.setDoAccion(ACCION_LISTAR);
+        getTareaServicio().Accion(this);
+        if (getErrores().size() >= 1) {
+            generarMensajes();
+            return;
+        }
+        setParamConsultaSolicitudes(new ParamConsulta());
+        PrimeFaces.current().executeScript("PF('tablaWidget').clearFilters();");
+        PrimeFaces.current().executeScript("PF('dialogoSolicitudEditar').hide();");
+        PrimeFaces.current().ajax().update("frmEditar:pnlSolicitud");
     }
 
     public String getNombreEstadoSolicitud(Integer maeEstado) {
@@ -969,7 +994,5 @@ public class TareaBean extends Url {
     public void setSolicitud(Solicitud solicitud) {
         this.solicitud = solicitud;
     }
-    
-    
 
 }
