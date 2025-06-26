@@ -1,10 +1,12 @@
 package com.saviasaludeps.intrasavia.web.gestion.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.gestion.Actividad;
 import com.saviasaludeps.intrasavia.dominio.gestion.Adjunto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
+import com.saviasaludeps.intrasavia.dominio.gestion.Solicitud;
 import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
@@ -31,6 +33,7 @@ import org.primefaces.event.FileUploadEvent;
 import org.primefaces.model.LazyDataModel;
 import java.util.Calendar;
 import org.primefaces.PrimeFaces;
+import org.primefaces.event.SelectEvent;
 import org.primefaces.event.UnselectEvent;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.SortMeta;
@@ -74,6 +77,13 @@ public class TareaBean extends Url {
     private String motivoReasignacion;
     private Boolean confirmarPersona;
 
+    //Solicitudes 
+    private ParamConsulta paramConsultaSolicitudes;
+    private List<Solicitud> listaSolicitudes;
+    private HashMap<Integer, Solicitud> hashSolicitudes;
+    private LazyDataModel<Solicitud> lazySolicitud;
+    private Solicitud solicitud;
+
     public TareaBean() {
         this.objeto = new Tarea();
         Modulo mod = super.validarModulo(Modulo.ID_TAREAS);
@@ -88,9 +98,9 @@ public class TareaBean extends Url {
                 super.getParamConsulta().setUsuarioId(super.getConexion().getUsuario().getId());
             }
             lazyTarea = new LazyDataModel<Tarea>() {
-                
+
                 private List<Tarea> tareas;
-                
+
                 @Override
                 public int count(Map<String, FilterMeta> filtros) {
                     return getParamConsulta().getCantidadRegistros();
@@ -125,6 +135,45 @@ public class TareaBean extends Url {
                 }
 
             };
+
+            lazySolicitud = new LazyDataModel<Solicitud>() {
+                private List<Solicitud> solicitudes;
+
+                @Override
+                public int count(Map<String, FilterMeta> filtros) {
+                    return getParamConsultaSolicitudes().getCantidadRegistros();
+                }
+
+                @Override
+                public List<Solicitud> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
+                    getParamConsultaSolicitudes().setPrimerRegistro(primerRegistro);
+                    getParamConsultaSolicitudes().setRegistrosPagina(registrosPagina);
+                    getParamConsultaSolicitudes().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
+                    getParamConsultaSolicitudes().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
+                    refrescarSolicitud();
+                    solicitudes = getListaSolicitudes();
+                    setRowCount(getParamConsultaSolicitudes().getCantidadRegistros());
+                    return solicitudes;
+                }
+
+                @Override
+                public String getRowKey(Solicitud solicitud) {
+                    return solicitud.getId().toString();
+                }
+
+                @Override
+                public Solicitud getRowData(String solicitudId) {
+                    Integer id = Integer.valueOf(solicitudId);
+                    for (Solicitud solicitud : solicitudes) {
+                        if (id.equals(solicitud.getId())) {
+                            return solicitud;
+                        }
+                    }
+
+                    return null;
+                }
+
+            };
         }
     }
 
@@ -146,9 +195,67 @@ public class TareaBean extends Url {
         getTareaServicio().Accion(this);
     }
 
+    public void refrescarSolicitud() {
+        super.setAccion(ACCION_ADICIONAL_1);
+        super.setDoAccion(ACCION_LISTAR);
+        getTareaServicio().Accion(this);
+    }
+
     public void listar() {
         super.setAccion(Url.ACCION_LISTAR);
         procesoFinal();
+    }
+
+    public void listarSolicitudCrear() {
+        super.setAccion(Url.ACCION_ADICIONAL_1);
+        super.setDoAccion(Url.ACCION_LISTAR);
+        consultarSolicitud();
+        getTareaServicio().Accion(this);
+        PrimeFaces.current().ajax().update("frmSolicitudCrear");
+        PrimeFaces.current().executeScript("PF('dialogoSolicitudCrear').show()");
+    }
+
+    public void consultarSolicitud() {
+        this.setParamConsultaSolicitudes(new ParamConsulta());
+        this.getParamConsultaSolicitudes().setEmpresaId(super.getConexion().getEmpresa().getId());
+    }
+
+    public void onRowSelectCrear(SelectEvent event) {
+        Solicitud solicitud = (Solicitud) event.getObject();
+        this.getObjeto().setSolicitud(solicitud);
+        super.setAccion(ACCION_ADICIONAL_1);
+        super.setDoAccion(ACCION_LISTAR);
+        getTareaServicio().Accion(this);
+        if (getErrores().size() >= 1) {
+            generarMensajes();
+            return;
+        }
+        setParamConsultaSolicitudes(new ParamConsulta());
+        PrimeFaces.current().executeScript("PF('tablaWidget').clearFilters();");
+        PrimeFaces.current().executeScript("PF('dialogoSolicitudCrear').hide();");
+        PrimeFaces.current().ajax().update("frmCrear:pnlSolicitud");
+    }
+
+    public String getNombreEstadoSolicitud(Integer maeEstado) {
+        if (maeEstado == null) {
+            return "";
+        }
+        switch (maeEstado) {
+            case 128:
+                return "Autorizado";
+            case 129:
+                return "Creado";
+            case 130:
+                return "En Desarrollo";
+            case 131:
+                return "Priorizado";
+            case 133:
+                return "Terminado";
+            case 485:
+                return "Rechazado";
+            default:
+                return "Desconocido";
+        }
     }
 
     public void ver(int id) {
@@ -295,7 +402,7 @@ public class TareaBean extends Url {
             Integer proyectoId = Integer.parseInt(getParamConsulta().getFiltros().get("proyecto.id").toString());
             if (proyectoId != null) {
                 listaAgrupadoresFiltro = getTareaServicio().consultarAgrupadoresPorProyecto(proyectoId);
-            }            
+            }
         } catch (Exception ex) {
             addError("Error cargando las carpetas: " + ex.toString());
         }
@@ -360,7 +467,7 @@ public class TareaBean extends Url {
         PrimeFaces.current().ajax().update("frmCrear:confirmarAsignado");
         PrimeFaces.current().executeScript("PF('dialogoAsignar').hide()");
     }
-    
+
     public void editarAsignadoLista(int id) {
         getObjeto().setId(id);
         super.setAccion(ACCION_ADICIONAL_3);
@@ -484,7 +591,7 @@ public class TareaBean extends Url {
 
     public void guardarActividad() {
         if (actividad.getTipo() == 0) {
-            if (actividad.getTiempo()<Actividad.TIEMPO_MINIMO) {
+            if (actividad.getTiempo() < Actividad.TIEMPO_MINIMO) {
                 addError("El tiempo minimo para una actividad es de 30 minutos");
                 generarMensajes();
                 return;
@@ -822,5 +929,47 @@ public class TareaBean extends Url {
         }
         return true;
     }
+
+    public ParamConsulta getParamConsultaSolicitudes() {
+        return paramConsultaSolicitudes;
+    }
+
+    public void setParamConsultaSolicitudes(ParamConsulta paramConsultaSolicitudes) {
+        this.paramConsultaSolicitudes = paramConsultaSolicitudes;
+    }
+
+    public List<Solicitud> getListaSolicitudes() {
+        return listaSolicitudes;
+    }
+
+    public void setListaSolicitudes(List<Solicitud> listaSolicitudes) {
+        this.listaSolicitudes = listaSolicitudes;
+    }
+
+    public HashMap<Integer, Solicitud> getHashSolicitudes() {
+        return hashSolicitudes;
+    }
+
+    public void setHashSolicitudes(HashMap<Integer, Solicitud> hashSolicitudes) {
+        this.hashSolicitudes = hashSolicitudes;
+    }
+
+    public LazyDataModel<Solicitud> getLazySolicitud() {
+        return lazySolicitud;
+    }
+
+    public void setLazySolicitud(LazyDataModel<Solicitud> lazySolicitud) {
+        this.lazySolicitud = lazySolicitud;
+    }
+
+    public Solicitud getSolicitud() {
+        return solicitud;
+    }
+
+    public void setSolicitud(Solicitud solicitud) {
+        this.solicitud = solicitud;
+    }
+    
+    
 
 }

@@ -4,6 +4,7 @@ import com.saviasaludeps.intrasavia.dominio.gestion.Actividad;
 import com.saviasaludeps.intrasavia.dominio.gestion.Adjunto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
+import com.saviasaludeps.intrasavia.dominio.gestion.Solicitud;
 import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.GpConfiguracion;
@@ -14,6 +15,7 @@ import com.saviasaludeps.intrasavia.negocio.gestion.AgrupadorRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.negocio.gestion.ProyectoRemoto;
+import com.saviasaludeps.intrasavia.negocio.gestion.SolicitudRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.TareaRemoto;
 import com.saviasaludeps.intrasavia.negocio.registro.AreaRemoto;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
@@ -74,6 +76,11 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
         return (CalendarioRemoto) RemotoEJB.getEJBRemoto("CalendarioServicio", CalendarioRemoto.class.getName());
     }
 
+    //Remoto de Solicitud
+    private SolicitudRemoto getSolicitudRemoto() throws Exception {
+        return (SolicitudRemoto) RemotoEJB.getEJBRemoto("SolicitudServicio", SolicitudRemoto.class.getName());
+    }
+
     @Override
     public void Accion(TareaBean bean) {
         if (super.ValidarSesion(bean)) {
@@ -100,6 +107,11 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                     borrar(bean);
                     break;
                 case Url.ACCION_ADICIONAL_1:
+                    switch (bean.getDoAccion()) {
+                        case Url.ACCION_LISTAR:
+                            listarSolicitud(bean);
+                            break;
+                    }
                     break;
                 case Url.ACCION_ADICIONAL_2:
                     switch (bean.getDoAccion()) {
@@ -131,6 +143,15 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             cargas(bean);
         } else {
             System.err.println("Sesion inactiva");
+        }
+    }
+
+    private void listarSolicitud(TareaBean bean) {
+        try {
+            bean.getParamConsultaSolicitudes().setCantidadRegistros(getSolicitudRemoto().consultarCantidadLista(bean.getParamConsultaSolicitudes()));
+            bean.setListaSolicitudes(getSolicitudRemoto().consultarLista(bean.getParamConsultaSolicitudes()));
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
         }
     }
 
@@ -188,6 +209,18 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                 }
             }
             bean.setListaPersonaActividades(listaPersonasActividad);
+            // ASignar solicitud
+            if (tarea.getSolicitud() != null && tarea.getSolicitud().getId() != null) {
+                try {
+                    SolicitudRemoto solicitudRemoto = getSolicitudRemoto();
+                    Solicitud solicitudCompleta = solicitudRemoto.consultar(tarea.getSolicitud().getId());
+                    if (solicitudCompleta != null) {
+                        tarea.setSolicitud(solicitudCompleta);
+                    }
+                } catch (Exception ex) {
+                    bean.addError("No se pudo cargar la información de la solicitud: " + ex.getMessage());
+                }
+            }
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -322,7 +355,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                 bean.getObjeto().setId(null);
                 Persona persona = getPersonaRemoto().consultar(bean.getPersonasSeleccionadas()[x]);
                 bean.getObjeto().setPersona(persona);
-                
+
                 if (bean.getObjeto().getRecurrencia() != Tarea.RECURRENCIA_NO_RECURRENTE) {
                     bean.getObjeto().setEstado(Tarea.ESTADO_EN_PROCESO);
                 } else {
@@ -369,10 +402,10 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             bean.setListaAdjuntos(new ArrayList<Adjunto>());
             if (bean.getObjeto().getRecurrencia() == Tarea.RECURRENCIA_NO_RECURRENTE) {
                 String asunto = "Tarea Asignada";
-                String mensaje = "El usuario "+bean.getObjeto().getPersona().getNombreCompleto() 
-                        + " le asigno la tarea "+bean.getObjeto().getId()
-                        + " - "+bean.getObjeto().getNombre();
-                enviarCorreo(bean.getObjeto().getPersona().getCorreoElectronico(),asunto,mensaje);
+                String mensaje = "El usuario " + bean.getObjeto().getPersona().getNombreCompleto()
+                        + " le asigno la tarea " + bean.getObjeto().getId()
+                        + " - " + bean.getObjeto().getNombre();
+                enviarCorreo(bean.getObjeto().getPersona().getCorreoElectronico(), asunto, mensaje);
             }
             NotificacionesGP notificaciones = new NotificacionesGP();
             notificaciones.procesarNotificacion(null, bean.getObjeto(), null,
@@ -806,6 +839,15 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             }
             bean.setListaPersonasFiltro(listaPersonas);
             bean.setHashPersonas(hashPersonas);
+            // CARGAR SOLICITUDES 
+            HashMap<Integer, Solicitud> hashSolicitudes = new HashMap();
+            List<Solicitud> listaSolicitudes = getSolicitudRemoto().consultarTodos(bean.getConexion().getEmpresa().getId(), bean.getConexion().getUsuario().getId());
+            for (Solicitud solicitud : listaSolicitudes) {
+                hashSolicitudes.put(solicitud.getId(), solicitud);
+            }
+            bean.setListaSolicitudes(listaSolicitudes);
+            bean.setHashSolicitudes(hashSolicitudes);
+
         } catch (Exception ex) {
             bean.addError(ex.getMessage());
         }
@@ -893,11 +935,11 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             bean.auditoriaGuardar(actividad);
             getActividadRemoto().insertar(actividad);
             String asunto = "Tarea cambio de estado";
-            String mensaje = "La tarea "+bean.getObjeto().getId()
-                    + " - "+bean.getObjeto().getNombre()
-                    + " paso a estado "+bean.getObjeto().getEstadoStr();
-            enviarCorreo(bean.getObjeto().getPersona().getCorreoElectronico(),asunto,mensaje);
-        }            
+            String mensaje = "La tarea " + bean.getObjeto().getId()
+                    + " - " + bean.getObjeto().getNombre()
+                    + " paso a estado " + bean.getObjeto().getEstadoStr();
+            enviarCorreo(bean.getObjeto().getPersona().getCorreoElectronico(), asunto, mensaje);
+        }
     }
 
     private void enviarCorreoAsignacion(Tarea tarea) {
@@ -987,10 +1029,10 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
     public boolean isSetPersona(final List<Persona> list, final int id) {
         return list.stream().filter(o -> o.getId() == id).findFirst().isPresent();
     }
-    
+
     public void enviarCorreo(String email, String asunto, String mensaje) {
         try {
-            Correo correo = new Correo(email,asunto,mensaje);
+            Correo correo = new Correo(email, asunto, mensaje);
             correo.run();
         } catch (Exception e) {
         }

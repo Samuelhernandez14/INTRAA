@@ -10,12 +10,14 @@ import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.gestion.Adjunto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
+import com.saviasaludeps.intrasavia.dominio.gestion.Solicitud;
 import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpAdjuntos;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpAgrupadores;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpProyectos;
+import com.saviasaludeps.intrasavia.ejb.entidades.GpSolicitudes;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpTareas;
 import com.saviasaludeps.intrasavia.ejb.entidades.IntPersonas;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
@@ -42,7 +44,7 @@ import javax.persistence.TemporalType;
 @Remote(TareaRemoto.class)
 @Local(TareaLocal.class)
 public class TareaServicio extends GenericoServicio implements TareaLocal, TareaRemoto {
-    
+
     private static final SimpleDateFormat formatoCorto = new SimpleDateFormat("yyyy-MM-dd");
 
     @Override
@@ -134,12 +136,12 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
             //Fecha
             if (paramConsulta.getParametroConsulta5() != null
                     && paramConsulta.getParametroConsulta6() != null) {
-                strQuery += "AND t.fechaHoraCrea BETWEEN '"+formatoCorto.format(paramConsulta.getParametroConsulta5())+" 00:00:00'"
-                        + " AND '"+formatoCorto.format(paramConsulta.getParametroConsulta6())+" 23:59:59' ";
+                strQuery += "AND t.fechaHoraCrea BETWEEN '" + formatoCorto.format(paramConsulta.getParametroConsulta5()) + " 00:00:00'"
+                        + " AND '" + formatoCorto.format(paramConsulta.getParametroConsulta6()) + " 23:59:59' ";
             } else if (paramConsulta.getParametroConsulta5() != null) {
-                strQuery += "AND t.fechaHoraCrea >= '"+formatoCorto.format(paramConsulta.getParametroConsulta5())+" 00:00:00'";
+                strQuery += "AND t.fechaHoraCrea >= '" + formatoCorto.format(paramConsulta.getParametroConsulta5()) + " 00:00:00'";
             } else if (paramConsulta.getParametroConsulta6() != null) {
-                strQuery += "AND t.fechaHoraCrea <= '"+formatoCorto.format(paramConsulta.getParametroConsulta6())+" 23:59:59' ";
+                strQuery += "AND t.fechaHoraCrea <= '" + formatoCorto.format(paramConsulta.getParametroConsulta6()) + " 23:59:59' ";
             }
 
             Query query = getEntityManager().createQuery(strQuery);
@@ -153,7 +155,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                     query.setParameter("area_cargo_id", (int) paramConsulta.getParametroConsulta3());
                 }
             }
-            
+
             cant = (int) (long) query.getSingleResult();
         } catch (NoResultException e) {
             cant = 0;
@@ -261,14 +263,14 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
             //Fecha
             if (paramConsulta.getParametroConsulta5() != null
                     && paramConsulta.getParametroConsulta6() != null) {
-                strQuery += "AND t.fechaHoraCrea BETWEEN '"+formatoCorto.format(paramConsulta.getParametroConsulta5())+" 00:00:00'"
-                        + " AND '"+formatoCorto.format(paramConsulta.getParametroConsulta6())+" 23:59:59' ";
+                strQuery += "AND t.fechaHoraCrea BETWEEN '" + formatoCorto.format(paramConsulta.getParametroConsulta5()) + " 00:00:00'"
+                        + " AND '" + formatoCorto.format(paramConsulta.getParametroConsulta6()) + " 23:59:59' ";
             } else if (paramConsulta.getParametroConsulta5() != null) {
-                strQuery += "AND t.fechaHoraCrea >= '"+formatoCorto.format(paramConsulta.getParametroConsulta5())+" 00:00:00'";
+                strQuery += "AND t.fechaHoraCrea >= '" + formatoCorto.format(paramConsulta.getParametroConsulta5()) + " 00:00:00'";
             } else if (paramConsulta.getParametroConsulta6() != null) {
-                strQuery += "AND t.fechaHoraCrea <= '"+formatoCorto.format(paramConsulta.getParametroConsulta6())+" 23:59:59' ";
+                strQuery += "AND t.fechaHoraCrea <= '" + formatoCorto.format(paramConsulta.getParametroConsulta6()) + " 23:59:59' ";
             }
-            
+
             strQuery += "ORDER BY ";
             if (paramConsulta.getOrden() != null) {
                 strQuery += "t." + paramConsulta.getOrden() + " "
@@ -528,6 +530,12 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
     public static Tarea castEntidadNegocio(GpTareas per) {
         Tarea obj = new Tarea();
         obj.setId(per.getId());
+        if (per.getGpSolicitudesId() != null) {
+            Solicitud solicitud = new Solicitud();
+            solicitud.setId(per.getGpSolicitudesId().getId());
+            obj.setSolicitud(solicitud);
+        }
+
         if (per.getPersonasId() != null) {
             Persona persona = new Persona(per.getPersonasId().getId(), per.getPersonasId().getNombreCompleto());
             if (per.getPersonasId().getUsuariosId() != null) {
@@ -635,6 +643,9 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
         per.setId(obj.getId());
         if (obj.getPersona() != null) {
             per.setPersonasId(new IntPersonas(obj.getPersona().getId()));
+        }
+        if (obj.getSolicitud() != null && obj.getSolicitud().getId() != null) {
+            per.setGpSolicitudesId(new GpSolicitudes(obj.getSolicitud().getId()));
         }
         per.setPersonasIdCrea(new IntPersonas(obj.getPersonaCrea().getId()));
         per.setRecurrencia(obj.getRecurrencia());

@@ -134,6 +134,25 @@ public class Solicitud extends Auditoria implements Serializable  {
         return _str;
     }
 
+    public String getMaeEstadoStr() {
+        switch (maeEstado) {
+            case 128:
+                return "Autorizado";
+            case 129:
+                return "Creado";
+            case 130:
+                return "En Desarrollo";
+            case 131:
+                return "Priorizado";
+            case 133:
+                return "Terminado";
+            case 485:
+                return "Rechazado";
+            default:
+                return "Desconocido";
+        }
+    }
+
     public SolicitudHistorico getSolicitudHistorico() {
         if (solicitudHistorico == null) {
             solicitudHistorico = new SolicitudHistorico();

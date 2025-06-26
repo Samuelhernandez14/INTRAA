@@ -53,6 +53,9 @@ public class Tarea extends Auditoria {
     private Persona personaCrea;
     private Area area;
     private int recurrenciaDuracionTarea;
+    //Solicitudes
+    private Solicitud solicitud;
+    private String solicitudId;
 
     public Tarea() {
     }
@@ -318,6 +321,22 @@ public class Tarea extends Auditoria {
 
     public void setRecurrenciaDuracionTarea(int recurrenciaDuracionTarea) {
         this.recurrenciaDuracionTarea = recurrenciaDuracionTarea;
+    }
+
+    public Solicitud getSolicitud() {
+        return solicitud;
+    }
+
+    public void setSolicitud(Solicitud solicitud) {
+        this.solicitud = solicitud;
+    }
+
+    public String getSolicitudId() {
+        return solicitudId;
+    }
+
+    public void setSolicitudId(String solicitudId) {
+        this.solicitudId = solicitudId;
     }
     
 }

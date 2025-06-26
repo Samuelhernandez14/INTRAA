@@ -278,6 +278,51 @@
                             </p:panelGrid>
                         </p:panel>
 
+                        <!-- PANEL VER SOLIICITUD-->
+                        <p:panel id="pnlSolicitud" header="Solicitud" style="margin-bottom:10px;" toggleable="true">
+                            <div align="right">
+                                <p:commandButton rendered="#{tareaBean.accionAdicional1}" immediate="true" action="#{tareaBean.listarSolicitudCrear()}" icon="ui-icon-script " title="Solicitud"/>
+                            </div>
+                            <p:panelGrid id="panelCrearSolicitud">
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Nombre" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.nombre}" />
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Prioridad" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.prioridadStr}" />
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Tipo" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.tipoStr}" />
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Estado" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{tareaBean.getNombreEstadoSolicitud(tareaBean.objeto.solicitud.maeEstado)}" />
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Persona Asignada" />
+                                    </p:column>
+                                    <p:column class="ui-g-10">
+                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.personaAsignada.nombreCompleto}" />
+                                    </p:column>
+                                </p:row>
+                            </p:panelGrid>
+                        </p:panel>
+
                         <p:panel id="pTarea" header="Tarea" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                             <p:panelGrid id="panelTarea" style="width:100%;margin:10px 0px;">
                                 <p:row>
@@ -544,6 +589,49 @@
                                         <p:outputLabel id="proyectoPersonaCreaNombre" value="#{tareaBean.objeto.proyecto.personaCrea.nombreCompleto}" />
                                     </p:column>
                                 </p:row>                                
+                            </p:panelGrid>
+                        </p:panel>
+                        <p:panel id="pnlSolicitud" header="Solicitud" style="margin-bottom:10px;" toggleable="true">
+                            <div align="right">
+                                <p:commandButton rendered="#{tareaBean.accionAdicional1}" immediate="true" action="#{tareaBean.listarSolicitudCrear()}" icon="ui-icon-script " title="Solicitud"/>
+                            </div>
+                            <p:panelGrid id="panelCrearSolicitud">
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Nombre" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.nombre}" />
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Prioridad" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.prioridadStr}" />
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Tipo" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.tipoStr}" />
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Estado" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{tareaBean.getNombreEstadoSolicitud(tareaBean.objeto.solicitud.maeEstado)}" />
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Persona Asignada" />
+                                    </p:column>
+                                    <p:column class="ui-g-10">
+                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.personaAsignada.nombreCompleto}" />
+                                    </p:column>
+                                </p:row>
                             </p:panelGrid>
                         </p:panel>
                         <p:panel id="pTarea" style="margin-bottom:10px;" collapsed="false" toggleable="true">
@@ -1598,6 +1686,72 @@
                             </p:row>
                         </f:facet>
                     </p:panelGrid>
+                </h:form>
+            </p:dialog>
+            <!-- Consultar Solicitudes Crear -->
+            <p:dialog header="Consultar Solicitudes" widgetVar="dialogoSolicitudCrear" appendTo="@(body)" modal="true" style="max-width: 90%;max-height: 90%;" dynamic="true" onShow="PF('tablaWidget').filter()" onHide="asignarSolicitud()">
+                <h:form id="frmSolicitudCrear">
+                    <div align="right">
+                        <p:commandButton rendered="#{tareaBean.accionAdicional1}" title="Refrescar" actionListener="#{tareaBean.refrescarSolicitud()}" oncomplete="PF('tablaWidget').filter()" icon="ui-icon-refresh"/>
+                    </div>
+                    <p:scrollPanel mode="native" style="max-height: 550px;">
+                        <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="obj" value="#{tareaBean.lazySolicitud}" rowKey="#{obj.id}"
+                                     rows="#{tareaBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
+                                     currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                                     paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                     rowsPerPageTemplate="5,10,30,50,100" 
+                                     emptyMessage="No se encontraron registros" selectionMode="single">
+                            <p:ajax event="rowSelect" listener="#{tareaBean.onRowSelectCrear}" />
+                            <p:column headerText="Id Solicitud" sortBy="#{obj.id}" filterBy="#{obj.id}">
+                                <f:facet name="filter">
+                                    <p:inputText label="Id Solicitud" maxlength="14" style="width: 95%"  onchange="PF('tablaWidget').filter()"/>
+                                </f:facet>
+                                <h:outputText value="#{obj.id}" />
+                            </p:column>
+                            <p:column headerText="Nombre" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}">
+                                <f:facet name="filter">
+                                    <p:inputText label="Nombre" maxlength="128" style="width: 95%"  onchange="PF('tablaWidget').filter()"/>
+                                </f:facet>
+                                <h:outputText value="#{obj.nombre}" />
+                            </p:column>
+                            <p:column headerText="Prioridad" filterBy="#{obj.prioridad}">
+                                <f:facet name="filter">
+                                    <p:selectOneMenu onchange="PF('tablaWidget').filter()">
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                        <f:selectItem itemLabel="Baja" itemValue="1" />
+                                        <f:selectItem itemLabel="Media" itemValue="2" />
+                                        <f:selectItem itemLabel="Alta" itemValue="3" />
+                                    </p:selectOneMenu>
+                                </f:facet>
+                                <h:outputText value="#{obj.prioridadStr}" />
+                            </p:column>
+                            <p:column headerText="Tipo"  filterBy="#{obj.tipo}">
+                                <f:facet name="filter">
+                                    <p:selectOneMenu onchange="PF('tablaWidgetSolicitud').filter()">
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                        <f:selectItem itemLabel="Mejora" itemValue="1" />
+                                        <f:selectItem itemLabel="Normativo" itemValue="2" />
+                                        <f:selectItem itemLabel="Nuevo" itemValue="3" />
+                                    </p:selectOneMenu>
+                                </f:facet>
+                                <h:outputText value=" #{obj.tipoStr}"/>
+                            </p:column>
+                            <p:column headerText="Estado" filterBy="#{obj.maeEstado}">
+                                <f:facet name="filter">
+                                    <p:selectOneMenu onchange="PF('tablaWidget').filter()">
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                        <f:selectItem itemLabel="Autorizado" itemValue="128" />
+                                        <f:selectItem itemLabel="Creado" itemValue="129" />
+                                        <f:selectItem itemLabel="En Desarrollo" itemValue="130" />
+                                        <f:selectItem itemLabel="Priorizado" itemValue="131" />
+                                        <f:selectItem itemLabel="Terminado" itemValue="133" />
+                                        <f:selectItem itemLabel="Rechazado" itemValue="485" />
+                                    </p:selectOneMenu>
+                                </f:facet>
+                                <h:outputText value="#{tareaBean.getNombreEstadoSolicitud(obj.maeEstado)}" />
+                            </p:column>
+                        </p:dataTable>
+                    </p:scrollPanel>
                 </h:form>
             </p:dialog>
         </center>
