@@ -112,7 +112,7 @@ public class PersonaBean extends Url {
             lazyUsuario = new LazyDataModel<Usuario>() {
 
                 private List<Usuario> usuarios;
-                
+
                 @Override
                 public int count(Map<String, FilterMeta> filtros) {
                     return getParamConsultaUsuarios().getCantidadRegistros();
@@ -397,7 +397,7 @@ public class PersonaBean extends Url {
     }
 
     public void listar() {
-        super.setAccion(Url.ACCION_LISTAR);        
+        super.setAccion(Url.ACCION_LISTAR);
     }
 
     public void refrescar() {
@@ -543,9 +543,9 @@ public class PersonaBean extends Url {
             return;
         }
         this.paramConsultaUsuarios.setFiltros(new HashMap<String, Object>());
-        PrimeFaces.current().ajax().update("frmCrear:pnlUsuario");
         PrimeFaces.current().ajax().update("frmUsuarioCrear:tablaRegistros");
         PrimeFaces.current().executeScript("PF('dialogoUsuarioCrear').hide();");
+        PrimeFaces.current().ajax().update("frmCrear:pnlUsuario");
     }
 
     public void onRowSelectEditar(SelectEvent event) {
