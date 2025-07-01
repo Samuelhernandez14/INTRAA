@@ -51,7 +51,7 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
     private AgrupadorRemoto getAgrupadorRemoto() throws Exception {
         return (AgrupadorRemoto) RemotoEJB.getEJBRemoto("AgrupadorServicio", AgrupadorRemoto.class.getName());
     }
-    
+
     private AreaRemoto getAreaRemoto() throws Exception {
         return (AreaRemoto) RemotoEJB.getEJBRemoto("AreaServicio", AreaRemoto.class.getName());
     }
@@ -188,41 +188,44 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
     public void cargaInial(ActividadBean bean) {
         try {
             Persona objPersona = bean.getConexion().getUsuario().getPersona();
-            Area objArea = getAreaRemoto().consultarPorPersona(objPersona.getId());
-            Area objAreaCargo = objArea != null ? objArea.getArea(): null;
+            
+            
+            Area objArea = bean.getConexion().getUsuario().getPersona().getArea();
+            Area objAreaCargo = objArea != null ? objArea.getArea() : null;
             Integer[] estados = {Proyecto.ESTADO_EN_PROCESO};
             //--------------------------------------
             //CARGAR PROYECTOS
             Integer[] estadosProyectos = {Proyecto.ESTADO_EN_PROCESO};
             HashMap<Integer, Proyecto> hashProyectos = new HashMap();
             List<Proyecto> listaProyectos;
-            if (!bean.isAccionAdicional1()) {
+
+            if (bean.isAccionAdicional1()) {
+                // Consultamos todos los proyectos
+                listaProyectos = getProyectoRemoto().consultarTodos(
+                        bean.getConexion().getEmpresa().getId(),
+                        null, null, null, null // Sin filtros específicos por área o persona
+                );
+            } else {
                 if (objAreaCargo == null) {
+                    // Consulta proyectos para el usuario sin área a cargo específica.
                     listaProyectos = getProyectoRemoto().consultarTodos(
-                            bean.getConexion().getEmpresa().getId(),
-                            objArea.getId(),
-                            null,
-                            objPersona.getId(),
-                            estadosProyectos
+                            bean.getConexion().getEmpresa().getId(), // ID de la empresa del usuario
+                            objArea.getId(), // ID del área del usuario
+                            null, // Sin área a cargo específica
+                            objPersona.getId(), // ID de la persona del usuario
+                            estadosProyectos // Estados de proyecto
                     );
                 } else {
+                    // Consulta proyectos para el usuario con un área a cargo.
                     listaProyectos = getProyectoRemoto().consultarTodos(
                             bean.getConexion().getEmpresa().getId(),
                             objArea.getId(),
-                            objAreaCargo.getId(),
+                            objAreaCargo.getId(), // Con área a cargo
                             objPersona.getId(),
                             estadosProyectos);
                 }
-                //CARGAR TODOS LOS PROYECTOS
-            } else {
-                listaProyectos = getProyectoRemoto().consultarTodos(
-                        bean.getConexion().getEmpresa().getId(),
-                        null,
-                        null,
-                        null,
-                        null
-                );
             }
+
             for (Proyecto proveedor : listaProyectos) {
                 hashProyectos.put(proveedor.getId(), proveedor);
             }
