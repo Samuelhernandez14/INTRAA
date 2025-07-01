@@ -366,6 +366,10 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                     && obj.getPersona().getId() > 0) {
                 hql += ", personasId.id = :personasId";
             }
+            if (obj.getSolicitud() != null && obj.getSolicitud().getId() != null) {
+                hql += ", gpSolicitudesId.id = :gpSolicitudesId";
+            }
+
             hql += " WHERE id = :id";
             Query query = getEntityManager().createQuery(hql);
             query.setParameter("tipoElemento", obj.getTipo());
@@ -403,6 +407,12 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                     && obj.getPersona().getId() > 0) {
                 query.setParameter("personasId", obj.getPersona().getId());
             }
+
+            // Parámetro para la solicitud
+            if (obj.getSolicitud() != null && obj.getSolicitud().getId() != null) {
+                query.setParameter("gpSolicitudesId", obj.getSolicitud().getId());
+            }
+
             query.setParameter("id", obj.getId());
             query.executeUpdate();
         } catch (NoResultException e) {
@@ -530,6 +540,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
     public static Tarea castEntidadNegocio(GpTareas per) {
         Tarea obj = new Tarea();
         obj.setId(per.getId());
+        // Solicitudes
         if (per.getGpSolicitudesId() != null) {
             Solicitud solicitud = new Solicitud();
             solicitud.setId(per.getGpSolicitudesId().getId());
