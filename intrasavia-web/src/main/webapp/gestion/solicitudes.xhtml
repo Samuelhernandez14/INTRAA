@@ -249,7 +249,7 @@
                                     <p:outputLabel value="Que" />
                                 </p:column>
                                 <p:column class="ui-g-10">
-                                    <p:inputTextarea readonly="true" value="#{solicitudBean.objeto.que}" style="width: 100%"/>
+                                    <p:textEditor secure="false" readonly="true"  value="#{solicitudBean.objeto.que}" height="300px" toolbarVisible="false" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
@@ -258,7 +258,7 @@
                                     <p:outputLabel value="Para" />
                                 </p:column>
                                 <p:column class="ui-g-10">
-                                    <p:inputTextarea readonly="true" value="#{solicitudBean.objeto.para}" style="width: 100%"/>
+                                    <p:textEditor secure="false" height="300px" toolbarVisible="false"  readonly="true" value="#{solicitudBean.objeto.para}" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
@@ -267,7 +267,7 @@
                                     <p:outputLabel value="Como" />
                                 </p:column>
                                 <p:column class="ui-g-10">
-                                    <p:inputTextarea readonly="true" value="#{solicitudBean.objeto.como}" style="width: 100%"/>
+                                    <p:textEditor secure="false" height="300px" toolbarVisible="false" readonly="true" value="#{solicitudBean.objeto.como}" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
@@ -276,7 +276,7 @@
                                     <p:outputLabel value="Criterios de aceptación" />
                                 </p:column>
                                 <p:column class="ui-g-10">
-                                    <p:inputTextarea readonly="true" value="#{solicitudBean.objeto.criteriosAceptacion}" style="width: 100%"/>
+                                    <p:textEditor secure="false" height="300px" toolbarVisible="false" readonly="true" value="#{solicitudBean.objeto.criteriosAceptacion}" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
@@ -285,7 +285,7 @@
                                     <p:outputLabel value="Procesos Afectados" />
                                 </p:column>
                                 <p:column class="ui-g-10">
-                                    <p:inputTextarea readonly="true" value="#{solicitudBean.objeto.procesosAfectados}" style="width: 100%" />
+                                    <p:textEditor secure="false" height="300px" toolbarVisible="false" readonly="true" value="#{solicitudBean.objeto.procesosAfectados}" style="width: 100%" />
                                 </p:column>
                             </p:row>
 
@@ -434,19 +434,19 @@
                             </p:panelGrid>
                         </p:panel>
                         <p:panel id="pQue" header="Que *" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:inputTextarea id="queCreacion" label="Que" class="txtInputArea" value="#{solicitudBean.objeto.que}" maxlength="2048" required="true" requiredMessage="Que: Este campo es obligatorio."/>
+                            <p:textEditor widgetVar="queCreacion" secure="false" id="queCreacion"  value="#{solicitudBean.objeto.que}" height="300px"  required="true" requiredMessage="Que: Este campo es obligatorio." />
                         </p:panel>
                         <p:panel id="pPara" header="Para *" style="margin-bottom:10px;" collapsed="true" toggleable="true">
-                            <p:inputTextarea id="paraCreacion" class="txtInputArea" label="Para" value="#{solicitudBean.objeto.para}" maxlength="2048" cols="100" required="true" requiredMessage="Para: Este campo es obligatorio."/>
+                            <p:textEditor id="paraCreacion" value="#{solicitudBean.objeto.para}" height="300px" secure="false" required="true" requiredMessage="Para: Este campo es obligatorio." />
                         </p:panel>
                         <p:panel id="pComo" header="Como *" style="margin-bottom:10px;" collapsed="true" toggleable="true">
-                            <p:inputTextarea id="comoCreacion" class="txtInputArea" label="Como" value="#{solicitudBean.objeto.como}" maxlength="4096" cols="100" required="true" requiredMessage="Como: Este campo es obligatorio." />
+                            <p:textEditor id="comoCreacion" value="#{solicitudBean.objeto.como}" secure="false" required="true" height="300px" requiredMessage="Como: Este campo es obligatorio." />
                         </p:panel>
                         <p:panel id="pCriterios" header="Crtiterios de aceptación *" style="margin-bottom:10px;" collapsed="true" toggleable="true">
-                            <p:inputTextarea id="criteriosCreacion" class="txtInputArea" label="Criterios Aceptación" value="#{solicitudBean.objeto.criteriosAceptacion}" maxlength="2048" cols="100"/>
+                            <p:textEditor secure="false" height="300px" id="criteriosCreacion" required="true" value="#{solicitudBean.objeto.criteriosAceptacion}" requiredMessage="Criterios: Este campo es obligatorio." />
                         </p:panel>
                         <p:panel id="pProcesos" header="Procesos afectados *" style="margin-bottom:10px;" collapsed="true" toggleable="true">
-                            <p:inputTextarea id="procesoAfectadosCreacion" class="txtInputArea" label="Procesos Afectados" value="#{solicitudBean.objeto.procesosAfectados}" maxlength="1024" cols="100"/>
+                            <p:textEditor secure="false" required="true" id="procesoAfectadosCreacion" requiredMessage="Procesos Afectados: Este campo es obligatorio." height="300px" value="#{solicitudBean.objeto.procesosAfectados}" />
                         </p:panel>
                         <p:panel id="pAdjuntos" style="" class="tblModal" header="Adjuntos" collapsed="false" toggleable="true">
                             <p:dataTable class="tblAdjuntos" id="tablaAdjuntos" var="adjunto" value="#{solicitudBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron adjuntos">
@@ -600,19 +600,19 @@
                             </p:row>
                         </p:panelGrid>
                         <p:panel id="pQue" header="Que *" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:inputTextarea id="queCreacion" label="Que" class="txtInputArea" value="#{solicitudBean.objeto.que}" maxlength="2048" required="true" requiredMessage="Que: Este campo es obligatorio."/>
+                            <p:textEditor widgetVar="queCreacion" secure="false" id="queCreacion"  value="#{solicitudBean.objeto.que}" height="300px"  required="true" requiredMessage="Que: Este campo es obligatorio." />
                         </p:panel>
                         <p:panel id="pPara" header="Para *" style="margin-bottom:10px;" collapsed="true" toggleable="true">
-                            <p:inputTextarea id="paraCreacion" class="txtInputArea" label="Para" value="#{solicitudBean.objeto.para}" maxlength="2048" cols="100" required="true" requiredMessage="Para: Este campo es obligatorio."/>
+                            <p:textEditor id="paraCreacion" value="#{solicitudBean.objeto.para}" height="300px" secure="false" required="true" requiredMessage="Para: Este campo es obligatorio." />
                         </p:panel>
                         <p:panel id="pComo" header="Como *" style="margin-bottom:10px;" collapsed="true" toggleable="true">
-                            <p:inputTextarea id="comoCreacion" class="txtInputArea" label="Como" value="#{solicitudBean.objeto.como}" maxlength="4096" cols="100" required="true" requiredMessage="Como: Este campo es obligatorio." />
+                            <p:textEditor id="comoCreacion" value="#{solicitudBean.objeto.como}" secure="false" required="true" height="300px" requiredMessage="Como: Este campo es obligatorio." />
                         </p:panel>
                         <p:panel id="pCriterios" header="Crtiterios de aceptación *" style="margin-bottom:10px;" collapsed="true" toggleable="true">
-                            <p:inputTextarea id="criteriosCreacion" class="txtInputArea" label="Criterios Aceptación" value="#{solicitudBean.objeto.criteriosAceptacion}" maxlength="2048" cols="100"/>
+                            <p:textEditor secure="false" height="300px" required="true" id="criteriosCreacion" value="#{solicitudBean.objeto.criteriosAceptacion}" requiredMessage="Criterios: Este campo es obligatorio." />
                         </p:panel>
                         <p:panel id="pProcesos" header="Procesos afectados *" style="margin-bottom:10px;" collapsed="true" toggleable="true">
-                            <p:inputTextarea id="procesoAfectadosCreacion" class="txtInputArea" label="Procesos Afectados" value="#{solicitudBean.objeto.procesosAfectados}" maxlength="1024" cols="100"/>
+                            <p:textEditor secure="false" required="true" id="procesoAfectadosCreacion" requiredMessage="Procesos Afectados: Este campo es obligatorio." height="300px" value="#{solicitudBean.objeto.procesosAfectados}" />
                         </p:panel>
                         <p:panel id="pHistorico" class="tblModal" header="Historicos" collapsed="false" toggleable="true">
                             <p:dataTable id="tablaHistoricos" var="historico" value="#{solicitudBean.objeto.listaSolicitudHistoricos}" widgetVar="tablaWidgetHistoricos" scrollable="true"               rows="10"
@@ -785,7 +785,7 @@
                                     <p:outputLabel value="Que" />
                                 </p:column>
                                 <p:column class="ui-g-10">
-                                    <p:inputTextarea readonly="true" value="#{solicitudBean.objeto.que}" style="width: 100%"/>
+                                    <p:textEditor secure="false" height="300px" toolbarVisible="false" readonly="true" value="#{solicitudBean.objeto.que}" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
@@ -794,7 +794,7 @@
                                     <p:outputLabel value="Para" />
                                 </p:column>
                                 <p:column class="ui-g-10">
-                                    <p:inputTextarea readonly="true" value="#{solicitudBean.objeto.para}" style="width: 100%"/>
+                                    <p:textEditor secure="false" height="300px" toolbarVisible="false" readonly="true" value="#{solicitudBean.objeto.para}" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
@@ -803,7 +803,7 @@
                                     <p:outputLabel value="Como" />
                                 </p:column>
                                 <p:column class="ui-g-10">
-                                    <p:inputTextarea readonly="true" value="#{solicitudBean.objeto.como}" style="width: 100%"/>
+                                    <p:textEditor secure="false" height="300px" toolbarVisible="false" readonly="true" value="#{solicitudBean.objeto.como}" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
@@ -812,7 +812,7 @@
                                     <p:outputLabel value="Criterios de aceptación" />
                                 </p:column>
                                 <p:column class="ui-g-10">
-                                    <p:inputTextarea readonly="true" value="#{solicitudBean.objeto.criteriosAceptacion}" style="width: 100%"/>
+                                    <p:textEditor height="300px" secure="false" toolbarVisible="false" readonly="true" value="#{solicitudBean.objeto.criteriosAceptacion}" style="width: 100%"/>
                                 </p:column>
                             </p:row>
 
@@ -821,7 +821,7 @@
                                     <p:outputLabel value="Procesos Afectados" />
                                 </p:column>
                                 <p:column class="ui-g-10">
-                                    <p:inputTextarea readonly="true" value="#{solicitudBean.objeto.procesosAfectados}" style="width: 100%" />
+                                    <p:textEditor height="300px" secure="false" toolbarVisible="false" readonly="true" value="#{solicitudBean.objeto.procesosAfectados}" style="width: 100%" />
                                 </p:column>
                             </p:row>
 
@@ -988,19 +988,19 @@
                             </p:panelGrid>
                         </p:panel>
                         <p:panel id="pQue" header="Que *" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:inputTextarea id="queModificacion" class="txtInputArea" label="Que" value="#{solicitudBean.objeto.que}" maxlength="2048"  cols="100" readonly="true"/>
+                            <p:textEditor height="300px" secure="false" toolbarVisible="false" id="queModificacion"  value="#{solicitudBean.objeto.que}" readonly="true"/>
                         </p:panel>   
                         <p:panel id="pPara" header="Para *" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:inputTextarea id="paraModificacion" class="txtInputArea" label="Para" value="#{solicitudBean.objeto.para}" maxlength="2048"  cols="100" readonly="true"/>
+                            <p:textEditor height="300px" secure="false" toolbarVisible="false" id="paraModificacion"  value="#{solicitudBean.objeto.para}"  readonly="true"/>
                         </p:panel>
                         <p:panel id="pComo" header="Como *" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:inputTextarea id="comoModificacion" class="txtInputArea" label="Como" value="#{solicitudBean.objeto.como}" maxlength="4096"  cols="100" readonly="true"/>
+                            <p:textEditor height="300px" secure="false" toolbarVisible="false" id="comoModificacion"  value="#{solicitudBean.objeto.como}"  readonly="true"/>
                         </p:panel>
                         <p:panel id="pCriterios" header="Criterios aceptación *" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:inputTextarea id="criteriosModificacion" class="txtInputArea" label="Criterios Aceptación" value="#{solicitudBean.objeto.criteriosAceptacion}" maxlength="2048"  cols="100" readonly="true" />
+                            <p:textEditor height="300px" secure="false" toolbarVisible="false" id="criteriosModificacion"  value="#{solicitudBean.objeto.criteriosAceptacion}"  readonly="true" />
                         </p:panel>
                         <p:panel id="pProcesos" header="Procesos afectados " style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:inputTextarea id="procesoAfectadosModificacion" class="txtInputArea" label="Procesos Afectados" value="#{solicitudBean.objeto.procesosAfectados}" maxlength="1024"  cols="100" readonly="true" />
+                            <p:textEditor height="300px" secure="false" toolbarVisible="false" id="procesoAfectadosModificacion"  value="#{solicitudBean.objeto.procesosAfectados}"  readonly="true" />
                         </p:panel>
                         <p:panel id="pHistorico" style="" class="tblModal" header="Historicos" collapsed="false" toggleable="true">
                             <div align="right">

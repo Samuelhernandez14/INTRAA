@@ -189,7 +189,8 @@
                             <div align="right"> 
                                 <p:commandButton immediate="true" action="#{gpSprintBean.consultarSolicitudes()}" icon="ui-icon-script" title="Agregar Soliciud"/>
                             </div>
-                            <p:dataTable id="tablaCrearSolicitudes" var="solicitud" value="#{gpSprintBean.objeto.gpSolicitudesList}" widgetVar="tablaCrearSolicitudes" scrollable="true" emptyMessage="No se encontraron registros" style="text-align: center">
+                            <p:dataTable id="tablaCrearSolicitudes" var="solicitud" value="#{gpSprintBean.objeto.gpSolicitudesList}" widgetVar="tablaCrearSolicitudes" scrollable="true" emptyMessage="No se encontraron registros" paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                         rowsPerPageTemplate="5,10,30,50,100" paginator="true" style="text-align: center">
                                 <p:column headerText="Id">
                                     <h:outputText value="#{solicitud.id}"/>
                                 </p:column>
@@ -313,7 +314,8 @@
                             </p:panelGrid>
                         </p:panel>
                         <p:panel id="pVerSprintSolicitudes" header="Solicitudes" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:dataTable id="tablaVerSolicitudes" var="solicitud" value="#{gpSprintBean.objeto.gpSolicitudesList}" widgetVar="tablaVerSolicitudes" scrollable="true" emptyMessage="No se encontraron registros" style="text-align: center">
+                            <p:dataTable id="tablaVerSolicitudes" var="solicitud" value="#{gpSprintBean.objeto.gpSolicitudesList}" widgetVar="tablaVerSolicitudes" scrollable="true" emptyMessage="No se encontraron registros" paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                         rowsPerPageTemplate="5,10,30,50,100" paginator="true" style="text-align: center">
                                 <p:column headerText="Id">
                                     <h:outputText value="#{solicitud.id}"/>
                                 </p:column>
@@ -440,7 +442,8 @@
                             <div align="right"> 
                                 <p:commandButton immediate="true" action="#{gpSprintBean.consultarSolicitudes()}" icon="ui-icon-script" title="Agregar Soliciud"/>
                             </div>
-                            <p:dataTable id="tablaEditarSolicitudes" var="solicitud" value="#{gpSprintBean.objeto.gpSolicitudesList}" widgetVar="tablaEditarSolicitudes" scrollable="true" emptyMessage="No se encontraron registros" style="text-align: center">
+                            <p:dataTable id="tablaEditarSolicitudes" var="solicitud" value="#{gpSprintBean.objeto.gpSolicitudesList}" widgetVar="tablaEditarSolicitudes" scrollable="true" emptyMessage="No se encontraron registros" paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                         rowsPerPageTemplate="5,10,30,50,100" paginator="true" style="text-align: center">
                                 <p:column headerText="Id">
                                     <h:outputText value="#{solicitud.id}"/>
                                 </p:column>
