@@ -103,7 +103,7 @@
                                 <f:selectItems value="#{solicitudBean.getListaPrioridades()}" />
                             </p:selectOneMenu>
                         </f:facet>
-                        <h:outputText value="#{obj.getPrioridadStr()}" title="#{obj.getPrioridadStr()}"/>
+                        <h:outputText value="#{obj.getPrioridadStr(obj.prioridad)}" title="#{obj.getPrioridadStr(obj.prioridad)}"/>
                     </p:column>
 
                     <p:column headerText="Estado solicitud" filterBy="#{obj.maeEstado}">

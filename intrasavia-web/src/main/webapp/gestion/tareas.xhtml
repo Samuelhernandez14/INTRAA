@@ -292,7 +292,7 @@
                                         <p:outputLabel value="Prioridad" />
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.prioridadStr}" />
+                                        <p:outputLabel value="#{tareaBean.getNombrePrioridad(tareaBean.objeto.solicitud.prioridad)}" />
                                     </p:column>
                                 </p:row>
                                 <p:row>
@@ -604,7 +604,7 @@
                                         <p:outputLabel value="Prioridad" />
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.prioridadStr}" />
+                                        <p:outputLabel value="#{tareaBean.getNombrePrioridad(tareaBean.objeto.solicitud.prioridad)}" />
                                     </p:column>
                                 </p:row>
                                 <p:row>
@@ -869,7 +869,7 @@
                                         <p:outputLabel value="Prioridad" />
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.prioridadStr}" />
+                                        <p:outputLabel value="#{tareaBean.getNombrePrioridad(tareaBean.objeto.solicitud.prioridad)}" />
                                     </p:column>
                                 </p:row>
                                 <p:row>
@@ -1342,7 +1342,7 @@
                                         <p:outputLabel value="Prioridad" />
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.prioridadStr}" />
+                                        <p:outputLabel value="#{tareaBean.getNombrePrioridad(tareaBean.objeto.solicitud.prioridad)}" />
                                     </p:column>
                                 </p:row>
                                 <p:row>
@@ -1803,7 +1803,7 @@
                                         <f:selectItem itemLabel="Alta" itemValue="3" />
                                     </p:selectOneMenu>
                                 </f:facet>
-                                <h:outputText value="#{obj.prioridadStr}" />
+                                <h:outputText value="#{tareaBean.getNombrePrioridad(obj.prioridad)}" />
                             </p:column>
                             <p:column headerText="Tipo"  filterBy="#{obj.tipo}">
                                 <f:facet name="filter">
@@ -1870,7 +1870,7 @@
                                         <f:selectItem itemLabel="Alta" itemValue="3" />
                                     </p:selectOneMenu>
                                 </f:facet>
-                                <h:outputText value="#{obj.prioridadStr}" />
+                                <h:outputText value="#{tareaBean.getNombrePrioridad(obj.prioridad)}" />
                             </p:column>
                             <p:column headerText="Tipo"  filterBy="#{obj.tipo}">
                                 <f:facet name="filter">
