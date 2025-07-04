@@ -282,6 +282,20 @@ public class TareaBean extends Url {
                 return "Desconocido";
         }
     }
+    
+        public String getNombrePrioridad(int prioridad){
+        switch(prioridad){
+            case 1:
+                return "Baja";
+            case 2:
+                return "Media";
+            case 3:
+                return "Alta";
+            default:
+                return "Desconocido";
+        }
+    }
+
 
     public void ver(int id) {
         getObjeto().setId(id);
