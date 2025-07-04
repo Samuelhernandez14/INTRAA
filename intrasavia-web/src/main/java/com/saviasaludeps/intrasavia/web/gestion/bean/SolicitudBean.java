@@ -681,7 +681,7 @@ public class SolicitudBean extends Url {
             }
             fc.responseComplete();
         } catch (Exception e) {
-            this.addError("Ocurrio un error al intentar descargar el archivo");
+            this.addError("Ocurrio un error al intentar descargar el archivo" + e);
         }
         procesoFinal();
     }

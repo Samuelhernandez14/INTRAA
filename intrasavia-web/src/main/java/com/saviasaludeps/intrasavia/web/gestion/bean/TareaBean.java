@@ -283,7 +283,9 @@ public class TareaBean extends Url {
         }
     }
     
-    public String getNombrePrioridad(int prioridad){
+
+        public String getNombrePrioridad(int prioridad){
+
         switch(prioridad){
             case 1:
                 return "Baja";
@@ -295,6 +297,7 @@ public class TareaBean extends Url {
                 return "Desconocido";
         }
     }
+
 
     public void ver(int id) {
         getObjeto().setId(id);
