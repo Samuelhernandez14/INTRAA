@@ -382,7 +382,8 @@
                                         <p:outputLabel value="Sistema" for="sistemaCreacion"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:selectOneMenu id="sistemaCreacion" label="Sistema" value="#{solicitudBean.objeto.sistemas}" converter="sistemaConverterSolicitante" editable="fase" style="width:300px;" required="true" requiredMessage="Sistema: Este campo es obligatorio.">  
+
+                                        <p:selectOneMenu id="sistemaCreacion" label="Sistema" value="#{solicitudBean.objeto.sistemas}" converter="sistemaConverterSolicitante" editable="fase" style="width:300px;" required="true" requiredMessage="Sistema: Este campo es obligatorio."  filter="true" filterMatchMode="contains" filterNormalize="true">  
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                             <f:selectItems value="#{solicitudBean.listaSistemas}" var="sistema" itemValue="#{sistema}" itemLabel="#{sistema.nombre}" itemDescription="#{sistema.nombre}"/>
                                             <p:ajax listener="#{solicitudBean.ajaxResponsableSistema()}" update="responsableCreacion" />
@@ -434,19 +435,220 @@
                             </p:panelGrid>
                         </p:panel>
                         <p:panel id="pQue" header="Que *" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:textEditor widgetVar="queCreacion" secure="false" id="queCreacion"  value="#{solicitudBean.objeto.que}" height="300px"  required="true" requiredMessage="Que: Este campo es obligatorio." />
+                            <p:textEditor widgetVar="queCreacion" secure="false" id="queCreacion"  value="#{solicitudBean.objeto.que}" height="300px"  required="true" requiredMessage="Que: Este campo es obligatorio." >
+                                <f:facet name="toolbar">
+                                    <span class="ql-formats">
+                                        <select class="ql-font" />
+                                        <select class="ql-size" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-bold" />
+                                        <button class="ql-italic" />
+                                        <button class="ql-underline" />
+                                        <button class="ql-strike" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <select class="ql-color" />
+                                        <select class="ql-background" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-script" value="sub" />
+                                        <button class="ql-script" value="super" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-header" value="1" />
+                                        <button class="ql-header" value="2" />
+                                        <button class="ql-blockquote" />
+                                        <button class="ql-code-block" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-list" value="ordered" />
+                                        <button class="ql-list" value="bullet" />
+                                        <button class="ql-indent" value="-1" />
+                                        <button class="ql-indent" value="+1" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-direction" value="rtl" />
+                                        <select class="ql-align" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-clean" />
+                                    </span>
+                                </f:facet>
+                            </p:textEditor>
                         </p:panel>
                         <p:panel id="pPara" header="Para *" style="margin-bottom:10px;" collapsed="true" toggleable="true">
-                            <p:textEditor id="paraCreacion" value="#{solicitudBean.objeto.para}" height="300px" secure="false" required="true" requiredMessage="Para: Este campo es obligatorio." />
+                            <p:textEditor id="paraCreacion" value="#{solicitudBean.objeto.para}" height="300px" secure="false" required="true" requiredMessage="Para: Este campo es obligatorio." >
+                                <f:facet name="toolbar">
+                                    <span class="ql-formats">
+                                        <select class="ql-font" />
+                                        <select class="ql-size" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-bold" />
+                                        <button class="ql-italic" />
+                                        <button class="ql-underline" />
+                                        <button class="ql-strike" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <select class="ql-color" />
+                                        <select class="ql-background" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-script" value="sub" />
+                                        <button class="ql-script" value="super" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-header" value="1" />
+                                        <button class="ql-header" value="2" />
+                                        <button class="ql-blockquote" />
+                                        <button class="ql-code-block" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-list" value="ordered" />
+                                        <button class="ql-list" value="bullet" />
+                                        <button class="ql-indent" value="-1" />
+                                        <button class="ql-indent" value="+1" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-direction" value="rtl" />
+                                        <select class="ql-align" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-clean" />
+                                    </span>
+                                </f:facet>
+                            </p:textEditor>
                         </p:panel>
                         <p:panel id="pComo" header="Como *" style="margin-bottom:10px;" collapsed="true" toggleable="true">
-                            <p:textEditor id="comoCreacion" value="#{solicitudBean.objeto.como}" secure="false" required="true" height="300px" requiredMessage="Como: Este campo es obligatorio." />
+                            <p:textEditor id="comoCreacion" value="#{solicitudBean.objeto.como}" secure="false" required="true" height="300px" requiredMessage="Como: Este campo es obligatorio.">
+                                <f:facet name="toolbar">
+                                    <span class="ql-formats">
+                                        <select class="ql-font" />
+                                        <select class="ql-size" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-bold" />
+                                        <button class="ql-italic" />
+                                        <button class="ql-underline" />
+                                        <button class="ql-strike" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <select class="ql-color" />
+                                        <select class="ql-background" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-script" value="sub" />
+                                        <button class="ql-script" value="super" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-header" value="1" />
+                                        <button class="ql-header" value="2" />
+                                        <button class="ql-blockquote" />
+                                        <button class="ql-code-block" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-list" value="ordered" />
+                                        <button class="ql-list" value="bullet" />
+                                        <button class="ql-indent" value="-1" />
+                                        <button class="ql-indent" value="+1" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-direction" value="rtl" />
+                                        <select class="ql-align" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-clean" />
+                                    </span>
+                                </f:facet>
+
+                            </p:textEditor>
                         </p:panel>
                         <p:panel id="pCriterios" header="Crtiterios de aceptación *" style="margin-bottom:10px;" collapsed="true" toggleable="true">
-                            <p:textEditor secure="false" height="300px" id="criteriosCreacion" required="true" value="#{solicitudBean.objeto.criteriosAceptacion}" requiredMessage="Criterios: Este campo es obligatorio." />
+                            <p:textEditor secure="false" height="300px" id="criteriosCreacion" required="true" value="#{solicitudBean.objeto.criteriosAceptacion}" requiredMessage="Criterios: Este campo es obligatorio." >
+                                <f:facet name="toolbar">
+                                    <span class="ql-formats">
+                                        <select class="ql-font" />
+                                        <select class="ql-size" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-bold" />
+                                        <button class="ql-italic" />
+                                        <button class="ql-underline" />
+                                        <button class="ql-strike" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <select class="ql-color" />
+                                        <select class="ql-background" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-script" value="sub" />
+                                        <button class="ql-script" value="super" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-header" value="1" />
+                                        <button class="ql-header" value="2" />
+                                        <button class="ql-blockquote" />
+                                        <button class="ql-code-block" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-list" value="ordered" />
+                                        <button class="ql-list" value="bullet" />
+                                        <button class="ql-indent" value="-1" />
+                                        <button class="ql-indent" value="+1" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-direction" value="rtl" />
+                                        <select class="ql-align" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-clean" />
+                                    </span>
+                                </f:facet>
+                            </p:textEditor>
                         </p:panel>
                         <p:panel id="pProcesos" header="Procesos afectados *" style="margin-bottom:10px;" collapsed="true" toggleable="true">
-                            <p:textEditor secure="false" required="true" id="procesoAfectadosCreacion" requiredMessage="Procesos Afectados: Este campo es obligatorio." height="300px" value="#{solicitudBean.objeto.procesosAfectados}" />
+                            <p:textEditor secure="false" required="true" id="procesoAfectadosCreacion" requiredMessage="Procesos Afectados: Este campo es obligatorio." height="300px" value="#{solicitudBean.objeto.procesosAfectados}" >
+                                <f:facet name="toolbar">
+                                    <span class="ql-formats">
+                                        <select class="ql-font" />
+                                        <select class="ql-size" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-bold" />
+                                        <button class="ql-italic" />
+                                        <button class="ql-underline" />
+                                        <button class="ql-strike" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <select class="ql-color" />
+                                        <select class="ql-background" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-script" value="sub" />
+                                        <button class="ql-script" value="super" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-header" value="1" />
+                                        <button class="ql-header" value="2" />
+                                        <button class="ql-blockquote" />
+                                        <button class="ql-code-block" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-list" value="ordered" />
+                                        <button class="ql-list" value="bullet" />
+                                        <button class="ql-indent" value="-1" />
+                                        <button class="ql-indent" value="+1" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-direction" value="rtl" />
+                                        <select class="ql-align" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-clean" />
+                                    </span>
+                                </f:facet>
+                            </p:textEditor>
                         </p:panel>
                         <p:panel id="pAdjuntos" style="" class="tblModal" header="Adjuntos" collapsed="false" toggleable="true">
                             <p:dataTable class="tblAdjuntos" id="tablaAdjuntos" var="adjunto" value="#{solicitudBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron adjuntos">
@@ -531,7 +733,7 @@
                                     <p:outputLabel value="Sistema" for="sistemaModificacion"/>
                                 </p:column>
                                 <p:column class="ui-g-4">
-                                    <p:selectOneMenu id="sistemaModificacion" label="Sistema" value="#{solicitudBean.objeto.sistemas}" converter="sistemaConverterSolicitante"  style="width:300px;" required="true" requiredMessage="Sistema: Este campo es obligatorio." >  
+                                    <p:selectOneMenu id="sistemaModificacion" label="Sistema" value="#{solicitudBean.objeto.sistemas}" converter="sistemaConverterSolicitante"  style="width:300px;" required="true" requiredMessage="Sistema: Este campo es obligatorio." filter="true" filterMatchMode="contains" filterNormalize="true">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItems value="#{solicitudBean.listaSistemas}" var="sistema" itemValue="#{sistema}" itemLabel="#{sistema.nombre}" itemDescription="#{sistema.nombre}"/>
                                         <p:ajax listener="#{solicitudBean.autoCompletarResponsableSistema()}" update="responsableModificacion,asignadoSistemaModificacion" />
@@ -574,8 +776,8 @@
                                     <p:outputLabel value="Nombre" for="nombreModificacion" />
                                 </p:column>
                                 <p:column class="ui-g-4">
-                                    <p:inputText id="nombreModificacion" label="Nombre" value="#{solicitudBean.objeto.nombre}" size="30" maxlength="45" required="true" requiredMessage="Nombre: Este campo es obligatorio.">
-                                    </p:inputText>
+                                    <p:inputTextarea id="nombreModificacion" label="Nombre" value="#{solicitudBean.objeto.nombre}"  maxlength="128" required="true" requiredMessage="Nombre: Este campo es obligatorio.">
+                                    </p:inputTextarea>
                                 </p:column>
                                 <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Tipo" for="tipoSolicitudModificacion"/>
@@ -600,19 +802,220 @@
                             </p:row>
                         </p:panelGrid>
                         <p:panel id="pQue" header="Que *" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:textEditor widgetVar="queCreacion" secure="false" id="queCreacion"  value="#{solicitudBean.objeto.que}" height="300px"  required="true" requiredMessage="Que: Este campo es obligatorio." />
+                            <p:textEditor widgetVar="queCreacion" secure="false" id="queCreacion"  value="#{solicitudBean.objeto.que}" height="300px"  required="true" requiredMessage="Que: Este campo es obligatorio." >
+                                <f:facet name="toolbar">
+                                    <span class="ql-formats">
+                                        <select class="ql-font" />
+                                        <select class="ql-size" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-bold" />
+                                        <button class="ql-italic" />
+                                        <button class="ql-underline" />
+                                        <button class="ql-strike" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <select class="ql-color" />
+                                        <select class="ql-background" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-script" value="sub" />
+                                        <button class="ql-script" value="super" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-header" value="1" />
+                                        <button class="ql-header" value="2" />
+                                        <button class="ql-blockquote" />
+                                        <button class="ql-code-block" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-list" value="ordered" />
+                                        <button class="ql-list" value="bullet" />
+                                        <button class="ql-indent" value="-1" />
+                                        <button class="ql-indent" value="+1" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-direction" value="rtl" />
+                                        <select class="ql-align" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-clean" />
+                                    </span>
+                                </f:facet>
+
+                            </p:textEditor>
                         </p:panel>
                         <p:panel id="pPara" header="Para *" style="margin-bottom:10px;" collapsed="true" toggleable="true">
-                            <p:textEditor id="paraCreacion" value="#{solicitudBean.objeto.para}" height="300px" secure="false" required="true" requiredMessage="Para: Este campo es obligatorio." />
+                            <p:textEditor id="paraCreacion" value="#{solicitudBean.objeto.para}" height="300px" secure="false" required="true" requiredMessage="Para: Este campo es obligatorio.">
+                                <f:facet name="toolbar">
+                                    <span class="ql-formats">
+                                        <select class="ql-font" />
+                                        <select class="ql-size" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-bold" />
+                                        <button class="ql-italic" />
+                                        <button class="ql-underline" />
+                                        <button class="ql-strike" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <select class="ql-color" />
+                                        <select class="ql-background" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-script" value="sub" />
+                                        <button class="ql-script" value="super" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-header" value="1" />
+                                        <button class="ql-header" value="2" />
+                                        <button class="ql-blockquote" />
+                                        <button class="ql-code-block" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-list" value="ordered" />
+                                        <button class="ql-list" value="bullet" />
+                                        <button class="ql-indent" value="-1" />
+                                        <button class="ql-indent" value="+1" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-direction" value="rtl" />
+                                        <select class="ql-align" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-clean" />
+                                    </span>
+                                </f:facet>
+                            </p:textEditor>
                         </p:panel>
                         <p:panel id="pComo" header="Como *" style="margin-bottom:10px;" collapsed="true" toggleable="true">
-                            <p:textEditor id="comoCreacion" value="#{solicitudBean.objeto.como}" secure="false" required="true" height="300px" requiredMessage="Como: Este campo es obligatorio." />
+                            <p:textEditor id="comoCreacion" value="#{solicitudBean.objeto.como}" secure="false" required="true" height="300px" requiredMessage="Como: Este campo es obligatorio." >
+                                <f:facet name="toolbar">
+                                    <span class="ql-formats">
+                                        <select class="ql-font" />
+                                        <select class="ql-size" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-bold" />
+                                        <button class="ql-italic" />
+                                        <button class="ql-underline" />
+                                        <button class="ql-strike" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <select class="ql-color" />
+                                        <select class="ql-background" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-script" value="sub" />
+                                        <button class="ql-script" value="super" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-header" value="1" />
+                                        <button class="ql-header" value="2" />
+                                        <button class="ql-blockquote" />
+                                        <button class="ql-code-block" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-list" value="ordered" />
+                                        <button class="ql-list" value="bullet" />
+                                        <button class="ql-indent" value="-1" />
+                                        <button class="ql-indent" value="+1" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-direction" value="rtl" />
+                                        <select class="ql-align" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-clean" />
+                                    </span>
+                                </f:facet>
+                            </p:textEditor>
                         </p:panel>
                         <p:panel id="pCriterios" header="Crtiterios de aceptación *" style="margin-bottom:10px;" collapsed="true" toggleable="true">
-                            <p:textEditor secure="false" height="300px" required="true" id="criteriosCreacion" value="#{solicitudBean.objeto.criteriosAceptacion}" requiredMessage="Criterios: Este campo es obligatorio." />
+                            <p:textEditor secure="false" height="300px" required="true" id="criteriosCreacion" value="#{solicitudBean.objeto.criteriosAceptacion}" requiredMessage="Criterios: Este campo es obligatorio." >
+                                <f:facet name="toolbar">
+                                    <span class="ql-formats">
+                                        <select class="ql-font" />
+                                        <select class="ql-size" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-bold" />
+                                        <button class="ql-italic" />
+                                        <button class="ql-underline" />
+                                        <button class="ql-strike" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <select class="ql-color" />
+                                        <select class="ql-background" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-script" value="sub" />
+                                        <button class="ql-script" value="super" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-header" value="1" />
+                                        <button class="ql-header" value="2" />
+                                        <button class="ql-blockquote" />
+                                        <button class="ql-code-block" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-list" value="ordered" />
+                                        <button class="ql-list" value="bullet" />
+                                        <button class="ql-indent" value="-1" />
+                                        <button class="ql-indent" value="+1" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-direction" value="rtl" />
+                                        <select class="ql-align" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-clean" />
+                                    </span>
+                                </f:facet>
+                            </p:textEditor>
                         </p:panel>
                         <p:panel id="pProcesos" header="Procesos afectados *" style="margin-bottom:10px;" collapsed="true" toggleable="true">
-                            <p:textEditor secure="false" required="true" id="procesoAfectadosCreacion" requiredMessage="Procesos Afectados: Este campo es obligatorio." height="300px" value="#{solicitudBean.objeto.procesosAfectados}" />
+                            <p:textEditor secure="false" required="true" id="procesoAfectadosCreacion" requiredMessage="Procesos Afectados: Este campo es obligatorio." height="300px" value="#{solicitudBean.objeto.procesosAfectados}" >
+                                <f:facet name="toolbar">
+                                    <span class="ql-formats">
+                                        <select class="ql-font" />
+                                        <select class="ql-size" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-bold" />
+                                        <button class="ql-italic" />
+                                        <button class="ql-underline" />
+                                        <button class="ql-strike" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <select class="ql-color" />
+                                        <select class="ql-background" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-script" value="sub" />
+                                        <button class="ql-script" value="super" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-header" value="1" />
+                                        <button class="ql-header" value="2" />
+                                        <button class="ql-blockquote" />
+                                        <button class="ql-code-block" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-list" value="ordered" />
+                                        <button class="ql-list" value="bullet" />
+                                        <button class="ql-indent" value="-1" />
+                                        <button class="ql-indent" value="+1" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-direction" value="rtl" />
+                                        <select class="ql-align" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-clean" />
+                                    </span>
+                                </f:facet>
+                            </p:textEditor>
                         </p:panel>
                         <p:panel id="pHistorico" class="tblModal" header="Historicos" collapsed="false" toggleable="true">
                             <p:dataTable id="tablaHistoricos" var="historico" value="#{solicitudBean.objeto.listaSolicitudHistoricos}" widgetVar="tablaWidgetHistoricos" scrollable="true"               rows="10"
@@ -746,7 +1149,7 @@
                                     <p:outputLabel value="Nombre"/>
                                 </p:column>
                                 <p:column class="ui-g-4">
-                                    <p:outputLabel value="#{solicitudBean.objeto.nombre}" title="#{solicitudBean.objeto.nombre}" />
+                                    <p:inputTextarea readonly="true" value="#{solicitudBean.objeto.nombre}" title="#{solicitudBean.objeto.nombre}" />
                                 </p:column>  
                                 <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Tipo"/>
@@ -965,7 +1368,7 @@
                                         <p:outputLabel value="Nombre" />
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:outputLabel value="#{solicitudBean.objeto.nombre}"/>
+                                        <p:inputTextarea readonly="true" value="#{solicitudBean.objeto.nombre}"/>
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Tipo"/>
