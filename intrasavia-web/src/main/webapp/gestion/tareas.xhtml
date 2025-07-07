@@ -283,24 +283,24 @@
                             <p:panelGrid id="panelCrearSolicitud">
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-2">
-                                        <p:outputLabel value="Id Solicitud" />
-                                    </p:column>
-                                    <p:column class="ui-g-4">
-                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.id}" />
-                                    </p:column>
-                                    <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Nombre" />
                                     </p:column>
                                     <p:column class="ui-g-4">
                                         <p:outputLabel value="#{tareaBean.objeto.solicitud.nombre}" />
                                     </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Prioridad" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{tareaBean.getNombrePrioridad(tareaBean.objeto.solicitud.prioridad)}" />
+                                    </p:column>
                                 </p:row>
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-2">
-                                        <p:outputLabel value="Sistema " />
+                                        <p:outputLabel value="Tipo" />
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.sistemas.nombre}" />
+                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.tipoStr}" />
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Estado" />
@@ -604,15 +604,15 @@
                                         <p:outputLabel value="Prioridad" />
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.prioridadStr}" />
+                                        <p:outputLabel value="#{tareaBean.getNombrePrioridad(tareaBean.objeto.solicitud.prioridad)}" />
                                     </p:column>
                                 </p:row>
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-2">
-                                        <p:outputLabel value="Sistema " />
+                                        <p:outputLabel value="Tipo" />
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.sistemas.nombre}" />
+                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.tipoStr}" />
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Estado" />
@@ -860,24 +860,24 @@
                             <p:panelGrid id="panelCrearSolicitud">
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-2">
-                                        <p:outputLabel value="Id Solicitud" />
-                                    </p:column>
-                                    <p:column class="ui-g-4">
-                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.id}" />
-                                    </p:column>
-                                    <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Nombre" />
                                     </p:column>
                                     <p:column class="ui-g-4">
                                         <p:outputLabel value="#{tareaBean.objeto.solicitud.nombre}" />
                                     </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Prioridad" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{tareaBean.getNombrePrioridad(tareaBean.objeto.solicitud.prioridad)}" />
+                                    </p:column>
                                 </p:row>
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-2">
-                                        <p:outputLabel value="Sistema " />
+                                        <p:outputLabel value="Tipo" />
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.sistemas.nombre}" />
+                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.tipoStr}" />
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Estado" />
@@ -1263,7 +1263,7 @@
             <p:dialog header="Gestionar" widgetVar="dialogoGestionar" closable="false" closeOnEscape="false" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
                 <h:form id="frmGestionar">    
                     <p:scrollPanel mode="native" style="height: 500px">
-                        <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                        <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;" collapsed="true" toggleable="true">
                             <p:panelGrid id="panelProyecto" style="width:100%;margin:10px 0px;">
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-2">
@@ -1333,24 +1333,24 @@
                             <p:panelGrid id="panelCrearSolicitud">
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-2">
-                                        <p:outputLabel value="Id Solicitud" />
-                                    </p:column>
-                                    <p:column class="ui-g-4">
-                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.id}" />
-                                    </p:column>
-                                    <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Nombre" />
                                     </p:column>
                                     <p:column class="ui-g-4">
                                         <p:outputLabel value="#{tareaBean.objeto.solicitud.nombre}" />
                                     </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Prioridad" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{tareaBean.getNombrePrioridad(tareaBean.objeto.solicitud.prioridad)}" />
+                                    </p:column>
                                 </p:row>
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-2">
-                                        <p:outputLabel value="Sistema " />
+                                        <p:outputLabel value="Tipo" />
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.sistemas.nombre}" />
+                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.tipoStr}" />
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Estado" />
@@ -1803,7 +1803,7 @@
                                         <f:selectItem itemLabel="Alta" itemValue="3" />
                                     </p:selectOneMenu>
                                 </f:facet>
-                                <h:outputText value="#{obj.prioridadStr}" />
+                                <h:outputText value="#{tareaBean.getNombrePrioridad(obj.prioridad)}" />
                             </p:column>
                             <p:column headerText="Tipo"  filterBy="#{obj.tipo}">
                                 <f:facet name="filter">
@@ -1870,7 +1870,7 @@
                                         <f:selectItem itemLabel="Alta" itemValue="3" />
                                     </p:selectOneMenu>
                                 </f:facet>
-                                <h:outputText value="#{obj.prioridadStr}" />
+                                <h:outputText value="#{tareaBean.getNombrePrioridad(obj.prioridad)}" />
                             </p:column>
                             <p:column headerText="Tipo"  filterBy="#{obj.tipo}">
                                 <f:facet name="filter">
