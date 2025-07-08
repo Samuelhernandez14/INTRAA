@@ -9,6 +9,9 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.gestion.GpSprint;
 import com.saviasaludeps.intrasavia.dominio.gestion.Solicitud;
+import static com.saviasaludeps.intrasavia.dominio.gestion.Solicitud.PRIORIDAD_ALTA;
+import static com.saviasaludeps.intrasavia.dominio.gestion.Solicitud.PRIORIDAD_BAJA;
+import static com.saviasaludeps.intrasavia.dominio.gestion.Solicitud.PRIORIDAD_MEDIA;
 import com.saviasaludeps.intrasavia.web.gestion.servicio.GpSprintServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -31,18 +34,18 @@ import org.primefaces.model.SortMeta;
 @ManagedBean
 @ViewScoped
 public class GpSprintBean extends Url {
-    
+
     private GpSprintServicioIface gpSprintServicio;
     private GpSprint objeto;
     private List<GpSprint> registros;
     private LazyDataModel<GpSprint> lazyGpSprint;
-    
+
     //Variables para solicitudes
     private ParamConsulta paramConsulta2;
     private List<Solicitud> listaSolicitudes;
     private LazyDataModel<Solicitud> lazySolicitudes;
     private Solicitud solicitud;
-    
+
     public GpSprintBean() {
         this.objeto = new GpSprint();
         Modulo mod = super.validarModulo(Modulo.ID_SPRINT);
@@ -53,9 +56,9 @@ public class GpSprintBean extends Url {
             super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
             setParamConsulta2(new ParamConsulta());
             lazyGpSprint = new LazyDataModel<GpSprint>() {
-                
+
                 private List<GpSprint> sprints;
-                
+
                 @Override
                 public int count(Map<String, FilterMeta> filtros) {
                     return getParamConsulta().getCantidadRegistros();
@@ -91,9 +94,9 @@ public class GpSprintBean extends Url {
             };
             //Solicitudes
             lazySolicitudes = new LazyDataModel<Solicitud>() {
-                
+
                 private List<Solicitud> solicitudes;
-                
+
                 @Override
                 public int count(Map<String, FilterMeta> filtros) {
                     return getParamConsulta2().getCantidadRegistros();
@@ -129,10 +132,27 @@ public class GpSprintBean extends Url {
             };
         }
     }
-    
+
     @PostConstruct
     public void postConstruct() {
         this.gpSprintServicio.cargaInial(this);
+    }
+
+    public String getPrioridadStr(Integer prioridad) {
+        if (prioridad == null) {
+            return "Sin definir";
+        }
+
+        switch (prioridad) {
+            case 1:
+                return "Baja";
+            case 2:
+                return "Media";
+            case 3:
+                return "Alta";
+            default:
+                return "Sin definir";
+        }
     }
 
     public GpSprintServicioIface getGpSprintServicio() {
@@ -198,64 +218,61 @@ public class GpSprintBean extends Url {
     public void setSolicitud(Solicitud solicitud) {
         this.solicitud = solicitud;
     }
-    
-    
-    
-    
+
     public void refrescar() {
         super.setAccion(ACCION_LISTAR);
         getGpSprintServicio().Accion(this);
         procesoFinal();
     }
-    
+
     public void crear() {
         super.setAccion(ACCION_CREAR);
         getGpSprintServicio().Accion(this);
         procesoFinal();
     }
-    
+
     public void guardar() {
         super.setAccion(ACCION_GUARDAR);
         getGpSprintServicio().Accion(this);
-        procesoFinal();        
+        procesoFinal();
     }
-    
+
     public void ver(int id) {
         setObjeto(new GpSprint(id));
         super.setAccion(ACCION_VER);
         getGpSprintServicio().Accion(this);
         procesoFinal();
     }
-    
+
     public void editar(int id) {
         setObjeto(new GpSprint(id));
         super.setAccion(ACCION_EDITAR);
         getGpSprintServicio().Accion(this);
         procesoFinal();
     }
-    
+
     public void modificar() {
         super.setAccion(ACCION_MODIFICAR);
         getGpSprintServicio().Accion(this);
-        procesoFinal();        
+        procesoFinal();
     }
-    
+
     public void borrar(int id) {
         setObjeto(new GpSprint(id));
         super.setAccion(ACCION_BORRAR);
         getGpSprintServicio().Accion(this);
         procesoFinal();
     }
-    
+
     public void consultarSolicitudes() {
         //PrimeFaces.current().ajax().update("frmSolicitudLista");
         PrimeFaces.current().executeScript("PF('dialogoSolicitudLista').show()");
     }
-    
+
     public void refrescarSolicitudes() {
         getGpSprintServicio().listarSolicitudes(this);
     }
-    
+
     public void onRowSelectSolicitud(SelectEvent event) {
         Solicitud soliciud = (Solicitud) event.getObject();
         if (getObjeto().getGpSolicitudesList() == null) {
@@ -264,9 +281,9 @@ public class GpSprintBean extends Url {
         getObjeto().getGpSolicitudesList().add(soliciud);
         PrimeFaces.current().ajax().update("frmCrear:pCrearSprintSolicitudes");
         PrimeFaces.current().ajax().update("frmEditar:pEditarSprintSolicitudes");
-        PrimeFaces.current().executeScript("PF('dialogoSolicitudLista').hide()");         
+        PrimeFaces.current().executeScript("PF('dialogoSolicitudLista').hide()");
     }
-    
+
     public void borrarSolicitud(int idSolicitud) {
         List<Solicitud> newList = new ArrayList<>();
         getObjeto().getGpSolicitudesList().forEach((sol) -> {
@@ -279,16 +296,16 @@ public class GpSprintBean extends Url {
                 newList.add(sol);
             }
         });
-        if(!isError()) {
+        if (!isError()) {
             getObjeto().setGpSolicitudesList(newList);
             PrimeFaces.current().ajax().update("frmCrear:pCrearSprintSolicitudes");
             PrimeFaces.current().ajax().update("frmEditar:pEditarSprintSolicitudes");
         } else {
             generarMensajes();
         }
-        
+
     }
-    
+
     private void procesoFinal() {
         if (!super.isError()) {
             //crearLog(getObjeto().toString());
@@ -330,7 +347,5 @@ public class GpSprintBean extends Url {
         }
         generarMensajes();
     }
-    
-    
-    
+
 }
