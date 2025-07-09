@@ -73,7 +73,7 @@
                         <f:facet name="filter">
                             <p:inputText label="Nombre" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
-                        <h:outputText value="#{obj.nombre}" title="#{obj.nombre}"/>
+                        <h:outputText value="#{obj.nombre}" title="#{obj.nombre}" style="word-wrap: break-word; overflow-wrap: break-word;white-space: normal; " />
                     </p:column>
 
                     <p:column headerText="Asignado A" filterBy="#{obj.personaAsignada.id}">
@@ -210,7 +210,7 @@
                                     <p:outputLabel value="Nombre"/>
                                 </p:column>
                                 <p:column class="ui-g-4">
-                                    <p:outputLabel value="#{solicitudBean.objeto.nombre}" title="#{solicitudBean.objeto.nombre}" />
+                                    <p:inputTextarea readonly="true" value="#{solicitudBean.objeto.nombre}" title="#{solicitudBean.objeto.nombre}" />
                                 </p:column>  
                                 <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Tipo"/>
