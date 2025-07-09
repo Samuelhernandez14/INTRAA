@@ -196,7 +196,7 @@
                                          emptyMessage="No se encontraron registros"
                                          currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                                          paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                                         rowsPerPageTemplate="5,10,30,50,100" lazy="true" reflow="true" scrollable="true" rows="5"
+                                         rowsPerPageTemplate="5,10,30,50,100" reflow="true" scrollable="true" rows="5"
                                          style="text-align: center">
                                 <p:column headerText="Id" filterBy="#{solicitud.id}" sortBy="#{solicitud.id}">
                                     <f:facet name="filter">
@@ -244,9 +244,9 @@
                                 <p:row>
                                     <p:column colspan="4" style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center;">
-                                            <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
-                                            <p:remoteCommand name="guardarRemote" action="#{gpSprintBean.guardar}" update="frmCrear" />
-                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
+                                            <p:commandButton value="Guardar" type="button" onclick="guardarRemote();" validateClient="true"/>
+                                            <p:remoteCommand name="guardarRemote" action="#{gpSprintBean.guardar}" update="frmCrear" oncomplete="PF('tablaCrearSolicitudes').clearFilters(); PF('dialogoCrear').hide();" />
+                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide(); PF('tablaCrearSolicitudes').clearFilters();" immediate="true" style="margin-left: 5px;"/>
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
@@ -348,7 +348,7 @@
                                          emptyMessage="No se encontraron registros"
                                          currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                                          paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                                         rowsPerPageTemplate="5,10,30,50,100" lazy="true" reflow="true" rows="5" style="text-align: center">
+                                         rowsPerPageTemplate="5,10,30,50,100" reflow="true" rows="5" style="text-align: center">
                                 <p:column headerText="Id" filterBy="#{solicitud.id}" sortBy="#{solicitud.id}">
                                     <f:facet name="filter">
                                         <p:inputText label="Id" style="width: 95%;" onchange="PF('tablaVerSolicitudes').filter()" />
@@ -501,7 +501,7 @@
                                          emptyMessage="No se encontraron registros"
                                          currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                                          paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                                         rowsPerPageTemplate="5,10,30,50,100" lazy="true" reflow="true" rows="5" style="text-align: center">
+                                         rowsPerPageTemplate="5,10,30,50,100" reflow="true" rows="5" style="text-align: center">
                                 <p:column headerText="Id" filterBy="#{solicitud.id}" sortBy="#{solicitud.id}">
                                     <f:facet name="filter">
                                         <p:inputText label="Id" style="width: 95%;" onchange="PF('tablaEditarSolicitudes').filter()" />
