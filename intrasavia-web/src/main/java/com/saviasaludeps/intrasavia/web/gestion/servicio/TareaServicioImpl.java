@@ -178,38 +178,74 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
 
     private void ver(TareaBean bean) {
         try {
+            // Limpiar listas
             bean.setListaActividades(null);
             bean.setListaAdjuntos(null);
             bean.setListaPersonaActividades(null);
+
+            // Consultar la tarea por ID
             Tarea tarea = getTareaRemoto().consultar(bean.getObjeto().getId());
-            //Actividades
+
+            // Cargar actividades
             List<Actividad> listaActividades = getActividadRemoto().consultarTodas(
                     bean.getConexion().getEmpresa().getId(),
                     null,
                     tarea.getId()
             );
-            if (listaActividades.size() > 0) {
+            if (listaActividades != null && !listaActividades.isEmpty()) {
                 bean.setListaActividades(listaActividades);
                 tarea.setListaActividades(listaActividades);
             }
-            //Adjuntos
+
+            // Cargar adjuntos
             List<Adjunto> listaAdjuntos = getTareaRemoto().consultarAdjuntos(tarea.getId());
-            if (listaAdjuntos.size() > 0) {
+            if (listaAdjuntos != null && !listaAdjuntos.isEmpty()) {
                 bean.setListaAdjuntos(listaAdjuntos);
                 tarea.setListaAdjuntos(listaAdjuntos);
             }
+
+            // Asignar la tarea al bean
             bean.setObjeto(tarea);
-            //Filtro persona actividades
+
+            // Cargar personas de actividades
             List<Persona> listaPersonasActividad = new ArrayList<>();
             for (Actividad actividad : listaActividades) {
-                if (actividad.getPersona() != null) {
-                    if (!isSetPersona(listaPersonasActividad, actividad.getPersona().getId())) {
-                        listaPersonasActividad.add(actividad.getPersona());
-                    }
+                if (actividad.getPersona() != null && !isSetPersona(listaPersonasActividad, actividad.getPersona().getId())) {
+                    listaPersonasActividad.add(actividad.getPersona());
                 }
             }
             bean.setListaPersonaActividades(listaPersonasActividad);
-            // ASignar solicitud
+
+            // Cargar datos del proyecto si aplica
+            List<Proyecto> listaProyectos = getProyectoRemoto().consultarTodos(
+                    bean.getConexion().getEmpresa().getId(), // empresaId
+                    null, // areaId
+                    null, // areaCargoId
+                    null, // personaId
+                    null // estados
+            );
+            HashMap<Integer, Proyecto> hashProyectos = new HashMap<>();
+            for (Proyecto proyecto : listaProyectos) {
+                hashProyectos.put(proyecto.getId(), proyecto);
+            }
+            bean.setHashProyectos(hashProyectos);
+
+            if (tarea.getProyecto() != null && tarea.getProyecto().getId() != null) {
+                tarea.setProyecto(hashProyectos.get(tarea.getProyecto().getId()));
+            }
+
+            // Cargar todas las áreas (opcional pero recomendado como en editar)
+            List<Area> listaAreas = getAreaRemoto().consultarTodasFiltro(
+                    bean.getConexion().getEmpresa().getId(), null, null, null
+            );
+            HashMap<Integer, Area> hashAreas = new HashMap<>();
+            for (Area area : listaAreas) {
+                hashAreas.put(area.getId(), area);
+            }
+            bean.setListaAreas(listaAreas);
+            bean.setHashAreas(hashAreas);
+
+            // Cargar solicitud si aplica
             if (tarea.getSolicitud() != null && tarea.getSolicitud().getId() != null) {
                 try {
                     SolicitudRemoto solicitudRemoto = getSolicitudRemoto();
@@ -222,7 +258,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                 }
             }
         } catch (Exception e) {
-            bean.addError(e.getMessage());
+            bean.addError("Error al cargar la información de la tarea: " + e.getMessage());
         }
     }
 
