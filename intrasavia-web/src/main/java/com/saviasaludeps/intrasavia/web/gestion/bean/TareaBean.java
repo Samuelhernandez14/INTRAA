@@ -282,11 +282,10 @@ public class TareaBean extends Url {
                 return "Desconocido";
         }
     }
-    
 
-        public String getNombrePrioridad(int prioridad){
+    public String getNombrePrioridad(int prioridad) {
 
-        switch(prioridad){
+        switch (prioridad) {
             case 1:
                 return "Baja";
             case 2:
@@ -298,21 +297,37 @@ public class TareaBean extends Url {
         }
     }
 
+public void ver(int id) {
+    getObjeto().setId(id);
+    super.setAccion(ACCION_VER);
+    getTareaServicio().Accion(this);
 
-    public void ver(int id) {
-        getObjeto().setId(id);
-        super.setAccion(ACCION_VER);
-        getTareaServicio().Accion(this);
-        if (getObjeto().getProyecto() != null) {
-            getObjeto().setProyecto(getHashProyectos().get(getObjeto().getProyecto().getId()));
+    if (!super.isError()) {
+        // Validar nulls encadenados con cuidado
+        if (getObjeto() != null && getObjeto().getProyecto() != null &&
+            getObjeto().getProyecto().getId() != null && getHashProyectos() != null) {
+
+            Proyecto proyecto = getHashProyectos().get(getObjeto().getProyecto().getId());
+            if (proyecto != null) {
+                getObjeto().setProyecto(proyecto);
+            }
         }
-        if (getObjeto().getPersona() != null) {
-            getObjeto().setPersona(getObjeto().getPersona());
+
+        if (getObjeto() != null && getObjeto().getPersona() != null &&
+            getObjeto().getPersona().getId() != null && getHashPersonas() != null) {
+
+            Persona persona = getHashPersonas().get(getObjeto().getPersona().getId());
+            if (persona != null) {
+                getObjeto().setPersona(persona);
+            }
         }
+
         PrimeFaces.current().ajax().update("frmVer");
         PrimeFaces.current().executeScript("PF('dialogoVer').show()");
-        procesoFinal();
     }
+
+    procesoFinal();
+}
 
     public void crear() {
         super.setAccion(ACCION_CREAR);
