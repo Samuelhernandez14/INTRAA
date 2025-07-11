@@ -34,6 +34,7 @@ import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import javax.faces.context.ExternalContext;
 import javax.faces.context.FacesContext;
+import javax.faces.event.ValueChangeEvent;
 import org.primefaces.PrimeFaces;
 import org.primefaces.event.FileUploadEvent;
 import org.primefaces.event.ReorderEvent;
@@ -178,6 +179,52 @@ public class SolicitudBean extends Url {
     @PostConstruct
     public void postConstruct() {
         getSolicitudServicio().cargaInial(this);
+    }
+
+    public void validarLongitudQue(ValueChangeEvent event) {
+        String nuevoTexto = (String) event.getNewValue();
+        if (nuevoTexto != null && nuevoTexto.length() > 2048) {
+            FacesMessage message = new FacesMessage(FacesMessage.SEVERITY_ERROR,
+                    "Error", "El campo 'Que' excede los 2048 caracteres permitidos.");
+            FacesContext.getCurrentInstance().addMessage(null, message);
+        }
+    }
+
+    public void validarLongitudPara(ValueChangeEvent event) {
+        String nuevoTexto = (String) event.getNewValue();
+        if (nuevoTexto != null && nuevoTexto.length() > 2048) {
+            FacesMessage message = new FacesMessage(FacesMessage.SEVERITY_ERROR,
+                    "Error", "El campo 'Para' excede los 2048 caracteres permitidos.");
+            FacesContext.getCurrentInstance().addMessage(null, message);
+        }
+    }
+
+    public void validarLongitudComo(ValueChangeEvent event) {
+        String nuevoTexto = (String) event.getNewValue();
+        if (nuevoTexto != null && nuevoTexto.length() > 4096) {
+            FacesMessage message = new FacesMessage(FacesMessage.SEVERITY_ERROR,
+                    "Error", "El campo 'Como' excede los 4096 caracteres permitidos.");
+            FacesContext.getCurrentInstance().addMessage(null, message);
+        }
+    }
+
+    public void validarLongitudAceptacion(ValueChangeEvent event) {
+        String nuevoTexto = (String) event.getNewValue();
+        if (nuevoTexto != null && nuevoTexto.length() > 2048) {
+            FacesMessage message = new FacesMessage(FacesMessage.SEVERITY_ERROR,
+                    "Error", "El campo 'Crtiterios de aceptación' excede los 2048 caracteres permitidos.");
+            FacesContext.getCurrentInstance().addMessage(null, message);
+        }
+
+    }
+
+    public void validarLongitudProcesos(ValueChangeEvent event) {
+        String nuevoTexto = (String) event.getNewValue();
+        if (nuevoTexto != null && nuevoTexto.length() > 1024) {
+            FacesMessage message = new FacesMessage(FacesMessage.SEVERITY_ERROR,
+                    "Error", "El campo 'Procesos afectados' excede los 1024 caracteres permitidos.");
+            FacesContext.getCurrentInstance().addMessage(null, message);
+        }
     }
 
     public Solicitud getObjeto() {

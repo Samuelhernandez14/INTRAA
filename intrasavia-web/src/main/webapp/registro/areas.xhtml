@@ -242,7 +242,7 @@
                                 <p:outputLabel value="Lider" for="lider"/>
                             </p:column>
                             <p:column class="ui-g-8">
-                                <p:selectOneMenu id="lider" label="Lider" value="#{areaBean.objeto.persona}" converter="personaConverterArea" editable="fase"  required="true" style="width: 99%">  
+                                <p:selectOneMenu id="lider" label="Lider" value="#{areaBean.objeto.persona}" converter="personaConverterArea" editable="fase" filter="true" filterMatchMode="contains" required="true" style="width: 99%">  
                                     <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{areaBean.listaPersonas}" var="persona" itemValue="#{persona}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.documento}"/>
                                 </p:selectOneMenu>
