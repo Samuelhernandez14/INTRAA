@@ -34,7 +34,6 @@ import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import javax.faces.context.ExternalContext;
 import javax.faces.context.FacesContext;
-import javax.faces.event.ValueChangeEvent;
 import org.primefaces.PrimeFaces;
 import org.primefaces.event.FileUploadEvent;
 import org.primefaces.event.ReorderEvent;
@@ -179,52 +178,6 @@ public class SolicitudBean extends Url {
     @PostConstruct
     public void postConstruct() {
         getSolicitudServicio().cargaInial(this);
-    }
-
-    public void validarLongitudQue(ValueChangeEvent event) {
-        String nuevoTexto = (String) event.getNewValue();
-        if (nuevoTexto != null && nuevoTexto.length() > 2048) {
-            FacesMessage message = new FacesMessage(FacesMessage.SEVERITY_ERROR,
-                    "Error", "El campo 'Que' excede los 2048 caracteres permitidos.");
-            FacesContext.getCurrentInstance().addMessage(null, message);
-        }
-    }
-
-    public void validarLongitudPara(ValueChangeEvent event) {
-        String nuevoTexto = (String) event.getNewValue();
-        if (nuevoTexto != null && nuevoTexto.length() > 2048) {
-            FacesMessage message = new FacesMessage(FacesMessage.SEVERITY_ERROR,
-                    "Error", "El campo 'Para' excede los 2048 caracteres permitidos.");
-            FacesContext.getCurrentInstance().addMessage(null, message);
-        }
-    }
-
-    public void validarLongitudComo(ValueChangeEvent event) {
-        String nuevoTexto = (String) event.getNewValue();
-        if (nuevoTexto != null && nuevoTexto.length() > 4096) {
-            FacesMessage message = new FacesMessage(FacesMessage.SEVERITY_ERROR,
-                    "Error", "El campo 'Como' excede los 4096 caracteres permitidos.");
-            FacesContext.getCurrentInstance().addMessage(null, message);
-        }
-    }
-
-    public void validarLongitudAceptacion(ValueChangeEvent event) {
-        String nuevoTexto = (String) event.getNewValue();
-        if (nuevoTexto != null && nuevoTexto.length() > 2048) {
-            FacesMessage message = new FacesMessage(FacesMessage.SEVERITY_ERROR,
-                    "Error", "El campo 'Crtiterios de aceptación' excede los 2048 caracteres permitidos.");
-            FacesContext.getCurrentInstance().addMessage(null, message);
-        }
-
-    }
-
-    public void validarLongitudProcesos(ValueChangeEvent event) {
-        String nuevoTexto = (String) event.getNewValue();
-        if (nuevoTexto != null && nuevoTexto.length() > 1024) {
-            FacesMessage message = new FacesMessage(FacesMessage.SEVERITY_ERROR,
-                    "Error", "El campo 'Procesos afectados' excede los 1024 caracteres permitidos.");
-            FacesContext.getCurrentInstance().addMessage(null, message);
-        }
     }
 
     public Solicitud getObjeto() {
@@ -427,10 +380,22 @@ public class SolicitudBean extends Url {
 
     public void guardarAutorizacion(int estado) {
         if (estado == 1) {
-            this.objeto.setMaeEstado(ESTADO_MAE_AUTORIZADO);
-            this.objeto.setPersonaAsignada(this.objeto.getPersonaSistema());
+            if (objeto.getMaeEstado() != ESTADO_MAE_CANCELADO) {
+                this.objeto.setMaeEstado(ESTADO_MAE_AUTORIZADO);
+                this.objeto.setPersonaAsignada(this.objeto.getPersonaSistema());
+
+                FacesContext.getCurrentInstance().addMessage(null,
+                        new FacesMessage(FacesMessage.SEVERITY_INFO,
+                                "La solicitud ha sido autorizada correctamente", ""));
+                return;
+            } else {
+                FacesContext.getCurrentInstance().addMessage(null,
+                        new FacesMessage(FacesMessage.SEVERITY_WARN,
+                                "No se puede autorizar una solicitud rechazada", ""));
+                return;
+            }
         } else {
-            if (objeto.getMaeEstado() != 129) {
+            if (objeto.getMaeEstado() != 128) {
                 this.objeto.setMaeEstado(ESTADO_MAE_CANCELADO);
                 this.objeto.setPersonaAsignada(this.objeto.getPersonaSolicitante());
             } else {
@@ -440,6 +405,7 @@ public class SolicitudBean extends Url {
                 return;
             }
         }
+
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_GUARDAR);
         getSolicitudServicio().Accion(this);
@@ -641,24 +607,63 @@ public class SolicitudBean extends Url {
         this.objetoHistorico = objetoHistorico;
     }
 
+    // Mensajes de validacion 
+    private void mostrarMensaje(String resumen, String detalle, FacesMessage.Severity severidad) {
+        FacesMessage mensaje = new FacesMessage(severidad, resumen, detalle);
+        FacesContext.getCurrentInstance().addMessage(null, mensaje);
+    }
+
+
     /*----------------------
     --------ADJUNTOS--------
     ------------------------*/
     public void adicionarAdjunto(FileUploadEvent event) throws IOException {
-        String ruta = PropApl.getInstance().get(PropApl.RUTA_ADJUNTOS_GESTION);
         UploadedFile archivoCarga = event.getFile();
+
+        if (archivoCarga == null) {
+            mostrarMensaje("Error", "No se recibió ningún archivo.", FacesMessage.SEVERITY_ERROR);
+            return;
+        }
+
         String nombre = archivoCarga.getFileName();
+        String tipo = archivoCarga.getContentType();
+        long tamanio = archivoCarga.getSize();
+
+        // Validar tamaño (5MB)
+        if (tamanio > 5 * 1024 * 1024) {
+            mostrarMensaje("Error", "El archivo excede el tamaño máximo permitido (5MB).", FacesMessage.SEVERITY_ERROR);
+            return;
+        }
+
+        // Validar tipo de archivo (MIME type)
+        if (!tipo.matches("image/(jpeg|png|gif)|application/(pdf|msword|vnd\\.openxmlformats-officedocument\\.wordprocessingml\\.document|vnd\\.ms-excel|vnd\\.openxmlformats-officedocument\\.spreadsheetml\\.sheet)")) {
+            mostrarMensaje("Error", "Tipo de archivo no permitido: " + tipo, FacesMessage.SEVERITY_ERROR);
+            return;
+        }
+
+        // Validar número máximo de archivos (5 en este ejemplo)
+        if (listaAdjuntos.size() >= 5) {
+            mostrarMensaje("Error", "Se ha alcanzado el número máximo de archivos permitidos (5).", FacesMessage.SEVERITY_ERROR);
+            return;
+        }
+
+        // Guardar el archivo en memoria (ajusta según tu lógica)
+        String ruta = PropApl.getInstance().get(PropApl.RUTA_ADJUNTOS_GESTION);
         InputStream inputStream = archivoCarga.getInputStream();
+
         int idInsertar = 1;
         for (SolicitudAdjunto adj : listaAdjuntos) {
             if (adj.getIdInsertar() != null && adj.getIdInsertar() >= idInsertar) {
                 idInsertar = adj.getIdInsertar() + 1;
             }
         }
+
         SolicitudAdjunto adj = new SolicitudAdjunto(nombre, ruta, inputStream);
         auditoriaGuardar(adj);
         adj.setIdInsertar(idInsertar);
         listaAdjuntos.add(adj);
+
+        mostrarMensaje("Éxito", "Archivo agregado correctamente: " + nombre, FacesMessage.SEVERITY_INFO);
     }
 
     public void retirarAdjunto(int id) {

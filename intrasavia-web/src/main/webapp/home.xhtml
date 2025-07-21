@@ -15,6 +15,7 @@
             <h:outputStylesheet library="webjars" name="primeflex/3.3.1/primeflex.min.css" />
             <meta content='text/html; charset=UTF-8' http-equiv="Content-Type"/>
             <link rel="icon" type="image/x-icon" href="/intrasavia/resources/images/icono.png"/>
+            <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css"/>
             <title>IntraSavia</title>
         </f:facet>
     </h:head>
@@ -44,6 +45,7 @@
             text-align: center!important;
         }
     </style>
+    
     <script type="text/javascript">
         window.onload = function () {
             document.getElementsByClassName('txtModulo').item(0).value = sessionStorage.getItem('Modulo');
