@@ -498,12 +498,14 @@
                                               value="#{contratoBean.archivo}"
                                               listener="#{contratoBean.cargarArchivo}"
                                               multiple="true"
-                                              fileLimit="1"
-                                              invalidFileMessage="Tipo inválido de archivo"
-                                              fileLimitMessage="Máximo número de archivos excedido."
                                               uploadLabel="Subir"  cancelLabel="Cancelar" label="Agregar Adjunto"
-                                              allowTypes="/(\.|\/)(pdf|PDF)$/"
-                                              widgetVar="archivoSubir"/>
+                                              widgetVar="archivoSubir">
+                                    <p:validateFile
+                                        fileLimit="1"
+                                        allowTypes="/(\.|\/)(pdf|PDF)$/"
+                                        />
+
+                                </p:fileUpload>
                             </p:column>
                         </p:row>
                     </p:panelGrid>

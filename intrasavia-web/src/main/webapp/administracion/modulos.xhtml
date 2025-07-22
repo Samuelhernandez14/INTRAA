@@ -271,13 +271,16 @@
                                                   listener="#{moduloBean.cargarArchivoDocumento}"
                                                   multiple="false"
                                                   auto="true"
-                                                  invalidFileMessage="Tipo inválido de archivo"
-                                                  fileLimitMessage="Máximo número de archivos excedido."
                                                   uploadLabel="Subir"  cancelLabel="Cancelar"
-                                                  allowTypes="/(\.|\/)(pdf|PDF)$/"
                                                   widgetVar="subirManual"
                                                   update="lblManual cmdManual"
-                                                  required="true"/>
+                                                  required="true">
+                                        <p:validateFile
+                                            sizeLimit="5000000"
+                                            allowTypes="/(\.|\/)(pdf|PDF)$/"
+                                            />
+
+                                    </p:fileUpload>
 
                                     <p:outputLabel id="lblManual" style="font-weight:bold" styleClass="texto-adjuntos" value="#{moduloBean.nombreDocumento}"/>
                                     <p:spacer width="10" height="0"/>

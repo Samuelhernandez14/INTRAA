@@ -22,7 +22,7 @@
                         <div id="filtros_kanban">
                             <p:outputLabel value="Proyecto" style="float:left;padding-top:5px;"></p:outputLabel>
                             <p:selectOneMenu value="#{kanbanBean.proyectoFiltro}" converter="proyectoConverterKanban"
-                                              var="p" style="float:left;padding-top:5px;margin-left: 6px;margin-right: 10px;" filter="true" filterMatchMode="contains">
+                                             var="p" style="float:left;padding-top:5px;margin-left: 6px;margin-right: 10px;" filter="true" filterMatchMode="contains">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                 <f:selectItems value="#{kanbanBean.listaProyectos}" var="proyecto" itemLabel="#{proyecto.nombre}" itemValue="#{proyecto}" />
                                 <p:ajax event="change" listener="#{kanbanBean.cargarAgrupacionesFiltro}" update="agrupadorFiltro" oncomplete="remoteActualizarKanban()" />
@@ -42,7 +42,7 @@
                             </p:selectOneMenu>
                             <p:outputLabel value="Asignado" style="float:left;padding-top:5px;"></p:outputLabel>
                             <p:selectOneMenu id="personasFiltro" value="#{kanbanBean.personaFiltro}" converter="personaConverterKanbanFiltro"
-                                              var="per" style="float:left;padding-top:5px;margin-left: 6px;margin-right: 10px;" filter="true" filterMatchMode="contains">
+                                             var="per" style="float:left;padding-top:5px;margin-left: 6px;margin-right: 10px;" filter="true" filterMatchMode="contains">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                 <f:selectItems value="#{kanbanBean.listaPersonasFiltro}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona}" />
                                 <p:ajax listener="#{kanbanBean.refrescar}" oncomplete="remoteActualizarKanban()" />
@@ -342,7 +342,7 @@
                                     </p:column>
                                     <p:column class="ui-g-4">
                                         <p:selectOneMenu id="proyecto" value="#{kanbanBean.objeto.proyecto}" converter="proyectoConverterKanban"
-                                                          var="p" style="width:90%" filter="true" filterMatchMode="contains">
+                                                         var="p" style="width:90%" filter="true" filterMatchMode="contains">
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                             <f:selectItems value="#{kanbanBean.listaProyectos}" var="proyecto" itemLabel="#{proyecto.nombre}" itemValue="#{proyecto}" />
                                             <p:column>
@@ -424,11 +424,64 @@
                             </p:panelGrid>
                         </p:panel>
                         <p:panel id="pTarea" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <f:facet name="header">
-                                <p:inputSwitch value="#{kanbanBean.tareaSwitch}" rendered="false" onLabel="Tarea" offLabel="Programado">
-                                    <p:ajax listener="#{kanbanBean.switchTarea()}" />
-                                </p:inputSwitch>
-                            </f:facet>
+                            <h:panelGroup id="estadoSwitchContainer" layout="block" styleClass="toggle-container">
+                                <p:toggleSwitch id="tareaToggle" 
+                                                value="#{tareaBean.tareaSwitch}" 
+                                                styleClass="custom-toggle">
+                                    <p:ajax event="change" 
+                                            listener="#{tareaBean.switchTarea}" 
+                                            update="estadoSwitchContainer"
+                                            process="@this"
+                                            partialSubmit="true" />
+                                </p:toggleSwitch>
+                                <h:outputText id="estadoLabel" 
+                                              value="#{tareaBean.tareaSwitch ? 'Tarea' : 'Programado'}" 
+                                              styleClass="toggle-label" />
+                            </h:panelGroup>
+                            <style>
+                                .toggle-container {
+                                    display: flex;
+                                    align-items: center;
+                                    gap: 10px;
+                                }
+
+                                .custom-toggle {
+                                    display: inline-block  ;
+                                    position: relative  ;
+                                    width: 110px  ;
+                                    height: 25px  ;
+                                    background-color: #6c757d  ;
+                                    border-radius: 5px  ;
+                                    transition: all 0.3s ease  ;
+                                    border: none  ;
+                                }
+
+                                .custom-toggle .ui-toggleswitch-slider {
+                                    position: absolute  ;
+                                    height: 21px  ;
+                                    width: 48px  ;
+                                    left: 2px  ;
+                                    top: 2px  ;
+                                    background-color: #fff  ;
+                                    border-radius: 3px  ;
+                                    transition: all 0.4s ease  ;
+                                    box-shadow: 0 1px 3px rgba(0,0,0,0.3)  ;
+                                }
+
+                                .custom-toggle.ui-toggleswitch-checked {
+                                    background-color: #2c5aa0  ;
+                                }
+
+                                .custom-toggle.ui-toggleswitch-checked .ui-toggleswitch-slider {
+                                    transform: translateX(58px)  ;
+                                }
+
+                                .toggle-label {
+                                    font-weight: bold;
+                                    color: #495057;
+                                    font-size: 14px;
+                                }
+                            </style>
 
                             <p:panelGrid id="panelTarea" class="tblTareasModal" style="width:100%;margin:10px 0px;">
                                 <p:row>
@@ -551,14 +604,17 @@
                                 </p:column>
                             </p:dataTable>
                             <p:fileUpload id="anexo" label="Agregar archivo" uploadLabel="Subir" cancelLabel="Cancelar"
-                                          fileLimitMessage="Máximo número de archivos excedido"
-                                          invalidFileMessage="Tipo de archivo Iinválido"
                                           listener="#{kanbanBean.adicionarAdjunto}"
                                           mode="advanced"
                                           update="tablaAdjuntos"
-                                          dragDropSupport="true" auto="true" multiple="true"
-                                          fileLimit="5" sizeLimit="5000000"
-                                          allowTypes="/(\.|\/)(gif|jpe?g|png|pdf|doc|docx|xls|xlsx)$/" />
+                                          auto="true" multiple="true">
+                                <p:validateFile
+                                    sizeLimit="5000000"
+                                    fileLimit="5"
+                                    allowTypes="/(\.|\/)(gif|jpe?g|png|pdf|doc|docx|xls|xlsx)$/"
+                                    />
+
+                            </p:fileUpload>
                         </p:panel>
                     </p:scrollPanel>
                     <p:panelGrid  style="width:100%;margin:10px 0px">
@@ -810,14 +866,18 @@
                                 </p:column>
                             </p:dataTable>
                             <p:fileUpload id="anexo" label="Agregar archivo" uploadLabel="Subir" cancelLabel="Cancelar"
-                                          fileLimitMessage="Máximo número de archivos excedido"
-                                          invalidFileMessage="Tipo de archivo Iinválido"
+
                                           listener="#{kanbanBean.adicionarAdjunto}"
                                           mode="advanced"
                                           update="tablaAdjuntos"
-                                          dragDropSupport="true" auto="true" multiple="true"
-                                          fileLimit="5" sizeLimit="5000000"
-                                          allowTypes="/(\.|\/)(gif|jpe?g|png|pdf|doc|docx|xls|xlsx)$/" />
+                                          auto="true" multiple="true">
+                                <p:validateFile
+                                    sizeLimit="5000000"
+                                    fileLimit="5"
+                                    allowTypes="/(\.|\/)(gif|jpe?g|png|pdf|doc|docx|xls|xlsx)$/"
+                                    />
+
+                            </p:fileUpload>
                         </p:panel>
 
                         <p:panel id="pActividades" header="Actividades" style="margin-bottom:10px;" collapsed="false" toggleable="true">
@@ -898,8 +958,8 @@
                                 if (!args) {
                                     alert("no me refrescare");
                                 } else {
-                                    remoteActualizarKanban();                        
-           
+                                    remoteActualizarKanban();
+
                                 }
                             }
 
