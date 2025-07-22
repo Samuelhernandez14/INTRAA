@@ -58,7 +58,7 @@
                 </p:treeTable>
             </h:form>
             <!-- Editar -->
-            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true">
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" maximizable="true" responsive="true" draggable="false">
                 <h:form id="frmEditar">
                     <p:panel id="pEditar" header="Datos Modulo" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                         <p:panelGrid id="panelEditar">
@@ -136,7 +136,7 @@
                 </h:form>
             </p:dialog>
             <!-- Versiones -->
-            <p:dialog header="Versiones" widgetVar="dialogoVersion" appendTo="@(body)" position="center" width="80%" modal="true" >
+            <p:dialog header="Versiones" widgetVar="dialogoVersion" appendTo="@(body)" position="center" width="80%" modal="true" maximizable="true" responsive="true" draggable="false">
                 <h:form id="frmVersion">
                     <p:panel id="pnlCrear" header="Crear" style="margin-bottom:10px;" toggleable="true">
                         <p:panelGrid>
@@ -220,7 +220,7 @@
                 </h:form>
             </p:dialog>
 
-            <p:dialog header="Manual" widgetVar="dialogoManual" appendTo="@(body)" position="center" width="95%" modal="true" >
+            <p:dialog header="Manual" widgetVar="dialogoManual" appendTo="@(body)" position="center" width="95%" modal="true" maximizable="true" responsive="true" draggable="false">
                 <h:form id="frmManual">
                     <p:panel id="pnlCrear" header="Crear" style="margin-bottom:10px;" toggleable="true">
                         <p:panelGrid id="panelCrearVersion">

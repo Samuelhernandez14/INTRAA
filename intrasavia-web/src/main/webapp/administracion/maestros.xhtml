@@ -80,7 +80,7 @@
             </h:form>
 
             <!-- Ver -->
-            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  width="60%" height="80%">
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  width="60%" height="80%" maximizable="true" responsive="true" draggable="false">
                 <h:form class="frmAuditoria" style="margin-top: -15px; text-align: right;">
                     <p:commandButton id="auditoria" class="btnAuditoria" action="#{maestroBean.getAuditoria(maestroBean.objeto.auditoriaStrHTML)}" icon="ui-icon-comment" title="Auditoría" />
                 </h:form>
@@ -174,7 +174,7 @@
             </p:dialog>
 
             <!-- Crear -->
-            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true" width="60%" height="80%" >
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true" width="60%" height="80%" maximizable="true" responsive="true" draggable="false">
                 <h:form id="frmCrear">
                     <p:panelGrid id="panelCrear" styleClass="showcase-text-align-center">
                         <p:row>
@@ -263,7 +263,7 @@
             </p:dialog>
 
             <!-- Editar -->
-            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" width="80%" height="80%" >
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" width="80%" height="80%" maximizable="true" responsive="true" draggable="false" >
                 <h:form class="frmAuditoria" style="margin-top: -15px; text-align: right;">
                     <p:commandButton id="auditoria" class="btnAuditoria" action="#{maestroBean.getAuditoria(maestroBean.objeto.auditoriaStrHTML)}" icon="ui-icon-comment" title="Auditoría" />
                 </h:form>

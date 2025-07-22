@@ -32,3 +32,46 @@ a:link:hover, a:visited:hover  {
     border: hidden;
     border-color: white;
 }
+
+/* Reemplazar íconos antiguos de jQuery UI por PrimeIcons visualmente */
+
+.ui-paginator .ui-icon.ui-icon-seek-first::before {
+  content: "\e900"; /* PrimeIcon: pi-step-backward */
+  font-family: 'PrimeIcons';
+  font-style: normal;
+  font-weight: normal;
+  speak: none;
+}
+
+.ui-paginator .ui-icon.ui-icon-seek-prev::before {
+  content: "\e931"; /* pi-chevron-left */
+  font-family: 'PrimeIcons';
+  font-style: normal;
+  font-weight: normal;
+  speak: none;
+}
+
+.ui-paginator .ui-icon.ui-icon-seek-next::before {
+  content: "\e932"; /* pi-chevron-right */
+  font-family: 'PrimeIcons';
+  font-style: normal;
+  font-weight: normal;
+  speak: none;
+}
+
+.ui-paginator .ui-icon.ui-icon-seek-end::before {
+  content: "\e901"; /* PrimeIcon: pi-step-forward */
+  font-family: 'PrimeIcons';
+  font-style: normal;
+  font-weight: normal;
+  speak: none;
+}
+
+/* Ocultar el icono original para evitar superposición */
+.ui-paginator .ui-icon {
+  background-image: none  ;
+  text-indent: 0  ;
+  overflow: visible  ;
+  width: auto  ;
+  height: auto  ;
+}

@@ -67,7 +67,7 @@
                 </p:confirmDialog>
             </h:form>
             <!-- Ver -->
-            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" width="60%">
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" width="60%" maximizable="true" responsive="true" draggable="false">
                 <h:form id="frmVer">
                     <p:panel id="pVer" header="Información Perfil" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                         <p:panelGrid id="panelVer">
@@ -107,7 +107,7 @@
                 </h:form>
             </p:dialog>
             <!-- Crear -->
-            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true">
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true" maximizable="true" responsive="true" draggable="false">
                 <h:form id="frmCrear">
                     <p:panel id="pCrear" header="Información Perfil" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                         <p:panelGrid id="panelCrear">
@@ -152,7 +152,7 @@
                 </h:form>
             </p:dialog>
             <!-- Editar -->
-            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true">
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" maximizable="true" responsive="true" draggable="false">
                 <h:form id="frmEditar">
                     <p:panel id="pEditar" header="Información Perfil" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                         <p:panelGrid id="panelEditar">
@@ -205,7 +205,7 @@
                 }
             </style>
 
-            <p:dialog header="Editar Permisos" widgetVar="dialogoEditarPermisos" appendTo="@(body)" modal="true" width="900px" height="500px" resizable="false">
+            <p:dialog header="Editar Permisos" widgetVar="dialogoEditarPermisos" appendTo="@(body)" modal="true" width="900px" height="500px" resizable="false" maximizable="true" responsive="true" draggable="false">
                 <h:form id="frmEditarPermisos">
                     <p:panelGrid id="panelEditarPermisos" columns="1">
                         <p:dataTable id="tablaPermisos" var="permiso" value="#{perfilBean.permisos}" editable="true" widgetVar="tablaPermisosWidget" rowStyleClass="#{(permiso.modulo.tipoModulo)? 'modulo' : null}">
