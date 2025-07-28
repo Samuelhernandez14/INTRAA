@@ -15,22 +15,32 @@
         <center>
             <!-- Listar -->
             <h:form id="frmTareas">
+                <p:row>
+                    <span title="#{tareaBean.modulo.descripcion}" style="text-align: left;display: inherit;padding-left: 2px;margin-bottom: 3px;margin-top: 3px; font-weight: bold; background-color: #fafafa ;">#{tareaBean.modulo.nombre}</span>
+                </p:row>
                 <p:toolbar>
                     <f:facet name="left" >
                         <p:panelGrid>
                             <p:row>
-                                <span title="#{tareaBean.modulo.descripcion}" style="text-align: left;display: inherit;padding-left: 2px;margin-bottom: 3px;margin-top: 3px;">#{tareaBean.modulo.nombre}</span>
-                            </p:row>
-                            <p:row style="background:transparent ;">
                                 <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Desde" for="fechaFin" />
                                 </p:column>
                                 <p:column class="ui-g-4">
-                                    <p:calendar id="fechaInicio" locale="es" style="width: 180px;" pattern="yyyy-MM-dd"  yearRange="c-100:c" type="localDate" 
-                                                navigator="true" value="#{tareaBean.paramConsulta.parametroConsulta5}">
-                                        <p:ajax event="dateSelect" update="tablaRegistros"/>
-                                        <f:convertDateTime pattern="yyyy-MM-dd" type="both" timeZone="America/Bogota"/>
+                                    <p:calendar id="fechaInicio"
+                                                value="#{tareaBean.paramConsulta.parametroConsulta5}"
+                                                locale="es"
+                                                pattern="yyyy-MM-dd"
+                                                style="width: 150px;"
+                                                yearRange="c-100:c"
+                                                navigator="true"
+                                                showOn="button" showButtonPanel="true">
+
+                                        <p:ajax event="dateSelect" update="tablaRegistros" />
+                                        <f:convertDateTime pattern="yyyy-MM-dd"
+                                                           type="both"
+                                                           timeZone="America/Bogota" />
                                     </p:calendar>
+
                                 </p:column>
                                 <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Hasta" for="fechaFin" />
@@ -208,7 +218,8 @@
                 </p:confirmDialog>
             </h:form>
             <!-- Ver -->
-            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  draggable="false" resizable="false"
+                      width="100%" height="100%" closable="true" dynamic="true">
                 <p:scrollPanel mode="native" style="height: 500px">
                     <h:form id="frmVer">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;" collapsed="true" toggleable="true">
@@ -495,12 +506,13 @@
             </p:dialog>
             <!-- Crear -->
             <p:dialog header="Crear" widgetVar="dialogoCrear" 
-                      style="padding:0px;" appendTo="@(body)" resizable="false"
-                      modal="true" styleClass="modalTareas" dynamic="true">
+                      appendTo="@(body)"
+                      modal="true"  dynamic="true" draggable="false" resizable="false"
+                      width="100%" height="100%" closable="true">
                 <h:form id="frmCrear">
                     <p:scrollPanel mode="native" style="height:500px">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:panelGrid id="panelProyecto" class="tblModal tblFixed" style="width:100%;margin:10px 0px;">
+                            <p:panelGrid id="panelProyecto" class="tblModal tblFixed" style="width:100%;margin:10px 0px; height: 100%;">
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Nombre" for="proyecto"/>
@@ -753,11 +765,18 @@
                                         <p:outputLabel rendered="#{!tareaBean.tareaSwitch}" value="Fecha Desde" for="fechaInicio"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:calendar locale="es" id="fechaInicio" binding="#{fechaDesdeCrear}" 
-                                                    class="txtCalendar" label="Fecha Inicio"  navigator="true" 
-                                                    pattern="yyyy-MM-dd" value="#{tareaBean.objeto.fechaInicio}"
-                                                    size="7" maxlength="10" required="true">
-                                        </p:calendar>
+                                        <p:calendar id="fechaInicio"
+                                                    value="#{tareaBean.objeto.fechaInicio}"
+                                                    locale="es"
+                                                    pattern="yyyy-MM-dd"
+                                                    showOn="button"
+                                                    navigator="true"
+                                                    required="true"
+                                                    styleClass="txtCalendar"
+                                                    inputStyleClass="txtCalendar"
+                                                    size="10"
+                                                    maxlength="10" />
+
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel rendered="#{tareaBean.tareaSwitch}" id="lblFechaFin" value="Fecha Fin" />
@@ -842,7 +861,8 @@
 
             </p:dialog>
             <!-- Editar -->
-            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true"  draggable="false" resizable="false"
+                      width="100%" height="100%" closable="true" dynamic="true">
                 <p:scrollPanel mode="native" style="height: 500px">
                     <h:form id="frmEditar">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;" collapsed="false" toggleable="true">
@@ -1138,7 +1158,8 @@
                 </p:scrollPanel>
             </p:dialog>
             <!-- Editar Plantilla -->
-            <p:dialog header="Editar Plantilla" widgetVar="dialogoEditarPlantilla" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
+            <p:dialog header="Editar Plantilla" widgetVar="dialogoEditarPlantilla" appendTo="@(body)" modal="true" draggable="false" resizable="false"
+                      width="100%" height="100%" closable="true" dynamic="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmEditarPlantilla">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;" collapsed="false" toggleable="true">
@@ -1237,7 +1258,7 @@
                                         <p:outputLabel value="Fecha Desde" for="fechaInicio"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:calendar id="fechaInicio" label="Fecha Desde" binding="#{fechaDesdeEditarPlantilla}" navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
+                                        <p:calendar id="fechaInicio" label="Fecha Desde"  navigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
                                         </p:calendar>
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
@@ -1327,7 +1348,8 @@
                 </p:scrollPanel>
             </p:dialog>
             <!-- Gestionar -->
-            <p:dialog header="Gestionar" widgetVar="dialogoGestionar" closable="false" closeOnEscape="false" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
+            <p:dialog header="Gestionar" widgetVar="dialogoGestionar" closable="false" closeOnEscape="false" appendTo="@(body)" modal="true"  draggable="false" resizable="false"
+                      width="100%" height="100%" dynamic="true">
                 <h:form id="frmGestionar">    
                     <p:scrollPanel mode="native" style="height: 500px">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;" collapsed="true" toggleable="true">
@@ -1650,7 +1672,7 @@
                 </h:form>
             </p:dialog>
             <!-- Crear Actividad -->
-            <p:dialog header="Crear Actividad"  widgetVar="dialogoCrearActividad" appendTo="@(body)" modal="true" width="60%" dynamic="true">
+            <p:dialog header="Crear Actividad"  widgetVar="dialogoCrearActividad" appendTo="@(body)" modal="true" width="90%" dynamic="true">
                 <p:scrollPanel mode="native" style="height:205px">
                     <h:form id="frmCrearActividad">
                         <p:panelGrid id="panelCrearActividad" style="width:100%; margin:10px 0px;" >

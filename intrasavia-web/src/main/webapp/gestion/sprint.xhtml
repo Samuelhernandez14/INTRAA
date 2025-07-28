@@ -96,7 +96,8 @@
                 </p:confirmDialog>
             </h:form>            
             <!-- Crear -->
-            <p:dialog header="Crear" widgetVar="dialogoCrear" width="90%" appendTo="@(body)" modal="true" dynamic="true">
+            <p:dialog header="Crear" widgetVar="dialogoCrear" draggable="false" resizable="false"
+                      width="100%" height="100%" closable="true" appendTo="@(body)" modal="true" dynamic="true">
                 <h:form id="frmCrear">    
                     <p:scrollPanel mode="native" style="height: 500px">                    
                         <p:panel id="pCrearSprint" header="Sprint" style="margin-bottom:10px;" collapsed="false" toggleable="true">
@@ -260,7 +261,8 @@
                 </h:form>
             </p:dialog>            
             <!-- Ver -->
-            <p:dialog header="Ver" widgetVar="dialogoVer" width="90%" appendTo="@(body)" modal="true" dynamic="true">
+            <p:dialog header="Ver" widgetVar="dialogoVer" draggable="false" resizable="false"
+                      width="100%" height="100%" closable="true" appendTo="@(body)" modal="true" dynamic="true">
                 <h:form id="frmVer">
                     <p:scrollPanel mode="native" style="height: 500px">
                         <p:panel id="pVerSprint" header="Sprint" style="margin-bottom:10px;" collapsed="false" toggleable="true">
@@ -400,7 +402,8 @@
                 </h:form>
             </p:dialog>            
             <!-- Editar -->
-            <p:dialog header="Editar" widgetVar="dialogoEditar" width="90%" appendTo="@(body)" modal="true" dynamic="true">
+            <p:dialog header="Editar" widgetVar="dialogoEditar" draggable="false" resizable="false"
+                      width="100%" height="100%" closable="true" appendTo="@(body)" modal="true" dynamic="true">
                 <h:form id="frmEditar">
                     <p:scrollPanel mode="native" style="height: 500px">
                         <p:panel id="pEditarSprint" header="Sprint" style="margin-bottom:10px;" collapsed="false" toggleable="true">
