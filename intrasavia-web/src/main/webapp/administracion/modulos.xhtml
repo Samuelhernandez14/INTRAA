@@ -58,7 +58,7 @@
                 </p:treeTable>
             </h:form>
             <!-- Editar -->
-            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true">
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" maximizable="true" responsive="true" draggable="false">
                 <h:form id="frmEditar">
                     <p:panel id="pEditar" header="Datos Modulo" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                         <p:panelGrid id="panelEditar">
@@ -136,7 +136,7 @@
                 </h:form>
             </p:dialog>
             <!-- Versiones -->
-            <p:dialog header="Versiones" widgetVar="dialogoVersion" appendTo="@(body)" position="center" width="80%" modal="true" >
+            <p:dialog header="Versiones" widgetVar="dialogoVersion" appendTo="@(body)" position="center" width="80%" modal="true" maximizable="true" responsive="true" draggable="false">
                 <h:form id="frmVersion">
                     <p:panel id="pnlCrear" header="Crear" style="margin-bottom:10px;" toggleable="true">
                         <p:panelGrid>
@@ -220,7 +220,7 @@
                 </h:form>
             </p:dialog>
 
-            <p:dialog header="Manual" widgetVar="dialogoManual" appendTo="@(body)" position="center" width="95%" modal="true" >
+            <p:dialog header="Manual" widgetVar="dialogoManual" appendTo="@(body)" position="center" width="95%" modal="true" maximizable="true" responsive="true" draggable="false">
                 <h:form id="frmManual">
                     <p:panel id="pnlCrear" header="Crear" style="margin-bottom:10px;" toggleable="true">
                         <p:panelGrid id="panelCrearVersion">
@@ -271,13 +271,16 @@
                                                   listener="#{moduloBean.cargarArchivoDocumento}"
                                                   multiple="false"
                                                   auto="true"
-                                                  invalidFileMessage="Tipo inválido de archivo"
-                                                  fileLimitMessage="Máximo número de archivos excedido."
                                                   uploadLabel="Subir"  cancelLabel="Cancelar"
-                                                  allowTypes="/(\.|\/)(pdf|PDF)$/"
                                                   widgetVar="subirManual"
                                                   update="lblManual cmdManual"
-                                                  required="true"/>
+                                                  required="true">
+                                        <p:validateFile
+                                            sizeLimit="5000000"
+                                            allowTypes="/(\.|\/)(pdf|PDF)$/"
+                                            />
+
+                                    </p:fileUpload>
 
                                     <p:outputLabel id="lblManual" style="font-weight:bold" styleClass="texto-adjuntos" value="#{moduloBean.nombreDocumento}"/>
                                     <p:spacer width="10" height="0"/>

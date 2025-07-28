@@ -16,20 +16,22 @@ import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.PostConstruct;
 import org.primefaces.PrimeFaces;
-import org.primefaces.model.charts.ChartData;
-import org.primefaces.model.charts.axes.cartesian.CartesianScales;
-import org.primefaces.model.charts.axes.cartesian.linear.CartesianLinearAxes;
-import org.primefaces.model.charts.axes.cartesian.linear.CartesianLinearTicks;
-import org.primefaces.model.charts.bar.*;
-import org.primefaces.model.charts.pie.PieChartDataSet;
-import org.primefaces.model.charts.pie.PieChartModel;
 import org.springframework.beans.factory.annotation.Autowired;
+import software.xdev.chartjs.model.charts.BarChart;
+import software.xdev.chartjs.model.charts.PieChart;
+import software.xdev.chartjs.model.color.RGBAColor;
+import software.xdev.chartjs.model.data.BarData;
+import software.xdev.chartjs.model.data.PieData;
+import software.xdev.chartjs.model.dataset.BarDataset;
+import software.xdev.chartjs.model.dataset.PieDataset;
+import software.xdev.chartjs.model.options.BarOptions;
 
 @ManagedBean
 @ViewScoped
@@ -43,9 +45,9 @@ public class GPReporteBean extends Url {
     private List<Proyecto> listaProyectos;
     private List<Tarea> listaTareas;
     private List<Actividad> listaActividad;
-    private BarChartModel graficaBarraTareas;
-    private PieChartModel graficaTortaTareas;
-    private BarChartModel graficaBarraActividades;
+    private String graficaBarraTareas;
+    private String graficaTortaTareas;
+    private String graficaBarraActividades;
     private boolean mostrarGraficas;
     private Date fechaInicio;
     private Date fechaFin;
@@ -80,157 +82,172 @@ public class GPReporteBean extends Url {
     }
 
     public void crearGraficas() {
-        SimpleDateFormat formatoMes = new SimpleDateFormat("MM/yyyy");
-        SimpleDateFormat formatoDia = new SimpleDateFormat("dd/MM/yyyy");
-        this.graficaBarraTareas = new BarChartModel();
-        this.graficaBarraActividades = new BarChartModel();
-        ChartData dataBarra = new ChartData();
-        ChartData dataBarraActividades = new ChartData();
-        this.graficaTortaTareas = new PieChartModel();
-        ChartData dataTorta = new ChartData();
-        List<Number> listaDataTorta = new ArrayList<Number>();
-        PieChartDataSet tortaConjunto = new PieChartDataSet();
-        List<String> titulosTorta = new ArrayList<String>();
-        List<String> titulos = new ArrayList();
-        boolean agregarTitulo = true;
         Date fechaInicio = casterarLocalDateToDate((LocalDate) this.getParamConsulta().getParametroConsulta1());
         Date fechaFin = casterarLocalDateToDate((LocalDate) this.getParamConsulta().getParametroConsulta2());
         int tipo = calcularTiempos(fechaInicio, fechaFin);
 
-        //Colores
-        List<String> listaColores = new ArrayList<String>();
-        listaColores.add("rgb(255, 99, 132)");
-        listaColores.add("rgb(75, 192, 192)");
-        listaColores.add("rgb(255, 205, 86)");
-        listaColores.add("rgb(201, 203, 207)");
-        listaColores.add("rgb(54, 162, 235)");
-        listaColores.add("rgb(255, 99, 132)");
-        listaColores.add("rgb(75, 192, 192)");
-        listaColores.add("rgb(255, 205, 86)");
-        listaColores.add("rgb(201, 203, 207)");
-        listaColores.add("rgb(54, 162, 235)");
+        List<String> etiquetasTiempo = generarEtiquetasTiempo(fechaInicio, fechaFin, tipo);
+
+        // ================= Pie Chart =================
+        PieDataset pieDataset = new PieDataset()
+                .setData(generarDataTorta())
+                .setLabel("Distribución de tareas por estado")
+                .addBackgroundColors(
+                        new RGBAColor(255, 99, 132),
+                        new RGBAColor(54, 162, 235),
+                        new RGBAColor(255, 205, 86),
+                        new RGBAColor(75, 192, 192),
+                        new RGBAColor(201, 203, 207)
+                );
+
+        this.graficaTortaTareas = new PieChart()
+                .setData(new PieData()
+                        .addDataset(pieDataset)
+                        .setLabels(generarLabelsEstados())).toJson();
+
+        // ================= Bar Chart de Tareas =================
+        BarData barDataTareas = new BarData().setLabels(etiquetasTiempo);
+        List<String> colores = generarColores();
 
         for (int i = 0; i <= 4; i++) {
-            List<Number> listaDataBarraTareas = new ArrayList<Number>();
-            Calendar calInicio = calcularTiempoCalendar(fechaInicio, 0);
-            Calendar calFin = calcularTiempoCalendar(fechaFin, 1);
-            int contadorTorta = 0;
-            boolean continuar = true;
-            while (continuar) {
-                if (!calInicio.getTime().before(fechaFin)) {
-                    continuar = false;
-                }
-                int contadorBarraTareas = 0;
-                for (Tarea tarea : getListaTareas()) {
-                    if (tarea.getFechaInicio().after(fechaFin)) {
-                        break;
-                    }
-                    long inicio = tarea.getFechaInicio().getTime();
-                    long inicioC = calInicio.getTimeInMillis();
-                    if (inicioC == inicio && tarea.getEstado() == i) {
-                        contadorBarraTareas++;
-                        contadorTorta++;
-                    }
-                }
+            BarDataset dataset = new BarDataset()
+                    .setLabel(obtenerLabelEstado(i))
+                    .setData(generarDataBarraTareas(i, fechaInicio, fechaFin, tipo))
+                    .setBackgroundColor(colores.get(i));
 
-                listaDataBarraTareas.add(contadorBarraTareas);
-                if (tipo == 0) {
-                    if (agregarTitulo) {
-                        titulos.add(formatoMes.format(calInicio.getTime()));
-                    }
-                    calInicio.add(Calendar.MONTH, 1);
-                    calFin.add(Calendar.MONTH, 1);
-                } else {
-                    if (agregarTitulo) {
-                        titulos.add(formatoDia.format(calInicio.getTime()));
-                    }
-                    calInicio.add(Calendar.DAY_OF_WEEK, 1);
-                    calFin.add(Calendar.DAY_OF_WEEK, 1);
-                }
-            }
-
-            listaDataTorta.add(contadorTorta);
-            BarChartDataSet barraConjunto = new BarChartDataSet();
-            barraConjunto.setBackgroundColor(listaColores.get(i));
-            String label = (obtenerLabelEstado(i));
-            barraConjunto.setLabel(label);
-            barraConjunto.setData(listaDataBarraTareas);
-            dataBarra.addChartDataSet(barraConjunto);
-            titulosTorta.add(label);
-            agregarTitulo = false;
+            barDataTareas.addDataset(dataset);
         }
+
+        this.graficaBarraTareas = new BarChart()
+                .setData(barDataTareas)
+                .setOptions(new BarOptions().setMaintainAspectRatio(false)).toJson();
+
+        // ================= Bar Chart de Actividades =================
+        BarData barDataActividades = new BarData().setLabels(etiquetasTiempo);
+
         for (int i = 0; i <= 6; i++) {
-            List<Number> listaDataBarraActividades = new ArrayList<Number>();
-            Calendar calInicio = calcularTiempoCalendar(fechaInicio, 0);
-            Calendar calFin = calcularTiempoCalendar(fechaFin, 1);
-            boolean continua = true;
-            while (continua) {
-                if (!calInicio.getTime().before(fechaFin)) {
-                    continua = false;
-                }
-                int contadorBarraActividad = 0;
-                for (Actividad act : getListaActividad()) {
-                    if (fechaInicio.after(fechaFin)) {
-                        break;
-                    }
-                    long inicio = fechaInicio.getTime();
-                    long inicioC = calInicio.getTimeInMillis();
-                    if (inicioC == inicio && act.getTipo() == i) {
-                        contadorBarraActividad++;
-                    }
-                }
+            BarDataset dataset = new BarDataset()
+                    .setLabel(obetenerLabelActividad(i))
+                    .setData(generarDataBarraActividades(i, fechaInicio, fechaFin, tipo))
+                    .setBackgroundColor(colores.get(i % colores.size()));
 
-                listaDataBarraActividades.add(contadorBarraActividad);
-                if (tipo == 0) {
-                    if (agregarTitulo) {
-                        titulos.add(formatoMes.format(calInicio.getTime()));
-                    }
-                    calInicio.add(Calendar.MONTH, 1);
-                    calFin.add(Calendar.MONTH, 1);
-                } else {
-                    if (agregarTitulo) {
-                        titulos.add(formatoDia.format(calInicio.getTime()));
-                    }
-                    calInicio.add(Calendar.DAY_OF_WEEK, 1);
-                    calFin.add(Calendar.DAY_OF_WEEK, 1);
+            barDataActividades.addDataset(dataset);
+        }
+
+        this.graficaBarraActividades = new BarChart()
+                .setData(barDataActividades)
+                .setOptions(new BarOptions().setMaintainAspectRatio(false)).toJson();
+
+        setMostrarGraficas(true);
+    }
+
+    private List<String> generarEtiquetasTiempo(Date inicio, Date fin, int tipo) {
+        List<String> etiquetas = new ArrayList<>();
+        Calendar cal = calcularTiempoCalendar(inicio, 0);
+        SimpleDateFormat formato = (tipo == 0) ? new SimpleDateFormat("MM/yyyy") : new SimpleDateFormat("dd/MM/yyyy");
+
+        while (!cal.getTime().after(fin)) {
+            etiquetas.add(formato.format(cal.getTime()));
+            if (tipo == 0) {
+                cal.add(Calendar.MONTH, 1);
+            } else {
+                cal.add(Calendar.DAY_OF_WEEK, 1);
+            }
+        }
+        return etiquetas;
+    }
+
+    private List<Number> generarDataTorta() {
+        List<Number> data = new ArrayList<>();
+        for (int i = 0; i <= 4; i++) {
+            int contador = 0;
+            for (Tarea tarea : getListaTareas()) {
+                if (tarea.getEstado() == i) {
+                    contador++;
                 }
             }
-            BarChartDataSet barraConjuntoActividad = new BarChartDataSet();
-            barraConjuntoActividad.setBackgroundColor(listaColores.get(i));
-            barraConjuntoActividad.setData(listaDataBarraActividades);
-            dataBarraActividades.addChartDataSet(barraConjuntoActividad);
-            String labelActividad = (obetenerLabelActividad(i));
-            barraConjuntoActividad.setLabel(labelActividad);
+            data.add(contador);
         }
-        //opciones
-        BarChartOptions options = new BarChartOptions();
-        options.setMaintainAspectRatio(false);
-        CartesianScales cScales = new CartesianScales();
-        CartesianLinearAxes linearAxes = new CartesianLinearAxes();
-        CartesianLinearTicks ticks = new CartesianLinearTicks();
-        linearAxes.setTicks(ticks);
-        ticks.getStepSize();
-        cScales.addYAxesData(linearAxes);
-        options.setScales(cScales);
-        linearAxes.setBeginAtZero(true);
+        return data;
+    }
 
-        //Data para barra tareas
-        dataBarra.setLabels(titulos);
-        this.graficaBarraTareas.setData(dataBarra);
-        this.graficaBarraTareas.setOptions(options);
+    private List<String> generarLabelsEstados() {
+        List<String> labels = new ArrayList<>();
+        for (int i = 0; i <= 4; i++) {
+            labels.add(obtenerLabelEstado(i));
+        }
+        return labels;
+    }
 
-        //Data para torta
-        tortaConjunto.setData(listaDataTorta);
-        tortaConjunto.setBackgroundColor(listaColores);
-        dataTorta.addChartDataSet(tortaConjunto);
-        dataTorta.setLabels(titulosTorta);
-        this.graficaTortaTareas.setData(dataTorta);
+    private List<Number> generarDataBarraTareas(int estado, Date inicio, Date fin, int tipo) {
+        List<Number> data = new ArrayList<>();
+        Calendar cal = calcularTiempoCalendar(inicio, 0);
 
-        //Data para barra Actividades
-        dataBarraActividades.setLabels(titulos);
-        this.graficaBarraActividades.setData(dataBarraActividades);
-        this.graficaBarraActividades.setOptions(options);
-        setMostrarGraficas(true);
+        while (!cal.getTime().after(fin)) {
+            int contador = 0;
+            for (Tarea tarea : getListaTareas()) {
+                if (tarea.getEstado() == estado
+                        && esMismaUnidadTiempo(tarea.getFechaInicio(), cal.getTime(), tipo)) {
+                    contador++;
+                }
+            }
+            data.add(contador);
+            if (tipo == 0) {
+                cal.add(Calendar.MONTH, 1);
+            } else {
+                cal.add(Calendar.DAY_OF_WEEK, 1);
+            }
+        }
+        return data;
+    }
+
+    private List<Number> generarDataBarraActividades(int tipoActividad, Date inicio, Date fin, int tipo) {
+        List<Number> data = new ArrayList<>();
+        Calendar cal = calcularTiempoCalendar(inicio, 0);
+
+        while (!cal.getTime().after(fin)) {
+            int contador = 0;
+            for (Actividad act : getListaActividad()) {
+                if (act.getTipo() == tipoActividad
+                        && esMismaUnidadTiempo(act.getFechaHora(), cal.getTime(), tipo)) {
+                    contador++;
+                }
+            }
+            data.add(contador);
+            if (tipo == 0) {
+                cal.add(Calendar.MONTH, 1);
+            } else {
+                cal.add(Calendar.DAY_OF_WEEK, 1);
+            }
+        }
+        return data;
+    }
+
+    private boolean esMismaUnidadTiempo(Date fecha1, Date fecha2, int tipo) {
+        Calendar cal1 = Calendar.getInstance();
+        cal1.setTime(fecha1);
+        Calendar cal2 = Calendar.getInstance();
+        cal2.setTime(fecha2);
+
+        if (tipo == 0) {
+            return cal1.get(Calendar.YEAR) == cal2.get(Calendar.YEAR)
+                    && cal1.get(Calendar.MONTH) == cal2.get(Calendar.MONTH);
+        } else {
+            return cal1.get(Calendar.YEAR) == cal2.get(Calendar.YEAR)
+                    && cal1.get(Calendar.DAY_OF_YEAR) == cal2.get(Calendar.DAY_OF_YEAR);
+        }
+    }
+
+    private List<String> generarColores() {
+        return Arrays.asList(
+                "rgb(255, 99, 132)",
+                "rgb(54, 162, 235)",
+                "rgb(255, 205, 86)",
+                "rgb(75, 192, 192)",
+                "rgb(201, 203, 207)",
+                "rgb(153, 102, 255)",
+                "rgb(255, 159, 64)"
+        );
     }
 
     public Date casterarLocalDateToDate(LocalDate local) {
@@ -353,22 +370,6 @@ public class GPReporteBean extends Url {
         this.listaActividad = listaActividad;
     }
 
-    public BarChartModel getGraficaBarraTareas() {
-        return graficaBarraTareas;
-    }
-
-    public void setGraficaBarraTareas(BarChartModel graficaBarraTareas) {
-        this.graficaBarraTareas = graficaBarraTareas;
-    }
-
-    public PieChartModel getGraficaTortaTareas() {
-        return graficaTortaTareas;
-    }
-
-    public void setGraficaTortaTareas(PieChartModel graficaTortaTareas) {
-        this.graficaTortaTareas = graficaTortaTareas;
-    }
-
     public boolean isMostrarGraficas() {
         return mostrarGraficas;
     }
@@ -393,11 +394,27 @@ public class GPReporteBean extends Url {
         this.fechaFin = fechaFin;
     }
 
-    public BarChartModel getGraficaBarraActividades() {
+    public String getGraficaBarraTareas() {
+        return graficaBarraTareas;
+    }
+
+    public void setGraficaBarraTareas(String graficaBarraTareas) {
+        this.graficaBarraTareas = graficaBarraTareas;
+    }
+
+    public String getGraficaTortaTareas() {
+        return graficaTortaTareas;
+    }
+
+    public void setGraficaTortaTareas(String graficaTortaTareas) {
+        this.graficaTortaTareas = graficaTortaTareas;
+    }
+
+    public String getGraficaBarraActividades() {
         return graficaBarraActividades;
     }
 
-    public void setGraficaBarraActividades(BarChartModel graficaBarraActividades) {
+    public void setGraficaBarraActividades(String graficaBarraActividades) {
         this.graficaBarraActividades = graficaBarraActividades;
     }
 

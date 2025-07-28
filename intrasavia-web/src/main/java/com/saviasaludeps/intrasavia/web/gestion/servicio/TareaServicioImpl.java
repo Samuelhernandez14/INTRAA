@@ -87,6 +87,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             switch (bean.getAccion()) {
                 case Url.ACCION_LISTAR:
                     listar(bean);
+                    
                     break;
                 case Url.ACCION_VER:
                     ver(bean);
