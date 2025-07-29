@@ -42,7 +42,7 @@ public class ContratoServicio extends GenericoServicio implements ContratoLocal,
         int cant = 0;
         try {
             String strQuery = "SELECT COUNT(c) FROM PcContratos c "
-                    + "WHERE c.empresasId.id = :empresa_id ";
+                    + "WHERE c.gnEmpresasId.id = :gnEmpresasId ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
@@ -62,7 +62,7 @@ public class ContratoServicio extends GenericoServicio implements ContratoLocal,
                 }
             }
             cant = (int) (long) getEntityManager().createQuery(strQuery)
-                    .setParameter("empresa_id", paramConsulta.getEmpresaId())
+                    .setParameter("gnEmpresasId", paramConsulta.getEmpresaId())
                     .getSingleResult();
         } catch (NoResultException e) {
             cant = 0;
@@ -79,7 +79,7 @@ public class ContratoServicio extends GenericoServicio implements ContratoLocal,
         List<Contrato> listResult = new ArrayList();
         try {
             String strQuery = "FROM PcContratos c "
-                    + "WHERE c.empresasId.id = :empresa_id ";
+                    + "WHERE c.gnEmpresasId.id = :gnEmpresasId ";
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
@@ -108,7 +108,7 @@ public class ContratoServicio extends GenericoServicio implements ContratoLocal,
             List<PcContratos> list = getEntityManager().createQuery(strQuery)
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
-                    .setParameter("empresa_id", paramConsulta.getEmpresaId())
+                    .setParameter("gnEmpresasId", paramConsulta.getEmpresaId())
                     .getResultList();
             for (PcContratos per : list) {
                 listResult.add(castEntidadNegocio(per));

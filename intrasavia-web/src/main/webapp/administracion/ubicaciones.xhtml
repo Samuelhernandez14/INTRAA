@@ -69,7 +69,8 @@
                 </p:confirmDialog>
             </h:form>
             <!-- Ver -->
-            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" width="50%" maximizable="true" responsive="true" draggable="false">
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" draggable="false" resizable="false"
+                      width="100%" height="100%" closable="true">
 
                 <h:form id="frmVer">
                     <p:panelGrid id="panelVer">
@@ -108,9 +109,10 @@
                 </h:form>
             </p:dialog>
             <!-- Crear -->
-            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true" width="70%" maximizable="true" responsive="true" draggable="false">
-                <h:form id="frmCrear">
-                    <p:panelGrid id="panelCrear">
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true" draggable="false" resizable="false"
+                      width="100%" height="100%" closable="true">
+                <h:form id="frmCrear" style="width: 100%; height: 100%;">
+                    <p:panelGrid id="panelCrear" >
                         <p:row>
                             <p:column class="ui-widget-header ui-g-4">
                                 <p:outputLabel value="Tipo" for="tipo"/>
@@ -153,7 +155,8 @@
                 </h:form>
             </p:dialog>
             <!-- Editar -->
-            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" width="70%" maximizable="true" responsive="true" draggable="false">
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" draggable="false" resizable="false"
+          width="100%" height="100%" closable="true">
                 <h:form id="frmEditar">
                     <p:panelGrid id="panelEditar">
                         <p:row>

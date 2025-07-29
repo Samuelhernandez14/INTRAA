@@ -58,7 +58,8 @@
                 </p:treeTable>
             </h:form>
             <!-- Editar -->
-            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" maximizable="true" responsive="true" draggable="false">
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" draggable="false" resizable="false"
+                      width="100%" height="100%" closable="true">
                 <h:form id="frmEditar">
                     <p:panel id="pEditar" header="Datos Modulo" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                         <p:panelGrid id="panelEditar">
@@ -136,7 +137,8 @@
                 </h:form>
             </p:dialog>
             <!-- Versiones -->
-            <p:dialog header="Versiones" widgetVar="dialogoVersion" appendTo="@(body)" position="center" width="80%" modal="true" maximizable="true" responsive="true" draggable="false">
+            <p:dialog header="Versiones" widgetVar="dialogoVersion" appendTo="@(body)" position="center" modal="true" draggable="false" resizable="false"
+                      width="100%" height="100%" closable="true">
                 <h:form id="frmVersion">
                     <p:panel id="pnlCrear" header="Crear" style="margin-bottom:10px;" toggleable="true">
                         <p:panelGrid>

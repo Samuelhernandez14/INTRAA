@@ -67,9 +67,10 @@
                 </p:confirmDialog>
             </h:form>
             <!-- Ver -->
-            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" width="60%" maximizable="true" responsive="true" draggable="false">
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" draggable="false" resizable="false"
+                      width="100%" height="100%" closable="true">
                 <h:form id="frmVer">
-                    <p:panel id="pVer" header="Información Perfil" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                    <p:panel id="pVer" header="Información Perfil" style="margin-bottom:10px; width: 100%; height: 100%;" collapsed="false" toggleable="true" >
                         <p:panelGrid id="panelVer">
                             <p:row>
                                 <p:column class="ui-widget-header ui-g-2">
@@ -107,10 +108,12 @@
                 </h:form>
             </p:dialog>
             <!-- Crear -->
-            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true" maximizable="true" responsive="true" draggable="false">
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true" draggable="false" resizable="false"
+                      width="100%" height="100%" closable="true">
                 <h:form id="frmCrear">
                     <p:panel id="pCrear" header="Información Perfil" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                         <p:panelGrid id="panelCrear">
+
                             <p:row>
                                 <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Nombre" for="nombre"/>
@@ -152,7 +155,8 @@
                 </h:form>
             </p:dialog>
             <!-- Editar -->
-            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" maximizable="true" responsive="true" draggable="false">
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" draggable="false" resizable="false"
+                      width="100%" height="100%" closable="true">
                 <h:form id="frmEditar">
                     <p:panel id="pEditar" header="Información Perfil" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                         <p:panelGrid id="panelEditar">
@@ -205,24 +209,35 @@
                 }
             </style>
 
-            <p:dialog header="Editar Permisos" widgetVar="dialogoEditarPermisos" appendTo="@(body)" modal="true" width="900px" height="500px" resizable="false" maximizable="true" responsive="true" draggable="false">
-                <h:form id="frmEditarPermisos">
-                    <p:panelGrid id="panelEditarPermisos" columns="1">
-                        <p:dataTable id="tablaPermisos" var="permiso" value="#{perfilBean.permisos}" editable="true" widgetVar="tablaPermisosWidget" rowStyleClass="#{(permiso.modulo.tipoModulo)? 'modulo' : null}">
+            <p:dialog header="Editar Permisos" widgetVar="dialogoEditarPermisos" appendTo="@(body)" modal="true" draggable="false" resizable="false"
+                      width="100%" height="100%" closable="true">
+                <h:form id="frmEditarPermisos" >
+                    <p:panelGrid id="panelEditarPermisos" columns="1" >
+
+                        <p:dataTable id="tablaPermisos" var="permiso" value="#{perfilBean.permisos}" editable="true" widgetVar="tablaPermisosWidget" rowStyleClass="#{(permiso.modulo.tipoModulo)? 'modulo' : null}" scrollable="true" scrollHeight="500" >
 
                             <f:facet name="header"> #{perfilBean.objeto.nombre} </f:facet>
                             <p:ajax event="rowEdit" listener="#{perfilBean.modificarPermiso}"/>
 
-                            <p:column headerText="Módulo" style="width:100px">
-                                <p:cellEditor>
-                                    <f:facet name="output">
-                                        <h:outputText value="#{permiso.modulo.nombre} (#{permiso.modulo.tipoStr})" title="#{permiso.modulo.descripcion}"/>
-                                    </f:facet>
-                                    <f:facet name="input">
-                                        <h:outputText value="#{permiso.modulo.nombre} (#{permiso.modulo.tipoStr})" title="#{permiso.modulo.descripcion}"/>
-                                    </f:facet>
-                                </p:cellEditor>
+                            <p:column headerText="Módulo"
+                                      style="width:200px"
+                                      filterBy="#{permiso.modulo.nombre} #{permiso.modulo.moduloPadre != null ? permiso.modulo.moduloPadre.nombre : ''}"
+                                      filterMatchMode="in"
+                                      filterStyle="width: 100%" >
+                                <f:facet name="filter">
+                                    <p:selectManyCheckbox label="Modulos" onchange="PF('tablaPermisos').filter()">
+                                        <f:selectItems value="#{perfilBean.modulosPadre}"
+                                                       var="modulo"
+                                                       itemLabel="#{modulo.nombre}"
+                                                       itemValue="#{modulo.nombre}" />
+                                    </p:selectManyCheckbox>
+                                </f:facet>
+
+                                <h:outputText value="#{permiso.modulo.nombre} (#{permiso.modulo.tipoStr})"
+                                              title="#{permiso.modulo.descripcion}" />
                             </p:column>
+
+
 
                             <p:column headerText="L">
                                 <p:cellEditor>

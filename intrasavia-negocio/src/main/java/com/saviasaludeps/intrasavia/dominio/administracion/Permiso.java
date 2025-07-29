@@ -27,6 +27,7 @@ public class Permiso extends Auditoria {
 
     public Permiso() {
     }
+    
 
     public Modulo getModulo() {
         return modulo;

@@ -18,6 +18,8 @@ import org.primefaces.event.RowEditEvent;
 import com.saviasaludeps.intrasavia.web.administracion.servicio.PerfilServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import java.util.Map;
+import java.util.stream.Collectors;
+import javax.faces.model.SelectItem;
 import org.primefaces.PrimeFaces;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
@@ -35,9 +37,10 @@ public class PerfilBean extends Url {
     private Perfil objeto;
     private List<Perfil> registros;
     private LazyDataModel<Perfil> lazyPerfil;
-    
+
     private List<Permiso> permisos;
     private Permiso objetoPermiso;
+    private List<Modulo> modulosPadre;
 
     public PerfilBean() {
         this.objeto = new Perfil();
@@ -46,17 +49,17 @@ public class PerfilBean extends Url {
         super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
         if (_mod == null) {
             super.redireccionar("/intrasavia/home.faces");
-        }else{
+        } else {
             super.setModulo(_mod);
             lazyPerfil = new LazyDataModel<Perfil>() {
 
                 private List<Perfil> lista;
-                
+
                 @Override
                 public int count(Map<String, FilterMeta> filtros) {
                     return getParamConsulta().getCantidadRegistros();
                 }
-                
+
                 @Override
                 public List<Perfil> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
@@ -92,6 +95,7 @@ public class PerfilBean extends Url {
     @PostConstruct
     public void postConstruct() {
         listar();
+
     }
 
     public PerfilServicioIface getPerfilServicio() {
@@ -144,8 +148,16 @@ public class PerfilBean extends Url {
     public void setPermisos(List<Permiso> permisos) {
         this.permisos = permisos;
     }
-    
-    public void listar(){
+
+    public List<Modulo> getModulosPadre() {
+        return modulosPadre;
+    }
+
+    public void setModulosPadre(List<Modulo> modulosPadre) {
+        this.modulosPadre = modulosPadre;
+    }
+
+    public void listar() {
         super.setAccion(ACCION_LISTAR);
         procesoFinal();
     }
@@ -219,7 +231,7 @@ public class PerfilBean extends Url {
                     PrimeFaces.current().ajax().update("frmPerfiles");
                     break;
                 case Url.ACCION_ADICIONAL_1:
-                    if(getDoAccion()==ACCION_MODIFICAR){
+                    if (getDoAccion() == ACCION_MODIFICAR) {
                         crearLog("Asignar Permisos", getObjetoPermiso().toString());
                     }
                     break;
@@ -228,7 +240,7 @@ public class PerfilBean extends Url {
         }
         generarMensajes();
     }
-    
+
     public void editarPermisos(Perfil obj) {
         setObjeto(obj);
         getPerfilServicio().consultarListaPermisos(this);
@@ -236,13 +248,12 @@ public class PerfilBean extends Url {
         PrimeFaces.current().executeScript("PF('dialogoEditarPermisos').show()");
         procesoFinal();
     }
-    
+
     public void modificarPermiso(RowEditEvent event) {
         setObjetoPermiso((Permiso) event.getObject());
         super.setAccion(ACCION_ADICIONAL_1);
         getPerfilServicio().Accion(this);
         generarMensajes();
     }
-     
 
 }
