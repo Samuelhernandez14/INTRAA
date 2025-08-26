@@ -150,7 +150,7 @@
             </h:form>
             <!-- Ver -->
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" draggable="false" resizable="false"
-                      width="100%" height="100%" closable="true">
+                      styleClass="fullscreen-dialog" closable="true">
                 <h:form id="frmVer">
                     <p:scrollPanel mode="native" style="height:500px">
                         <p:panelGrid id="panelVer" style="width: 100%;">
@@ -360,7 +360,7 @@
             </p:dialog>
             <!-- Crear -->
             <p:dialog header="Crear" widgetVar="dialogoCrear" class="modalCrudMediano" appendTo="@(body)" modal="true" draggable="false" resizable="false"
-                      width="100%" height="100%" closable="true">
+                      styleClass="fullscreen-dialog" closable="true">
                 <h:form id="frmCrear" style="height:100%; width: 100%;">
                     <p:scrollPanel mode="native" style="height:600px;">
                         <p:panel id="pSolicitud" header="Solicitud" style="margin-bottom:10px" collapsed="false" toggleable="true" >
@@ -706,7 +706,7 @@
             </p:dialog>
             <!-- Editar -->
             <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" draggable="false" resizable="false"
-                      width="100%" height="100%" closable="true">
+                      styleClass="fullscreen-dialog" closable="true">
                 <h:form id="frmEditar">
                     <p:scrollPanel mode="native" style="height:500px">
                         <p:panelGrid id="panelEditar" style="width: 100%;">
@@ -1103,7 +1103,7 @@
 
             <!-- Autorizar -->
             <p:dialog header="Autorizar" widgetVar="dialogoAutorizar" appendTo="@(body)" modal="true" draggable="false" resizable="false"
-                      width="100%" height="100%" closable="true">
+                      styleClass="fullscreen-dialog" closable="true">
                 <h:form id="frmAutorizar">
                     <p:scrollPanel mode="native" style="height:500px">
                         <p:panelGrid id="panelAutorizar" style="width: 100%;">
@@ -1322,7 +1322,7 @@
 
             <!-- Gestionar -->
             <p:dialog header="Gestionar" widgetVar="dialogoGestionar" appendTo="@(body)" modal="true" draggable="false" resizable="false"
-                      width="100%" height="100%" closable="true">
+                      styleClass="fullscreen-dialog" closable="true">
                 <h:form id="frmGestionar">
                     <p:scrollPanel mode="native" style="height:500px">
                         <p:panel id="pSolicitud" header="Solicitud" style="margin-bottom:10px;" collapsed="false" toggleable="true">
@@ -1500,7 +1500,7 @@
             </p:dialog>
 
             <!-- Lista Sprints -->
-            <p:dialog header="Consultar Sprints" widgetVar="dialogoSprintLista" appendTo="@(body)" modal="true" style="width: 90%;max-height: 90%;" dynamic="true" onShow="PF('tablaWidgetSprints').filter()">
+            <p:dialog header="Consultar Sprints" widgetVar="dialogoSprintLista" appendTo="@(body)" modal="true" styleClass="fullscreen-dialog" dynamic="true" onShow="PF('tablaWidgetSprints').filter()">
                 <p:scrollPanel mode="native" style="max-height: 550px;">
                     <h:form id="frmSprintLista">
                         <div align="right">
@@ -1575,7 +1575,6 @@
             </p:dialog>
 
             <p:messages id="mensajes" showDetail="true" showSummary="false" closable="true"/>
-
         </center>
     </ui:define>
 </ui:composition>

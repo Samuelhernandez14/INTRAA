@@ -18,19 +18,19 @@
                         <p:spacer width="30"/>                        
                         <p:outputLabel value="Desde"/>
 
-                        <p:calendar locale="es" id="fInicial" value="#{actividadBean.paramConsulta.parametroConsulta1}" style="width: 180px;" 
-                                    pattern="yyyy-MM-dd"  yearRange="c-100:c" type="localDate" navigator="true">
+                        <p:datePicker locale="es" id="fInicial" value="#{actividadBean.paramConsulta.parametroConsulta1}" style="width: 180px;" 
+                                      pattern="yyyy-MM-dd"  yearRange="c-100:c" type="localDate" monthNavigator="true" yearNavigator="true">
                             <p:ajax event="dateSelect" update="tablaRegistros"/>
                             <f:convertDateTime pattern="yyyy-MM-dd" type="both" timeZone="America/Bogota"/>
-                        </p:calendar>
+                        </p:datePicker>
                         <p:spacer width="10"/>             
                         <p:outputLabel value="Hasta"/>
                         <p:spacer width="5"/>
-                        <p:calendar locale="es" id="fFinal" value="#{actividadBean.paramConsulta.parametroConsulta2}" style="width: 180px;" 
-                                    pattern="yyyy-MM-dd"  yearRange="c-100:c" type="localDate" navigator="true">
+                        <p:datePicker locale="es" id="fFinal" value="#{actividadBean.paramConsulta.parametroConsulta2}" style="width: 180px;" 
+                                      pattern="yyyy-MM-dd"  yearRange="c-100:c" type="localDate" monthNavigator="true" yearNavigator="true">
                             <p:ajax event="dateSelect" update="tablaRegistros"/>
                             <f:convertDateTime pattern="yyyy-MM-dd" type="both" timeZone="America/Bogota"/>
-                        </p:calendar>
+                        </p:datePicker>
                     </f:facet>
                     <f:facet name="right">
                         <p:commandButton rendered="#{actividadBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{actividadBean.refrescar()}" icon="ui-icon-refresh"/>
@@ -134,7 +134,7 @@
             </h:form>
             <!-- Ver -->
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" draggable="false" resizable="false"
-                      width="100%" height="100%" closable="true">
+                      styleClass="fullscreen-dialog" closable="true">
                 <h:form id="frmVer">
                     <p:panelGrid id="panelVer">
                         <p:row>
@@ -189,7 +189,7 @@
             </p:dialog>
             <!-- Crear -->
             <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true" draggable="false" resizable="false"
-                      width="100%" height="100%" closable="true">
+                      styleClass="fullscreen-dialog" closable="true">
                 <h:form id="frmCrear">
                     <p:panelGrid id="panelCrear">
                         <p:row>
@@ -221,8 +221,8 @@
                                 <p:outputLabel value="Fecha" for="fechaHora"/>
                             </p:column>
                             <p:column class="ui-g-4">
-                                <p:calendar locale="es" id="fechaHora" label="Fecha" navigator="true" pattern="yyyy-MM-dd"  value="#{actividadBean.objeto.fechaHora}" size="7" maxlength="10" required="true" requiredMessage="Fecha : Este campo es obligatorio.">
-                                </p:calendar>
+                                <p:datePicker locale="es" id="fechaHora" label="Fecha" monthNavigator="true" pattern="yyyy-MM-dd"  value="#{actividadBean.objeto.fechaHora}" size="7" maxlength="10" required="true" requiredMessage="Fecha : Este campo es obligatorio.">
+                                </p:datePicker>
                             </p:column>
                             <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Tiempo" for="tiempo"/>
@@ -257,7 +257,7 @@
             </p:dialog>
             <!-- Editar -->
             <p:dialog header="Editar" widgetVar="dialogoEditar"  appendTo="@(body)" modal="true" draggable="false" resizable="false"
-                      width="100%" height="100%" closable="true">
+                      styleClass="fullscreen-dialog" closable="true">
                 <p:scrollPanel mode="native" >
                     <h:form id="frmEditar">
                         <p:panelGrid id="panelEditar">
@@ -288,7 +288,7 @@
                                     <p:outputLabel value="Fecha" for="fechaHora"/>
                                 </p:column>
                                 <p:column class="ui-g-2">
-                                    <p:calendar locale="es" id="fechaHora" label="Fecha" navigator="true" pattern="yyyy-MM-dd"  value="#{actividadBean.objeto.fechaHora}" size="7" maxlength="10" required="true" showOn="button" />
+                                    <p:datePicker locale="es" id="fechaHora" label="Fecha" pattern="yyyy-MM-dd"  value="#{actividadBean.objeto.fechaHora}" size="7" maxlength="10" required="true" monthNavigator="true" yearNavigator="true" />
                                 </p:column>
                                 <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Tiempo" for="tiempo"/>
