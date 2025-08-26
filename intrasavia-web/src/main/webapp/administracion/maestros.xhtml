@@ -81,7 +81,7 @@
 
             <!-- Ver -->
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  draggable="false" resizable="false"
-                      width="100%" height="100%" closable="true">
+                      styleClass="fullscreen-dialog" closable="true">
                 <h:form class="frmAuditoria" style="margin-top: -15px; text-align: right;">
                     <p:commandButton id="auditoria" class="btnAuditoria" action="#{maestroBean.getAuditoria(maestroBean.objeto.auditoriaStrHTML)}" icon="ui-icon-comment" title="Auditoría" />
                 </h:form>
@@ -176,7 +176,7 @@
 
             <!-- Crear -->
             <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true" draggable="false" resizable="false"
-                      width="100%" height="100%" closable="true">
+                      styleClass="fullscreen-dialog" closable="true">
                 <h:form id="frmCrear">
                     <p:panelGrid id="panelCrear" styleClass="showcase-text-align-center">
                         <p:row>
@@ -266,7 +266,7 @@
 
             <!-- Editar -->
             <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" draggable="false" resizable="false"
-                      width="100%" height="100%" closable="true"
+                      styleClass="fullscreen-dialog" closable="true"
                       >
                 <h:form class="frmAuditoria" style="margin-top: -15px; text-align: right;">
                     <p:commandButton id="auditoria" class="btnAuditoria" action="#{maestroBean.getAuditoria(maestroBean.objeto.auditoriaStrHTML)}" icon="ui-icon-comment" title="Auditoría" />

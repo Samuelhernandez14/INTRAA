@@ -103,7 +103,7 @@
                 </p:confirmDialog>
             </h:form>
             <!-- ver -->
-            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" width="70%" modal="true">
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" styleClass="fullscreen-dialog" modal="true">
                 <p:scrollPanel mode="native">
                     <h:form id="frmVer">
                         <p:panelGrid id="panelVer">
@@ -365,7 +365,7 @@
                 </p:scrollPanel>
             </p:dialog>
             <!-- Crear -->
-            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" width="80%" modal="true">
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" styleClass="fullscreen-dialog" modal="true" >
                 <p:scrollPanel mode="native">
                     <h:form id="frmCrear">
                         <p:panelGrid>
@@ -650,7 +650,7 @@
                 </p:scrollPanel>
             </p:dialog>
             <!-- Editar -->
-            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" width="80%">
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" styleClass="fullscreen-dialog">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmEditar">
                         <p:panelGrid>

@@ -109,7 +109,7 @@
             </h:form>
             <!-- Ver -->
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  draggable="false" resizable="false"
-                      width="100%" height="100%" closable="true" dynamic="true">
+                      styleClass="fullscreen-dialog" closable="true" dynamic="true">
                 <p:scrollPanel mode="native">
                     <h:form id="frmVer">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;">
@@ -243,7 +243,7 @@
             </p:dialog>
             <!-- Crear -->
             <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true"  draggable="false" resizable="false"
-                      width="100%" height="100%" closable="true" dynamic="true">
+                      styleClass="fullscreen-dialog" closable="true" dynamic="true">
                 <p:scrollPanel mode="native">
                     <h:form id="frmCrear">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;">
@@ -316,17 +316,17 @@
                                         <p:outputLabel value="Fecha Inicio" for="fechaDesde"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:calendar locale="es" id="fechaDesde" label="Fecha Inicio" binding="#{fechaDesde}" navigator="true" pattern="yyyy-MM-dd"  value="#{proyectoBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
-                                        </p:calendar>
+                                        <p:datePicker locale="es" id="fechaDesde" label="Fecha Inicio" binding="#{fechaDesde}" monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{proyectoBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
+                                        </p:datePicker>
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Fecha Fin" for="fechaFin"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:calendar locale="es" id="fechaFin" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd"  value="#{proyectoBean.objeto.fechaFin}" size="7" maxlength="10">
+                                        <p:datePicker locale="es" id="fechaFin" label="Fecha Fin" monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{proyectoBean.objeto.fechaFin}" size="7" maxlength="10">
                                             <f:validator validatorId="validarIntervaloFechas" />
                                             <f:attribute name="fechaDesde" value="#{fechaDesde}" />
-                                        </p:calendar>
+                                        </p:datePicker>
                                     </p:column>
                                 </p:row>
                             </p:panelGrid>
@@ -374,7 +374,7 @@
             </p:dialog>
             <!-- Editar -->
             <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" draggable="false" resizable="false"
-                      width="100%" height="100%" closable="true" dynamic="true">
+                      styleClass="fullscreen-dialog" closable="true" dynamic="true">
                 <p:scrollPanel mode="native">
                     <h:form id="frmEditar">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;">

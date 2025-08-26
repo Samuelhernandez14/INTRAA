@@ -89,7 +89,7 @@
                 </p:confirmDialog>
             </h:form>
             <!-- Ver -->
-            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  styleClass="fullscreen-dialog"dynamic="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmVer">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;" collapsed="true" toggleable="true">
@@ -331,7 +331,7 @@
                 </p:scrollPanel>
             </p:dialog>
             <!-- Crear -->
-            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true"   width="90%" styleClass="modalTareas" dynamic="true">
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true"   styleClass="fullscreen-dialog" dynamic="true">
                 <h:form id="frmCrear">
                     <p:scrollPanel mode="native" style="height:500px">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;" collapsed="false" toggleable="true">
@@ -684,7 +684,7 @@
                 </h:form>
             </p:dialog>
             <!-- Gestionar -->
-            <p:dialog header="Gestionar" widgetVar="dialogoGestionar" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
+            <p:dialog header="Gestionar" widgetVar="dialogoGestionar" appendTo="@(body)" modal="true"  styleClass="fullscreen-dialog" dynamic="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmGestionar">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;" collapsed="true" toggleable="true">

@@ -59,7 +59,7 @@
                     <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
                 </p:confirmDialog>
             </h:form>
-            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true">
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" styleClass="fullscreen-dialog">
                 <h:form id="frmVer">
                     <p:panelGrid id="panelVer" style="width: 550px;" columns="4"
                                         columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
@@ -85,7 +85,7 @@
                     </p:panelGrid>
                 </h:form>
             </p:dialog>
-            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true">
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true" styleClass="fullscreen-dialog">
                 <h:form id="frmCrear">
                     <p:panelGrid id="panelCrear" columns="4"
                                         columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
@@ -117,7 +117,7 @@
                     </p:panelGrid>
                 </h:form>
             </p:dialog>
-            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true">
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true"styleClass="fullscreen-dialog">
                 <h:form id="frmEditar">
                     <p:panelGrid id="panelEditar" columns="4"
                                         columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
