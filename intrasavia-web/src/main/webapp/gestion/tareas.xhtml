@@ -1668,9 +1668,17 @@
                                             <p:confirm header="Confirmación" message="¿Estás seguro que deseas salir sin guardar los cambios?" icon="pi pi-exclamation-triangle" />
                                         </p:commandButton> 
                                         <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
-                                            <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="pi pi-check" />
-                                            <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="pi pi-times" />
-                                        </p:confirmDialog>      
+                                            <p:commandButton value="Sí"
+                                                             type="button"
+                                                             onclick="PF('dialogoGestionar').hide()" 
+                                                             styleClass="ui-confirmdialog-yes"
+                                                             icon="pi pi-check" />
+
+                                            <p:commandButton value="No"
+                                                             type="button"
+                                                             styleClass="ui-confirmdialog-no"
+                                                             icon="pi pi-times" />
+                                        </p:confirmDialog>  
                                     </h:panelGroup>
                                 </p:column>
                             </p:row>
