@@ -27,14 +27,14 @@
                                 </p:column>
                                 <p:column class="ui-g-4">
                                     <p:datePicker id="fechaInicio"
-                                                value="#{tareaBean.paramConsulta.parametroConsulta5}"
-                                                locale="es"
-                                                pattern="yyyy-MM-dd"
-                                                style="width: 150px;"
-                                                yearRange="c-100:c" 
-                                                monthNavigator="true" 
-                                                yearNavigator="true" 
-                                                >
+                                                  value="#{tareaBean.paramConsulta.parametroConsulta5}"
+                                                  locale="es"
+                                                  pattern="yyyy-MM-dd"
+                                                  style="width: 150px;"
+                                                  yearRange="c-100:c" 
+                                                  monthNavigator="true" 
+                                                  yearNavigator="true" 
+                                                  >
 
                                         <p:ajax event="dateSelect" update="tablaRegistros" />
                                         <f:convertDateTime pattern="yyyy-MM-dd"
@@ -71,7 +71,7 @@
                     <p:columnGroup type="header">
                         <p:row>
                             <p:column colspan="3" headerText="Proyecto" />
-                            <p:column colspan="7" headerText="Tarea" />
+                            <p:column colspan="8" headerText="Tarea" />
                             <p:column colspan="1" rowspan="2" headerText="Acciones" />
                         </p:row>
                         <p:row>
@@ -150,6 +150,7 @@
                             <p:column colspan="1" rowspan="2" headerText="Avance" />
                             <p:column colspan="1" rowspan="2" sortBy="#{obj.fechaInicio}"  headerText="Inicio" />
                             <p:column colspan="1" rowspan="2" sortBy="#{obj.fechaFin}" headerText="Fin" />
+                            <p:column colspan="1" rowspan="2" sortBy="#{obj.fechaHoraCrea}" headerText="Fecha Creacion"/>
 
                         </p:row>
                     </p:columnGroup> 
@@ -196,6 +197,11 @@
                         <h:graphicImage rendered="#{obj.fechaFin eq tareaBean.fechaActual and (obj.estado eq 0 or obj.estado eq 1) and obj.recurrencia eq 0}" class="alerta-tarea" url="/resources/images/gp-today.png" />
                         <h:graphicImage rendered="#{obj.fechaFin gt tareaBean.fechaActual and (obj.estado eq 0 or obj.estado eq 1) and obj.recurrencia eq 0}" class="alerta-tarea" url="/resources/images/gp-ok.png" />
                         <h:outputText value="#{obj.fechaFin}" title="#{obj.fechaFin} - #{obj.fechaFinReal}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
+                    <p:column>
+                        <h:outputText value="#{obj.fechaHoraCrea}" title="#{obj.fechaHoraCrea}" >
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                         </h:outputText>
                     </p:column>
@@ -767,16 +773,16 @@
                                     </p:column>
                                     <p:column class="ui-g-4">
                                         <p:datePicker id="fechaInicio"
-                                                    value="#{tareaBean.objeto.fechaInicio}"
-                                                    locale="es"
-                                                    pattern="yyyy-MM-dd"
-                                                    monthNavigator="true"
-                                                    yearNavigator="true"
-                                                    required="true"
-                                                    styleClass="txtCalendar"
-                                                    inputStyleClass="txtCalendar"
-                                                    size="10"
-                                                    maxlength="10" />
+                                                      value="#{tareaBean.objeto.fechaInicio}"
+                                                      locale="es"
+                                                      pattern="yyyy-MM-dd"
+                                                      monthNavigator="true"
+                                                      yearNavigator="true"
+                                                      required="true"
+                                                      styleClass="txtCalendar"
+                                                      inputStyleClass="txtCalendar"
+                                                      size="10"
+                                                      maxlength="10" />
 
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
@@ -790,7 +796,7 @@
                                         <h:panelGrid id="contenedorFechaFin" >
                                             <p:datePicker locale="es"
                                                           id="fechaFin" class="txtCalendar" label="Fecha Fin" monthNavigator="true" yearNavigator="true " pattern="yyyy-MM-dd" 
-                                                        value="#{tareaBean.objeto.fechaFin}" size="7" maxlength="10" rendered="#{tareaBean.getRecurrencia()}" >
+                                                          value="#{tareaBean.objeto.fechaFin}" size="7" maxlength="10" rendered="#{tareaBean.getRecurrencia()}" >
                                                 <f:validator validatorId="validarIntervaloFechas" />
                                                 <f:attribute name="fechaDesde" value="#{fechaDesdeCrear}" />
                                             </p:datePicker>
@@ -1030,8 +1036,8 @@
                                     </p:column>
                                     <p:column class="ui-g-4">
                                         <p:datePicker id="fechaInicio" label="Fecha Inicio"
-                                                    monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaInicio}" 
-                                                    size="7" maxlength="10" required="true" binding="#{fechaDesdeEditar}">
+                                                      monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaInicio}" 
+                                                      size="7" maxlength="10" required="true" binding="#{fechaDesdeEditar}">
                                         </p:datePicker>
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
