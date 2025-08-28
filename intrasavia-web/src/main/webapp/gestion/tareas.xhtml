@@ -331,8 +331,14 @@
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Persona Asignada" />
                                     </p:column>
-                                    <p:column class="ui-g-10">
+                                    <p:column class="ui-g-4">
                                         <p:outputLabel value="#{tareaBean.objeto.solicitud.personaAsignada.nombreCompleto}" />
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Sistema" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.sistemas.nombre}" />
                                     </p:column>
                                 </p:row>
                             </p:panelGrid>
@@ -644,8 +650,14 @@
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Persona Asignada" />
                                     </p:column>
-                                    <p:column class="ui-g-10">
+                                    <p:column class="ui-g-4">
                                         <p:outputLabel value="#{tareaBean.objeto.solicitud.personaAsignada.nombreCompleto}" />
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Sistema" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.sistemas.nombre}" />
                                     </p:column>
                                 </p:row>
                             </p:panelGrid>
@@ -976,8 +988,14 @@
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Persona Asignada" />
                                     </p:column>
-                                    <p:column class="ui-g-10">
+                                    <p:column class="ui-g-4">
                                         <p:outputLabel value="#{tareaBean.objeto.solicitud.personaAsignada.nombreCompleto}" />
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Sistema" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.sistemas.nombre}" />
                                     </p:column>
                                 </p:row>
                             </p:panelGrid>
@@ -1459,8 +1477,14 @@
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Persona Asignada" />
                                     </p:column>
-                                    <p:column class="ui-g-10">
+                                    <p:column class="ui-g-4">
                                         <p:outputLabel value="#{tareaBean.objeto.solicitud.personaAsignada.nombreCompleto}" />
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Sistema" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.sistemas.nombre}" />
                                     </p:column>
                                 </p:row>
                             </p:panelGrid>
@@ -1902,6 +1926,15 @@
                                 </f:facet>
                                 <h:outputText value="#{obj.nombre}" />
                             </p:column>
+                            <p:column headerText="Sistema" filterBy="#{obj.sistemas.id}">
+                                <f:facet name="filter">
+                                    <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" filter="true" filterMatchMode="contains">
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItems value="#{solicitudBean.listaSistemas}" var="sistemas" itemValue="#{sistemas.id}" itemLabel="#{sistemas.nombre}" itemDescription="#{sistemas.descripcion}"/>
+                                    </p:selectOneMenu>
+                                </f:facet>
+                                <h:outputText value="#{solicitudBean.getNombreSistema(obj.sistemas.id)}" title="#{obj.sistemas.id}"/>
+                            </p:column>
                             <p:column headerText="Prioridad" filterBy="#{obj.prioridad}">
                                 <f:facet name="filter">
                                     <p:selectOneMenu onchange="PF('tablaWidget').filter()">
@@ -1968,6 +2001,15 @@
                                     <p:inputText label="Nombre" maxlength="128" style="width: 95%"  onchange="PF('tablaWidget').filter()"/>
                                 </f:facet>
                                 <h:outputText value="#{obj.nombre}" />
+                            </p:column>
+                            <p:column headerText="Sistema" filterBy="#{obj.sistemas.id}">
+                                <f:facet name="filter">
+                                    <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" filter="true" filterMatchMode="contains">
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItems value="#{solicitudBean.listaSistemas}" var="sistemas" itemValue="#{sistemas.id}" itemLabel="#{sistemas.nombre}" itemDescription="#{sistemas.descripcion}"/>
+                                    </p:selectOneMenu>
+                                </f:facet>
+                                <h:outputText value="#{solicitudBean.getNombreSistema(obj.sistemas.id)}" title="#{obj.sistemas.id}"/>
                             </p:column>
                             <p:column headerText="Prioridad" filterBy="#{obj.prioridad}">
                                 <f:facet name="filter">
