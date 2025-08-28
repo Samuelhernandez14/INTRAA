@@ -756,7 +756,7 @@
                                     <p:selectOneMenu id="responsableModificacion" label="Responsable Sistema" value="#{solicitudBean.objeto.personaSistema.id}"  style="width:300px;" required="true" requiredMessage="Responsable Sistema: Este campo es obligatorio.">  
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItems value="#{solicitudBean.listaPersonasSistema}" var="persona" itemValue="#{persona.id}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
-                                        <p:ajax listener="#{solicitudBean.autoCompletarAsignadoSistema()}" update="responsableModificacion,asignadoSistemaModificacion" />
+                                        <p:ajax listener="#{solicitudBean.autoCompletarResponsableSistema()}" update="responsableModificacion,asignadoSistemaModificacion" />
                                     </p:selectOneMenu>
                                 </p:column>  
                             </p:row>

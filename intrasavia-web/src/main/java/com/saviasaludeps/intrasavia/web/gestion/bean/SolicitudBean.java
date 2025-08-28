@@ -490,16 +490,13 @@ public class SolicitudBean extends Url {
     }
 
     public void autoCompletarResponsableSistema() {
-        try {
-
-        } catch (Exception ex) {
-
-        }
+        getSolicitudServicio().autoCompletarPersonaSistema(this);
+        objeto.setPersonaSistema(getHashPersonas().get(objeto.getPersonaSistema().getId()));
     }
 
     public void autoCompletarAsignadoSistema() {
         getSolicitudServicio().autoCompletarPersonaSistema(this);
-        objeto.setPersonaAsignada(getHashPersonas().get(objeto.getPersonaAsignada()));
+        objeto.setPersonaAsignada(getHashPersonas().get(objeto.getPersonaAsignada().getId()));
     }
 
     public LazyDataModel<Solicitud> getLazySolicitud() {
