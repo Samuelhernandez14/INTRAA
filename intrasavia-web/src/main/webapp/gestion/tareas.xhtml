@@ -1948,7 +1948,7 @@
                             </p:column>
                             <p:column headerText="Tipo"  filterBy="#{obj.tipo}">
                                 <f:facet name="filter">
-                                    <p:selectOneMenu onchange="PF('tablaWidgetSolicitud').filter()">
+                                    <p:selectOneMenu onchange="PF('tablaWidget').filter()">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                         <f:selectItem itemLabel="Mejora" itemValue="1" />
                                         <f:selectItem itemLabel="Normativo" itemValue="2" />
@@ -1957,19 +1957,13 @@
                                 </f:facet>
                                 <h:outputText value=" #{obj.tipoStr}"/>
                             </p:column>
-                            <p:column headerText="Estado" filterBy="#{obj.maeEstado}">
+                            <p:column headerText="Estado solicitud" filterBy="#{obj.maeEstado}">
                                 <f:facet name="filter">
-                                    <p:selectOneMenu onchange="PF('tablaWidget').filter()">
-                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                        <f:selectItem itemLabel="Autorizado" itemValue="128" />
-                                        <f:selectItem itemLabel="Creado" itemValue="129" />
-                                        <f:selectItem itemLabel="En Desarrollo" itemValue="130" />
-                                        <f:selectItem itemLabel="Priorizado" itemValue="131" />
-                                        <f:selectItem itemLabel="Terminado" itemValue="133" />
-                                        <f:selectItem itemLabel="Rechazado" itemValue="485" />
-                                    </p:selectOneMenu>
+                                    <p:selectCheckboxMenu label="--" onchange="PF('tablaWidget').filter()" scrollHeight="150" styleClass="custom-filter filtroSelectCheckBox">
+                                        <f:selectItems value="#{solicitudBean.listaTipoEstadoSolicitud}" var="tipoSolicitud" itemValue="#{tipoSolicitud.id}" itemLabel="#{tipoSolicitud.nombre}" itemDescription="#{tipoSolicitud.descripcion}" />
+                                    </p:selectCheckboxMenu>
                                 </f:facet>
-                                <h:outputText value="#{tareaBean.getNombreEstadoSolicitud(obj.maeEstado)}" />
+                                <h:outputText value="#{solicitudBean.getTipoEstadoSolicitud(obj.maeEstado)}" title="#{solicitudBean.getTipoEstadoSolicitud(obj.maeEstado)}"/>
                             </p:column>
                         </p:dataTable>
                     </p:scrollPanel>
@@ -2033,19 +2027,13 @@
                                 </f:facet>
                                 <h:outputText value=" #{obj.tipoStr}"/>
                             </p:column>
-                            <p:column headerText="Estado" filterBy="#{obj.maeEstado}">
+                            <p:column headerText="Estado solicitud" filterBy="#{obj.maeEstado}">
                                 <f:facet name="filter">
-                                    <p:selectOneMenu onchange="PF('tablaWidget').filter()">
-                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
-                                        <f:selectItem itemLabel="Autorizado" itemValue="128" />
-                                        <f:selectItem itemLabel="Creado" itemValue="129" />
-                                        <f:selectItem itemLabel="En Desarrollo" itemValue="130" />
-                                        <f:selectItem itemLabel="Priorizado" itemValue="131" />
-                                        <f:selectItem itemLabel="Terminado" itemValue="133" />
-                                        <f:selectItem itemLabel="Rechazado" itemValue="485" />
-                                    </p:selectOneMenu>
+                                    <p:selectCheckboxMenu label="--" onchange="PF('tablaWidget').filter()" scrollHeight="150" styleClass="custom-filter filtroSelectCheckBox">
+                                        <f:selectItems value="#{solicitudBean.listaTipoEstadoSolicitud}" var="tipoSolicitud" itemValue="#{tipoSolicitud.id}" itemLabel="#{tipoSolicitud.nombre}" itemDescription="#{tipoSolicitud.descripcion}" />
+                                    </p:selectCheckboxMenu>
                                 </f:facet>
-                                <h:outputText value="#{tareaBean.getNombreEstadoSolicitud(obj.maeEstado)}" />
+                                <h:outputText value="#{solicitudBean.getTipoEstadoSolicitud(obj.maeEstado)}" title="#{solicitudBean.getTipoEstadoSolicitud(obj.maeEstado)}"/>
                             </p:column>
                         </p:dataTable>
                     </p:scrollPanel>
