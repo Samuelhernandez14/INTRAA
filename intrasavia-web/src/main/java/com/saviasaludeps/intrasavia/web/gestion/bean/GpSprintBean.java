@@ -19,8 +19,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.PostConstruct;
+import javax.faces.application.FacesMessage;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
+import javax.faces.context.FacesContext;
 import org.primefaces.PrimeFaces;
 import org.primefaces.event.SelectEvent;
 import org.primefaces.model.FilterMeta;
@@ -278,10 +280,19 @@ public class GpSprintBean extends Url {
         if (getObjeto().getGpSolicitudesList() == null) {
             getObjeto().setGpSolicitudesList(new ArrayList());
         }
-        getObjeto().getGpSolicitudesList().add(soliciud);
+        if (getObjeto().getGpSolicitudesList().contains(soliciud)) {
+            mostrarMensaje("INFO", "La solicitud ya se encuentra seleccionada.", FacesMessage.SEVERITY_ERROR);
+        } else {
+            getObjeto().getGpSolicitudesList().add(soliciud);
+        }
         PrimeFaces.current().ajax().update("frmCrear:pCrearSprintSolicitudes");
         PrimeFaces.current().ajax().update("frmEditar:pEditarSprintSolicitudes");
         PrimeFaces.current().executeScript("PF('dialogoSolicitudLista').hide()");
+    }
+
+    private void mostrarMensaje(String resumen, String detalle, FacesMessage.Severity severidad) {
+        FacesMessage mensaje = new FacesMessage(severidad, resumen, detalle);
+        FacesContext.getCurrentInstance().addMessage(null, mensaje);
     }
 
     public void borrarSolicitud(int idSolicitud) {
