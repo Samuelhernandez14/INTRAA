@@ -134,7 +134,7 @@
                                         <p:outputLabel value="Nombre" />
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:outputLabel value="#{proyectoBean.objeto.nombre}" />
+                                        <p:inputTextarea maxlength="128" readonly="true" value="#{proyectoBean.objeto.nombre}" />
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Estado" />
@@ -289,8 +289,8 @@
                                         <p:outputLabel value="Nombre" for="nombre" />
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:inputText id="nombre" label="Nombre" value="#{proyectoBean.objeto.nombre}" size="30" maxlength="32" required="true">
-                                        </p:inputText>
+                                        <p:inputTextarea  id="nombre" label="Nombre" value="#{proyectoBean.objeto.nombre}"  maxlength="128" required="true">
+                                        </p:inputTextarea>
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Estado" for="estado"/>
@@ -421,8 +421,8 @@
                                         <p:outputLabel value="Nombre" for="nombre" />
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:inputText id="nombre" label="Nombre" value="#{proyectoBean.objeto.nombre}" size="30" maxlength="32" required="true">
-                                        </p:inputText>
+                                        <p:inputTextarea id="nombre" label="Nombre" value="#{proyectoBean.objeto.nombre}"  maxlength="128" required="true">
+                                        </p:inputTextarea>
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Estado" for="estado"/>
