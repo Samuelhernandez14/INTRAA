@@ -98,8 +98,8 @@
             <!-- Crear -->
             <p:dialog header="Crear" widgetVar="dialogoCrear" draggable="false" resizable="false"
                       styleClass="fullscreen-dialog" closable="true" appendTo="@(body)" modal="true" dynamic="true">
-                <h:form id="frmCrear">    
-                    <p:scrollPanel mode="native" style="height: 500px">                    
+                <h:form id="frmCrear" style="height: 100vh">    
+                    <p:scrollPanel mode="native" style="height: 80vh">                    
                         <p:panel id="pCrearSprint" header="Sprint" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                             <p:panelGrid id="panelCrearSprint" style="width:100%;margin:10px 0px">                                
                                 <p:row>
@@ -263,7 +263,7 @@
             <p:dialog header="Ver" widgetVar="dialogoVer" draggable="false" resizable="false"
                       styleClass="fullscreen-dialog" closable="true" appendTo="@(body)" modal="true" dynamic="true">
                 <h:form id="frmVer">
-                    <p:scrollPanel mode="native" style="height: 500px">
+                    <p:scrollPanel mode="native" style="height: 80vh">
                         <p:panel id="pVerSprint" header="Sprint" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                             <p:panelGrid id="panelVerSprint" style="width:100%;margin:10px 0px">                                
                                 <p:row>
@@ -391,7 +391,7 @@
                                 <p:row>
                                     <p:column colspan="4" style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center;">
-                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoVer').hide(); PF('tablaVerSolicitudes').clearFilters();" immediate="true" style="margin-left: 5px;"/>
+                                            <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide(); PF('tablaVerSolicitudes').clearFilters();" immediate="true" style="margin-left: 5px;"/>
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
@@ -404,7 +404,7 @@
             <p:dialog header="Editar" widgetVar="dialogoEditar" draggable="false" resizable="false"
                       styleClass="fullscreen-dialog" closable="true" appendTo="@(body)" modal="true" dynamic="true">
                 <h:form id="frmEditar">
-                    <p:scrollPanel mode="native" style="height: 500px">
+                    <p:scrollPanel mode="native" style="height: 80vh">
                         <p:panel id="pEditarSprint" header="Sprint" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                             <p:panelGrid id="panelEditarSprint" style="width:100%;margin:10px 0px">                                
                                 <p:row>
@@ -563,7 +563,7 @@
             </p:dialog>            
             <!-- Lista Solicitudes -->
             <p:dialog header="Consultar Solicitudes" widgetVar="dialogoSolicitudLista" appendTo="@(body)" modal="true" styleClass="fullscreen-dialog" dynamic="true" onShow="PF('tablaWidgetSolicitudes').filter()">
-                <p:scrollPanel mode="native" style="height: 500px;">
+                <p:scrollPanel mode="native" style="height: 80vh">
                     <h:form id="frmSolicitudLista">
                         <div align="right">
                             <p:commandButton title="Refrescar" actionListener="#{gpSprintBean.refrescarSolicitudes()}" oncomplete="PF('tablaWidgetSolicitudes').filter()" icon="ui-icon-refresh"/>

@@ -152,7 +152,7 @@
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" draggable="false" resizable="false"
                       styleClass="fullscreen-dialog" closable="true">
                 <h:form id="frmVer">
-                    <p:scrollPanel mode="native" style="height:500px">
+                    <p:scrollPanel mode="native" style="height: 80vh">
                         <p:panelGrid id="panelVer" style="width: 100%;">
                             <p:row>
                                 <p:column class="ui-widget-header ui-g-2">
@@ -362,7 +362,7 @@
             <p:dialog header="Crear" widgetVar="dialogoCrear" class="modalCrudMediano" appendTo="@(body)" modal="true" draggable="false" resizable="false"
                       styleClass="fullscreen-dialog" closable="true">
                 <h:form id="frmCrear" style="height:100%; width: 100%;">
-                    <p:scrollPanel mode="native" style="height:600px;">
+                    <p:scrollPanel mode="native" style="height: 80vh">
                         <p:panel id="pSolicitud" header="Solicitud" style="margin-bottom:10px" collapsed="false" toggleable="true" >
                             <p:panelGrid id="panelCrearEncabezado">
                                 <p:row>
@@ -708,7 +708,7 @@
             <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" draggable="false" resizable="false"
                       styleClass="fullscreen-dialog" closable="true">
                 <h:form id="frmEditar">
-                    <p:scrollPanel mode="native" style="height:500px">
+                    <p:scrollPanel mode="native" style="height: 80vh">
                         <p:panelGrid id="panelEditar" style="width: 100%;">
                             <p:row>
                                 <p:column class="ui-widget-header ui-g-2">
@@ -1105,7 +1105,7 @@
             <p:dialog header="Autorizar" widgetVar="dialogoAutorizar" appendTo="@(body)" modal="true" draggable="false" resizable="false"
                       styleClass="fullscreen-dialog" closable="true">
                 <h:form id="frmAutorizar">
-                    <p:scrollPanel mode="native" style="height:500px">
+                    <p:scrollPanel mode="native" style="height: 80vh">
                         <p:panelGrid id="panelAutorizar" style="width: 100%;">
                             <p:row>
                                 <p:column class="ui-widget-header ui-g-2">
@@ -1324,7 +1324,7 @@
             <p:dialog header="Gestionar" widgetVar="dialogoGestionar" appendTo="@(body)" modal="true" draggable="false" resizable="false"
                       styleClass="fullscreen-dialog" closable="true">
                 <h:form id="frmGestionar">
-                    <p:scrollPanel mode="native" style="height:500px">
+                    <p:scrollPanel mode="native" style="height: 80vh">
                         <p:panel id="pSolicitud" header="Solicitud" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                             <p:panelGrid id="panelGestionarEncabezado">
                                 <p:row>
@@ -1501,7 +1501,7 @@
 
             <!-- Lista Sprints -->
             <p:dialog header="Consultar Sprints" widgetVar="dialogoSprintLista" appendTo="@(body)" modal="true" styleClass="fullscreen-dialog" dynamic="true" onShow="PF('tablaWidgetSprints').filter()">
-                <p:scrollPanel mode="native" style="max-height: 550px;">
+                <p:scrollPanel mode="native" style="height: 80vh">
                     <h:form id="frmSprintLista">
                         <div align="right">
                             <p:commandButton title="Refrescar" actionListener="#{solicitudBean.refrescarSprints()}" oncomplete="PF('tablaWidgetSprints').filter()" icon="ui-icon-refresh"/>
