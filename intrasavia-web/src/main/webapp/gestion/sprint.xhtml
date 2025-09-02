@@ -134,7 +134,7 @@
                                     <p:column class="ui-g-4">
                                         <p:datePicker id="fechaInicio" label="Fecha Inicio" inputStyle="width: 99%"
                                                       monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{gpSprintBean.objeto.fechaInicio}" 
-                                                    size="7" maxlength="10" required="true" requiredMessage="La fecha Inicio: este campo es obligatorio">
+                                                      size="7" maxlength="10" required="true" requiredMessage="La fecha Inicio: este campo es obligatorio">
                                         </p:datePicker>
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
@@ -143,7 +143,7 @@
                                     <p:column class="ui-g-4">
                                         <p:datePicker id="fechaFinal" label="Fecha Final" inputStyle="width: 99%"
                                                       monthNavigator="true" yearNavigator="true " pattern="yyyy-MM-dd"  value="#{gpSprintBean.objeto.fechaFinal}" 
-                                                    size="7" maxlength="10">
+                                                      size="7" maxlength="10">
                                         </p:datePicker>
                                     </p:column>
                                 </p:row>
@@ -154,7 +154,7 @@
                                     <p:column class="ui-g-4">
                                         <p:datePicker id="fechaInicioReal" label="Fecha Inicio Real" inputStyle="width: 99%"
                                                       monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{gpSprintBean.objeto.fechaInicioReal}" 
-                                                    size="7" maxlength="10">
+                                                      size="7" maxlength="10">
                                         </p:datePicker>
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
@@ -163,7 +163,7 @@
                                     <p:column class="ui-g-4">
                                         <p:datePicker id="fechaFinReal" label="Fecha Fin Real" inputStyle="width: 99%"
                                                       monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{gpSprintBean.objeto.fechaFinReal}" 
-                                                    size="7" maxlength="10">
+                                                      size="7" maxlength="10">
                                         </p:datePicker>
                                     </p:column>
                                 </p:row>
@@ -174,7 +174,7 @@
                                     <p:column class="ui-g-4">
                                         <p:datePicker id="fechaDespliegue" label="Fecha Despliegue" inputStyle="width: 99%"
                                                       monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{gpSprintBean.objeto.fechaDespliegue}" 
-                                                    size="7" maxlength="10">
+                                                      size="7" maxlength="10">
                                         </p:datePicker>
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
@@ -186,12 +186,11 @@
                                     </p:column>
                                 </p:row>
                             </p:panelGrid>
-                        </p:panel>
+                        </p:panel> 
                         <p:panel id="pCrearSprintSolicitudes" header="Solicitudes" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                             <div align="right"> 
                                 <p:commandButton immediate="true" action="#{gpSprintBean.consultarSolicitudes()}" icon="ui-icon-script" title="Agregar Soliciud"/>
                             </div>
-
                             <p:dataTable id="tablaCrearSolicitudes" var="solicitud" value="#{gpSprintBean.objeto.gpSolicitudesList}" widgetVar="tablaCrearSolicitudes"
                                          paginator="true"
                                          emptyMessage="No se encontraron registros"
@@ -443,7 +442,7 @@
                                     <p:column class="ui-g-4">
                                         <p:datePicker id="fechaInicio" label="Fecha Inicio" inputStyle="width: 99%"
                                                       monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{gpSprintBean.objeto.fechaInicio}" 
-                                                    size="7" maxlength="10" required="true" requiredMessage="La fecha Inicio: este campo es obligatorio">
+                                                      size="7" maxlength="10" required="true" requiredMessage="La fecha Inicio: este campo es obligatorio">
                                         </p:datePicker>
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
@@ -451,8 +450,8 @@
                                     </p:column>
                                     <p:column class="ui-g-4">
                                         <p:datePicker id="fechaFinal" label="Fecha Final" inputStyle="width: 99%"
-                                                    monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{gpSprintBean.objeto.fechaFinal}" 
-                                                    size="7" maxlength="10">
+                                                      monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{gpSprintBean.objeto.fechaFinal}" 
+                                                      size="7" maxlength="10">
                                         </p:datePicker>
                                     </p:column>
                                 </p:row>
@@ -463,7 +462,7 @@
                                     <p:column class="ui-g-4">
                                         <p:datePicker id="fechaInicioReal" label="Fecha Inicio Real" inputStyle="width: 99%"
                                                       monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{gpSprintBean.objeto.fechaInicioReal}" 
-                                                    size="7" maxlength="10">
+                                                      size="7" maxlength="10">
                                         </p:datePicker>
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
@@ -471,8 +470,8 @@
                                     </p:column>
                                     <p:column class="ui-g-4">
                                         <p:datePicker id="fechaFinReal" label="Fecha Fin Real" inputStyle="width: 99%"
-                                                    monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{gpSprintBean.objeto.fechaFinReal}" 
-                                                    size="7" maxlength="10">
+                                                      monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{gpSprintBean.objeto.fechaFinReal}" 
+                                                      size="7" maxlength="10">
                                         </p:datePicker>
                                     </p:column>
                                 </p:row>
@@ -482,8 +481,8 @@
                                     </p:column>
                                     <p:column class="ui-g-4">
                                         <p:datePicker id="fechaDespliegue" label="Fecha Despliegue" inputStyle="width: 99%"
-                                                    monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{gpSprintBean.objeto.fechaDespliegue}" 
-                                                    size="7" maxlength="10">
+                                                      monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{gpSprintBean.objeto.fechaDespliegue}" 
+                                                      size="7" maxlength="10">
                                         </p:datePicker>
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
@@ -614,6 +613,8 @@
                     </h:form>
                 </p:scrollPanel>
             </p:dialog>
+
+            <p:messages id="mensajes" showDetail="true" showSummary="false" closable="true"/>
         </center>
     </ui:define>
 </ui:composition>
