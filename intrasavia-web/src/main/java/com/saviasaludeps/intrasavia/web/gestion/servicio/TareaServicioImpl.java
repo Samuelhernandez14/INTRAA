@@ -451,7 +451,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             bean.setListaAdjuntos(new ArrayList<Adjunto>());
             if (bean.getObjeto().getRecurrencia() == Tarea.RECURRENCIA_NO_RECURRENTE) {
                 String asunto = "Tarea Asignada";
-                String mensaje = "El usuario " + bean.getObjeto().getPersona().getNombreCompleto()
+                String mensaje = "El usuario " + bean.getObjeto().getPersonaCrea().getNombreCompleto()
                         + " le asigno la tarea " + bean.getObjeto().getId()
                         + " - " + bean.getObjeto().getNombre();
                 enviarCorreo(bean.getObjeto().getPersona().getCorreoElectronico(), asunto, mensaje);
