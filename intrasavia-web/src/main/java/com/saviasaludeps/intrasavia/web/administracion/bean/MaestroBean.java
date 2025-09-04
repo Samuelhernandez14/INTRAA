@@ -35,7 +35,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 @ManagedBean
 @ViewScoped
 public class MaestroBean extends Url {
-
+    
     @Autowired
     private MaestroServicioIface maestroServicio;
     private List<GnMaestroAccion> listaAcciones;
@@ -54,7 +54,7 @@ public class MaestroBean extends Url {
     private List<GnMaestroTipoRelacion> listaMaestroTipoRelacion;
     private List<GnMaestro> listaMaestrosConsultados;
     private List<GnMaestroRelacion> selectedMaestros;
-    private List<GnMaestroTipo> listaMaestroTiposPadre;
+    private List<GnMaestroTipo> listaMaestroTiposPadre;  
     private List<Integer> selectMaestroAcciones;
 
     public MaestroBean() {
@@ -68,7 +68,7 @@ public class MaestroBean extends Url {
             lazyMaestro = new LazyDataModel<GnMaestro>() {
 
                 private List<GnMaestro> lista;
-
+                
                 @Override
                 public int count(Map<String, FilterMeta> filtros) {
                     return getParamConsulta().getCantidadRegistros();
@@ -239,6 +239,8 @@ public class MaestroBean extends Url {
     public void setSelectMaestroAcciones(List<Integer> selectMaestroAcciones) {
         this.selectMaestroAcciones = selectMaestroAcciones;
     }
+    
+    
 
     public void cargarAcciones() {
     }
@@ -326,11 +328,11 @@ public class MaestroBean extends Url {
             setListaAcciones(new ArrayList());
         }
     }
-
-    public List<GnMaestro> maestroPorTipo(String maestroTipo) {
+    
+    public List<GnMaestro> maestroPorTipo(String maestroTipo){
         List<GnMaestro> filtro = listaMaestrosConsultados;
-        for (GnMaestro maestroFiltro : filtro) {
-            if (!maestroFiltro.getTipo().equals(maestroTipo)) {
+        for(GnMaestro maestroFiltro: filtro){
+            if(!maestroFiltro.getTipo().equals(maestroTipo)){
                 filtro.remove(maestroFiltro);
             }
         }
@@ -360,13 +362,6 @@ public class MaestroBean extends Url {
             }
         }
         generarMensajes();
-    }
-
-    public String getNombreTipo(String tipo) {
-        return listaTipoMaestros.stream()
-                .map(name -> name.getNombre())
-                .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("Tipo no encontrado: " + tipo));
     }
 
 }
