@@ -214,7 +214,7 @@
                 <h:form id="frmEditarPermisos" >
                     <p:panelGrid id="panelEditarPermisos" columns="1" >
 
-                        <p:dataTable id="tablaPermisos" var="permiso" value="#{perfilBean.permisos}" editable="true" widgetVar="tablaPermisosWidget" rowStyleClass="#{(permiso.modulo.tipoModulo)? 'modulo' : null}" scrollable="true" scrollHeight="500" >
+                        <p:dataTable id="tablaPermisos" var="permiso" value="#{perfilBean.permisos}" editable="true" widgetVar="tablaPermisosWidget" rowStyleClass="#{(permiso.modulo.tipoModulo)? 'modulo' : null}" scrollable="true" scrollHeight="80vh" >
 
                             <f:facet name="header"> #{perfilBean.objeto.nombre} </f:facet>
                             <p:ajax event="rowEdit" listener="#{perfilBean.modificarPermiso}"/>

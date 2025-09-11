@@ -88,7 +88,7 @@
                                 <p:outputLabel value="Nombre"/>
                             </p:column>
                             <p:column class="ui-g-4">
-                                <p:outputLabel value="#{sistemaBean.objeto.nombre}" />
+                                <p:inputTextarea readonly="true" value="#{sistemaBean.objeto.nombre}" style="width:100%" />
                             </p:column>
                         </p:row>
                         <p:row>
@@ -96,7 +96,7 @@
                                 <p:outputLabel value="Descripcion"/>
                             </p:column>
                             <p:column class="ui-g-4">
-                                <p:outputLabel value="#{sistemaBean.objeto.descripcion}" />
+                                <p:inputTextarea readonly="true" style="width:100%" value="#{sistemaBean.objeto.descripcion}" />
                             </p:column>
                             <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Responsable"/>
