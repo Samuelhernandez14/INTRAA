@@ -367,6 +367,7 @@ public class MaestroBean extends Url {
                 .map(name -> name.getNombre())
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("Tipo no encontrado: " + tipo));
-    }
+    } 
+    
 
 }
