@@ -244,6 +244,11 @@ public class PerfilBean extends Url {
     public void editarPermisos(Perfil obj) {
         setObjeto(obj);
         getPerfilServicio().consultarListaPermisos(this);
+        this.modulosPadre = permisos.stream()
+                .map(Permiso::getModulo)
+                .filter(mod -> "M".equals(mod.getTipo()))
+                .distinct()
+                .collect(Collectors.toList());
         PrimeFaces.current().ajax().update("frmEditarPermisos:panelEditarPermisos");
         PrimeFaces.current().executeScript("PF('dialogoEditarPermisos').show()");
         procesoFinal();

@@ -383,11 +383,6 @@ public class SolicitudBean extends Url {
             if (objeto.getMaeEstado() != ESTADO_MAE_CANCELADO) {
                 this.objeto.setMaeEstado(ESTADO_MAE_AUTORIZADO);
                 this.objeto.setPersonaAsignada(this.objeto.getPersonaSistema());
-
-                FacesContext.getCurrentInstance().addMessage(null,
-                        new FacesMessage(FacesMessage.SEVERITY_INFO,
-                                "La solicitud ha sido autorizada correctamente", ""));
-                return;
             } else {
                 FacesContext.getCurrentInstance().addMessage(null,
                         new FacesMessage(FacesMessage.SEVERITY_WARN,

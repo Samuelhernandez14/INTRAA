@@ -84,6 +84,7 @@ public class TareaBean extends Url {
     private LazyDataModel<Solicitud> lazySolicitud;
     private Solicitud solicitud;
 
+
     public TareaBean() {
         this.objeto = new Tarea();
         Modulo mod = super.validarModulo(Modulo.ID_TAREAS);
@@ -297,37 +298,38 @@ public class TareaBean extends Url {
         }
     }
 
-public void ver(int id) {
-    getObjeto().setId(id);
-    super.setAccion(ACCION_VER);
-    getTareaServicio().Accion(this);
 
-    if (!super.isError()) {
-        // Validar nulls encadenados con cuidado
-        if (getObjeto() != null && getObjeto().getProyecto() != null &&
-            getObjeto().getProyecto().getId() != null && getHashProyectos() != null) {
+    public void ver(int id) {
+        getObjeto().setId(id);
+        super.setAccion(ACCION_VER);
+        getTareaServicio().Accion(this);
 
-            Proyecto proyecto = getHashProyectos().get(getObjeto().getProyecto().getId());
-            if (proyecto != null) {
-                getObjeto().setProyecto(proyecto);
+        if (!super.isError()) {
+            // Validar nulls encadenados con cuidado
+            if (getObjeto() != null && getObjeto().getProyecto() != null
+                    && getObjeto().getProyecto().getId() != null && getHashProyectos() != null) {
+
+                Proyecto proyecto = getHashProyectos().get(getObjeto().getProyecto().getId());
+                if (proyecto != null) {
+                    getObjeto().setProyecto(proyecto);
+                }
             }
+
+            if (getObjeto() != null && getObjeto().getPersona() != null
+                    && getObjeto().getPersona().getId() != null && getHashPersonas() != null) {
+
+                Persona persona = getHashPersonas().get(getObjeto().getPersona().getId());
+                if (persona != null) {
+                    getObjeto().setPersona(persona);
+                }
+            }
+
+            PrimeFaces.current().ajax().update("frmVer");
+            PrimeFaces.current().executeScript("PF('dialogoVer').show()");
         }
 
-        if (getObjeto() != null && getObjeto().getPersona() != null &&
-            getObjeto().getPersona().getId() != null && getHashPersonas() != null) {
-
-            Persona persona = getHashPersonas().get(getObjeto().getPersona().getId());
-            if (persona != null) {
-                getObjeto().setPersona(persona);
-            }
-        }
-
-        PrimeFaces.current().ajax().update("frmVer");
-        PrimeFaces.current().executeScript("PF('dialogoVer').show()");
+        procesoFinal();
     }
-
-    procesoFinal();
-}
 
     public void crear() {
         super.setAccion(ACCION_CREAR);
