@@ -310,7 +310,11 @@
                             </p:row>
                         </p:panelGrid>
                         <p:panel id="pHistorico" style="" class="tblModal" header="Historicos" collapsed="false" toggleable="true">
-                            <p:dataTable id="tablaHistoricos" var="historico" value="#{solicitudBean.objeto.listaSolicitudHistoricos}" widgetVar="tablaWidgetHistoricos" scrollable="true"               rows="10"                                         paginator="true"                                          currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"                                         paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}  {RowsPerPageDropdown}"                                         rowsPerPageTemplate="5,10,15" lazy="false" emptyMessage="No se encontraron registros">
+                            <p:dataTable id="tablaHistoricos" var="historico" value="#{solicitudBean.objeto.listaSolicitudHistoricos}" widgetVar="tablaWidgetHistoricos" 
+                                         scrollable="true"               
+                                         rows="10"                                         
+                                         paginator="true"                                          
+                                         currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"                                         paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}  {RowsPerPageDropdown}"                                         rowsPerPageTemplate="5,10,15" lazy="false" emptyMessage="No se encontraron registros">
                                 <p:column headerText="Tipo">
                                     <h:outputText value="#{historico.tipoStr}"/>
                                 </p:column>
