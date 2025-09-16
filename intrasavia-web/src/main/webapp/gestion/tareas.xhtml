@@ -304,7 +304,7 @@
                                         <p:outputLabel value="Nombre" />
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.nombre}" />
+                                        <p:inputTextarea value="#{tareaBean.objeto.solicitud.nombre}" readonly="true" />
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Prioridad" />
@@ -623,7 +623,7 @@
                                         <p:outputLabel value="Nombre" />
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.nombre}" />
+                                        <pinputTextarea value="#{tareaBean.objeto.solicitud.nombre}" readonly="true" />
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Prioridad" />
@@ -961,7 +961,7 @@
                                         <p:outputLabel value="Nombre" />
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.nombre}" />
+                                        <p:inputTextarea value="#{tareaBean.objeto.solicitud.nombre}" readonly="true"/>
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Prioridad" />
@@ -1447,10 +1447,10 @@
                             <p:panelGrid id="panelCrearSolicitud">
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-2">
-                                        <p:outputLabel value="Nombre" />
+                                        <p:outputLabel value="Nombre"  />
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:outputLabel value="#{tareaBean.objeto.solicitud.nombre}" />
+                                        <p:inputTextarea value="#{tareaBean.objeto.solicitud.nombre}" readonly="true"/>
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Prioridad" />
@@ -1881,7 +1881,7 @@
                             <p:outputLabel style="font-weight:bold;display:inline-block;text-align:center;font-size:14px;" value="Motivo de reasignación" for="descripcion"/>
                             <p:inputTextarea id="descripcion" label="Motivo de reasignación" 
                                              value="#{tareaBean.motivoReasignacion}" 
-                                             style="min-width:98%;" maxlength="512" required="true"/>
+                                             style="min-width:98%;" maxlength="512" required="true" requiredMessage="El campo Motivo de reasignación es obligatorio"/>
                         </p:panel>
 
                     </p:scrollPanel>
