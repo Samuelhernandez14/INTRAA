@@ -779,40 +779,23 @@
                                     </p:column>
                                 </p:row>
                                 <p:row>
-                                    <p:column  class="ui-widget-header ui-g-2">
-                                        <p:outputLabel rendered="#{tareaBean.tareaSwitch}" value="Fecha Inicio" for="fechaInicio"/>
-                                        <p:outputLabel rendered="#{!tareaBean.tareaSwitch}" value="Fecha Desde" for="fechaInicio"/>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Fecha Inicio" for="fechaInicio"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:datePicker id="fechaInicio"
-                                                      value="#{tareaBean.objeto.fechaInicio}"
-                                                      locale="es"
-                                                      pattern="yyyy-MM-dd"
-                                                      monthNavigator="true"
-                                                      yearNavigator="true"
-                                                      required="true"
-                                                      styleClass="txtCalendar"
-                                                      inputStyleClass="txtCalendar"
-                                                      size="10"
-                                                      maxlength="10" />
-
+                                        <p:datePicker id="fechaInicio" label="Fecha Inicio"
+                                                      monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaInicio}" 
+                                                      size="7" maxlength="10" required="true" binding="#{fechaDesdeCrear}">
+                                        </p:datePicker>
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
-                                        <p:outputLabel rendered="#{tareaBean.tareaSwitch}" id="lblFechaFin" value="Fecha Fin" />
-                                        <h:panelGrid id="contenedorLabelFechaFin" >
-                                            <p:outputLabel rendered="#{tareaBean.getRecurrencia() and !tareaBean.tareaSwitch}" 
-                                                           id ="lblFechaHasta" value="Fecha Hasta" />
-                                        </h:panelGrid>
+                                        <p:outputLabel value="Fecha Fin" for="fechaFin"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <h:panelGrid id="contenedorFechaFin" >
-                                            <p:datePicker locale="es"
-                                                          id="fechaFin" class="txtCalendar" label="Fecha Fin" monthNavigator="true" yearNavigator="true " pattern="yyyy-MM-dd" 
-                                                          value="#{tareaBean.objeto.fechaFin}" size="7" maxlength="10" rendered="#{tareaBean.getRecurrencia()}" >
-                                                <f:validator validatorId="validarIntervaloFechas" />
-                                                <f:attribute name="fechaDesde" value="#{fechaDesdeCrear}" />
-                                            </p:datePicker>
-                                        </h:panelGrid>
+                                        <p:datePicker id="fechaFin" label="Fecha Fin" monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaFin}" size="7" maxlength="10">
+                                            <f:validator validatorId="validarIntervaloFechas" />
+                                            <f:attribute name="fechaDesde" value="#{fechaDesdeCrear}" />
+                                        </p:datePicker>
                                     </p:column>
                                 </p:row>
                                 <p:row>
