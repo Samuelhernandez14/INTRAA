@@ -373,14 +373,23 @@ public class ActividadBean extends Url {
     }
     
     public void cargarAgrupacionesFiltro() {
+        listaAgrupadoresFiltro = new ArrayList<>(); // Inicializa por defecto
+
         try {
-            Integer proyectoId = Integer.parseInt(getParamConsulta().getFiltros().get("proyecto.id").toString());
-            if (proyectoId != null) {
-                listaAgrupadoresFiltro = getActividadServicio().consultarAgrupadoresPorProyecto(proyectoId);
+            Object idObj = getParamConsulta().getFiltros().get("proyecto.id");
+
+            if (idObj != null) {
+                String idStr = idObj.toString().trim();
+
+                if (!idStr.isEmpty()) {
+                    Integer proyectoId = Integer.valueOf(idStr);
+                    listaAgrupadoresFiltro = getActividadServicio().consultarAgrupadoresPorProyecto(proyectoId);
+                }
             }
-        } catch (Exception ex)
-        {
-            addError("Error cargando las carpetas: " + ex.toString());
+        } catch (NumberFormatException ex) {
+            addError("Error cargando las carpetas: ID de proyecto inválido. " + ex.getMessage());
+        } catch (Exception ex) {
+            addError("Error inesperado al cargar las carpetas: " + ex.getMessage());
         }
     }
 
