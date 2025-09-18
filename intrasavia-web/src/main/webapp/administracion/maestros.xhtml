@@ -33,7 +33,7 @@
                                 <f:selectItems value="#{maestroBean.listaTipoMaestros}" var="tipo" itemValue="#{tipo.tipo}"  itemLabel="#{tipo.nombre}" itemDescription="#{tipo.nombre}"/>
                             </p:selectOneMenu>
                         </f:facet>
-                        <h:outputText value="#{obj.maestroTipo.nombre}"/>
+                        <h:outputText value="#{maestroBean.getNombreTipo(obj.maestroTipo.tipo)}"/>
                     </p:column>
                     <p:column headerText="Nombre" filterBy="#{obj.nombre}">
                         <f:facet name="filter">
@@ -93,7 +93,7 @@
                                 <p:outputLabel value="Tipo" style="font-weight:bold"/>                        
                             </p:column>
                             <p:column class="ui-g-8">
-                                <h:outputText value="#{maestroBean.objeto.maestroTipo.tipo}" style="width: 80%"/>
+                                <h:outputText value="#{maestroBean.getNombreTipo(maestroBean.objeto.maestroTipo.tipo)}" style="width: 80%"/>
                             </p:column>
                         </p:row>
                         <p:row>
@@ -279,7 +279,7 @@
                                 <p:outputLabel value="Tipo"/>
                             </p:column>
                             <p:column class="ui-g-8">
-                                <h:outputText value="#{maestroBean.objeto.maestroTipo}" />
+                                <h:outputText value="#{maestroBean.getNombreTipo(maestroBean.objeto.maestroTipo)}" />
                             </p:column>
                         </p:row>
                         <p:row>

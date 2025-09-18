@@ -43,7 +43,7 @@ public class MaestroBean extends Url {
     private List<GnMaestro> registros;
     private LazyDataModel<GnMaestro> lazyMaestro;
 
-    private List<GnMaestroTipo> listaTipoMaestros;
+    private List<GnMaestroTipo> listaTipoMaestros; 
     private List<GnMaestro> listaDependencias;
     private HashMap<Integer, GnMaestro> hashListaDependencias;
 
@@ -368,6 +368,6 @@ public class MaestroBean extends Url {
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("Tipo no encontrado: " + tipo));
     } 
-    
+     
 
 }
