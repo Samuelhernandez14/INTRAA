@@ -1691,16 +1691,18 @@
                                         <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoGestionar').hide()" immediate="true" style="margin-left: 5px;">
                                             <p:confirm header="Confirmación" message="¿Estás seguro que deseas salir sin guardar los cambios?" icon="pi pi-exclamation-triangle" />
                                         </p:commandButton> 
-                                        <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                                        <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" >
                                             <p:commandButton value="Sí"
                                                              type="button"
                                                              onclick="PF('dialogoGestionar').hide()" 
                                                              styleClass="ui-confirmdialog-yes"
+                                                             style="left:30%"
                                                              icon="pi pi-check" />
 
                                             <p:commandButton value="No"
                                                              type="button"
                                                              styleClass="ui-confirmdialog-no"
+                                                             style="left:30%"
                                                              icon="pi pi-times" />
                                         </p:confirmDialog>  
                                     </h:panelGroup>
@@ -1720,9 +1722,9 @@
                                     <p:outputLabel rendered="#{tareaBean.actividad.tipo eq 0}" value="Fecha" for="fechaHora"/>
                                 </p:column>
                                 <p:column class="ui-g-4">
-                                    <p:calendar rendered="#{tareaBean.actividad.tipo eq 0}" id="fechaHora" label="Fecha" navigator="true" pattern="yyyy-MM-dd"
+                                    <p:datePicker rendered="#{tareaBean.actividad.tipo eq 0}" id="fechaHora" label="Fecha" monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"
                                                 value="#{tareaBean.actividad.fechaHora}" size="7" maxlength="10" required="true" requiredMessage="Fecha : Este campo es obligatorio.">
-                                    </p:calendar>
+                                    </p:datePicker>
                                 </p:column>
                                 <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel rendered="#{tareaBean.actividad.tipo eq 0}" value="Tiempo" for="tiempo" />
