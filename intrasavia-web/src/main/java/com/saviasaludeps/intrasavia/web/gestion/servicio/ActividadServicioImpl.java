@@ -119,6 +119,14 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
             Actividad actividad = new Actividad();
             actividad.setTipo(Actividad.TIPO_TIEMPOS);
             bean.setObjeto(actividad);
+            //CARGAR TAREAS
+            HashMap<Integer, Tarea> hashTareas = new HashMap();
+            List<Tarea> listaTareas = getTareaRemoto().consultarTodasPorNombre(new ParamConsulta());
+            for (Tarea tarea : listaTareas) {
+                hashTareas.put(tarea.getId(), tarea);
+            }
+            bean.setHashTareas(hashTareas);
+
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -188,8 +196,7 @@ public class ActividadServicioImpl extends AccionesBO implements ActividadServic
     public void cargaInial(ActividadBean bean) {
         try {
             Persona objPersona = bean.getConexion().getUsuario().getPersona();
-            
-            
+
             Area objArea = bean.getConexion().getUsuario().getPersona().getArea();
             Area objAreaCargo = objArea != null ? objArea.getArea() : null;
             Integer[] estados = {Proyecto.ESTADO_EN_PROCESO};
