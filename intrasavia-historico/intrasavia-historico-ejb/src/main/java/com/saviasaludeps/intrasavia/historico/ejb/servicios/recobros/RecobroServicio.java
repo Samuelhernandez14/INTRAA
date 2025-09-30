@@ -22,6 +22,8 @@ import com.saviasaludeps.intrasavia.negocio.historico.RecobroRemoto;
 import java.io.FileOutputStream;
 import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -39,8 +41,6 @@ import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import com.saviasaludeps.intrasavia.negocio.administracion.ConfiguracionRemoto;
-import java.time.LocalDate;
-import java.time.ZoneId;
 
 /**
  *
@@ -51,13 +51,31 @@ import java.time.ZoneId;
 @Local(RecobroLocal.class)
 public class RecobroServicio extends GenericoServicio implements RecobroLocal, RecobroRemoto {
 
+    /**
+     * Método auxiliar para convertir parámetros de fecha a Date
+     * Maneja tanto Date como LocalDate
+     */
+    private Date convertToDate(Object dateParam) {
+        if (dateParam == null) {
+            return null;
+        }
+        if (dateParam instanceof Date) {
+            return (Date) dateParam;
+        }
+        if (dateParam instanceof LocalDate) {
+            LocalDate localDate = (LocalDate) dateParam;
+            return Date.from(localDate.atStartOfDay(ZoneId.systemDefault()).toInstant());
+        }
+        throw new IllegalArgumentException("Tipo de fecha no soportado: " + dateParam.getClass());
+    }
+
     @Override
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws java.lang.Exception {
         int cant = 0;
         try {
             String strQuery = "SELECT COUNT(rd) FROM ReConciliacionRecobrosDetalles rd "
                     + "WHERE rd.idReConciliacionRecobro.fecProceso BETWEEN :fh_inicio AND :fh_fin ";
-            if (paramConsulta.getFiltros() != null) {
+             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "numConciliacion":
@@ -81,15 +99,9 @@ public class RecobroServicio extends GenericoServicio implements RecobroLocal, R
                     }
                 }
             }
-            LocalDate fechaInicio = (LocalDate) paramConsulta.getParametroConsulta1();
-            LocalDate fechaFin = (LocalDate) paramConsulta.getParametroConsulta2();
-
-            // Convertir a java.util.Date
-            Date fechaInicioDate = Date.from(fechaInicio.atStartOfDay(ZoneId.systemDefault()).toInstant());
-            Date fechaFinDate = Date.from(fechaFin.atStartOfDay(ZoneId.systemDefault()).toInstant());
-            cant = (int) (long) getEntityManager().createQuery(strQuery).
-                    setParameter("fh_inicio", fechaInicioDate, TemporalType.TIMESTAMP)
-                    .setParameter("fh_fin", fechaFinDate, TemporalType.TIMESTAMP)
+            cant = (int) (long) getEntityManager().createQuery(strQuery)
+                    .setParameter("fh_inicio", convertToDate(paramConsulta.getParametroConsulta1()), TemporalType.DATE)
+                    .setParameter("fh_fin", convertToDate(paramConsulta.getParametroConsulta2()), TemporalType.DATE)
                     .getSingleResult();
         } catch (NoResultException e) {
             cant = 0;
@@ -107,7 +119,7 @@ public class RecobroServicio extends GenericoServicio implements RecobroLocal, R
         try {
             String strQuery = "FROM ReConciliacionRecobrosDetalles rd "
                     + "WHERE rd.idReConciliacionRecobro.fecProceso BETWEEN :fh_inicio AND :fh_fin ";
-
+            
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
@@ -129,7 +141,7 @@ public class RecobroServicio extends GenericoServicio implements RecobroLocal, R
                         case "reConciliacionRecobro.nitIps":
                             strQuery += "AND rd.idReConciliacionRecobro.nitIps LIKE '" + (String) e.getValue() + "%' ";
                             break;
-
+                          
                     }
                 }
             }
@@ -140,18 +152,11 @@ public class RecobroServicio extends GenericoServicio implements RecobroLocal, R
             } else {
                 strQuery += "rd.numConciliacion DESC";
             }
-
-            LocalDate fechaInicio = (LocalDate) paramConsulta.getParametroConsulta1();
-            LocalDate fechaFin = (LocalDate) paramConsulta.getParametroConsulta2();
-
-            // Convertir a java.util.Date
-            Date fechaInicioDate = Date.from(fechaInicio.atStartOfDay(ZoneId.systemDefault()).toInstant());
-            Date fechaFinDate = Date.from(fechaFin.atStartOfDay(ZoneId.systemDefault()).toInstant());
             List<ReConciliacionRecobrosDetalles> list = getEntityManager().createQuery(strQuery)
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
-                    .setParameter("fh_inicio", fechaInicioDate, TemporalType.TIMESTAMP)
-                    .setParameter("fh_fin", fechaFinDate, TemporalType.TIMESTAMP)
+                    .setParameter("fh_inicio", convertToDate(paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP)
+                    .setParameter("fh_fin", convertToDate(paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP)
                     .getResultList();
             for (ReConciliacionRecobrosDetalles conciliacionRecobros : list) {
                 conciliacionRecobros.getIdReConciliacionRecobro().toString();
@@ -166,7 +171,7 @@ public class RecobroServicio extends GenericoServicio implements RecobroLocal, R
         }
         return listResult;
     }
-
+    
     @Override
     public ReConciliacionRecobroDetalle consultar(int id) throws java.lang.Exception {
         ReConciliacionRecobroDetalle objRes = null;
@@ -181,7 +186,7 @@ public class RecobroServicio extends GenericoServicio implements RecobroLocal, R
         }
         return objRes;
     }
-
+    
     @Override
     public int insertar(ReConciliacionRecobroDetalle obj) throws java.lang.Exception {
         throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
@@ -201,7 +206,6 @@ public class RecobroServicio extends GenericoServicio implements RecobroLocal, R
     public List<ReConciliacionRecobroDetalle> consultarTodos(int empresaId) throws java.lang.Exception {
         throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
     }
-
     @Override
     public boolean filtoXconciliacion(ParamConsulta paramConsulta) throws java.lang.Exception {
         boolean res = false;
@@ -216,8 +220,8 @@ public class RecobroServicio extends GenericoServicio implements RecobroLocal, R
                         List<ReConciliacionRecobrosDetalles> list = getEntityManager().createQuery(strQuery)
                                 .setFirstResult(paramConsulta.getPrimerRegistro())
                                 .setMaxResults(paramConsulta.getRegistrosPagina())
-                                .setParameter("fh_inicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP)
-                                .setParameter("fh_fin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP)
+                                .setParameter("fh_inicio", convertToDate(paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP)
+                                .setParameter("fh_fin", convertToDate(paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP)
                                 .getResultList();
                         if (list.size() > 0) {
                             res = true;
@@ -234,7 +238,7 @@ public class RecobroServicio extends GenericoServicio implements RecobroLocal, R
         }
         return res;
     }
-
+    
     public static ReConciliacionRecobroDetalle castEntidadNegocio(ReConciliacionRecobrosDetalles ent) {
         ReConciliacionRecobroDetalle obj = new ReConciliacionRecobroDetalle();
         obj.setId(ent.getIdReConciliacionRecobroDetalle());
@@ -259,11 +263,11 @@ public class RecobroServicio extends GenericoServicio implements RecobroLocal, R
         obj.setObservacion(ent.getObservacion());
         obj.setContratoMunicipio(ent.getContratoMunicipio());
         obj.setReConciliacionRecobro(castEntidadNegocio(ent.getIdReConciliacionRecobro()));
-        DecimalFormat formato = new DecimalFormat("###,###.###");
-        obj.setValorRecobroFormat("$" + formato.format(ent.getValorRecobro()));
+         DecimalFormat formato = new DecimalFormat("###,###.###");
+         obj.setValorRecobroFormat("$"+formato.format(ent.getValorRecobro()));
         return obj;
     }
-
+    
     public static ReConciliacionRecobro castEntidadNegocio(ReConciliacionRecobros ent) {
         ReConciliacionRecobro obj = new ReConciliacionRecobro();
         obj.setId(ent.getIdReConciliacionRecobros());
@@ -282,10 +286,10 @@ public class RecobroServicio extends GenericoServicio implements RecobroLocal, R
         obj.setObservacion(obj.getObservacion());
         return obj;
     }
-
+    
     private static MaConceptoContable castEntidadNegocio(MaConceptosContables ent) {
         MaConceptoContable obj = new MaConceptoContable();
-        if (ent != null) {
+        if(ent != null){
             obj.setId(ent.getIdConceptoContable());
             obj.setNomConceptoContable(ent.getNomConceptoContable());
         }
@@ -317,7 +321,7 @@ public class RecobroServicio extends GenericoServicio implements RecobroLocal, R
     public void extracion(ParamConsulta paramConsulta) throws java.lang.Exception {
         MiThread miThread = new MiThread(paramConsulta);
     }
-
+    
     public class MiThread extends Thread {
 
         private ParamConsulta paramConsulta;
@@ -338,15 +342,15 @@ public class RecobroServicio extends GenericoServicio implements RecobroLocal, R
             }
         }
     }
-
+    
     private HistDescargasRemoto getHistDescargasRemoto() throws Exception {
         return (HistDescargasRemoto) RemotoEJB.getEJBRemoto("HistDescargasServicio", HistDescargasRemoto.class.getName());
     }
-
+    
     private ConfiguracionRemoto getGnConfiguracionObjRemoto() throws Exception {
         return (ConfiguracionRemoto) RemotoEJB.getEJBRemoto("ConfiguracionServicio", ConfiguracionRemoto.class.getName());
     }
-
+    
     public void extracionRun(ParamConsulta paramConsulta) throws java.lang.Exception {
         int segmento = 2000;
         HistDescarga histDescarga = (HistDescarga) paramConsulta.getParametroConsulta4();
@@ -429,7 +433,7 @@ public class RecobroServicio extends GenericoServicio implements RecobroLocal, R
                     dataTipoRecobro = dataRow.createCell(7);
                     dataTipoRecobro.setCellValue(ReConciliacionRecobroDetalle.getTipoRecobro());
                     dataValorRecobro = dataRow.createCell(8);
-                    dataValorRecobro.setCellValue("" + ReConciliacionRecobroDetalle.getValorRecobro());
+                    dataValorRecobro.setCellValue(""+ReConciliacionRecobroDetalle.getValorRecobro());
                     dataNotaDebito = dataRow.createCell(9);
                     dataNotaDebito.setCellValue(ReConciliacionRecobroDetalle.getNotaDebito());
                     dataConceptoContable = dataRow.createCell(10);
@@ -440,7 +444,7 @@ public class RecobroServicio extends GenericoServicio implements RecobroLocal, R
                     dataConciliado.setCellValue(ReConciliacionRecobroDetalle.getConciliado());
                     dataObservaciones = dataRow.createCell(13);
                     dataObservaciones.setCellValue(ReConciliacionRecobroDetalle.getConciliado());
-
+                   
                     row++;
                 }
                 if (getHistDescargasRemoto().consultar(histDescarga.getId()).getEstado() == 3) {
@@ -456,7 +460,7 @@ public class RecobroServicio extends GenericoServicio implements RecobroLocal, R
                 fileOut.close();
             }
         } catch (Exception e) {
-            finalizo = false;
+            finalizo= false;
             histDescarga.setMensaje(e.getMessage());
             histDescarga.setEstado(2);
             getHistDescargasRemoto().actualizar(histDescarga);
@@ -475,5 +479,7 @@ public class RecobroServicio extends GenericoServicio implements RecobroLocal, R
             }
         }
     }
+    
+    
 
 }

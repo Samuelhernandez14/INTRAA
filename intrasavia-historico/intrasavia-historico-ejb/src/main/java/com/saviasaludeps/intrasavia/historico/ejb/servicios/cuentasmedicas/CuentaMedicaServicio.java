@@ -30,6 +30,8 @@ import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaActividadesEconomi
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaConceptosContables;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaMunicipios;
 import com.saviasaludeps.intrasavia.negocio.historico.CuentaMedicaRemoto;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Date;
@@ -49,6 +51,20 @@ import javax.persistence.TemporalType;
 @Remote(CuentaMedicaRemoto.class)
 @Local(CuentaMedicaLocal.class)
 public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedicaLocal, CuentaMedicaRemoto {
+
+    private Date convertToDate(Object dateParam) {
+        if (dateParam == null) {
+            return null;
+        }
+        if (dateParam instanceof Date) {
+            return (Date) dateParam;
+        }
+        if (dateParam instanceof LocalDate) {
+            LocalDate localDate = (LocalDate) dateParam;
+            return Date.from(localDate.atStartOfDay(ZoneId.systemDefault()).toInstant());
+        }
+        throw new IllegalArgumentException("Tipo de fecha no soportado: " + dateParam.getClass());
+    }
 
     @Override
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws java.lang.Exception {
@@ -88,12 +104,12 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
                     }
                 }
             }
-            
+
             if (whereDate) {
                 strQuery += " AND c.fecRadicacion BETWEEN :fh_inicio AND :fh_fin ";
                 cant = (int) (long) getEntityManager().createQuery(strQuery)
-                        .setParameter("fh_inicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP)
-                        .setParameter("fh_fin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP)
+                        .setParameter("fh_inicio", convertToDate(paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP)
+                        .setParameter("fh_fin", convertToDate(paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP)
                         .getSingleResult();
             } else {
                 cant = (int) (long) getEntityManager().createQuery(strQuery)
@@ -149,8 +165,9 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
                 }
 
             }
-            if(whereDate)
-                 strQuery += " AND c.fecRadicacion BETWEEN :fh_inicio AND :fh_fin ";
+            if (whereDate) {
+                strQuery += " AND c.fecRadicacion BETWEEN :fh_inicio AND :fh_fin ";
+            }
             strQuery += "ORDER BY ";
             if (paramConsulta.getOrden() != null) {
                 strQuery += "c." + paramConsulta.getOrden().replace("ips", "idIps") + " "
@@ -159,20 +176,20 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
                 strQuery += "c.fecRadicacion DESC";
             }
             List<CmCuentasMedicas> list = new ArrayList<>();
-            if(whereDate){
+            if (whereDate) {
                 list = getEntityManager().createQuery(strQuery)
-                    .setFirstResult(paramConsulta.getPrimerRegistro())
-                    .setMaxResults(paramConsulta.getRegistrosPagina())
-                    .setParameter("fh_inicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP)
-                    .setParameter("fh_fin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP)
-                    .getResultList();
-            }else{
+                        .setFirstResult(paramConsulta.getPrimerRegistro())
+                        .setMaxResults(paramConsulta.getRegistrosPagina())
+                        .setParameter("fh_inicio", convertToDate(paramConsulta.getParametroConsulta1()), TemporalType.DATE)
+                        .setParameter("fh_fin", convertToDate(paramConsulta.getParametroConsulta2()), TemporalType.DATE)
+                        .getResultList();
+            } else {
                 list = getEntityManager().createQuery(strQuery)
-                    .setFirstResult(paramConsulta.getPrimerRegistro())
-                    .setMaxResults(paramConsulta.getRegistrosPagina())
-                    .getResultList();
+                        .setFirstResult(paramConsulta.getPrimerRegistro())
+                        .setMaxResults(paramConsulta.getRegistrosPagina())
+                        .getResultList();
             }
-            
+
             for (CmCuentasMedicas cmCuentasMedicas : list) {
                 listResult.add(castEntidadNegocio(cmCuentasMedicas, 0));
             }
@@ -370,7 +387,7 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
             obj.setItem(ent.getItem());
             obj.setNumFactura(ent.getNumFactura());
             obj.setOrden(ent.getOrden());
-            obj.setContratoAfil(ent.getContratoAfil());
+           // obj.setContratoAfil(ent.getContratoAfil());
             obj.setCodGrupo(ent.getCodGrupo());
             obj.setCodServicio(ent.getCodServicio());
             obj.setFecPrestacion(ent.getFecPrestacion());
@@ -425,9 +442,9 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
             obj.setObsGlosa5(ent.getObsGlosa5());
             obj.setObsGlosa6(ent.getObsGlosa6());
             obj.setObsGlosaParcial(ent.getObsGlosaParcial());
-            
+
             StringBuffer ObsGlosTotal = new StringBuffer();
-            
+
             concatenarObservacionGlosas(ObsGlosTotal, "  =>Clase Glosa : ", ent.getClaseGlosa(), "");
             concatenarObservacionGlosas(ObsGlosTotal, "  =>Observación Glosa : ", ent.getObsGlosa(), "  ");
             concatenarObservacionGlosas(ObsGlosTotal, "  =>Observación Glosa 1 : ", ent.getObsGlosa1(), "  ");
@@ -436,17 +453,17 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
             concatenarObservacionGlosas(ObsGlosTotal, "  =>Observación Glosa 4 : ", ent.getObsGlosa4(), "  ");
             concatenarObservacionGlosas(ObsGlosTotal, "  =>Observación Glosa 5 : ", ent.getObsGlosa5(), "  ");
             concatenarObservacionGlosas(ObsGlosTotal, "  =>Observación Glosa 6 : ", ent.getObsGlosa6(), "  ");
-            
-            obj.setObsGlosaTotal( ObsGlosTotal.toString() );
-            
+
+            obj.setObsGlosaTotal(ObsGlosTotal.toString());
+
             objList.add(obj);
         }
         return objList;
     }
-    
+
     public static void concatenarObservacionGlosas(StringBuffer bufferFinal, String seccion,
             String valor, String separador) {
-        if ( valor != null && !"".equals(valor) ) {
+        if (valor != null && !"".equals(valor)) {
             bufferFinal.append(separador);
             bufferFinal.append(seccion);
             bufferFinal.append(valor);
@@ -536,7 +553,7 @@ public class CuentaMedicaServicio extends GenericoServicio implements CuentaMedi
             obj.setNumRadicaGlosa(ent.getNumRadicaGlosa());
             obj.setItemGlosa(ent.getItemGlosa());
             obj.setItem(ent.getItem());
-            obj.setContratoAfil(ent.getContratoAfil());
+           // obj.setContratoAfil(ent.getContratoAfil());
             obj.setCodGrupo(ent.getCodGrupo());
             obj.setCodServicio(ent.getCodServicio());
             obj.setDescServicio(ent.getDescServicio());
