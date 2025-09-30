@@ -207,7 +207,7 @@ public class AuditoriaConcurrenteServicio extends GenericoServicio implements Au
         obj.setUltimoUsuarioActualizaAuditoria(ent.getUltimoUsuarioActualizaAuditoria());
         obj.setFecEgreso(ent.getFecEgreso());
         obj.setAuditoriaReabierta(ent.getAuditoriaReabierta());
-        obj.setAfiliado(castEntidadNegocio(ent.getIdAfiliado()));
+        // obj.setAfiliado(castEntidadNegocio(ent.getIdAfiliado()));
         obj.setMunicipio(castEntidadNegocio(ent.getIdMunicipio()));
 //        obj.setUsuarioSistema(castEntidadNegocio(ent.getIdUsuarioSistema()));
 //        obj.setUsuarioSistemaUltreg(castEntidadNegocio(ent.getIdUsuarioSistemaUltreg()));

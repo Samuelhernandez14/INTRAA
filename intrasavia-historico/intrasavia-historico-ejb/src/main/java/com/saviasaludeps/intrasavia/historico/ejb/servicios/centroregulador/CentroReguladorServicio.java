@@ -308,7 +308,7 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
         CrContacto obj = new CrContacto();
         obj.setId(ent.getIdContacto());
         obj.setNumContacto(ent.getNumContacto());
-        obj.setContratoAfil(ent.getContratoAfil());
+       // obj.setContratoAfil(ent.getContratoAfil());
         obj.setCodHabilitacionSede(ent.getCodHabilitacionSede());
         obj.setNumAutorizacion(ent.getNumAutorizacion());
         obj.setOtraIps(ent.getOtraIps());
@@ -324,7 +324,7 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
         obj.setRemisionElectiva(ent.getRemisionElectiva());
         obj.setRemisionOportuna(ent.getRemisionOportuna());
         obj.setRemisionCompleta(ent.getRemisionCompleta());
-        obj.setAfiliado(castEntidadNegocio(ent.getIdAfiliado()));
+      //  obj.setAfiliado(castEntidadNegocio(ent.getIdAfiliado()));
         obj.setIpsSede(castEntidadNegocio(ent.getIdIpsSede()));
         obj.setMunicipio(castEntidadNegocio(ent.getIdMunicipio()));
         if (!list) {
@@ -341,7 +341,7 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
         AfAfiliado obj = new AfAfiliado();
         if (null != ent) {
             obj.setId(ent.getIdAfiliado());
-            obj.setContratoAfil(ent.getContratoAfil());
+           // obj.setContratoAfil(ent.getContratoAfil());
             obj.setCodTipoDocumento(ent.getCodTipoDocumento());
             obj.setDocumento(ent.getDocumento());
             obj.setPrimerNombre(ent.getPrimerNombre());
@@ -366,7 +366,7 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
             obj.setFecSisben(ent.getFecSisben());
             obj.setPuntajeSisben(ent.getPuntajeSisben());
             obj.setNivelSisben(ent.getNivelSisben());
-            obj.setFecAfiliacionSgss(ent.getFecAfiliacionSgss());
+           // obj.setFecAfiliacionSgss(ent.getFecAfiliacionSgss());
             obj.setSector(ent.getSector());
             obj.setSeccion(ent.getSeccion());
             obj.setManzana(ent.getManzana());
@@ -374,13 +374,13 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
             obj.setFecCarnetizado(ent.getFecCarnetizado());
             obj.setContratoMunicipio(ent.getContratoMunicipio());
             obj.setNumAdicionContratoMunicipio(ent.getNumAdicionContratoMunicipio());
-            obj.setDireccionAfiliado(ent.getDireccionAfiliado());
-            obj.setTelefonoAfiliado(ent.getTelefonoAfiliado());
+           // obj.setDireccionAfiliado(ent.getDireccionAfiliado());
+           // obj.setTelefonoAfiliado(ent.getTelefonoAfiliado());
             obj.setDocumentoContacto(ent.getDocumentoContacto());
             obj.setNombreContacto(ent.getNombreContacto());
             obj.setTelefonoContacto(ent.getTelefonoContacto());
-            obj.setRhAfiliado(ent.getRhAfiliado());
-            obj.setGrupoSanguineoAfiliado(ent.getGrupoSanguineoAfiliado());
+           // obj.setRhAfiliado(ent.getRhAfiliado());
+            //obj.setGrupoSanguineoAfiliado(ent.getGrupoSanguineoAfiliado());
             obj.setCorreoElectronico(ent.getCorreoElectronico());
             obj.setNivelEducativo(ent.getNivelEducativo());
             obj.setUltimoAnoAprobado(ent.getUltimoAnoAprobado());
@@ -519,10 +519,10 @@ public class CentroReguladorServicio extends GenericoServicio implements CentroR
         for (CrContactosFallidos ent : entList) {
             CrContactoFallido obj = new CrContactoFallido();
             obj.setNumContactoFallido(ent.getNumContactoFallido());
-            obj.setContratoAfil(ent.getContratoAfil());
+            //obj.setContratoAfil(ent.getContratoAfil());
             obj.setCodTipoDocumento(ent.getCodTipoDocumento());
-            obj.setDocumentoAfiliado(ent.getDocumentoAfiliado());
-            obj.setNombreAfiliado(ent.getNombreAfiliado());
+          //  obj.setDocumentoAfiliado(ent.getDocumentoAfiliado());
+           // obj.setNombreAfiliado(ent.getNombreAfiliado());
             obj.setCodHabilitacionSede(ent.getCodHabilitacionSede());
             obj.setOtraIps(ent.getOtraIps());
             obj.setNombreReporta(ent.getNombreReporta());

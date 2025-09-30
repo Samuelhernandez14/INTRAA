@@ -23,6 +23,9 @@ import com.saviasaludeps.intrasavia.dominio.historico.MaMunicipio;
 import com.saviasaludeps.intrasavia.dominio.historico.MaServicio;
 import com.saviasaludeps.intrasavia.dominio.historico.MaTiposAnexosObj;
 import com.saviasaludeps.intrasavia.dominio.historico.MaUsuarioSistema;
+import com.saviasaludeps.intrasavia.dominio.historico.MaGrupoEtnico;
+import com.saviasaludeps.intrasavia.dominio.historico.MaGrupoPoblacional;
+import com.saviasaludeps.intrasavia.dominio.historico.MaTipoDiscapacidad;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.AfAfiliados;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.AuAnexo3;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.CoIps;
@@ -35,9 +38,12 @@ import com.saviasaludeps.intrasavia.historico.ejb.entidades.AuAnexo4;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.AuAnexo4Anexos;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaDiagnosticos;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaEspecialidades;
+import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaGruposEtnicos;
+import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaGruposPoblacionales;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaMunicipios;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaServicios;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaTiposAnexos;
+import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaTiposDiscapacidades;
 import com.saviasaludeps.intrasavia.historico.ejb.entidades.MaUsuariosSistema;
 import com.saviasaludeps.intrasavia.historico.ejb.servicios.afiliados.AfiliadoServicio;
 import com.saviasaludeps.intrasavia.historico.ejb.servicios.contratos.ContratoIpsServicio;
@@ -46,6 +52,8 @@ import com.saviasaludeps.intrasavia.negocio.administracion.HistDescargasRemoto;
 import com.saviasaludeps.intrasavia.negocio.historico.AutorizacionRemoto;
 import java.io.FileOutputStream;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -72,6 +80,20 @@ import com.saviasaludeps.intrasavia.negocio.administracion.ConfiguracionRemoto;
 @Remote(AutorizacionRemoto.class)
 @Local(AutorizacionLocal.class)
 public class AutorizacionServicio extends GenericoServicio implements AutorizacionLocal, AutorizacionRemoto {
+
+    private Date convertToDate(Object dateParam) {
+        if (dateParam == null) {
+            return null;
+        }
+        if (dateParam instanceof Date) {
+            return (Date) dateParam;
+        }
+        if (dateParam instanceof LocalDate) {
+            LocalDate localDate = (LocalDate) dateParam;
+            return Date.from(localDate.atStartOfDay(ZoneId.systemDefault()).toInstant());
+        }
+        throw new IllegalArgumentException("Tipo de fecha no soportado: " + dateParam.getClass());
+    }
 
     @Override
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws java.lang.Exception {
@@ -146,8 +168,8 @@ public class AutorizacionServicio extends GenericoServicio implements Autorizaci
                 }
             }
             cant = (int) (long) getEntityManager().createQuery(strQuery)
-                    .setParameter("fh_inicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP)
-                    .setParameter("fh_fin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP)
+                    .setParameter("fh_inicio", convertToDate(paramConsulta.getParametroConsulta1()), TemporalType.DATE)
+                    .setParameter("fh_fin", convertToDate(paramConsulta.getParametroConsulta2()), TemporalType.DATE)
                     .getSingleResult();
         } catch (NoResultException e) {
             cant = 0;
@@ -243,8 +265,8 @@ public class AutorizacionServicio extends GenericoServicio implements Autorizaci
             List<AuAnexo4> list = getEntityManager().createQuery(strQuery)
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
-                    .setParameter("fh_inicio", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP)
-                    .setParameter("fh_fin", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP)
+                    .setParameter("fh_inicio", convertToDate(paramConsulta.getParametroConsulta1()), TemporalType.DATE)
+                    .setParameter("fh_fin", convertToDate(paramConsulta.getParametroConsulta2()), TemporalType.DATE)
                     .getResultList();
             for (AuAnexo4 crDatosClinicos : list) {
                 listResult.add(castEntidadNegocio(crDatosClinicos, true));
@@ -265,7 +287,7 @@ public class AutorizacionServicio extends GenericoServicio implements Autorizaci
             obj.setId(ent.getIdAnexo4());
             obj.setNumeroDeSolicitud(ent.getNumeroDeSolicitud());
             obj.setAutorizacion(ent.getAutorizacion());
-            obj.setContratoAfil(ent.getContratoAfil());
+            //obj.setContratoAfil(ent.getContratoAfil());
             obj.setCodHabilitacionSede(ent.getCodHabilitacionSede());
             obj.setFechaYHoraSolicitud(ent.getFechaYHoraSolicitud());
             obj.setFechaAutorizacion(ent.getFechaAutorizacion());
@@ -316,13 +338,18 @@ public class AutorizacionServicio extends GenericoServicio implements Autorizaci
                 obj.setMunicipio(castEntidadNegocio(ent.getIdMunicipio()));
                 obj.setDiagnostico(castEntidadNegocio(ent.getIdDiagnostico()));
 //            obj.setGrupoServicio(castEntidadNegocio(ent.getIdGrupoServicio()));
-                obj.setAfiliado(castEntidadNegocio(ent.getIdAfiliado()));
+                // Validación de null para evitar NullPointerException
+//                if (ent.getIdAfiliado() != null) {
+//                    obj.setAfiliado(castEntidadNegocio(ent.getIdAfiliado()));
+//                }
                 obj.setAuAnexo4AnexosList(castEntidadNegocio5(ent.getAuAnexo4AnexosList()));
             }
         }
 
         return obj;
     }
+
+    // CAST ENTIDAD NEGOCIO 
 
     public static List<CrContacto> castEntidadNegocio2(List<CrContactos> entList) {
         List<CrContacto> objList = new ArrayList<>();
@@ -420,7 +447,7 @@ public class AutorizacionServicio extends GenericoServicio implements Autorizaci
         AuAnexo3Obj obj = new AuAnexo3Obj();
         if (null != ent) {
             obj.setId(ent.getIdAnexo3());
-            obj.setContratoAfil(ent.getContratoAfil());
+            //obj.setContratoAfil(ent.getContratoAfil());
             obj.setCodHabilitacionSede(ent.getCodHabilitacionSede());
             obj.setAutorizacion(ent.getAutorizacion());
             obj.setNumeroDeSolicitud(ent.getNumeroDeSolicitud());
@@ -464,7 +491,10 @@ public class AutorizacionServicio extends GenericoServicio implements Autorizaci
             obj.setEstadoSolicitud(ent.getEstadoSolicitud());
             obj.setCama(ent.getCama());
             obj.setNombreUsuarioIngresaAlSistema(ent.getNombreUsuarioIngresaAlSistema());
-            obj.setAfiliado(castEntidadNegocio(ent.getIdAfiliado()));
+//            if (ent.getIdAfiliado() != null) {
+//                obj.setAfiliado(castEntidadNegocio(ent.getIdAfiliado()));
+//            }
+
             obj.setIpsSede(castEntidadNegocio(ent.getIdIpsSede()));
             obj.setDiagnostico(castEntidadNegocio(ent.getIdDiagnostico()));
             obj.setDiagnostico1(castEntidadNegocio(ent.getIdDiagnostico1()));
@@ -537,7 +567,10 @@ public class AutorizacionServicio extends GenericoServicio implements Autorizaci
         obj.setRemisionElectiva(ent.getRemisionElectiva());
         obj.setRemisionOportuna(ent.getRemisionOportuna());
         obj.setRemisionCompleta(ent.getRemisionCompleta());
-        obj.setAfiliado(castEntidadNegocio(ent.getIdAfiliado()));
+        // Validación de null para evitar NullPointerException
+//        if (ent.getIdAfiliado() != null) {
+//            obj.setAfiliado(castEntidadNegocio(ent.getIdAfiliado()));
+//        }
         obj.setIpsSede(castEntidadNegocio(ent.getIdIpsSede()));
         obj.setMunicipio(castEntidadNegocio(ent.getIdMunicipio()));
         obj.setCrAccionesList(castEntidadNegocio4(ent.getCrAccionesList()));
@@ -547,11 +580,11 @@ public class AutorizacionServicio extends GenericoServicio implements Autorizaci
 
         return obj;
     }
-
+    
     public static AfAfiliado castEntidadNegocio(AfAfiliados ent) {
         AfAfiliado obj = new AfAfiliado();
         if (null != ent) {
-            obj.setId(ent.getIdAfiliado());
+             obj.setId(ent.getIdAfiliado());
             obj.setContratoAfil(ent.getContratoAfil());
             obj.setCodTipoDocumento(ent.getCodTipoDocumento());
             obj.setDocumento(ent.getDocumento());
@@ -599,11 +632,25 @@ public class AutorizacionServicio extends GenericoServicio implements Autorizaci
             obj.setDocumentoCabezaFamilia(ent.getDocumentoCabezaFamilia());
             obj.setIdMunicipioNacimiento(ent.getIdMunicipioNacimiento());
             obj.setVictimaLey1448(ent.getVictimaLey1448());
-//        obj.setGrupoEtnico(castEntidadNegocio(ent.getIdGrupoEtnico()));
-//        obj.setGrupoPoblacional(castEntidadNegocio(ent.getIdGrupoPoblacional()));
-//        obj.setMunicipio(castEntidadNegocio(ent.getIdCodMunicipio()));
-//        obj.setTipoDiscapacidad(castEntidadNegocio(ent.getIdTipoDiscapacidad()));
-            obj.setTipoDocumento(AfiliadoServicio.castEntidadNegocio(ent.getIdTipoDocumento()));
+            
+            // Ahora con JOIN FETCH, las entidades relacionadas estarán cargadas
+            // Validación de null para entidades relacionadas
+            if (ent.getIdGrupoEtnico() != null) {
+                obj.setGrupoEtnico(castEntidadNegocio(ent.getIdGrupoEtnico()));
+            }
+            if (ent.getIdGrupoPoblacional() != null) {
+                obj.setGrupoPoblacional(castEntidadNegocio(ent.getIdGrupoPoblacional()));
+            }
+            if (ent.getIdCodMunicipio() != null) {
+                obj.setMunicipio(castEntidadNegocio(ent.getIdCodMunicipio()));
+            }
+            if (ent.getIdTipoDiscapacidad() != null) {
+                obj.setTipoDiscapacidad(castEntidadNegocio(ent.getIdTipoDiscapacidad()));
+            }
+            // Validación de null para evitar NullPointerException
+            if (ent.getIdTipoDocumento() != null) {
+                obj.setTipoDocumento(AfiliadoServicio.castEntidadNegocio(ent.getIdTipoDocumento()));
+        }
 //        obj.setAfAfiliadoDatoAdicional(castEntidadNegocio(ent.getAfAfiliadosDatosAdicionalesList()));
 //        obj.setAfAfiliadoPortabilidad(castEntidadNegocio2(ent.getAfAfiliadosPortabilidadList()));
 //        obj.setAfAfiliadoPlan(castEntidadNegocio3(ent.getAfAfiliadosPlanList()));
@@ -827,7 +874,7 @@ public class AutorizacionServicio extends GenericoServicio implements Autorizaci
     private HistDescargasRemoto getHistDescargasRemoto() throws Exception {
         return (HistDescargasRemoto) RemotoEJB.getEJBRemoto("HistDescargasServicio", HistDescargasRemoto.class.getName());
     }
-    
+
     private ConfiguracionRemoto getGnConfiguracionObjRemoto() throws Exception {
         return (ConfiguracionRemoto) RemotoEJB.getEJBRemoto("ConfiguracionServicio", ConfiguracionRemoto.class.getName());
     }
@@ -975,7 +1022,7 @@ public class AutorizacionServicio extends GenericoServicio implements Autorizaci
                 fileOut.close();
             }
         } catch (Exception e) {
-            finalizo= false;
+            finalizo = false;
             histDescarga.setMensaje(e.getMessage());
             histDescarga.setEstado(2);
             getHistDescargasRemoto().actualizar(histDescarga);
@@ -1014,5 +1061,39 @@ public class AutorizacionServicio extends GenericoServicio implements Autorizaci
                 Logger.getLogger(AutorizacionServicio.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
+    }
+    
+    // Métodos de casting para entidades relacionadas
+    public static MaGrupoEtnico castEntidadNegocio(MaGruposEtnicos ent) {
+        if (ent == null) {
+            return null;
+        }
+        MaGrupoEtnico obj = new MaGrupoEtnico();
+        obj.setId(ent.getIdGrupoEtnico());
+        obj.setCodGrupoEtnico(ent.getCodGrupoEtnico());
+        obj.setNomGrupoEtnico(ent.getNomGrupoEtnico());
+        return obj;
+    }
+    
+    public static MaGrupoPoblacional castEntidadNegocio(MaGruposPoblacionales ent) {
+        if (ent == null) {
+            return null;
+        }
+        MaGrupoPoblacional obj = new MaGrupoPoblacional();
+        obj.setId(ent.getIdGrupoPoblacional());
+        obj.setCodGrupoPoblacional(ent.getCodGrupoPoblacional());
+        obj.setNomGrupoPoblacional(ent.getNomGrupoPoblacional());
+        return obj;
+    }
+    
+    public static MaTipoDiscapacidad castEntidadNegocio(MaTiposDiscapacidades ent) {
+        if (ent == null) {
+            return null;
+        }
+        MaTipoDiscapacidad obj = new MaTipoDiscapacidad();
+        obj.setId(ent.getIdTipoDiscapacidad());
+        obj.setCodTipoDiscapacidad(ent.getCodTipoDiscapacidad());
+        obj.setNomTipoDiscapacidad(ent.getNomTipoDiscapacidad());
+        return obj;
     }
 }
