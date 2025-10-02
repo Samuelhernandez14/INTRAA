@@ -49,6 +49,11 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "IntAreas.findByFechaHoraModifica", query = "SELECT i FROM IntAreas i WHERE i.fechaHoraModifica = :fechaHoraModifica")})
 public class IntAreas implements Serializable {
 
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "intAreasId", fetch = FetchType.LAZY)
+    private List<DailyDias> dailyDiasList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "intAreasId", fetch = FetchType.LAZY)
+    private List<DailyDaily> dailyDailyList;
+
     private static final long serialVersionUID = 1L;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -282,6 +287,24 @@ public class IntAreas implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.IntAreas[ id=" + id + " ]";
+    }
+
+    @XmlTransient
+    public List<DailyDias> getDailyDiasList() {
+        return dailyDiasList;
+    }
+
+    public void setDailyDiasList(List<DailyDias> dailyDiasList) {
+        this.dailyDiasList = dailyDiasList;
+    }
+
+    @XmlTransient
+    public List<DailyDaily> getDailyDailyList() {
+        return dailyDailyList;
+    }
+
+    public void setDailyDailyList(List<DailyDaily> dailyDailyList) {
+        this.dailyDailyList = dailyDailyList;
     }
     
 }

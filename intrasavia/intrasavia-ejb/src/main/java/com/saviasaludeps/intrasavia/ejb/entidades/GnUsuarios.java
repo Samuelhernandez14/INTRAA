@@ -62,6 +62,9 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "GnUsuarios.findByFechaHoraModifica", query = "SELECT g FROM GnUsuarios g WHERE g.fechaHoraModifica = :fechaHoraModifica")})
 public class GnUsuarios implements Serializable {
 
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosId", fetch = FetchType.LAZY)
+    private List<DailyRegistros> dailyRegistrosList;
+
     private static final long serialVersionUID = 1L;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -453,6 +456,15 @@ public class GnUsuarios implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GnUsuarios[ id=" + id + " ]";
+    }
+
+    @XmlTransient
+    public List<DailyRegistros> getDailyRegistrosList() {
+        return dailyRegistrosList;
+    }
+
+    public void setDailyRegistrosList(List<DailyRegistros> dailyRegistrosList) {
+        this.dailyRegistrosList = dailyRegistrosList;
     }
     
 }
