@@ -8,6 +8,32 @@
                 xmlns:p="http://primefaces.org/ui">
     <ui:define name="bodyJR">
         <h:outputStylesheet name="css/modulo.css"/>
+        <style>
+            .ui-panelgrid-footer{
+                width:100%;
+                margin:10px 0px;
+                position: fixed !important;
+                bottom: 0 !important;
+                left: 0;
+                width: 100%;
+            }
+            .ui-panelgrid-footer ui-widget-header{
+                width:100%;
+                margin:10px 0px;
+                position: fixed !important;
+                bottom: 0 !important;
+                left: 0;
+                width: 100%;
+            }
+            .div.ui-panelgrid-footer ui-widget-header{
+                width:100%;
+                margin:10px 0px;
+                position: fixed !important;
+                bottom: 0 !important;
+                left: 0;
+                width: 100%;
+            }
+        </style>
         <center>
             <h:form id="frmLogs">
                 <p:toolbar>
@@ -78,83 +104,83 @@
                       styleClass="fullscreen-dialog" closable="true">
                 <h:form id="frmVer">
                     <h:panelGrid id="panelVer" columns="1">
-                        <h:panelGroup style="width: 100vw">
+                        <h:panelGroup style="width: 100%">
                             <table border="1">
                                 <tr>
                                     <td colspan="4" style="text-align: center; background-color: #EAEAEA; font-weight: bold;">
-                                <p:outputLabel value="INFORMACIÓN DE USUARIO" />
-                                </td>
+                                        <p:outputLabel value="INFORMACIÓN DE USUARIO" />
+                                    </td>
                                 </tr>
                                 <tr>
-                                    <td style="background-color: #EAEAEA;" width="120px">
-                                <p:outputLabel value="Usuario" />
+                                    <td style="background-color: #EAEAEA;" width="30%">
+                                    <p:outputLabel value="Usuario" />
                                 </td>
-                                <td colspan="3">
-                                <h:outputText value="#{logBean.objeto.usuario}"/> - 
-                                <h:outputText value="#{logBean.objeto.empresaUsuario}"/>
-                                </td>
-                                </tr>
-                                <tr>
-                                    <td colspan="4" style="text-align: center; background-color: #EAEAEA; font-weight: bold;">
-                                <p:outputLabel value="INFORMACIÓN DE EMPRESA" />
-                                </td>
-                                </tr>
-                                <tr>
-                                    <td style="background-color: #EAEAEA;" width="120px">
-                                <p:outputLabel value="Empresa Ejecucion" />
-                                </td>
-                                <td colspan="3">
-                                <h:outputText value="#{logBean.objeto.empresaEjecucion}"/>
+                                <td colspan="3" width="70%">
+                                    <h:outputText value="#{logBean.objeto.usuario}"/> - 
+                                    <h:outputText value="#{logBean.objeto.empresaUsuario}"/>
                                 </td>
                                 </tr>
                                 <tr>
                                     <td colspan="4" style="text-align: center; background-color: #EAEAEA; font-weight: bold;">
-                                <p:outputLabel value="INFORMACIÓN DE EJECUCIÓN" />
-                                </td>
+                                        <p:outputLabel value="INFORMACIÓN DE EMPRESA" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="background-color: #EAEAEA;" width="120px">
+                                        <p:outputLabel value="Empresa Ejecucion" />
+                                    </td>
+                                    <td colspan="3">
+                                    <h:outputText value="#{logBean.objeto.empresaEjecucion}"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" style="text-align: center; background-color: #EAEAEA; font-weight: bold;">
+                                        <p:outputLabel value="INFORMACIÓN DE EJECUCIÓN" />
+                                    </td>
                                 </tr>
                                 <tr>
                                     <td style="background-color: #EAEAEA;">
-                                <p:outputLabel value="Opción" />
-                                </td>
-                                <td>
-                                <h:outputText value="#{logBean.objeto.modulo}" />
-                                </td>
-                                <td style="background-color: #EAEAEA;">
-                                <p:outputLabel value="Acción" />
-                                </td>
-                                <td>
-                                <h:outputText value="#{logBean.objeto.accion}" />
-                                </td>
+                                     <p:outputLabel value="Opción" />
+                                    </td>
+                                    <td>
+                                    <h:outputText value="#{logBean.objeto.modulo}" />
+                                    </td>
+                                    <td style="background-color: #EAEAEA;">
+                                        <p:outputLabel value="Acción" />
+                                    </td>
+                                    <td>
+                                            <h:outputText value="#{logBean.objeto.accion}" />
+                                    </td>
                                 </tr>
                                 <tr>
                                     <td style="background-color: #EAEAEA;">
-                                <p:outputLabel value="Fecha Hora" />
-                                </td>
-                                <td>
-                                <h:outputText value="#{logBean.objeto.fechaHora}">
-                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
-                                </h:outputText>
-                                </td>
-                                <td style="background-color: #EAEAEA;">
-                                <p:outputLabel value="Descripción" />
-                                </td>
-                                <td>
-                                <h:outputText value="#{logBean.objeto.descripcion}" />
-                                </td>
+                                        <p:outputLabel value="Fecha Hora" />
+                                    </td>
+                                    <td>
+                                        <h:outputText value="#{logBean.objeto.fechaHora}">
+                                          <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                     </h:outputText>
+                                    </td>
+                                    <td style="background-color: #EAEAEA;">
+                                        <p:outputLabel value="Descripción" />
+                                    </td>
+                                    <td>
+                                        <h:outputText value="#{logBean.objeto.descripcion}" />
+                                    </td>
                                 </tr>
                                 <tr>
                                     <td style="background-color: #EAEAEA;">
-                                <p:outputLabel value="IP Pública" />
-                                </td>
-                                <td>
-                                <h:outputText value="#{logBean.objeto.ipPublica}" />
-                                </td>
-                                <td style="background-color: #EAEAEA;">
-                                <p:outputLabel value="IP Privada" />
-                                </td>
-                                <td>
-                                <h:outputText value="#{logBean.objeto.ipPrivada}" />
-                                </td>
+                                        <p:outputLabel value="IP Pública" />
+                                    </td>
+                                    <td>
+                                        <h:outputText value="#{logBean.objeto.ipPublica}" />
+                                    </td>
+                                    <td style="background-color: #EAEAEA;">
+                                        <p:outputLabel value="IP Privada" />
+                                    </td>
+                                    <td>
+                                        <h:outputText value="#{logBean.objeto.ipPrivada}" />
+                                    </td>
                                 </tr>
                             </table>
                         </h:panelGroup>                        

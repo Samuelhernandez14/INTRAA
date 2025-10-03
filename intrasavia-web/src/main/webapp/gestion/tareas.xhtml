@@ -1705,7 +1705,7 @@
                                 </p:column>
                                 <p:column class="ui-g-4">
                                     <p:datePicker rendered="#{tareaBean.actividad.tipo eq 0}" id="fechaHora" label="Fecha" monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"
-                                                value="#{tareaBean.actividad.fechaHora}" size="7" maxlength="10" required="true" requiredMessage="Fecha : Este campo es obligatorio.">
+                                                  value="#{tareaBean.actividad.fechaHora}" size="7" maxlength="10" required="true" requiredMessage="Fecha : Este campo es obligatorio.">
                                     </p:datePicker>
                                 </p:column>
                                 <p:column class="ui-widget-header ui-g-2">
@@ -1770,12 +1770,20 @@
                                 </p:column>
                                 <p:column class="ui-g-10">
                                     <p:selectCheckboxMenu class="multi-select" id="personasFiltro" value="#{tareaBean.personasSeleccionadas}"  label="Personas" multiple="true"
-                                                          filter="true" filterMatchMode="contains" panelStyle="width:350px" >
+                                                          filter="true" filterMatchMode="contains" panelStyle="width:350px; color:black; background-color: white;" style="color:black; background-color: white;">
                                         <f:selectItems value="#{tareaBean.listaPersonas}"
-                                                       var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona.id}"/>
+                                                       var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona.id}" />
                                     </p:selectCheckboxMenu>
                                 </p:column> 
                             </p:row>
+
+                            <style>
+                                .ui-selectcheckboxmenu-token-label {
+                                    color: black !important;
+
+                                }
+                            </style>
+
                         </p:panelGrid>
 
 
@@ -1795,8 +1803,8 @@
                 </h:form>
             </p:dialog>
             <!-- Reasignar -->
-            <p:dialog header="Reasignar" widgetVar="dialogoReasignar" appendTo="@(body)" closable="false" modal="true" style="max-width:780px;padding-bottom:0px;" 
-                      width="60%" height="382px" dynamic="true">
+            <p:dialog header="Reasignar" widgetVar="dialogoReasignar" appendTo="@(body)" closable="false" modal="true" styleClass="fullscreen-dialog"
+                      dynamic="true">
                 <h:form id="frmReasignar">
                     <p:scrollPanel mode="native" style="height:auto;">
                         <panel class="imgAsignado">
@@ -1869,7 +1877,7 @@
                         </p:panel>
 
                     </p:scrollPanel>
-                    <p:panelGrid  style="width:100%;margin:10px 0px">
+                    <p:panelGrid styleClass="footer-fijo">
                         <f:facet name="footer">
                             <p:row>
                                 <p:column style="text-align: center">
