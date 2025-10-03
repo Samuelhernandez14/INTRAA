@@ -1778,10 +1778,10 @@
                             </p:row>
 
                             <style>
-.ui-selectcheckboxmenu-token-label {
-    color: black !important;
+                                .ui-selectcheckboxmenu-token-label {
+                                    color: black !important;
 
-}
+                                }
                             </style>
 
                         </p:panelGrid>
@@ -1803,8 +1803,8 @@
                 </h:form>
             </p:dialog>
             <!-- Reasignar -->
-            <p:dialog header="Reasignar" widgetVar="dialogoReasignar" appendTo="@(body)" closable="false" modal="true" style="max-width:780px;padding-bottom:0px;" 
-                      width="60%" height="382px" dynamic="true">
+            <p:dialog header="Reasignar" widgetVar="dialogoReasignar" appendTo="@(body)" closable="false" modal="true" styleClass="fullscreen-dialog"
+                      dynamic="true">
                 <h:form id="frmReasignar">
                     <p:scrollPanel mode="native" style="height:auto;">
                         <panel class="imgAsignado">
@@ -1877,7 +1877,7 @@
                         </p:panel>
 
                     </p:scrollPanel>
-                    <p:panelGrid  style="width:100%;margin:10px 0px">
+                    <p:panelGrid styleClass="footer-fijo">
                         <f:facet name="footer">
                             <p:row>
                                 <p:column style="text-align: center">

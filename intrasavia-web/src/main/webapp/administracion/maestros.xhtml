@@ -9,6 +9,33 @@
     <ui:define name="bodyJR">
         <h:outputStylesheet name="css/modulo.css"/>
         <center>
+
+            <style>
+                .ui-panelgrid-footer{
+                    width:100%;
+                    margin:10px 0px;
+                    position: fixed !important;
+                    bottom: 0 !important;
+                    left: 0;
+                    width: 100%;
+                }
+                .ui-panelgrid-footer ui-widget-header{
+                    width:100%;
+                    margin:10px 0px;
+                    position: fixed !important;
+                    bottom: 0 !important;
+                    left: 0;
+                    width: 100%;
+                }
+                .div.ui-panelgrid-footer ui-widget-header{
+                    width:100%;
+                    margin:10px 0px;
+                    position: fixed !important;
+                    bottom: 0 !important;
+                    left: 0;
+                    width: 100%;
+                }
+            </style>
             <!-- Ventana Inicial -->
             <h:form id="frmMaestros">
                 <p:toolbar>
@@ -87,7 +114,7 @@
                 </h:form>
                 <h:form id="frmVer">
                     <p:panelGrid id="panelVer">
-                        
+
                         <p:row> 
                             <p:column class="ui-g-4">
                                 <p:outputLabel value="Tipo" style="font-weight:bold"/>                        
@@ -163,7 +190,13 @@
                             </p:column>
                         </p:row>                        
                     </p:panelGrid>
-                    <p:panelGrid>
+                    <p:panelGrid style="
+                                 width:100%;
+                                 margin:10px 0px;
+                                 position: fixed !important;
+                                 bottom: 0 !important;
+                                 left: 0;
+                                 width: 100%;">
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
