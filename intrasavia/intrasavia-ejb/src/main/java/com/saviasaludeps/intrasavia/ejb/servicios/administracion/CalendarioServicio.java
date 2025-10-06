@@ -30,20 +30,30 @@ public class CalendarioServicio extends GenericoServicio implements CalendarioRe
 
     @Override
     public List<GnDiaHabil> consultarTodos(ParamConsulta paramConsulta) throws Exception {
+        System.out.println("CalendarioServicio - consultarTodos() called");
         List<GnDiaHabil> listResult = new ArrayList();
         String strQuery = "FROM GnDiasHabiles "
                 + "WHERE fecha BETWEEN :fh_desde AND :fh_hasta";
         try {
+            System.out.println("CalendarioServicio - Query: " + strQuery);
+            System.out.println("CalendarioServicio - Fecha desde: " + paramConsulta.getParametroConsulta1());
+            System.out.println("CalendarioServicio - Fecha hasta: " + paramConsulta.getParametroConsulta2());
+            
             List<GnDiasHabiles> list = getEntityManager().createQuery(strQuery)
                     .setParameter("fh_desde", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP)
                     .setParameter("fh_hasta", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP)
                     .getResultList();
+            System.out.println("CalendarioServicio - Found " + list.size() + " entities");
             for (GnDiasHabiles _obj : list) {
                 listResult.add(castEntidadNegocio(_obj));
             }
+            System.out.println("CalendarioServicio - Converted to " + listResult.size() + " domain objects");
         } catch (NoResultException e) {
+            System.out.println("CalendarioServicio - No results found");
             listResult = new ArrayList();
         } catch (Exception e) {
+            System.err.println("CalendarioServicio - Error in consultarTodos(): " + e.getMessage());
+            e.printStackTrace();
             Exception(CONSULTAR_TODOS, e);
         } finally {
             cerrarEntityManager();
@@ -114,7 +124,6 @@ public class CalendarioServicio extends GenericoServicio implements CalendarioRe
         GnDiasHabiles _per = new GnDiasHabiles();
         _per.setId(_obj.getId());
         _per.setAgno(_obj.getAgno());
-        _obj.setHabil(_per.getHabil());
         _per.setFecha(_obj.getFecha());
         _per.setHabil(_obj.isHabil());
         //Auditoria

@@ -1,0 +1,74 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.saviasaludeps.intrasavia.dominio.dailys;
+
+import com.saviasaludeps.intrasavia.dominio.registro.Area;
+import java.util.Date;
+
+/**
+ *
+ * @author AYPUERTA03-0347
+ */
+public class DailyDia {
+    private Integer id;
+    private DailyDaily dailyDaily;
+    private Area area;
+    private Date fecha;
+
+    public DailyDia() {
+    }
+
+    public DailyDia(Integer id) {
+        this.id = id;
+    }
+
+    public DailyDia(Integer id, DailyDaily dailyDaily, Area area, Date fecha) {
+        this.id = id;
+        this.dailyDaily = dailyDaily;
+        this.area = area;
+        this.fecha = fecha;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public DailyDaily getDailyDaily() {
+        return dailyDaily;
+    }
+
+    public void setDailyDaily(DailyDaily dailyDaily) {
+        this.dailyDaily = dailyDaily;
+    }
+
+    public Area getArea() {
+        return area;
+    }
+
+    public void setArea(Area area) {
+        this.area = area;
+    }
+
+    public Date getFecha() {
+        return fecha;
+    }
+
+    public void setFecha(Date fecha) {
+        this.fecha = fecha;
+    }
+
+    @Override
+    public String toString() {
+        return "DailyDia{" + "id=" + id + ", dailyDaily=" + dailyDaily + ", area=" + area + ", fecha=" + fecha + '}';
+    }
+    
+    
+    
+     
+}

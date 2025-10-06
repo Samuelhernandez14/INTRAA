@@ -5,11 +5,13 @@
  */
 package com.saviasaludeps.intrasavia.web.administracion.servicio;
 
+import com.saviasaludeps.intrasavia.dominio.administracion.GnDiaHabil;
 import com.saviasaludeps.intrasavia.negocio.administracion.CalendarioRemoto;
 import com.saviasaludeps.intrasavia.web.administracion.bean.CalendarioBean;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.util.List;
 
 /**
  *
@@ -56,9 +58,14 @@ public class CalendarioServicioImpl extends AccionesBO implements CalendarioServ
     }
     
     public void listar(CalendarioBean bean){
+        System.out.println("CalendarioServicioImpl - listar() called");
         try{
-            bean.setRegistros(getCalendarioRemoto().consultarTodos(bean.getParamConsulta()));
+            List<GnDiaHabil> result = getCalendarioRemoto().consultarTodos(bean.getParamConsulta());
+            bean.setRegistros(result);
+            System.out.println("CalendarioServicioImpl - listar() successful, found " + (result != null ? result.size() : 0) + " records");
         }catch(Exception e){
+            System.err.println("CalendarioServicioImpl - Error in listar(): " + e.getMessage());
+            e.printStackTrace();
             bean.addError(e.getMessage());
         }
     }
