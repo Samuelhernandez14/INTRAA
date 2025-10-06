@@ -4,10 +4,14 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.dailys;
 
+import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
+import com.saviasaludeps.intrasavia.dominio.dailys.DailyDaily;
 import com.saviasaludeps.intrasavia.dominio.dailys.DailyDia;
 import com.saviasaludeps.intrasavia.dominio.dailys.DailyRegistro;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
+import com.saviasaludeps.intrasavia.ejb.entidades.DailyDias;
+import com.saviasaludeps.intrasavia.ejb.entidades.DailyRegistros;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.dailys.DailyRegistroRemoto;
 import java.util.ArrayList;
@@ -27,14 +31,14 @@ import javax.persistence.Query;
 @Remote(DailyRegistroRemoto.class)
 @Local(DailyRegistroLocal.class)
 public class DailyRegistroServicio extends GenericoServicio implements DailyRegistroLocal, DailyRegistroRemoto {
-
+    
     @Override
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws java.lang.Exception {
         int cant = 0;
         try {
             String strQuery = "SELECT COUNT(d) FROM DailyRegistros d"
                     + "WHERE 1 = 1";
-
+            
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
@@ -50,9 +54,9 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
                     }
                 }
             }
-
+            
             Query query = getEntityManager().createQuery(strQuery);
-
+            
             cant = (int) (long) query.getSingleResult();
         } catch (NoResultException e) {
             cant = 0;
@@ -61,17 +65,17 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
         } finally {
             cerrarEntityManager();
         }
-
+        
         return cant;
     }
-
+    
     @Override
     public List<DailyRegistro> consultarLista(ParamConsulta paramConsulta) throws java.lang.Exception {
         List<DailyRegistro> listResult = new ArrayList();
         try {
             String strQuery = " FROM DailyRegistros d"
                     + "WHERE 1 = 1";
-
+            
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
@@ -87,7 +91,7 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
                     }
                 }
             }
-
+            
             strQuery += "ORDER BY ";
             if (paramConsulta.getOrden() != null) {
                 strQuery += "d." + paramConsulta.getOrden() + " "
@@ -95,9 +99,20 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
             } else {
                 strQuery += "d.DESC";
             }
-
+            
             Query query = getEntityManager().createQuery(strQuery);
-
+            
+            List<DailyRegistros> list = query
+                    .setFirstResult(paramConsulta.getPrimerRegistro())
+                    .setMaxResults(paramConsulta.getRegistrosPagina())
+                    .getResultList();
+            
+            for (DailyRegistros per : list) {
+                DailyRegistro dailyRegistro = castEntidadNegocio(per);
+                listResult.add(dailyRegistro);
+                
+            }
+            
             listResult = new ArrayList();
         } catch (NoResultException e) {
             listResult = new ArrayList();
@@ -107,59 +122,80 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
             cerrarEntityManager();
         }
         return listResult;
-
+        
     }
-
+    
     @Override
     public DailyRegistro consultar(int id) throws java.lang.Exception {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
-
+    
     @Override
     public int insertar(DailyRegistro obj) throws java.lang.Exception {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
-
+    
     @Override
     public void actualizar(DailyRegistro obj) throws java.lang.Exception {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
-
+    
     @Override
     public DailyRegistro eliminar(int id) throws java.lang.Exception {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
-
-    public static DailyRegistro castEntidadNegocio(DailyRegistro per) {
+    
+    public static DailyRegistro castEntidadNegocio(DailyRegistros per) {
         DailyRegistro obj = new DailyRegistro();
         obj.setId(per.getId());
         obj.setImpedimento(per.getImpedimento());
         obj.setTipo(per.getTipo());
-        if (per.getDailyDia() != null) {
-            obj.setDailyDia(castEntidadNegocio(per.getDailyDia()));
+        if (per.getDailyDiasId() != null) {
+            obj.setDailyDia(castEntidadNegocio(per.getDailyDiasId()));
+        }
+        
+        if (per.getGnUsuariosId() != null) {
+            obj.setUsuario(new Usuario(per.getGnUsuariosId().getId()));
+            
         }
         return obj;
-
+        
     }
-
-    public static DailyDia castEntidadNegocio(DailyDia per) {
+    
+    public static DailyDia castEntidadNegocio(DailyDias per) {
         DailyDia obj = new DailyDia();
         obj.setId(per.getId());
         obj.setFecha(per.getFecha());
-        if(per.getArea() != null){
-            obj.setArea(castEntidadNegocio(per.getArea()));
+        if (per.getIntAreasId() != null) {
+            obj.setArea(new Area(per.getIntAreasId().getId()));
         }
+        
+        if (per.getDailyDailyId() != null) {
+            obj.setDailyDaily(new DailyDaily(per.getDailyDailyId().getId()));
+        }
+        
         return obj;
     }
-
+    
     public static Area castEntidadNegocio(Area per) {
-
+        
         Area obj = new Area();
         obj.setId(per.getId());
         obj.setNombre(per.getNombre());
         obj.setDescripcion(per.getDescripcion());
         return obj;
-
+        
     }
-
+    
+    public static DailyDaily castEntidadNegocio(DailyDaily per) {
+        DailyDaily obj = new DailyDaily();
+        obj.setId(per.getId());
+        obj.setDias(per.getDias());
+        if (per.getArea() != null) {
+            obj.setArea(castEntidadNegocio(per.getArea()));
+        }
+        obj.setPeriodicidad(per.getPeriodicidad());
+        return obj;
+    }
+    
 }
