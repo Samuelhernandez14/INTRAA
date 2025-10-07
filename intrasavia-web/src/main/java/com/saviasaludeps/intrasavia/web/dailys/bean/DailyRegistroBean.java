@@ -54,7 +54,7 @@ public class DailyRegistroBean extends Url {
                 private List<DailyRegistro> registros;
 
                 @Override
-                public int count(Map<String, FilterMeta> filterBy) {
+                public int count(Map<String, FilterMeta> filtros) {
                     return getParamConsulta().getCantidadRegistros();
                 }
 

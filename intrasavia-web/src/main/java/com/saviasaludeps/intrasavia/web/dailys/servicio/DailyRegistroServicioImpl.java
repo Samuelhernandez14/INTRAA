@@ -47,9 +47,7 @@ public class DailyRegistroServicioImpl extends AccionesBO implements DailyRegist
                     break;
             }
         }
-    }
-
-    ;
+    };
 
     private void listar(DailyRegistroBean bean) {
         try {

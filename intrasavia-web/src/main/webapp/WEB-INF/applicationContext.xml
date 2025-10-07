@@ -116,7 +116,7 @@
     <bean id="msServicioServicio" class="com.saviasaludeps.intrasavia.web.mesa.servicio.MsServicioServicioImpl">
     </bean>
     
-    <bean id="dailyDailyServicio" class="com.saviasaludeps.intrasavia.web.dailys.servicio.DailyServicioImpl">        
+    <bean id="dailyDailyServicio" class="com.saviasaludeps.intrasavia.web.dailys.servicio.DailyDailyServicioImpl">        
     </bean>
     
     <bean id="dailyRegistroServicio" class="com.saviasaludeps.intrasavia.web.dailys.servicio.DailyRegistroServicioImpl">
