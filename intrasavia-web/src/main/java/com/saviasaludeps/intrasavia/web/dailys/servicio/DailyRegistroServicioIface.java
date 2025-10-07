@@ -4,10 +4,12 @@
  */
 package com.saviasaludeps.intrasavia.web.dailys.servicio;
 
+import com.saviasaludeps.intrasavia.web.dailys.bean.DailyRegistroBean;
+
 /**
  *
  * @author AYPUERTA03-0347
  */
 public interface DailyRegistroServicioIface {
-    
+    void Accion(DailyRegistroBean bean);
 }

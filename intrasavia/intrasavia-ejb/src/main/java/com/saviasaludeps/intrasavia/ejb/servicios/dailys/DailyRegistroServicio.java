@@ -36,20 +36,20 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws java.lang.Exception {
         int cant = 0;
         try {
-            String strQuery = "SELECT COUNT(d) FROM DailyRegistros d"
+            String strQuery = "SELECT COUNT(d) FROM DailyRegistros d "
                     + "WHERE 1 = 1";
             
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "id":
-                            strQuery += "AND d.id" + (String) e.getValue() + "";
+                            strQuery += " AND d.id " + (String) e.getValue() + " ";
                             break;
                         case "dailyDiasId":
-                            strQuery += "AND  d.dailyDiasId.id" + (String) e.getValue() + "";
+                            strQuery += " AND d.dailyDiasId.id " + (String) e.getValue() + " ";
                             break;
                         case "gnUsuariosId":
-                            strQuery += "AND d.gnUsuariosId.id " + (String) e.getValue() + "";
+                            strQuery += " AND d.gnUsuariosId.id " + (String) e.getValue() + " ";
                             break;
                     }
                 }
@@ -73,31 +73,31 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
     public List<DailyRegistro> consultarLista(ParamConsulta paramConsulta) throws java.lang.Exception {
         List<DailyRegistro> listResult = new ArrayList();
         try {
-            String strQuery = " FROM DailyRegistros d"
+            String strQuery = "FROM DailyRegistros d "
                     + "WHERE 1 = 1";
             
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "id":
-                            strQuery += "AND d.id" + (String) e.getValue() + "";
+                            strQuery += " AND d.id " + (String) e.getValue() + " ";
                             break;
                         case "dailyDiasId":
-                            strQuery += "AND  d.dailyDiasId.id" + (String) e.getValue() + "";
+                            strQuery += " AND d.dailyDiasId.id " + (String) e.getValue() + " ";
                             break;
                         case "gnUsuariosId":
-                            strQuery += "AND d.gnUsuariosId.id " + (String) e.getValue() + "";
+                            strQuery += " AND d.gnUsuariosId.id " + (String) e.getValue() + " ";
                             break;
                     }
                 }
             }
             
-            strQuery += "ORDER BY ";
+            strQuery += " ORDER BY ";
             if (paramConsulta.getOrden() != null) {
                 strQuery += "d." + paramConsulta.getOrden() + " "
-                        + (paramConsulta.isAscendente() ? "DESC" : "ASC");
+                        + (paramConsulta.isAscendente() ? "ASC" : "DESC");
             } else {
-                strQuery += "d.DESC";
+                strQuery += "d.id DESC";
             }
             
             Query query = getEntityManager().createQuery(strQuery);
@@ -110,10 +110,7 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
             for (DailyRegistros per : list) {
                 DailyRegistro dailyRegistro = castEntidadNegocio(per);
                 listResult.add(dailyRegistro);
-                
             }
-            
-            listResult = new ArrayList();
         } catch (NoResultException e) {
             listResult = new ArrayList();
         } catch (Exception e) {
