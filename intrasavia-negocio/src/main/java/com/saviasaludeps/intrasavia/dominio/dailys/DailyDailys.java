@@ -12,32 +12,32 @@ import java.io.Serializable;
  *
  * @author AYPUERTA03-0347
  */
-public class DailyDaily extends Auditoria implements Serializable    {
+public class DailyDailys extends Auditoria implements Serializable    {
     private Integer id;
     private String periodicidad;
     private String dias;
     private Area area;
 
 
-    public DailyDaily() {
+    public DailyDailys() {
     }
 
-    public DailyDaily(Integer id) {
+    public DailyDailys(Integer id) {
         this.id = id;
     }
 
-    public DailyDaily(Integer id, String periodicidad) {
+    public DailyDailys(Integer id, String periodicidad) {
         this.id = id;
         this.periodicidad = periodicidad;
     }
 
-    public DailyDaily(Integer id, String periodicidad, String dias) {
+    public DailyDailys(Integer id, String periodicidad, String dias) {
         this.id = id;
         this.periodicidad = periodicidad;
         this.dias = dias;
     }
 
-    public DailyDaily(Integer id, String periodicidad, String dias, Area area) {
+    public DailyDailys(Integer id, String periodicidad, String dias, Area area) {
         this.id = id;
         this.periodicidad = periodicidad;
         this.dias = dias;

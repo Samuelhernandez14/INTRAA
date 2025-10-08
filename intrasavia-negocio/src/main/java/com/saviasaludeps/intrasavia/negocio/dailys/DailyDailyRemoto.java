@@ -4,7 +4,7 @@
  */
 package com.saviasaludeps.intrasavia.negocio.dailys;
 
-import com.saviasaludeps.intrasavia.dominio.dailys.DailyDaily;
+import com.saviasaludeps.intrasavia.dominio.dailys.DailyDailys;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import java.util.List;
 
@@ -30,7 +30,7 @@ public interface DailyDailyRemoto {
      * @return
      * @throws Exception
      */
-    List<DailyDaily> consultarLista(ParamConsulta paramConsulta) throws Exception;
+    List<DailyDailys> consultarLista(ParamConsulta paramConsulta) throws Exception;
     
     
     /**
@@ -40,31 +40,31 @@ public interface DailyDailyRemoto {
      * @return
      * @throws Exception
      */
-    DailyDaily consultar(int id) throws Exception;
+    DailyDailys consultar(int id) throws Exception;
 
     /**
      * Método para crear una nuevo registro
      *
-     * @param obj (DailyDaily)
+     * @param obj (DailyDailys)
      * @return (int) id del registro generado
      * @throws java.lang.Exception
      */
-    int insertar(DailyDaily obj) throws Exception;
+    int insertar(DailyDailys obj) throws Exception;
 
     /**
      * Método para actualizar la información de un registro
      *
-     * @param obj (DailyDaily)
+     * @param obj (DailyDailys)
      * @throws java.lang.Exception
      */
-    void actualizar(DailyDaily obj) throws Exception;
+    void actualizar(DailyDailys obj) throws Exception;
 
     /**
      * Metodo para eliminar un registro
      *
      * @param id
-     * @return (DailyDaily) La persistencia del objeto eliminado
+     * @return (DailyDailys) La persistencia del objeto eliminado
      * @throws java.lang.Exception
      */
-    DailyDaily eliminar(int id) throws Exception;
+    DailyDailys eliminar(int id) throws Exception;
 }

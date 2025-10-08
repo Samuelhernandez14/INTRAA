@@ -51,10 +51,9 @@ public class DailyRegistroServicioImpl extends AccionesBO implements DailyRegist
 
     private void listar(DailyRegistroBean bean) {
         try {
-            bean.getParamConsulta().setCantidadRegistros(getDailyRegistroRemoto().consultarCantidadLista(bean.getParamConsulta()));
             bean.setRegistros(getDailyRegistroRemoto().consultarLista(bean.getParamConsulta()));
         } catch (Exception e) {
-            bean.addError(e.getMessage());
+
         }
     }
 

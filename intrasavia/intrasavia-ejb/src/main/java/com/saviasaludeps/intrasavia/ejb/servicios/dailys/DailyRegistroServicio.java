@@ -5,13 +5,14 @@
 package com.saviasaludeps.intrasavia.ejb.servicios.dailys;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
-import com.saviasaludeps.intrasavia.dominio.dailys.DailyDaily;
+import com.saviasaludeps.intrasavia.dominio.dailys.DailyDailys;
 import com.saviasaludeps.intrasavia.dominio.dailys.DailyDia;
 import com.saviasaludeps.intrasavia.dominio.dailys.DailyRegistro;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.ejb.entidades.DailyDias;
 import com.saviasaludeps.intrasavia.ejb.entidades.DailyRegistros;
+import com.saviasaludeps.intrasavia.ejb.entidades.IntAreas;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.dailys.DailyRegistroRemoto;
 import java.util.ArrayList;
@@ -36,20 +37,20 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws java.lang.Exception {
         int cant = 0;
         try {
-            String strQuery = "SELECT COUNT(d) FROM DailyRegistros d "
+            String strQuery = "SELECT COUNT(d) FROM DailyRegistros d"
                     + "WHERE 1 = 1";
             
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "id":
-                            strQuery += " AND d.id " + (String) e.getValue() + " ";
+                            strQuery += "AND d.id" + (String) e.getValue() + "";
                             break;
                         case "dailyDiasId":
-                            strQuery += " AND d.dailyDiasId.id " + (String) e.getValue() + " ";
+                            strQuery += "AND  d.dailyDiasId.id" + (String) e.getValue() + "";
                             break;
                         case "gnUsuariosId":
-                            strQuery += " AND d.gnUsuariosId.id " + (String) e.getValue() + " ";
+                            strQuery += "AND d.gnUsuariosId.id " + (String) e.getValue() + "";
                             break;
                     }
                 }
@@ -73,31 +74,31 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
     public List<DailyRegistro> consultarLista(ParamConsulta paramConsulta) throws java.lang.Exception {
         List<DailyRegistro> listResult = new ArrayList();
         try {
-            String strQuery = "FROM DailyRegistros d "
+            String strQuery = " FROM DailyRegistros d"
                     + "WHERE 1 = 1";
             
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "id":
-                            strQuery += " AND d.id " + (String) e.getValue() + " ";
+                            strQuery += "AND d.id" + (String) e.getValue() + "";
                             break;
                         case "dailyDiasId":
-                            strQuery += " AND d.dailyDiasId.id " + (String) e.getValue() + " ";
+                            strQuery += "AND  d.dailyDiasId.id" + (String) e.getValue() + "";
                             break;
                         case "gnUsuariosId":
-                            strQuery += " AND d.gnUsuariosId.id " + (String) e.getValue() + " ";
+                            strQuery += "AND d.gnUsuariosId.id " + (String) e.getValue() + "";
                             break;
                     }
                 }
             }
             
-            strQuery += " ORDER BY ";
+            strQuery += "ORDER BY ";
             if (paramConsulta.getOrden() != null) {
                 strQuery += "d." + paramConsulta.getOrden() + " "
-                        + (paramConsulta.isAscendente() ? "ASC" : "DESC");
+                        + (paramConsulta.isAscendente() ? "DESC" : "ASC");
             } else {
-                strQuery += "d.id DESC";
+                strQuery += "d.DESC";
             }
             
             Query query = getEntityManager().createQuery(strQuery);
@@ -110,7 +111,10 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
             for (DailyRegistros per : list) {
                 DailyRegistro dailyRegistro = castEntidadNegocio(per);
                 listResult.add(dailyRegistro);
+                
             }
+            
+            listResult = new ArrayList();
         } catch (NoResultException e) {
             listResult = new ArrayList();
         } catch (Exception e) {
@@ -164,17 +168,17 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
         obj.setId(per.getId());
         obj.setFecha(per.getFecha());
         if (per.getIntAreasId() != null) {
-            obj.setArea(new Area(per.getIntAreasId().getId()));
+            obj.setArea(castEntidadNegocio(per.getIntAreasId()));
         }
         
         if (per.getDailyDailyId() != null) {
-            obj.setDailyDaily(new DailyDaily(per.getDailyDailyId().getId()));
+            obj.setDailyDaily(new DailyDailys(per.getDailyDailyId().getId()));
         }
         
         return obj;
     }
     
-    public static Area castEntidadNegocio(Area per) {
+    public static Area castEntidadNegocio(IntAreas per) {
         
         Area obj = new Area();
         obj.setId(per.getId());
@@ -184,15 +188,16 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
         
     }
     
-    public static DailyDaily castEntidadNegocio(DailyDaily per) {
-        DailyDaily obj = new DailyDaily();
+    public static DailyDailys castEntidadNegocio(DailyDailys per) {
+        DailyDailys obj = new DailyDailys();
         obj.setId(per.getId());
         obj.setDias(per.getDias());
-        if (per.getArea() != null) {
-            obj.setArea(castEntidadNegocio(per.getArea()));
-        }
+//        if (per.getArea() != null) {
+//            obj.setArea(castEntidadNegocio(per.getArea())));
+//        }
         obj.setPeriodicidad(per.getPeriodicidad());
         return obj;
     }
+    
     
 }

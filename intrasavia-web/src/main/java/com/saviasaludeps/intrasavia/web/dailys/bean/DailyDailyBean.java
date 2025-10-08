@@ -6,12 +6,13 @@ package com.saviasaludeps.intrasavia.web.dailys.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import static com.saviasaludeps.intrasavia.dominio.administracion.Modulo.ID_DAILY;
-import com.saviasaludeps.intrasavia.dominio.dailys.DailyDaily;
+import com.saviasaludeps.intrasavia.dominio.dailys.DailyDailys;
 import com.saviasaludeps.intrasavia.web.dailys.servicio.DailyDailyServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.List;
 import java.util.Map;
+import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import org.primefaces.PrimeFaces;
@@ -23,19 +24,35 @@ import org.primefaces.model.SortMeta;
  *
  * @author AYPUERTA03-0347
  */
-
 @ManagedBean
 @ViewScoped
 public class DailyDailyBean extends Url {
 
     private DailyDailyServicioIface controlador;
-    private DailyDaily objeto;
-    private List<DailyDaily> registros;
-    private LazyDataModel<DailyDaily> lazyDaily;
+    private DailyDailys objeto;
+    private List<DailyDailys> registros;
+    private LazyDataModel<DailyDailys> lazyDaily;
+
+    // Variables periocidad y dias 
+    private static final char UNICA = '0';
+    private static final char DIARIA = '1';
+    private static final char SEMANAL = '2';
+    private static final char MENSUAL = '3';
+    private static final char TRIMESTRAL = '4';
+    private static final char SEMESTRAL = '5';
+    private static final char ANUAL = '6';
+
+    private static final char DOMINGO = '0';
+    private static final char LUNES = '1';
+    private static final char MARTES = '2';
+    private static final char MIERCOLES = '3';
+    private static final char JUEVES = '4';
+    private static final char VIERNES = '5';
+    private static final char SABADO = '6';
 
     //Areas
     public DailyDailyBean() {
-        this.objeto = new DailyDaily();
+        this.objeto = new DailyDailys();
         Modulo mod = super.validarModulo(ID_DAILY);
         if (mod == null || getConexion().getUsuario().getPersona() == null || (getConexion().getUsuario().getPersona().isModProyectos() == false)) {
             super.redireccionar("/intrasavia/home.faces");
@@ -43,14 +60,14 @@ public class DailyDailyBean extends Url {
             super.setModulo(mod);
             super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
 
-            lazyDaily = new LazyDataModel<DailyDaily>() {
+            lazyDaily = new LazyDataModel<DailyDailys>() {
                 @Override
                 public int count(Map<String, FilterMeta> filtros) {
                     return getParamConsulta().getCantidadRegistros();
                 }
 
                 @Override
-                public List<DailyDaily> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
+                public List<DailyDailys> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
@@ -64,9 +81,16 @@ public class DailyDailyBean extends Url {
             };
         }
     }
+    
+    @PostConstruct
+    public void postConstruct(){
+        getDailyDailyServicio().cargaInial(this);
+        listar();
+    }
 
-    /*
-     * METODOS
+    /*----------
+     * METODOS--
+    ------------
      */
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
@@ -77,8 +101,20 @@ public class DailyDailyBean extends Url {
         super.setAccion(Url.ACCION_LISTAR);
         procesoFinal();
     }
-    
-        private void procesoFinal() {
+
+    public void ver(int id) {
+        getObjeto().setId(id);
+        super.setAccion(ACCION_VER);
+        getDailyDailyServicio().Accion(this);
+
+        // Validamos si hay error
+        if (!super.isError()) {
+            PrimeFaces.current().ajax().update("frmVer");
+            PrimeFaces.current().executeScript("PF('dialogoVer').show()");
+        }
+    }
+
+    private void procesoFinal() {
         if (!super.isError()) {
             switch (getAccion()) {
                 case Url.ACCION_CREAR:
@@ -97,12 +133,105 @@ public class DailyDailyBean extends Url {
         generarMensajes();
     }
 
+    /*------------------
+    METODOS AUXILIARES--
+    --------------------
+     */
+    public String getNombrePeriodicidad(char periodicidad) {
+
+        switch (periodicidad) {
+            case UNICA:
+                return "Unica";
+            case DIARIA:
+                return "Diaria";
+            case SEMANAL:
+                return "Semanal";
+            case MENSUAL:
+                return "Mensual";
+            case TRIMESTRAL:
+                return "Trimestral";
+            case SEMESTRAL:
+                return "Semestral";
+            case ANUAL:
+                return "Anual";
+            default:
+                return "Desconocido";
+        }
+    }
+
+    public static String getDias(String dias) {
+        if (dias == null || dias.trim().isEmpty()) {
+            return "";
+        }
+
+        StringBuilder resultado = new StringBuilder();
+
+        for (int i = 0; i < dias.length(); i++) {
+            char dia = dias.charAt(i);
+
+            switch (dia) {
+                case DOMINGO:
+                    if (resultado.length() > 0) {
+                        resultado.append(",");
+                    }
+                    resultado.append("Domingo");
+                    break;
+                case LUNES:
+                    if (resultado.length() > 0) {
+                        resultado.append(",");
+                    }
+                    resultado.append("Lunes");
+                    break;
+                case MARTES:
+                    if (resultado.length() > 0) {
+                        resultado.append(",");
+                    }
+                    resultado.append("Martes");
+                    break;
+                case MIERCOLES:
+                    if (resultado.length() > 0) {
+                        resultado.append(",");
+                    }
+                    resultado.append("Miércoles");
+                    break;
+                case JUEVES:
+                    if (resultado.length() > 0) {
+                        resultado.append(",");
+                    }
+                    resultado.append("Jueves");
+                    break;
+                case VIERNES:
+                    if (resultado.length() > 0) {
+                        resultado.append(",");
+                    }
+                    resultado.append("Viernes");
+                    break;
+                case SABADO:
+                    if (resultado.length() > 0) {
+                        resultado.append(",");
+                    }
+                    resultado.append("Sábado");
+                    break;
+                default:
+                    // Ignorar caracteres que no sean dígitos válidos (0-6)
+                    break;
+            }
+        }
+
+        return resultado.toString();
+    }
+
+
     /*----------------------
      * GETTERS AND SETTERS--
      *----------------------
      */
     public DailyDailyServicioIface getDailyDailyServicio() {
         return controlador;
+    }
+
+    public void setDailyDailyServicio(DailyDailyServicioIface dailyDailyServicio) {
+        this.controlador = dailyDailyServicio;
     }
 
     public DailyDailyServicioIface getControlador() {
@@ -113,27 +242,27 @@ public class DailyDailyBean extends Url {
         this.controlador = controlador;
     }
 
-    public DailyDaily getObjeto() {
+    public DailyDailys getObjeto() {
         return objeto;
     }
 
-    public void setObjeto(DailyDaily objeto) {
+    public void setObjeto(DailyDailys objeto) {
         this.objeto = objeto;
     }
 
-    public List<DailyDaily> getRegistros() {
+    public List<DailyDailys> getRegistros() {
         return registros;
     }
 
-    public void setRegistros(List<DailyDaily> registros) {
+    public void setRegistros(List<DailyDailys> registros) {
         this.registros = registros;
     }
 
-    public LazyDataModel<DailyDaily> getLazyDaily() {
+    public LazyDataModel<DailyDailys> getLazyDaily() {
         return lazyDaily;
     }
 
-    public void setLazyDaily(LazyDataModel<DailyDaily> lazyDaily) {
+    public void setLazyDaily(LazyDataModel<DailyDailys> lazyDaily) {
         this.lazyDaily = lazyDaily;
     }
 

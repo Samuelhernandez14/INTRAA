@@ -4,6 +4,7 @@
  */
 package com.saviasaludeps.intrasavia.web.dailys.servicio;
 
+import com.saviasaludeps.intrasavia.dominio.dailys.DailyDailys;
 import com.saviasaludeps.intrasavia.negocio.dailys.DailyDailyRemoto;
 import com.saviasaludeps.intrasavia.web.dailys.bean.DailyDailyBean;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
@@ -20,7 +21,6 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
         return (DailyDailyRemoto) RemotoEJB.getEJBRemoto("DailyDailyServicio", DailyDailyRemoto.class.getName());
     }
 
-    @Override
     public void Accion(DailyDailyBean bean) {
         if (super.ValidarSesion(bean)) {
             switch (bean.getAccion()) {
@@ -47,8 +47,11 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
                     break;
             }
         }
-    };
+    }
 
+    ;
+
+    
     
     private void listar(DailyDailyBean bean) {
         try {
@@ -63,8 +66,13 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 
-    private void ver(DailyDailyBean bean) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    private void ver(DailyDailyBean bean){
+        try {
+            DailyDailys daily = getDailyDailyRemoto().consultar(bean.getObjeto().getId());
+            bean.setObjeto(daily);
+        } catch (Exception e) {
+            bean.addError("Error al cargar la información del daily: " + e.getMessage());
+        }
     }
 
     private void guardar(DailyDailyBean bean) {
@@ -81,6 +89,11 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
 
     private void borrar(DailyDailyBean bean) {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    @Override
+    public void cargaInial(DailyDailyBean bean) {
+        
     }
 
 }

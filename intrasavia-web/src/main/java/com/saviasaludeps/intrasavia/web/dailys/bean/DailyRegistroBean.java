@@ -127,15 +127,7 @@ public class DailyRegistroBean extends Url {
         return controlador;
     }
 
-    public void setDailyRegistroServicio(DailyRegistroServicioIface dailyRegistroServicio) {
-        this.controlador = dailyRegistroServicio;
-    }
-
-    public DailyRegistroServicioIface getControlador() {
-        return controlador;
-    }
-
-    public void setControlador(DailyRegistroServicioIface controlador) {
+    public void setDailyRegistroServicio(DailyRegistroServicioIface controlador) {
         this.controlador = controlador;
     }
 

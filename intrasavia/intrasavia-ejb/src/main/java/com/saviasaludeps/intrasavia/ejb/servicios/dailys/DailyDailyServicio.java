@@ -4,11 +4,13 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.dailys;
 
-import com.saviasaludeps.intrasavia.dominio.dailys.DailyDaily;
-import com.saviasaludeps.intrasavia.dominio.dailys.DailyDia;
+import com.saviasaludeps.intrasavia.dominio.dailys.DailyDailys;
+import com.saviasaludeps.intrasavia.dominio.dailys.DailyTarea;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
-import com.saviasaludeps.intrasavia.ejb.entidades.DailyDias;
+import com.saviasaludeps.intrasavia.ejb.entidades.DailyDaily;
+import com.saviasaludeps.intrasavia.ejb.entidades.IntAreas;
+import static com.saviasaludeps.intrasavia.ejb.servicios.dailys.DailyRegistroServicio.castEntidadNegocio;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.dailys.DailyDailyRemoto;
 import java.util.ArrayList;
@@ -67,10 +69,10 @@ public class DailyDailyServicio extends GenericoServicio implements DailyDailyLo
     }
 
     @Override
-    public List<DailyDaily> consultarLista(ParamConsulta paramConsulta) throws java.lang.Exception {
-        List<DailyDaily> listResult = new ArrayList();
+    public List<DailyDailys> consultarLista(ParamConsulta paramConsulta) throws java.lang.Exception {
+        List<DailyDailys> listResult = new ArrayList();
         try {
-            String strQuery = "FROM DailyRegistros d "
+            String strQuery = "FROM DailyDaily d "
                     + "WHERE 1 = 1";
 
             if (paramConsulta.getFiltros() != null) {
@@ -105,7 +107,7 @@ public class DailyDailyServicio extends GenericoServicio implements DailyDailyLo
                     .getResultList();
 
             for (DailyDaily per : list) {
-                DailyDaily dailyDaily = castEntidadNegocio(per);
+                DailyDailys dailyDaily = castEntidadNegocio(per);
                 listResult.add(dailyDaily);
             }
         } catch (NoResultException e) {
@@ -120,37 +122,46 @@ public class DailyDailyServicio extends GenericoServicio implements DailyDailyLo
     }
 
     @Override
-    public DailyDaily consultar(int id) throws java.lang.Exception {
+    public DailyDailys consultar(int id) throws java.lang.Exception {
+        DailyDailys objRes = null;
+        try {
+            objRes = castEntidadNegocio((DailyDaily) getEntityManager().find(DailyDaily.class, id));
+        } catch (Exception e) {
+            Exception(CONSULTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return objRes;
+    }
+
+    @Override
+    public int insertar(DailyDailys obj) throws java.lang.Exception {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 
     @Override
-    public int insertar(DailyDaily obj) throws java.lang.Exception {
+    public void actualizar(DailyDailys obj) throws java.lang.Exception {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 
     @Override
-    public void actualizar(DailyDaily obj) throws java.lang.Exception {
+    public DailyDailys eliminar(int id) throws java.lang.Exception {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 
-    @Override
-    public DailyDaily eliminar(int id) throws java.lang.Exception {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-    public static DailyDaily castEntidadNegocio(DailyDaily per) {
-        DailyDaily obj = new DailyDaily();
+    public static DailyDailys castEntidadNegocio(DailyDaily per) {
+        DailyDailys obj = new DailyDailys();
         obj.setId(per.getId());
         obj.setDias(per.getDias());
-        if (per.getArea() != null) {
-            obj.setArea(castEntidadNegocio(per.getArea()));
+        if (per.getIntAreasId() != null) {
+            obj.setArea(castEntidadNegocio(per.getIntAreasId()));
+
         }
         obj.setPeriodicidad(per.getPeriodicidad());
         return obj;
     }
 
-    public static Area castEntidadNegocio(Area per) {
+    public static Area castEntidadNegocio(IntAreas per) {
 
         Area obj = new Area();
         obj.setId(per.getId());

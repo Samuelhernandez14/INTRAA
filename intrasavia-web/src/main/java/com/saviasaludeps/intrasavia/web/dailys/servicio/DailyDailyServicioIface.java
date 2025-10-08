@@ -11,5 +11,8 @@ import com.saviasaludeps.intrasavia.web.dailys.bean.DailyDailyBean;
  * @author AYPUERTA03-0347
  */
 public interface DailyDailyServicioIface {
-        void Accion(DailyDailyBean bean);
+
+    void Accion(DailyDailyBean bean);
+    
+    void cargaInial(DailyDailyBean bean);
 }

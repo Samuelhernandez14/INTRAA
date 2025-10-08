@@ -13,7 +13,7 @@ import java.util.Date;
  */
 public class DailyDia {
     private Integer id;
-    private DailyDaily dailyDaily;
+    private DailyDailys dailyDaily;
     private Area area;
     private Date fecha;
 
@@ -24,7 +24,7 @@ public class DailyDia {
         this.id = id;
     }
 
-    public DailyDia(Integer id, DailyDaily dailyDaily, Area area, Date fecha) {
+    public DailyDia(Integer id, DailyDailys dailyDaily, Area area, Date fecha) {
         this.id = id;
         this.dailyDaily = dailyDaily;
         this.area = area;
@@ -39,11 +39,11 @@ public class DailyDia {
         this.id = id;
     }
 
-    public DailyDaily getDailyDaily() {
+    public DailyDailys getDailyDaily() {
         return dailyDaily;
     }
 
-    public void setDailyDaily(DailyDaily dailyDaily) {
+    public void setDailyDaily(DailyDailys dailyDaily) {
         this.dailyDaily = dailyDaily;
     }
 
