@@ -5,11 +5,15 @@
 package com.saviasaludeps.intrasavia.web.dailys.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.dailys.DailyDailys;
+import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.negocio.dailys.DailyDailyRemoto;
+import com.saviasaludeps.intrasavia.negocio.registro.AreaRemoto;
 import com.saviasaludeps.intrasavia.web.dailys.bean.DailyDailyBean;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.util.HashMap;
+import java.util.List;
 
 /**
  *
@@ -19,6 +23,10 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
 
     private DailyDailyRemoto getDailyDailyRemoto() throws Exception {
         return (DailyDailyRemoto) RemotoEJB.getEJBRemoto("DailyDailyServicio", DailyDailyRemoto.class.getName());
+    }
+
+    private AreaRemoto getAreaRemoto() throws Exception {
+        return (AreaRemoto) com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB.getEJBRemoto("AreaServicio", AreaRemoto.class.getName());
     }
 
     public void Accion(DailyDailyBean bean) {
@@ -63,10 +71,14 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
     }
 
     private void crear(DailyDailyBean bean) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        try {
+            bean.setObjeto(new DailyDailys());
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
     }
 
-    private void ver(DailyDailyBean bean){
+    private void ver(DailyDailyBean bean) {
         try {
             DailyDailys daily = getDailyDailyRemoto().consultar(bean.getObjeto().getId());
             bean.setObjeto(daily);
@@ -93,7 +105,18 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
 
     @Override
     public void cargaInial(DailyDailyBean bean) {
-        
+        try {
+            //CARGAR AREAS
+            HashMap<Integer, Area> hashAreas = new HashMap();
+            List<Area> listaAreas = getAreaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
+            for (Area area : listaAreas) {
+                hashAreas.put(area.getId(), area);
+            }
+            bean.setListaAreas(listaAreas);
+            bean.setHashAreas(hashAreas);
+        } catch (Exception e) {
+            bean.addError("Errror al consultar el listado de areas");
+        }
     }
 
 }

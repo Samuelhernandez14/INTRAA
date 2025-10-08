@@ -1745,7 +1745,7 @@
                 </p:scrollPanel> 
             </p:dialog>
             <!-- Asignar -->
-            <p:dialog header="Asignar" widgetVar="dialogoAsignar" appendTo="@(body)" closable="false" modal="true" style="max-width:1080px;" width="40%" height="280px" dynamic="true">
+            <p:dialog header="Asignar" widgetVar="dialogoAsignar" appendTo="@(body)" closable="false" modal="true" styleClass="fullscreen-dialog" dynamic="true">
                 <h:form id="frmAsignar">
                     <p:scrollPanel mode="native" style="height:auto;">
                         <p:panelGrid id="panelTarea" style="width:100%;margin:10px 0px;">
@@ -1786,8 +1786,6 @@
 
                         </p:panelGrid>
 
-
-                    </p:scrollPanel>
                     <p:panelGrid  style="width:100%;margin:10px 0px">
                         <f:facet name="footer">
                             <p:row>
@@ -1800,6 +1798,8 @@
                             </p:row>
                         </f:facet>
                     </p:panelGrid>
+                    </p:scrollPanel>
+
                 </h:form>
             </p:dialog>
             <!-- Reasignar -->

@@ -7,9 +7,12 @@ package com.saviasaludeps.intrasavia.web.dailys.bean;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import static com.saviasaludeps.intrasavia.dominio.administracion.Modulo.ID_DAILY;
 import com.saviasaludeps.intrasavia.dominio.dailys.DailyDailys;
+import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.web.dailys.servicio.DailyDailyServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.PostConstruct;
@@ -33,6 +36,10 @@ public class DailyDailyBean extends Url {
     private List<DailyDailys> registros;
     private LazyDataModel<DailyDailys> lazyDaily;
 
+    // Listado de las areas 
+    private List<Area> listaAreas;
+    private HashMap<Integer, Area> hashAreas;
+
     // Variables periocidad y dias 
     private static final char UNICA = '0';
     private static final char DIARIA = '1';
@@ -50,7 +57,9 @@ public class DailyDailyBean extends Url {
     private static final char VIERNES = '5';
     private static final char SABADO = '6';
 
-    //Areas
+    private HashMap<String, String> dias;
+    private HashMap<String, String> periodicidad;
+
     public DailyDailyBean() {
         this.objeto = new DailyDailys();
         Modulo mod = super.validarModulo(ID_DAILY);
@@ -81,9 +90,9 @@ public class DailyDailyBean extends Url {
             };
         }
     }
-    
+
     @PostConstruct
-    public void postConstruct(){
+    public void postConstruct() {
         getDailyDailyServicio().cargaInial(this);
         listar();
     }
@@ -112,12 +121,23 @@ public class DailyDailyBean extends Url {
             PrimeFaces.current().ajax().update("frmVer");
             PrimeFaces.current().executeScript("PF('dialogoVer').show()");
         }
+        procesoFinal();
+    }
+
+    public void crear() {
+        super.setAccion(ACCION_CREAR);
+        getDailyDailyServicio().Accion(this);
+        PrimeFaces.current().ajax().update("frmCrear");
+        PrimeFaces.current().executeScript("PF('dialogoCrear').show()");
+        procesoFinal();
     }
 
     private void procesoFinal() {
         if (!super.isError()) {
             switch (getAccion()) {
                 case Url.ACCION_CREAR:
+                    crearLog(getObjeto().toString());
+                    break;
                 case Url.ACCION_EDITAR:
                     break;
                 case Url.ACCION_GUARDAR:
@@ -127,6 +147,9 @@ public class DailyDailyBean extends Url {
                 case Url.ACCION_LISTAR:
                     crearLog(getObjeto().toString());
                     PrimeFaces.current().ajax().update("frmDailys");
+                    break;
+                case Url.ACCION_VER:
+                    crearLog(getObjeto().toString());
                     break;
             }
         }
@@ -221,6 +244,27 @@ public class DailyDailyBean extends Url {
         return resultado.toString();
     }
 
+    private void inicializarDias() {
+        dias = new HashMap<String, String>();
+        dias.put(String.valueOf(DOMINGO), "Domingo");
+        dias.put(String.valueOf(LUNES), "Lunes");
+        dias.put(String.valueOf(MARTES), "Martes");
+        dias.put(String.valueOf(MIERCOLES), "Miércoles");
+        dias.put(String.valueOf(JUEVES), "Jueves");
+        dias.put(String.valueOf(VIERNES), "Viernes");
+        dias.put(String.valueOf(SABADO), "Sábado");
+    }
+    
+        private void inicializarPeriodicidad() {
+        periodicidad = new HashMap<String, String>();
+        periodicidad.put(String.valueOf(UNICA), "Unica");
+        periodicidad.put(String.valueOf(DIARIA), "Diaria");
+        periodicidad.put(String.valueOf(SEMANAL), "Semanal");
+        periodicidad.put(String.valueOf(MENSUAL), "Mensual");
+        periodicidad.put(String.valueOf(TRIMESTRAL), "Trimestral");
+        periodicidad.put(String.valueOf(SEMESTRAL), "Semestral");
+        periodicidad.put(String.valueOf(ANUAL), "Anual");
+    }
 
     /*----------------------
      * GETTERS AND SETTERS--
@@ -265,5 +309,47 @@ public class DailyDailyBean extends Url {
     public void setLazyDaily(LazyDataModel<DailyDailys> lazyDaily) {
         this.lazyDaily = lazyDaily;
     }
+
+    public List<Area> getListaAreas() {
+        return listaAreas;
+    }
+
+    public void setListaAreas(List<Area> listaAreas) {
+        this.listaAreas = listaAreas;
+    }
+
+    public HashMap<Integer, Area> getHashAreas() {
+        return hashAreas;
+    }
+
+    public void setHashAreas(HashMap<Integer, Area> hashAreas) {
+        this.hashAreas = hashAreas;
+    }
+
+    public HashMap<String, String> getDias() {
+         if (dias == null) {
+            inicializarDias();
+        }
+        return dias;
+    }
+
+    public void setDias(HashMap<String, String> dias) {
+        this.dias = dias;
+    }
+
+    public HashMap<String, String> getPeriodicidad() {
+        if(periodicidad == null){
+            inicializarPeriodicidad();
+        }
+        return periodicidad;
+    }
+
+    public void setPeriodicidad(HashMap<String, String> periodicidad) {
+        this.periodicidad = periodicidad;
+    }
+    
+    
+    
+    
 
 }

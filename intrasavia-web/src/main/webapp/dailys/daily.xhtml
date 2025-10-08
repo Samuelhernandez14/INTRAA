@@ -23,7 +23,7 @@
                 <p:toolbar>
                     <f:facet name="right">
                         <p:commandButton rendered="#{dailyDailyBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{dailyDailyBean.refrescar()}" icon="ui-icon-refresh"/>
-                        <p:commandButton rendered="#{dailyDailyBean.accionCrear}" title="Crear" actionListener="#{dailyDailyBean.crear}" icon="ui-icon-document"/>
+                        <p:commandButton rendered="#{dailyDailyBean.accionCrear}" title="Crear" actionListener="#{dailyDailyBean.crear()}" icon="ui-icon-document"/>
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable var="obj" value="#{dailyDailyBean.lazyDaily}" paginator="true" rows="#{dailyDailyBean.tamanoPagina}"
@@ -93,13 +93,69 @@
 
                             </p:dataTable>
                         </p:panel>
+                        <p:panelGrid  style="width:100%;margin:10px 0px">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center;">
+                                            <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true" />
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
                     </h:form>
 
                 </p:dialog>
                 <!-- Dialogo Crear -->
                 <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true"  draggable="false" resizable="false"
                           styleClass="fullscreen-dialog" closable="true" dynamic="true">
+                    <h:form id="frmCrear">
+                        <p:panel id="pnlDaily" header="Daily" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                            <p:panelGrid id="panelDaily" style="width: 100%; margin: 10px 0px;">
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-4">
+                                        <p:outputLabel value="Nombre"/>
+                                    </p:column>
+                                    <p:column class="ui-g-8">
+                                        <p:outputLabel value="Nombre"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-4">
+                                        <p:outputLabel value="Area" for="area" />                            
+                                    </p:column>
+                                    <p:column class="ui-g-8">
+                                        <p:selectOneMenu id="area" label="Area" value="#{dailyDailyBean.objeto.area}" editable="fase"  required="true" filter="true" filterMatchMode="contains" converter="areaConverterPersona" style="width: 99%">  
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                            <f:selectItems value="#{dailyDailyBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
+                                        </p:selectOneMenu>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-4">
+                                        <p:outputLabel value="Dias" />                            
+                                    </p:column>
+                                    <p:column class="ui-g-8">
+                                        <p:selectManyCheckbox id="dias" value="#{dailyDailyBean.objeto.dias}" layout="lineDirection">
+                                            <f:selectItems value="#{dailyDailyBean.dias}" var="dia" itemLabel="#{dia}" itemValue="#{dia}" />
+                                        </p:selectManyCheckbox>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-4">
+                                        <p:outputLabel value="Periodicidad" />                            
+                                    </p:column>
+                                    <p:column class="ui-g-8">
+                                        <p:selectManyCheckbox id="periodicidad" value="#{dailyDailyBean.objeto.dias}" layout="lineDirection">
+                                            <f:selectItems value="#{dailyDailyBean.periodicidad}" var="periodicidad" itemLabel="#{periodicidad}" itemValue="#{periodicidad}" />
+                                        </p:selectManyCheckbox>
+                                    </p:column>
+                                </p:row>
+                            </p:panelGrid>
 
+                        </p:panel>
+                    </h:form>
                 </p:dialog>
             </h:form>
         </center>
