@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author sgiraldov
+ * @author stive
  */
 @Entity
 @Table(name = "gn_usuarios")
@@ -61,9 +61,6 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "GnUsuarios.findByTerminalModifica", query = "SELECT g FROM GnUsuarios g WHERE g.terminalModifica = :terminalModifica"),
     @NamedQuery(name = "GnUsuarios.findByFechaHoraModifica", query = "SELECT g FROM GnUsuarios g WHERE g.fechaHoraModifica = :fechaHoraModifica")})
 public class GnUsuarios implements Serializable {
-
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosId", fetch = FetchType.LAZY)
-    private List<DailyRegistros> dailyRegistrosList;
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -153,6 +150,8 @@ public class GnUsuarios implements Serializable {
     private Date fechaHoraModifica;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosId", fetch = FetchType.LAZY)
     private List<GnRolesUsuario> gnRolesUsuarioList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosId", fetch = FetchType.LAZY)
+    private List<DailyRegistros> dailyRegistrosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosIdResponsable", fetch = FetchType.LAZY)
     private List<MsTikets> msTiketsList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosIdAsignado", fetch = FetchType.LAZY)
@@ -381,6 +380,15 @@ public class GnUsuarios implements Serializable {
     }
 
     @XmlTransient
+    public List<DailyRegistros> getDailyRegistrosList() {
+        return dailyRegistrosList;
+    }
+
+    public void setDailyRegistrosList(List<DailyRegistros> dailyRegistrosList) {
+        this.dailyRegistrosList = dailyRegistrosList;
+    }
+
+    @XmlTransient
     public List<MsTikets> getMsTiketsList() {
         return msTiketsList;
     }
@@ -456,15 +464,6 @@ public class GnUsuarios implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GnUsuarios[ id=" + id + " ]";
-    }
-
-    @XmlTransient
-    public List<DailyRegistros> getDailyRegistrosList() {
-        return dailyRegistrosList;
-    }
-
-    public void setDailyRegistrosList(List<DailyRegistros> dailyRegistrosList) {
-        this.dailyRegistrosList = dailyRegistrosList;
     }
     
 }

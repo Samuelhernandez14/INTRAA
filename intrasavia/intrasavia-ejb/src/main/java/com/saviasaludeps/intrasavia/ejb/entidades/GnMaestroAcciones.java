@@ -25,7 +25,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author sgiraldov
+ * @author stive
  */
 @Entity
 @Table(name = "gn_maestro_acciones")

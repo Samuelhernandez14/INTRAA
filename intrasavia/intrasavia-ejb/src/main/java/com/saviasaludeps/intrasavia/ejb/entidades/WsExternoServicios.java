@@ -26,7 +26,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author sgiraldov
+ * @author stive
  */
 @Entity
 @Table(name = "ws_externo_servicios")

@@ -40,6 +40,7 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "DailyDaily.findById", query = "SELECT d FROM DailyDaily d WHERE d.id = :id"),
     @NamedQuery(name = "DailyDaily.findByPeriodicidad", query = "SELECT d FROM DailyDaily d WHERE d.periodicidad = :periodicidad"),
     @NamedQuery(name = "DailyDaily.findByDias", query = "SELECT d FROM DailyDaily d WHERE d.dias = :dias"),
+    @NamedQuery(name = "DailyDaily.findByNombre", query = "SELECT d FROM DailyDaily d WHERE d.nombre = :nombre"),
     @NamedQuery(name = "DailyDaily.findByUsuarioCrea", query = "SELECT d FROM DailyDaily d WHERE d.usuarioCrea = :usuarioCrea"),
     @NamedQuery(name = "DailyDaily.findByTerminalCrea", query = "SELECT d FROM DailyDaily d WHERE d.terminalCrea = :terminalCrea"),
     @NamedQuery(name = "DailyDaily.findByFechaHoraCrea", query = "SELECT d FROM DailyDaily d WHERE d.fechaHoraCrea = :fechaHoraCrea"),
@@ -59,6 +60,9 @@ public class DailyDaily implements Serializable {
     @Size(max = 8)
     @Column(name = "dias")
     private String dias;
+    @Size(max = 128)
+    @Column(name = "nombre")
+    private String nombre;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
@@ -80,11 +84,11 @@ public class DailyDaily implements Serializable {
     @Size(max = 16)
     @Column(name = "terminal_modifica")
     private String terminalModifica;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "dailyDailyId", fetch = FetchType.LAZY)
-    private List<DailyDias> dailyDiasList;
     @JoinColumn(name = "int_areas_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private IntAreas intAreasId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "dailyDailyId", fetch = FetchType.LAZY)
+    private List<DailyDias> dailyDiasList;
 
     public DailyDaily() {
     }
@@ -122,6 +126,14 @@ public class DailyDaily implements Serializable {
 
     public void setDias(String dias) {
         this.dias = dias;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
     }
 
     public String getUsuarioCrea() {
@@ -164,6 +176,14 @@ public class DailyDaily implements Serializable {
         this.terminalModifica = terminalModifica;
     }
 
+    public IntAreas getIntAreasId() {
+        return intAreasId;
+    }
+
+    public void setIntAreasId(IntAreas intAreasId) {
+        this.intAreasId = intAreasId;
+    }
+
     @XmlTransient
     public List<DailyDias> getDailyDiasList() {
         return dailyDiasList;
@@ -171,14 +191,6 @@ public class DailyDaily implements Serializable {
 
     public void setDailyDiasList(List<DailyDias> dailyDiasList) {
         this.dailyDiasList = dailyDiasList;
-    }
-
-    public IntAreas getIntAreasId() {
-        return intAreasId;
-    }
-
-    public void setIntAreasId(IntAreas intAreasId) {
-        this.intAreasId = intAreasId;
     }
 
     @Override

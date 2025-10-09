@@ -7,7 +7,6 @@ package com.saviasaludeps.intrasavia.ejb.servicios.administracion;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.historico.HistDescarga;
-import com.saviasaludeps.intrasavia.ejb.entidades.GnUsuarios;
 import com.saviasaludeps.intrasavia.ejb.entidades.HistDescargas;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.administracion.HistDescargasRemoto;

@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author sgiraldov
+ * @author stive
  */
 @Entity
 @Table(name = "int_personas")
@@ -75,11 +75,6 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "IntPersonas.findByTerminalModifica", query = "SELECT i FROM IntPersonas i WHERE i.terminalModifica = :terminalModifica"),
     @NamedQuery(name = "IntPersonas.findByFechaHoraModifica", query = "SELECT i FROM IntPersonas i WHERE i.fechaHoraModifica = :fechaHoraModifica")})
 public class IntPersonas implements Serializable {
-
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId", fetch = FetchType.LAZY)
-    private List<DailyTareas> dailyTareasList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasIdCrea", fetch = FetchType.LAZY)
-    private List<DailyTareas> dailyTareasList1;
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -236,6 +231,10 @@ public class IntPersonas implements Serializable {
     private List<IntRecursos> intRecursosList;
     @OneToMany(mappedBy = "personasId", fetch = FetchType.LAZY)
     private List<IntSistemaModulos> intSistemaModulosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId", fetch = FetchType.LAZY)
+    private List<DailyTareas> dailyTareasList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasIdCrea", fetch = FetchType.LAZY)
+    private List<DailyTareas> dailyTareasList1;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId", fetch = FetchType.LAZY)
     private List<IntPersonaHistoricos> intPersonaHistoricosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId", fetch = FetchType.LAZY)
@@ -686,6 +685,24 @@ public class IntPersonas implements Serializable {
     }
 
     @XmlTransient
+    public List<DailyTareas> getDailyTareasList() {
+        return dailyTareasList;
+    }
+
+    public void setDailyTareasList(List<DailyTareas> dailyTareasList) {
+        this.dailyTareasList = dailyTareasList;
+    }
+
+    @XmlTransient
+    public List<DailyTareas> getDailyTareasList1() {
+        return dailyTareasList1;
+    }
+
+    public void setDailyTareasList1(List<DailyTareas> dailyTareasList1) {
+        this.dailyTareasList1 = dailyTareasList1;
+    }
+
+    @XmlTransient
     public List<IntPersonaHistoricos> getIntPersonaHistoricosList() {
         return intPersonaHistoricosList;
     }
@@ -849,24 +866,6 @@ public class IntPersonas implements Serializable {
     @Override
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.IntPersonas[ id=" + id + " ]";
-    }
-
-    @XmlTransient
-    public List<DailyTareas> getDailyTareasList() {
-        return dailyTareasList;
-    }
-
-    public void setDailyTareasList(List<DailyTareas> dailyTareasList) {
-        this.dailyTareasList = dailyTareasList;
-    }
-
-    @XmlTransient
-    public List<DailyTareas> getDailyTareasList1() {
-        return dailyTareasList1;
-    }
-
-    public void setDailyTareasList1(List<DailyTareas> dailyTareasList1) {
-        this.dailyTareasList1 = dailyTareasList1;
     }
     
 }
