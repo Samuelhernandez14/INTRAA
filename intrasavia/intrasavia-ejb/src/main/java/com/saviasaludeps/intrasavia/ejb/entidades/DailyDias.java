@@ -76,14 +76,14 @@ public class DailyDias implements Serializable {
     @Size(max = 16)
     @Column(name = "terminal_modifica")
     private String terminalModifica;
-    @JoinColumn(name = "int_areas_id", referencedColumnName = "id")
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    private IntAreas intAreasId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "dailyDiasId", fetch = FetchType.LAZY)
+    private List<DailyRegistros> dailyRegistrosList;
     @JoinColumn(name = "daily_daily_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private DailyDaily dailyDailyId;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "dailyDiasId", fetch = FetchType.LAZY)
-    private List<DailyRegistros> dailyRegistrosList;
+    @JoinColumn(name = "int_areas_id", referencedColumnName = "id")
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    private IntAreas intAreasId;
 
     public DailyDias() {
     }
@@ -155,12 +155,13 @@ public class DailyDias implements Serializable {
         this.terminalModifica = terminalModifica;
     }
 
-    public IntAreas getIntAreasId() {
-        return intAreasId;
+    @XmlTransient
+    public List<DailyRegistros> getDailyRegistrosList() {
+        return dailyRegistrosList;
     }
 
-    public void setIntAreasId(IntAreas intAreasId) {
-        this.intAreasId = intAreasId;
+    public void setDailyRegistrosList(List<DailyRegistros> dailyRegistrosList) {
+        this.dailyRegistrosList = dailyRegistrosList;
     }
 
     public DailyDaily getDailyDailyId() {
@@ -171,13 +172,12 @@ public class DailyDias implements Serializable {
         this.dailyDailyId = dailyDailyId;
     }
 
-    @XmlTransient
-    public List<DailyRegistros> getDailyRegistrosList() {
-        return dailyRegistrosList;
+    public IntAreas getIntAreasId() {
+        return intAreasId;
     }
 
-    public void setDailyRegistrosList(List<DailyRegistros> dailyRegistrosList) {
-        this.dailyRegistrosList = dailyRegistrosList;
+    public void setIntAreasId(IntAreas intAreasId) {
+        this.intAreasId = intAreasId;
     }
 
     @Override
