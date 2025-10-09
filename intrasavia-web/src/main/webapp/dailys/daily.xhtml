@@ -85,11 +85,18 @@
                             </p:panelGrid>
                         </p:panel>
                         <p:panel id="pnlDias" header="Dias">
-                            <p:dataTable emptyMessage="No se encontraron registros"
-                                         currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
-                                         paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                                         rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
-                                         widgetVar="tablaWidget" >
+                            <p:dataTable 
+                                var="obj" value="#{dailyDailyBean.lazyDia}" rowKey="#{obj.id}"
+                                rows="10" paginator="true"
+                                emptyMessage="No se encontraron registros"
+                                currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                                paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
+                                widgetVar="tablaWidget" >
+
+                                <p:column headerText="Fecha" sortBy="#{obj.fecha}">
+                                    <h:outputText value="#{obj.fecha}"/>
+                                </p:column>
 
                             </p:dataTable>
                         </p:panel>

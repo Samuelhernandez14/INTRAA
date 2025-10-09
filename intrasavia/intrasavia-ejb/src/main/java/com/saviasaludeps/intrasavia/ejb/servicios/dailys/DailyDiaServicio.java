@@ -4,10 +4,228 @@
  */
 package com.saviasaludeps.intrasavia.ejb.servicios.dailys;
 
+import com.saviasaludeps.intrasavia.dominio.dailys.DailyDailys;
+import com.saviasaludeps.intrasavia.dominio.dailys.DailyDia;
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.dominio.registro.Area;
+import com.saviasaludeps.intrasavia.ejb.entidades.DailyDaily;
+import com.saviasaludeps.intrasavia.ejb.entidades.DailyDias;
+import com.saviasaludeps.intrasavia.ejb.entidades.IntAreas;
+import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
+import com.saviasaludeps.intrasavia.negocio.dailys.DailyDiaRemoto;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import javax.ejb.Local;
+import javax.ejb.Remote;
+import javax.ejb.Stateless;
+import javax.persistence.NoResultException;
+import javax.persistence.Query;
+
 /**
  *
  * @author AYPUERTA03-0347
  */
-public class DailyDiaServicio {
-    
+@Stateless
+@Remote(DailyDiaRemoto.class)
+@Local(DailyDiaLocal.class)
+public class DailyDiaServicio extends GenericoServicio implements DailyDiaLocal, DailyDiaRemoto {
+
+    @Override
+    public int consultarCantidadLista(ParamConsulta paramConsulta) throws java.lang.Exception {
+        int cant = 0;
+        try {
+            String strQuery = "SELECT COUNT(d) FROM DailyDias d "
+                    + "WHERE 1 = 1";
+
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "id":
+                            strQuery += " AND d.id " + (String) e.getValue() + " ";
+                            break;
+                        case "intAreasId":
+                            strQuery += " AND d.intAreasId.id " + (String) e.getValue() + " ";
+                            break;
+                        case "dailyDailyId":
+                            strQuery += " AND d.dailyDailyId.id " + (String) e.getValue() + " ";
+                            break;
+                    }
+                }
+            }
+
+            Query query = getEntityManager().createQuery(strQuery);
+
+            cant = (int) (long) query.getSingleResult();
+        } catch (NoResultException e) {
+            cant = 0;
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+
+        return cant;
+    }
+
+    @Override
+    public List<DailyDia> consultarLista(ParamConsulta paramConsulta) throws java.lang.Exception {
+        List<DailyDia> listResult = new ArrayList();
+        try {
+            String strQuery = "FROM DailyDias d "
+                    + "WHERE 1 = 1";
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "id":
+                            strQuery += " AND d.id " + (String) e.getValue() + " ";
+                            break;
+                        case "intAreasId":
+                            strQuery += " AND d.intAreasId.id " + (String) e.getValue() + " ";
+                            break;
+                        case "dailyDailyId":
+                            strQuery += " AND d.dailyDailyId.id " + (String) e.getValue() + " ";
+                            break;
+                    }
+                }
+            }
+
+            strQuery += " ORDER BY ";
+            if (paramConsulta.getOrden() != null) {
+                strQuery += "d." + paramConsulta.getOrden() + " "
+                        + (paramConsulta.isAscendente() ? "ASC" : "DESC");
+            } else {
+                strQuery += "d.fecha DESC";
+            }
+
+            Query query = getEntityManager().createQuery(strQuery);
+
+            List<DailyDias> list = query
+                    .setFirstResult(paramConsulta.getPrimerRegistro())
+                    .setMaxResults(paramConsulta.getRegistrosPagina())
+                    .getResultList();
+
+            for (DailyDias per : list) {
+                DailyDia dailyDia = castEntidadNegocio(per);
+                listResult.add(dailyDia);
+            }
+
+        } catch (NoResultException e) {
+            listResult = new ArrayList();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+
+    }
+
+    @Override
+    public DailyDia consultar(int id) throws java.lang.Exception {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    @Override
+    public int insertar(DailyDia obj) throws java.lang.Exception {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    @Override
+    public void actualizar(DailyDia obj) throws java.lang.Exception {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    @Override
+    public DailyDia eliminar(int id) throws java.lang.Exception {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    // En DailyDiaServicio.java - implementar métodos simples
+    @Override
+    public int consultarCantidadPorDaily(int dailyId) throws Exception {
+        try {
+            String strQuery = "SELECT COUNT(d) FROM DailyDias d WHERE d.dailyDailyId.id = :dailyId";
+            Query query = getEntityManager().createQuery(strQuery);
+            query.setParameter("dailyId", dailyId);
+            return (int) (long) query.getSingleResult();
+        } catch (Exception e) {
+            System.err.println("Error consultando cantidad por daily: " + e.getMessage());
+            return 0;
+        } finally {
+            cerrarEntityManager();
+        }
+    }
+
+    @Override
+    public List<DailyDia> consultarListaPorDaily(int dailyId, int primerRegistro, int registrosPagina) throws Exception {
+        List<DailyDia> listResult = new ArrayList<>();
+        try {
+            String strQuery = "FROM DailyDias d WHERE d.dailyDailyId.id = :dailyId ORDER BY d.fecha DESC";
+
+            Query query = getEntityManager().createQuery(strQuery);
+            query.setParameter("dailyId", dailyId);
+
+            // Aplicar paginación
+            if (registrosPagina > 0) {
+                query.setFirstResult(primerRegistro);
+                query.setMaxResults(registrosPagina);
+            }
+
+            List<DailyDias> list = query.getResultList();
+
+            for (DailyDias per : list) {
+                DailyDia dailyDia = castEntidadNegocio(per);
+                listResult.add(dailyDia);
+            }
+
+        } catch (Exception e) {
+            System.err.println("Error consultando lista por daily: " + e.getMessage());
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
+    }
+
+    public static DailyDia castEntidadNegocio(DailyDias per) {
+        if (per == null) {
+            return null;
+        }
+
+        DailyDia obj = new DailyDia();
+        obj.setId(per.getId());
+        obj.setFecha(per.getFecha());
+
+        return obj;
+    }
+
+    public static Area castEntidadNegocioArea(IntAreas per) {
+        if (per == null) {
+            return null;
+        }
+
+        Area obj = new Area();
+        obj.setId(per.getId());
+        obj.setNombre(per.getNombre());
+        obj.setDescripcion(per.getDescripcion());
+        return obj;
+    }
+
+    public static DailyDailys castEntidadNegocioDailyDaily(DailyDaily per) {
+        if (per == null) {
+            return null;
+        }
+
+        DailyDailys obj = new DailyDailys();
+        obj.setId(per.getId());
+        obj.setDias(per.getDias());
+        obj.setPeriodicidad(per.getPeriodicidad());
+
+        // Manejar área del daily si está cargada
+        if (per.getIntAreasId() != null) {
+            obj.setArea(castEntidadNegocioArea(per.getIntAreasId()));
+        }
+
+        return obj;
+    }
 }

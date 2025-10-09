@@ -5,8 +5,11 @@
 package com.saviasaludeps.intrasavia.web.dailys.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.dailys.DailyDailys;
+import com.saviasaludeps.intrasavia.dominio.dailys.DailyDia;
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.negocio.dailys.DailyDailyRemoto;
+import com.saviasaludeps.intrasavia.negocio.dailys.DailyDiaRemoto;
 import com.saviasaludeps.intrasavia.negocio.registro.AreaRemoto;
 import com.saviasaludeps.intrasavia.web.dailys.bean.DailyDailyBean;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
@@ -25,10 +28,15 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
         return (DailyDailyRemoto) RemotoEJB.getEJBRemoto("DailyDailyServicio", DailyDailyRemoto.class.getName());
     }
 
+    private DailyDiaRemoto getDailyDiaRemoto() throws Exception {
+        return (DailyDiaRemoto) RemotoEJB.getEJBRemoto("DailyDiaServicio", DailyDiaRemoto.class.getName());
+    }
+
     private AreaRemoto getAreaRemoto() throws Exception {
         return (AreaRemoto) com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB.getEJBRemoto("AreaServicio", AreaRemoto.class.getName());
     }
 
+    @Override
     public void Accion(DailyDailyBean bean) {
         if (super.ValidarSesion(bean)) {
             switch (bean.getAccion()) {
@@ -37,15 +45,18 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
                     break;
                 case Url.ACCION_VER:
                     ver(bean);
+                    //listarDias(bean);
                     break;
                 case Url.ACCION_CREAR:
                     crear(bean);
+                    listarDias(bean);
                     break;
                 case Url.ACCION_GUARDAR:
                     guardar(bean);
                     break;
                 case Url.ACCION_EDITAR:
                     editar(bean);
+                    listarDias(bean);
                     break;
                 case Url.ACCION_MODIFICAR:
                     modificar(bean);
@@ -67,6 +78,26 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
             bean.setRegistros(getDailyDailyRemoto().consultarLista(bean.getParamConsulta()));
         } catch (Exception e) {
             bean.addError(e.getMessage());
+        }
+    }
+
+    private void listarDias(DailyDailyBean bean) {
+        try {
+            int dailyId = bean.getObjeto().getId();
+
+            // Usar métodos simples sin ParamConsulta
+            int cantidad = getDailyDiaRemoto().consultarCantidadPorDaily(dailyId);
+            bean.getParamConsultaDias().setCantidadRegistros(cantidad);
+
+            List<DailyDia> lista = getDailyDiaRemoto().consultarListaPorDaily(
+                    dailyId,
+                    bean.getParamConsultaDias().getPrimerRegistro(),
+                    10
+            );
+            bean.setListaDias(lista);
+
+        } catch (Exception e) {
+            bean.addError("Error al cargar los días: " + e.getMessage());
         }
     }
 

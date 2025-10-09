@@ -5,12 +5,10 @@
 package com.saviasaludeps.intrasavia.ejb.servicios.dailys;
 
 import com.saviasaludeps.intrasavia.dominio.dailys.DailyDailys;
-import com.saviasaludeps.intrasavia.dominio.dailys.DailyTarea;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.ejb.entidades.DailyDaily;
 import com.saviasaludeps.intrasavia.ejb.entidades.IntAreas;
-import static com.saviasaludeps.intrasavia.ejb.servicios.dailys.DailyRegistroServicio.castEntidadNegocio;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.dailys.DailyDailyRemoto;
 import java.util.ArrayList;

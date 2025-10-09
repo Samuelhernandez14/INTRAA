@@ -7,6 +7,8 @@ package com.saviasaludeps.intrasavia.web.dailys.bean;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import static com.saviasaludeps.intrasavia.dominio.administracion.Modulo.ID_DAILY;
 import com.saviasaludeps.intrasavia.dominio.dailys.DailyDailys;
+import com.saviasaludeps.intrasavia.dominio.dailys.DailyDia;
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.web.dailys.servicio.DailyDailyServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
@@ -36,6 +38,13 @@ public class DailyDailyBean extends Url {
     private List<DailyDailys> registros;
     private LazyDataModel<DailyDailys> lazyDaily;
 
+    // Dias
+    private ParamConsulta paramConsultaDias;
+    private List<DailyDia> listaDias;
+    private HashMap<Integer, DailyDia> hashDias;
+    private LazyDataModel<DailyDia> lazyDia;
+    private DailyDia dia;
+
     // Listado de las areas 
     private List<Area> listaAreas;
     private HashMap<Integer, Area> hashAreas;
@@ -62,14 +71,16 @@ public class DailyDailyBean extends Url {
 
     public DailyDailyBean() {
         this.objeto = new DailyDailys();
+        this.paramConsultaDias = new ParamConsulta();
         Modulo mod = super.validarModulo(ID_DAILY);
         if (mod == null || getConexion().getUsuario().getPersona() == null || (getConexion().getUsuario().getPersona().isModProyectos() == false)) {
             super.redireccionar("/intrasavia/home.faces");
         } else {
             super.setModulo(mod);
             super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
+             lazyDaily = new LazyDataModel<DailyDailys>() {
+                private List<DailyDailys> dailys;
 
-            lazyDaily = new LazyDataModel<DailyDailys>() {
                 @Override
                 public int count(Map<String, FilterMeta> filtros) {
                     return getParamConsulta().getCantidadRegistros();
@@ -85,6 +96,62 @@ public class DailyDailyBean extends Url {
                     registros = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
                     return registros;
+                }
+
+                @Override
+                public String getRowKey(DailyDailys vendedor) {
+                    return vendedor.getId().toString();
+                }
+
+                @Override
+                public DailyDailys getRowData(String vendedorId) {
+                    Integer id = Integer.valueOf(vendedorId);
+                    for (DailyDailys vendedor : dailys) {
+                        if (id.equals(vendedor.getId())) {
+                            return vendedor;
+                        }
+                    }
+                    return null;
+                }
+
+            };
+
+            //Lazy dias
+            lazyDia = new LazyDataModel<DailyDia>() {
+                private List<DailyDia> dias2;
+
+                @Override
+                public int count(Map<String, FilterMeta> filterBy) {
+                    return getParamConsultaDias().getCantidadRegistros();
+                }
+
+                @Override
+                public List<DailyDia> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
+                    getParamConsultaDias().setPrimerRegistro(primerRegistro);
+                    getParamConsultaDias().setRegistrosPagina(registrosPagina);
+                    getParamConsultaDias().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
+                    getParamConsultaDias().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
+                    refrescarDias();
+                    listaDias = getListaDias();
+                    setRowCount(getParamConsultaDias().getCantidadRegistros());
+                    return listaDias;
+
+                }
+
+                @Override
+                public String getRowKey(DailyDia vendedor) {
+                    return vendedor.getId().toString();
+                }
+
+                @Override
+                public DailyDia getRowData(String vendedorId) {
+                    Integer id = Integer.valueOf(vendedorId);
+                    for (DailyDia vendedor : dias2) {
+                        if (id.equals(vendedor.getId())) {
+                            return vendedor;
+                        }
+                    }
+                    return null;
                 }
 
             };
@@ -106,6 +173,11 @@ public class DailyDailyBean extends Url {
         getDailyDailyServicio().Accion(this);
     }
 
+    public void refrescarDias() {
+        super.setAccion(Url.ACCION_LISTAR);
+        getDailyDailyServicio().Accion(this);
+    }
+
     public void listar() {
         super.setAccion(Url.ACCION_LISTAR);
         procesoFinal();
@@ -114,6 +186,14 @@ public class DailyDailyBean extends Url {
     public void ver(int id) {
         getObjeto().setId(id);
         super.setAccion(ACCION_VER);
+        super.setDoAccion(Url.ACCION_LISTAR);
+
+        // Configurar filtro para los días relacionados con este daily
+        if (getParamConsultaDias().getFiltros() == null) {
+            getParamConsultaDias().setFiltros(new HashMap<>());
+        }
+        getParamConsultaDias().getFiltros().put("dailyDailyId", "= " + id);
+
         getDailyDailyServicio().Accion(this);
 
         // Validamos si hay error
@@ -245,7 +325,7 @@ public class DailyDailyBean extends Url {
     }
 
     private void inicializarDias() {
-        dias = new HashMap<String, String>();
+        dias = new HashMap<>();
         dias.put(String.valueOf(DOMINGO), "Domingo");
         dias.put(String.valueOf(LUNES), "Lunes");
         dias.put(String.valueOf(MARTES), "Martes");
@@ -254,9 +334,9 @@ public class DailyDailyBean extends Url {
         dias.put(String.valueOf(VIERNES), "Viernes");
         dias.put(String.valueOf(SABADO), "Sábado");
     }
-    
-        private void inicializarPeriodicidad() {
-        periodicidad = new HashMap<String, String>();
+
+    private void inicializarPeriodicidad() {
+        periodicidad = new HashMap<>();
         periodicidad.put(String.valueOf(UNICA), "Unica");
         periodicidad.put(String.valueOf(DIARIA), "Diaria");
         periodicidad.put(String.valueOf(SEMANAL), "Semanal");
@@ -327,7 +407,7 @@ public class DailyDailyBean extends Url {
     }
 
     public HashMap<String, String> getDias() {
-         if (dias == null) {
+        if (dias == null) {
             inicializarDias();
         }
         return dias;
@@ -338,7 +418,7 @@ public class DailyDailyBean extends Url {
     }
 
     public HashMap<String, String> getPeriodicidad() {
-        if(periodicidad == null){
+        if (periodicidad == null) {
             inicializarPeriodicidad();
         }
         return periodicidad;
@@ -347,9 +427,45 @@ public class DailyDailyBean extends Url {
     public void setPeriodicidad(HashMap<String, String> periodicidad) {
         this.periodicidad = periodicidad;
     }
-    
-    
-    
-    
+
+    public ParamConsulta getParamConsultaDias() {
+        return paramConsultaDias;
+    }
+
+    public void setParamConsultaDias(ParamConsulta paramConsultaDias) {
+        this.paramConsultaDias = paramConsultaDias;
+    }
+
+    public List<DailyDia> getListaDias() {
+        return listaDias;
+    }
+
+    public void setListaDias(List<DailyDia> listaDias) {
+        this.listaDias = listaDias;
+    }
+
+    public HashMap<Integer, DailyDia> getHashDias() {
+        return hashDias;
+    }
+
+    public void setHashDias(HashMap<Integer, DailyDia> hashDias) {
+        this.hashDias = hashDias;
+    }
+
+    public LazyDataModel<DailyDia> getLazyDia() {
+        return lazyDia;
+    }
+
+    public void setLazyDia(LazyDataModel<DailyDia> lazyDia) {
+        this.lazyDia = lazyDia;
+    }
+
+    public DailyDia getDia() {
+        return dia;
+    }
+
+    public void setDia(DailyDia dia) {
+        this.dia = dia;
+    }
 
 }
