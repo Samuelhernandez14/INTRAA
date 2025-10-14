@@ -108,7 +108,9 @@
                             widgetVar="tablaWidget" >
 
                             <p:column headerText="Fecha" sortBy="#{obj.fecha}">
-                                <h:outputText value="#{obj.fecha}"/>
+                                <h:outputText value="#{obj.fecha}">
+                                    <f:convertDateTime pattern="yyyy-MM-dd" />
+                                </h:outputText>
                             </p:column>
 
                         </p:dataTable>

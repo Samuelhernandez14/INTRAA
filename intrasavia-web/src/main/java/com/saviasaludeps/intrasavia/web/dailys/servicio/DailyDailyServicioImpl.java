@@ -172,11 +172,6 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
                 return;
             }
 
-            if (daily.getArea() != null) {
-
-            } else {
-            }
-
             bean.setObjeto(daily);
 
         } catch (Exception e) {
@@ -189,6 +184,10 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
             bean.auditoriaModificar(bean.getObjeto());
             getDailyDailyRemoto().actualizar(bean.getObjeto());
             bean.addMensaje("Se actualizó un registro de manera exitosa");
+            if (bean.getDiasNuevos() != null && !bean.getDiasNuevos().isEmpty()) {
+                bean.getObjeto().getId();
+                insertarDiasDelDaily(bean, bean.getObjeto().getId());
+            }
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }

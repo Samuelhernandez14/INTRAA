@@ -312,6 +312,7 @@ public class DailyDailyBean extends Url {
         super.setAccion(ACCION_MODIFICAR);
         getDailyDailyServicio().Accion(this);
         if (!super.isError()) {
+            diasNuevos = new ArrayList<>();
             PrimeFaces.current().executeScript("PF('dialogoEditar').hide();");
         }
         procesoFinal();
@@ -368,23 +369,58 @@ public class DailyDailyBean extends Url {
     }
 
     private boolean esFechaDuplicada(Date fechaNueva) {
-        if (fechaNueva == null || diasNuevos == null || diasNuevos.isEmpty()) {
+        if (fechaNueva == null) {
             return false;
         }
 
         SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
         String fechaNuevaStr = formatter.format(fechaNueva);
 
-        for (DailyDia diaExistente : diasNuevos) {
-            if (diaExistente.getFecha() != null) {
-                String fechaExistenteStr = formatter.format(diaExistente.getFecha());
-                if (fechaNuevaStr.equals(fechaExistenteStr)) {
-                    return true;
+        // 1. Validar contra días nuevos (lista temporal)
+        if (diasNuevos != null && !diasNuevos.isEmpty()) {
+            for (DailyDia diaExistente : diasNuevos) {
+                if (diaExistente.getFecha() != null) {
+                    String fechaExistenteStr = formatter.format(diaExistente.getFecha());
+                    if (fechaNuevaStr.equals(fechaExistenteStr)) {
+                        return true; // Duplicado encontrado en días nuevos
+                    }
                 }
             }
         }
 
-        return false;
+        // 2. Validar contra días ya guardados en BD
+        if (listaDias != null && !listaDias.isEmpty()) {
+            for (DailyDia diaGuardado : listaDias) {
+                if (diaGuardado.getFecha() != null) {
+                    String fechaGuardadaStr = formatter.format(diaGuardado.getFecha());
+                    if (fechaNuevaStr.equals(fechaGuardadaStr)) {
+                        return true; // Duplicado encontrado en días guardados
+                    }
+                }
+            }
+        }
+
+        // 3. Validar contra Lazy Model (por si acaso)
+        if (lazyDia != null && getAccion() == ACCION_EDITAR) {
+            try {
+                // Obtener datos del LazyDataModel
+                List<DailyDia> diasLazy = lazyDia.load(0, 1000, null, null);
+                if (diasLazy != null) {
+                    for (DailyDia diaLazy : diasLazy) {
+                        if (diaLazy.getFecha() != null) {
+                            String fechaLazyStr = formatter.format(diaLazy.getFecha());
+                            if (fechaNuevaStr.equals(fechaLazyStr)) {
+                                return true; // Duplicado encontrado en LazyModel
+                            }
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                System.out.println("Error validando en LazyModel: " + e.getMessage());
+            }
+        }
+
+        return false; // No hay duplicados
     }
 
     public String getNombrePeriodicidad(String periodicidad) {

@@ -125,9 +125,8 @@ public class DailyDailyServicio extends GenericoServicio implements DailyDailyLo
         try {
             DailyDaily entity = (DailyDaily) getEntityManager().find(DailyDaily.class, id);
             if (entity != null) {
-                // Forzar la carga del área antes de cerrar el EntityManager
                 if (entity.getIntAreasId() != null) {
-                    entity.getIntAreasId().getNombre(); // Inicializa el proxy lazy
+                    entity.getIntAreasId().getNombre();
                 }
                 objRes = castEntidadNegocio(entity);
             }
