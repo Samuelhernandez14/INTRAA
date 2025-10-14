@@ -362,7 +362,7 @@ public class DailyDailyBean extends Url {
 
             // También limpiar el día actual si existe
             dia = null;
-            PrimeFaces.current().executeScript("PF('dialogoCrear').hide();");
+            PrimeFaces.current().executeScript("PF('dialogoCrear').hide(); PF('dialogoEditar').hide();");
         } catch (Exception e) {
             System.out.println("Error limpiando días nuevos: " + e.getMessage());
         }
