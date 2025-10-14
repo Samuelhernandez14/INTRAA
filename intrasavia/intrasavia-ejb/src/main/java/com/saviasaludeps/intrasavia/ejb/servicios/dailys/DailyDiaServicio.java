@@ -14,6 +14,7 @@ import com.saviasaludeps.intrasavia.ejb.entidades.IntAreas;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.dailys.DailyDiaRemoto;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import javax.ejb.Local;
@@ -128,7 +129,17 @@ public class DailyDiaServicio extends GenericoServicio implements DailyDiaLocal,
 
     @Override
     public int insertar(DailyDia obj) throws java.lang.Exception {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        int id = 0;
+        try {
+            id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
+            obj.setId(id);
+        } catch (Exception e) {
+            Exception(INSERTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+
+        return id;
     }
 
     @Override
@@ -227,5 +238,36 @@ public class DailyDiaServicio extends GenericoServicio implements DailyDiaLocal,
         }
 
         return obj;
+    }
+
+    public static DailyDias castNegocioEntidad(DailyDia obj) {
+        if (obj == null) {
+            return null;
+        }
+
+        DailyDias entidad = new DailyDias();
+
+        // Campos principales
+        entidad.setFecha(obj.getFecha());
+
+        // Asociar Daily
+        if (obj.getDailyDaily() != null && obj.getDailyDaily().getId() != null) {
+            DailyDaily daily = new DailyDaily();
+            daily.setId(obj.getDailyDaily().getId());
+            entidad.setDailyDailyId(daily);
+        }
+
+        // Asociar Área
+        if (obj.getArea() != null && obj.getArea().getId() != null) {
+            IntAreas area = new IntAreas();
+            area.setId(obj.getArea().getId());
+            entidad.setIntAreasId(area);
+        }
+
+        entidad.setUsuarioCrea(obj.getUsuarioCrea());
+        entidad.setTerminalCrea(obj.getTerminalCrea());
+        entidad.setFechaHoraCrea(obj.getFechaHoraCrea());
+
+        return entidad;
     }
 }

@@ -59,17 +59,14 @@ public class CalendarioBean extends Url {
 
     @PostConstruct
     public void init() {
-        System.out.println("CalendarioBean - Iniciando init()");
         try {
             lazyEventModel = new LazyScheduleModel() {
                 @Override
                 public void loadEvents(LocalDateTime start, LocalDateTime end) {
-                    System.out.println("CalendarioBean - loadEvents called with start: " + start + ", end: " + end);
                     try {
                         getParamConsulta().setParametroConsulta1(DateUtils.asDate(start));
                         getParamConsulta().setParametroConsulta2(DateUtils.asDate(end));
                         refrescar();
-                        System.out.println("CalendarioBean - Found " + (getRegistros() != null ? getRegistros().size() : 0) + " registros");
                         if (getRegistros() != null) {
                             for (GnDiaHabil obj : getRegistros()) {
                                 DefaultScheduleEvent event = DefaultScheduleEvent.builder().title("").startDate(DateUtils.asLocalDateTime(obj.getFecha())).endDate(DateUtils.asLocalDateTime(obj.getFecha())).editable(true).build();
@@ -83,7 +80,6 @@ public class CalendarioBean extends Url {
                     }
                 }
             };
-            System.out.println("CalendarioBean - LazyScheduleModel created successfully");
         } catch (Exception e) {
             System.err.println("CalendarioBean - Error in init(): " + e.getMessage());
             e.printStackTrace();
@@ -126,11 +122,9 @@ public class CalendarioBean extends Url {
     }
 
     public void refrescar() {
-        System.out.println("CalendarioBean - refrescar() called");
         try {
             super.setAccion(Url.ACCION_LISTAR);
             getCalendarioServicio().Accion(this);
-            System.out.println("CalendarioBean - refrescar() completed, registros: " + (getRegistros() != null ? getRegistros().size() : "null"));
         } catch (Exception e) {
             System.err.println("CalendarioBean - Error in refrescar(): " + e.getMessage());
             e.printStackTrace();

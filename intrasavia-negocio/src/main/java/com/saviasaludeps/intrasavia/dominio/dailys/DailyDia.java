@@ -4,18 +4,21 @@
  */
 package com.saviasaludeps.intrasavia.dominio.dailys;
 
+import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
+import java.io.Serializable;
 import java.util.Date;
 
 /**
  *
  * @author AYPUERTA03-0347
  */
-public class DailyDia {
+public class DailyDia extends Auditoria implements Serializable {
     private Integer id;
     private DailyDailys dailyDaily;
     private Area area;
     private Date fecha;
+    private transient boolean pendienteGuardar = false;
 
     public DailyDia() {
     }
@@ -63,12 +66,17 @@ public class DailyDia {
         this.fecha = fecha;
     }
 
+    public boolean isPendienteGuardar() {
+        return pendienteGuardar;
+    }
+
+    public void setPendienteGuardar(boolean pendienteGuardar) {
+        this.pendienteGuardar = pendienteGuardar;
+    }
+
     @Override
     public String toString() {
         return "DailyDia{" + "id=" + id + ", dailyDaily=" + dailyDaily + ", area=" + area + ", fecha=" + fecha + '}';
     }
-    
-    
-    
-     
+
 }

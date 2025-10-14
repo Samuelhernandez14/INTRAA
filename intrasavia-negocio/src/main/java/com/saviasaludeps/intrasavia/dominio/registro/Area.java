@@ -124,5 +124,22 @@ public class Area extends Auditoria{
     public String toString() {
         return "Area{" + "id=" + id + ", maeTipoArea=" + maeTipoArea + ", empresa=" + empresa + ", area=" + area + ", persona=" + persona + ", nombre=" + nombre + ", descripcion=" + descripcion + ", listaProyectos=" + listaProyectos + ", listaPersonas=" + listaPersonas + ", listaAreas=" + listaAreas + '}';
     }
-    
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        Area other = (Area) obj;
+        return id != null && id.equals(other.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return id != null ? id.hashCode() : 0;
+    }
+
 }

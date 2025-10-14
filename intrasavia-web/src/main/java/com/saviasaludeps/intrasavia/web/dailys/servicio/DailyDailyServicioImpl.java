@@ -15,6 +15,7 @@ import com.saviasaludeps.intrasavia.web.dailys.bean.DailyDailyBean;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 
@@ -45,18 +46,25 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
                     break;
                 case Url.ACCION_VER:
                     ver(bean);
-                    //listarDias(bean);
+                    switch (bean.getDoAccion()) {
+                        case Url.ACCION_LISTAR:
+                            listarDias(bean);
+                            break;
+                    }
                     break;
                 case Url.ACCION_CREAR:
                     crear(bean);
-                    listarDias(bean);
                     break;
                 case Url.ACCION_GUARDAR:
                     guardar(bean);
                     break;
                 case Url.ACCION_EDITAR:
                     editar(bean);
-                    listarDias(bean);
+                    switch (bean.getDoAccion()) {
+                        case Url.ACCION_LISTAR:
+                            listarDias(bean);
+                            break;
+                    }
                     break;
                 case Url.ACCION_MODIFICAR:
                     modificar(bean);
@@ -86,15 +94,13 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
             int dailyId = bean.getObjeto().getId();
 
             // Usar métodos simples sin ParamConsulta
-            int cantidad = getDailyDiaRemoto().consultarCantidadPorDaily(dailyId);
-            bean.getParamConsultaDias().setCantidadRegistros(cantidad);
+            bean.getParamConsultaDias().setCantidadRegistros(getDailyDiaRemoto().consultarCantidadPorDaily(dailyId));
 
-            List<DailyDia> lista = getDailyDiaRemoto().consultarListaPorDaily(
+            bean.setListaDias(getDailyDiaRemoto().consultarListaPorDaily(
                     dailyId,
                     bean.getParamConsultaDias().getPrimerRegistro(),
-                    10
-            );
-            bean.setListaDias(lista);
+                    bean.getParamConsultaDias().getRegistrosPagina()
+            ));
 
         } catch (Exception e) {
             bean.addError("Error al cargar los días: " + e.getMessage());
@@ -119,19 +125,82 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
     }
 
     private void guardar(DailyDailyBean bean) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        try {
+            bean.auditoriaGuardar(bean.getObjeto());
+            int dailyId = getDailyDailyRemoto().insertar(bean.getObjeto());
+            bean.getObjeto().setId(dailyId);
+            if (bean.getDiasNuevos() != null && !bean.getDiasNuevos().isEmpty()) {
+                bean.getObjeto().getId();
+                insertarDiasDelDaily(bean, dailyId);
+            }
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
+    }
+
+    private void insertarDiasDelDaily(DailyDailyBean bean, int dailyId) {
+        try {
+            for (DailyDia dia : bean.getDiasNuevos()) {
+                dia.setId(null);
+
+                DailyDailys dailyReference = new DailyDailys();
+                dailyReference.setId(dailyId);
+                dia.setDailyDaily(dailyReference);
+
+                if (bean.getObjeto().getArea() != null) {
+                    dia.setArea(bean.getObjeto().getArea());
+                }
+                dia.setUsuarioCrea(bean.getConexion().getUsuario().getUsuarioNombre());
+                dia.setTerminalCrea(bean.getConexion().getIp());
+                dia.setFechaHoraCrea(new Date());
+                // Insertar el día
+                getDailyDiaRemoto().insertar(dia);
+            }
+
+        } catch (Exception e) {
+            bean.addError("Error al insertar los días: " + e.getMessage());
+        }
     }
 
     private void editar(DailyDailyBean bean) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        try {
+
+            DailyDailys daily = getDailyDailyRemoto().consultar(bean.getObjeto().getId());
+
+            if (daily == null) {
+                bean.addError("No se encontró el daily con ID: " + bean.getObjeto().getId());
+                return;
+            }
+
+            if (daily.getArea() != null) {
+
+            } else {
+            }
+
+            bean.setObjeto(daily);
+
+        } catch (Exception e) {
+            bean.addError("Error al cargar la información del daily: " + e.getMessage());
+        }
     }
 
     private void modificar(DailyDailyBean bean) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        try {
+            bean.auditoriaModificar(bean.getObjeto());
+            getDailyDailyRemoto().actualizar(bean.getObjeto());
+            bean.addMensaje("Se actualizó un registro de manera exitosa");
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
     }
 
     private void borrar(DailyDailyBean bean) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        try {
+            bean.setObjeto(getDailyDailyRemoto().eliminar(bean.getObjeto().getId()));
+            bean.addMensaje("Se elimino un registro de manera exitosa");
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
     }
 
     @Override

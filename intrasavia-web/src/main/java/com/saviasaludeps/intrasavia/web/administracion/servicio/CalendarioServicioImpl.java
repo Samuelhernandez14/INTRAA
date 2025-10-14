@@ -58,11 +58,9 @@ public class CalendarioServicioImpl extends AccionesBO implements CalendarioServ
     }
     
     public void listar(CalendarioBean bean){
-        System.out.println("CalendarioServicioImpl - listar() called");
         try{
             List<GnDiaHabil> result = getCalendarioRemoto().consultarTodos(bean.getParamConsulta());
             bean.setRegistros(result);
-            System.out.println("CalendarioServicioImpl - listar() successful, found " + (result != null ? result.size() : 0) + " records");
         }catch(Exception e){
             System.err.println("CalendarioServicioImpl - Error in listar(): " + e.getMessage());
             e.printStackTrace();

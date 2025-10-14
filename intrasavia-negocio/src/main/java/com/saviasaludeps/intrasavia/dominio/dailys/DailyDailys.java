@@ -12,12 +12,13 @@ import java.io.Serializable;
  *
  * @author AYPUERTA03-0347
  */
-public class DailyDailys extends Auditoria implements Serializable    {
+public class DailyDailys extends Auditoria implements Serializable {
+
     private Integer id;
     private String periodicidad;
     private String dias;
     private Area area;
-
+    private String nombre;
 
     public DailyDailys() {
     }
@@ -43,7 +44,7 @@ public class DailyDailys extends Auditoria implements Serializable    {
         this.dias = dias;
         this.area = area;
     }
-    
+
     public Integer getId() {
         return id;
     }
@@ -76,11 +77,17 @@ public class DailyDailys extends Auditoria implements Serializable    {
         this.area = area;
     }
 
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
     @Override
     public String toString() {
-        return "Daily{" + "id=" + id + ", periodicidad=" + periodicidad + ", dias=" + dias + ", area=" + area + '}';
+        return "DailyDailys{" + "id=" + id + ", periodicidad=" + periodicidad + ", dias=" + dias + ", area=" + area + ", nombre=" + nombre + '}';
     }
-    
-    
-    
+
 }
