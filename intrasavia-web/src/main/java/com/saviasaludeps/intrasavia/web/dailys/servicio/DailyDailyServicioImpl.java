@@ -15,6 +15,7 @@ import com.saviasaludeps.intrasavia.web.dailys.bean.DailyDailyBean;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -207,15 +208,26 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
         try {
             //CARGAR AREAS
             HashMap<Integer, Area> hashAreas = new HashMap();
+            List<Area> listaAreasFiltro = new ArrayList();
             List<Area> listaAreas = getAreaRemoto().consultarTodas(bean.getConexion().getEmpresa().getId());
             for (Area area : listaAreas) {
                 hashAreas.put(area.getId(), area);
             }
+            for (Area area : listaAreas) {
+                if (!isSetArea(listaAreasFiltro, area.getId())) {
+                    listaAreasFiltro.add(area);
+                }
+            }
             bean.setListaAreas(listaAreas);
             bean.setHashAreas(hashAreas);
+            bean.setListaAreasFiltro(listaAreasFiltro);
         } catch (Exception e) {
             bean.addError("Errror al consultar el listado de areas");
         }
+    }
+
+    public boolean isSetArea(final List<Area> list, final int id) {
+        return list.stream().filter(o -> o.getId() == id).findFirst().isPresent();
     }
 
 }

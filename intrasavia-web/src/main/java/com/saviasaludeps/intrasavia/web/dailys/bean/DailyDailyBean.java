@@ -48,9 +48,12 @@ public class DailyDailyBean extends Url {
     private DailyDia dia;
     private List<DailyDia> diasNuevos; // Días pendientes de guardar
 
-    // Listado de las areas 
     private List<Area> listaAreas;
+    private List<Area> listaAreasFiltro;
     private HashMap<Integer, Area> hashAreas;
+    private HashMap<Integer, Area> hashAreasFiltro;
+    private List<Map.Entry<String, String>> listaPeriodicidadFiltro;
+    private List<Map.Entry<String, String>> listaDiasFiltro;
 
     // Variables periocidad y dias 
     private static final char UNICA = '0';
@@ -299,6 +302,15 @@ public class DailyDailyBean extends Url {
         } catch (Exception e) {
             addError("Error al agregar el día: " + e.getMessage());
         }
+    }
+
+    public void editarDia() {
+        // TO-DO Agregar logica del metodo editar
+    }
+
+    public void modificarDia() {
+        // TO-DO Agregar logica del metodo modificar
+
     }
 
     public void borrar(int id) {
@@ -651,6 +663,58 @@ public class DailyDailyBean extends Url {
 
     public void setHashAreas(HashMap<Integer, Area> hashAreas) {
         this.hashAreas = hashAreas;
+    }
+
+    public List<Area> getListaAreasFiltro() {
+        return listaAreasFiltro;
+    }
+
+    public void setListaAreasFiltro(List<Area> listaAreasFiltro) {
+        this.listaAreasFiltro = listaAreasFiltro;
+    }
+
+    public HashMap<Integer, Area> getHashAreasFiltro() {
+        return hashAreasFiltro;
+    }
+
+    public void setHashAreasFiltro(HashMap<Integer, Area> hashAreasFiltro) {
+        this.hashAreasFiltro = hashAreasFiltro;
+    }
+
+    public List<Map.Entry<String, String>> getListaPeriodicidadFiltro() {
+        if (listaPeriodicidadFiltro == null) {
+            listaPeriodicidadFiltro = new ArrayList<>();
+            // Usar el HashMap de periodicidad ya existente
+            if (periodicidad == null) {
+                inicializarPeriodicidad();
+            }
+            for (Map.Entry<String, String> entry : periodicidad.entrySet()) {
+                listaPeriodicidadFiltro.add(entry);
+            }
+        }
+        return listaPeriodicidadFiltro;
+    }
+
+    public void setListaPeriodicidadFiltro(List<Map.Entry<String, String>> listaPeriodicidadFiltro) {
+        this.listaPeriodicidadFiltro = listaPeriodicidadFiltro;
+    }
+
+    public List<Map.Entry<String, String>> getListaDiasFiltro() {
+        if (listaDiasFiltro == null) {
+            listaDiasFiltro = new ArrayList<>();
+            // Usar el HashMap de días ya existente
+            if (dias == null) {
+                inicializarDias();
+            }
+            for (Map.Entry<String, String> entry : dias.entrySet()) {
+                listaDiasFiltro.add(entry);
+            }
+        }
+        return listaDiasFiltro;
+    }
+
+    public void setListaDiasFiltro(List<Map.Entry<String, String>> listaDiasFiltro) {
+        this.listaDiasFiltro = listaDiasFiltro;
     }
 
     public HashMap<String, String> getDias() {

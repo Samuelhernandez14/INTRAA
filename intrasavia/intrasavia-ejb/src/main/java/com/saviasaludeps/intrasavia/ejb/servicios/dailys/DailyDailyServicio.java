@@ -40,13 +40,18 @@ public class DailyDailyServicio extends GenericoServicio implements DailyDailyLo
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "id":
-                            strQuery += " AND d.id " + (String) e.getValue() + " ";
+                            strQuery += " AND d.id = " + (int) e.getValue() + " ";
                             break;
                         case "periodicidad":
-                            strQuery += " AND d.periodicidad " + (String) e.getValue() + " ";
+                            strQuery += " AND d.periodicidad = '" + (String) e.getValue() + "' ";
                             break;
-                        case "intAreasId":
-                            strQuery += " AND d.intAreasId.id " + (String) e.getValue() + " ";
+                        case "area.id":
+                            strQuery += " AND d.intAreasId = " + (String) e.getValue() + " ";
+                            break;
+                        case "nombre":
+                            strQuery += " AND d.nombre LIKE '%" + (String) e.getValue() + "%' ";
+                        case "dias":
+                            strQuery += construirFiltroDias(e.getValue());
                             break;
                     }
                 }
@@ -77,13 +82,18 @@ public class DailyDailyServicio extends GenericoServicio implements DailyDailyLo
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "id":
-                            strQuery += " AND d.id " + (String) e.getValue() + " ";
+                            strQuery += " AND d.id = " + (String) e.getValue() + " ";
                             break;
                         case "periodicidad":
-                            strQuery += " AND d.periodicidad " + (String) e.getValue() + " ";
+                            strQuery += " AND d.periodicidad = '" + (String) e.getValue() + "' ";
                             break;
-                        case "intAreasId":
-                            strQuery += " AND d.intAreasId.id " + (String) e.getValue() + " ";
+                        case "area.id":
+                            strQuery += " AND d.intAreasId = " + (String) e.getValue() + " ";
+                            break;
+                        case "nombre":
+                            strQuery += "AND d.nombre LIKE '%" + (String) e.getValue() + "%' ";
+                        case "dias":
+                            strQuery += construirFiltroDias(e.getValue());
                             break;
                     }
                 }
@@ -250,6 +260,48 @@ public class DailyDailyServicio extends GenericoServicio implements DailyDailyLo
         per.setFechaHoraCrea(obj.getFechaHoraCrea());
 
         return per;
+    }
+
+    private String construirFiltroDias(Object diasValue) {
+        if (diasValue == null) {
+            return "";
+        }
+
+        String[] diasSeleccionados;
+
+        // Manejar tanto array como string
+        if (diasValue instanceof String[]) {
+            diasSeleccionados = (String[]) diasValue;
+        } else if (diasValue instanceof String) {
+            String stringValue = (String) diasValue;
+            if (stringValue.trim().isEmpty()) {
+                return "";
+            }
+            diasSeleccionados = stringValue.split(",");
+        } else {
+            return "";
+        }
+
+        if (diasSeleccionados.length == 0) {
+            return "";
+        }
+
+        StringBuilder filtro = new StringBuilder(" AND (");
+        boolean primerElemento = true;
+
+        for (String dia : diasSeleccionados) {
+            dia = dia.trim();
+            if (!dia.isEmpty()) {
+                if (!primerElemento) {
+                    filtro.append(" OR ");
+                }
+                filtro.append("d.dias LIKE '%").append(dia).append("%'");
+                primerElemento = false;
+            }
+        }
+
+        filtro.append(")");
+        return primerElemento ? "" : filtro.toString(); // Si no hay elementos válidos, retornar vacío
     }
 
 }
