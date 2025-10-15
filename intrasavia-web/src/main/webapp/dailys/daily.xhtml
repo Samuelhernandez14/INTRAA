@@ -129,7 +129,7 @@
                     </p:panel>
                     <p:panel id="pnlDias" header="Dias">
                         <p:dataTable 
-                            var="obj" value="#{dailyDailyBean.lazyDia}" rowKey="#{obj.id}"
+                            var="obj" value="#{dailyDailyBean.listaDias}" rowKey="#{obj.id}"
                             rows="#{dailyDailyBean.tamanoPagina}" paginator="true"
                             emptyMessage="No se encontraron registros"
                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
@@ -231,7 +231,7 @@
                                 <h:outputText value="#{obj.fecha}">
                                     <f:convertDateTime pattern="dd/MM/yyyy" />
                                 </h:outputText>
-                            </p:column> 
+                            </p:column>
 
                             <p:column style="text-align: center;" headerText="Acciones">
                                 <p:commandButton title="Editar" 
@@ -325,7 +325,7 @@
                             </f:facet>
                         </p:toolbar>
                         <p:dataTable
-                            var="obj" value="#{dailyDailyBean.lazyDia}" rowKey="#{obj.id}"
+                            var="obj" value="#{dailyDailyBean.lazyDia}" rowKey="#{obj.id}"   rowIndexVar="rowIndex"
                             rows="#{dailyDailyBean.tamanoPagina}" paginator="true"
                             emptyMessage="No se encontraron registros"
                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
@@ -342,8 +342,40 @@
                             <p:column headerText="Estado">
                                 <h:outputText value="Pendiente por guardar" rendered="#{obj.pendienteGuardar}" style="color: orange; font-weight: bold;" />
                                 <h:outputText value="Guardado" rendered="#{!obj.pendienteGuardar}" style="color: green;" />
-                            </p:column>
 
+                            </p:column>
+                            <p:column style="text-align: center;" headerText="Acciones">
+                                <!-- Pendientes por guardar -->
+                                <p:commandButton rendered="#{obj.pendienteGuardar}" title="Editar"
+                                                 icon="ui-icon-pencil"
+                                                 update="frmEditarDia" 
+                                                 actionListener="#{dailyDailyBean.editarDiaNuevo(obj, rowIndex)}" 
+                                                 oncomplete="PF('dialogoEditarDia').show()"  />
+                                <p:commandButton title="Eliminar" 
+                                                 rendered="#{obj.pendienteGuardar}" 
+                                                 actionListener="#{dailyDailyBean.eliminarDiaNuevoPorIndice(rowIndex)}" 
+                                                 icon="ui-icon-trash"
+                                                 update="tablaDias" >
+                                    <p:confirm header="Confirmación" 
+                                               message="¿Está seguro que desea eliminar este día?" 
+                                               icon="ui-icon-alert" />
+                                </p:commandButton>
+                                <!-- Guardados -->
+                                <p:commandButton rendered="#{!obj.pendienteGuardar}" title="Editar" icon="ui-icon-pencil" 
+                                                 actionListener="#{dailyDailyBean.editarDiaGuardado(obj)}" 
+                                                 update="frmEditarDia" 
+                                                 oncomplete="PF('dialogoEditarDia').show()"  />
+                                <p:commandButton title="Eliminar2" 
+                                                 rendered="#{!obj.pendienteGuardar}"
+                                                 icon="ui-icon-trash"
+                                                 actionListener="#{dailyDailyBean.eliminarDiaGuardado(obj)}" 
+
+                                                 update="tablaDias" >
+                                    <p:confirm header="Confirmación" 
+                                               message="¿Está seguro que desea eliminar este día?" 
+                                               icon="ui-icon-alert" />
+                                </p:commandButton>
+                            </p:column>
                         </p:dataTable>
                     </p:panel>
                     <p:panelGrid  style="width:100%;margin:10px 0px">
@@ -413,14 +445,23 @@
                             <p:row>
                                 <p:column style="text-align: center">
                                     <h:panelGroup style="display:block; text-align:center;">
-                                        <p:commandButton value="Modificar" 
+                                        <p:commandButton value="Modificar"
+                                                         rendered="#{obj.pendienteGuardar}" 
                                                          actionListener="#{dailyDailyBean.modificarDiaNuevo()}" 
-                                                         update="frmCrear:tablaDias" 
-                                                         oncomplete="if(!args.validationFailed) PF('dialogoEditarDia').hide()" />                                       
+                                                         update="frmEditar:tablaDias frmCrear:tablaDias" 
+                                                         oncomplete="if(!args.validationFailed) PF('dialogoEditarDia').hide()" />   
+
+
+                                        <!-- Dia guardado en la bd -->
+                                        <p:commandButton value="Modificar"
+                                                         rendered="#{!obj.pendienteGuardar}" 
+                                                         actionListener="#{dailyDailyBean.modificarDiaGuardado()}" 
+                                                         update="frmEditar:tablaDias frmCrear:tablaDias" 
+                                                         oncomplete="if(!args.validationFailed) PF('dialogoEditarDia').hide()" />   
                                         <p:commandButton value="Cancelar" 
-                                                         actionListener="#{dailyDailyBean.cancelarEdicionDiaNuevo()}"
                                                          oncomplete="PF('dialogoEditarDia').hide()" 
                                                          immediate="true" />
+
                                     </h:panelGroup>
                                 </p:column>
                             </p:row>

@@ -47,7 +47,8 @@ public class DailyDailyBean extends Url {
     private LazyDataModel<DailyDia> lazyDia;
     private DailyDia dia;
     private List<DailyDia> diasNuevos; // Días pendientes de guardar
-
+    private List<DailyDia> diasModificar;
+    private List<DailyDia> diasEliminar = new ArrayList<>();
     private List<Area> listaAreas;
     private List<Area> listaAreasFiltro;
     private HashMap<Integer, Area> hashAreas;
@@ -80,6 +81,7 @@ public class DailyDailyBean extends Url {
         this.objeto = new DailyDailys();
         this.paramConsultaDias = new ParamConsulta();
         this.diasNuevos = new ArrayList<>();
+        this.diasEliminar  = new ArrayList<>();
         Modulo mod = super.validarModulo(ID_DAILY);
         if (mod == null || getConexion().getUsuario().getPersona() == null || (getConexion().getUsuario().getPersona().isModProyectos() == false)) {
             super.redireccionar("/intrasavia/home.faces");
@@ -305,15 +307,6 @@ public class DailyDailyBean extends Url {
         }
     }
 
-    public void editarDia() {
-        // TO-DO Agregar logica del metodo editar
-    }
-
-    public void modificarDia() {
-        // TO-DO Agregar logica del metodo modificar
-
-    }
-
     public void eliminarDiaNuevoPorIndice(int indice) {
         try {
 
@@ -355,6 +348,110 @@ public class DailyDailyBean extends Url {
 
         } catch (Exception e) {
             addError("Error al cargar día para edición: " + e.getMessage());
+        }
+    }
+
+    public void editarDiaGuardado(DailyDia diaAEditar) {
+        try {
+            if (diaAEditar == null) {
+                addError("Error: Día no encontrado");
+                return;
+            }
+
+            // Clonar el día para edición
+            dia = new DailyDia();
+            dia.setId(diaAEditar.getId());
+            dia.setFecha(diaAEditar.getFecha());
+            dia.setArea(diaAEditar.getArea());
+            dia.setDailyDaily(diaAEditar.getDailyDaily());
+            dia.setPendienteGuardar(true);
+            dia.setPendienteModificar(true);
+
+            // Campos de auditoría
+            dia.setUsuarioCrea(diaAEditar.getUsuarioCrea());
+            dia.setTerminalCrea(diaAEditar.getTerminalCrea());
+            dia.setFechaHoraCrea(diaAEditar.getFechaHoraCrea());
+        } catch (Exception e) {
+            addError("Error al cargar día para edición: " + e.getMessage());
+        }
+    }
+
+    public void eliminarDiaGuardado(DailyDia diaAEliminar) {
+
+        try {
+            if (diaAEliminar != null) {
+                diasEliminar.add(diaAEliminar);
+                if (listaDias != null) {
+                    for (int i = 0; i < listaDias.size(); i++) {
+                        if (listaDias.get(i).getId().equals(diaAEliminar.getId())) {
+                            listaDias.remove(i);
+                            break;
+                        }
+                    }
+                }
+            }
+        } catch (Exception e) {
+            addError("Error al eliminar dia " + e.getMessage());
+        }
+    }
+
+    public void modificarDiaGuardado() {
+        try {
+            if (dia == null || dia.getFecha() == null) {
+                addError("Debe ingresar una fecha");
+                return;
+            }
+
+            // Establecer campos de modificación
+            dia.setUsuarioModifica(getConexion().getUsuario().getUsuario());
+            dia.setTerminalModifica(getConexion().getIp());
+            dia.setFechaHoraModifica(new Date());
+
+            // Inicializar diasModificar si es null
+            if (diasModificar == null) {
+                diasModificar = new ArrayList<>();
+            }
+
+            // Verificar si ya está en la lista de modificaciones
+            boolean yaEnLista = false;
+            for (int i = 0; i < diasModificar.size(); i++) {
+                if (diasModificar.get(i).getId().equals(dia.getId())) {
+                    diasModificar.set(i, dia); // Reemplazar el existente
+                    yaEnLista = true;
+                    break;
+                }
+            }
+
+            // Si no está en la lista, agregarlo
+            if (!yaEnLista) {
+                diasModificar.add(dia);
+            }
+
+            // Encontrar y reemplazar en el array original (listaDias)
+            if (listaDias != null) {
+                for (int i = 0; i < listaDias.size(); i++) {
+                    if (listaDias.get(i).getId().equals(dia.getId())) {
+                        listaDias.set(i, dia); // Reemplazar en el array original
+                        break;
+                    }
+                }
+            }
+
+            // También actualizar en el LazyDataModel si es necesario
+            if (lazyDia != null) {
+                // Forzar recarga del LazyDataModel
+                lazyDia.setRowCount(0);
+            }
+
+            addMensaje("Día marcado para modificación y actualizado visualmente");
+
+            // Limpiar variables de edición
+            dia = null;
+
+            generarMensajes();
+
+        } catch (Exception e) {
+            addError("Error al modificar día: " + e.getMessage());
         }
     }
 
@@ -410,6 +507,8 @@ public class DailyDailyBean extends Url {
         getDailyDailyServicio().Accion(this);
         if (!super.isError()) {
             diasNuevos = new ArrayList<>();
+            diasModificar = new ArrayList<>();
+            diasEliminar = new ArrayList<>();
             PrimeFaces.current().executeScript("PF('dialogoEditar').hide();");
         }
         procesoFinal();
@@ -911,6 +1010,22 @@ public class DailyDailyBean extends Url {
 
     public void setIndiceDiaNuevoEnEdicion(int indiceDiaNuevoEnEdicion) {
         this.indiceDiaNuevoEnEdicion = indiceDiaNuevoEnEdicion;
+    }
+
+    public List<DailyDia> getDiasModificar() {
+        return diasModificar;
+    }
+
+    public void setDiasModificar(List<DailyDia> diasModificar) {
+        this.diasModificar = diasModificar;
+    }
+
+    public List<DailyDia> getDiasEliminar() {
+        return diasEliminar;
+    }
+
+    public void setDiasEliminar(List<DailyDia> diasEliminar) {
+        this.diasEliminar = diasEliminar;
     }
 
 }

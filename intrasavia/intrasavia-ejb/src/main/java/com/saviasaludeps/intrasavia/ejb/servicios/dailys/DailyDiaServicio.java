@@ -143,13 +143,72 @@ public class DailyDiaServicio extends GenericoServicio implements DailyDiaLocal,
     }
 
     @Override
-    public void actualizar(DailyDia obj) throws java.lang.Exception {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public void actualizar(DailyDia obj) throws Exception {
+        try {
+            String hql = "UPDATE DailyDias SET fecha = :fecha";
+
+            if (obj.getArea() != null) {
+                hql += ", intAreasId = :intAreasId";
+            }
+
+            if (obj.getDailyDaily() != null) {
+                hql += ", dailyDailyId = :dailyDailyId";
+            }
+
+            hql += ", usuarioCrea = :usuarioCrea"
+                    + ", terminalCrea = :terminalCrea"
+                    + ", fechaHoraCrea = :fechaHoraCrea"
+                    + ", usuarioModifica = :usuarioModifica"
+                    + ", terminalModifica = :terminalModifica"
+                    + " WHERE id = :id";
+
+            Query query = getEntityManager().createQuery(hql);
+
+            query.setParameter("fecha", obj.getFecha());
+            if (obj.getArea() != null) {
+                IntAreas area = getEntityManager().find(IntAreas.class, obj.getArea().getId());
+                // si existe esa relación
+                query.setParameter("intAreasId", area);
+
+            }
+            if (obj.getDailyDaily() != null) {
+                DailyDaily daily = getEntityManager().find(DailyDaily.class, obj.getDailyDaily().getId());
+                query.setParameter("dailyDailyId", daily);
+            }
+            query.setParameter("usuarioCrea", obj.getUsuarioCrea());
+            query.setParameter("terminalCrea", obj.getTerminalCrea());
+            query.setParameter("fechaHoraCrea", obj.getFechaHoraCrea());
+            query.setParameter("usuarioModifica", obj.getUsuarioModifica());
+            query.setParameter("terminalModifica", obj.getTerminalModifica());
+            query.setParameter("id", obj.getId());
+            query.executeUpdate();
+        } catch (NoResultException e) {
+
+        } catch (Exception e) {
+            Exception(ACTUALIZAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
     }
 
     @Override
-    public DailyDia eliminar(int id) throws java.lang.Exception {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public DailyDia eliminar(int id) throws Exception {
+        DailyDia obj = null;
+        try {
+            DailyDias ent = getEntityManager().find(DailyDias.class, id);
+            if (ent != null) {
+                obj = castEntidadNegocio(ent);
+                getEntityManager().remove(ent);
+            }
+        } catch (NoResultException e) {
+            obj = null;
+        } catch (Exception e) {
+            Exception(ELIMINAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return obj;
+
     }
 
     // En DailyDiaServicio.java - implementar métodos simples
@@ -206,7 +265,33 @@ public class DailyDiaServicio extends GenericoServicio implements DailyDiaLocal,
         DailyDia obj = new DailyDia();
         obj.setId(per.getId());
         obj.setFecha(per.getFecha());
+        obj.setArea(castEntidadNegocio(per.getIntAreasId()));
+        obj.setDailyDaily(castEntidadNegocio(per.getDailyDailyId()));
+        obj.setUsuarioCrea(per.getUsuarioCrea());
+        obj.setTerminalCrea(per.getTerminalCrea());
+        obj.setFechaHoraCrea(per.getFechaHoraCrea());
+        return obj;
+    }
 
+    public static Area castEntidadNegocio(IntAreas per) {
+
+        Area obj = new Area();
+        obj.setId(per.getId());
+        obj.setNombre(per.getNombre());
+        obj.setDescripcion(per.getDescripcion());
+        return obj;
+
+    }
+
+    public static DailyDailys castEntidadNegocio(DailyDaily per) {
+        DailyDailys obj = new DailyDailys();
+        obj.setId(per.getId());
+        obj.setNombre(per.getNombre());
+        obj.setDias(per.getDias());
+        if (per.getIntAreasId() != null) {
+            obj.setArea(castEntidadNegocio(per.getIntAreasId()));
+        }
+        obj.setPeriodicidad(per.getPeriodicidad());
         return obj;
     }
 

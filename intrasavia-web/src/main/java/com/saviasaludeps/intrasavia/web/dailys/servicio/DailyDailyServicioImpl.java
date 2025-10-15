@@ -163,6 +163,28 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
         }
     }
 
+    private void modificarDiasDelDaily(DailyDailyBean bean) {
+        try {
+            for (DailyDia dia : bean.getDiasModificar()) {
+                dia.setUsuarioModifica(bean.getConexion().getUsuario().getUsuarioNombre());
+                dia.setTerminalModifica(bean.getConexion().getIp());
+                getDailyDiaRemoto().actualizar(dia);
+            }
+        } catch (Exception e) {
+            bean.addError("Error al insertar los días: " + e.getMessage());
+        }
+    }
+
+    private void eliminarDiasDelDaily(DailyDailyBean bean) {
+        try {
+            for (DailyDia dia : bean.getDiasEliminar()) {
+                getDailyDiaRemoto().eliminar(dia.getId());
+            }
+        } catch (Exception e) {
+            bean.addError("Error al eliminar los días: " + e.getMessage());
+        }
+    }
+
     private void editar(DailyDailyBean bean) {
         try {
 
@@ -188,6 +210,13 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
             if (bean.getDiasNuevos() != null && !bean.getDiasNuevos().isEmpty()) {
                 bean.getObjeto().getId();
                 insertarDiasDelDaily(bean, bean.getObjeto().getId());
+            }
+            if (bean.getDiasModificar() != null && !bean.getDiasModificar().isEmpty()) {
+                bean.getObjeto().getId();
+                modificarDiasDelDaily(bean);
+            }
+            if(bean.getDiasEliminar() != null && !bean.getDiasEliminar().isEmpty()){
+                eliminarDiasDelDaily(bean);
             }
         } catch (Exception e) {
             bean.addError(e.getMessage());
