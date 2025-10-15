@@ -74,6 +74,7 @@ public class DailyDailyBean extends Url {
 
     private HashMap<String, String> dias;
     private HashMap<String, String> periodicidad;
+    private int indiceDiaNuevoEnEdicion = -1;
 
     public DailyDailyBean() {
         this.objeto = new DailyDailys();
@@ -313,6 +314,90 @@ public class DailyDailyBean extends Url {
 
     }
 
+    public void eliminarDiaNuevoPorIndice(int indice) {
+        try {
+
+            if (diasNuevos != null && indice >= 0 && indice < diasNuevos.size()) {
+                diasNuevos.remove(indice);
+            }
+        } catch (Exception e) {
+            addError("Error al eliminar día: " + e.getMessage());
+        }
+    }
+
+    public void editarDiaNuevo(DailyDia diaAEditar, int indice) {
+        try {
+            if (diaAEditar == null) {
+                addError("Error: Día no encontrado");
+                return;
+            }
+
+            if (indice < 0 || indice >= diasNuevos.size()) {
+                addError("Error: Índice inválido");
+                return;
+            }
+
+            // Guardar el índice que se está editando
+            indiceDiaNuevoEnEdicion = indice;
+
+            // Clonar el día para edición
+            dia = new DailyDia();
+            dia.setId(diaAEditar.getId());
+            dia.setFecha(diaAEditar.getFecha());
+            dia.setArea(diaAEditar.getArea());
+            dia.setDailyDaily(diaAEditar.getDailyDaily());
+            dia.setPendienteGuardar(true);
+
+            // Campos de auditoría
+            dia.setUsuarioCrea(diaAEditar.getUsuarioCrea());
+            dia.setTerminalCrea(diaAEditar.getTerminalCrea());
+            dia.setFechaHoraCrea(diaAEditar.getFechaHoraCrea());
+
+        } catch (Exception e) {
+            addError("Error al cargar día para edición: " + e.getMessage());
+        }
+    }
+
+    public void modificarDiaNuevo() {
+        try {
+            if (dia == null || dia.getFecha() == null) {
+                addError("Debe ingresar una fecha");
+                return;
+            }
+
+            if (indiceDiaNuevoEnEdicion < 0 || indiceDiaNuevoEnEdicion >= diasNuevos.size()) {
+                addError("Error: Índice de edición inválido");
+                return;
+            }
+
+            // Validar fecha duplicada (excluyendo el día que se está editando)
+            if (esFechaDuplicadaParaEdicionNuevos(dia.getFecha(), indiceDiaNuevoEnEdicion)) {
+                SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy");
+                addError("La fecha " + formato.format(dia.getFecha()) + " ya fue seleccionada. Seleccione una fecha diferente.");
+                return;
+            }
+
+            // Establecer campos de modificación
+            dia.setUsuarioModifica(getConexion().getUsuario().getUsuario());
+            dia.setTerminalModifica(getConexion().getIp());
+            dia.setFechaHoraModifica(new Date());
+
+            // Actualizar el día en el índice específico
+            diasNuevos.set(indiceDiaNuevoEnEdicion, dia);
+
+            addMensaje("Día actualizado exitosamente");
+
+            // Limpiar variables de edición
+            dia = null;
+            indiceDiaNuevoEnEdicion = -1;
+
+            generarMensajes();
+
+        } catch (Exception e) {
+            addError("Error al modificar día: " + e.getMessage());
+        }
+    }
+
     public void borrar(int id) {
         getObjeto().setId(id);
         super.setAccion(ACCION_BORRAR);
@@ -433,6 +518,39 @@ public class DailyDailyBean extends Url {
         }
 
         return false; // No hay duplicados
+    }
+
+    private boolean esFechaDuplicadaParaEdicionNuevos(Date fechaNueva, int indiceExcluir) {
+        if (fechaNueva == null || diasNuevos == null) {
+            return false;
+        }
+
+        SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
+        String fechaNuevaStr = formatter.format(fechaNueva);
+
+        // Validar contra otros días nuevos (excluyendo el que se está editando)
+        for (int i = 0; i < diasNuevos.size(); i++) {
+            if (i != indiceExcluir && diasNuevos.get(i).getFecha() != null) {
+                String fechaExistenteStr = formatter.format(diasNuevos.get(i).getFecha());
+                if (fechaNuevaStr.equals(fechaExistenteStr)) {
+                    return true;
+                }
+            }
+        }
+
+        // Validar contra días guardados
+        if (listaDias != null) {
+            for (DailyDia diaGuardado : listaDias) {
+                if (diaGuardado.getFecha() != null) {
+                    String fechaGuardadaStr = formatter.format(diaGuardado.getFecha());
+                    if (fechaNuevaStr.equals(fechaGuardadaStr)) {
+                        return true;
+                    }
+                }
+            }
+        }
+
+        return false;
     }
 
     public String getNombrePeriodicidad(String periodicidad) {
@@ -785,6 +903,14 @@ public class DailyDailyBean extends Url {
 
     public void setDiasNuevos(List<DailyDia> diasNuevos) {
         this.diasNuevos = diasNuevos;
+    }
+
+    public int getIndiceDiaNuevoEnEdicion() {
+        return indiceDiaNuevoEnEdicion;
+    }
+
+    public void setIndiceDiaNuevoEnEdicion(int indiceDiaNuevoEnEdicion) {
+        this.indiceDiaNuevoEnEdicion = indiceDiaNuevoEnEdicion;
     }
 
 }

@@ -213,18 +213,40 @@
                     <p:panel id="pnlDiasCrear" header="Dias">
                         <p:toolbar>
                             <f:facet name="right">
-                                <p:commandButton title="Agregar Día" actionListener="#{dailyDailyBean.crearDia()}" icon="ui-icon-document" update="frmCrearDia" oncomplete="PF('dialogoCrearDia').show()"/>
+                                <p:commandButton title="Agregar Día" 
+                                                 actionListener="#{dailyDailyBean.crearDia()}" 
+                                                 icon="ui-icon-document" 
+                                                 update="frmCrearDia" 
+                                                 oncomplete="PF('dialogoCrearDia').show()"/>
                             </f:facet>
                         </p:toolbar>
                         <p:dataTable
-                            var="obj" value="#{dailyDailyBean.diasNuevos}"
+                            var="obj" 
+                            value="#{dailyDailyBean.diasNuevos}"
                             emptyMessage="No hay días agregados"
-                            id="tablaDias">
+                            id="tablaDias"
+                            rowIndexVar="rowIndex">
 
                             <p:column headerText="Fecha">
                                 <h:outputText value="#{obj.fecha}">
                                     <f:convertDateTime pattern="dd/MM/yyyy" />
                                 </h:outputText>
+                            </p:column> 
+
+                            <p:column style="text-align: center;" headerText="Acciones">
+                                <p:commandButton title="Editar" 
+                                                 actionListener="#{dailyDailyBean.editarDiaNuevo(obj, rowIndex)}" 
+                                                 icon="ui-icon-pencil"
+                                                 update="frmEditarDia" 
+                                                 oncomplete="PF('dialogoEditarDia').show()" />
+                                <p:commandButton title="Eliminar" 
+                                                 actionListener="#{dailyDailyBean.eliminarDiaNuevoPorIndice(rowIndex)}" 
+                                                 icon="ui-icon-trash"
+                                                 update="tablaDias">
+                                    <p:confirm header="Confirmación" 
+                                               message="¿Está seguro que desea eliminar este día?" 
+                                               icon="ui-icon-alert" />
+                                </p:commandButton>
                             </p:column>
                         </p:dataTable>
                     </p:panel>
@@ -234,7 +256,10 @@
                                 <p:column style="text-align: center">
                                     <h:panelGroup style="display:block; text-align:center;">
                                         <p:commandButton action="#{dailyDailyBean.guardar()}" value="Guardar"/>
-                                        <p:commandButton value="Cancelar" action="#{dailyDailyBean.limpiarDiasNuevos()}"  />
+                                        <p:commandButton value="Cancelar" 
+                                                         actionListener="#{dailyDailyBean.limpiarDiasNuevos()}"
+                                                         oncomplete="PF('dialogoCrear').hide();" 
+                                                         immediate="true" />
                                     </h:panelGroup>
                                 </p:column>
                             </p:row>
@@ -250,10 +275,10 @@
                         <p:panelGrid id="panelDaily" style="width: 100%; margin: 10px 0px;">
                             <p:row>
                                 <p:column class="ui-widget-header ui-g-4">
-                                    <p:outputLabel value="Nombre"/>
+                                    <p:outputLabel value="Nombre" for="nombreEditar"/>
                                 </p:column>
                                 <p:column class="ui-g-8">
-                                    <p:inputText value="#{dailyDailyBean.objeto.nombre}"/>
+                                    <p:inputText id="nombreEditar" value="#{dailyDailyBean.objeto.nombre}" required="true" requiredMessage="El campo nombre es requerido"/>
                                 </p:column>
                             </p:row>
                             <p:row>
@@ -269,7 +294,7 @@
                             </p:row>
                             <p:row>
                                 <p:column class="ui-widget-header ui-g-4">
-                                    <p:outputLabel value="Periodicidad" />
+                                    <p:outputLabel value="Periodicidad" for="periodicidad" />
                                 </p:column>
                                 <p:column class="ui-g-8">
                                     <p:selectOneMenu id="periodicidad" 
@@ -283,10 +308,10 @@
                             </p:row>
                             <p:row>
                                 <p:column class="ui-widget-header ui-g-4">
-                                    <p:outputLabel value="Dias" />
+                                    <p:outputLabel value="Dias" for="diasEditar"/>
                                 </p:column>
                                 <p:column class="ui-g-8">
-                                    <p:selectManyCheckbox id="diasEditar" value="#{dailyDailyBean.diasSeleccionados}" layout="lineDirection">
+                                    <p:selectManyCheckbox id="diasEditar" value="#{dailyDailyBean.diasSeleccionados}" layout="lineDirection" required="true" requiredMessage="Es necesario seleccionar al menos un dia">
                                         <f:selectItems value="#{dailyDailyBean.listaDiasSelectItems}" />
                                     </p:selectManyCheckbox>
                                 </p:column>
@@ -327,8 +352,10 @@
                                 <p:column style="text-align: center">
                                     <h:panelGroup style="display:block; text-align:center;">
                                         <p:commandButton action="#{dailyDailyBean.modificar()}" value="Modificar"/>
-
-                                        <p:commandButton value="Cancelar" action="#{dailyDailyBean.limpiarDiasNuevos()}"  />
+                                        <p:commandButton value="Cancelar" 
+                                                         actionListener="#{dailyDailyBean.limpiarDiasNuevos()}"
+                                                         oncomplete="PF('dialogoEditar').hide();" 
+                                                         immediate="true" />
                                     </h:panelGroup>
                                 </p:column>
                             </p:row>
@@ -360,6 +387,40 @@
                                                          update="frmEditar:tablaDias frmCrear:tablaDias" 
                                                          oncomplete="if(!args.validationFailed) PF('dialogoCrearDia').hide()" />                                        
                                         <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrearDia').hide()" immediate="true" />
+                                    </h:panelGroup>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+
+            <!-- Dialogo Editar Dia -->
+            <p:dialog header="Editar Día" widgetVar="dialogoEditarDia" appendTo="@(body)" modal="true" styleClass="fullscreen-dialog" draggable="false" resizable="false" closable="true" dynamic="true">
+                <h:form id="frmEditarDia">
+                    <p:panelGrid style="width: 100%; margin: 10px 0px;">
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-4">
+                                <p:outputLabel value="Fecha" for="fechaDiaEditar" />
+                            </p:column>
+                            <p:column class="ui-g-8">
+                                <p:datePicker id="fechaDiaEditar" value="#{dailyDailyBean.dia.fecha}" pattern="dd/MM/yyyy" required="true" showIcon="true" />
+                            </p:column>
+                        </p:row>
+                    </p:panelGrid>
+                    <p:panelGrid style="width:100%;margin:10px 0px">
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column style="text-align: center">
+                                    <h:panelGroup style="display:block; text-align:center;">
+                                        <p:commandButton value="Modificar" 
+                                                         actionListener="#{dailyDailyBean.modificarDiaNuevo()}" 
+                                                         update="frmCrear:tablaDias" 
+                                                         oncomplete="if(!args.validationFailed) PF('dialogoEditarDia').hide()" />                                       
+                                        <p:commandButton value="Cancelar" 
+                                                         actionListener="#{dailyDailyBean.cancelarEdicionDiaNuevo()}"
+                                                         oncomplete="PF('dialogoEditarDia').hide()" 
+                                                         immediate="true" />
                                     </h:panelGroup>
                                 </p:column>
                             </p:row>
