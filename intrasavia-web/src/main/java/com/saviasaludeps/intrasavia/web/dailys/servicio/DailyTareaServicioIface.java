@@ -4,10 +4,19 @@
  */
 package com.saviasaludeps.intrasavia.web.dailys.servicio;
 
+import com.saviasaludeps.intrasavia.web.dailys.bean.DailyTareaBean;
+
 /**
  *
  * @author AYPUERTA03-0347
  */
 public interface DailyTareaServicioIface {
+
+    void Accion(DailyTareaBean bean);
     
+    /**
+     *  Cargar filtros
+     * @param bean
+     */
+    void cargaInial(DailyTareaBean bean);
 }

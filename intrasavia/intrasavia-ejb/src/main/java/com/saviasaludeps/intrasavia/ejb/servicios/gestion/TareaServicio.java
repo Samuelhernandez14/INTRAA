@@ -544,6 +544,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
         if (per.getGpSolicitudesId() != null) {
             Solicitud solicitud = new Solicitud();
             solicitud.setId(per.getGpSolicitudesId().getId());
+            solicitud.setNombre(per.getGpSolicitudesId().getNombre());
             obj.setSolicitud(solicitud);
         }
 

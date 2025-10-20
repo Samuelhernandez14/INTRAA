@@ -92,6 +92,7 @@ public class DailyDailyServicio extends GenericoServicio implements DailyDailyLo
                             break;
                         case "nombre":
                             strQuery += "AND d.nombre LIKE '%" + (String) e.getValue() + "%' ";
+                            break;
                         case "dias":
                             strQuery += construirFiltroDias(e.getValue());
                             break;
@@ -227,6 +228,11 @@ public class DailyDailyServicio extends GenericoServicio implements DailyDailyLo
             obj.setArea(castEntidadNegocio(per.getIntAreasId()));
         }
         obj.setPeriodicidad(per.getPeriodicidad());
+        obj.setFechaHoraCrea(per.getFechaHoraCrea());
+        obj.setTerminalCrea(per.getTerminalCrea());
+        obj.setUsuarioModifica(per.getUsuarioModifica());
+        obj.setFechaHoraCrea(per.getFechaHoraCrea());
+        obj.setTerminalModifica(per.getTerminalModifica());
         return obj;
     }
 

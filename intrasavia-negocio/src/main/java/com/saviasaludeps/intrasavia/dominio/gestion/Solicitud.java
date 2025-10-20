@@ -10,23 +10,22 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class Solicitud extends Auditoria implements Serializable  {
-    
-    
+public class Solicitud extends Auditoria implements Serializable {
+
     public static final int TIPO_SOLICITUD_MEJORA = 1;
     public static final int TIPO_SOLICITUD_NORMATIVO = 2;
-    public static final int TIPO_SOLICITUD_NUEVO= 3;
-    
-    public static final int PRIORIDAD_BAJA  = 1;
+    public static final int TIPO_SOLICITUD_NUEVO = 3;
+
+    public static final int PRIORIDAD_BAJA = 1;
     public static final int PRIORIDAD_MEDIA = 2;
-    public static final int PRIORIDAD_ALTA  = 3;
-    
-    public static final int GRUPO_PENDIENTE  = 1;
-    public static final int GRUPO_PROCESO    = 2;
+    public static final int PRIORIDAD_ALTA = 3;
+
+    public static final int GRUPO_PENDIENTE = 1;
+    public static final int GRUPO_PROCESO = 2;
     public static final int GRUPO_FINALIZADO = 3;
-    
+
     public static final int ORDENAMIENTO_FINAL = 999;
-    
+
     public final static int ESTADO_MAE_AUTORIZADO = 128;
     public final static int ESTADO_MAE_CREADO = 129;
     public final static int ESTADO_MAE_EN_DESARROLLO = 130;
@@ -55,8 +54,9 @@ public class Solicitud extends Auditoria implements Serializable  {
     private boolean habilitarAutorizacion;
     private SolicitudHistorico solicitudHistorico;
     private GpSprint gpSprintId;
-    
+
     public List<Integer> listaGrupo;
+    public static final int LONGITUD_CAMPO_CORTO = 20;
 
     public Solicitud() {
     }
@@ -76,22 +76,22 @@ public class Solicitud extends Auditoria implements Serializable  {
         this.maeEstado = maeEstado;
         this.orden = orden;
     }
-    
-     public static Map<String, Integer> getTipos() {
+
+    public static Map<String, Integer> getTipos() {
         Map<String, Integer> tipos = new HashMap<>();
         tipos.put(Solicitud.getTipoStr(Solicitud.TIPO_SOLICITUD_MEJORA), Solicitud.TIPO_SOLICITUD_MEJORA);
         tipos.put(Solicitud.getTipoStr(Solicitud.TIPO_SOLICITUD_NORMATIVO), Solicitud.TIPO_SOLICITUD_NORMATIVO);
         tipos.put(Solicitud.getTipoStr(Solicitud.TIPO_SOLICITUD_NUEVO), Solicitud.TIPO_SOLICITUD_NUEVO);
-        
+
         return tipos;
     }
-    
-     public static Map<String, Integer> getPrioridades() {
+
+    public static Map<String, Integer> getPrioridades() {
         Map<String, Integer> tipos = new HashMap<>();
-        tipos.put(Solicitud.getPrioridadStr(PRIORIDAD_BAJA),  Solicitud.PRIORIDAD_BAJA);
+        tipos.put(Solicitud.getPrioridadStr(PRIORIDAD_BAJA), Solicitud.PRIORIDAD_BAJA);
         tipos.put(Solicitud.getPrioridadStr(PRIORIDAD_MEDIA), Solicitud.PRIORIDAD_MEDIA);
-        tipos.put(Solicitud.getPrioridadStr(PRIORIDAD_ALTA),  Solicitud.PRIORIDAD_ALTA);
-        
+        tipos.put(Solicitud.getPrioridadStr(PRIORIDAD_ALTA), Solicitud.PRIORIDAD_ALTA);
+
         return tipos;
     }
 
@@ -106,14 +106,14 @@ public class Solicitud extends Auditoria implements Serializable  {
                 break;
             case TIPO_SOLICITUD_NUEVO:
                 _str = "Nuevo";
-                break;  
+                break;
             default:
                 _str = "Ninguno";
                 break;
         }
         return _str;
     }
-    
+
     public static String getPrioridadStr(int tipo) {
         String _str;
         switch (tipo) {
@@ -125,8 +125,8 @@ public class Solicitud extends Auditoria implements Serializable  {
                 break;
             case PRIORIDAD_ALTA:
                 _str = "Alta";
-                break;  
-                
+                break;
+
             default:
                 _str = "Ninguno";
                 break;
@@ -163,8 +163,6 @@ public class Solicitud extends Auditoria implements Serializable  {
     public void setSolicitudHistorico(SolicitudHistorico solicitudHistorico) {
         this.solicitudHistorico = solicitudHistorico;
     }
-    
-    
 
     public Integer getId() {
         return id;
@@ -308,12 +306,12 @@ public class Solicitud extends Auditoria implements Serializable  {
 
     public void setListaSolicitudHistoricos(List<SolicitudHistorico> listaSolicitudHistoricos) {
         this.listaSolicitudHistoricos = listaSolicitudHistoricos;
-    } 
-    
+    }
+
     public String getTipoStr() {
         return Solicitud.getTipoStr(getTipo());
     }
-    
+
     public String getPrioridadStr() {
         return Solicitud.getPrioridadStr(getTipo());
     }
@@ -327,7 +325,7 @@ public class Solicitud extends Auditoria implements Serializable  {
     }
 
     public List<Integer> getListaGrupo() {
-        if(listaGrupo == null){
+        if (listaGrupo == null) {
             listaGrupo = new ArrayList<>();
         }
         return listaGrupo;
@@ -344,7 +342,7 @@ public class Solicitud extends Auditoria implements Serializable  {
     public void setGpSprintId(GpSprint gpSprintId) {
         this.gpSprintId = gpSprintId;
     }
-     
+
     @Override
     public int hashCode() {
         int hash = 0;
@@ -364,7 +362,7 @@ public class Solicitud extends Auditoria implements Serializable  {
         }
         return true;
     }
-    
+
     public String getGpSprintNombre() {
         String texto = "Sprint no asignado";
         if (getGpSprintId() == null) {
@@ -376,6 +374,17 @@ public class Solicitud extends Auditoria implements Serializable  {
                 return texto;
             }
         }
+    }
+
+    public String getNombreCorto() {
+        String nombreCorto = "";
+        if (getNombre() != null) {
+            nombreCorto = getNombre();
+            if (getNombre().length() >= LONGITUD_CAMPO_CORTO) {
+                return nombreCorto.substring(0, LONGITUD_CAMPO_CORTO) + "...";
+            }
+        }
+        return nombreCorto;
     }
 
     @Override
