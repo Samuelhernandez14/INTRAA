@@ -53,16 +53,16 @@ public class WsExternoServicios implements Serializable {
     @NotNull
     @Column(name = "tipo")
     private int tipo;
+    @OneToMany(mappedBy = "wsExternoServiciosId", fetch = FetchType.LAZY)
+    private List<WsServicios> wsServiciosList;
+    @OneToMany(mappedBy = "wsExternoServiciosIdCont", fetch = FetchType.LAZY)
+    private List<WsServicios> wsServiciosList1;
     @JoinColumn(name = "bases_datos_id", referencedColumnName = "id")
     @ManyToOne(fetch = FetchType.LAZY)
     private BasesDatos basesDatosId;
     @JoinColumn(name = "ws_externo_usuarios_id", referencedColumnName = "id")
     @ManyToOne(fetch = FetchType.LAZY)
     private WsExternoUsuarios wsExternoUsuariosId;
-    @OneToMany(mappedBy = "wsExternoServiciosId", fetch = FetchType.LAZY)
-    private List<WsServicios> wsServiciosList;
-    @OneToMany(mappedBy = "wsExternoServiciosIdCont", fetch = FetchType.LAZY)
-    private List<WsServicios> wsServiciosList1;
 
     public WsExternoServicios() {
     }
@@ -101,22 +101,6 @@ public class WsExternoServicios implements Serializable {
         this.tipo = tipo;
     }
 
-    public BasesDatos getBasesDatosId() {
-        return basesDatosId;
-    }
-
-    public void setBasesDatosId(BasesDatos basesDatosId) {
-        this.basesDatosId = basesDatosId;
-    }
-
-    public WsExternoUsuarios getWsExternoUsuariosId() {
-        return wsExternoUsuariosId;
-    }
-
-    public void setWsExternoUsuariosId(WsExternoUsuarios wsExternoUsuariosId) {
-        this.wsExternoUsuariosId = wsExternoUsuariosId;
-    }
-
     @XmlTransient
     public List<WsServicios> getWsServiciosList() {
         return wsServiciosList;
@@ -133,6 +117,22 @@ public class WsExternoServicios implements Serializable {
 
     public void setWsServiciosList1(List<WsServicios> wsServiciosList1) {
         this.wsServiciosList1 = wsServiciosList1;
+    }
+
+    public BasesDatos getBasesDatosId() {
+        return basesDatosId;
+    }
+
+    public void setBasesDatosId(BasesDatos basesDatosId) {
+        this.basesDatosId = basesDatosId;
+    }
+
+    public WsExternoUsuarios getWsExternoUsuariosId() {
+        return wsExternoUsuariosId;
+    }
+
+    public void setWsExternoUsuariosId(WsExternoUsuarios wsExternoUsuariosId) {
+        this.wsExternoUsuariosId = wsExternoUsuariosId;
     }
 
     @Override

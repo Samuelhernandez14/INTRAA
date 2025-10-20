@@ -119,16 +119,16 @@ public class CmGlosaRespuestas implements Serializable {
     @Column(name = "fecha_hora_crea")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraCrea;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmGlosaRespuestasId", fetch = FetchType.LAZY)
-    private List<CmGlosaRespuestaDetalles> cmGlosaRespuestaDetallesList;
-    @OneToMany(mappedBy = "cmGlosaRespuestasId", fetch = FetchType.LAZY)
-    private List<CmSincronizaciones> cmSincronizacionesList;
     @JoinColumn(name = "cm_conciliaciones_id", referencedColumnName = "id")
     @ManyToOne(fetch = FetchType.LAZY)
     private CmConciliaciones cmConciliacionesId;
     @JoinColumn(name = "cm_facturas_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private CmFacturas cmFacturasId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmGlosaRespuestasId", fetch = FetchType.LAZY)
+    private List<CmGlosaRespuestaDetalles> cmGlosaRespuestaDetallesList;
+    @OneToMany(mappedBy = "cmGlosaRespuestasId", fetch = FetchType.LAZY)
+    private List<CmSincronizaciones> cmSincronizacionesList;
     @OneToMany(mappedBy = "cmGlosaRespuestasId", fetch = FetchType.LAZY)
     private List<CmRadicados> cmRadicadosList;
 
@@ -274,6 +274,22 @@ public class CmGlosaRespuestas implements Serializable {
         this.fechaHoraCrea = fechaHoraCrea;
     }
 
+    public CmConciliaciones getCmConciliacionesId() {
+        return cmConciliacionesId;
+    }
+
+    public void setCmConciliacionesId(CmConciliaciones cmConciliacionesId) {
+        this.cmConciliacionesId = cmConciliacionesId;
+    }
+
+    public CmFacturas getCmFacturasId() {
+        return cmFacturasId;
+    }
+
+    public void setCmFacturasId(CmFacturas cmFacturasId) {
+        this.cmFacturasId = cmFacturasId;
+    }
+
     @XmlTransient
     public List<CmGlosaRespuestaDetalles> getCmGlosaRespuestaDetallesList() {
         return cmGlosaRespuestaDetallesList;
@@ -290,22 +306,6 @@ public class CmGlosaRespuestas implements Serializable {
 
     public void setCmSincronizacionesList(List<CmSincronizaciones> cmSincronizacionesList) {
         this.cmSincronizacionesList = cmSincronizacionesList;
-    }
-
-    public CmConciliaciones getCmConciliacionesId() {
-        return cmConciliacionesId;
-    }
-
-    public void setCmConciliacionesId(CmConciliaciones cmConciliacionesId) {
-        this.cmConciliacionesId = cmConciliacionesId;
-    }
-
-    public CmFacturas getCmFacturasId() {
-        return cmFacturasId;
-    }
-
-    public void setCmFacturasId(CmFacturas cmFacturasId) {
-        this.cmFacturasId = cmFacturasId;
     }
 
     @XmlTransient

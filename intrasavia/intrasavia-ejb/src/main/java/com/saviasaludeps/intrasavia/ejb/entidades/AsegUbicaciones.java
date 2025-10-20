@@ -118,17 +118,17 @@ public class AsegUbicaciones implements Serializable {
     private Date fechaHoraModifica;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId", fetch = FetchType.LAZY)
     private List<AsegPortabilidades> asegPortabilidadesList;
-    @OneToMany(mappedBy = "ubicacionesId", fetch = FetchType.LAZY)
-    private List<AsegUbicaciones> asegUbicacionesList;
-    @JoinColumn(name = "ubicaciones_id", referencedColumnName = "id")
-    @ManyToOne(fetch = FetchType.LAZY)
-    private AsegUbicaciones ubicacionesId;
     @OneToMany(mappedBy = "nacimientoUbicacionesId", fetch = FetchType.LAZY)
     private List<AsegAfiliados> asegAfiliadosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "afiliacionUbicacionesId", fetch = FetchType.LAZY)
     private List<AsegAfiliados> asegAfiliadosList1;
     @OneToMany(mappedBy = "residenciaUbicacionId", fetch = FetchType.LAZY)
     private List<AsegAfiliados> asegAfiliadosList2;
+    @OneToMany(mappedBy = "ubicacionesId", fetch = FetchType.LAZY)
+    private List<AsegUbicaciones> asegUbicacionesList;
+    @JoinColumn(name = "ubicaciones_id", referencedColumnName = "id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private AsegUbicaciones ubicacionesId;
 
     public AsegUbicaciones() {
     }
@@ -292,23 +292,6 @@ public class AsegUbicaciones implements Serializable {
     }
 
     @XmlTransient
-    public List<AsegUbicaciones> getAsegUbicacionesList() {
-        return asegUbicacionesList;
-    }
-
-    public void setAsegUbicacionesList(List<AsegUbicaciones> asegUbicacionesList) {
-        this.asegUbicacionesList = asegUbicacionesList;
-    }
-
-    public AsegUbicaciones getUbicacionesId() {
-        return ubicacionesId;
-    }
-
-    public void setUbicacionesId(AsegUbicaciones ubicacionesId) {
-        this.ubicacionesId = ubicacionesId;
-    }
-
-    @XmlTransient
     public List<AsegAfiliados> getAsegAfiliadosList() {
         return asegAfiliadosList;
     }
@@ -333,6 +316,23 @@ public class AsegUbicaciones implements Serializable {
 
     public void setAsegAfiliadosList2(List<AsegAfiliados> asegAfiliadosList2) {
         this.asegAfiliadosList2 = asegAfiliadosList2;
+    }
+
+    @XmlTransient
+    public List<AsegUbicaciones> getAsegUbicacionesList() {
+        return asegUbicacionesList;
+    }
+
+    public void setAsegUbicacionesList(List<AsegUbicaciones> asegUbicacionesList) {
+        this.asegUbicacionesList = asegUbicacionesList;
+    }
+
+    public AsegUbicaciones getUbicacionesId() {
+        return ubicacionesId;
+    }
+
+    public void setUbicacionesId(AsegUbicaciones ubicacionesId) {
+        this.ubicacionesId = ubicacionesId;
     }
 
     @Override

@@ -172,9 +172,9 @@ public class CmDetalles implements Serializable {
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmDetallesId", fetch = FetchType.LAZY)
-    private List<CmGlosaRespuestaDetalles> cmGlosaRespuestaDetallesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmDetallesId", fetch = FetchType.LAZY)
     private List<CmConceptosContables> cmConceptosContablesList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmDetallesId", fetch = FetchType.LAZY)
+    private List<CmGlosaRespuestaDetalles> cmGlosaRespuestaDetallesList;
     @JoinColumn(name = "cm_facturas_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private CmFacturas cmFacturasId;
@@ -422,21 +422,21 @@ public class CmDetalles implements Serializable {
     }
 
     @XmlTransient
-    public List<CmGlosaRespuestaDetalles> getCmGlosaRespuestaDetallesList() {
-        return cmGlosaRespuestaDetallesList;
-    }
-
-    public void setCmGlosaRespuestaDetallesList(List<CmGlosaRespuestaDetalles> cmGlosaRespuestaDetallesList) {
-        this.cmGlosaRespuestaDetallesList = cmGlosaRespuestaDetallesList;
-    }
-
-    @XmlTransient
     public List<CmConceptosContables> getCmConceptosContablesList() {
         return cmConceptosContablesList;
     }
 
     public void setCmConceptosContablesList(List<CmConceptosContables> cmConceptosContablesList) {
         this.cmConceptosContablesList = cmConceptosContablesList;
+    }
+
+    @XmlTransient
+    public List<CmGlosaRespuestaDetalles> getCmGlosaRespuestaDetallesList() {
+        return cmGlosaRespuestaDetallesList;
+    }
+
+    public void setCmGlosaRespuestaDetallesList(List<CmGlosaRespuestaDetalles> cmGlosaRespuestaDetallesList) {
+        this.cmGlosaRespuestaDetallesList = cmGlosaRespuestaDetallesList;
     }
 
     public CmFacturas getCmFacturasId() {

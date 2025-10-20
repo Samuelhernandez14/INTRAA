@@ -79,7 +79,7 @@ public class GpTareas implements Serializable {
     private int estado;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 256)
+    @Size(min = 1, max = 64)
     @Column(name = "nombre")
     private String nombre;
     @Size(max = 2048)
@@ -147,25 +147,22 @@ public class GpTareas implements Serializable {
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpTareasId", fetch = FetchType.LAZY)
-    private List<GpItems> gpItemsList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpTareasId", fetch = FetchType.LAZY)
     private List<GpAdjuntos> gpAdjuntosList;
-    @JoinColumn(name = "gp_solicitudes_id", referencedColumnName = "id")
-    @ManyToOne(fetch = FetchType.LAZY)
-    private GpSolicitudes gpSolicitudesId;
     @JoinColumn(name = "gp_agrupadores_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private GpAgrupadores gpAgrupadoresId;
     @JoinColumn(name = "personas_id", referencedColumnName = "id")
     @ManyToOne(fetch = FetchType.LAZY)
-    private IntPersonas personasId;
+    private Personas personasId;
     @JoinColumn(name = "personas_id_crea", referencedColumnName = "id")
     @ManyToOne(fetch = FetchType.LAZY)
-    private IntPersonas personasIdCrea;
+    private Personas personasIdCrea;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpTareasPadreId", fetch = FetchType.LAZY)
     private List<GpTareaDependencias> gpTareaDependenciasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpTareasHijoId", fetch = FetchType.LAZY)
     private List<GpTareaDependencias> gpTareaDependenciasList1;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpTareasId", fetch = FetchType.LAZY)
+    private List<GpItems> gpItemsList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpTareasId", fetch = FetchType.LAZY)
     private List<GpActividades> gpActividadesList;
 
@@ -369,29 +366,12 @@ public class GpTareas implements Serializable {
     }
 
     @XmlTransient
-    public List<GpItems> getGpItemsList() {
-        return gpItemsList;
-    }
-
-    public void setGpItemsList(List<GpItems> gpItemsList) {
-        this.gpItemsList = gpItemsList;
-    }
-
-    @XmlTransient
     public List<GpAdjuntos> getGpAdjuntosList() {
         return gpAdjuntosList;
     }
 
     public void setGpAdjuntosList(List<GpAdjuntos> gpAdjuntosList) {
         this.gpAdjuntosList = gpAdjuntosList;
-    }
-
-    public GpSolicitudes getGpSolicitudesId() {
-        return gpSolicitudesId;
-    }
-
-    public void setGpSolicitudesId(GpSolicitudes gpSolicitudesId) {
-        this.gpSolicitudesId = gpSolicitudesId;
     }
 
     public GpAgrupadores getGpAgrupadoresId() {
@@ -402,19 +382,19 @@ public class GpTareas implements Serializable {
         this.gpAgrupadoresId = gpAgrupadoresId;
     }
 
-    public IntPersonas getPersonasId() {
+    public Personas getPersonasId() {
         return personasId;
     }
 
-    public void setPersonasId(IntPersonas personasId) {
+    public void setPersonasId(Personas personasId) {
         this.personasId = personasId;
     }
 
-    public IntPersonas getPersonasIdCrea() {
+    public Personas getPersonasIdCrea() {
         return personasIdCrea;
     }
 
-    public void setPersonasIdCrea(IntPersonas personasIdCrea) {
+    public void setPersonasIdCrea(Personas personasIdCrea) {
         this.personasIdCrea = personasIdCrea;
     }
 
@@ -434,6 +414,15 @@ public class GpTareas implements Serializable {
 
     public void setGpTareaDependenciasList1(List<GpTareaDependencias> gpTareaDependenciasList1) {
         this.gpTareaDependenciasList1 = gpTareaDependenciasList1;
+    }
+
+    @XmlTransient
+    public List<GpItems> getGpItemsList() {
+        return gpItemsList;
+    }
+
+    public void setGpItemsList(List<GpItems> gpItemsList) {
+        this.gpItemsList = gpItemsList;
     }
 
     @XmlTransient

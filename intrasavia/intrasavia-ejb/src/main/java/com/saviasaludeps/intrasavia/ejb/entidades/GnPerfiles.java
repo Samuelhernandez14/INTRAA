@@ -90,13 +90,13 @@ public class GnPerfiles implements Serializable {
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
     @OneToMany(mappedBy = "gnPerfilesId", fetch = FetchType.LAZY)
-    private List<GnMaestros> gnMaestrosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnPerfiles", fetch = FetchType.LAZY)
-    private List<GnPermisos> gnPermisosList;
-    @OneToMany(mappedBy = "gnPerfilesId", fetch = FetchType.LAZY)
     private List<GnMaestroTipos> gnMaestroTiposList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnPerfilesId", fetch = FetchType.LAZY)
     private List<GnRolesPerfiles> gnRolesPerfilesList;
+    @OneToMany(mappedBy = "gnPerfilesId", fetch = FetchType.LAZY)
+    private List<GnMaestros> gnMaestrosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnPerfiles", fetch = FetchType.LAZY)
+    private List<GnPermisos> gnPermisosList;
 
     public GnPerfiles() {
     }
@@ -195,24 +195,6 @@ public class GnPerfiles implements Serializable {
     }
 
     @XmlTransient
-    public List<GnMaestros> getGnMaestrosList() {
-        return gnMaestrosList;
-    }
-
-    public void setGnMaestrosList(List<GnMaestros> gnMaestrosList) {
-        this.gnMaestrosList = gnMaestrosList;
-    }
-
-    @XmlTransient
-    public List<GnPermisos> getGnPermisosList() {
-        return gnPermisosList;
-    }
-
-    public void setGnPermisosList(List<GnPermisos> gnPermisosList) {
-        this.gnPermisosList = gnPermisosList;
-    }
-
-    @XmlTransient
     public List<GnMaestroTipos> getGnMaestroTiposList() {
         return gnMaestroTiposList;
     }
@@ -228,6 +210,24 @@ public class GnPerfiles implements Serializable {
 
     public void setGnRolesPerfilesList(List<GnRolesPerfiles> gnRolesPerfilesList) {
         this.gnRolesPerfilesList = gnRolesPerfilesList;
+    }
+
+    @XmlTransient
+    public List<GnMaestros> getGnMaestrosList() {
+        return gnMaestrosList;
+    }
+
+    public void setGnMaestrosList(List<GnMaestros> gnMaestrosList) {
+        this.gnMaestrosList = gnMaestrosList;
+    }
+
+    @XmlTransient
+    public List<GnPermisos> getGnPermisosList() {
+        return gnPermisosList;
+    }
+
+    public void setGnPermisosList(List<GnPermisos> gnPermisosList) {
+        this.gnPermisosList = gnPermisosList;
     }
 
     @Override

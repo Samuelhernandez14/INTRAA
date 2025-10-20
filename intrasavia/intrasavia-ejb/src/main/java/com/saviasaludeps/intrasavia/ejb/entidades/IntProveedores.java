@@ -142,10 +142,6 @@ public class IntProveedores implements Serializable {
     private GnUbicaciones ubicacionesId;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "proveedoresId", fetch = FetchType.LAZY)
     private List<FiOrdenes> fiOrdenesList;
-    @OneToMany(mappedBy = "proveedoresId", fetch = FetchType.LAZY)
-    private List<GpProyectos> gpProyectosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "intProveedoresId", fetch = FetchType.LAZY)
-    private List<PcContratos> pcContratosList;
 
     public IntProveedores() {
     }
@@ -342,24 +338,6 @@ public class IntProveedores implements Serializable {
 
     public void setFiOrdenesList(List<FiOrdenes> fiOrdenesList) {
         this.fiOrdenesList = fiOrdenesList;
-    }
-
-    @XmlTransient
-    public List<GpProyectos> getGpProyectosList() {
-        return gpProyectosList;
-    }
-
-    public void setGpProyectosList(List<GpProyectos> gpProyectosList) {
-        this.gpProyectosList = gpProyectosList;
-    }
-
-    @XmlTransient
-    public List<PcContratos> getPcContratosList() {
-        return pcContratosList;
-    }
-
-    public void setPcContratosList(List<PcContratos> pcContratosList) {
-        this.pcContratosList = pcContratosList;
     }
 
     @Override

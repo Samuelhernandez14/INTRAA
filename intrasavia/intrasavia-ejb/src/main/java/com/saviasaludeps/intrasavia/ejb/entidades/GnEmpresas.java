@@ -141,6 +141,9 @@ public class GnEmpresas implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
+    @JoinColumn(name = "gn_ubicaciones_id", referencedColumnName = "id")
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    private GnUbicaciones gnUbicacionesId;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId", fetch = FetchType.LAZY)
     private List<IntProveedores> intProveedoresList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId", fetch = FetchType.LAZY)
@@ -148,18 +151,11 @@ public class GnEmpresas implements Serializable {
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnEmpresasId", fetch = FetchType.LAZY)
     private List<GnSedes> gnSedesList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId", fetch = FetchType.LAZY)
-    private List<GpProyectos> gpProyectosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnEmpresasId", fetch = FetchType.LAZY)
-    private List<PcContratos> pcContratosList;
+    private List<IntPersonas> intPersonasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId", fetch = FetchType.LAZY)
     private List<IntSistemas> intSistemasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnEmpresasId", fetch = FetchType.LAZY)
     private List<GnUsuarios> gnUsuariosList;
-    @JoinColumn(name = "gn_ubicaciones_id", referencedColumnName = "id")
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    private GnUbicaciones gnUbicacionesId;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId", fetch = FetchType.LAZY)
-    private List<IntPersonas> intPersonasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId", fetch = FetchType.LAZY)
     private List<IntAreas> intAreasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnEmpresasId", fetch = FetchType.LAZY)
@@ -355,6 +351,14 @@ public class GnEmpresas implements Serializable {
         this.fechaHoraModifica = fechaHoraModifica;
     }
 
+    public GnUbicaciones getGnUbicacionesId() {
+        return gnUbicacionesId;
+    }
+
+    public void setGnUbicacionesId(GnUbicaciones gnUbicacionesId) {
+        this.gnUbicacionesId = gnUbicacionesId;
+    }
+
     @XmlTransient
     public List<IntProveedores> getIntProveedoresList() {
         return intProveedoresList;
@@ -383,21 +387,12 @@ public class GnEmpresas implements Serializable {
     }
 
     @XmlTransient
-    public List<GpProyectos> getGpProyectosList() {
-        return gpProyectosList;
+    public List<IntPersonas> getIntPersonasList() {
+        return intPersonasList;
     }
 
-    public void setGpProyectosList(List<GpProyectos> gpProyectosList) {
-        this.gpProyectosList = gpProyectosList;
-    }
-
-    @XmlTransient
-    public List<PcContratos> getPcContratosList() {
-        return pcContratosList;
-    }
-
-    public void setPcContratosList(List<PcContratos> pcContratosList) {
-        this.pcContratosList = pcContratosList;
+    public void setIntPersonasList(List<IntPersonas> intPersonasList) {
+        this.intPersonasList = intPersonasList;
     }
 
     @XmlTransient
@@ -416,23 +411,6 @@ public class GnEmpresas implements Serializable {
 
     public void setGnUsuariosList(List<GnUsuarios> gnUsuariosList) {
         this.gnUsuariosList = gnUsuariosList;
-    }
-
-    public GnUbicaciones getGnUbicacionesId() {
-        return gnUbicacionesId;
-    }
-
-    public void setGnUbicacionesId(GnUbicaciones gnUbicacionesId) {
-        this.gnUbicacionesId = gnUbicacionesId;
-    }
-
-    @XmlTransient
-    public List<IntPersonas> getIntPersonasList() {
-        return intPersonasList;
-    }
-
-    public void setIntPersonasList(List<IntPersonas> intPersonasList) {
-        this.intPersonasList = intPersonasList;
     }
 
     @XmlTransient

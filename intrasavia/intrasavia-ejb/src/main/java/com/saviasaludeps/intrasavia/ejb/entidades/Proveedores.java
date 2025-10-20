@@ -8,6 +8,7 @@ import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
 import javax.persistence.Basic;
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
@@ -133,14 +134,18 @@ public class Proveedores implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
-    @OneToMany(mappedBy = "proveedoresId", fetch = FetchType.LAZY)
-    private List<Proyectos> proyectosList;
     @JoinColumn(name = "empresas_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private Empresas empresasId;
     @JoinColumn(name = "ubicaciones_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private Ubicaciones ubicacionesId;
+    @OneToMany(mappedBy = "proveedoresId", fetch = FetchType.LAZY)
+    private List<GpProyectos> gpProyectosList;
+    @OneToMany(mappedBy = "proveedoresId", fetch = FetchType.LAZY)
+    private List<Proyectos> proyectosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "proveedoresId", fetch = FetchType.LAZY)
+    private List<PcContratos> pcContratosList;
 
     public Proveedores() {
     }
@@ -314,15 +319,6 @@ public class Proveedores implements Serializable {
         this.fechaHoraModifica = fechaHoraModifica;
     }
 
-    @XmlTransient
-    public List<Proyectos> getProyectosList() {
-        return proyectosList;
-    }
-
-    public void setProyectosList(List<Proyectos> proyectosList) {
-        this.proyectosList = proyectosList;
-    }
-
     public Empresas getEmpresasId() {
         return empresasId;
     }
@@ -337,6 +333,33 @@ public class Proveedores implements Serializable {
 
     public void setUbicacionesId(Ubicaciones ubicacionesId) {
         this.ubicacionesId = ubicacionesId;
+    }
+
+    @XmlTransient
+    public List<GpProyectos> getGpProyectosList() {
+        return gpProyectosList;
+    }
+
+    public void setGpProyectosList(List<GpProyectos> gpProyectosList) {
+        this.gpProyectosList = gpProyectosList;
+    }
+
+    @XmlTransient
+    public List<Proyectos> getProyectosList() {
+        return proyectosList;
+    }
+
+    public void setProyectosList(List<Proyectos> proyectosList) {
+        this.proyectosList = proyectosList;
+    }
+
+    @XmlTransient
+    public List<PcContratos> getPcContratosList() {
+        return pcContratosList;
+    }
+
+    public void setPcContratosList(List<PcContratos> pcContratosList) {
+        this.pcContratosList = pcContratosList;
     }
 
     @Override

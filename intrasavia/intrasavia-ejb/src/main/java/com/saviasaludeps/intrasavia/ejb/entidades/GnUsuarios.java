@@ -150,21 +150,19 @@ public class GnUsuarios implements Serializable {
     private Date fechaHoraModifica;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosId", fetch = FetchType.LAZY)
     private List<GnRolesUsuario> gnRolesUsuarioList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosId", fetch = FetchType.LAZY)
-    private List<DailyRegistros> dailyRegistrosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosIdResponsable", fetch = FetchType.LAZY)
     private List<MsTikets> msTiketsList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosIdAsignado", fetch = FetchType.LAZY)
     private List<MsTikets> msTiketsList1;
+    @OneToMany(mappedBy = "usuariosId", fetch = FetchType.LAZY)
+    private List<IntPersonas> intPersonasList;
     @JoinColumn(name = "gn_empresas_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private GnEmpresas gnEmpresasId;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosId", fetch = FetchType.LAZY)
-    private List<MsUsuarioSubgrupos> msUsuarioSubgruposList;
-    @OneToMany(mappedBy = "usuariosId", fetch = FetchType.LAZY)
-    private List<IntPersonas> intPersonasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosIdResponsable", fetch = FetchType.LAZY)
     private List<MsSolicitudes> msSolicitudesList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosId", fetch = FetchType.LAZY)
+    private List<MsUsuarioSubgrupos> msUsuarioSubgruposList;
 
     public GnUsuarios() {
     }
@@ -380,15 +378,6 @@ public class GnUsuarios implements Serializable {
     }
 
     @XmlTransient
-    public List<DailyRegistros> getDailyRegistrosList() {
-        return dailyRegistrosList;
-    }
-
-    public void setDailyRegistrosList(List<DailyRegistros> dailyRegistrosList) {
-        this.dailyRegistrosList = dailyRegistrosList;
-    }
-
-    @XmlTransient
     public List<MsTikets> getMsTiketsList() {
         return msTiketsList;
     }
@@ -406,23 +395,6 @@ public class GnUsuarios implements Serializable {
         this.msTiketsList1 = msTiketsList1;
     }
 
-    public GnEmpresas getGnEmpresasId() {
-        return gnEmpresasId;
-    }
-
-    public void setGnEmpresasId(GnEmpresas gnEmpresasId) {
-        this.gnEmpresasId = gnEmpresasId;
-    }
-
-    @XmlTransient
-    public List<MsUsuarioSubgrupos> getMsUsuarioSubgruposList() {
-        return msUsuarioSubgruposList;
-    }
-
-    public void setMsUsuarioSubgruposList(List<MsUsuarioSubgrupos> msUsuarioSubgruposList) {
-        this.msUsuarioSubgruposList = msUsuarioSubgruposList;
-    }
-
     @XmlTransient
     public List<IntPersonas> getIntPersonasList() {
         return intPersonasList;
@@ -432,6 +404,14 @@ public class GnUsuarios implements Serializable {
         this.intPersonasList = intPersonasList;
     }
 
+    public GnEmpresas getGnEmpresasId() {
+        return gnEmpresasId;
+    }
+
+    public void setGnEmpresasId(GnEmpresas gnEmpresasId) {
+        this.gnEmpresasId = gnEmpresasId;
+    }
+
     @XmlTransient
     public List<MsSolicitudes> getMsSolicitudesList() {
         return msSolicitudesList;
@@ -439,6 +419,15 @@ public class GnUsuarios implements Serializable {
 
     public void setMsSolicitudesList(List<MsSolicitudes> msSolicitudesList) {
         this.msSolicitudesList = msSolicitudesList;
+    }
+
+    @XmlTransient
+    public List<MsUsuarioSubgrupos> getMsUsuarioSubgruposList() {
+        return msUsuarioSubgruposList;
+    }
+
+    public void setMsUsuarioSubgruposList(List<MsUsuarioSubgrupos> msUsuarioSubgruposList) {
+        this.msUsuarioSubgruposList = msUsuarioSubgruposList;
     }
 
     @Override

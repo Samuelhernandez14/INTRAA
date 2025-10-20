@@ -64,7 +64,7 @@ public class GpSolicitudes implements Serializable {
     private Integer id;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 256)
+    @Size(min = 1, max = 45)
     @Column(name = "nombre")
     private String nombre;
     @Basic(optional = false)
@@ -129,11 +129,9 @@ public class GpSolicitudes implements Serializable {
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpSolicitudesId", fetch = FetchType.LAZY)
-    private List<GpSolicitudHistoricos> gpSolicitudHistoricosList;
-    @OneToMany(mappedBy = "gpSolicitudesId", fetch = FetchType.LAZY)
-    private List<GpTareas> gpTareasList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpSolicitudesId", fetch = FetchType.LAZY)
     private List<GpSolicitudAdjuntos> gpSolicitudAdjuntosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpSolicitudesId", fetch = FetchType.LAZY)
+    private List<GpSolicitudHistoricos> gpSolicitudHistoricosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpSolicitudesId", fetch = FetchType.LAZY)
     private List<GpSolicitudComentartios> gpSolicitudComentartiosList;
     @JoinColumn(name = "gp_sprints_id", referencedColumnName = "id")
@@ -141,19 +139,19 @@ public class GpSolicitudes implements Serializable {
     private GpSprints gpSprintsId;
     @JoinColumn(name = "asignado_personas_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    private IntPersonas asignadoPersonasId;
+    private Personas asignadoPersonasId;
     @JoinColumn(name = "solicitante_personas_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    private IntPersonas solicitantePersonasId;
+    private Personas solicitantePersonasId;
     @JoinColumn(name = "sistema_personas_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    private IntPersonas sistemaPersonasId;
+    private Personas sistemaPersonasId;
     @JoinColumn(name = "directivo_personas_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    private IntPersonas directivoPersonasId;
+    private Personas directivoPersonasId;
     @JoinColumn(name = "sistema_modulos_id", referencedColumnName = "id")
     @ManyToOne(fetch = FetchType.LAZY)
-    private IntSistemaModulos sistemaModulosId;
+    private SistemaModulos sistemaModulosId;
     @JoinColumn(name = "sistemas_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private IntSistemas sistemasId;
@@ -317,30 +315,21 @@ public class GpSolicitudes implements Serializable {
     }
 
     @XmlTransient
-    public List<GpSolicitudHistoricos> getGpSolicitudHistoricosList() {
-        return gpSolicitudHistoricosList;
-    }
-
-    public void setGpSolicitudHistoricosList(List<GpSolicitudHistoricos> gpSolicitudHistoricosList) {
-        this.gpSolicitudHistoricosList = gpSolicitudHistoricosList;
-    }
-
-    @XmlTransient
-    public List<GpTareas> getGpTareasList() {
-        return gpTareasList;
-    }
-
-    public void setGpTareasList(List<GpTareas> gpTareasList) {
-        this.gpTareasList = gpTareasList;
-    }
-
-    @XmlTransient
     public List<GpSolicitudAdjuntos> getGpSolicitudAdjuntosList() {
         return gpSolicitudAdjuntosList;
     }
 
     public void setGpSolicitudAdjuntosList(List<GpSolicitudAdjuntos> gpSolicitudAdjuntosList) {
         this.gpSolicitudAdjuntosList = gpSolicitudAdjuntosList;
+    }
+
+    @XmlTransient
+    public List<GpSolicitudHistoricos> getGpSolicitudHistoricosList() {
+        return gpSolicitudHistoricosList;
+    }
+
+    public void setGpSolicitudHistoricosList(List<GpSolicitudHistoricos> gpSolicitudHistoricosList) {
+        this.gpSolicitudHistoricosList = gpSolicitudHistoricosList;
     }
 
     @XmlTransient
@@ -360,43 +349,43 @@ public class GpSolicitudes implements Serializable {
         this.gpSprintsId = gpSprintsId;
     }
 
-    public IntPersonas getAsignadoPersonasId() {
+    public Personas getAsignadoPersonasId() {
         return asignadoPersonasId;
     }
 
-    public void setAsignadoPersonasId(IntPersonas asignadoPersonasId) {
+    public void setAsignadoPersonasId(Personas asignadoPersonasId) {
         this.asignadoPersonasId = asignadoPersonasId;
     }
 
-    public IntPersonas getSolicitantePersonasId() {
+    public Personas getSolicitantePersonasId() {
         return solicitantePersonasId;
     }
 
-    public void setSolicitantePersonasId(IntPersonas solicitantePersonasId) {
+    public void setSolicitantePersonasId(Personas solicitantePersonasId) {
         this.solicitantePersonasId = solicitantePersonasId;
     }
 
-    public IntPersonas getSistemaPersonasId() {
+    public Personas getSistemaPersonasId() {
         return sistemaPersonasId;
     }
 
-    public void setSistemaPersonasId(IntPersonas sistemaPersonasId) {
+    public void setSistemaPersonasId(Personas sistemaPersonasId) {
         this.sistemaPersonasId = sistemaPersonasId;
     }
 
-    public IntPersonas getDirectivoPersonasId() {
+    public Personas getDirectivoPersonasId() {
         return directivoPersonasId;
     }
 
-    public void setDirectivoPersonasId(IntPersonas directivoPersonasId) {
+    public void setDirectivoPersonasId(Personas directivoPersonasId) {
         this.directivoPersonasId = directivoPersonasId;
     }
 
-    public IntSistemaModulos getSistemaModulosId() {
+    public SistemaModulos getSistemaModulosId() {
         return sistemaModulosId;
     }
 
-    public void setSistemaModulosId(IntSistemaModulos sistemaModulosId) {
+    public void setSistemaModulosId(SistemaModulos sistemaModulosId) {
         this.sistemaModulosId = sistemaModulosId;
     }
 

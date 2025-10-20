@@ -31,25 +31,25 @@ import javax.xml.bind.annotation.XmlTransient;
  * @author stive
  */
 @Entity
-@Table(name = "gs_afiliados")
+@Table(name = "gs_afiliados_MALA")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "GsAfiliados.findAll", query = "SELECT g FROM GsAfiliados g"),
-    @NamedQuery(name = "GsAfiliados.findById", query = "SELECT g FROM GsAfiliados g WHERE g.id = :id"),
-    @NamedQuery(name = "GsAfiliados.findByDocumentoTipo", query = "SELECT g FROM GsAfiliados g WHERE g.documentoTipo = :documentoTipo"),
-    @NamedQuery(name = "GsAfiliados.findByDocumentoNumero", query = "SELECT g FROM GsAfiliados g WHERE g.documentoNumero = :documentoNumero"),
-    @NamedQuery(name = "GsAfiliados.findByDocumentoFechaExpedicion", query = "SELECT g FROM GsAfiliados g WHERE g.documentoFechaExpedicion = :documentoFechaExpedicion"),
-    @NamedQuery(name = "GsAfiliados.findByPrimerNombre", query = "SELECT g FROM GsAfiliados g WHERE g.primerNombre = :primerNombre"),
-    @NamedQuery(name = "GsAfiliados.findBySegundoNombre", query = "SELECT g FROM GsAfiliados g WHERE g.segundoNombre = :segundoNombre"),
-    @NamedQuery(name = "GsAfiliados.findByPrimerApellido", query = "SELECT g FROM GsAfiliados g WHERE g.primerApellido = :primerApellido"),
-    @NamedQuery(name = "GsAfiliados.findBySegundoApellido", query = "SELECT g FROM GsAfiliados g WHERE g.segundoApellido = :segundoApellido"),
-    @NamedQuery(name = "GsAfiliados.findByFechaNacimiento", query = "SELECT g FROM GsAfiliados g WHERE g.fechaNacimiento = :fechaNacimiento"),
-    @NamedQuery(name = "GsAfiliados.findBySexo", query = "SELECT g FROM GsAfiliados g WHERE g.sexo = :sexo"),
-    @NamedQuery(name = "GsAfiliados.findByResidenciaUbicacionNombre", query = "SELECT g FROM GsAfiliados g WHERE g.residenciaUbicacionNombre = :residenciaUbicacionNombre"),
-    @NamedQuery(name = "GsAfiliados.findByResidenciaDireccion", query = "SELECT g FROM GsAfiliados g WHERE g.residenciaDireccion = :residenciaDireccion"),
-    @NamedQuery(name = "GsAfiliados.findByResidenciaZonaTipo", query = "SELECT g FROM GsAfiliados g WHERE g.residenciaZonaTipo = :residenciaZonaTipo"),
-    @NamedQuery(name = "GsAfiliados.findByAtencionUbicacionNombre", query = "SELECT g FROM GsAfiliados g WHERE g.atencionUbicacionNombre = :atencionUbicacionNombre")})
-public class GsAfiliados implements Serializable {
+    @NamedQuery(name = "GsafiliadosMALA.findAll", query = "SELECT g FROM GsafiliadosMALA g"),
+    @NamedQuery(name = "GsafiliadosMALA.findById", query = "SELECT g FROM GsafiliadosMALA g WHERE g.id = :id"),
+    @NamedQuery(name = "GsafiliadosMALA.findByDocumentoTipo", query = "SELECT g FROM GsafiliadosMALA g WHERE g.documentoTipo = :documentoTipo"),
+    @NamedQuery(name = "GsafiliadosMALA.findByDocumentoNumero", query = "SELECT g FROM GsafiliadosMALA g WHERE g.documentoNumero = :documentoNumero"),
+    @NamedQuery(name = "GsafiliadosMALA.findByDocumentoFechaExpedicion", query = "SELECT g FROM GsafiliadosMALA g WHERE g.documentoFechaExpedicion = :documentoFechaExpedicion"),
+    @NamedQuery(name = "GsafiliadosMALA.findByPrimerNombre", query = "SELECT g FROM GsafiliadosMALA g WHERE g.primerNombre = :primerNombre"),
+    @NamedQuery(name = "GsafiliadosMALA.findBySegundoNombre", query = "SELECT g FROM GsafiliadosMALA g WHERE g.segundoNombre = :segundoNombre"),
+    @NamedQuery(name = "GsafiliadosMALA.findByPrimerApellido", query = "SELECT g FROM GsafiliadosMALA g WHERE g.primerApellido = :primerApellido"),
+    @NamedQuery(name = "GsafiliadosMALA.findBySegundoApellido", query = "SELECT g FROM GsafiliadosMALA g WHERE g.segundoApellido = :segundoApellido"),
+    @NamedQuery(name = "GsafiliadosMALA.findByFechaNacimiento", query = "SELECT g FROM GsafiliadosMALA g WHERE g.fechaNacimiento = :fechaNacimiento"),
+    @NamedQuery(name = "GsafiliadosMALA.findBySexo", query = "SELECT g FROM GsafiliadosMALA g WHERE g.sexo = :sexo"),
+    @NamedQuery(name = "GsafiliadosMALA.findByResidenciaUbicacionNombre", query = "SELECT g FROM GsafiliadosMALA g WHERE g.residenciaUbicacionNombre = :residenciaUbicacionNombre"),
+    @NamedQuery(name = "GsafiliadosMALA.findByResidenciaDireccion", query = "SELECT g FROM GsafiliadosMALA g WHERE g.residenciaDireccion = :residenciaDireccion"),
+    @NamedQuery(name = "GsafiliadosMALA.findByResidenciaZonaTipo", query = "SELECT g FROM GsafiliadosMALA g WHERE g.residenciaZonaTipo = :residenciaZonaTipo"),
+    @NamedQuery(name = "GsafiliadosMALA.findByAtencionUbicacionNombre", query = "SELECT g FROM GsafiliadosMALA g WHERE g.atencionUbicacionNombre = :atencionUbicacionNombre")})
+public class GsafiliadosMALA implements Serializable {
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -105,10 +105,10 @@ public class GsAfiliados implements Serializable {
     @OneToMany(mappedBy = "gsAfiliadosId", fetch = FetchType.LAZY)
     private List<GsSolicitudes> gsSolicitudesList;
 
-    public GsAfiliados() {
+    public GsafiliadosMALA() {
     }
 
-    public GsAfiliados(Integer id) {
+    public GsafiliadosMALA(Integer id) {
         this.id = id;
     }
 
@@ -259,10 +259,10 @@ public class GsAfiliados implements Serializable {
     @Override
     public boolean equals(Object object) {
         // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof GsAfiliados)) {
+        if (!(object instanceof GsafiliadosMALA)) {
             return false;
         }
-        GsAfiliados other = (GsAfiliados) object;
+        GsafiliadosMALA other = (GsafiliadosMALA) object;
         if ((this.id == null && other.id != null) || (this.id != null && !this.id.equals(other.id))) {
             return false;
         }
@@ -271,7 +271,7 @@ public class GsAfiliados implements Serializable {
 
     @Override
     public String toString() {
-        return "com.saviasaludeps.intrasavia.ejb.entidades.GsAfiliados[ id=" + id + " ]";
+        return "com.saviasaludeps.intrasavia.ejb.entidades.GsafiliadosMALA[ id=" + id + " ]";
     }
     
 }

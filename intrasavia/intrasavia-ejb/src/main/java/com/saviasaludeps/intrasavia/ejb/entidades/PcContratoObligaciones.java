@@ -88,11 +88,11 @@ public class PcContratoObligaciones implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratoObligacionesId", fetch = FetchType.LAZY)
-    private List<PcContratoSupervisionObligaciones> pcContratoSupervisionObligacionesList;
     @JoinColumn(name = "pc_contratos_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private PcContratos pcContratosId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratoObligacionesId", fetch = FetchType.LAZY)
+    private List<PcContratoSupervisionObligaciones> pcContratoSupervisionObligacionesList;
 
     public PcContratoObligaciones() {
     }
@@ -182,6 +182,14 @@ public class PcContratoObligaciones implements Serializable {
         this.fechaHoraModifica = fechaHoraModifica;
     }
 
+    public PcContratos getPcContratosId() {
+        return pcContratosId;
+    }
+
+    public void setPcContratosId(PcContratos pcContratosId) {
+        this.pcContratosId = pcContratosId;
+    }
+
     @XmlTransient
     public List<PcContratoSupervisionObligaciones> getPcContratoSupervisionObligacionesList() {
         return pcContratoSupervisionObligacionesList;
@@ -189,14 +197,6 @@ public class PcContratoObligaciones implements Serializable {
 
     public void setPcContratoSupervisionObligacionesList(List<PcContratoSupervisionObligaciones> pcContratoSupervisionObligacionesList) {
         this.pcContratoSupervisionObligacionesList = pcContratoSupervisionObligacionesList;
-    }
-
-    public PcContratos getPcContratosId() {
-        return pcContratosId;
-    }
-
-    public void setPcContratosId(PcContratos pcContratosId) {
-        this.pcContratosId = pcContratosId;
     }
 
     @Override

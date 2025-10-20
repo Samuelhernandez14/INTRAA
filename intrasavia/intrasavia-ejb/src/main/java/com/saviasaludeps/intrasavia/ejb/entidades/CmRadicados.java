@@ -73,9 +73,9 @@ public class CmRadicados implements Serializable {
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraCrea;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmRadicadosId", fetch = FetchType.LAZY)
-    private List<CmSincronizaciones> cmSincronizacionesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmRadicadosId", fetch = FetchType.LAZY)
     private List<CmSincronizacionEncabezados> cmSincronizacionEncabezadosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmRadicadosId", fetch = FetchType.LAZY)
+    private List<CmSincronizaciones> cmSincronizacionesList;
     @JoinColumn(name = "cm_conciliaciones_id", referencedColumnName = "id")
     @ManyToOne(fetch = FetchType.LAZY)
     private CmConciliaciones cmConciliacionesId;
@@ -147,21 +147,21 @@ public class CmRadicados implements Serializable {
     }
 
     @XmlTransient
-    public List<CmSincronizaciones> getCmSincronizacionesList() {
-        return cmSincronizacionesList;
-    }
-
-    public void setCmSincronizacionesList(List<CmSincronizaciones> cmSincronizacionesList) {
-        this.cmSincronizacionesList = cmSincronizacionesList;
-    }
-
-    @XmlTransient
     public List<CmSincronizacionEncabezados> getCmSincronizacionEncabezadosList() {
         return cmSincronizacionEncabezadosList;
     }
 
     public void setCmSincronizacionEncabezadosList(List<CmSincronizacionEncabezados> cmSincronizacionEncabezadosList) {
         this.cmSincronizacionEncabezadosList = cmSincronizacionEncabezadosList;
+    }
+
+    @XmlTransient
+    public List<CmSincronizaciones> getCmSincronizacionesList() {
+        return cmSincronizacionesList;
+    }
+
+    public void setCmSincronizacionesList(List<CmSincronizaciones> cmSincronizacionesList) {
+        this.cmSincronizacionesList = cmSincronizacionesList;
     }
 
     public CmConciliaciones getCmConciliacionesId() {

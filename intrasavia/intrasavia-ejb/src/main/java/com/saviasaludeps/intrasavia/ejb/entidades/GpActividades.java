@@ -97,7 +97,7 @@ public class GpActividades implements Serializable {
     private GpTareas gpTareasId;
     @JoinColumn(name = "personas_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    private IntPersonas personasId;
+    private Personas personasId;
 
     public GpActividades() {
     }
@@ -212,11 +212,11 @@ public class GpActividades implements Serializable {
         this.gpTareasId = gpTareasId;
     }
 
-    public IntPersonas getPersonasId() {
+    public Personas getPersonasId() {
         return personasId;
     }
 
-    public void setPersonasId(IntPersonas personasId) {
+    public void setPersonasId(Personas personasId) {
         this.personasId = personasId;
     }
 

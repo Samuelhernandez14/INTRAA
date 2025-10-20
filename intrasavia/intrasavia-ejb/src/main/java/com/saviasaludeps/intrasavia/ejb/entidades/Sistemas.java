@@ -92,6 +92,8 @@ public class Sistemas implements Serializable {
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
     @OneToMany(mappedBy = "sistemasId", fetch = FetchType.LAZY)
+    private List<GpProyectos> gpProyectosList;
+    @OneToMany(mappedBy = "sistemasId", fetch = FetchType.LAZY)
     private List<Proyectos> proyectosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "sistemasId", fetch = FetchType.LAZY)
     private List<SistemaModulos> sistemaModulosList;
@@ -196,6 +198,15 @@ public class Sistemas implements Serializable {
 
     public void setFechaHoraModifica(Date fechaHoraModifica) {
         this.fechaHoraModifica = fechaHoraModifica;
+    }
+
+    @XmlTransient
+    public List<GpProyectos> getGpProyectosList() {
+        return gpProyectosList;
+    }
+
+    public void setGpProyectosList(List<GpProyectos> gpProyectosList) {
+        this.gpProyectosList = gpProyectosList;
     }
 
     @XmlTransient

@@ -101,6 +101,8 @@ public class Areas implements Serializable {
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "areasId", fetch = FetchType.LAZY)
     private List<Personas> personasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "areasId", fetch = FetchType.LAZY)
+    private List<GpProyectos> gpProyectosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "areasId", fetch = FetchType.LAZY)
     private List<Proyectos> proyectosList;
 
     public Areas() {
@@ -237,6 +239,15 @@ public class Areas implements Serializable {
 
     public void setPersonasList(List<Personas> personasList) {
         this.personasList = personasList;
+    }
+
+    @XmlTransient
+    public List<GpProyectos> getGpProyectosList() {
+        return gpProyectosList;
+    }
+
+    public void setGpProyectosList(List<GpProyectos> gpProyectosList) {
+        this.gpProyectosList = gpProyectosList;
     }
 
     @XmlTransient

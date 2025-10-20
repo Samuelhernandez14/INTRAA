@@ -91,16 +91,16 @@ public class IntRecursos implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "intRecursosId", fetch = FetchType.LAZY)
+    private List<IntRecursoHistoricos> intRecursoHistoricosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "intRecursosId", fetch = FetchType.LAZY)
+    private List<IntTareas> intTareasList;
     @JoinColumn(name = "personas_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private IntPersonas personasId;
     @JoinColumn(name = "sistemas_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private IntSistemas sistemasId;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "intRecursosId", fetch = FetchType.LAZY)
-    private List<IntRecursoHistoricos> intRecursoHistoricosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "intRecursosId", fetch = FetchType.LAZY)
-    private List<IntTareas> intTareasList;
 
     public IntRecursos() {
     }
@@ -198,22 +198,6 @@ public class IntRecursos implements Serializable {
         this.fechaHoraModifica = fechaHoraModifica;
     }
 
-    public IntPersonas getPersonasId() {
-        return personasId;
-    }
-
-    public void setPersonasId(IntPersonas personasId) {
-        this.personasId = personasId;
-    }
-
-    public IntSistemas getSistemasId() {
-        return sistemasId;
-    }
-
-    public void setSistemasId(IntSistemas sistemasId) {
-        this.sistemasId = sistemasId;
-    }
-
     @XmlTransient
     public List<IntRecursoHistoricos> getIntRecursoHistoricosList() {
         return intRecursoHistoricosList;
@@ -230,6 +214,22 @@ public class IntRecursos implements Serializable {
 
     public void setIntTareasList(List<IntTareas> intTareasList) {
         this.intTareasList = intTareasList;
+    }
+
+    public IntPersonas getPersonasId() {
+        return personasId;
+    }
+
+    public void setPersonasId(IntPersonas personasId) {
+        this.personasId = personasId;
+    }
+
+    public IntSistemas getSistemasId() {
+        return sistemasId;
+    }
+
+    public void setSistemasId(IntSistemas sistemasId) {
+        this.sistemasId = sistemasId;
     }
 
     @Override

@@ -146,24 +146,28 @@ public class Empresas implements Serializable {
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId", fetch = FetchType.LAZY)
     private List<Areas> areasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId", fetch = FetchType.LAZY)
-    private List<Personas> personasList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId", fetch = FetchType.LAZY)
-    private List<Proyectos> proyectosList;
-    @JoinColumn(name = "ubicaciones_id", referencedColumnName = "id")
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    private Ubicaciones ubicacionesId;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId", fetch = FetchType.LAZY)
-    private List<FeFacturas> feFacturasList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId", fetch = FetchType.LAZY)
-    private List<FeProveedores> feProveedoresList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId", fetch = FetchType.LAZY)
     private List<Proveedores> proveedoresList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId", fetch = FetchType.LAZY)
     private List<Zonas> zonasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId", fetch = FetchType.LAZY)
+    private List<Personas> personasList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId", fetch = FetchType.LAZY)
+    private List<GpProyectos> gpProyectosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId", fetch = FetchType.LAZY)
+    private List<Proyectos> proyectosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId", fetch = FetchType.LAZY)
+    private List<PcContratos> pcContratosList;
+    @JoinColumn(name = "ubicaciones_id", referencedColumnName = "id")
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    private Ubicaciones ubicacionesId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId", fetch = FetchType.LAZY)
     private List<Informes> informesList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId", fetch = FetchType.LAZY)
+    private List<FeFacturas> feFacturasList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId", fetch = FetchType.LAZY)
     private List<Usuarios> usuariosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId", fetch = FetchType.LAZY)
+    private List<FeProveedores> feProveedoresList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId", fetch = FetchType.LAZY)
     private List<CmFacturas> cmFacturasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "empresasId", fetch = FetchType.LAZY)
@@ -380,50 +384,6 @@ public class Empresas implements Serializable {
     }
 
     @XmlTransient
-    public List<Personas> getPersonasList() {
-        return personasList;
-    }
-
-    public void setPersonasList(List<Personas> personasList) {
-        this.personasList = personasList;
-    }
-
-    @XmlTransient
-    public List<Proyectos> getProyectosList() {
-        return proyectosList;
-    }
-
-    public void setProyectosList(List<Proyectos> proyectosList) {
-        this.proyectosList = proyectosList;
-    }
-
-    public Ubicaciones getUbicacionesId() {
-        return ubicacionesId;
-    }
-
-    public void setUbicacionesId(Ubicaciones ubicacionesId) {
-        this.ubicacionesId = ubicacionesId;
-    }
-
-    @XmlTransient
-    public List<FeFacturas> getFeFacturasList() {
-        return feFacturasList;
-    }
-
-    public void setFeFacturasList(List<FeFacturas> feFacturasList) {
-        this.feFacturasList = feFacturasList;
-    }
-
-    @XmlTransient
-    public List<FeProveedores> getFeProveedoresList() {
-        return feProveedoresList;
-    }
-
-    public void setFeProveedoresList(List<FeProveedores> feProveedoresList) {
-        this.feProveedoresList = feProveedoresList;
-    }
-
-    @XmlTransient
     public List<Proveedores> getProveedoresList() {
         return proveedoresList;
     }
@@ -442,6 +402,50 @@ public class Empresas implements Serializable {
     }
 
     @XmlTransient
+    public List<Personas> getPersonasList() {
+        return personasList;
+    }
+
+    public void setPersonasList(List<Personas> personasList) {
+        this.personasList = personasList;
+    }
+
+    @XmlTransient
+    public List<GpProyectos> getGpProyectosList() {
+        return gpProyectosList;
+    }
+
+    public void setGpProyectosList(List<GpProyectos> gpProyectosList) {
+        this.gpProyectosList = gpProyectosList;
+    }
+
+    @XmlTransient
+    public List<Proyectos> getProyectosList() {
+        return proyectosList;
+    }
+
+    public void setProyectosList(List<Proyectos> proyectosList) {
+        this.proyectosList = proyectosList;
+    }
+
+    @XmlTransient
+    public List<PcContratos> getPcContratosList() {
+        return pcContratosList;
+    }
+
+    public void setPcContratosList(List<PcContratos> pcContratosList) {
+        this.pcContratosList = pcContratosList;
+    }
+
+    public Ubicaciones getUbicacionesId() {
+        return ubicacionesId;
+    }
+
+    public void setUbicacionesId(Ubicaciones ubicacionesId) {
+        this.ubicacionesId = ubicacionesId;
+    }
+
+    @XmlTransient
     public List<Informes> getInformesList() {
         return informesList;
     }
@@ -451,12 +455,30 @@ public class Empresas implements Serializable {
     }
 
     @XmlTransient
+    public List<FeFacturas> getFeFacturasList() {
+        return feFacturasList;
+    }
+
+    public void setFeFacturasList(List<FeFacturas> feFacturasList) {
+        this.feFacturasList = feFacturasList;
+    }
+
+    @XmlTransient
     public List<Usuarios> getUsuariosList() {
         return usuariosList;
     }
 
     public void setUsuariosList(List<Usuarios> usuariosList) {
         this.usuariosList = usuariosList;
+    }
+
+    @XmlTransient
+    public List<FeProveedores> getFeProveedoresList() {
+        return feProveedoresList;
+    }
+
+    public void setFeProveedoresList(List<FeProveedores> feProveedoresList) {
+        this.feProveedoresList = feProveedoresList;
     }
 
     @XmlTransient

@@ -111,9 +111,9 @@ public class WsConexiones implements Serializable {
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "wsConexionesId", fetch = FetchType.LAZY)
-    private List<WsTransacciones> wsTransaccionesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "wsConexionesId", fetch = FetchType.LAZY)
     private List<WsConexionesServicios> wsConexionesServiciosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "wsConexionesId", fetch = FetchType.LAZY)
+    private List<WsTransacciones> wsTransaccionesList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "wsConexionesId", fetch = FetchType.LAZY)
     private List<WsTokens> wsTokensList;
 
@@ -249,21 +249,21 @@ public class WsConexiones implements Serializable {
     }
 
     @XmlTransient
-    public List<WsTransacciones> getWsTransaccionesList() {
-        return wsTransaccionesList;
-    }
-
-    public void setWsTransaccionesList(List<WsTransacciones> wsTransaccionesList) {
-        this.wsTransaccionesList = wsTransaccionesList;
-    }
-
-    @XmlTransient
     public List<WsConexionesServicios> getWsConexionesServiciosList() {
         return wsConexionesServiciosList;
     }
 
     public void setWsConexionesServiciosList(List<WsConexionesServicios> wsConexionesServiciosList) {
         this.wsConexionesServiciosList = wsConexionesServiciosList;
+    }
+
+    @XmlTransient
+    public List<WsTransacciones> getWsTransaccionesList() {
+        return wsTransaccionesList;
+    }
+
+    public void setWsTransaccionesList(List<WsTransacciones> wsTransaccionesList) {
+        this.wsTransaccionesList = wsTransaccionesList;
     }
 
     @XmlTransient
