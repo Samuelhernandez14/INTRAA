@@ -31,21 +31,40 @@ public interface DailyTareaRemoto {
      * @throws Exception
      */
     public List<DailyTarea> consultarLista(ParamConsulta paramConsulta) throws Exception;
-    
+
+    /**
+     * Metodo para consultar un registro por id
+     *
+     * @param id
+     * @return obj (DailyTarea) cargado
+     * @throws java.lang.Exception
+     */
+    DailyTarea consultar(int id) throws Exception;
+
     /**
      * Metodo para crear un nuevo registro
+     *
      * @param obj (DailyTarea)
      * @return (int) del registro generado
      * @throws java.lang.Exception
      */
     int insertar(DailyTarea obj) throws Exception;
-    
+
+    /**
+     * Metodo para actualizar la informacion de un registro
+     *
+     * @param obj (DailyTarea)
+     * @throws java.lang.Exception
+     */
+    void actualizar(DailyTarea obj) throws Exception;
+
     /**
      * Metodo para eliminar un registro
+     *
      * @param id
-     * @return (DailyTarea) La persistencia del objeto eliminado 
+     * @return (DailyTarea) La persistencia del objeto eliminado
      * @throws java.lang.Exception
      */
     DailyTarea eliminar(int id) throws Exception;
-    
+
 }

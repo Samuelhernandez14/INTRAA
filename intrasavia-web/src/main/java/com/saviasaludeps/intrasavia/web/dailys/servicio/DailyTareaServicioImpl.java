@@ -76,7 +76,14 @@ public class DailyTareaServicioImpl extends AccionesBO implements DailyTareaServ
     }
 
     private void ver(DailyTareaBean bean) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        try {
+
+            DailyTarea dailyTarea = getDailyTareaRemoto().consultar(bean.getObjeto().getId());
+
+            bean.setObjeto(dailyTarea);
+        } catch (Exception e) {
+            bean.addError("Error al cargar la información de la tarea: " + e.getMessage());
+        }
     }
 
     private void crear(DailyTareaBean bean) {
@@ -125,11 +132,23 @@ public class DailyTareaServicioImpl extends AccionesBO implements DailyTareaServ
     }
 
     private void editar(DailyTareaBean bean) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        try {
+
+            DailyTarea dailyTarea = getDailyTareaRemoto().consultar(bean.getObjeto().getId());
+
+            bean.setObjeto(dailyTarea);
+        } catch (Exception e) {
+            bean.addError("Error al cargar la información de la tarea: " + e.getMessage());
+        }
     }
 
     private void modificar(DailyTareaBean bean) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        try {
+            bean.auditoriaModificar(bean.getObjeto());
+
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
     }
 
     private void borrar(DailyTareaBean bean) {

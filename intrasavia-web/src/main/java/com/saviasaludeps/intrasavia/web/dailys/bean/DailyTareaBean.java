@@ -8,13 +8,11 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import static com.saviasaludeps.intrasavia.dominio.administracion.Modulo.ID_DAILY_TAREAS;
 import com.saviasaludeps.intrasavia.dominio.dailys.DailyTarea;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
-import com.saviasaludeps.intrasavia.dominio.interno.IntPersona;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.web.dailys.servicio.DailyTareaServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -144,11 +142,28 @@ public class DailyTareaBean extends Url {
     }
 
     public void ver(int id) {
+        getObjeto().setId(id);
+        super.setAccion(ACCION_VER);
+        getDailyTareaServicio().Accion(this);
+
+        if (!super.isError()) {
+            PrimeFaces.current().ajax().update("frmVer");
+            PrimeFaces.current().executeScript("PF('dialogoVer').show()");
+        }
+
+        procesoFinal();
 
     }
 
     public void editar(int id) {
-
+        getObjeto().setId(id);
+        super.setAccion(ACCION_EDITAR);
+        getDailyTareaServicio().Accion(this);
+        if (!super.isError()) {
+            PrimeFaces.current().ajax().update("frmEditar");
+            PrimeFaces.current().executeScript("PF('dialogoEditar').show()");
+        }
+        procesoFinal();
     }
 
     public void editarAsignadoLista(int id) {
