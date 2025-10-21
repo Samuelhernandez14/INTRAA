@@ -1,0 +1,363 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<ui:composition template="/home.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+    <ui:define name="bodyJR">
+        <h:outputStylesheet name="css/modulo.css"/>
+        <center>
+            <!-- Listar -->
+            <h:form id="frmAutorizacion">
+                <p:toolbar>
+                    <f:facet name="left" >
+                        <span title="#{autorizacionBean.modulo.descripcion}">#{autorizacionBean.modulo.nombre}</span>
+                        <p:spacer width="30"/>                        
+                        <p:outputLabel value="Desde"/>
+                        <p:spacer width="5"/>
+                        <p:calendar id="fInicial" value="#{autorizacionBean.paramConsulta.parametroConsulta1}" onchange="PF('tablaWidget').filter()" style="width: 115px;" pattern="yyyy-MM-dd">
+                            <p:ajax event="dateSelect" update="tablaRegistros"/>
+                            <p:ajax event="change" update="tablaRegistros"/>
+                        </p:calendar>
+                        <p:spacer width="10"/>                        
+                        <p:outputLabel value="Hasta"/>
+                        <p:spacer width="5"/>
+                        <p:calendar id="fFinal" value="#{autorizacionBean.paramConsulta.parametroConsulta2}" style="width: 115px;" pattern="yyyy-MM-dd">
+                            <p:ajax event="dateSelect" update="tablaRegistros"/>
+                            <p:ajax event="change" update="tablaRegistros"/>
+                        </p:calendar>
+                        <p:spacer width="30"/> 
+                        <p:outputLabel value="Fecha de solicitud"/>
+                    </f:facet>
+                    <f:facet name="right">
+                        <p:commandButton rendered="#{autorizacionBean.accionAdicional1}" title="Extaer" actionListener="#{autorizacionBean.verExtraer()}" icon=" ui-icon-document"/>
+                        <p:commandButton rendered="#{autorizacionBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{autorizacionBean.refrescar()}" icon="ui-icon-refresh"/>
+                    </f:facet>
+                </p:toolbar>
+                <p:dataTable var="obj" value="#{autorizacionBean.lazyAuAnexo4Obj}" paginator="true" rows="#{autorizacionBean.tamanoPagina}" 
+                             emptyMessage="No se encontraron registros"
+                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
+                             widgetVar="tablaWidget"
+                             style="font-size:11px;"
+                             scrollable="true"
+                             scrollWidth="99%"
+                             rowKey="#{obj.id}" reflow="true">
+
+                    <p:column width="50" style="text-align: center;">
+                        <f:facet name="header">
+                            <h:outputText value="Acciones"/>
+                        </f:facet>    
+                        <p:commandButton rendered="#{autorizacionBean.accionVer}" title="Ver" actionListener="#{autorizacionBean.ver(obj.id)}" icon="ui-icon-search"/>
+                    </p:column>
+
+                    <p:column width="120" headerText="Tipo documento" sortBy="#{obj.anexo3.afiliado.codTipoDocumento}" filterBy="#{obj.anexo3.afiliado.codTipoDocumento}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{autorizacionBean.listaTiposDocumento}" var="tipo" itemValue="#{tipo.valor}" itemLabel="#{tipo.nombre}" itemDescription="#{tipo.descripcion}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{autorizacionBean.getTipoDocumento(obj.anexo3.afiliado.codTipoDocumento)} "/>
+                    </p:column>
+
+                    <p:column width="120" headerText="Documento del afiliado" sortBy="#{obj.anexo3.afiliado.documento}" filterBy="#{obj.anexo3.afiliado.documento}">
+                        <f:facet name="filter">
+                            <p:inputText label="Numero de documento" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.anexo3.afiliado.documento} " title="#{obj.anexo3.afiliado.documento}"/>
+                    </p:column>
+
+                    <p:column width="200" headerText="Nombres afiliado" sortBy="#{obj.anexo3.afiliado.primerNombre}" filterBy="#{obj.anexo3.afiliado.primerNombre}">
+                        <f:facet name="filter">
+                            <p:inputText label="Nombres" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.anexo3.afiliado.primerNombre} #{obj.anexo3.afiliado.segundoNombre}" />
+                    </p:column>
+
+
+                    <p:column width="200" headerText="Apellidos afiliado" sortBy="#{obj.anexo3.afiliado.primerApellido}" filterBy="#{obj.anexo3.afiliado.primerApellido}">
+                        <f:facet name="filter">
+                            <p:inputText label="Apellidos" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.anexo3.afiliado.primerApellido} #{obj.anexo3.afiliado.segundoApellido}" title="#{obj.anexo3.afiliado.primerApellido} #{obj.anexo3.afiliado.segundoApellido}"/>
+                    </p:column>
+
+                    <p:column width="120" headerText="Autorización" sortBy="#{obj.anexo3.autorizacion}" filterBy="#{obj.anexo3.autorizacion}">
+                        <f:facet name="filter">
+                            <p:inputText label="Autorización" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.anexo3.autorizacion}" title="#{obj.anexo3.autorizacion}"/>
+                    </p:column>
+
+                    <p:column width="120" headerText="Fecha solicitud" sortBy="#{obj.fechaYHoraSolicitud}">
+                        <h:outputText value="#{obj.fechaYHoraSolicitud}" >
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
+
+                    <p:column width="120" headerText="Fecha autorización" sortBy="#{obj.fechaAutorizacion}">
+                        <h:outputText value="#{obj.fechaAutorizacion}" >
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
+
+                    <p:column width="200" headerText="IPS solicitante" sortBy="#{obj.anexo3.ipsSede.nomSede}" filterBy="#{obj.anexo3.ipsSede.nomSede}">
+                        <f:facet name="filter">
+                            <p:inputText label="IPS solicitante" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.anexo3.ipsSede.nomSede}" />
+                    </p:column>
+
+                    <p:column width="200" headerText="IPS asignada" sortBy="#{obj.ipsSede.nomSede}" filterBy="#{obj.ipsSede.nomSede}">
+                        <f:facet name="filter">
+                            <p:inputText label="IPS asignada" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.ipsSede.nomSede}" />
+                    </p:column>
+
+                    <p:column width="200" headerText="Tipo de régimen" sortBy="#{obj.anexo3.planAnexo3}" filterBy="#{obj.anexo3.planAnexo3}">
+                        <f:facet name="filter">
+                            <p:inputText label="Tipo de régimen" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.anexo3.planAnexo3}" />
+                    </p:column>
+
+                    <p:column width="120" headerText="Código del servicio" sortBy="#{obj.codServicio}" filterBy="#{obj.codServicio}">
+                        <f:facet name="filter">
+                            <p:inputText label="Código del servicio" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.codServicio}" />
+                    </p:column>
+
+
+                    <p:column width="120" headerText="Nombre del servicio" sortBy="#{obj.descrServicio}" filterBy="#{obj.descrServicio}">
+                        <f:facet name="filter">
+                            <p:inputText label="Nombre del servicio" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.descrServicio}" />
+                    </p:column>
+
+                    <p:column width="120" headerText="Cantidad" sortBy="#{obj.cantidadAut}" filterBy="#{obj.cantidadAut}">
+                        <f:facet name="filter">
+                            <p:inputText label="Cantidad" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.cantidadAut}" />
+                    </p:column>
+
+                    <p:column width="120" headerText="Nombre de la especialidad" sortBy="#{obj.especialidad.nomEspecialidad}" filterBy="#{obj.especialidad.nomEspecialidad}">
+                        <f:facet name="filter">
+                            <p:inputText label="Nombre de la especialidad" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.especialidad.nomEspecialidad}" />
+                    </p:column>
+
+                    <p:column width="120" headerText="Motivo de consulta" sortBy="#{obj.anexo3.motivoConsulta}" filterBy="#{obj.anexo3.motivoConsulta}">
+                        <f:facet name="filter">
+                            <p:inputText label="Motivo de consulta" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.anexo3.motivoConsulta}" />
+                    </p:column>
+
+                    <p:column width="120" headerText="Código del diagnóstico" sortBy="#{obj.codDiagnostico}" filterBy="#{obj.codDiagnostico}">
+                        <f:facet name="filter">
+                            <p:inputText label="Código del diagnóstico" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.codDiagnostico}" />
+                    </p:column>
+
+                    <p:column width="120" headerText="Estado de autorización" sortBy="#{obj.anexo3.estadoSolicitud}" filterBy="#{obj.anexo3.estadoSolicitud}">
+                        <f:facet name="filter">
+                            <p:inputText label="Estado de autorización" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.anexo3.estadoSolicitud}" />
+                    </p:column>
+
+                    <p:column width="120" headerText="Orden paga" sortBy="#{obj.ordenPaga}" filterBy="#{obj.ordenPaga}">
+                        <f:facet name="filter">
+                            <p:inputText label="Orden paga" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.ordenPaga}" />
+                    </p:column>
+
+                    <p:column width="120" headerText="Nombre del autorizador" sortBy="#{obj.usuarioAutoriza}" filterBy="#{obj.usuarioAutoriza}">
+                        <f:facet name="filter">
+                            <p:inputText label="Nombre del autorizador" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.usuarioAutoriza}" />
+                    </p:column>
+
+                    <p:column width="120" headerText="Notas de auditoria" sortBy="#{obj.notaAuditor}" filterBy="#{obj.notaAuditor}">
+                        <f:facet name="filter">
+                            <p:inputText label="Notas de auditoria" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.notaAuditor}" />
+                    </p:column>
+                    <p:column width="120" headerText="Observaciones" sortBy="#{obj.observaciones}" filterBy="#{obj.observaciones}">
+                        <f:facet name="filter">
+                            <p:inputText label="Observaciones" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.observaciones}" />
+                    </p:column>
+
+
+
+
+                </p:dataTable>
+                <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                    <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
+                    <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
+                </p:confirmDialog>
+            </h:form>
+            <!-- Datos Adicionales -->
+            <p:dialog header="Datos adicionales" widgetVar="dialogoVer" appendTo="@(body)" width="60%"  modal="true">
+                <p:scrollPanel mode="native" style="height:500px">
+                    <h:form id="frmVer">
+                        <div class="ui-fluid">
+                            <p:dataTable var="obj" value="#{autorizacionBean.objeto.auAnexo4AnexosList}" widgetVar="anexoTable"
+                                         emptyMessage="No se encontraron Anexos con los criterios dados" filteredValue="#{autorizacionBean.objetoFilter}">
+
+                                <p:column filterBy="#{obj.numAutorizacion}" headerText="Numero de autorizacion"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.numAutorizacion}" />
+                                </p:column>
+
+                                <p:column filterBy="#{obj.fecAnexo}" headerText="Fecha de anexo"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.fecAnexo}">
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>
+
+                                <p:column filterBy="#{obj.tipoAnexo.nomTipoAnexo}" headerText="Tipo de documento"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.tipoAnexo.nomTipoAnexo}" />
+                                </p:column>
+
+                                <p:column  headerText="Adjunto">
+                                    <p:commandButton rendered="#{autorizacionBean.accionAdicional2}" value="Descargar" title="Descargar" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
+                                        <p:fileDownload value="#{autorizacionBean.descargarAdjunto(obj.rutAnexo, obj.nomAnexo)}" />
+                                    </p:commandButton>
+                                </p:column>
+
+                                <p:column filterBy="#{obj.nomAnexo}" headerText="Nombre del anexo"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.nomAnexo}" />
+                                </p:column>
+
+                                <p:column filterBy="#{obj.usuarioSistema.nomUsuarioSistema}" headerText="Nombre del usuario"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.usuarioSistema.nomUsuarioSistema}" />
+                                </p:column>
+
+                                <p:column filterBy="#{obj.obsAnexo}" headerText="Observación"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.obsAnexo}" />
+                                </p:column>
+
+
+                            </p:dataTable>
+                        </div>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+            <!-- Extracciones -->            
+            <p:dialog header="Extracciones" widgetVar="dialogoExtracciones" appendTo="@(body)" width="60%"  modal="true">
+                <p:scrollPanel mode="native" style="height:500px">
+                    <h:form id="frmExtracciones">
+                        <div class="ui-fluid">
+                            <p:commandButton rendered="#{autorizacionBean.accionAdicional3}" title="Refrescar" value="Extraer tabla" actionListener="#{autorizacionBean.extraer()}" icon="ui-icon-document"/>
+                            <p:dataTable var="obj" value="#{autorizacionBean.listaDescargas}" widgetVar="anexoTable"
+                                         emptyMessage="No se encontraron extracciones">
+
+                                <p:column headerText="Fecha de Inicio" >
+                                    <h:outputText value="#{obj.fechaHoraInicio}">
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>
+
+                                <p:column headerText="Total de registros" >
+                                    <h:outputText value="#{obj.resgistrosTotal}" />
+                                </p:column>
+
+                                <p:column headerText="Registros en proceso" >
+                                    <h:outputText value="#{obj.registrosProceso}" />
+                                </p:column>
+
+                                <p:column headerText="Filtros" >
+                                    <h:outputText value="#{obj.filtros}" />
+                                </p:column>
+
+                                <p:column headerText="Estado" >
+                                    <h:outputText value="#{obj.estadoStr}" />
+                                </p:column>
+
+                                <p:column headerText="Mensaje" >
+                                    <h:outputText value="#{obj.mensaje}" />
+                                </p:column>
+
+                                <p:column headerText="Descargar" >
+                                    <p:commandButton rendered="#{obj.estado  == 1}" value="Cancelar" title="Cancelar" actionListener="#{autorizacionBean.cancelarExtraer(obj)}" icon="ui-icon-cancel"/>
+                                    <p:commandButton rendered="#{autorizacionBean.accionAdicional3 and obj.estado == 0}" value="Descargar" title="Descargar" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
+                                        <p:fileDownload value="#{autorizacionBean.descargarAdjunto(obj.ruta,obj.nombre)}" />
+                                    </p:commandButton>
+                                </p:column>
+                            </p:dataTable>
+                        </div>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+        </center>
+    </ui:define>
+</ui:composition>

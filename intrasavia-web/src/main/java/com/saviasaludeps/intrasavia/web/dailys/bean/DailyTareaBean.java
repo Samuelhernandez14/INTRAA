@@ -166,6 +166,15 @@ public class DailyTareaBean extends Url {
         procesoFinal();
     }
 
+    public void modificar() {
+        super.setAccion(ACCION_MODIFICAR);
+        getDailyTareaServicio().Accion(this);
+        if (!super.isError()) {
+            PrimeFaces.current().executeScript("PF('dialogoEditar').hide();");
+        }
+        procesoFinal();
+    }
+
     public void editarAsignadoLista(int id) {
 
     }

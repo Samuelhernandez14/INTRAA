@@ -1,0 +1,457 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<ui:composition template="/home.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+    <ui:define name="bodyJR">
+        <h:outputStylesheet name="css/modulo.css"/>
+        <center>
+            <h:form id="frmMipress">
+                <p:toolbar>
+                    <f:facet name="left" >
+                        <span title="#{mipresBean.modulo.descripcion}">#{mipresBean.modulo.nombre}</span>
+                    </f:facet>
+                    <f:facet name="right">
+                        <p:commandButton rendered="#{mipresBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{mipresBean.refrescar()}" icon="ui-icon-refresh"/>
+                    </f:facet>
+                </p:toolbar>
+                <p:dataTable var="obj" value="#{mipresBean.lazyMipres}" paginator="true" rows="#{mipresBean.tamanoPagina}" 
+                             emptyMessage="No se encontraron registros"
+                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
+                             widgetVar="tablaWidget"
+                             style="font-size:11px;"
+                             scrollable="true"
+                             scrollWidth="99%"
+                             rowKey="#{obj.id}" reflow="true">
+
+                    <p:column width="50" style="text-align: center;">
+                        <f:facet name="header">
+                            <h:outputText value="Acciones"/>
+                        </f:facet>    
+                        <p:commandButton rendered="#{mipresBean.accionVer}" title="Tecnología" actionListener="#{mipresBean.ver(obj.id)}" icon="ui-icon-search"/>
+                    </p:column>
+
+                    <p:column width="120" headerText="Prescripción" sortBy="#{obj.numPrescripcion}" filterBy="#{obj.numPrescripcion}">
+                        <f:facet name="filter">
+                            <p:inputText label="Numero de prescripción" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.numPrescripcion} " title="#{obj.numPrescripcion}"/>
+                    </p:column>
+
+                    <p:column width="120" headerText="Fecha" sortBy="#{obj.fecPrescripcion}">
+                        <h:outputText value="#{obj.fecPrescripcion}" >
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
+
+                    <p:column width="200" headerText="IPS" sortBy="#{obj.ipsSede.nomSede}" filterBy="#{obj.ipsSede.nomSede}">
+                        <f:facet name="filter">
+                            <p:inputText label="IPS" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.ipsSede.nomSede} " title="#{obj.ipsSede.nomSede}"/>
+                    </p:column>
+
+                    <p:column width="120" headerText="Tecnología ">
+                        <h:outputText value="#{obj.tecnologica} " title="#{obj.tecnologica}"/>
+                    </p:column>
+
+                    <p:column width="120" headerText="Nombre completo" sortBy="#{obj.primerNombrePaciente}" filterBy="#{obj.primerNombrePaciente}">
+                        <f:facet name="filter">
+                            <p:inputText label="Nombre completo" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.nombreCompleto} " title="#{obj.nombreCompleto}"/>
+                    </p:column>
+
+                    <p:column width="120" headerText="Enfermedad huerfana?" sortBy="#{obj.tieneEnfermedadHuerfana}" filterBy="#{obj.tieneEnfermedadHuerfana}">
+                        <f:facet name="filter">
+                            <p:inputText label="Enfermedad huerfana? " maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.tieneEnfermedadHuerfana} " title="#{obj.tieneEnfermedadHuerfana}"/>
+                    </p:column>
+
+                    <p:column width="120" headerText="Nombre de la enfermedad huerfana" sortBy="#{obj.no}" filterBy="#{obj.enfermedadHuerfana}">
+                        <f:facet name="filter">
+                            <p:inputText label="Nombre de la enfermedad huerfana" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.enfermedadHuerfana} " title="#{obj.enfermedadHuerfana}"/>
+                    </p:column>  
+
+                    <p:column width="200" headerText="Diagnóstico ppal" sortBy="#{obj.diagnostico.nomDiagnostico}" filterBy="#{obj.diagnostico.nomDiagnostico}">
+                        <f:facet name="filter">
+                            <p:inputText label="Diagnóstico ppal" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.diagnostico.nomDiagnostico} " title="#{obj.diagnostico.nomDiagnostico}"/>
+                    </p:column>
+
+                    <p:column width="120" headerText="Estado de la gestión" sortBy="#{obj.estGestion}" filterBy="#{obj.estGestion}">
+                        <f:facet name="filter">
+                            <p:inputText label="Estado de la gestión" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.estGestion} " title="#{obj.estGestion}"/>
+                    </p:column>
+
+                </p:dataTable>
+                <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                    <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
+                    <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
+                </p:confirmDialog>
+            </h:form>
+
+            <p:dialog header="Mipres procedimientos" widgetVar="dialogoVer" appendTo="@(body)" width="90%"  modal="true">
+                <p:scrollPanel mode="native" style="height:500px">
+                    <h:form id="frmVer">
+                        <div class="ui-fluid">
+                            <p:dataTable var="obj" value="#{mipresBean.objeto.ctMipresEvaluacionProcedimientosList}" widgetVar="anexoTable"
+                                         emptyMessage="No se encontraron procedimientos con los criterios dados" filteredValue="#{mipresBean.objetoFilter}">
+
+                                <p:column width="120" filterBy="#{obj.numPrescripcion}" headerText="Número del prescripción"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.numPrescripcion}"/>
+                                </p:column>
+
+                                <p:column width="120" filterBy="#{obj.consecutivoOrden}" headerText="Consecutivo orden"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.consecutivoOrden}"/>
+                                </p:column>
+
+                                <p:column width="300" filterBy="#{obj.analisis}" headerText="Análisis"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.analisis}" />
+                                </p:column>
+
+                                <p:column width="120" filterBy="#{obj.conceptoEvaluacion}" headerText="Concepto evaluación"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.conceptoEvaluacion}" />
+                                </p:column>
+
+                                <p:column width="120" filterBy="#{obj.numOrden}" headerText="Número de orden"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.numOrden}" />
+                                </p:column>
+
+                                <p:column width="300" filterBy="#{obj.servicio.nomServicio}" headerText="Procedimiento"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.servicio.nomServicio}" />
+                                </p:column>
+
+                                <p:column width="120" filterBy="#{obj.cantAutorizar}" headerText="Cantidad"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.cantAutorizar}" />
+                                </p:column>
+
+                                <p:column width="120" filterBy="#{obj.usuarioSistema.nomUsuarioSistema}" headerText="Nombre de usuario"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.usuarioSistema.nomUsuarioSistema}" />
+                                </p:column>
+
+                                <p:column width="120" filterBy="#{obj.fecEvaluacion}" headerText="Fecha de evaluación"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.fecEvaluacion}" >
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>
+
+                                <p:column width="120" filterBy="#{obj.codEvaluacion}" headerText="Código evaluación"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.codEvaluacion}" />
+                                </p:column>
+
+                                <p:column width="120" filterBy="#{obj.causaNoEntrega}" headerText="Causa no entrega"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.causaNoEntrega}" />
+                                </p:column>
+
+                                <p:column width="120" filterBy="#{obj.numPrescripcionAsociada}" headerText="Número de prescripción asociada"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.numPrescripcionAsociada}" />
+                                </p:column>
+
+                                <p:column width="120" filterBy="#{obj.consecutivoOrdenAsociada}" headerText="Consecutivo orden asociada"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.consecutivoOrdenAsociada}" />
+                                </p:column>
+                            </p:dataTable>
+                        </div>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+
+            <p:dialog header="MIPRES Medicamentos" widgetVar="dialogoVerMedicamentos" appendTo="@(body)" width="90%" modal="true">
+                <h:form id="frmVerMedicamentos">
+                    <div class="ui-fluid">
+                        <p:dataTable var="obj" value="#{mipresBean.objeto.ctMipresEvaluacionMedicamentosList}" widgetVar="anexoTable"
+                                     emptyMessage="No se encontraron medicamentos con los criterios dados" filteredValue="#{mipresBean.objetoFilter2}">
+
+                            <p:column width="120" filterBy="#{obj.numPrescripcion}" headerText="Número del prescripción"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.numPrescripcion}"/>
+                            </p:column>
+
+                            <p:column width="120" filterBy="#{obj.consecutivoOrden}" headerText="Consecutivo orden"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.consecutivoOrden}"/>
+                            </p:column>
+
+                            <p:column width="300" filterBy="#{obj.analisis}" headerText="Análisis"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.analisis}" />
+                            </p:column>
+
+                            <p:column width="120" filterBy="#{obj.conceptoEvaluacion}" headerText="Concepto evaluación"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.conceptoEvaluacion}" />
+                            </p:column>
+
+                            <p:column width="120" filterBy="#{obj.numOrden}" headerText="Número de orden"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.numOrden}" />
+                            </p:column>
+
+                            <p:column width="300" filterBy="#{obj.servicio.nomServicio}" headerText="Medicamento"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.servicio.nomServicio}" />
+                            </p:column>
+
+                            <p:column width="120" filterBy="#{obj.grupoTerapeutico}" headerText="Grupo terapéutico"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.grupoTerapeutico}" />
+                            </p:column>
+
+                            <p:column width="120" filterBy="#{obj.cantidadAutorizar}" headerText="Cantidad a autorizar"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.cantidadAutorizar}" />
+                            </p:column>
+
+                            <p:column width="120" filterBy="#{obj.usuarioSistema.nomUsuarioSistema}" headerText="Nombre de usuario"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.usuarioSistema.nomUsuarioSistema}" />
+                            </p:column>
+
+                            <p:column width="120" filterBy="#{obj.fecEvaluacion}" headerText="Fecha de evaluación"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.fecEvaluacion}" >
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                </h:outputText>
+                            </p:column>
+
+                            <p:column width="120" filterBy="#{obj.codEvaluacion}" headerText="Código evaluación"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.codEvaluacion}" />
+                            </p:column>
+
+                            <p:column width="120" filterBy="#{obj.causaNoEntrega}" headerText="Causa no entrega"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.causaNoEntrega}" />
+                            </p:column>
+
+                            <p:column width="120" filterBy="#{obj.numPrescripcionAsociada}" headerText="Número de prescripción asociada"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.numPrescripcionAsociada}" />
+                            </p:column>
+
+                            <p:column width="120" filterBy="#{obj.consecutivoOrdenAsociada}" headerText="Consecutivo orden asociada"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.consecutivoOrdenAsociada}" />
+                            </p:column>
+                        </p:dataTable>
+                    </div>
+                </h:form>
+            </p:dialog>
+
+            <p:dialog header="Mipres Dispositivos" widgetVar="dialogoVerDispositivos" appendTo="@(body)" width="90%" modal="true">
+                <h:form id="frmVerDispositivos">
+                    <div class="ui-fluid">
+                        <p:dataTable var="obj" value="#{mipresBean.objeto.ctMipresEvaluacionDispositivosList}" widgetVar="anexoTable"
+                                     emptyMessage="No se encontraron Cobertura con los criterios dados" filteredValue="#{mipresBean.objetoFilter3}">
+
+                            <p:column width="120" filterBy="#{obj.numPrescripcion}" headerText="Número del prescripción"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.numPrescripcion}"/>
+                            </p:column>
+
+                            <p:column width="120" filterBy="#{obj.consecutivoOrden}" headerText="Consecutivo orden"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.consecutivoOrden}"/>
+                            </p:column>
+
+                            <p:column width="300" filterBy="#{obj.analisis}" headerText="Análisis"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.analisis}" />
+                            </p:column>
+
+                            <p:column width="120" filterBy="#{obj.conceptoEvaluacion}" headerText="Concepto evaluación"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.conceptoEvaluacion}" />
+                            </p:column>
+
+                            <p:column width="120" filterBy="#{obj.numOrden}" headerText="Número de orden"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.numOrden}" />
+                            </p:column>
+
+                            <p:column width="300" filterBy="#{obj.servicio.nomServicio}" headerText="Dispositivo"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.servicio.nomServicio}" />
+                            </p:column>
+
+                            <p:column width="120" filterBy="#{obj.canAutorizar}" headerText="Cantidad a autorizar"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.canAutorizar}" />
+                            </p:column>
+
+                            <p:column width="120" filterBy="#{obj.usuarioSistema.nomUsuarioSistema}" headerText="Nombre de usuario"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.usuarioSistema.nomUsuarioSistema}" />
+                            </p:column>
+
+                            <p:column width="120" filterBy="#{obj.fecEvaluacion}" headerText="Fecha de evaluación"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.fecEvaluacion}" >
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                </h:outputText>
+                            </p:column>
+
+                            <p:column width="120" filterBy="#{obj.codEvaluacion}" headerText="Código evaluación"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.codEvaluacion}" />
+                            </p:column>
+
+                            <p:column width="120" filterBy="#{obj.causaNoEntrega}" headerText="Causa no entrega"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.causaNoEntrega}" />
+                            </p:column>
+
+                            <p:column width="120" filterBy="#{obj.numPrescripcionAsociada}" headerText="Número de prescripción asociada"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.numPrescripcionAsociada}" />
+                            </p:column>
+
+                            <p:column width="120" filterBy="#{obj.consecutivoOrdenAsociada}" headerText="Consecutivo orden asociada"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.consecutivoOrdenAsociada}" />
+                            </p:column>
+                        </p:dataTable>
+                    </div>
+                </h:form>
+            </p:dialog>
+            
+            <p:dialog header="MIPRES Nutricionales" widgetVar="dialogoVerNutricionales" appendTo="@(body)" width="90%"  modal="true">
+                <p:scrollPanel mode="native" style="height:500px">
+                    <h:form id="frmVerNutricionales">
+                        <div class="ui-fluid">
+                            <p:dataTable var="obj" value="#{mipresBean.objeto.ctMipresEvaluacionNutricionalesList}" widgetVar="anexoTable"
+                                         emptyMessage="No se encontraron nutricionales con los criterios dados" filteredValue="#{mipresBean.objetoFilter4}">
+
+                                <p:column width="120" filterBy="#{obj.numPrescripcion}" headerText="Número del prescripción"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.numPrescripcion}"/>
+                                </p:column>
+
+                                <p:column width="120" filterBy="#{obj.consecutivoOrden}" headerText="Consecutivo orden"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.consecutivoOrden}"/>
+                                </p:column>
+
+                                <p:column width="300" filterBy="#{obj.analisis}" headerText="Análisis"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.analisis}" />
+                                </p:column>
+
+                                <p:column width="120" filterBy="#{obj.conceptoEvaluacion}" headerText="Concepto evaluación"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.conceptoEvaluacion}" />
+                                </p:column>
+
+                                <p:column width="120" filterBy="#{obj.numOrden}" headerText="Número de orden"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.numOrden}" />
+                                </p:column>
+
+                                <p:column width="300" filterBy="#{obj.servicio.nomServicio}" headerText="Nutricionales"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.servicio.nomServicio}" />
+                                </p:column>
+
+                                <p:column width="120" filterBy="#{obj.canAutorizar}" headerText="Cantidad a autorizar"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.canAutorizar}" />
+                                </p:column>
+
+                                <p:column width="120" filterBy="#{obj.usuarioSistema.nomUsuarioSistema}" headerText="Nombre de usuario"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.usuarioSistema.nomUsuarioSistema}" />
+                                </p:column>
+
+                                <p:column width="120" filterBy="#{obj.fecEvaluacion}" headerText="Fecha de evaluación"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.fecEvaluacion}" >
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>
+
+                                <p:column width="120" filterBy="#{obj.codEvaluacion}" headerText="Código evaluación"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.codEvaluacion}" />
+                                </p:column>
+
+                                <p:column width="120" filterBy="#{obj.causaNoEntrega}" headerText="Causa no entrega"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.causaNoEntrega}" />
+                                </p:column>
+
+                                <p:column width="120" filterBy="#{obj.numPrescripcionAsociada}" headerText="Número de prescripción asociada"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.numPrescripcionAsociada}" />
+                                </p:column>
+
+                                <p:column width="120" filterBy="#{obj.consecutivoOrdenAsociada}" headerText="Consecutivo orden asociada"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.consecutivoOrdenAsociada}" />
+                                </p:column>
+                            </p:dataTable>
+                        </div>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+            
+            <p:dialog header="MIPRES Complementarios" widgetVar="dialogoVerComplementarios" appendTo="@(body)" width="90%"  modal="true">
+                <p:scrollPanel mode="native" style="height:500px">
+                    <h:form id="frmVerComplementarios">
+                        <div class="ui-fluid">
+                            <p:dataTable var="obj" value="#{mipresBean.objeto.ctMipresEvaluacionComplementariosList}" widgetVar="anexoTable"
+                                         emptyMessage="No se encontraron Complementarios con los criterios dados" filteredValue="#{mipresBean.objetoFilter5}">
+
+                                <p:column width="120" filterBy="#{obj.numPrescripcion}" headerText="Número del prescripción"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.numPrescripcion}"/>
+                                </p:column>
+
+                                <p:column width="120" filterBy="#{obj.consecutivoOrden}" headerText="Consecutivo orden"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.consecutivoOrden}"/>
+                                </p:column>
+                                
+                                <p:column width="300" filterBy="#{obj.analisis}" headerText="Análisis"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.analisis}" />
+                                </p:column>
+
+                                <p:column width="120" filterBy="#{obj.conceptoEvaluacion}" headerText="Concepto evaluación"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.conceptoEvaluacion}" />
+                                </p:column>
+
+                                <p:column width="120" filterBy="#{obj.numOrden}" headerText="Número de orden"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.numOrden}" />
+                                </p:column>
+
+                                <p:column width="300" filterBy="#{obj.servicio.nomServicio}" headerText="Complementarios"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.servicio.nomServicio}" />
+                                </p:column>
+
+                                <p:column width="120" filterBy="#{obj.canAutorizar}" headerText="Cantidad  a autorizar"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.canAutorizar}" />
+                                </p:column>
+
+                                <p:column width="120" filterBy="#{obj.usuarioSistema.nomUsuarioSistema}" headerText="Nombre de usuario"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.usuarioSistema.nomUsuarioSistema}" />
+                                </p:column>
+
+                                <p:column width="120" filterBy="#{obj.fecEvaluacion}" headerText="Fecha de evaluación"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.fecEvaluacion}" >
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>
+
+                                <p:column width="120" filterBy="#{obj.codEvaluacion}" headerText="Código evaluación"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.codEvaluacion}" />
+                                </p:column>
+
+                                <p:column width="120" filterBy="#{obj.causaNoEntrega}" headerText="Causa no entrega"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.causaNoEntrega}" />
+                                </p:column>
+
+                                <p:column width="120" filterBy="#{obj.numPrescripcionAsociada}" headerText="Número de prescripción asociada"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.numPrescripcionAsociada}" />
+                                </p:column>
+
+                                <p:column width="120" filterBy="#{obj.consecutivoOrdenAsociada}" headerText="Consecutivo orden asociada"   filterMatchMode="contains">
+                                    <h:outputText value="#{obj.consecutivoOrdenAsociada}" />
+                                </p:column>
+                            </p:dataTable>
+                        </div>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+        </center>
+    </ui:define>
+</ui:composition>

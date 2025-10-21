@@ -1,0 +1,376 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<ui:composition template="/home.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+    <ui:define name="bodyJR">
+        <h:outputStylesheet name="css/modulo.css"/>
+        <center>            <style>
+                .ui-panelgrid-footer{
+                    width:100%;
+                    margin:10px 0px;
+                    position: fixed !important;
+                    bottom: 0 !important;
+                    left: 0;
+                    width: 100%;
+                }
+                .ui-panelgrid-footer ui-widget-header{
+                    width:100%;
+                    margin:10px 0px;
+                    position: fixed !important;
+                    bottom: 0 !important;
+                    left: 0;
+                    width: 100%;
+                }
+                .div.ui-panelgrid-footer ui-widget-header{
+                    width:100%;
+                    margin:10px 0px;
+                    position: fixed !important;
+                    bottom: 0 !important;
+                    left: 0;
+                    width: 100%;
+                }
+            </style>
+            <!-- Listar -->
+            <h:form id="frmEmpresas">
+                <p:toolbar>
+                    <f:facet name="left" >
+                        <span title="#{empresaBean.modulo.descripcion}">#{empresaBean.modulo.nombre}</span>
+                    </f:facet>
+                    <f:facet name="right">
+                        <p:commandButton rendered="#{empresaBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{empresaBean.refrescar}" icon="ui-icon-refresh"/>
+                        <p:commandButton rendered="#{empresaBean.accionCrear}" title="Crear" actionListener="#{empresaBean.crear}" icon="ui-icon-document"/>
+                    </f:facet>
+                </p:toolbar>
+                <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="obj" value="#{empresaBean.lazyEmpresa}" rowKey="#{obj.id}"
+                             rows="#{empresaBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
+                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,30,50,100" 
+                             emptyMessage="No se encontraron registros">
+                    <p:column headerText="Nit" filterBy="#{obj.nit}" >
+                        <f:facet name="filter">
+                            <p:inputText label="Nit" maxlength="16" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.nit}"/>
+                    </p:column>
+                    <p:column headerText="Razón Social" filterBy="#{obj.razonSocial}">
+                        <f:facet name="filter">
+                            <p:inputText label="Razón Social" maxlength="16" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.razonSocial}" />
+                    </p:column>
+                    <p:column headerText="Nombre Comercial" filterBy="#{obj.nombreComercial}">
+                        <f:facet name="filter">
+                            <p:inputText label="Nombre Comercial" maxlength="16" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.nombreComercial}" title="#{obj.descripcion}"/>
+                    </p:column>
+                    <p:column headerText="Ubicación" filterBy="#{obj.ciudad.id}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" filter="true" style="width: 90%">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{empresaBean.ubicaciones}" var="ubica" itemValue="#{ubica.id}" itemLabel="#{ubica.nombre}" itemDescription="#{ubica.descripcion}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{empresaBean.getUbicacionRecursiva(obj.ciudad.id)}"/>
+                    </p:column>
+                    <p:column headerText="Activa" filterBy="#{obj.activa}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItem itemLabel="SI" itemValue="true" />
+                                <f:selectItem itemLabel="NO" itemValue="false" />
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.activaStr}"/>
+                    </p:column>
+                    <p:column headerText="Admin" filterBy="#{obj.administradora}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItem itemLabel="SI" itemValue="true" />
+                                <f:selectItem itemLabel="NO" itemValue="false" />
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.administradoraStr}"/>
+                    </p:column>
+                    <p:column headerText="F.H. Crea" sortBy="#{obj.fechaHoraCrea}">                        
+                        <h:outputText value="#{obj.fechaHoraCrea}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
+                    <p:column style="text-align: center;">
+                        <f:facet name="header">
+                            <h:outputText value="Acciones"/>
+                        </f:facet>    
+                        <p:commandButton rendered="#{empresaBean.accionVer}" title="Ver" actionListener="#{empresaBean.ver(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{empresaBean.accionEditar}" title="Editar" actionListener="#{empresaBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                        <p:commandButton rendered="#{empresaBean.accionBorrar}" title="Borrar" action="#{empresaBean.borrar(obj.id)}" icon="ui-icon-trash">
+                            <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
+                        </p:commandButton>
+                    </p:column>
+                </p:dataTable>
+
+                <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                    <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
+                    <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
+                </p:confirmDialog>
+            </h:form>
+            <!-- Ver -->
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" draggable="false"
+                      styleClass="fullscreen-dialog" closable="true">
+                <h:form id="frmVer">
+                    <p:panel id="pCrear" header="Datos de Empresa" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                        <p:panelGrid id="panelVer">
+                            <p:row>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Nit" style="font-weight:bold"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel value="#{empresaBean.objeto.nit}"/>
+                                </p:column>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Cód.Habilitación" style="font-weight:bold"/>                                
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel value="#{empresaBean.objeto.codigoHabilitacion}"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Razón Social" style="font-weight:bold"/>                                
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel value="#{empresaBean.objeto.razonSocial}"/>
+                                </p:column>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Nombre Comercial" style="font-weight:bold"/>                                
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel value="#{empresaBean.objeto.nombreComercial}"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Ubicación" style="font-weight:bold"/>                                
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:outputLabel value="#{empresaBean.getUbicacionRecursiva(empresaBean.objeto.ciudad.id)}"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Activa" style="font-weight:bold"/>                                
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel value="#{empresaBean.objeto.activaStr}"/>
+                                </p:column>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Admin" style="font-weight:bold"/>                                
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel value="#{empresaBean.objeto.administradoraStr}"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Descripción" style="font-weight:bold"/>                                
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:outputLabel value="#{empresaBean.objeto.descripcion}"/>
+                                </p:column>
+                            </p:row>                        
+                        </p:panelGrid>
+                    </p:panel>                    
+                    <p:panelGrid>
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="4" style="text-align: center">
+                                    <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+            <!-- Crear -->
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true" draggable="false"
+                      styleClass="fullscreen-dialog" closable="true">
+                <h:form id="frmCrear">
+                    <p:panel id="pCrear" header="Datos de Empresa" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                        <p:panelGrid id="panelCrear">
+                            <p:row>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Nit" style="font-weight:bold" for="nit"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:inputText id="nit" label="Nit" value="#{empresaBean.objeto.nit}" size="16" maxlength="16" required="true" style="width: 99%"/>
+                                </p:column>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Cód.Habilitación" style="font-weight:bold" for="codigoHabilitacion"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:inputText id="codigoHabilitacion" label="Cód.Habilitación" value="#{empresaBean.objeto.codigoHabilitacion}" size="13" maxlength="13" style="width: 99%"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Razón Social" style="font-weight:bold" for="razonSocial"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:inputText id="razonSocial" label="Razón Social" value="#{empresaBean.objeto.razonSocial}" size="60" maxlength="128" required="true" style="width: 99%"/>
+                                </p:column>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Nombre Comercial" style="font-weight:bold" for="nombreComercial"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:inputText id="nombreComercial" label="Nombre Comercial" value="#{empresaBean.objeto.nombreComercial}" size="30" maxlength="64" required="true" style="width: 99%"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Ubicación"  style="font-weight:bold" for="ciudad"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:autoComplete id="ciudad" dropdown="false" value="#{empresaBean.objeto.ciudad}" completeMethod="#{empresaBean.completarUbicacion}"
+                                                    var="ubica" itemLabel="#{empresaBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterEmpresa" forceSelection="true" size="50" required="true" requiredMessage="Ubicacion: Este campo es obligatorio"> 
+                                    </p:autoComplete>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Activa" style="font-weight:bold" for="activa"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:selectOneRadio id="activa" value="#{empresaBean.objeto.activa}" style="width: 99%">
+                                        <f:selectItem itemLabel="Si" itemValue="true" />
+                                        <f:selectItem itemLabel="No" itemValue="false" />
+                                    </p:selectOneRadio>
+                                </p:column>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Admin" style="font-weight:bold" for="admin"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:selectOneRadio id="admin" value="#{empresaBean.objeto.administradora}" style="width: 99%">
+                                        <f:selectItem itemLabel="Si" itemValue="true" />
+                                        <f:selectItem itemLabel="No" itemValue="false" />
+                                    </p:selectOneRadio>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Descripción" style="font-weight:bold" for="descripcion"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:inputTextarea id="descripcion" label="Descripción" value="#{empresaBean.objeto.descripcion}" cols="50" maxlength="512" style="width: 99%"/>
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
+                    </p:panel>
+                    <p:panelGrid  style="width:100%;margin:10px 0px 6px 0px">
+                        <f:facet name="footer" >
+                            <p:row >
+                                <p:column colspan="4" style="text-align: center;" >
+                                    <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
+                                    <p:remoteCommand name="guardarRemote" action ="#{empresaBean.guardar}" update="panelCrear"/>
+                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" />
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+            <!-- Editar -->
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" draggable="false" resizable="false"
+                      styleClass="fullscreen-dialog" closable="true">
+                <h:form id="frmEditar">
+                    <p:panel id="pCrear" header="Datos de Empresa" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                        <p:panelGrid id="panelEditar">
+                            <p:row>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Nit" style="font-weight:bold" for="nit"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:inputText id="nit" label="Nit" value="#{empresaBean.objeto.nit}" size="16" maxlength="16" required="true"  style="width: 99%"/>
+                                </p:column>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Cód.Habilitación" style="font-weight:bold" for="codigoHabilitacion"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:inputText id="codigoHabilitacion" label="Cód.Habilitación" value="#{empresaBean.objeto.codigoHabilitacion}" size="13" maxlength="13"  style="width: 99%"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Razón Social" style="font-weight:bold" for="razonSocial"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:inputText id="razonSocial" label="Razón Social" value="#{empresaBean.objeto.razonSocial}" size="60" maxlength="128" required="true"  style="width: 99%"/>
+                                </p:column>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Nombre Comercial" style="font-weight:bold" for="nombreComercial"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:inputText id="nombreComercial" label="Nombre Comercial" value="#{empresaBean.objeto.nombreComercial}" size="30" maxlength="64" required="true"  style="width: 99%"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Ubicación"  style="font-weight:bold" for="ciudad"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:autoComplete id="ciudad" dropdown="false" value="#{empresaBean.objeto.ciudad}" completeMethod="#{empresaBean.completarUbicacion}"
+                                                    var="ubica" itemLabel="#{empresaBean.getUbicacionRecursiva(ubica.id)}" itemValue="#{ubica}" converter="ubicacionConverterEmpresa" forceSelection="true" size="50"> 
+                                    </p:autoComplete>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Activa" style="font-weight:bold" for="activa"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:selectOneRadio id="activa" value="#{empresaBean.objeto.activa}">
+                                        <f:selectItem itemLabel="Si" itemValue="true" />
+                                        <f:selectItem itemLabel="No" itemValue="false" />
+                                    </p:selectOneRadio>
+                                </p:column>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Admin" style="font-weight:bold" for="admin"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:selectOneRadio id="admin" value="#{empresaBean.objeto.administradora}">
+                                        <f:selectItem itemLabel="Si" itemValue="true" />
+                                        <f:selectItem itemLabel="No" itemValue="false" />
+                                    </p:selectOneRadio>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-g-2">
+                                    <p:outputLabel value="Descripción" style="font-weight:bold" for="descripcion"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:inputTextarea id="descripcion" label="Descripción" value="#{empresaBean.objeto.descripcion}" cols="50" maxlength="512" style="width: 99%"/>
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
+                    </p:panel>
+                    <p:panelGrid  style="width:100%;margin:10px 0px 6px 0px">
+                        <f:facet name="footer" >
+                            <p:row >
+                                <p:column colspan="1" style="text-align: center;" >
+                                    <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true"/>
+                                    <p:remoteCommand name="modificarRemote" action="#{empresaBean.modificar}" update="panelEditar" />
+                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true"/>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+        </center>
+    </ui:define>
+</ui:composition>

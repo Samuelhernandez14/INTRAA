@@ -1,0 +1,1580 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<ui:composition template="/home.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+    <ui:define name="bodyJR">
+        <h:outputStylesheet name="css/modulo.css"/>
+        <h:outputStylesheet name="css/gp.css"/>
+        <h:outputScript name="js/calendar-localization.js"/>
+        <center>
+
+            <!-- Listado Inicial -->
+            <h:form id="frmSolicitudes">
+                <p:toolbar>
+                    <f:facet name="left" >
+                        <span title="#{solicitudBean.modulo.descripcion}">#{solicitudBean.modulo.nombre}</span>
+                    </f:facet>
+                    <f:facet name="right">
+                        <p:commandButton rendered="#{solicitudBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{solicitudBean.refrescar()}" icon="ui-icon-refresh"/>
+                        <p:commandButton rendered="#{solicitudBean.accionCrear}" title="Crear" actionListener="#{solicitudBean.crear()}" icon="ui-icon-document"/>
+                    </f:facet>
+                </p:toolbar>
+                <p:dataTable var="obj" value="#{solicitudBean.lazyProyecto}" paginator="true" rows="#{solicitudBean.tamanoPagina}" 
+                             emptyMessage="No se encontraron registros"
+                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
+                             widgetVar="tablaWidget"
+                             rowKey="#{obj.id}" reflow="true" draggableRows="true">
+
+                    <p:ajax event="rowReorder" listener="#{solicitudBean.onRowReorder}" />
+
+                    <p:column headerText="Id" filterBy="#{obj.id}">
+                        <f:facet name="filter">
+                            <p:inputText label="Id" maxlength="8" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.id}" title="#{obj.id}"/>
+                    </p:column>
+
+                    <p:column headerText="Sistema" filterBy="#{obj.sistemas.id}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" filter="true" filterMatchMode="contains">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{solicitudBean.listaSistemas}" var="sistemas" itemValue="#{sistemas.id}" itemLabel="#{sistemas.nombre}" itemDescription="#{sistemas.descripcion}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{solicitudBean.getNombreSistema(obj.sistemas.id)}" title="#{obj.sistemas.id}"/>
+                    </p:column>
+
+                    <p:column headerText="Tipo" filterBy="#{obj.tipo}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{solicitudBean.listaTiposSolicitud}" />
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.getTipoStr()}" title="#{obj.getTipoStr()}}"/>
+                    </p:column>
+
+                    <p:column headerText="Quien Solicita" filterBy="#{obj.personaSolicitante.id}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" filter="true" filterMatchMode="contains">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{solicitudBean.listaPersonas}" var="persona" itemValue="#{persona.id}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText style="#{solicitudBean.estiloTachado(obj.personaSolicitante.maeEstado)}" value="#{obj.personaSolicitante.nombreCompleto}" title="#{obj.personaSolicitante.nombreCompleto}"/>
+                    </p:column>
+
+                    <p:column headerText="Nombre" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}">
+                        <f:facet name="filter">
+                            <p:inputText label="Nombre" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.nombre}" title="#{obj.nombre}" style="word-wrap: break-word; overflow-wrap: break-word;white-space: normal; " />
+                    </p:column>
+
+                    <p:column headerText="Asignado A" filterBy="#{obj.personaAsignada.id}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" filter="true" filterMatchMode="contains">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{solicitudBean.listaPersonas}" var="persona" itemValue="#{persona.id}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText style="#{solicitudBean.estiloTachado(obj.personaAsignada.maeEstado)}" value="#{obj.personaAsignada.nombreCompleto}" title="#{obj.personaAsignada.nombreCompleto}"/>
+                    </p:column>
+
+                    <p:column headerText="Sprint" filterBy="#{obj.gpSprintId.id}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{solicitudBean.sprints}" var="sprint" itemValue="#{sprint.id}" itemLabel="#{sprint.nombre}" itemDescription="#{sprint.descripcion}"  />
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.gpSprintNombre}" title="#{obj.gpSprintNombre}"/>
+                    </p:column>
+
+                    <p:column headerText="Prioridad" filterBy="#{obj.prioridad}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{solicitudBean.getListaPrioridades()}" />
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.getPrioridadStr(obj.prioridad)}" title="#{obj.getPrioridadStr(obj.prioridad)}"/>
+                    </p:column>
+
+                    <p:column headerText="Estado solicitud" filterBy="#{obj.maeEstado}">
+                        <f:facet name="filter">
+                            <p:selectCheckboxMenu label="--" onchange="PF('tablaWidget').filter()" scrollHeight="150" styleClass="custom-filter filtroSelectCheckBox">
+                                <f:selectItems value="#{solicitudBean.listaTipoEstadoSolicitud}" var="tipoSolicitud" itemValue="#{tipoSolicitud.id}" itemLabel="#{tipoSolicitud.nombre}" itemDescription="#{tipoSolicitud.descripcion}" />
+                            </p:selectCheckboxMenu>
+                        </f:facet>
+                        <h:outputText value="#{solicitudBean.getTipoEstadoSolicitud(obj.maeEstado)}" title="#{solicitudBean.getTipoEstadoSolicitud(obj.maeEstado)}"/>
+                    </p:column>
+
+                    <p:column headerText="Orden" sortBy="#{obj.orden}" style="width:40px;text-align: center;">                        
+                        <h:outputText value="#{obj.orden}" title="Orden: #{obj.fechaHoraCrea}"/>
+                    </p:column>
+
+                    <p:column headerText="Fecha Creación" sortBy="#{obj.fechaHoraCrea}" style="width:70px;text-align: center;">                        
+                        <h:outputText value="#{obj.fechaHoraCrea}" title="Registro: #{obj.fechaHoraCrea}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
+
+                    <p:column style="text-align: center;">
+                        <f:facet name="header">
+                            <h:outputText value="Acciones"/>
+                        </f:facet>    
+                        <p:commandButton title="Ver" rendered="#{solicitudBean.accionVer}" actionListener="#{solicitudBean.ver(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton title="Editar" rendered="#{solicitudBean.accionEditar}"  actionListener="#{solicitudBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                        <p:commandButton title="Autorizar" rendered="#{solicitudBean.isAccionAutorizar(obj.personaDirectivo.id ,obj.maeEstado)}"
+                                         actionListener="#{solicitudBean.autorizar(obj.id)}" icon="ui-icon-alert"/>
+                        <p:commandButton title="Gestionar" rendered="#{solicitudBean.isAccionGestionar(obj.personaAsignada.id, obj.personaSistema.id ,obj.maeEstado)}"
+                                         actionListener="#{solicitudBean.gestionar(obj.id)}" icon="ui-icon-seek-next"/>
+                        <p:commandButton title="Sprint" rendered="#{obj.gpSprintId == null and solicitudBean.accionAdicional4 and solicitudBean.validarEstadoSprint(obj.maeEstado)}" icon="ui-icon-bookmark"
+                                         actionListener="#{solicitudBean.ventanaSprints(obj.id)}"/>
+                        <p:commandButton title="Borrar" rendered="#{solicitudBean.accionBorrar}" action="#{solicitudBean.borrar(obj.id)}" icon="ui-icon-trash">
+                            <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
+                        </p:commandButton>
+                    </p:column>
+                </p:dataTable>
+                <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                    <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
+                    <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
+                </p:confirmDialog>
+            </h:form>
+            <!-- Ver -->
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" draggable="false" resizable="false"
+                      styleClass="fullscreen-dialog" closable="true">
+                <h:form id="frmVer">
+                    <p:scrollPanel mode="native" style="height:80vh">
+                        <p:panelGrid id="panelVer" style="width: 100%;">
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Id Solicitud"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:outputLabel value="#{solicitudBean.objeto.id}" title="#{solicitudBean.objeto.id}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Persona Solicitante"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel style="#{solicitudBean.estiloTachado(solicitudBean.objeto.personaSolicitante.maeEstado)}" value="#{solicitudBean.objeto.personaSolicitante.nombreCompleto}" title="#{solicitudBean.objeto.personaSolicitante.nombreCompleto}" />
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Jefe Solicitante"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel style="#{solicitudBean.estiloTachado(solicitudBean.objeto.personaDirectivo.maeEstado)}" value="#{solicitudBean.objeto.personaDirectivo.nombreCompleto}" title="#{solicitudBean.objeto.personaDirectivo.nombreCompleto}" />
+                                </p:column>
+                            </p:row>
+
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Sistema"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel value="#{solicitudBean.objeto.sistemas.nombre}" title="#{solicitudBean.objeto.sistemas.nombre}" />
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Responsable del Sistema"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel style="#{solicitudBean.estiloTachado(solicitudBean.objeto.personaSistema.maeEstado)}" value="#{solicitudBean.objeto.personaSistema.nombreCompleto}" title="#{solicitudBean.objeto.personaSistema.nombreCompleto}" />
+                                </p:column>
+                            </p:row>
+
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Persona Asignada"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel style="#{solicitudBean.estiloTachado(solicitudBean.objeto.personaAsignada.maeEstado)}" value="#{solicitudBean.objeto.personaAsignada.nombreCompleto}" title="#{solicitudBean.objeto.personaAsignada.nombreCompleto}" />
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Prioridad"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel value="#{solicitudBean.objeto.getPrioridadStr(solicitudBean.objeto.prioridad)}" title="#{solicitudBean.objeto.getPrioridadStr(solicitudBean.objeto.prioridad)}" />
+                                </p:column>
+                            </p:row>
+
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Nombre"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:inputTextarea readonly="true" value="#{solicitudBean.objeto.nombre}" title="#{solicitudBean.objeto.nombre}" />
+                                </p:column>  
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Tipo"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel value="#{solicitudBean.objeto.tipoStr}" title="#{solicitudBean.objeto.tipoStr}" />
+                                </p:column>                          
+                            </p:row>
+
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Estado"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel value="#{solicitudBean.getTipoEstadoSolicitud(solicitudBean.objeto.maeEstado)}" title="#{solicitudBean.getTipoEstadoSolicitud(solicitudBean.objeto.maeEstado)}" />
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Orden"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel value="#{solicitudBean.objeto.orden}" title="#{solicitudBean.objeto.orden}" />
+                                </p:column>                            
+                            </p:row>
+
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Sprint"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:outputLabel value="#{solicitudBean.objeto.gpSprintNombre}" title="#{solicitudBean.objeto.gpSprintNombre}" />
+                                </p:column>                          
+                            </p:row>
+
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Que" />
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:textEditor readonly="true"  value="#{solicitudBean.objeto.que}" height="300px" toolbarVisible="false" style="width: 100%"/>
+                                </p:column>
+                            </p:row>
+
+                            <p:row>                            
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Para" />
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:textEditor height="300px" toolbarVisible="false"  readonly="true" value="#{solicitudBean.objeto.para}" style="width: 100%"/>
+                                </p:column>
+                            </p:row>
+
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Como" />
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:textEditor   height="300px" toolbarVisible="false" readonly="true" value="#{solicitudBean.objeto.como}" style="width: 100%"/>
+                                </p:column>
+                            </p:row>
+
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Criterios de aceptación" />
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:textEditor   height="300px" toolbarVisible="false" readonly="true" value="#{solicitudBean.objeto.criteriosAceptacion}" style="width: 100%"/>
+                                </p:column>
+                            </p:row>
+
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Procesos Afectados" />
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:textEditor   height="300px" toolbarVisible="false" readonly="true" value="#{solicitudBean.objeto.procesosAfectados}" style="width: 100%" />
+                                </p:column>
+                            </p:row>
+
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Crea" />
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:outputLabel value="#{solicitudBean.objeto.auditoriaCrea}" />
+                                </p:column>
+                            </p:row>
+
+                            <p:row rendered="#{solicitudBean.objeto.auditoriaModifica != ''}">
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Modifica" />
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:outputLabel value="#{solicitudBean.objeto.auditoriaModifica}" />
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
+                        <p:panel id="pHistorico" style="" class="tblModal" header="Historicos" collapsed="false" toggleable="true">
+                            <p:dataTable id="tablaHistoricos" var="historico" value="#{solicitudBean.objeto.listaSolicitudHistoricos}" widgetVar="tablaWidgetHistoricos" scrollable="true"               rows="10"                                         paginator="true"                                          currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"                                         paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}  {RowsPerPageDropdown}"                                         rowsPerPageTemplate="5,10,15" lazy="false" emptyMessage="No se encontraron registros">
+                                <p:column headerText="Tipo">
+                                    <h:outputText value="#{historico.tipoStr}"/>
+                                </p:column>
+                                <p:column headerText="Descripicion" colspan="2">
+                                    <h:outputText value="#{historico.descripcion}"/>
+                                </p:column>
+                                <p:column headerText="F.H. Crea">
+                                    <h:outputText value="#{historico.fechaHoraCrea}">
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>
+                            </p:dataTable>
+                        </p:panel>
+                        <p:panel id="pAdjuntos" header="Adjuntos" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{solicitudBean.listaAdjuntos}" widgetVar="tablaWidgetAdjuntos" scrollable="true" emptyMessage="No se encontraron archivos">
+                                <p:column headerText="Nombre">
+                                    <h:outputText value="#{adjunto.nombre}"/>
+                                </p:column>
+                                <p:column headerText="Usuario">
+                                    <h:outputText value="#{adjunto.usuarioCrea}"/>
+                                </p:column>
+                                <p:column headerText="F.H. Crea">
+                                    <h:outputText value="#{adjunto.fechaHoraCrea}">
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>
+                                <p:column headerText="Acciones" style="text-align: center;">
+                                    <p:commandButton title="Descargar" ajax="false" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
+                                        <p:fileDownload value="#{solicitudBean.descargarAdjunto(adjunto)}" />
+                                    </p:commandButton>
+                                </p:column>
+                            </p:dataTable>
+                        </p:panel>
+                    </p:scrollPanel>
+                    <p:panelGrid  style="width:100%;margin:0px">
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="6" style="text-align: center">
+                                    <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                        <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
+                                    </h:panelGroup>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+            <!-- Crear -->
+            <p:dialog header="Crear" widgetVar="dialogoCrear" class="modalCrudMediano" appendTo="@(body)" modal="true" draggable="false" resizable="false"
+                      styleClass="fullscreen-dialog" closable="true">
+                <h:form id="frmCrear" style="height:100%; width: 100%;">
+                    <p:scrollPanel mode="native" style="height:600px;">
+                        <p:panel id="pSolicitud" header="Solicitud" style="margin-bottom:10px" collapsed="false" toggleable="true" >
+                            <p:panelGrid id="panelCrearEncabezado">
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Persona Solicitante" for="solicitanteCreacion"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel id="solicitanteCreacion">#{solicitudBean.objeto.personaSolicitante.nombreCompleto}</p:outputLabel>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Jefe Solicitante" for="jefeSolCreacion"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel id="jefeSolCreacion">#{solicitudBean.objeto.personaDirectivo.nombreCompleto}</p:outputLabel>
+                                    </p:column>                                  
+                                </p:row>
+
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Sistema" for="sistemaCreacion"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+
+                                        <p:selectOneMenu id="sistemaCreacion" label="Sistema" value="#{solicitudBean.objeto.sistemas}" converter="sistemaConverterSolicitante" editable="fase" style="width:300px;" required="true" requiredMessage="Sistema: Este campo es obligatorio."  filter="true" filterMatchMode="contains" filterNormalize="true">  
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                            <f:selectItems value="#{solicitudBean.listaSistemas}" var="sistema" itemValue="#{sistema}" itemLabel="#{sistema.nombre}" itemDescription="#{sistema.nombre}"/>
+                                            <p:ajax listener="#{solicitudBean.ajaxResponsableSistema()}" update="responsableCreacion" />
+                                        </p:selectOneMenu>
+                                    </p:column>    
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Responsable Sistema" for="responsableCreacion"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel id="responsableCreacion">#{solicitudBean.objeto.personaSistema.nombreCompleto}</p:outputLabel>
+                                    </p:column>  
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Persona Asignada" for="asignadoSistemaCreacion"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel id="asignadoSistemaCreacion">#{solicitudBean.objeto.personaAsignada.nombreCompleto}</p:outputLabel>
+                                    </p:column>   
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Prioridad" for="prioridadCreacion"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">                          
+                                        <p:selectOneMenu id="prioridadCreacion" label="Prioridadd" value="#{solicitudBean.objeto.prioridad}"   editable="fase" style="width:300px;" required="true" requiredMessage="Prioridad: Este campo es obligatorio.">  
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                            <f:selectItems value="#{solicitudBean.listaPrioridades}" var="prioridad" itemValue="#{prioridad}"/>
+                                        </p:selectOneMenu>
+                                    </p:column>
+                                </p:row>
+
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Nombre" for="nombre" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:inputTextarea id="nombre" class="txtInputText" label="Nombre" value="#{solicitudBean.objeto.nombre}" maxlength="128" required="true" requiredMessage="Nombre: Este campo es obligatorio.">
+                                        </p:inputTextarea>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Tipo" for="tipoSolicitudCreacion"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:selectOneMenu id="tipoSolicitudCreacion" label="Tipo" value="#{solicitudBean.objeto.tipo}"   editable="fase" style="width:300px;" required="true" requiredMessage="Tipo: Este campo es obligatorio.">  
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                            <f:selectItems value="#{solicitudBean.listaTiposSolicitud}" var="tipoSolicitud" itemValue="#{tipoSolicitud}"/>
+                                        </p:selectOneMenu>
+                                    </p:column>
+                                </p:row>
+                            </p:panelGrid>
+                        </p:panel>
+                        <p:panel id="pQue" header="Que *" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                            <p:textEditor widgetVar="queCreacion"   id="queCreacion"  value="#{solicitudBean.objeto.que}" height="300px"  required="true" requiredMessage="Que: Este campo es obligatorio." >
+                                <f:facet name="toolbar">
+                                    <span class="ql-formats">
+                                        <select class="ql-font" />
+                                        <select class="ql-size" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-bold" />
+                                        <button class="ql-italic" />
+                                        <button class="ql-underline" />
+                                        <button class="ql-strike" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <select class="ql-color" />
+                                        <select class="ql-background" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-script" value="sub" />
+                                        <button class="ql-script" value="super" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-header" value="1" />
+                                        <button class="ql-header" value="2" />
+                                        <button class="ql-blockquote" />
+                                        <button class="ql-code-block" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-list" value="ordered" />
+                                        <button class="ql-list" value="bullet" />
+                                        <button class="ql-indent" value="-1" />
+                                        <button class="ql-indent" value="+1" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-direction" value="rtl" />
+                                        <select class="ql-align" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-clean" />
+                                    </span>
+                                </f:facet>
+                            </p:textEditor>
+                        </p:panel>
+                        <p:panel id="pPara" header="Para *" style="margin-bottom:10px;" collapsed="true" toggleable="true">
+                            <p:textEditor id="paraCreacion" value="#{solicitudBean.objeto.para}" height="300px"   required="true" requiredMessage="Para: Este campo es obligatorio." >
+                                <f:facet name="toolbar">
+                                    <span class="ql-formats">
+                                        <select class="ql-font" />
+                                        <select class="ql-size" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-bold" />
+                                        <button class="ql-italic" />
+                                        <button class="ql-underline" />
+                                        <button class="ql-strike" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <select class="ql-color" />
+                                        <select class="ql-background" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-script" value="sub" />
+                                        <button class="ql-script" value="super" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-header" value="1" />
+                                        <button class="ql-header" value="2" />
+                                        <button class="ql-blockquote" />
+                                        <button class="ql-code-block" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-list" value="ordered" />
+                                        <button class="ql-list" value="bullet" />
+                                        <button class="ql-indent" value="-1" />
+                                        <button class="ql-indent" value="+1" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-direction" value="rtl" />
+                                        <select class="ql-align" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-clean" />
+                                    </span>
+                                </f:facet>
+                            </p:textEditor>
+                        </p:panel>
+                        <p:panel id="pComo" header="Como *" style="margin-bottom:10px;" collapsed="true" toggleable="true">
+                            <p:textEditor id="comoCreacion" value="#{solicitudBean.objeto.como}"   required="true" height="300px" requiredMessage="Como: Este campo es obligatorio.">
+                                <f:facet name="toolbar">
+                                    <span class="ql-formats">
+                                        <select class="ql-font" />
+                                        <select class="ql-size" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-bold" />
+                                        <button class="ql-italic" />
+                                        <button class="ql-underline" />
+                                        <button class="ql-strike" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <select class="ql-color" />
+                                        <select class="ql-background" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-script" value="sub" />
+                                        <button class="ql-script" value="super" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-header" value="1" />
+                                        <button class="ql-header" value="2" />
+                                        <button class="ql-blockquote" />
+                                        <button class="ql-code-block" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-list" value="ordered" />
+                                        <button class="ql-list" value="bullet" />
+                                        <button class="ql-indent" value="-1" />
+                                        <button class="ql-indent" value="+1" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-direction" value="rtl" />
+                                        <select class="ql-align" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-clean" />
+                                    </span>
+                                </f:facet>
+
+                            </p:textEditor>
+                        </p:panel>
+                        <p:panel id="pCriterios" header="Crtiterios de aceptación *" style="margin-bottom:10px;" collapsed="true" toggleable="true">
+                            <p:textEditor   height="300px" id="criteriosCreacion" required="true" value="#{solicitudBean.objeto.criteriosAceptacion}" requiredMessage="Criterios: Este campo es obligatorio." >
+                                <f:facet name="toolbar">
+                                    <span class="ql-formats">
+                                        <select class="ql-font" />
+                                        <select class="ql-size" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-bold" />
+                                        <button class="ql-italic" />
+                                        <button class="ql-underline" />
+                                        <button class="ql-strike" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <select class="ql-color" />
+                                        <select class="ql-background" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-script" value="sub" />
+                                        <button class="ql-script" value="super" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-header" value="1" />
+                                        <button class="ql-header" value="2" />
+                                        <button class="ql-blockquote" />
+                                        <button class="ql-code-block" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-list" value="ordered" />
+                                        <button class="ql-list" value="bullet" />
+                                        <button class="ql-indent" value="-1" />
+                                        <button class="ql-indent" value="+1" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-direction" value="rtl" />
+                                        <select class="ql-align" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-clean" />
+                                    </span>
+                                </f:facet>
+                            </p:textEditor>
+                        </p:panel>
+                        <p:panel id="pProcesos" header="Procesos afectados *" style="margin-bottom:10px;" collapsed="true" toggleable="true">
+                            <p:textEditor   required="true" id="procesoAfectadosCreacion" requiredMessage="Procesos Afectados: Este campo es obligatorio." height="300px" value="#{solicitudBean.objeto.procesosAfectados}" >
+                                <f:facet name="toolbar">
+                                    <span class="ql-formats">
+                                        <select class="ql-font" />
+                                        <select class="ql-size" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-bold" />
+                                        <button class="ql-italic" />
+                                        <button class="ql-underline" />
+                                        <button class="ql-strike" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <select class="ql-color" />
+                                        <select class="ql-background" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-script" value="sub" />
+                                        <button class="ql-script" value="super" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-header" value="1" />
+                                        <button class="ql-header" value="2" />
+                                        <button class="ql-blockquote" />
+                                        <button class="ql-code-block" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-list" value="ordered" />
+                                        <button class="ql-list" value="bullet" />
+                                        <button class="ql-indent" value="-1" />
+                                        <button class="ql-indent" value="+1" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-direction" value="rtl" />
+                                        <select class="ql-align" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-clean" />
+                                    </span>
+                                </f:facet>
+                            </p:textEditor>
+                        </p:panel>
+                        <p:panel id="pAdjuntos" style="" class="tblModal" header="Adjuntos" collapsed="false" toggleable="true">
+                            <p:dataTable class="tblAdjuntos" id="tablaAdjuntos" var="adjunto" value="#{solicitudBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron adjuntos">
+                                <p:column headerText="Nombre">
+                                    <h:outputText value="#{adjunto.nombre}"/>
+                                </p:column>
+                                <p:column headerText="Usuario">
+                                    <h:outputText value="#{adjunto.usuarioCrea}"/>
+                                </p:column>
+                                <p:column headerText="F.H. Crea">
+                                    <h:outputText value="#{adjunto.fechaHoraCrea}">
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>
+                                <p:column headerText="Acciones" style="text-align: center;">
+                                    <p:commandButton title="Borrar" action="#{solicitudBean.retirarAdjunto(adjunto.idInsertar)}" icon="ui-icon-trash" update="tablaAdjuntos" immediate="true">
+                                        <p:confirm header="Confirmación" message="¿Está seguro que desea eliminar el adjunto?" icon="ui-icon-alert" />
+                                    </p:commandButton>
+                                </p:column>
+                            </p:dataTable>
+                            <p:fileUpload id="anexo"
+                                          listener="#{solicitudBean.adicionarAdjunto}"
+                                          mode="advanced"
+                                          update="tablaAdjuntos"
+                                          auto="true"
+                                          multiple="true" label="Subir archivo"
+                                          >
+
+                                <p:validateFile
+                                    sizeLimit="5000000"
+                                    fileLimit="5"
+                                    allowTypes="/(\.|\/)(gif|jpe?g|png|pdf|doc|docx|xls|xlsx)$/"
+                                    />
+                            </p:fileUpload>
+
+                        </p:panel>
+                    </p:scrollPanel>
+                    <p:panelGrid  style="width:100%;margin:0px">
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="4" style="text-align: center">
+                                    <h:panelGroup style="display:block; text-align:center;">
+                                        <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
+                                        <p:remoteCommand name="guardarRemote" action="#{solicitudBean.guardar}" update="frmCrear" />
+                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
+                                    </h:panelGroup>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+            <!-- Editar -->
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" draggable="false" resizable="false"
+                      styleClass="fullscreen-dialog" closable="true">
+                <h:form id="frmEditar">
+                    <p:scrollPanel mode="native" style="height:500px">
+                        <p:panelGrid id="panelEditar" style="width: 100%;">
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Id Solicitud"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:outputLabel value="#{solicitudBean.objeto.id}" title="#{solicitudBean.objeto.id}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Persona Solicitante" for="solicitanteModificacion"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel id="solicitanteModificacion" value="#{solicitudBean.objeto.personaSolicitante.nombreCompleto}"/>
+                                </p:column>  
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Jefe Solicitante" for="jefeSolModificacion"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:selectOneMenu id="jefeSolModificacion" label="Jefe Solicitante" value="#{solicitudBean.objeto.personaDirectivo.id}" 
+                                                     style="width:300px;" required="true" requiredMessage="Jefe Solicitante: Este campo es obligatorio."
+                                                     filter="true" filterMatchMode="contains">  
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                        <f:selectItems value="#{solicitudBean.listaPersonasJefes}" var="persona" itemValue="#{persona.id}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
+                                    </p:selectOneMenu>
+                                </p:column>  
+                            </p:row>
+
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Sistema" for="sistemaModificacion"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:selectOneMenu id="sistemaModificacion" label="Sistema" value="#{solicitudBean.objeto.sistemas}" converter="sistemaConverterSolicitante"  style="width:300px;" required="true" requiredMessage="Sistema: Este campo es obligatorio." filter="true" filterMatchMode="contains" filterNormalize="true">  
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                        <f:selectItems value="#{solicitudBean.listaSistemas}" var="sistema" itemValue="#{sistema}" itemLabel="#{sistema.nombre}" itemDescription="#{sistema.nombre}"/>
+                                        <p:ajax listener="#{solicitudBean.autoCompletarResponsableSistema()}" update="responsableModificacion,asignadoSistemaModificacion" />
+                                    </p:selectOneMenu>
+                                </p:column>  
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Responsable Sistema" for="responsableModificacion"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:selectOneMenu id="responsableModificacion" label="Responsable Sistema" value="#{solicitudBean.objeto.personaSistema.id}"  style="width:300px;" required="true" requiredMessage="Responsable Sistema: Este campo es obligatorio.">  
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                        <f:selectItems value="#{solicitudBean.listaPersonasSistema}" var="persona" itemValue="#{persona.id}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
+                                        <p:ajax listener="#{solicitudBean.autoCompletarResponsableSistema()}" update="responsableModificacion,asignadoSistemaModificacion" />
+                                    </p:selectOneMenu>
+                                </p:column>  
+                            </p:row>
+
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Persona Asignada" for="asignadoSistemaModificacion"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:selectOneMenu id="asignadoSistemaModificacion" label="Persona Asignada" value="#{solicitudBean.objeto.personaAsignada.id}" style="width:300px;" required="true" requiredMessage="Persona Asignada: Este campo es obligatorio." filter="true" filterMatchMode="contains">  
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                        <f:selectItems value="#{solicitudBean.listaPersonas}" var="persona" itemValue="#{persona.id}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
+                                    </p:selectOneMenu>
+                                </p:column>   
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Prioridad" for="prioridadModificacion"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:selectOneMenu id="prioridadModificacion" label="Prioridad" value="#{solicitudBean.objeto.prioridad}"   editable="fase" style="width:300px;" required="true" requiredMessage="Prioridad: Este campo es obligatorio.">  
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                        <f:selectItems value="#{solicitudBean.listaPrioridades}" var="prioridad" itemValue="#{prioridad}"/>
+                                    </p:selectOneMenu>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Nombre" for="nombreModificacion" />
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:inputTextarea id="nombreModificacion" label="Nombre" value="#{solicitudBean.objeto.nombre}"  maxlength="128" required="true" requiredMessage="Nombre: Este campo es obligatorio.">
+                                    </p:inputTextarea>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Tipo" for="tipoSolicitudModificacion"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:selectOneMenu id="tipoSolicitudModificacion" label="Tipo" value="#{solicitudBean.objeto.tipo}"   editable="fase" style="width:300px;" required="true" requiredMessage="Tipo: Este campo es obligatorio.">  
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                        <f:selectItems value="#{solicitudBean.listaTiposSolicitud}" var="tipoSolicitud" itemValue="#{tipoSolicitud}"/>
+                                    </p:selectOneMenu>
+                                </p:column>
+                            </p:row>
+                            <p:row>                        
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Estado" for="estadoModificacion"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:selectOneMenu id="estadoModificacion" label="Estado" value="#{solicitudBean.objeto.maeEstado}" editable="fase" required="true" requiredMessage="Estado: Este campo es obligatorio." disabled="#{solicitudBean.habilitarEdicionEstado()}">  
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                        <f:selectItems value="#{solicitudBean.listaTipoEstadoSolicitud}" var="tipoSolicitud" itemValue="#{tipoSolicitud.id}" itemLabel="#{tipoSolicitud.nombre}" itemDescription="#{tipoSolicitud.descripcion}"/>
+                                    </p:selectOneMenu>
+                                </p:column>                             
+                            </p:row>
+                        </p:panelGrid>
+                        <p:panel id="pQue" header="Que *" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                            <p:textEditor widgetVar="queCreacion"   id="queCreacion"  value="#{solicitudBean.objeto.que}" height="300px"  required="true" requiredMessage="Que: Este campo es obligatorio." >
+                                <f:facet name="toolbar">
+                                    <span class="ql-formats">
+                                        <select class="ql-font" />
+                                        <select class="ql-size" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-bold" />
+                                        <button class="ql-italic" />
+                                        <button class="ql-underline" />
+                                        <button class="ql-strike" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <select class="ql-color" />
+                                        <select class="ql-background" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-script" value="sub" />
+                                        <button class="ql-script" value="super" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-header" value="1" />
+                                        <button class="ql-header" value="2" />
+                                        <button class="ql-blockquote" />
+                                        <button class="ql-code-block" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-list" value="ordered" />
+                                        <button class="ql-list" value="bullet" />
+                                        <button class="ql-indent" value="-1" />
+                                        <button class="ql-indent" value="+1" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-direction" value="rtl" />
+                                        <select class="ql-align" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-clean" />
+                                    </span>
+                                </f:facet>
+
+                            </p:textEditor>
+                        </p:panel>
+                        <p:panel id="pPara" header="Para *" style="margin-bottom:10px;" collapsed="true" toggleable="true">
+                            <p:textEditor id="paraCreacion" value="#{solicitudBean.objeto.para}" height="300px"   required="true" requiredMessage="Para: Este campo es obligatorio.">
+                                <f:facet name="toolbar">
+                                    <span class="ql-formats">
+                                        <select class="ql-font" />
+                                        <select class="ql-size" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-bold" />
+                                        <button class="ql-italic" />
+                                        <button class="ql-underline" />
+                                        <button class="ql-strike" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <select class="ql-color" />
+                                        <select class="ql-background" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-script" value="sub" />
+                                        <button class="ql-script" value="super" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-header" value="1" />
+                                        <button class="ql-header" value="2" />
+                                        <button class="ql-blockquote" />
+                                        <button class="ql-code-block" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-list" value="ordered" />
+                                        <button class="ql-list" value="bullet" />
+                                        <button class="ql-indent" value="-1" />
+                                        <button class="ql-indent" value="+1" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-direction" value="rtl" />
+                                        <select class="ql-align" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-clean" />
+                                    </span>
+                                </f:facet>
+                            </p:textEditor>
+                        </p:panel>
+                        <p:panel id="pComo" header="Como *" style="margin-bottom:10px;" collapsed="true" toggleable="true">
+                            <p:textEditor id="comoCreacion" value="#{solicitudBean.objeto.como}"   required="true" height="300px" requiredMessage="Como: Este campo es obligatorio." >
+                                <f:facet name="toolbar">
+                                    <span class="ql-formats">
+                                        <select class="ql-font" />
+                                        <select class="ql-size" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-bold" />
+                                        <button class="ql-italic" />
+                                        <button class="ql-underline" />
+                                        <button class="ql-strike" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <select class="ql-color" />
+                                        <select class="ql-background" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-script" value="sub" />
+                                        <button class="ql-script" value="super" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-header" value="1" />
+                                        <button class="ql-header" value="2" />
+                                        <button class="ql-blockquote" />
+                                        <button class="ql-code-block" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-list" value="ordered" />
+                                        <button class="ql-list" value="bullet" />
+                                        <button class="ql-indent" value="-1" />
+                                        <button class="ql-indent" value="+1" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-direction" value="rtl" />
+                                        <select class="ql-align" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-clean" />
+                                    </span>
+                                </f:facet>
+                            </p:textEditor>
+                        </p:panel>
+                        <p:panel id="pCriterios" header="Crtiterios de aceptación *" style="margin-bottom:10px;" collapsed="true" toggleable="true">
+                            <p:textEditor   height="300px" required="true" id="criteriosCreacion" value="#{solicitudBean.objeto.criteriosAceptacion}" requiredMessage="Criterios: Este campo es obligatorio." >
+                                <f:facet name="toolbar">
+                                    <span class="ql-formats">
+                                        <select class="ql-font" />
+                                        <select class="ql-size" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-bold" />
+                                        <button class="ql-italic" />
+                                        <button class="ql-underline" />
+                                        <button class="ql-strike" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <select class="ql-color" />
+                                        <select class="ql-background" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-script" value="sub" />
+                                        <button class="ql-script" value="super" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-header" value="1" />
+                                        <button class="ql-header" value="2" />
+                                        <button class="ql-blockquote" />
+                                        <button class="ql-code-block" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-list" value="ordered" />
+                                        <button class="ql-list" value="bullet" />
+                                        <button class="ql-indent" value="-1" />
+                                        <button class="ql-indent" value="+1" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-direction" value="rtl" />
+                                        <select class="ql-align" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-clean" />
+                                    </span>
+                                </f:facet>
+                            </p:textEditor>
+                        </p:panel>
+                        <p:panel id="pProcesos" header="Procesos afectados *" style="margin-bottom:10px;" collapsed="true" toggleable="true">
+                            <p:textEditor   required="true" id="procesoAfectadosCreacion" requiredMessage="Procesos Afectados: Este campo es obligatorio." height="300px" value="#{solicitudBean.objeto.procesosAfectados}" >
+                                <f:facet name="toolbar">
+                                    <span class="ql-formats">
+                                        <select class="ql-font" />
+                                        <select class="ql-size" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-bold" />
+                                        <button class="ql-italic" />
+                                        <button class="ql-underline" />
+                                        <button class="ql-strike" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <select class="ql-color" />
+                                        <select class="ql-background" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-script" value="sub" />
+                                        <button class="ql-script" value="super" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-header" value="1" />
+                                        <button class="ql-header" value="2" />
+                                        <button class="ql-blockquote" />
+                                        <button class="ql-code-block" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-list" value="ordered" />
+                                        <button class="ql-list" value="bullet" />
+                                        <button class="ql-indent" value="-1" />
+                                        <button class="ql-indent" value="+1" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-direction" value="rtl" />
+                                        <select class="ql-align" />
+                                    </span>
+                                    <span class="ql-formats">
+                                        <button class="ql-clean" />
+                                    </span>
+                                </f:facet>
+                            </p:textEditor>
+                        </p:panel>
+                        <p:panel id="pHistorico" class="tblModal" header="Historicos" collapsed="false" toggleable="true">
+                            <p:dataTable id="tablaHistoricos" var="historico" value="#{solicitudBean.objeto.listaSolicitudHistoricos}" widgetVar="tablaWidgetHistoricos" scrollable="true"               rows="10"
+                                         paginator="true" 
+                                         currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                                         paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}  {RowsPerPageDropdown}"
+                                         rowsPerPageTemplate="5,10,15" lazy="false" emptyMessage="No se encontraron registros">
+                                <p:column headerText="Tipo">
+                                    <h:outputText value="#{historico.tipoStr}"/>
+                                </p:column>
+                                <p:column headerText="Descripicion" colspan="2">
+                                    <h:outputText value="#{historico.descripcion}"/>
+                                </p:column>
+                                <p:column headerText="F.H. Crea">
+                                    <h:outputText value="#{historico.fechaHoraCrea}">
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>
+                            </p:dataTable>
+                        </p:panel>
+                        <p:panel id="pAdjuntos" style="" class="tblModal" header="Adjuntos" collapsed="false" toggleable="true">
+                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{solicitudBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros">
+                                <p:column headerText="Nombre">
+                                    <h:outputText value="#{adjunto.nombre}"/>
+                                </p:column>
+                                <p:column headerText="Usuario">
+                                    <h:outputText value="#{adjunto.usuarioCrea}"/>
+                                </p:column>
+                                <p:column headerText="F.H. Crea">
+                                    <h:outputText value="#{adjunto.fechaHoraCrea}">
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>
+                                <p:column headerText="Acciones" style="text-align: center;">
+                                    <p:commandButton rendered="#{adjunto.id != null}" title="Borrar Adjunto" action="#{solicitudBean.borrarAdjunto(adjunto.id)}" icon="ui-icon-trash" immediate="true">
+                                        <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
+                                    </p:commandButton>
+                                    <p:commandButton rendered="#{adjunto.id == null}" title="Retirar Adjunto" action="#{solicitudBean.retirarAdjunto(adjunto.idInsertar)}" icon="ui-icon-close" immediate="true">
+                                        <p:confirm header="Confirmación" message="Está seguro que desea retirar?" icon="ui-icon-alert" />
+                                    </p:commandButton>
+                                </p:column>
+                            </p:dataTable>
+                            <p:fileUpload id="anexo"
+                                          listener="#{solicitudBean.adicionarAdjunto}"
+                                          mode="advanced"
+                                          update="tablaAdjuntos"
+                                          auto="true"
+                                          multiple="true" label="Subir archivo">
+
+                                <p:validateFile
+                                    sizeLimit="5000000" 
+                                    fileLimit="5"     
+                                    allowTypes="/(\.|\/)(gif|jpe?g|png|pdf|doc|docx|xls|xlsx)$/"
+                                    />
+                            </p:fileUpload>
+
+                        </p:panel>
+                    </p:scrollPanel>
+                    <p:panelGrid  style="width:100%;margin:10px 0px">
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="4" style="text-align: center">
+                                    <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                        <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true"/>
+                                        <p:remoteCommand name="modificarRemote" action="#{solicitudBean.modificar}" update="panelEditar" />
+                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px;"/>
+                                    </h:panelGroup>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+
+            </p:dialog>
+
+            <!-- Autorizar -->
+            <p:dialog header="Autorizar" widgetVar="dialogoAutorizar" appendTo="@(body)" modal="true" draggable="false" resizable="false"
+                      styleClass="fullscreen-dialog" closable="true">
+                <h:form id="frmAutorizar">
+                    <p:scrollPanel mode="native" style="height:500px">
+                        <p:panelGrid id="panelAutorizar" style="width: 100%;">
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Id Solicitud"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:outputLabel value="#{solicitudBean.objeto.id}" title="#{solicitudBean.objeto.id}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Persona Solicitante"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel style="#{solicitudBean.estiloTachado(solicitudBean.objeto.personaSolicitante.maeEstado)}" value="#{solicitudBean.objeto.personaSolicitante.nombreCompleto}" title="#{solicitudBean.objeto.personaSolicitante.nombreCompleto}" />
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Jefe Solicitante"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel style="#{solicitudBean.estiloTachado(solicitudBean.objeto.personaDirectivo.maeEstado)}" value="#{solicitudBean.objeto.personaDirectivo.nombreCompleto}" title="#{solicitudBean.objeto.personaDirectivo.nombreCompleto}" />
+                                </p:column>
+                            </p:row>
+
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Sistema"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel value="#{solicitudBean.objeto.sistemas.nombre}" title="#{solicitudBean.objeto.sistemas.nombre}" />
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Responsable del Sistema"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel style="#{solicitudBean.estiloTachado(solicitudBean.objeto.personaSistema.maeEstado)}" value="#{solicitudBean.objeto.personaSistema.nombreCompleto}" title="#{solicitudBean.objeto.personaSistema.nombreCompleto}" />
+                                </p:column>
+                            </p:row>
+
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Persona Asignada"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel style="#{solicitudBean.estiloTachado(solicitudBean.objeto.personaAsignada.maeEstado)}" value="#{solicitudBean.objeto.personaAsignada.nombreCompleto}" title="#{solicitudBean.objeto.personaAsignada.nombreCompleto}" />
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Prioridad"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel value="#{solicitudBean.objeto.getPrioridadStr()}" title="#{solicitudBean.objeto.getPrioridadStr()}" />
+                                </p:column>
+                            </p:row>
+
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Nombre"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:inputTextarea readonly="true" value="#{solicitudBean.objeto.nombre}" title="#{solicitudBean.objeto.nombre}" />
+                                </p:column>  
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Tipo"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel value="#{solicitudBean.objeto.tipoStr}" title="#{solicitudBean.objeto.tipoStr}" />
+                                </p:column>                          
+                            </p:row>
+
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Estado"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel value="#{solicitudBean.getTipoEstadoSolicitud(solicitudBean.objeto.maeEstado)}" title="#{solicitudBean.getTipoEstadoSolicitud(solicitudBean.objeto.maeEstado)}" />
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Orden"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel value="#{solicitudBean.objeto.orden}" title="#{solicitudBean.objeto.orden}" />
+                                </p:column>                            
+                            </p:row>
+
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Sprint"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:outputLabel value="#{solicitudBean.objeto.gpSprintNombre}" title="#{solicitudBean.objeto.gpSprintNombre}" />
+                                </p:column>                          
+                            </p:row>
+
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Que" />
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:textEditor   height="300px" toolbarVisible="false" readonly="true" value="#{solicitudBean.objeto.que}" style="width: 100%"/>
+                                </p:column>
+                            </p:row>
+
+                            <p:row>                            
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Para" />
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:textEditor   height="300px" toolbarVisible="false" readonly="true" value="#{solicitudBean.objeto.para}" style="width: 100%"/>
+                                </p:column>
+                            </p:row>
+
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Como" />
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:textEditor   height="300px" toolbarVisible="false" readonly="true" value="#{solicitudBean.objeto.como}" style="width: 100%"/>
+                                </p:column>
+                            </p:row>
+
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Criterios de aceptación" />
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:textEditor height="300px"   toolbarVisible="false" readonly="true" value="#{solicitudBean.objeto.criteriosAceptacion}" style="width: 100%"/>
+                                </p:column>
+                            </p:row>
+
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Procesos Afectados" />
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:textEditor height="300px"   toolbarVisible="false" readonly="true" value="#{solicitudBean.objeto.procesosAfectados}" style="width: 100%" />
+                                </p:column>
+                            </p:row>
+
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Crea" />
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:outputLabel value="#{solicitudBean.objeto.auditoriaCrea}" />
+                                </p:column>
+                            </p:row>
+
+                            <p:row rendered="#{solicitudBean.objeto.auditoriaModifica != ''}">
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Modifica" />
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:outputLabel value="#{solicitudBean.objeto.auditoriaModifica}" />
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
+                        <p:panel id="pHistorico" style="" class="tblModal" header="Historicos" collapsed="false" toggleable="true">
+                            <p:dataTable id="tablaHistoricos" var="historico" value="#{solicitudBean.objeto.listaSolicitudHistoricos}" widgetVar="tablaWidgetHistoricos" scrollable="true"               rows="10"
+                                         paginator="true" 
+                                         currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                                         paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}  {RowsPerPageDropdown}"
+                                         rowsPerPageTemplate="5,10,15" lazy="false" emptyMessage="No se encontraron registros">
+                                <p:column headerText="Tipo">
+                                    <h:outputText value="#{historico.tipoStr}"/>
+                                </p:column>
+                                <p:column headerText="Descripicion" colspan="2">
+                                    <h:outputText value="#{historico.descripcion}"/>
+                                </p:column>
+                                <p:column headerText="F.H. Crea">
+                                    <h:outputText value="#{historico.fechaHoraCrea}">
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>
+                            </p:dataTable>
+                        </p:panel>
+                        <p:panel id="pAdjuntos" header="Adjuntos" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{solicitudBean.listaAdjuntos}" widgetVar="tablaWidgetAdjuntos" scrollable="true" emptyMessage="No se encontraron archivos">
+                                <p:column headerText="Nombre">
+                                    <h:outputText value="#{adjunto.nombre}"/>
+                                </p:column>
+                                <p:column headerText="Usuario">
+                                    <h:outputText value="#{adjunto.usuarioCrea}"/>
+                                </p:column>
+                                <p:column headerText="F.H. Crea">
+                                    <h:outputText value="#{adjunto.fechaHoraCrea}">
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>
+                                <p:column headerText="Acciones" style="text-align: center;">
+                                    <p:commandButton title="Descargar" ajax="false" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
+                                        <p:fileDownload value="#{solicitudBean.descargarAdjunto(adjunto)}" />
+                                    </p:commandButton>
+                                </p:column>
+                            </p:dataTable>
+                        </p:panel>
+                    </p:scrollPanel>
+                    <p:panelGrid  style="width:100%;margin:0px">
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="6" style="text-align: center">
+                                    <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                        <p:commandButton value="Autorizar" type="button" onclick="autorizarRemote()" validateClient="true"/>
+                                        <p:remoteCommand name="autorizarRemote" action ="#{solicitudBean.guardarAutorizacion(1)}" update="panelAutorizar"/>
+                                        <p:commandButton value="Rechazar" type="button" onclick="rechazarRemote()"/>
+                                        <p:remoteCommand name="rechazarRemote" action ="#{solicitudBean.guardarAutorizacion(0)}" update="panelAutorizar"/>
+                                        <p:commandButton value="Salir" type="button" onclick="PF('dialogoAutorizar').hide()" immediate="true"/>
+                                    </h:panelGroup>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+
+            <!-- Gestionar -->
+            <p:dialog header="Gestionar" widgetVar="dialogoGestionar" appendTo="@(body)" modal="true" draggable="false" resizable="false"
+                      styleClass="fullscreen-dialog" closable="true">
+                <h:form id="frmGestionar">
+                    <p:scrollPanel mode="native" style="height:500px">
+                        <p:panel id="pSolicitud" header="Solicitud" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                            <p:panelGrid id="panelGestionarEncabezado">
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Id Solicitud"/>
+                                    </p:column>
+                                    <p:column class="ui-g-10">
+                                        <p:outputLabel value="#{solicitudBean.objeto.id}" title="#{solicitudBean.objeto.id}" />
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Persona Solicitante"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{solicitudBean.objeto.personaSolicitante.nombreCompleto}"/>
+                                    </p:column>  
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Jefe Solicitante"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{solicitudBean.objeto.personaDirectivo.nombreCompleto}"/>
+                                    </p:column>  
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Sistema"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{solicitudBean.objeto.sistemas.nombre}"/>
+                                    </p:column>  
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Responsable Sistema"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{solicitudBean.objeto.personaSistema.nombreCompleto}"/>
+                                    </p:column>  
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Persona Asignada" for="asignadoSistemaModificacion"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:selectOneMenu id="asignadoSistemaModificacion" label="Persona Asignada" value="#{solicitudBean.objeto.personaAsignada.id}" style="width:300px;" required="true" requiredMessage="Persona Asignada: Este campo es obligatorio.">  
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                            <f:selectItems value="#{solicitudBean.listaPersonas}" var="persona" itemValue="#{persona.id}" itemLabel="#{persona.nombreCompleto}" itemDescription="#{persona.nombreCompleto}"/>
+                                        </p:selectOneMenu>
+                                    </p:column>   
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Prioridad"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{solicitudBean.objeto.prioridadStr}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Nombre" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:inputTextarea readonly="true" value="#{solicitudBean.objeto.nombre}"/>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Tipo"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{solicitudBean.objeto.tipoStr}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>                        
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Estado" for="estadoGestionar"/>
+                                    </p:column>
+                                    <p:column class="ui-g-10">
+                                        <p:selectOneMenu id="estadoGestionar" label="Estado" value="#{solicitudBean.objeto.maeEstado}" editable="fase" required="true" requiredMessage="Estado: Este campo es obligatorio." disabled="#{solicitudBean.habilitarEdicionEstado()}">  
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                            <f:selectItems value="#{solicitudBean.listaTipoEstadoSolicitud}" var="tipoSolicitud" itemValue="#{tipoSolicitud.id}" itemLabel="#{tipoSolicitud.nombre}" itemDescription="#{tipoSolicitud.descripcion}"/>
+                                        </p:selectOneMenu>
+                                    </p:column>                             
+                                </p:row>
+                            </p:panelGrid>
+                        </p:panel>
+                        <p:panel id="pQue" header="Que *" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                            <p:textEditor height="300px"   toolbarVisible="false" id="queModificacion"  value="#{solicitudBean.objeto.que}" readonly="true"/>
+                        </p:panel>   
+                        <p:panel id="pPara" header="Para *" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                            <p:textEditor height="300px"   toolbarVisible="false" id="paraModificacion"  value="#{solicitudBean.objeto.para}"  readonly="true"/>
+                        </p:panel>
+                        <p:panel id="pComo" header="Como *" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                            <p:textEditor height="300px"   toolbarVisible="false" id="comoModificacion"  value="#{solicitudBean.objeto.como}"  readonly="true"/>
+                        </p:panel>
+                        <p:panel id="pCriterios" header="Criterios aceptación *" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                            <p:textEditor height="300px"   toolbarVisible="false" id="criteriosModificacion"  value="#{solicitudBean.objeto.criteriosAceptacion}"  readonly="true" />
+                        </p:panel>
+                        <p:panel id="pProcesos" header="Procesos afectados " style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                            <p:textEditor height="300px"   toolbarVisible="false" id="procesoAfectadosModificacion"  value="#{solicitudBean.objeto.procesosAfectados}"  readonly="true" />
+                        </p:panel>
+                        <p:panel id="pHistorico" style="" class="tblModal" header="Historicos" collapsed="false" toggleable="true">
+                            <div align="right">
+                                <p:commandButton immediate="true" action="#{solicitudBean.ventanaComentario()}" icon="ui-icon-comment" value="Comentario" title="Agregar Comentario"/>
+                            </div>
+                            <p:dataTable id="tablaHistoricos" var="historico" value="#{solicitudBean.objeto.listaSolicitudHistoricos}" widgetVar="tablaWidgetHistoricos" scrollable="true"               rows="10"
+                                         paginator="true" 
+                                         currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                                         paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}  {RowsPerPageDropdown}"
+                                         rowsPerPageTemplate="5,10,15" lazy="false" emptyMessage="No se encontraron registros">
+                                <p:column headerText="Tipo">
+                                    <h:outputText value="#{historico.tipoStr}"/>
+                                </p:column>
+                                <p:column headerText="Descripicion" colspan="2">
+                                    <h:outputText value="#{historico.descripcion}"/>
+                                </p:column>
+                                <p:column headerText="F.H. Crea">
+                                    <h:outputText value="#{historico.fechaHoraCrea}">
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>
+                            </p:dataTable>
+
+                        </p:panel>
+                        <p:panel id="pAdjuntos" style="" class="tblModal" header="Adjuntos" collapsed="false" toggleable="true">
+                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{solicitudBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros">
+                                <p:column headerText="Nombre">
+                                    <h:outputText value="#{adjunto.nombre}"/>
+                                </p:column>
+                                <p:column headerText="Usuario">
+                                    <h:outputText value="#{adjunto.usuarioCrea}"/>
+                                </p:column>
+                                <p:column headerText="F.H. Crea">
+                                    <h:outputText value="#{adjunto.fechaHoraCrea}">
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>
+                                <p:column headerText="Acciones" style="text-align: center;">
+                                    <p:commandButton rendered="#{adjunto.id != null}" title="Borrar Adjunto" action="#{solicitudBean.borrarAdjunto(adjunto.id)}" icon="ui-icon-trash" immediate="true">
+                                        <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
+                                    </p:commandButton>
+                                    <p:commandButton rendered="#{adjunto.id == null}" title="Retirar Adjunto" action="#{solicitudBean.retirarAdjunto(adjunto.idInsertar)}" icon="ui-icon-close" immediate="true">
+                                        <p:confirm header="Confirmación" message="Está seguro que desea retirar?" icon="ui-icon-alert" />
+                                    </p:commandButton>
+                                </p:column>
+                            </p:dataTable>
+                            <p:fileUpload id="anexo"
+                                          listener="#{solicitudBean.adicionarAdjunto}"
+                                          mode="advanced"
+                                          update="tablaAdjuntos"
+                                          auto="true"
+                                          multiple="true" label="Subir archivo">
+
+                                <p:validateFile 
+                                    fileLimit="5"
+                                    sizeLimit="5000000" 
+                                    allowTypes="/(\.|\/)(gif|jpe?g|png|pdf|doc|docx|xls|xlsx)$/"
+                                    />
+                            </p:fileUpload>
+
+                        </p:panel>
+                        <p:panelGrid  style="width:100%;margin:0px">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column colspan="4" style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center;">
+                                            <p:commandButton value="Modificar" type="button" onclick="guardarGestionRemote()" validateClient="true"/>
+                                            <p:remoteCommand name="guardarGestionRemote" action="#{solicitudBean.guardarGestion()}" update="frmGestionar" />
+                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoGestionar').hide()" immediate="true" style="margin-left: 5px;"/>
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                    </p:scrollPanel>
+                </h:form>
+            </p:dialog>
+
+            <!-- Lista Sprints -->
+            <p:dialog header="Consultar Sprints" widgetVar="dialogoSprintLista" appendTo="@(body)" modal="true" styleClass="fullscreen-dialog" dynamic="true" onShow="PF('tablaWidgetSprints').filter()">
+                <p:scrollPanel mode="native" style="max-height: 550px;">
+                    <h:form id="frmSprintLista">
+                        <div align="right">
+                            <p:commandButton title="Refrescar" actionListener="#{solicitudBean.refrescarSprints()}" oncomplete="PF('tablaWidgetSprints').filter()" icon="ui-icon-refresh"/>
+                        </div>
+                        <p:dataTable id="tablaRegistrosSprints" widgetVar="tablaWidgetSprints" var="sprint" value="#{solicitudBean.lazySprints}" rowKey="#{sprint.id}"
+                                     rows="#{solicitudBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
+                                     currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                                     paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                     rowsPerPageTemplate="5,10,30,50,100" style="align-items: center"
+                                     emptyMessage="No se encontraron registros" selectionMode="single">
+                            <p:ajax event="rowSelect" listener="#{solicitudBean.onRowSelectSprint}" />
+                            <p:column headerText="Id" sortBy="#{sprint.id}" filterBy="#{sprint.id}">
+                                <f:facet name="filter">
+                                    <p:inputText label="Id" maxlength="128" style="width: 95%;" onchange="PF('tablaWidgetSprints').filter()"/>
+                                </f:facet>
+                                <h:outputText value="#{sprint.id}"/>
+                            </p:column>
+                            <p:column headerText="Nombre" sortBy="#{sprint.nombre}" filterBy="#{sprint.nombre}">
+                                <f:facet name="filter">
+                                    <p:inputText label="Nombre" maxlength="128" style="width: 95%;" onchange="PF('tablaWidgetSprints').filter()"/>
+                                </f:facet>
+                                <h:outputText value="#{sprint.nombre}"/>
+                            </p:column>
+                            <p:column headerText="Estado" sortBy="#{sprint.estado}" filterBy="#{sprint.estado}">
+                                <f:facet name="filter">
+                                    <p:selectOneMenu onchange="PF('tablaWidgetSolicitudes').filter()">
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItem itemLabel=" Planeado " itemValue="0" />
+                                        <f:selectItem itemLabel=" En ejecución " itemValue="1" />
+                                    </p:selectOneMenu>
+                                </f:facet>
+                                <h:outputText value="#{sprint.estadoStr}"/>
+                            </p:column>
+                        </p:dataTable>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+
+            <!-- Comentario -->
+            <p:dialog  header="Comentario" widgetVar="dialogoComentario" appendTo="@(body)" modal="true" style="width: 90%;max-height: 90%" dynamic="true">
+                <h:form id="frmComentario">
+                    <p:scrollPanel mode="native" style="max-height: 550px">
+                        <p:panel id="pDescripcion" header="Descripción" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                            <p:panelGrid id="panelDecripcion">
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Descripcion" for="descripcionComentario" />
+                                    </p:column>
+                                    <p:column class="ui-g-10">
+                                        <p:inputTextarea id="descripcionComentario" rows="3" cols="100" label="Descripción" value="#{solicitudBean.objetoHistorico.descripcion}"  required="true" requiredMessage="Descripción: Este campo es obligatorio." maxlength="4096">
+                                        </p:inputTextarea>
+                                    </p:column>
+                                </p:row>
+                            </p:panelGrid>
+                        </p:panel>
+                        <p:panelGrid  style="width:100%;margin:0px">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column colspan="4" style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center;">
+                                            <p:commandButton value="Agregar" type="button" onclick="guardarComentarioRemote()" validateClient="true"/>
+                                            <p:remoteCommand name="guardarComentarioRemote" action="#{solicitudBean.agregarComentario()}" />
+                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoComentario').hide()" immediate="true" style="margin-left: 5px;"/>
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                    </p:scrollPanel>
+                </h:form>
+            </p:dialog>
+
+            <p:messages id="mensajes" showDetail="true" showSummary="false" closable="true"/>
+        </center>
+    </ui:define>
+</ui:composition>

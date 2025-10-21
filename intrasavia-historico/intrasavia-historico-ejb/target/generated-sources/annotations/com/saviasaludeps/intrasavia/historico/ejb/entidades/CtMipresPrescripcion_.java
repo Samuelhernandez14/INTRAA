@@ -1,0 +1,116 @@
+package com.saviasaludeps.intrasavia.historico.ejb.entidades;
+
+import java.util.Date;
+import javax.annotation.Generated;
+import javax.persistence.metamodel.ListAttribute;
+import javax.persistence.metamodel.SingularAttribute;
+import javax.persistence.metamodel.StaticMetamodel;
+
+@Generated(value = "org.hibernate.jpamodelgen.JPAMetaModelEntityProcessor")
+@StaticMetamodel(CtMipresPrescripcion.class)
+public abstract class CtMipresPrescripcion_ {
+
+	public static volatile ListAttribute<CtMipresPrescripcion, CtMipresEvaluacionNutricionales> ctMipresEvaluacionNutricionalesList;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> ambitoAtencion;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> tieneEnfermedadHuerfana;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> sopNutricional;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> enfermedadHuerfana;
+	public static volatile ListAttribute<CtMipresPrescripcion, CtMipresEvaluacionMedicamentos> ctMipresEvaluacionMedicamentosList;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> segundoApellidoPaciente;
+	public static volatile SingularAttribute<CtMipresPrescripcion, Integer> idMipresPrescripcion;
+	public static volatile SingularAttribute<CtMipresPrescripcion, MaDiagnosticos> idDiagnostico1;
+	public static volatile SingularAttribute<CtMipresPrescripcion, MaDiagnosticos> idDiagnostico2;
+	public static volatile SingularAttribute<CtMipresPrescripcion, Date> fecPrescripcion;
+	public static volatile ListAttribute<CtMipresPrescripcion, CtMipresEvaluacionComplementarios> ctMipresEvaluacionComplementariosList;
+	public static volatile SingularAttribute<CtMipresPrescripcion, MaMunicipios> idMunicipio;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> codEps;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> documentoPaciente;
+	public static volatile ListAttribute<CtMipresPrescripcion, CtMipresEvaluacionProcedimientos> ctMipresEvaluacionProcedimientosList;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> registroProfesional;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> codDiagnosticoPrincipal;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> codDiagnosticoRelacionado1;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> codDiagnosticoRelacionado2;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> estPrescripcion;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> telefonoSedeIps;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> segundoNombreProfesional;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> primerApellidoProfesional;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> codTipoDocumentoPaciente;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> primerNombreProfesional;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> direccionSedeIps;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> primerApellidoPaciente;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> segundoApellidoProfesional;
+	public static volatile SingularAttribute<CtMipresPrescripcion, CoIpsSedes> idIpsSede;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> numPrescripcion;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> documentoProfesional;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> regimen;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> segundoNombrePaciente;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> codigoHabilitacion;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> nitIps;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> codTipoDocumentoMadre;
+	public static volatile SingularAttribute<CtMipresPrescripcion, CoIps> idIps;
+	public static volatile SingularAttribute<CtMipresPrescripcion, MaDiagnosticos> idDiagnostico;
+	public static volatile ListAttribute<CtMipresPrescripcion, CtMipresEvaluacionDispositivos> ctMipresEvaluacionDispositivosList;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> primerNombrePaciente;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> codTipoDocumentoProfesional;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> documentoDonante;
+	public static volatile SingularAttribute<CtMipresPrescripcion, Date> horPrescripcion;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> codTipoDocumentoDonante;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> codMunicipioIps;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> documentoMadre;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> tipoTransaccion;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> estGestion;
+	public static volatile SingularAttribute<CtMipresPrescripcion, String> codTipoDocumentoIps;
+
+	public static final String CT_MIPRES_EVALUACION_NUTRICIONALES_LIST = "ctMipresEvaluacionNutricionalesList";
+	public static final String AMBITO_ATENCION = "ambitoAtencion";
+	public static final String TIENE_ENFERMEDAD_HUERFANA = "tieneEnfermedadHuerfana";
+	public static final String SOP_NUTRICIONAL = "sopNutricional";
+	public static final String ENFERMEDAD_HUERFANA = "enfermedadHuerfana";
+	public static final String CT_MIPRES_EVALUACION_MEDICAMENTOS_LIST = "ctMipresEvaluacionMedicamentosList";
+	public static final String SEGUNDO_APELLIDO_PACIENTE = "segundoApellidoPaciente";
+	public static final String ID_MIPRES_PRESCRIPCION = "idMipresPrescripcion";
+	public static final String ID_DIAGNOSTICO1 = "idDiagnostico1";
+	public static final String ID_DIAGNOSTICO2 = "idDiagnostico2";
+	public static final String FEC_PRESCRIPCION = "fecPrescripcion";
+	public static final String CT_MIPRES_EVALUACION_COMPLEMENTARIOS_LIST = "ctMipresEvaluacionComplementariosList";
+	public static final String ID_MUNICIPIO = "idMunicipio";
+	public static final String COD_EPS = "codEps";
+	public static final String DOCUMENTO_PACIENTE = "documentoPaciente";
+	public static final String CT_MIPRES_EVALUACION_PROCEDIMIENTOS_LIST = "ctMipresEvaluacionProcedimientosList";
+	public static final String REGISTRO_PROFESIONAL = "registroProfesional";
+	public static final String COD_DIAGNOSTICO_PRINCIPAL = "codDiagnosticoPrincipal";
+	public static final String COD_DIAGNOSTICO_RELACIONADO1 = "codDiagnosticoRelacionado1";
+	public static final String COD_DIAGNOSTICO_RELACIONADO2 = "codDiagnosticoRelacionado2";
+	public static final String EST_PRESCRIPCION = "estPrescripcion";
+	public static final String TELEFONO_SEDE_IPS = "telefonoSedeIps";
+	public static final String SEGUNDO_NOMBRE_PROFESIONAL = "segundoNombreProfesional";
+	public static final String PRIMER_APELLIDO_PROFESIONAL = "primerApellidoProfesional";
+	public static final String COD_TIPO_DOCUMENTO_PACIENTE = "codTipoDocumentoPaciente";
+	public static final String PRIMER_NOMBRE_PROFESIONAL = "primerNombreProfesional";
+	public static final String DIRECCION_SEDE_IPS = "direccionSedeIps";
+	public static final String PRIMER_APELLIDO_PACIENTE = "primerApellidoPaciente";
+	public static final String SEGUNDO_APELLIDO_PROFESIONAL = "segundoApellidoProfesional";
+	public static final String ID_IPS_SEDE = "idIpsSede";
+	public static final String NUM_PRESCRIPCION = "numPrescripcion";
+	public static final String DOCUMENTO_PROFESIONAL = "documentoProfesional";
+	public static final String REGIMEN = "regimen";
+	public static final String SEGUNDO_NOMBRE_PACIENTE = "segundoNombrePaciente";
+	public static final String CODIGO_HABILITACION = "codigoHabilitacion";
+	public static final String NIT_IPS = "nitIps";
+	public static final String COD_TIPO_DOCUMENTO_MADRE = "codTipoDocumentoMadre";
+	public static final String ID_IPS = "idIps";
+	public static final String ID_DIAGNOSTICO = "idDiagnostico";
+	public static final String CT_MIPRES_EVALUACION_DISPOSITIVOS_LIST = "ctMipresEvaluacionDispositivosList";
+	public static final String PRIMER_NOMBRE_PACIENTE = "primerNombrePaciente";
+	public static final String COD_TIPO_DOCUMENTO_PROFESIONAL = "codTipoDocumentoProfesional";
+	public static final String DOCUMENTO_DONANTE = "documentoDonante";
+	public static final String HOR_PRESCRIPCION = "horPrescripcion";
+	public static final String COD_TIPO_DOCUMENTO_DONANTE = "codTipoDocumentoDonante";
+	public static final String COD_MUNICIPIO_IPS = "codMunicipioIps";
+	public static final String DOCUMENTO_MADRE = "documentoMadre";
+	public static final String TIPO_TRANSACCION = "tipoTransaccion";
+	public static final String EST_GESTION = "estGestion";
+	public static final String COD_TIPO_DOCUMENTO_IPS = "codTipoDocumentoIps";
+
+}
+

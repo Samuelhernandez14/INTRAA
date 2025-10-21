@@ -156,32 +156,30 @@ public class DailyTareaServicio extends GenericoServicio implements DailyTareaLo
     @Override
     public void actualizar(DailyTarea obj) throws Exception {
         try {
-            // getEntityManager().merge(castNegocioEntidad(obj));
-            String hql = "UPDATE DailyTareas SET"
-                    + " estado  = :estado,"
-                    + " nombre = :nombre,"
-                    + " descripcion  = :descripcion,"
-                    + " recurrencia = :recurrencia,"
-                    + " fechaInicio = :fechaInicio,"
-                    + " fechaFin = :fechaFin,"
-                    + " fechaInicioReal = :fechaInicioReal,"
-                    + " fechaFinReal = :fechaFinReal,"
-                    + " maeEstado = :maeEstado,"
-                    + " priorizacion = :priorizacion,"
-                    + " avance = :avance,"
-                    + " usuarioCrea = :usuarioCrea,"
-                    + " terminalCrea = :terminalCrea,"
-                    + " fechaHoraCrea = :fechaHoraCrea,"
-                    + " usuarioModifica = :usuarioModifica,"
-                    + " terminalModifica = :terminalModifica,"
-                    + " fechaHoraModifica = :fechaHoraModifica ";
+            String hql = "UPDATE DailyTareas SET "
+                    + "estado = :estado, "
+                    + "nombre = :nombre, "
+                    + "descripcion = :descripcion, "
+                    + "recurrencia = :recurrencia, "
+                    + "fechaInicio = :fechaInicio, "
+                    + "fechaFin = :fechaFin, "
+                    + "fechaInicioReal = :fechaInicioReal, "
+                    + "fechaFinReal = :fechaFinReal, "
+                    + "maeEstado = :maeEstado, "
+                    + "priorizacion = :priorizacion, "
+                    + "avance = :avance, "
+                    + "usuarioCrea = :usuarioCrea, "
+                    + "terminalCrea = :terminalCrea, "
+                    + "fechaHoraCrea = :fechaHoraCrea, "
+                    + "usuarioModifica = :usuarioModifica, "
+                    + "terminalModifica = :terminalModifica ";
 
-            if (obj.getPersona() != null
-                    && obj.getPersona().getId() > 0) {
-                hql += ", personasId.id = :personasId";
+            if (obj.getPersona() != null && obj.getPersona().getId() > 0) {
+                hql += ", personasId = :personasId";
             }
 
             hql += " WHERE id = :id";
+
             Query query = getEntityManager().createQuery(hql);
             query.setParameter("estado", obj.getEstado());
             query.setParameter("nombre", obj.getNombre());
@@ -193,31 +191,33 @@ public class DailyTareaServicio extends GenericoServicio implements DailyTareaLo
             query.setParameter("fechaFinReal", obj.getFechaFinReal());
             query.setParameter("maeEstado", obj.getMaeEstado());
             query.setParameter("priorizacion", obj.getPriorizacion());
-            //Avance al 99 si el estado es diferente a 3 finalizado y tenia avance al 100
-            if (obj.getEstado() != 3 && obj.getAvance() == 100) {
+
+            // Lógica de avance
+            if (obj.getEstado() != null && obj.getEstado() != 3 && obj.getAvance() != null && obj.getAvance() == 100) {
                 obj.setAvance(99);
             }
-            //Auvance al 100 si el estado es 3 finalizado 
-            if (obj.getEstado() == 3) {
+            if (obj.getEstado() != null && obj.getEstado() == 3) {
                 obj.setAvance(100);
             }
             query.setParameter("avance", obj.getAvance());
+
             query.setParameter("usuarioCrea", obj.getUsuarioCrea());
             query.setParameter("terminalCrea", obj.getTerminalCrea());
             query.setParameter("fechaHoraCrea", obj.getFechaHoraCrea());
             query.setParameter("usuarioModifica", obj.getUsuarioModifica());
             query.setParameter("terminalModifica", obj.getTerminalModifica());
-            query.setParameter("fechaHoraModifica", obj.getFechaHoraModifica());
+            //    query.setParameter("fechaHoraModifica", obj.getFechaHoraModifica());
 
-            if (obj.getPersona() != null
-                    && obj.getPersona().getId() > 0) {
-                query.setParameter("personasId", obj.getPersona().getId());
+            if (obj.getPersona() != null && obj.getPersona().getId() > 0) {
+                // pasar entidad referencia a la relación
+                IntPersonas personaRef = getEntityManager().getReference(IntPersonas.class, obj.getPersona().getId());
+                query.setParameter("personasId", personaRef);
             }
 
             query.setParameter("id", obj.getId());
             query.executeUpdate();
         } catch (NoResultException e) {
-
+            // manejar
         } catch (Exception e) {
             Exception(ACTUALIZAR, e);
         } finally {

@@ -1,0 +1,434 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<ui:composition template="/home.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+    <ui:define name="bodyJR">
+        <center>
+                        <style>
+                .ui-panelgrid-footer{
+                    width:100%;
+                    margin:10px 0px;
+                    position: fixed !important;
+                    bottom: 0 !important;
+                    left: 0;
+                    width: 100%;
+                }
+                .ui-panelgrid-footer ui-widget-header{
+                    width:100%;
+                    margin:10px 0px;
+                    position: fixed !important;
+                    bottom: 0 !important;
+                    left: 0;
+                    width: 100%;
+                }
+                .div.ui-panelgrid-footer ui-widget-header{
+                    width:100%;
+                    margin:10px 0px;
+                    position: fixed !important;
+                    bottom: 0 !important;
+                    left: 0;
+                    width: 100%;
+                }
+            </style>
+            <!-- Listar -->
+            <h:form id="frmPerfiles">
+                <p:toolbar>
+                    <f:facet name="left" >
+                        <span title="#{perfilBean.modulo.descripcion}">#{perfilBean.modulo.nombre}</span>
+                    </f:facet>
+                    <f:facet name="right">
+                        <p:commandButton rendered="#{perfilBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{perfilBean.refrescar()}" icon="ui-icon-refresh"/>
+                        <p:commandButton rendered="#{perfilBean.accionCrear}" title="Crear" actionListener="#{perfilBean.crear()}" icon="ui-icon-document"/>
+                    </f:facet>
+                </p:toolbar>
+                <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="obj" value="#{perfilBean.lazyPerfil}" rowKey="#{obj.id}"
+                             rows="#{perfilBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
+                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,30,50,100" 
+                             emptyMessage="No se encontraron registros">
+                    <p:column headerText="Nombre" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}">
+                        <f:facet name="filter">
+                            <p:inputText label="Nombre" maxlength="16" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.nombre}"/>
+                    </p:column>
+                    <p:column headerText="Descripción">
+                        <h:outputText value="#{obj.descripcionCorta}" title="#{obj.descripcion}"/>
+                    </p:column>
+                    <p:column headerText="Activo" filterBy="#{obj.activo}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItem itemLabel="SI" itemValue="true" />
+                                <f:selectItem itemLabel="NO" itemValue="false" />
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.activoStr}"/>
+                    </p:column>
+                    <p:column headerText="F.H. Crea" sortBy="#{obj.fechaHoraCrea}">                        
+                        <h:outputText value="#{obj.fechaHoraCrea}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
+                    <p:column style="text-align: center;">
+                        <f:facet name="header">
+                            <h:outputText value="Acciones"/>
+                        </f:facet>    
+                        <p:commandButton rendered="#{perfilBean.accionVer}" title="Ver" actionListener="#{perfilBean.ver(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{perfilBean.accionEditar}" title="Editar" actionListener="#{perfilBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                        <p:commandButton rendered="#{perfilBean.accionAdicional1}" title="Permisos" actionListener="#{perfilBean.editarPermisos(obj)}" icon="ui-icon-transferthick-e-w"/>
+                        <p:commandButton rendered="#{perfilBean.accionBorrar}" title="Borrar" action="#{perfilBean.borrar(obj.id)}" icon="ui-icon-trash">
+                            <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
+                        </p:commandButton>
+                    </p:column>
+                </p:dataTable>
+                <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                    <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
+                    <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
+                </p:confirmDialog>
+            </h:form>
+            <!-- Ver -->
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" draggable="false" resizable="false"
+                      styleClass="fullscreen-dialog" closable="true">
+                <h:form id="frmVer">
+                    <p:panel id="pVer" header="Información Perfil" style="margin-bottom:10px; width: 100%; height: 100%;" collapsed="false" toggleable="true" >
+                        <p:panelGrid id="panelVer">
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Nombre"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel value="#{perfilBean.objeto.nombre}"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Activo" style="font-weight:bold"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel value="#{perfilBean.objeto.activoStr}"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Descripción"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:outputLabel value="#{perfilBean.objeto.descripcion}" style="width:99%"/>
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
+                    </p:panel>
+                    <p:panelGrid  style="width:100%;margin:10px 0px 6px 0px">
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="2" style="text-align: center">
+                                    <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+            <!-- Crear -->
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true" draggable="false" resizable="false"
+                      styleClass="fullscreen-dialog" closable="true">
+                <h:form id="frmCrear">
+                    <p:panel id="pCrear" header="Información Perfil" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                        <p:panelGrid id="panelCrear">
+
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Nombre" for="nombre"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:inputText id="nombre" label="Nombre" value="#{perfilBean.objeto.nombre}" size="60" maxlength="16" required="true" style="width:99%"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Activo" for="activo" style="text-align: center"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:selectOneRadio id="activo" value="#{perfilBean.objeto.activo}">
+                                        <f:selectItem itemLabel="Si" itemValue="true" />
+                                        <f:selectItem itemLabel="No" itemValue="false" />
+                                    </p:selectOneRadio>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Descripcion" for="descripcion" style="text-align: center"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:inputTextarea id="descripcion" label="Descripción" value="#{perfilBean.objeto.descripcion}" cols="60" maxlength="512" style="width:99%"/>
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
+                    </p:panel>
+                    <p:panelGrid  style="width:100%;margin:10px 0px 6px 0px">
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="2" style="text-align: center">
+                                    <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
+                                    <p:remoteCommand name="guardarRemote" action ="#{perfilBean.guardar}" update="panelCrear"/>
+                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+            <!-- Editar -->
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" draggable="false" resizable="false"
+                      styleClass="fullscreen-dialog" closable="true">
+                <h:form id="frmEditar">
+                    <p:panel id="pEditar" header="Información Perfil" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                        <p:panelGrid id="panelEditar">
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Nombre" for="nombre" style="text-align: center" />
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:inputText id="nombre" label="Nombre" value="#{perfilBean.objeto.nombre}" maxlength="16" required="true" style=" width: 99%"/>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Activo" for="activo" style="text-align: center; font-weight:bold"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:selectOneRadio id="activo" value="#{perfilBean.objeto.activo}">
+                                        <f:selectItem itemLabel="Si" itemValue="true" />
+                                        <f:selectItem itemLabel="No" itemValue="false" />
+                                    </p:selectOneRadio>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Descripcion" for="descripcion" style="text-align: center; font-weight:bold"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:inputTextarea id="descripcion" label="Descripción" value="#{perfilBean.objeto.descripcion}" cols="60" maxlength="512" style="width:99%"/>
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
+                    </p:panel>
+                    <p:panelGrid  style="width:100%;margin:10px 0px 6px 0px">
+                        <f:facet name="footer">                            
+                            <p:row>
+                                <p:column colspan="2" style="text-align: center">
+                                    <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true" style=" width: 20%"/>
+                                    <p:remoteCommand name="modificarRemote" action="#{perfilBean.modificar}" update="panelEditar" />
+                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px; width: 20%"/>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+
+            <style type="text/css">
+                .modulo {
+                    background-color: #D8D8D8 !important;
+                    background-image: none !important;
+                    color: #000000 !important;
+                }
+            </style>
+ 
+            <p:dialog header="Editar Permisos" widgetVar="dialogoEditarPermisos" appendTo="@(body)" modal="true" draggable="false" resizable="false"
+                      styleClass="fullscreen-dialog" closable="true">
+                <h:form id="frmEditarPermisos" >
+                    <p:panelGrid id="panelEditarPermisos" columns="1">
+                        <p:dataTable id="tablaPermisos" var="permiso" value="#{perfilBean.permisos}" editable="true" widgetVar="tablaPermisosWidget" rowStyleClass="#{(permiso.modulo.tipoModulo)? 'modulo' : null}" scrollHeight="80vh" scrollable="true">
+
+                            <f:facet name="header"> #{perfilBean.objeto.nombre} </f:facet>
+                            <p:ajax event="rowEdit" listener="#{perfilBean.modificarPermiso}"/>
+
+                            <p:column headerText="Módulo" style="width:100px">
+                                <p:cellEditor>
+                                    <f:facet name="output">
+                                        <h:outputText value="#{permiso.modulo.nombre} (#{permiso.modulo.tipoStr})" title="#{permiso.modulo.descripcion}"/>
+                                    </f:facet>
+                                    <f:facet name="input">
+                                        <h:outputText value="#{permiso.modulo.nombre} (#{permiso.modulo.tipoStr})" title="#{permiso.modulo.descripcion}"/>
+                                    </f:facet>
+                                </p:cellEditor>
+                            </p:column>
+
+                            <p:column headerText="L">
+                                <p:cellEditor>
+                                    <f:facet name="output">
+                                        <h:selectBooleanCheckbox rendered="#{permiso.modulo.listarPermiso}" value="#{permiso.listarPermiso}" onclick="return false;" title="Listar" readonly="true"/>
+                                    </f:facet>
+                                    <f:facet name="input">
+                                        <h:selectBooleanCheckbox id="listar" rendered="#{permiso.modulo.listarPermiso}" value="#{permiso.listarPermiso}" title="Listar"/>
+                                    </f:facet>
+                                </p:cellEditor>
+                            </p:column>
+
+                            <p:column headerText="V">
+                                <p:cellEditor>
+                                    <f:facet name="output">
+                                        <h:selectBooleanCheckbox rendered="#{permiso.modulo.verPermiso}" value="#{permiso.verPermiso}" onclick="return false;" title="Ver" readonly="true"/>
+                                    </f:facet>
+                                    <f:facet name="input">
+                                        <h:selectBooleanCheckbox id="ver" rendered="#{permiso.modulo.verPermiso}" value="#{permiso.verPermiso}" title="Ver"/>
+                                    </f:facet>
+                                </p:cellEditor>
+                            </p:column>
+
+                            <p:column headerText="C">
+                                <p:cellEditor>
+                                    <f:facet name="output">
+                                        <h:selectBooleanCheckbox rendered="#{permiso.modulo.crearPermiso}" value="#{permiso.crearPermiso}" onclick="return false;" title="Crear" readonly="true"/>
+                                    </f:facet>
+                                    <f:facet name="input">
+                                        <h:selectBooleanCheckbox id="crear" rendered="#{permiso.modulo.crearPermiso}" value="#{permiso.crearPermiso}" title="Crear"/>
+                                    </f:facet>
+                                </p:cellEditor>
+                            </p:column>
+
+                            <p:column headerText="E">
+                                <p:cellEditor>
+                                    <f:facet name="output">
+                                        <h:selectBooleanCheckbox rendered="#{permiso.modulo.editarPermiso}" value="#{permiso.editarPermiso}" onclick="return false;" title="Editar" readonly="true"/>
+                                    </f:facet>
+                                    <f:facet name="input">
+                                        <h:selectBooleanCheckbox id="editar" rendered="#{permiso.modulo.editarPermiso}" value="#{permiso.editarPermiso}" title="Editar"/>
+                                    </f:facet>
+                                </p:cellEditor>
+                            </p:column>
+
+                            <p:column headerText="B">
+                                <p:cellEditor>
+                                    <f:facet name="output">
+                                        <h:selectBooleanCheckbox rendered="#{permiso.modulo.borrarPermiso}" value="#{permiso.borrarPermiso}" onclick="return false;" title="Borrar" readonly="true"/>
+                                    </f:facet>
+                                    <f:facet name="input">
+                                        <h:selectBooleanCheckbox id="borrar" rendered="#{permiso.modulo.borrarPermiso}" value="#{permiso.borrarPermiso}" title="Borrar"/>
+                                    </f:facet>
+                                </p:cellEditor>
+                            </p:column>
+
+                            <p:column headerText="Adi 1">
+                                <p:cellEditor>
+                                    <f:facet name="output">
+                                        <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional1Permiso}" value="#{permiso.accionAdicional1Permiso}" onclick="return false;" readonly="true" title="#{permiso.modulo.adicional1Nombre}"/>
+                                    </f:facet>
+                                    <f:facet name="input">
+                                        <h:selectBooleanCheckbox id="adicional1" rendered="#{permiso.modulo.accionAdicional1Permiso}" value="#{permiso.accionAdicional1Permiso}" title="#{permiso.modulo.adicional1Nombre}"/>
+                                    </f:facet>
+                                </p:cellEditor>
+                            </p:column>
+
+                            <p:column headerText="Adi 2">
+                                <p:cellEditor>
+                                    <f:facet name="output">
+                                        <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional2Permiso}" value="#{permiso.accionAdicional2Permiso}" onclick="return false;" readonly="true" title="#{permiso.modulo.adicional2Nombre}"/>
+                                    </f:facet>
+                                    <f:facet name="input">
+                                        <h:selectBooleanCheckbox id="adicional2" rendered="#{permiso.modulo.accionAdicional2Permiso}" value="#{permiso.accionAdicional2Permiso}" title="#{permiso.modulo.adicional2Nombre}"/>
+                                    </f:facet>
+                                </p:cellEditor>
+                            </p:column>
+
+                            <p:column headerText="Adi 3">
+                                <p:cellEditor>
+                                    <f:facet name="output">
+                                        <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional3Permiso}" value="#{permiso.accionAdicional3Permiso}" onclick="return false;" readonly="true" title="#{permiso.modulo.adicional3Nombre}"/>
+                                    </f:facet>
+                                    <f:facet name="input">
+                                        <h:selectBooleanCheckbox id="adicional3" rendered="#{permiso.modulo.accionAdicional3Permiso}" value="#{permiso.accionAdicional3Permiso}" title="#{permiso.modulo.adicional3Nombre}"/>
+                                    </f:facet>
+                                </p:cellEditor>
+                            </p:column>
+
+                            <p:column headerText="Adi 4">
+                                <p:cellEditor>
+                                    <f:facet name="output">
+                                        <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional4Permiso}" value="#{permiso.accionAdicional4Permiso}" onclick="return false;" readonly="true" title="#{permiso.modulo.adicional4Nombre}"/>
+                                    </f:facet>
+                                    <f:facet name="input">
+                                        <h:selectBooleanCheckbox id="adicional4" rendered="#{permiso.modulo.accionAdicional4Permiso}" value="#{permiso.accionAdicional4Permiso}" title="#{permiso.modulo.adicional4Nombre}"/>
+                                    </f:facet>
+                                </p:cellEditor>
+                            </p:column>
+
+                            <p:column headerText="Adi 5">
+                                <p:cellEditor>
+                                    <f:facet name="output">
+                                        <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional5Permiso}" value="#{permiso.accionAdicional5Permiso}" onclick="return false;" readonly="true" title="#{permiso.modulo.adicional5Nombre}"/>
+                                    </f:facet>
+                                    <f:facet name="input">
+                                        <h:selectBooleanCheckbox id="adicional5" rendered="#{permiso.modulo.accionAdicional5Permiso}" value="#{permiso.accionAdicional5Permiso}" title="#{permiso.modulo.adicional5Nombre}"/>
+                                    </f:facet>
+                                </p:cellEditor>
+                            </p:column>  
+
+                            <p:column headerText="Adi 6">
+                                <p:cellEditor>
+                                    <f:facet name="output">
+                                        <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional6Permiso}" value="#{permiso.accionAdicional6Permiso}" onclick="return false;" readonly="true" title="#{permiso.modulo.adicional6Nombre}"/>
+                                    </f:facet>
+                                    <f:facet name="input">
+                                        <h:selectBooleanCheckbox id="adicional6" rendered="#{permiso.modulo.accionAdicional6Permiso}" value="#{permiso.accionAdicional6Permiso}" title="#{permiso.modulo.adicional6Nombre}"/>
+                                    </f:facet>
+                                </p:cellEditor>
+                            </p:column>   
+
+                            <p:column headerText="Adi 7">
+                                <p:cellEditor>
+                                    <f:facet name="output">
+                                        <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional7Permiso}" value="#{permiso.accionAdicional7Permiso}" onclick="return false;" readonly="true" title="#{permiso.modulo.adicional7Nombre}"/>
+                                    </f:facet>
+                                    <f:facet name="input">
+                                        <h:selectBooleanCheckbox id="adicional7" rendered="#{permiso.modulo.accionAdicional7Permiso}" value="#{permiso.accionAdicional7Permiso}" title="#{permiso.modulo.adicional7Nombre}"/>
+                                    </f:facet>
+                                </p:cellEditor>
+                            </p:column>
+
+                            <p:column headerText="Adi 8">
+                                <p:cellEditor>
+                                    <f:facet name="output">
+                                        <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional8Permiso}" value="#{permiso.accionAdicional8Permiso}" onclick="return false;" readonly="true" title="#{permiso.modulo.adicional8Nombre}"/>
+                                    </f:facet>
+                                    <f:facet name="input">
+                                        <h:selectBooleanCheckbox id="adicional8" rendered="#{permiso.modulo.accionAdicional8Permiso}" value="#{permiso.accionAdicional8Permiso}" title="#{permiso.modulo.adicional8Nombre}"/>
+                                    </f:facet>
+                                </p:cellEditor>
+                            </p:column>
+
+                            <p:column headerText="Adi 9">
+                                <p:cellEditor>
+                                    <f:facet name="output">
+                                        <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional9Permiso}" value="#{permiso.accionAdicional9Permiso}" onclick="return false;" readonly="true" title="#{permiso.modulo.adicional9Nombre}"/>
+                                    </f:facet>
+                                    <f:facet name="input">
+                                        <h:selectBooleanCheckbox id="adicional9" rendered="#{permiso.modulo.accionAdicional9Permiso}" value="#{permiso.accionAdicional9Permiso}" title="#{permiso.modulo.adicional9Nombre}"/>
+                                    </f:facet>
+                                </p:cellEditor>
+                            </p:column>
+
+                            <p:column headerText="Adi 10">
+                                <p:cellEditor>
+                                    <f:facet name="output">
+                                        <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional10Permiso}" value="#{permiso.accionAdicional10Permiso}" onclick="return false;" readonly="true" title="#{permiso.modulo.adicional10Nombre}"/>
+                                    </f:facet>
+                                    <f:facet name="input">
+                                        <h:selectBooleanCheckbox id="adicional10" rendered="#{permiso.modulo.accionAdicional10Permiso}" value="#{permiso.accionAdicional10Permiso}" title="#{permiso.modulo.adicional10Nombre}"/>
+                                    </f:facet>
+                                </p:cellEditor>
+                            </p:column>
+
+                            <p:column>
+                                <p:rowEditor />
+                            </p:column>
+                    </p:dataTable>
+                    </p:panelGrid>
+
+                </h:form>
+            </p:dialog>
+
+        </center>
+    </ui:define>
+</ui:composition>

@@ -1,0 +1,115 @@
+package com.saviasaludeps.intrasavia.historico.ejb.entidades;
+
+import java.util.Date;
+import javax.annotation.Generated;
+import javax.persistence.metamodel.SingularAttribute;
+import javax.persistence.metamodel.StaticMetamodel;
+
+@Generated(value = "org.hibernate.jpamodelgen.JPAMetaModelEntityProcessor")
+@StaticMetamodel(CtCtcProcedimientos.class)
+public abstract class CtCtcProcedimientos_ {
+
+	public static volatile SingularAttribute<CtCtcProcedimientos, String> justificacion;
+	public static volatile SingularAttribute<CtCtcProcedimientos, MaServicios> idServicioHomologo;
+	public static volatile SingularAttribute<CtCtcProcedimientos, Integer> numeroActa;
+	public static volatile SingularAttribute<CtCtcProcedimientos, String> nomServicio;
+	public static volatile SingularAttribute<CtCtcProcedimientos, Date> fecActa;
+	public static volatile SingularAttribute<CtCtcProcedimientos, String> nomServicioHomologo;
+	public static volatile SingularAttribute<CtCtcProcedimientos, String> medicoTratante;
+	public static volatile SingularAttribute<CtCtcProcedimientos, String> observacion;
+	public static volatile SingularAttribute<CtCtcProcedimientos, Integer> cantidadHomologo;
+	public static volatile SingularAttribute<CtCtcProcedimientos, MaMunicipios> idMunicipio;
+	public static volatile SingularAttribute<CtCtcProcedimientos, String> ipsSedeTratante;
+	public static volatile SingularAttribute<CtCtcProcedimientos, Date> fecOrdenMedica;
+	public static volatile SingularAttribute<CtCtcProcedimientos, String> tratamiento;
+	public static volatile SingularAttribute<CtCtcProcedimientos, String> tipoDocumento;
+	public static volatile SingularAttribute<CtCtcProcedimientos, Date> fecRadicacion;
+	public static volatile SingularAttribute<CtCtcProcedimientos, AuAnexo4> idAnexo4;
+	public static volatile SingularAttribute<CtCtcProcedimientos, String> nomDiagnostico;
+	public static volatile SingularAttribute<CtCtcProcedimientos, String> codServicioHomologo;
+	public static volatile SingularAttribute<CtCtcProcedimientos, String> nomEspecialidad;
+	public static volatile SingularAttribute<CtCtcProcedimientos, Integer> numeroCaso;
+	public static volatile SingularAttribute<CtCtcProcedimientos, Integer> cantidad;
+	public static volatile SingularAttribute<CtCtcProcedimientos, Integer> frecuenciaHomologo;
+	public static volatile SingularAttribute<CtCtcProcedimientos, String> nomEps;
+	public static volatile SingularAttribute<CtCtcProcedimientos, Date> fechaNacimiento;
+	public static volatile SingularAttribute<CtCtcProcedimientos, String> numHistoriaClinica;
+	public static volatile SingularAttribute<CtCtcProcedimientos, CoIpsSedes> idIpsSede;
+	public static volatile SingularAttribute<CtCtcProcedimientos, String> resHistoriaClinica;
+	public static volatile SingularAttribute<CtCtcProcedimientos, Boolean> enfermedadAltocosto;
+	public static volatile SingularAttribute<CtCtcProcedimientos, String> objetivo;
+	public static volatile SingularAttribute<CtCtcProcedimientos, String> conclusion;
+	public static volatile SingularAttribute<CtCtcProcedimientos, String> codDiagnostico;
+	public static volatile SingularAttribute<CtCtcProcedimientos, Integer> pactMotivoHomologo;
+	public static volatile SingularAttribute<CtCtcProcedimientos, String> numAutorizacion;
+	public static volatile SingularAttribute<CtCtcProcedimientos, Integer> idCtcProcedimiento;
+	public static volatile SingularAttribute<CtCtcProcedimientos, String> documentoAfiliado;
+	public static volatile SingularAttribute<CtCtcProcedimientos, Integer> pactObjUnicoHomologo;
+	public static volatile SingularAttribute<CtCtcProcedimientos, String> codigoHabilitacion;
+	public static volatile SingularAttribute<CtCtcProcedimientos, MaDiagnosticos> idDiagnostico;
+	public static volatile SingularAttribute<CtCtcProcedimientos, String> regMedico;
+	public static volatile SingularAttribute<CtCtcProcedimientos, Integer> frecuenciaUso;
+	public static volatile SingularAttribute<CtCtcProcedimientos, String> nomAfiliado;
+	public static volatile SingularAttribute<CtCtcProcedimientos, String> municipioAfiliado;
+	public static volatile SingularAttribute<CtCtcProcedimientos, AfAfiliados> idAfiliado;
+	public static volatile SingularAttribute<CtCtcProcedimientos, Integer> pactObjReptHomologo;
+	public static volatile SingularAttribute<CtCtcProcedimientos, String> analisisCaso;
+	public static volatile SingularAttribute<CtCtcProcedimientos, String> numActaeps;
+	public static volatile SingularAttribute<CtCtcProcedimientos, MaServicios> idServicio;
+	public static volatile SingularAttribute<CtCtcProcedimientos, String> sexo;
+	public static volatile SingularAttribute<CtCtcProcedimientos, MaEspecialidades> idEspecialidad;
+	public static volatile SingularAttribute<CtCtcProcedimientos, String> codServicio;
+
+	public static final String JUSTIFICACION = "justificacion";
+	public static final String ID_SERVICIO_HOMOLOGO = "idServicioHomologo";
+	public static final String NUMERO_ACTA = "numeroActa";
+	public static final String NOM_SERVICIO = "nomServicio";
+	public static final String FEC_ACTA = "fecActa";
+	public static final String NOM_SERVICIO_HOMOLOGO = "nomServicioHomologo";
+	public static final String MEDICO_TRATANTE = "medicoTratante";
+	public static final String OBSERVACION = "observacion";
+	public static final String CANTIDAD_HOMOLOGO = "cantidadHomologo";
+	public static final String ID_MUNICIPIO = "idMunicipio";
+	public static final String IPS_SEDE_TRATANTE = "ipsSedeTratante";
+	public static final String FEC_ORDEN_MEDICA = "fecOrdenMedica";
+	public static final String TRATAMIENTO = "tratamiento";
+	public static final String TIPO_DOCUMENTO = "tipoDocumento";
+	public static final String FEC_RADICACION = "fecRadicacion";
+	public static final String ID_ANEXO4 = "idAnexo4";
+	public static final String NOM_DIAGNOSTICO = "nomDiagnostico";
+	public static final String COD_SERVICIO_HOMOLOGO = "codServicioHomologo";
+	public static final String NOM_ESPECIALIDAD = "nomEspecialidad";
+	public static final String NUMERO_CASO = "numeroCaso";
+	public static final String CANTIDAD = "cantidad";
+	public static final String FRECUENCIA_HOMOLOGO = "frecuenciaHomologo";
+	public static final String NOM_EPS = "nomEps";
+	public static final String FECHA_NACIMIENTO = "fechaNacimiento";
+	public static final String NUM_HISTORIA_CLINICA = "numHistoriaClinica";
+	public static final String ID_IPS_SEDE = "idIpsSede";
+	public static final String RES_HISTORIA_CLINICA = "resHistoriaClinica";
+	public static final String ENFERMEDAD_ALTOCOSTO = "enfermedadAltocosto";
+	public static final String OBJETIVO = "objetivo";
+	public static final String CONCLUSION = "conclusion";
+	public static final String COD_DIAGNOSTICO = "codDiagnostico";
+	public static final String PACT_MOTIVO_HOMOLOGO = "pactMotivoHomologo";
+	public static final String NUM_AUTORIZACION = "numAutorizacion";
+	public static final String ID_CTC_PROCEDIMIENTO = "idCtcProcedimiento";
+	public static final String DOCUMENTO_AFILIADO = "documentoAfiliado";
+	public static final String PACT_OBJ_UNICO_HOMOLOGO = "pactObjUnicoHomologo";
+	public static final String CODIGO_HABILITACION = "codigoHabilitacion";
+	public static final String ID_DIAGNOSTICO = "idDiagnostico";
+	public static final String REG_MEDICO = "regMedico";
+	public static final String FRECUENCIA_USO = "frecuenciaUso";
+	public static final String NOM_AFILIADO = "nomAfiliado";
+	public static final String MUNICIPIO_AFILIADO = "municipioAfiliado";
+	public static final String ID_AFILIADO = "idAfiliado";
+	public static final String PACT_OBJ_REPT_HOMOLOGO = "pactObjReptHomologo";
+	public static final String ANALISIS_CASO = "analisisCaso";
+	public static final String NUM_ACTAEPS = "numActaeps";
+	public static final String ID_SERVICIO = "idServicio";
+	public static final String SEXO = "sexo";
+	public static final String ID_ESPECIALIDAD = "idEspecialidad";
+	public static final String COD_SERVICIO = "codServicio";
+
+}
+

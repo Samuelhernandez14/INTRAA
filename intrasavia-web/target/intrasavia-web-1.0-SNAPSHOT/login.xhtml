@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <f:facet name="first">
+            <h:outputStylesheet name="css/default.css"/>
+            <h:outputStylesheet name="css/cssLayout.css"/>
+            <h:outputStylesheet name="css/inicio.css"/>
+            <meta content='text/html; charset=UTF-8' http-equiv="Content-Type"/>
+            <link rel="icon" type="image/x-icon" href="/intrasavia/resources/images/icono.png"/>
+            <title>IntraSavia</title>
+        </f:facet>
+    </h:head>   
+    <p:growl id="mensajeGeneral" showSummary="false" showDetail="true" sticky="false">
+        <p:autoUpdate />
+    </p:growl>
+    <h:body style=" background-color: #FFFFFF; background-size: 100%; ">
+        <f:view>
+            <h:form id="login">                
+                <div style="bottom:10px; width:100%;" align="right">
+                    <p:commandLink onclick="PrimeFaces.monitorDownload();" immediate="true" ajax="false" title="Ayuda" rendered="#{loginBean.mostrarIcono}">
+                        <p:graphicImage value="/resources/images/ayuda.png" />
+                        <p:fileDownload value="#{loginBean.generarManual()}" />
+                    </p:commandLink>
+                </div>
+                <div class="cajaIngreso" style="position:relative; opacity: 0.95;">
+                    <div align="center">
+                        <div style="padding-top: 30px;">
+                            <h:graphicImage value="/resources/images/logo_aplicacion.png"/>
+                        </div>
+                        <div style="position:static; padding-top: 20px; color: #000000; font-size: 12px; width: 300px;">                            
+                            IntraSavia. Sistema de información On-Line
+                        </div>
+                        <div align="center" style="position:static; width: 260px;">
+                            <div style="padding-top: 40px;">
+                                <div style="float: right; padding-left: 10px;">
+                                    <p:inputText id="usuario" label="Usuario" required="true" value="#{loginBean.objeto.usuario.usuario}" style="width: 160px;" maxlength="12">
+                                        <f:validateLength minimum="4" maximum="12" />
+                                    </p:inputText>
+                                </div>
+                                <div style="float: right;">
+                                    <!--<p:graphicImage styleClass="ui-icon ui-icon-person"/>-->
+                                    <h:graphicImage value="/resources/images/ico_usuario.png" title="Usuario"/>
+                                </div>
+                            </div>
+                            <div style="padding-top: 40px;">
+                                <div style="float: right; padding-left: 10px;">
+                                    <p:password id="contrasena" label="Contraseña" required="true" value="#{loginBean.objeto.usuario.contrasena}" style="width: 160px;" maxlength="16">
+                                        <f:validateLength minimum="5" maximum="16" />
+                                    </p:password>
+                                </div>
+                                <div style="float: right;">
+                                    <!--<p:graphicImage styleClass="ui-icon ui-icon-key"/>-->
+                                    <h:graphicImage value="/resources/images/ico_contrasena.png" title="Contraseña"/>
+                                </div>
+                            </div>
+                            <div style="padding-top: 50px;">
+                                <p:commandButton value="Ingresar" action="#{loginBean.validarConexion}" icon="ui-icon-circle-check" oncomplete="sessionStorage.clear();"/>
+                            </div>
+                            <div style="padding-top: 25px;">                                
+                                <p:commandLink action="#{loginBean.restaurarEditar}" immediate="true" > Recordar Contraseña </p:commandLink>  
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div style="position:absolute; bottom:10px; width:100%; right: 10px;">
+                    <div style="float: right; padding: 48px 10px 0 0; ">
+                        <p:outputLabel title="Fecha compilación: #{loginBean.moduloVersion.fechaVersion}" style="font-family: sans-serif; font-size: medium;" 
+                                       value="#{loginBean.moduloVersion.modulo.nombre} #{loginBean.moduloVersion.modulo.nombre == '' ? '' : 'Versión'}  #{loginBean.moduloVersion.version}"/>
+                        <!--                        <a title="Savia Salud EPS" href="http://www.saviasaludeps.com/" target="_blank">
+                                                    <h:graphicImage value="/resources/images/logo_empresa.png"/>
+                                                </a>-->
+                    </div>
+                </div>
+            </h:form>
+            <p:dialog header="Restaurar Contraseña" widgetVar="dialogoEditar" appendTo="@(body)" modal="true">
+                <h:form id="frmEditar">
+                    <h:panelGrid id="panelEditar" columns="1" style="width: 400px; text-align: center;">
+                        <h:panelGroup style="margin-top: 40px;">&nbsp;</h:panelGroup>
+                        <h:graphicImage value="/resources/images/logo_aplicacion.png"/>
+                        <h:panelGroup style="margin-top: 40px;">&nbsp;</h:panelGroup>
+                        <p:outputLabel value="Ingrese el Usuario para Restablecer Contraseña"/>
+                        <h:panelGroup>
+                            <h:graphicImage value="/resources/images/ico_usuario.png" title="Usuario"/>
+                            <p:inputText id="usuarioEmail" label="Usuario" required="true" value="#{loginBean.objeto.usuario.usuario}" style="width: 130px; margin-left: 10px;" maxlength="16">
+                                <f:validateLength minimum="1" maximum="16" />
+                            </p:inputText>
+                        </h:panelGroup>
+                        <h:panelGroup style="margin-top: 40px;">&nbsp;</h:panelGroup>
+                        <f:facet name="footer">
+                            <p:commandButton value="Restaurar" type="button" validateClient="true" onclick="restaurarRemote()"/>
+                            <p:remoteCommand name="restaurarRemote" update="panelEditar" action="#{loginBean.restaurarModificar}" />
+                            <p:commandButton style="margin-left: 10px;" value="Cancelar" type="button" onclick="PF('dialogoEditar').hide();"/>
+                        </f:facet>
+                        <h:panelGroup style="margin-bottom: 40px;">&nbsp;</h:panelGroup>
+                    </h:panelGrid>
+                </h:form>
+            </p:dialog>          
+        </f:view>
+    </h:body>
+</html>
+

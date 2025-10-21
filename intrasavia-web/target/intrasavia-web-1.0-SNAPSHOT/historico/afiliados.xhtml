@@ -1,0 +1,664 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<ui:composition template="/home.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+    <ui:define name="bodyJR">
+        <h:outputStylesheet name="css/modulo.css"/>
+        <center>
+            <!-- Listar -->
+            <h:form id="frmAfiliados">
+                <p:toolbar>
+                    <f:facet name="left" >
+                        <span title="#{afiliadoBean.modulo.descripcion}">#{afiliadoBean.modulo.nombre}</span>
+                    </f:facet>
+                    <f:facet name="right">
+                        <p:commandButton rendered="#{afiliadoBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{afiliadoBean.refrescar()}" icon="ui-icon-refresh"/>
+                    </f:facet>
+                </p:toolbar>
+                <p:dataTable var="obj" value="#{afiliadoBean.lazyAfiliado}" paginator="true" rows="#{afiliadoBean.tamanoPagina}" 
+                             emptyMessage="No se encontraron registros"
+                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
+                             widgetVar="tablaWidget"
+                             style="font-size:11px;"
+                             scrollable="true"
+                             scrollWidth="100%"
+                             rowKey="#{obj.id}" reflow="true">
+
+                    <p:column width="50" style="text-align: center;">
+                        <f:facet name="header">
+                            <h:outputText value="Acciones"/>
+                        </f:facet>    
+                        <p:commandButton rendered="#{afiliadoBean.accionVer}" title="Ver" actionListener="#{afiliadoBean.ver(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{afiliadoBean.accionAdicional1}" title="Archivos anexos" actionListener="#{afiliadoBean.verArchivosAnexos(obj.id)}" icon="ui-icon-lightbulb"/>
+                        <p:commandButton rendered="#{afiliadoBean.accionAdicional2}" title="Historial Novedades" actionListener="#{afiliadoBean.verHistorialNovedades(obj.id)}" icon="ui-icon-calendar"/>
+                    </p:column>
+
+                    <p:column width="120" headerText="Contrato" sortBy="#{obj.contratoAfil}" filterBy="#{obj.contratoAfil}">
+                        <f:facet name="filter">
+                            <p:inputText label="Contrato" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.contratoAfil}" title="#{obj.contratoAfil}"/>
+                    </p:column>
+
+                    <p:column width="120" headerText="Tipo documento" sortBy="#{obj.codTipoDocumento}" filterBy="#{obj.codTipoDocumento}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{afiliadoBean.listaTiposDocumento}" var="tipo" itemValue="#{tipo.valor}" itemLabel="#{tipo.nombre}" itemDescription="#{tipo.descripcion}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{afiliadoBean.getTipoDocumento(obj.codTipoDocumento)} "/>
+                    </p:column>
+
+                    <p:column width="120" headerText="Documento" sortBy="#{obj.documento}" filterBy="#{obj.documento}">
+                        <f:facet name="filter">
+                            <p:inputText label="Numero de documento" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.documento} " title="#{obj.documento}"/>
+                    </p:column>
+
+                    <p:column width="200" headerText="Nombres" sortBy="#{obj.primerNombre}" filterBy="#{obj.primerNombre}">
+                        <f:facet name="filter">
+                            <p:inputText label="Nombres" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.primerNombre} #{obj.segundoNombre}" />
+                    </p:column>
+
+
+                    <p:column width="200" headerText="Apellidos" sortBy="#{obj.primerApellido}" filterBy="#{obj.primerApellido}">
+                        <f:facet name="filter">
+                            <p:inputText label="Apellidos" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.primerApellido} #{obj.segundoApellido}" title="#{obj.primerApellido} #{obj.segundoApellido}"/>
+                    </p:column>
+
+
+                    <p:column width="120" headerText="Genero"  filterBy="#{obj.codGenero}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 88%;" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{afiliadoBean.listaTiposGenero}" var="tipo" itemValue="#{tipo.valor}" itemLabel="#{tipo.nombre}" itemDescription="#{tipo.descripcion}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{afiliadoBean.getTipoGenero(obj.codGenero)}" title="#{obj.codGenero}"/>
+                    </p:column>
+
+
+                    <p:column width="120" headerText="Fecha nacimiento" sortBy="#{obj.fecNacimiento}">
+                        <h:outputText value="#{obj.fecNacimiento}" >
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
+
+
+                    <p:column width="120" headerText="Municipio" sortBy="#{obj.municipio.nomMunicipio}" filterBy="#{obj.municipio.nomMunicipio}">
+                        <f:facet name="filter">
+                            <p:inputText label="Municipio" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.municipio.nomMunicipio}" title="#{obj.municipio.nomMunicipio}"/>
+                    </p:column>
+
+                    <p:column width="120" headerText="Zona geográfica" sortBy="#{obj.nomZonaGeografica}" filterBy="#{obj.nomZonaGeografica}">
+                        <f:facet name="filter">
+                            <p:inputText label="Zona geográfica" maxlength="64" style="width: 95%;" onkeypress="if (event.keyCode === 13) {
+                                        onchange();
+                                        return false;
+                                    }"  onchange="PF('tablaWidget').filter()" />
+                        </f:facet>
+                        <h:outputText value="#{obj.nomZonaGeografica}" title="#{obj.nomZonaGeografica}"/>
+                    </p:column>
+
+                </p:dataTable>
+                <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                    <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
+                    <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
+                </p:confirmDialog>
+            </h:form>
+            <!-- Datos Adicionales -->
+            <p:dialog header="Datos adicionales" widgetVar="dialogoVer" appendTo="@(body)" width="60%"  modal="true">
+                <p:scrollPanel mode="native" style="height:500px">
+                    <h:form id="frmVer">
+                        <div class="ui-fluid">
+                            <p:panelGrid>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel  value="Contrato"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{afiliadoBean.objeto.contratoAfil}"/>    
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel  value="Tipo documento"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{afiliadoBean.objeto.codTipoDocumento}"/> 
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel  value="Documento"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{afiliadoBean.objeto.documento}"/> 
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel  value="Nombres"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{afiliadoBean.objeto.primerNombre} #{afiliadoBean.objeto.segundoNombre}"/>  
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel  value="Apellidos"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{afiliadoBean.objeto.primerApellido} #{afiliadoBean.objeto.segundoApellido}"/>  
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel  value="Genero"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{afiliadoBean.objeto.codGenero}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel  value="Fecha nacimiento"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <h:outputText value="#{afiliadoBean.objeto.fecNacimiento}">
+                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                        </h:outputText> 
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel  value="Estado civil"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{afiliadoBean.objeto.estadoCivil}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel  value="Municipio"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{afiliadoBean.objeto.municipio.nomMunicipio}"/>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel  value="Zona geográfica"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{afiliadoBean.objeto.nomZonaGeografica}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel  value="Discapacidad"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{afiliadoBean.objeto.tipoDiscapacidad.nomTipoDiscapacidad}"/>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel  value="Profesión"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{afiliadoBean.objeto.profesion}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel  value="Dirección"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{afiliadoBean.objeto.nomZonaGeografica}"/>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel  value="Teléfono"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{afiliadoBean.objeto.telefonoAfiliado}"/>
+                                    </p:column>
+                                </p:row>
+                            </p:panelGrid>
+                            <p:panelGrid>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel  value="Grupo étnico"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{afiliadoBean.objeto.grupoEtnico.nomGrupoEtnico}"/>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel  value="Ficha del sisben"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{afiliadoBean.objeto.fichaSisben}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel  value="Fecha del sisben"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{afiliadoBean.objeto.fecSisben}"/>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel  value="Puntaje"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{afiliadoBean.objeto.puntajeSisben}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel  value="Nivel"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{afiliadoBean.objeto.nivelSisben}"/>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel  value="Fecha carnetizado"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{afiliadoBean.objeto.fecCarnetizado}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel  value="Grupo poblacional"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{afiliadoBean.objeto.grupoPoblacional.nomGrupoPoblacional}"/>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel  value="Victima ley 1448"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{afiliadoBean.objeto.victimaLey1448}"/>
+                                    </p:column>
+                                </p:row>
+                            </p:panelGrid>
+                            <ui:repeat value="#{afiliadoBean.objeto.afAfiliadoDatoAdicional}" var="obj">
+                                <p:panelGrid>
+                                    <p:row>
+                                        <p:column class="ui-widget-header ui-g-2">
+                                            <p:outputLabel  value="Fecha de expedición del documento"/>
+                                        </p:column>
+                                        <p:column class="ui-g-4">
+                                            <p:outputLabel value="#{obj.fecExpedicionDocumentoAfil}">
+                                                <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                            </p:outputLabel>
+                                        </p:column>
+                                        <p:column class="ui-widget-header ui-g-2">
+                                            <p:outputLabel  value="Cabildo"/>
+                                        </p:column>
+                                        <p:column class="ui-g-4">
+                                            <p:outputLabel value="#{obj.cabildo}"/>
+                                        </p:column>
+                                    </p:row>
+                                    <p:row>
+                                        <p:column class="ui-widget-header ui-g-2">
+                                            <p:outputLabel  value="Celular"/>
+                                        </p:column>
+                                        <p:column class="ui-g-4">
+                                            <p:outputLabel value="#{obj.celular}"/>
+                                        </p:column>
+                                    </p:row>
+                                </p:panelGrid>
+                            </ui:repeat>
+                            <p:outputLabel  value="Sección contributivo" style="margin-top:20px;display:block;font-weight: bold; font-size:18px"/>
+                            <ui:repeat value="#{afiliadoBean.objeto.afAfiliadoContributivo}" var="obj">
+                                <p:panelGrid>
+                                    <p:row>
+                                        <p:column class="ui-widget-header ui-g-2">
+                                            <p:outputLabel  value="Tipo de afiliado"/>
+                                        </p:column>
+                                        <p:column class="ui-g-4">
+                                            <p:outputLabel value="#{obj.tipoAfiliado}"/>
+                                        </p:column>
+                                        <p:column class="ui-widget-header ui-g-2">
+                                            <p:outputLabel  value="Tipo cotizante"/>
+                                        </p:column>
+                                        <p:column class="ui-g-4">
+                                            <p:outputLabel value="#{obj.tipoCotizante}"/>
+                                        </p:column>
+                                    </p:row>
+                                    <p:row>
+                                        <p:column class="ui-widget-header ui-g-2">
+                                            <p:outputLabel  value="Fecha movilidad contributivo"/>
+                                        </p:column>
+                                        <p:column class="ui-g-4">
+                                            <h:outputText value="#{obj.fecMovilidadContributivo}">
+                                                <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                            </h:outputText>
+                                        </p:column>
+                                        <p:column class="ui-widget-header ui-g-2">
+                                            <p:outputLabel   value="Fecha de inicio laboral"/>
+                                        </p:column>
+                                        <p:column class="ui-g-4">
+                                            <h:outputText value="#{obj.fecInicioLaboral}">
+                                                <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                            </h:outputText>
+                                        </p:column>
+                                    </p:row>
+                                    <p:row>
+                                        <p:column class="ui-widget-header ui-g-2">
+                                            <p:outputLabel  value="Fecha movilidad subsidiado"/>
+                                        </p:column>
+                                        <p:column class="ui-g-4">
+                                            <h:outputText value="#{obj.fecMovilidadSubsidiado}">
+                                                <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                            </h:outputText>
+                                        </p:column>
+                                        <p:column class="ui-widget-header ui-g-2">
+                                            <p:outputLabel  value="Tipo de traslado"/>
+                                        </p:column>
+                                        <p:column class="ui-g-4">
+                                            <p:outputLabel value="#{obj.tipoTraslado}"/>
+                                        </p:column>
+                                    </p:row>
+                                </p:panelGrid>
+                            </ui:repeat>
+                            <p:outputLabel   value="Plan y altocosto" style="margin-top:20px;display:block;font-weight: bold;font-size:18px"/>
+                            <ui:repeat value="#{afiliadoBean.objeto.afAfiliadoPlan}" var="obj">
+                                <p:panelGrid>
+                                    <p:row>
+                                        <p:column class="ui-widget-header ui-g-2">
+                                            <p:outputLabel  value="Regional"/>
+                                        </p:column>
+                                        <p:column class="ui-g-4">
+                                            <p:outputLabel value="#{obj.nomRegional}"/>
+                                        </p:column>
+                                        <p:column class="ui-widget-header ui-g-2">
+                                            <p:outputLabel  value="IPS primaria"/>
+                                        </p:column>
+                                        <p:column class="ui-g-4">
+                                            <p:outputLabel value="#{obj.ipsSede.nomSede}"/>
+                                        </p:column>
+                                    </p:row>
+                                    <p:row>
+                                        <p:column class="ui-widget-header ui-g-2">
+                                            <p:outputLabel  value="Estado"/>
+                                        </p:column>
+                                        <p:column class="ui-g-4">
+                                            <p:outputLabel value="#{obj.descEstadoAfiliado}"/>
+                                        </p:column>
+                                        <p:column class="ui-widget-header ui-g-2">
+                                            <p:outputLabel  value="Observación estado"/>
+                                        </p:column>
+                                        <p:column class="ui-g-4">
+                                            <p:outputLabel value="#{obj.descCausa}"/>
+                                        </p:column>
+                                    </p:row>
+                                    <p:row>
+                                        <p:column class="ui-widget-header ui-g-2">
+                                            <p:outputLabel  value="Tipo de afiliado"/>
+                                        </p:column>
+                                        <p:column class="ui-g-4">
+                                            <p:outputLabel value="#{obj.tipoAfiliado}"/>
+                                        </p:column>
+                                        <p:column class="ui-widget-header ui-g-2">
+                                            <p:outputLabel  value="Fecha afiliación EPS"/>
+                                        </p:column>
+                                        <p:column class="ui-g-4">
+                                            <h:outputText value="#{obj.fechaAfiliacionEps}">
+                                                <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                            </h:outputText>
+                                        </p:column>
+                                    </p:row>
+                                    <p:row>
+                                        <p:column class="ui-widget-header ui-g-2">
+                                            <p:outputLabel  value="Fecha retiro"/>
+                                        </p:column>
+                                        <p:column class="ui-g-4">
+                                            <h:outputText value="#{obj .fecRetiro}">
+                                                <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                            </h:outputText>
+                                        </p:column>
+                                    </p:row>
+                                </p:panelGrid>
+                            </ui:repeat>
+                            <p:outputLabel   value="Sección Alto Costo" style="margin-top:20px;display:block;font-weight: bold;font-size:18px"/>
+                            <ui:repeat value="#{afiliadoBean.objeto.afAfiliadoAltoCosto}" var="obj">
+                                <p:panelGrid>
+                                    <p:row>
+                                        <p:column class="ui-widget-header ui-g-2">
+                                            <p:outputLabel  value="Patología (Posible Altocosto)"/>
+                                        </p:column>
+                                        <p:column class="ui-g-4">
+                                            <p:outputLabel value="#{obj.patologia}"/>
+                                        </p:column>
+                                        <p:column class="ui-widget-header ui-g-2">
+                                            <p:outputLabel  value="Código dx"/>
+                                        </p:column>
+                                        <p:column class="ui-g-4">
+                                            <p:outputLabel value="#{obj.diagnostico.codDiagnostico}"/>
+                                        </p:column>
+                                    </p:row>
+                                    <p:row>
+                                        <p:column class="ui-widget-header ui-g-2">
+                                            <p:outputLabel  value="Nombre dx"/>
+                                        </p:column>
+                                        <p:column class="ui-g-4">
+                                            <p:outputLabel value="#{obj.diagnostico.nomDiagnostico}"/>
+                                        </p:column>
+                                        <p:column class="ui-widget-header ui-g-2">
+                                            <p:outputLabel  value="Fecha ingreso alto costo"/>
+                                        </p:column>
+                                        <p:column class="ui-g-4">
+                                            <h:outputText value="#{obj.fecIngresoAltoCosto}">
+                                                <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                            </h:outputText>
+                                        </p:column>
+                                    </p:row>
+                                    <p:row>
+                                        <p:column class="ui-widget-header ui-g-2">
+                                            <p:outputLabel  value="Municipio"/>
+                                        </p:column>
+                                        <p:column class="ui-g-4">
+                                            <p:outputLabel value="#{obj.municipio.nomMunicipio}"/>
+                                        </p:column>
+                                    </p:row>
+                                </p:panelGrid>
+                            </ui:repeat>
+                            <p:outputLabel   value="Posibles portabilidades" style="margin-top:20px;display:block;font-weight: bold;font-size:18px"/>
+                            <ui:repeat value="#{afiliadoBean.objeto.afAfiliadoPortabilidad}" var="obj">
+                                <p:panelGrid>
+                                    <p:row>
+                                        <p:column class="ui-widget-header ui-g-2">
+                                            <p:outputLabel  value="Código IPS"/>
+                                        </p:column>
+                                        <p:column class="ui-g-4">
+                                            <p:outputLabel value="#{obj.codIps}"/>
+                                        </p:column>
+                                        <p:column class="ui-widget-header ui-g-2">
+                                            <p:outputLabel  value="Nombre IPS"/>
+                                        </p:column>
+                                        <p:column class="ui-g-4">
+                                            <p:outputLabel value="#{obj.nomIps}"/>
+                                        </p:column>
+                                    </p:row>
+                                    <p:row>
+                                        <p:column class="ui-widget-header ui-g-2">
+                                            <p:outputLabel  value="Descripción portabilidad"/>
+                                        </p:column>
+                                        <p:column class="ui-g-4">
+                                            <p:outputLabel value="#{obj.descPortabilidad}"/>
+                                        </p:column>
+                                        <p:column class="ui-widget-header ui-g-2">
+                                            <p:outputLabel  value="Periodo"/>
+                                        </p:column>
+                                        <p:column class="ui-g-4">
+                                            <p:outputLabel value="#{obj.periodo}"/>
+                                        </p:column>
+                                    </p:row>
+                                    <p:row>
+                                        <p:column class="ui-widget-header ui-g-2">
+                                            <p:outputLabel  value="Prorroga"/>
+                                        </p:column>
+                                        <p:column class="ui-g-4">
+                                            <p:outputLabel value="#{obj.prorroga}"/>
+                                        </p:column>
+                                        <p:column class="ui-widget-header ui-g-2">
+                                            <p:outputLabel  value="Fecha solicitud"/>
+                                        </p:column>
+                                        <p:column class="ui-g-4">
+                                            <h:outputText value="#{obj.fecSolicitud}">
+                                                <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                            </h:outputText>
+                                        </p:column>
+                                    </p:row>
+                                    <p:row>
+                                        <p:column class="ui-widget-header ui-g-2">
+                                            <p:outputLabel  value="Fecha ingreso"/>
+                                        </p:column>
+                                        <p:column class="ui-g-4">
+                                            <h:outputText value="#{obj.fecIngreso}">
+                                                <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                            </h:outputText>
+                                        </p:column>
+                                        <p:column class="ui-widget-header ui-g-2">
+                                            <p:outputLabel  value="Fecha finaliza"/>
+                                        </p:column>
+                                        <p:column class="ui-g-4">
+                                            <h:outputText value="#{obj.fecFinaliza}">
+                                                <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                            </h:outputText>
+                                        </p:column>
+                                    </p:row>
+                                    <p:row>
+                                        <p:column class="ui-widget-header ui-g-2">
+                                            <p:outputLabel  value="Vigencia"/>
+                                        </p:column>
+                                        <p:column class="ui-g-4">
+                                            <h:outputText value="">
+                                            </h:outputText>
+                                        </p:column>
+                                        <p:column class="ui-widget-header ui-g-2">
+                                            <p:outputLabel  value="Observación"/>
+                                        </p:column>
+                                        <p:column class="ui-g-4">
+                                            <p:outputLabel value="#{obj.obsPortabilidad}"/>
+                                        </p:column>
+                                    </p:row>
+                                    <p:row>
+                                        <p:column class="ui-widget-header ui-g-2">
+                                            <p:outputLabel  value="Teléfonos de contacto"/>
+                                        </p:column>
+                                        <p:column class="ui-g-4">
+                                            <p:outputLabel value="#{obj.telContacto} #{obj.tel2Contacto}"/>
+                                        </p:column>
+                                        <p:column class="ui-widget-header ui-g-2">
+                                            <p:outputLabel  value="Acudiente"/>
+                                        </p:column>
+                                        <p:column class="ui-g-4">
+                                            <p:outputLabel value="#{obj.acudiente}"/>
+                                        </p:column>
+                                    </p:row>
+                                </p:panelGrid>
+                            </ui:repeat>
+                        </div>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+            <!-- Archivos Anexos -->
+            <p:dialog header="Archivos anexos" widgetVar="dialogoVerArchivosAnexos" appendTo="@(body)" width="90%" modal="true">
+                <p:scrollPanel mode="native" style="height:500px">
+                    <h:form id="frmVerArchivosAnexos">
+                        <p:dataTable var="obj" value="#{afiliadoBean.objeto.afAfiliadosAnexosList}" widgetVar="anexoTable"
+                                     emptyMessage="No se encontraron detalle de servicios con los criterios dados" filteredValue="#{afiliadoBean.objetoFilter}">
+
+                            <p:column filterBy="#{obj.tipoAnexo.nomTipoAnexo}" headerText="Tipo de anexo"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.tipoAnexo.nomTipoAnexo}"/>
+                            </p:column>
+
+                            <p:column filterBy="#{obj.fecAnexo}" headerText="Fecha del anexo"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.fecAnexo}">
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                </h:outputText>
+                            </p:column>
+
+                            <p:column filterBy="#{obj.nomAnexo}" headerText="Nombre anexo"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.nomAnexo}" />
+                            </p:column>
+
+                            <p:column  headerText="Ruta del anexo">
+                                <p:commandButton rendered="#{afiliadoBean.accionAdicional2}" value="Descargar" title="Descargar" ajax="true" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthickstop-1-s">
+                                    <p:fileDownload value="#{afiliadoBean.descargarAdjunto(obj.rutAnexo, obj.nomAnexo)}" />
+                                </p:commandButton>
+                            </p:column>
+
+                            <p:column filterBy="#{obj.obsAnexo}" headerText="Observación"   filterMatchMode="contains">
+                                <h:outputText value="#{obj.obsAnexo}"/>
+                            </p:column>
+                        </p:dataTable>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+            <!-- Historial Novedades -->
+            <p:dialog header="Historial Novedades" widgetVar="dialogoHistoarialNovedades" appendTo="@(body)" width="90%" modal="true">
+                <p:scrollPanel mode="native" style="height:500px">
+                    <h:form id="frmVerHistorialNovedades">
+                        <p:dataTable var="novedad" value="#{afiliadoBean.listaHistorialNovedad}" widgetVar="historialNovedad"
+                                     emptyMessage="No se encontraron historial de novedades">                       
+                            <p:column filterBy="#{novedad.nomNovedad}" headerText="Nombre Novedad" filterMatchMode="contains">
+                                <h:outputText value="#{novedad.nomNovedad}"/>
+                            </p:column>
+
+                            <p:column filterBy="#{novedad.estNovedad}" headerText="Estado" filterMatchMode="contains">
+                                <h:outputText value="#{novedad.estNovedad}"/>
+                            </p:column>
+
+                            <p:column filterBy="#{novedad.fecNovedad}" headerText="Fecha Novedad" filterMatchMode="contains">
+                                <h:outputText value="#{novedad.fecNovedad}">
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                </h:outputText>
+                            </p:column>
+
+                            <p:column filterBy="#{novedad.fecAfiliacion}" headerText="Fecha Afiliaciòn" filterMatchMode="contains">
+                                <h:outputText value="#{novedad.fecAfiliacion}">
+                                    <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                </h:outputText>
+                            </p:column>
+
+                            <p:column filterBy="#{novedad.antiguoValor}" headerText="Antiguo Valor" filterMatchMode="contains">
+                                <h:outputText value="#{novedad.antiguoValor}"/>
+                            </p:column>
+
+                            <p:column filterBy="#{novedad.nuevoValor}" headerText="Nuevo Valor" filterMatchMode="contains">
+                                <h:outputText value="#{novedad.nuevoValor}"/>
+                            </p:column>
+
+                            <p:column filterBy="#{novedad.obsNovedad}" headerText="Observaciòn" filterMatchMode="contains">
+                                <h:outputText value="#{novedad.obsNovedad}"/>
+                            </p:column>
+
+                        </p:dataTable>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+        </center>
+    </ui:define>
+</ui:composition>

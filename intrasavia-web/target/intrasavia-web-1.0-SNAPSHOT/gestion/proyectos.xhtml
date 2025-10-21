@@ -1,0 +1,634 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<ui:composition template="/home.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+    <ui:define name="bodyJR">
+        <h:outputStylesheet name="css/modulo.css"/>
+        <h:outputScript name="js/calendar-localization.js"/>
+        <h:outputStylesheet name="css/gp.css"/>
+        <center>
+            <!-- Listar -->
+            <h:form id="frmProyectos">
+                <p:toolbar>
+                    <f:facet name="left" >
+                        <span title="#{proyectoBean.modulo.descripcion}">#{proyectoBean.modulo.nombre}</span>
+                    </f:facet>
+                    <f:facet name="right">
+                        <p:commandButton rendered="#{proyectoBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{proyectoBean.refrescar()}" icon="ui-icon-refresh"/>
+                        <p:commandButton rendered="#{proyectoBean.accionCrear}" title="Crear" actionListener="#{proyectoBean.crear()}" icon="ui-icon-document"/>
+                    </f:facet>
+                </p:toolbar>
+                <p:dataTable var="obj" value="#{proyectoBean.lazyProyecto}" paginator="true" rows="#{proyectoBean.tamanoPagina}" 
+                             emptyMessage="No se encontraron registros"
+                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
+                             widgetVar="tablaWidget"
+                             rowKey="#{obj.id}" reflow="true">
+
+                    <p:column headerText="Nombre" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}">
+                        <f:facet name="filter">
+                            <p:inputText label="Nombre" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.nombre}" title="#{obj.descripcion}"/>
+                    </p:column>
+
+                    <p:column headerText="Area" filterBy="#{obj.area.id}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{proyectoBean.listaAreasFiltro}" var="area" itemValue="#{area.id}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.area.nombre}" title="#{obj.area.descripcion}"/>
+                    </p:column>
+
+                    <p:column headerText="Responsable" filterBy="#{obj.persona.id}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu id="responsable" onchange="PF('tablaWidget').filter()" style="width:95%" filter="true" filterMatchMode="contains">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{proyectoBean.listaPersonasFiltro}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona.id}" />
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="Nombre de la persona"/>
+                                    </f:facet>
+                                    <h:outputText value="#{p.nombreCompleto}" />
+                                </p:column>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.persona.nombreCompleto}" title="#{obj.persona.documento}"/>
+                    </p:column>
+
+                    <p:column headerText="Estado" filterBy="#{obj.estado}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
+                                <f:selectItem itemLabel=" --" itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItem itemLabel="Pendiente" itemValue="0" />
+                                <f:selectItem itemLabel="En proceso" itemValue="1"/>
+                                <f:selectItem itemLabel="Suspendido" itemValue="2"/>
+                                <f:selectItem itemLabel="Finalizado" itemValue="3"/>
+                                <f:selectItem itemLabel="Cancelado" itemValue="4"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText title="#{obj.estadoStr}" value="#{obj.estadoStr}"/>
+                    </p:column>
+
+                    <p:column headerText="Avance" >
+                        <h:outputText title="#{obj.avance}%" value="#{obj.avance}%"/>
+                    </p:column>
+
+                    <p:column headerText="Inicio" sortBy="#{obj.fechaInicio}">
+                        <h:outputText value="#{obj.fechaInicio}" title="#{obj.fechaInicio} - #{obj.fechaInicioReal}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
+
+                    <p:column headerText="Fin" sortBy="#{obj.fechaFin}">
+                        <h:outputText value="#{obj.fechaFin}" title="#{obj.fechaFin} - #{obj.fechaFinReal}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
+
+                    <p:column style="text-align: center;">
+                        <f:facet name="header">
+                            <h:outputText value="Acciones"/>
+                        </f:facet>    
+                        <p:commandButton rendered="#{proyectoBean.accionVer}" title="Ver" actionListener="#{proyectoBean.ver(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{proyectoBean.accionEditar}" title="Editar" actionListener="#{proyectoBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                    </p:column>
+
+                </p:dataTable>
+                <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                    <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
+                    <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
+                </p:confirmDialog>
+            </h:form>
+            <!-- Ver -->
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  draggable="false" resizable="false"
+                      styleClass="fullscreen-dialog" closable="true" dynamic="true">
+                <p:scrollPanel mode="native" style="height: 80vh">
+                    <h:form id="frmVer">
+                        <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;">
+                            <p:panelGrid id="panelProyecto" style="width:100%;margin:10px 0px;">
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Area"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{proyectoBean.objeto.area.nombre}" title="#{proyectoBean.objeto.area.descripcion}" />
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Responsable"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{proyectoBean.objeto.persona.nombreCompleto}" title="#{proyectoBean.objeto.persona.documento}" />
+                                    </p:column>
+                                </p:row>
+
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Nombre" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:inputTextarea maxlength="128" readonly="true" value="#{proyectoBean.objeto.nombre}" />
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Estado" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{proyectoBean.objeto.estadoStr}" />
+                                    </p:column>
+                                </p:row>
+
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Avance" />
+                                    </p:column>
+                                    <p:column class="ui-g-10">
+                                        <p:outputLabel value="#{proyectoBean.objeto.avance}%" />
+                                    </p:column>
+                                </p:row>
+
+                                <p:row>                            
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Descripcion" />
+                                    </p:column>
+                                    <p:column  class="ui-g-10">
+                                        <p:outputLabel value="#{proyectoBean.objeto.descripcion}" />
+                                    </p:column>
+                                </p:row>
+
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Fecha Inicio" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{proyectoBean.objeto.fechaInicio}" >
+                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                        </p:outputLabel>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Fecha Fin" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{proyectoBean.objeto.fechaFin}" >
+                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                        </p:outputLabel>
+                                    </p:column>
+                                </p:row>
+
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Fecha Inicio Real" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{proyectoBean.objeto.fechaInicioReal}" >
+                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                        </p:outputLabel>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Fecha Fin Real" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{proyectoBean.objeto.fechaFinReal}" >
+                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                        </p:outputLabel>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Creado por" />
+                                    </p:column>
+                                    <p:column class="ui-g-10">
+                                        <p:outputLabel value="#{proyectoBean.objeto.personaCrea.nombreCompleto}" />
+                                    </p:column>
+                                </p:row>
+                            </p:panelGrid>
+                        </p:panel>
+
+                        <p:panel id="pAgrupadores" header="Carpetas" style="margin-bottom:10px;">
+                            <p:dataTable id="tablaAgrupadores" var="agrupador" value="#{proyectoBean.listaAgrupadores}" widgetVar="tablaWidgetAgrupadores" scrollable="true" emptyMessage="No se encontraron registros">
+                                <p:column headerText="Nombre">
+                                    <h:outputText value="#{agrupador.nombre}"/>
+                                </p:column>
+                                <p:column headerText="Descripción">
+                                    <h:outputText value="#{agrupador.descripcion}"/>
+                                </p:column>
+                                <p:column headerText="Fecha Hora">
+                                    <h:outputText value="#{agrupador.fechaHoraCrea}">
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd HH:mm:ss" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>
+                            </p:dataTable>
+                        </p:panel>
+
+                        <p:panelGrid  style="width:100%;margin:10px 0px; position: fixed !important;
+                                bottom: 0 !important;
+                                left: 0;
+                                width: 100%;">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center;">
+                                            <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true" />
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+            <!-- Crear -->
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true"  draggable="false" resizable="false"
+                      styleClass="fullscreen-dialog" closable="true" dynamic="true">
+                <p:scrollPanel mode="native" style="height: 80vh">
+                    <h:form id="frmCrear">
+                        <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;">
+                            <p:panelGrid id="panelProyecto" style="width:100%;margin:10px 0px;">
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Area" for="area"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:selectOneMenu id="area" value="#{proyectoBean.objeto.area}" converter="areaConverterProyecto"
+                                                         var="a" style="width:95%" filter="true" filterMatchMode="contains" required="true">
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItems value="#{proyectoBean.listaAreas}" var="area" itemLabel="#{area.nombre}" itemValue="#{area}" />
+                                            <p:column>
+                                                <f:facet name="header">
+                                                    <h:outputText value="Nombre del área"/>
+                                                </f:facet>
+                                                <h:outputText value="#{a.nombre}" />
+                                            </p:column>
+                                            <p:ajax listener="#{proyectoBean.cargarPersonas}" update="responsable" />
+                                        </p:selectOneMenu>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Responsable" for="responsable"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:selectOneMenu id="responsable" value="#{proyectoBean.objeto.persona}"
+                                                         converter="personaConverterProyecto"  var="p" style="width:95%" filter="true" filterMatchMode="contains">
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                            <f:selectItems value="#{proyectoBean.listaPersonas}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona}" />
+                                            <p:column>
+                                                <f:facet name="header">
+                                                    <h:outputText value="Nombre de la persona"/>
+                                                </f:facet>
+                                                <h:outputText value="#{p.nombreCompleto}" />
+                                            </p:column>
+                                        </p:selectOneMenu>
+                                    </p:column>
+                                </p:row>
+
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Nombre" for="nombre" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:inputTextarea  id="nombre" label="Nombre" value="#{proyectoBean.objeto.nombre}"  maxlength="128" required="true">
+                                        </p:inputTextarea>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Estado" for="estado"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:selectOneRadio id="estado" label="Estado" value="#{proyectoBean.objeto.estado}" required="true">
+                                            <f:selectItem itemLabel="Pendiente" itemValue="0" />
+                                            <f:selectItem itemLabel="En Proceso" itemValue="1" />
+                                        </p:selectOneRadio>
+                                    </p:column>
+                                </p:row>
+                                <p:row>                            
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Descripcion" for="descripcion"/>
+                                    </p:column>
+                                    <p:column class="ui-g-10">
+                                        <p:inputTextarea id="descripcion" label="Descripción" value="#{proyectoBean.objeto.descripcion}" cols="100" maxlength="2048" required="true"/>
+                                    </p:column>
+                                </p:row>
+
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Fecha Inicio" for="fechaDesde"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:datePicker locale="es" id="fechaDesde" label="Fecha Inicio" binding="#{fechaDesde}" monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{proyectoBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
+                                        </p:datePicker>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Fecha Fin" for="fechaFin"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:datePicker locale="es" id="fechaFin" label="Fecha Fin" monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{proyectoBean.objeto.fechaFin}" size="7" maxlength="10">
+                                            <f:validator validatorId="validarIntervaloFechas" />
+                                            <f:attribute name="fechaDesde" value="#{fechaDesde}" />
+                                        </p:datePicker>
+                                    </p:column>
+                                </p:row>
+                            </p:panelGrid>
+                        </p:panel>
+
+                        <p:panel id="pAgrupadores" header="Carpetas" style="margin-bottom:10px;">
+                            <p:toolbar>
+                                <f:facet name="left" >
+                                    <p:commandButton rendered="#{proyectoBean.accionAdicional2}" title="Agregar Carpeta" actionListener="#{proyectoBean.adicionarAgrupador()}" icon="ui-icon-document" immediate="true"/>
+                                </f:facet>
+                                <f:facet name="right">
+
+                                </f:facet>
+                            </p:toolbar>
+                            <p:dataTable id="tablaAgrupadores" var="agrupador" value="#{proyectoBean.listaAgrupadores}" widgetVar="tablaWidgetAgrupadores" scrollable="true" emptyMessage="No se encontraron registros">
+                                <p:column headerText="Nombre">
+                                    <h:outputText value="#{agrupador.nombre}"/>
+                                </p:column>
+                                <p:column headerText="Descripción">
+                                    <h:outputText value="#{agrupador.descripcion}"/>
+                                </p:column>
+                                <p:column headerText="Acciones" style="text-align: center;">
+                                    <p:commandButton title="Retirar Carpeta" action="#{proyectoBean.retirarAgrupador(agrupador.idInsertar)}" icon="ui-icon-close" immediate="true">
+                                        <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
+                                    </p:commandButton>
+                                </p:column>
+                            </p:dataTable>
+                        </p:panel>
+
+                        <p:panelGrid  style="width:100%;margin:10px 0px; position: fixed !important;
+                                bottom: 0 !important;
+                                left: 0;
+                                width: 100%;">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center;">
+                                            <p:commandButton action="#{proyectoBean.guardar()}" value="Guardar"/>
+                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+            <!-- Editar -->
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" draggable="false" resizable="false"
+                      styleClass="fullscreen-dialog" closable="true" dynamic="true">
+                <p:scrollPanel mode="native" style="height: 90vh">
+                    <h:form id="frmEditar">
+                        <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;">
+                            <p:panelGrid id="panelProyecto" style="width:100%;margin:10px 0px;">
+
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Area" for="area"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:selectOneMenu id="area" onchange="PF('tablaWidget').filter()" value="#{proyectoBean.objeto.area}"
+                                                         var="a" style="width:95%" converter="areaConverterProyecto" filter="true" filterMatchMode="contains">
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItems value="#{proyectoBean.listaAreas}" var="area" itemLabel="#{area.nombre}" itemValue="#{area}" />
+                                            <p:column>
+                                                <f:facet name="header">
+                                                    <h:outputText value="Nombre del área"/>
+                                                </f:facet>
+                                                <h:outputText value="#{a.nombre}" />
+                                            </p:column>
+                                            <p:ajax listener="#{proyectoBean.cargarPersonas}" update="responsable" />
+                                        </p:selectOneMenu>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Responsable" for="responsable"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:selectOneMenu id="responsable" onchange="PF('tablaWidget').filter()" value="#{proyectoBean.objeto.persona}"
+                                                         var="p" converter="personaConverterProyecto" style="width:95%" filter="true" filterMatchMode="contains">
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItems value="#{proyectoBean.listaPersonas}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona}" />
+                                            <p:column>
+                                                <f:facet name="header">
+                                                    <h:outputText value="Nombre de la persona"/>
+                                                </f:facet>
+                                                <h:outputText value="#{p.nombreCompleto}" />
+                                            </p:column>
+                                        </p:selectOneMenu>      
+                                    </p:column>                            
+                                </p:row>
+
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Nombre" for="nombre" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:inputTextarea id="nombre" label="Nombre" value="#{proyectoBean.objeto.nombre}"  maxlength="128" required="true">
+                                        </p:inputTextarea>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Estado" for="estado"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:selectOneRadio id="estado" label="Estado" value="#{proyectoBean.objeto.estado}" required="true">
+                                            <f:selectItem itemLabel="Pendiente" itemValue="0" />
+                                            <f:selectItem itemLabel="En Proceso" itemValue="1" />
+                                            <f:selectItem itemLabel="Suspendido" itemValue="2" />
+                                            <f:selectItem itemLabel="Finalizado" itemValue="3" />
+                                            <f:selectItem itemLabel="Cancelado" itemValue="4" />
+                                        </p:selectOneRadio>
+                                    </p:column>
+                                </p:row>
+
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Avance" />
+                                    </p:column>
+                                    <p:column class="ui-g-10">
+                                        <p:outputLabel value="#{proyectoBean.objeto.avance}%" />
+                                    </p:column>
+                                </p:row>
+
+                                <p:row>                            
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Descripcion" for="descripcion"/>
+                                    </p:column>
+                                    <p:column class="ui-g-10">
+                                        <p:inputTextarea id="descripcion" label="Descripción" value="#{proyectoBean.objeto.descripcion}" cols="100" maxlength="2048"/>
+                                    </p:column>
+                                </p:row>
+
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Fecha Inicio" for="fechaInicio"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:datePicker locale="es" id="fechaInicio" binding="#{fechaDesdeEditar}" label="Fecha Inicio" monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{proyectoBean.objeto.fechaInicio}" size="7" maxlength="10" required="true"/>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Fecha Fin" for="fechaFin"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:datePicker locale="es" id="fechaFin" label="Fecha Fin" monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{proyectoBean.objeto.fechaFin}" size="7" maxlength="10">
+                                            <f:validator validatorId="validarIntervaloFechasModificar" />
+                                            <f:attribute name="fechaDesde" value="#{fechaDesdeEditar}" />
+                                        </p:datePicker>
+                                    </p:column>
+                                </p:row>
+
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Fecha Inicio Real" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{proyectoBean.objeto.fechaInicioReal}" >
+                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                        </p:outputLabel>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Fecha Fin Real" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{proyectoBean.objeto.fechaFinReal}" >
+                                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                        </p:outputLabel>
+                                    </p:column>
+                                </p:row>
+
+                            </p:panelGrid>
+                        </p:panel>
+
+                        <p:panel id="pAgrupadores" header="Carpetas" style="margin-bottom:10px;">
+                            <p:toolbar>
+                                <f:facet name="left" >
+                                    <p:commandButton rendered="#{proyectoBean.accionAdicional2}" title="Crear Carpeta" actionListener="#{proyectoBean.adicionarAgrupador()}" icon="ui-icon-document" immediate="true"/>
+                                </f:facet>
+                                <f:facet name="right">
+
+                                </f:facet>
+                            </p:toolbar>
+                            <p:dataTable id="tablaAgrupadores" var="agrupador" value="#{proyectoBean.listaAgrupadores}" widgetVar="tablaWidgetAgrupadores" scrollable="true" emptyMessage="No se encontraron registros">
+                                <p:column headerText="Nombre">
+                                    <h:outputText value="#{agrupador.nombre}"/>
+                                </p:column>
+                                <p:column headerText="Descripción">
+                                    <h:outputText value="#{agrupador.descripcion}"/>
+                                </p:column>
+                                <p:column headerText="Acciones" style="text-align: center;">
+                                    <p:commandButton rendered="#{proyectoBean.accionAdicional2 and agrupador.id != null}" title="Editar Carpeta" action="#{proyectoBean.editarAgrupador(agrupador.id)}" icon="ui-icon-pencil" immediate="true"/>
+                                    <p:commandButton rendered="#{proyectoBean.accionAdicional2 and agrupador.id != null}" title="Borrar Carpeta" action="#{proyectoBean.borrarAgrupador(agrupador.id)}" icon="ui-icon-trash" immediate="true">
+                                        <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
+                                    </p:commandButton>
+                                    <p:commandButton rendered="#{proyectoBean.accionAdicional2 and agrupador.id == null}" title="Retirar Carpeta" action="#{proyectoBean.retirarAgrupador(agrupador.idInsertar)}" icon="ui-icon-close" immediate="true">
+                                        <p:confirm header="Confirmación" message="Está seguro que desea retirar?" icon="ui-icon-alert" />
+                                    </p:commandButton>
+                                </p:column>
+                            </p:dataTable>
+                        </p:panel>
+
+                        <p:panelGrid  style="width:100%;margin:10px 0px; position: fixed !important;
+                                bottom: 0 !important;
+                                left: 0;
+                                width: 100%;">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center;">
+                                            <p:commandButton action="#{proyectoBean.modificar()}" value="Guardar"/>
+                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px;"/>
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                    </h:form>
+                </p:scrollPanel>
+            </p:dialog>
+            <!-- Crear Carpeta -->
+            <p:dialog header="Crear Carpeta"  widgetVar="dialogoCrearAgrupador" appendTo="@(body)" modal="true" width="90%" dynamic="true">
+                <p:scrollPanel mode="native" style="height: 80vh">
+                    <h:form id="frmCrearAgrupador">
+                        <p:panelGrid id="panelCrearAgrupador" style="width:100%; margin:10px 10px;" >
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Nombre" for="nombre" />
+                                </p:column>
+                                <p:column  class="ui-g-10">
+                                    <p:inputText id="nombre" label="Nombre" value="#{proyectoBean.agrupador.nombre}" size="64" maxlength="64" required="true" requiredMessage="Nombre : Este campo es obligatorio." >
+                                    </p:inputText>
+                                </p:column>
+                            </p:row>
+                            <p:row>                            
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Descripcion" for="descripcion"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:inputTextarea id="descripcion" label="Descripción" value="#{proyectoBean.agrupador.descripcion}" cols="100" maxlength="2048"/>
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
+                        <p:panelGrid style="width:100%;margin:10px 0px; position: fixed !important;
+                                bottom: 0 !important;
+                                left: 0;
+                                width: 100%;">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column colspan="4" style="text-align: center;">
+                                        <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                            <p:commandButton value="Guardar" type="button" onclick="guardarAgrupadorRemote()" validateClient="true"/>
+                                            <p:remoteCommand name="guardarAgrupadorRemote" action="#{proyectoBean.guardarAgrupador()}"  />
+                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrearAgrupador').hide()" immediate="true" style="margin-left: 5px;"/>                                           
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                    </h:form>
+                </p:scrollPanel> 
+            </p:dialog>
+            <!-- Editar Carpeta -->
+            <p:dialog header="Editar Carpeta"  widgetVar="dialogoEditarAgrupador" appendTo="@(body)" modal="true" width="90%" dynamic="true">
+                <p:scrollPanel mode="native" style="height: 80vh">
+                    <h:form id="frmEditarAgrupador">
+                        <p:panelGrid id="panelEditarAgrupador" style="width:100%; margin:10px 10px;" >
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Nombre" for="nombre" />
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:inputText id="nombre" label="Nombre" value="#{proyectoBean.agrupador.nombre}" size="64" maxlength="64" required="true" requiredMessage="Nombre : Este campo es obligatorio." >
+                                    </p:inputText>
+                                </p:column>
+                            </p:row>
+                            <p:row>                            
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Descripcion" for="descripcion"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:inputTextarea id="descripcion" label="Descripción" value="#{proyectoBean.agrupador.descripcion}" cols="100" maxlength="2048"/>
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
+                        <p:panelGrid style="width:100%; margin:10px 0px;">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column colspan="4" style="text-align: center;">
+                                        <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                            <p:commandButton value="Guardar" type="button" onclick="modificarAgrupadorRemote()" validateClient="true"/>
+                                            <p:remoteCommand name="modificarAgrupadorRemote" action="#{proyectoBean.modificarAgrupador()}"  />
+                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditarAgrupador').hide()" immediate="true" style="margin-left: 5px;"/>                                           
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                    </h:form>
+                </p:scrollPanel> 
+            </p:dialog>
+        </center>
+    </ui:define>
+</ui:composition>
