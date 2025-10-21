@@ -168,11 +168,8 @@ public class DailyTareaServicio extends GenericoServicio implements DailyTareaLo
                     + "maeEstado = :maeEstado, "
                     + "priorizacion = :priorizacion, "
                     + "avance = :avance, "
-                    + "usuarioCrea = :usuarioCrea, "
-                    + "terminalCrea = :terminalCrea, "
-                    + "fechaHoraCrea = :fechaHoraCrea, "
                     + "usuarioModifica = :usuarioModifica, "
-                    + "terminalModifica = :terminalModifica ";
+                    + "terminalModifica = :terminalModifica";
 
             if (obj.getPersona() != null && obj.getPersona().getId() > 0) {
                 hql += ", personasId = :personasId";
@@ -201,23 +198,20 @@ public class DailyTareaServicio extends GenericoServicio implements DailyTareaLo
             }
             query.setParameter("avance", obj.getAvance());
 
-            query.setParameter("usuarioCrea", obj.getUsuarioCrea());
-            query.setParameter("terminalCrea", obj.getTerminalCrea());
-            query.setParameter("fechaHoraCrea", obj.getFechaHoraCrea());
             query.setParameter("usuarioModifica", obj.getUsuarioModifica());
             query.setParameter("terminalModifica", obj.getTerminalModifica());
-            //    query.setParameter("fechaHoraModifica", obj.getFechaHoraModifica());
 
             if (obj.getPersona() != null && obj.getPersona().getId() > 0) {
-                // pasar entidad referencia a la relación
+                // Pasar referencia a la entidad
                 IntPersonas personaRef = getEntityManager().getReference(IntPersonas.class, obj.getPersona().getId());
                 query.setParameter("personasId", personaRef);
             }
 
             query.setParameter("id", obj.getId());
             query.executeUpdate();
+
         } catch (NoResultException e) {
-            // manejar
+            // Manejar excepción silenciosamente
         } catch (Exception e) {
             Exception(ACTUALIZAR, e);
         } finally {
