@@ -441,19 +441,9 @@
                                 </p:column>
                                 <p:column class="ui-g-4">
                                     <p:selectOneRadio id="estado" label="Estado" value="#{dailyTareaBean.objeto.estado}" required="true">
-                                        <f:selectItem itemLabel="Pendiente" itemValue="0" />
-                                        <f:selectItem itemLabel="En Proceso" itemValue="1" />
-                                        <f:selectItem itemLabel="Suspendido" itemValue="2" />
-                                        <f:selectItem itemLabel="Finalizado" itemValue="3" />
-                                        <f:selectItem itemLabel="Cancelado" itemValue="4" />
+                                        <f:selectItem itemLabel="En Proceso" itemValue="0" />
+                                        <f:selectItem itemLabel="Finalizado" itemValue="1" />
                                     </p:selectOneRadio>
-                                </p:column>
-                                <p:column class="ui-widget-header ui-g-2">
-                                    <p:outputLabel value="Avance" for="avance"/>
-                                </p:column>
-                                <p:column class="ui-g-4">
-                                    <p:inputNumber id="avance" label="Avance" value="#{dailyTareaBean.objeto.avance}" minValue="0" maxValue="100" decimalPlaces="0" symbol="%" symbolPosition="s" emptyValue="always" required="true">  
-                                    </p:inputNumber>
                                 </p:column>
                             </p:row>
                             <p:row>
@@ -463,7 +453,7 @@
                                 <p:column class="ui-g-4">
                                     <p:datePicker id="fechaInicio" label="Fecha Inicio"
                                                   monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{dailyTareaBean.objeto.fechaInicio}" 
-                                                  size="7" maxlength="10" required="true" binding="#{fechaDesdeEditar}">
+                                                  size="7" maxlength="10" required="true">
                                     </p:datePicker>
                                 </p:column>
                                 <p:column class="ui-widget-header ui-g-2">
@@ -472,25 +462,6 @@
                                 <p:column class="ui-g-4">
                                     <p:datePicker id="fechaFin" label="Fecha Fin" monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{dailyTareaBean.objeto.fechaFin}" size="7" maxlength="10">
                                         <f:validator validatorId="validarIntervaloFechas" />
-                                        <f:attribute name="fechaDesde" value="#{fechaDesdeEditar}" />
-                                    </p:datePicker>
-                                </p:column>
-                            </p:row>
-                            <p:row>
-                                <p:column class="ui-widget-header ui-g-2">
-                                    <p:outputLabel value="Fecha Inicio Real" for="fechaInicioReal"/>
-                                </p:column>
-                                <p:column class="ui-g-4">
-                                    <p:datePicker id="fechaInicioReal" label="Fecha Inicio Real" binding="#{fechaDesdeReal}" monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaInicioReal}" size="7" maxlength="10">
-                                    </p:datePicker>
-                                </p:column>
-                                <p:column class="ui-widget-header ui-g-2" >
-                                    <p:outputLabel value="Fecha Fin Real" for="fechaFinReal"/>
-                                </p:column>
-                                <p:column class="ui-g-4">
-                                    <p:datePicker id="fechaFinReal" label="Fecha Fin Real" monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaFinReal}" size="7" maxlength="10">
-                                        <f:validator validatorId="validarIntervaloFechasModificar" />
-                                        <f:attribute name="fechaDesde" value="#{fechaDesdeReal}" />
                                     </p:datePicker>
                                 </p:column>
                             </p:row>

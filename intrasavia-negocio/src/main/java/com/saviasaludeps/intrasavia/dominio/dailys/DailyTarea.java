@@ -31,16 +31,9 @@ public class DailyTarea extends Auditoria implements Serializable {
     public static final int RECURRENCIA_SEMESTRAL = 8;
     public static final int RECURRENCIA_ANUAL = 9;
 
-    public static final int ESTADO_PENDIENTE = 0;
-    public static final int ESTADO_EN_PROCESO = 1;
-    public static final int ESTADO_SUSPENDIDO = 2;
-    public static final int ESTADO_FINALIZADO = 3;
-    public static final int ESTADO_CANCELADO = 4;
-
     public static final int LONGITUD_CAMPO_CORTO = 20;
     private Integer id;
     private Persona persona;
-    private Persona personaCrea;
     private Integer estado;
     private String nombre;
     private Integer recurrencia;
@@ -48,19 +41,13 @@ public class DailyTarea extends Auditoria implements Serializable {
     private String descripcion;
     private Date fechaInicio;
     private Date fechaFin;
-    private Date fechaInicioReal;
-    private Date fechaFinReal;
-    private Integer avance;
-    private Integer priorizacion;
-    private int maeEstado;
 
     public DailyTarea() {
     }
 
-    public DailyTarea(Integer id, Persona persona, Persona personaCrea, Integer estado, String nombre, Integer recurrencia, Integer recurrenciaDuracion, String descripcion, Date fechaInicio, Date fechaFin, Date fechaInicioReal, Date fechaFinReal, Integer avance, Integer priorizacion) {
+    public DailyTarea(Integer id, Persona persona, Integer estado, String nombre, Integer recurrencia, Integer recurrenciaDuracion, String descripcion, Date fechaInicio, Date fechaFin) {
         this.id = id;
         this.persona = persona;
-        this.personaCrea = personaCrea;
         this.estado = estado;
         this.nombre = nombre;
         this.recurrencia = recurrencia;
@@ -68,10 +55,6 @@ public class DailyTarea extends Auditoria implements Serializable {
         this.descripcion = descripcion;
         this.fechaInicio = fechaInicio;
         this.fechaFin = fechaFin;
-        this.fechaInicioReal = fechaInicioReal;
-        this.fechaFinReal = fechaFinReal;
-        this.avance = avance;
-        this.priorizacion = priorizacion;
     }
 
     public static String getEstadoString(Integer estado) {
@@ -80,16 +63,10 @@ public class DailyTarea extends Auditoria implements Serializable {
         }
 
         switch (estado) {
-            case ESTADO_PENDIENTE:
-                return "Pendiente";
-            case ESTADO_EN_PROCESO:
+            case 0:
                 return "En proceso";
-            case ESTADO_SUSPENDIDO:
-                return "Suspendido";
-            case ESTADO_FINALIZADO:
+            case 1:
                 return "Finalizado";
-            case ESTADO_CANCELADO:
-                return "Anulado";
             default:
                 return "Desconocido";
         }
@@ -152,13 +129,6 @@ public class DailyTarea extends Auditoria implements Serializable {
         this.persona = persona;
     }
 
-    public Persona getPersonaCrea() {
-        return personaCrea;
-    }
-
-    public void setPersonaCrea(Persona personaCrea) {
-        this.personaCrea = personaCrea;
-    }
 
     public Integer getEstado() {
         return estado;
@@ -214,38 +184,6 @@ public class DailyTarea extends Auditoria implements Serializable {
 
     public void setFechaFin(Date fechaFin) {
         this.fechaFin = fechaFin;
-    }
-
-    public Date getFechaInicioReal() {
-        return fechaInicioReal;
-    }
-
-    public void setFechaInicioReal(Date fechaInicioReal) {
-        this.fechaInicioReal = fechaInicioReal;
-    }
-
-    public Date getFechaFinReal() {
-        return fechaFinReal;
-    }
-
-    public void setFechaFinReal(Date fechaFinReal) {
-        this.fechaFinReal = fechaFinReal;
-    }
-
-    public Integer getAvance() {
-        return avance;
-    }
-
-    public void setAvance(Integer avance) {
-        this.avance = avance;
-    }
-
-    public Integer getPriorizacion() {
-        return priorizacion;
-    }
-
-    public void setPriorizacion(Integer priorizacion) {
-        this.priorizacion = priorizacion;
     }
 
     public static int getTIPO_PROYECTO() {
@@ -304,41 +242,14 @@ public class DailyTarea extends Auditoria implements Serializable {
         return RECURRENCIA_ANUAL;
     }
 
-    public static int getESTADO_PENDIENTE() {
-        return ESTADO_PENDIENTE;
-    }
-
-    public static int getESTADO_EN_PROCESO() {
-        return ESTADO_EN_PROCESO;
-    }
-
-    public static int getESTADO_SUSPENDIDO() {
-        return ESTADO_SUSPENDIDO;
-    }
-
-    public static int getESTADO_FINALIZADO() {
-        return ESTADO_FINALIZADO;
-    }
-
-    public static int getESTADO_CANCELADO() {
-        return ESTADO_CANCELADO;
-    }
 
     public static int getLONGITUD_CAMPO_CORTO() {
         return LONGITUD_CAMPO_CORTO;
     }
 
-    public int getMaeEstado() {
-        return maeEstado;
-    }
-
-    public void setMaeEstado(int maeEstado) {
-        this.maeEstado = maeEstado;
-    }
-
     @Override
     public String toString() {
-        return "DailyTarea{" + "id=" + id + ", persona=" + persona + ", personaCrea=" + personaCrea + ", estado=" + estado + ", nombre=" + nombre + ", recurrencia=" + recurrencia + ", recurrenciaDuracion=" + recurrenciaDuracion + ", descripcion=" + descripcion + ", fechaInicio=" + fechaInicio + ", fechaFin=" + fechaFin + ", fechaInicioReal=" + fechaInicioReal + ", fechaFinReal=" + fechaFinReal + ", avance=" + avance + ", priorizacion=" + priorizacion + '}';
+        return "DailyTarea{" + "id=" + id + ", persona=" + persona + ", estado=" + estado + ", nombre=" + nombre + ", recurrencia=" + recurrencia + ", recurrenciaDuracion=" + recurrenciaDuracion + ", descripcion=" + descripcion + ", fechaInicio=" + fechaInicio + ", fechaFin=" + fechaFin + '}';
     }
 
 }

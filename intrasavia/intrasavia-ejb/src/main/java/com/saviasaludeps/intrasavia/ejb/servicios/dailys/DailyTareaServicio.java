@@ -47,7 +47,7 @@ public class DailyTareaServicio extends GenericoServicio implements DailyTareaLo
                             strQuery += "AND d.nombre LIKE '%" + (String) e.getValue() + "%' ";
                             break;
                         case "persona.id":
-                            strQuery += "AND d.usuarioCrea = " + (String) e.getValue() + "";
+                            strQuery += "AND d.personasId = " + (String) e.getValue() + "";
                             break;
                         case "estado":
                             strQuery += "AND d.estado = " + (String) e.getValue() + "";
@@ -163,11 +163,6 @@ public class DailyTareaServicio extends GenericoServicio implements DailyTareaLo
                     + "recurrencia = :recurrencia, "
                     + "fechaInicio = :fechaInicio, "
                     + "fechaFin = :fechaFin, "
-                    + "fechaInicioReal = :fechaInicioReal, "
-                    + "fechaFinReal = :fechaFinReal, "
-                    + "maeEstado = :maeEstado, "
-                    + "priorizacion = :priorizacion, "
-                    + "avance = :avance, "
                     + "usuarioModifica = :usuarioModifica, "
                     + "terminalModifica = :terminalModifica";
 
@@ -184,19 +179,6 @@ public class DailyTareaServicio extends GenericoServicio implements DailyTareaLo
             query.setParameter("recurrencia", obj.getRecurrencia());
             query.setParameter("fechaInicio", obj.getFechaInicio());
             query.setParameter("fechaFin", obj.getFechaFin());
-            query.setParameter("fechaInicioReal", obj.getFechaInicioReal());
-            query.setParameter("fechaFinReal", obj.getFechaFinReal());
-            query.setParameter("maeEstado", obj.getMaeEstado());
-            query.setParameter("priorizacion", obj.getPriorizacion());
-
-            // Lógica de avance
-            if (obj.getEstado() != null && obj.getEstado() != 3 && obj.getAvance() != null && obj.getAvance() == 100) {
-                obj.setAvance(99);
-            }
-            if (obj.getEstado() != null && obj.getEstado() == 3) {
-                obj.setAvance(100);
-            }
-            query.setParameter("avance", obj.getAvance());
 
             query.setParameter("usuarioModifica", obj.getUsuarioModifica());
             query.setParameter("terminalModifica", obj.getTerminalModifica());
@@ -254,6 +236,21 @@ public class DailyTareaServicio extends GenericoServicio implements DailyTareaLo
         return obj;
     }
 
+    @Override
+    public void finalizarTarea(DailyTarea obj) throws java.lang.Exception {
+        try {
+            String hql = "UPDATE DailyTareas SET estado = 1 WHERE id = :id";
+
+            Query query = getEntityManager().createQuery(hql);
+            query.setParameter("id", obj.getId());
+            query.executeUpdate();
+
+        } catch (Exception e) {
+            Exception("FINALIZAR_TAREA", e);
+        } finally {
+            cerrarEntityManager();
+        }
+    }
 
     /*-----------------------
     -- CAST ENTIDAD NEGOCIO--
@@ -264,12 +261,8 @@ public class DailyTareaServicio extends GenericoServicio implements DailyTareaLo
         obj.setId(per.getId());
         obj.setNombre(per.getNombre());
         obj.setDescripcion(per.getDescripcion());
-        obj.setAvance(per.getAvance());
         obj.setFechaInicio(per.getFechaInicio());
-        obj.setFechaInicioReal(per.getFechaInicioReal());
         obj.setFechaFin(per.getFechaFin());
-        obj.setFechaFinReal(per.getFechaFinReal());
-        obj.setPriorizacion(per.getPriorizacion());
         obj.setEstado(per.getEstado());
         obj.setRecurrencia(per.getRecurrencia());
         obj.setRecurrenciaDuracion(per.getRecurrenciaDuracionTarea());
@@ -294,7 +287,6 @@ public class DailyTareaServicio extends GenericoServicio implements DailyTareaLo
                 if (per.getPersonasIdCrea().getCorreoElectronico() != null) {
                     personaCrea.setCorreoElectronico(per.getPersonasIdCrea().getCorreoElectronico());
                 }
-                obj.setPersonaCrea(personaCrea);
             }
         }
         // Auditoria
@@ -326,10 +318,6 @@ public class DailyTareaServicio extends GenericoServicio implements DailyTareaLo
         entidad.setRecurrenciaDuracionTarea(obj.getRecurrenciaDuracion());
         entidad.setFechaInicio(obj.getFechaInicio());
         entidad.setFechaFin(obj.getFechaFin());
-        entidad.setFechaInicioReal(obj.getFechaInicioReal());
-        entidad.setFechaFinReal(obj.getFechaFinReal());
-        entidad.setAvance(obj.getAvance());
-        entidad.setPriorizacion(obj.getPriorizacion());
 
         // Para las relaciones, solo asignar las entidades con IDs
         // NO buscar en BD desde método estático
@@ -337,12 +325,6 @@ public class DailyTareaServicio extends GenericoServicio implements DailyTareaLo
             IntPersonas persona = new IntPersonas();
             persona.setId(obj.getPersona().getId());
             entidad.setPersonasId(persona);
-        }
-
-        if (obj.getPersonaCrea() != null && obj.getPersonaCrea().getId() != null) {
-            IntPersonas personaCrea = new IntPersonas();
-            personaCrea.setId(obj.getPersonaCrea().getId());
-            entidad.setPersonasIdCrea(personaCrea);
         }
 
         // Campos de auditoría

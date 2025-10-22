@@ -206,7 +206,7 @@ public class DailyTareaBean extends Url {
                     PrimeFaces.current().ajax().update("frmTareas");
                 case Url.ACCION_LISTAR:
                     crearLog(getObjeto().toString());
-                    PrimeFaces.current().ajax().update("frmDailys");
+                    PrimeFaces.current().ajax().update("frmTareas");
                     break;
                 case Url.ACCION_VER:
                     crearLog(getObjeto().toString());

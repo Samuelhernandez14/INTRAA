@@ -67,4 +67,12 @@ public interface DailyTareaRemoto {
      */
     DailyTarea eliminar(int id) throws Exception;
 
+    /**
+     * Metodo para marcar una tarea como finalizada
+     *
+     * @param obj (DailyTarea)
+     * @throws java.lang.Exception
+     *
+     */
+    void finalizarTarea (DailyTarea obj) throws Exception;
 }
