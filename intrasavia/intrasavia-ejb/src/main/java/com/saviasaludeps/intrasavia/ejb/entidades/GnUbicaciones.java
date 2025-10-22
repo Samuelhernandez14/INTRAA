@@ -63,7 +63,7 @@ public class GnUbicaciones implements Serializable {
     private Integer id;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 16)
+    @Size(min = 1, max = 32)
     @Column(name = "nombre")
     private String nombre;
     @Basic(optional = false)
@@ -113,8 +113,6 @@ public class GnUbicaciones implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUbicacionesId", fetch = FetchType.LAZY)
-    private List<GnEmpresas> gnEmpresasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId", fetch = FetchType.LAZY)
     private List<IntProveedores> intProveedoresList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUbicacionesId", fetch = FetchType.LAZY)
@@ -124,6 +122,8 @@ public class GnUbicaciones implements Serializable {
     @JoinColumn(name = "gn_ubicaciones_id", referencedColumnName = "id")
     @ManyToOne(fetch = FetchType.LAZY)
     private GnUbicaciones gnUbicacionesId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUbicacionesId", fetch = FetchType.LAZY)
+    private List<GnEmpresas> gnEmpresasList;
 
     public GnUbicaciones() {
     }
@@ -270,15 +270,6 @@ public class GnUbicaciones implements Serializable {
     }
 
     @XmlTransient
-    public List<GnEmpresas> getGnEmpresasList() {
-        return gnEmpresasList;
-    }
-
-    public void setGnEmpresasList(List<GnEmpresas> gnEmpresasList) {
-        this.gnEmpresasList = gnEmpresasList;
-    }
-
-    @XmlTransient
     public List<IntProveedores> getIntProveedoresList() {
         return intProveedoresList;
     }
@@ -311,6 +302,15 @@ public class GnUbicaciones implements Serializable {
 
     public void setGnUbicacionesId(GnUbicaciones gnUbicacionesId) {
         this.gnUbicacionesId = gnUbicacionesId;
+    }
+
+    @XmlTransient
+    public List<GnEmpresas> getGnEmpresasList() {
+        return gnEmpresasList;
+    }
+
+    public void setGnEmpresasList(List<GnEmpresas> gnEmpresasList) {
+        this.gnEmpresasList = gnEmpresasList;
     }
 
     @Override

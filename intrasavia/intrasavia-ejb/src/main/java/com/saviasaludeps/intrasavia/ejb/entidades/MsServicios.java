@@ -92,9 +92,9 @@ public class MsServicios implements Serializable {
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "msServiciosId", fetch = FetchType.LAZY)
-    private List<MsCategorias> msCategoriasList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "msServiciosId", fetch = FetchType.LAZY)
     private List<MsTikets> msTiketsList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "msServiciosId", fetch = FetchType.LAZY)
+    private List<MsCategorias> msCategoriasList;
     @OneToMany(mappedBy = "msServiciosId", fetch = FetchType.LAZY)
     private List<MsSolicitudes> msSolicitudesList;
 
@@ -196,21 +196,21 @@ public class MsServicios implements Serializable {
     }
 
     @XmlTransient
-    public List<MsCategorias> getMsCategoriasList() {
-        return msCategoriasList;
-    }
-
-    public void setMsCategoriasList(List<MsCategorias> msCategoriasList) {
-        this.msCategoriasList = msCategoriasList;
-    }
-
-    @XmlTransient
     public List<MsTikets> getMsTiketsList() {
         return msTiketsList;
     }
 
     public void setMsTiketsList(List<MsTikets> msTiketsList) {
         this.msTiketsList = msTiketsList;
+    }
+
+    @XmlTransient
+    public List<MsCategorias> getMsCategoriasList() {
+        return msCategoriasList;
+    }
+
+    public void setMsCategoriasList(List<MsCategorias> msCategoriasList) {
+        this.msCategoriasList = msCategoriasList;
     }
 
     @XmlTransient

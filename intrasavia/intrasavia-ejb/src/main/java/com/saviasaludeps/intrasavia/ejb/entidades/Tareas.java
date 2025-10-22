@@ -134,8 +134,6 @@ public class Tareas implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "tareasId", fetch = FetchType.LAZY)
-    private List<Actividades> actividadesList;
     @JoinColumn(name = "personas_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private Personas personasId;
@@ -147,6 +145,8 @@ public class Tareas implements Serializable {
     @JoinColumn(name = "tareas_id", referencedColumnName = "id")
     @ManyToOne(fetch = FetchType.LAZY)
     private Tareas tareasId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "tareasId", fetch = FetchType.LAZY)
+    private List<Actividades> actividadesList;
 
     public Tareas() {
     }
@@ -322,15 +322,6 @@ public class Tareas implements Serializable {
         this.fechaHoraModifica = fechaHoraModifica;
     }
 
-    @XmlTransient
-    public List<Actividades> getActividadesList() {
-        return actividadesList;
-    }
-
-    public void setActividadesList(List<Actividades> actividadesList) {
-        this.actividadesList = actividadesList;
-    }
-
     public Personas getPersonasId() {
         return personasId;
     }
@@ -362,6 +353,15 @@ public class Tareas implements Serializable {
 
     public void setTareasId(Tareas tareasId) {
         this.tareasId = tareasId;
+    }
+
+    @XmlTransient
+    public List<Actividades> getActividadesList() {
+        return actividadesList;
+    }
+
+    public void setActividadesList(List<Actividades> actividadesList) {
+        this.actividadesList = actividadesList;
     }
 
     @Override

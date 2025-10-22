@@ -109,12 +109,12 @@ public class CmConciliaciones implements Serializable {
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraCrea;
     @OneToMany(mappedBy = "cmConciliacionesId", fetch = FetchType.LAZY)
+    private List<CmSincronizaciones> cmSincronizacionesList;
+    @OneToMany(mappedBy = "cmConciliacionesId", fetch = FetchType.LAZY)
     private List<CmGlosaRespuestas> cmGlosaRespuestasList;
     @JoinColumn(name = "cnt_prestadores_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private CntPrestadores cntPrestadoresId;
-    @OneToMany(mappedBy = "cmConciliacionesId", fetch = FetchType.LAZY)
-    private List<CmSincronizaciones> cmSincronizacionesList;
     @OneToMany(mappedBy = "cmConciliacionesId", fetch = FetchType.LAZY)
     private List<CmRadicados> cmRadicadosList;
 
@@ -251,6 +251,15 @@ public class CmConciliaciones implements Serializable {
     }
 
     @XmlTransient
+    public List<CmSincronizaciones> getCmSincronizacionesList() {
+        return cmSincronizacionesList;
+    }
+
+    public void setCmSincronizacionesList(List<CmSincronizaciones> cmSincronizacionesList) {
+        this.cmSincronizacionesList = cmSincronizacionesList;
+    }
+
+    @XmlTransient
     public List<CmGlosaRespuestas> getCmGlosaRespuestasList() {
         return cmGlosaRespuestasList;
     }
@@ -265,15 +274,6 @@ public class CmConciliaciones implements Serializable {
 
     public void setCntPrestadoresId(CntPrestadores cntPrestadoresId) {
         this.cntPrestadoresId = cntPrestadoresId;
-    }
-
-    @XmlTransient
-    public List<CmSincronizaciones> getCmSincronizacionesList() {
-        return cmSincronizacionesList;
-    }
-
-    public void setCmSincronizacionesList(List<CmSincronizaciones> cmSincronizacionesList) {
-        this.cmSincronizacionesList = cmSincronizacionesList;
     }
 
     @XmlTransient

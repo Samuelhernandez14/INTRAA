@@ -55,7 +55,7 @@ public class GnMaestroTipos implements Serializable {
     private String tipo;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 64)
+    @Size(min = 1, max = 120)
     @Column(name = "nombre")
     private String nombre;
     @Basic(optional = false)
@@ -80,11 +80,11 @@ public class GnMaestroTipos implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
+    @OneToMany(mappedBy = "gnMaestroTiposTipo", fetch = FetchType.LAZY)
+    private List<GnValidacionCampos> gnValidacionCamposList;
     @JoinColumn(name = "gn_perfiles_id", referencedColumnName = "id")
     @ManyToOne(fetch = FetchType.LAZY)
     private GnPerfiles gnPerfilesId;
-    @OneToMany(mappedBy = "gnMaestroTiposTipo", fetch = FetchType.LAZY)
-    private List<GnValidacionCampos> gnValidacionCamposList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnMaestroTiposTipoPadre", fetch = FetchType.LAZY)
     private List<GnMaestroTipoRelaciones> gnMaestroTipoRelacionesList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnMaestroTiposTipoHijo", fetch = FetchType.LAZY)
@@ -175,14 +175,6 @@ public class GnMaestroTipos implements Serializable {
         this.fechaHoraModifica = fechaHoraModifica;
     }
 
-    public GnPerfiles getGnPerfilesId() {
-        return gnPerfilesId;
-    }
-
-    public void setGnPerfilesId(GnPerfiles gnPerfilesId) {
-        this.gnPerfilesId = gnPerfilesId;
-    }
-
     @XmlTransient
     public List<GnValidacionCampos> getGnValidacionCamposList() {
         return gnValidacionCamposList;
@@ -190,6 +182,14 @@ public class GnMaestroTipos implements Serializable {
 
     public void setGnValidacionCamposList(List<GnValidacionCampos> gnValidacionCamposList) {
         this.gnValidacionCamposList = gnValidacionCamposList;
+    }
+
+    public GnPerfiles getGnPerfilesId() {
+        return gnPerfilesId;
+    }
+
+    public void setGnPerfilesId(GnPerfiles gnPerfilesId) {
+        this.gnPerfilesId = gnPerfilesId;
     }
 
     @XmlTransient

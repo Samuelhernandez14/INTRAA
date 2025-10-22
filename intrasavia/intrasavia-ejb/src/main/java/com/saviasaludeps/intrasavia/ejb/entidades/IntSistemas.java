@@ -91,6 +91,8 @@ public class IntSistemas implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
+    @OneToMany(mappedBy = "sistemasId", fetch = FetchType.LAZY)
+    private List<GpProyectos> gpProyectosList;
     @JoinColumn(name = "empresas_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private GnEmpresas empresasId;
@@ -98,11 +100,11 @@ public class IntSistemas implements Serializable {
     @ManyToOne(fetch = FetchType.LAZY)
     private IntPersonas personasId;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "sistemasId", fetch = FetchType.LAZY)
-    private List<GpSolicitudes> gpSolicitudesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "sistemasId", fetch = FetchType.LAZY)
     private List<IntRecursos> intRecursosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "sistemasId", fetch = FetchType.LAZY)
     private List<IntSistemaModulos> intSistemaModulosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "sistemasId", fetch = FetchType.LAZY)
+    private List<GpSolicitudes> gpSolicitudesList;
 
     public IntSistemas() {
     }
@@ -200,6 +202,15 @@ public class IntSistemas implements Serializable {
         this.fechaHoraModifica = fechaHoraModifica;
     }
 
+    @XmlTransient
+    public List<GpProyectos> getGpProyectosList() {
+        return gpProyectosList;
+    }
+
+    public void setGpProyectosList(List<GpProyectos> gpProyectosList) {
+        this.gpProyectosList = gpProyectosList;
+    }
+
     public GnEmpresas getEmpresasId() {
         return empresasId;
     }
@@ -214,15 +225,6 @@ public class IntSistemas implements Serializable {
 
     public void setPersonasId(IntPersonas personasId) {
         this.personasId = personasId;
-    }
-
-    @XmlTransient
-    public List<GpSolicitudes> getGpSolicitudesList() {
-        return gpSolicitudesList;
-    }
-
-    public void setGpSolicitudesList(List<GpSolicitudes> gpSolicitudesList) {
-        this.gpSolicitudesList = gpSolicitudesList;
     }
 
     @XmlTransient
@@ -241,6 +243,15 @@ public class IntSistemas implements Serializable {
 
     public void setIntSistemaModulosList(List<IntSistemaModulos> intSistemaModulosList) {
         this.intSistemaModulosList = intSistemaModulosList;
+    }
+
+    @XmlTransient
+    public List<GpSolicitudes> getGpSolicitudesList() {
+        return gpSolicitudesList;
+    }
+
+    public void setGpSolicitudesList(List<GpSolicitudes> gpSolicitudesList) {
+        this.gpSolicitudesList = gpSolicitudesList;
     }
 
     @Override

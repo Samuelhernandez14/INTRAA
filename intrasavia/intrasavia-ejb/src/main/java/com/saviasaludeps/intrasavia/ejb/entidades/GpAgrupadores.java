@@ -86,8 +86,6 @@ public class GpAgrupadores implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpAgrupadoresId", fetch = FetchType.LAZY)
-    private List<GpTareas> gpTareasList;
     @OneToMany(mappedBy = "gpAgrupadoresId", fetch = FetchType.LAZY)
     private List<GpAgrupadores> gpAgrupadoresList;
     @JoinColumn(name = "gp_agrupadores_id", referencedColumnName = "id")
@@ -96,6 +94,8 @@ public class GpAgrupadores implements Serializable {
     @JoinColumn(name = "gp_proyectos_id", referencedColumnName = "id")
     @ManyToOne(fetch = FetchType.LAZY)
     private GpProyectos gpProyectosId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpAgrupadoresId", fetch = FetchType.LAZY)
+    private List<GpTareas> gpTareasList;
 
     public GpAgrupadores() {
     }
@@ -185,15 +185,6 @@ public class GpAgrupadores implements Serializable {
     }
 
     @XmlTransient
-    public List<GpTareas> getGpTareasList() {
-        return gpTareasList;
-    }
-
-    public void setGpTareasList(List<GpTareas> gpTareasList) {
-        this.gpTareasList = gpTareasList;
-    }
-
-    @XmlTransient
     public List<GpAgrupadores> getGpAgrupadoresList() {
         return gpAgrupadoresList;
     }
@@ -216,6 +207,15 @@ public class GpAgrupadores implements Serializable {
 
     public void setGpProyectosId(GpProyectos gpProyectosId) {
         this.gpProyectosId = gpProyectosId;
+    }
+
+    @XmlTransient
+    public List<GpTareas> getGpTareasList() {
+        return gpTareasList;
+    }
+
+    public void setGpTareasList(List<GpTareas> gpTareasList) {
+        this.gpTareasList = gpTareasList;
     }
 
     @Override

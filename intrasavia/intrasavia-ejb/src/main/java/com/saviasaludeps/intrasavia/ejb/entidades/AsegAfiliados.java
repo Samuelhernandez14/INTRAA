@@ -356,6 +356,8 @@ public class AsegAfiliados implements Serializable {
     private String terminalModifica;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId", fetch = FetchType.LAZY)
     private List<AsegPortabilidades> asegPortabilidadesList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId", fetch = FetchType.LAZY)
+    private List<PeAfiliadosProgramas> peAfiliadosProgramasList;
     @JoinColumn(name = "primaria_cnt_prestador_sedes_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private CntPrestadorSedes primariaCntPrestadorSedesId;
@@ -371,6 +373,8 @@ public class AsegAfiliados implements Serializable {
     @JoinColumn(name = "residencia_ubicacion_id", referencedColumnName = "id")
     @ManyToOne(fetch = FetchType.LAZY)
     private AsegUbicaciones residenciaUbicacionId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId", fetch = FetchType.LAZY)
+    private List<PeTelefonos> peTelefonosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId", fetch = FetchType.LAZY)
     private List<AsegTraslados> asegTrasladosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "asegAfiliadosId", fetch = FetchType.LAZY)
@@ -978,6 +982,15 @@ public class AsegAfiliados implements Serializable {
         this.asegPortabilidadesList = asegPortabilidadesList;
     }
 
+    @XmlTransient
+    public List<PeAfiliadosProgramas> getPeAfiliadosProgramasList() {
+        return peAfiliadosProgramasList;
+    }
+
+    public void setPeAfiliadosProgramasList(List<PeAfiliadosProgramas> peAfiliadosProgramasList) {
+        this.peAfiliadosProgramasList = peAfiliadosProgramasList;
+    }
+
     public CntPrestadorSedes getPrimariaCntPrestadorSedesId() {
         return primariaCntPrestadorSedesId;
     }
@@ -1016,6 +1029,15 @@ public class AsegAfiliados implements Serializable {
 
     public void setResidenciaUbicacionId(AsegUbicaciones residenciaUbicacionId) {
         this.residenciaUbicacionId = residenciaUbicacionId;
+    }
+
+    @XmlTransient
+    public List<PeTelefonos> getPeTelefonosList() {
+        return peTelefonosList;
+    }
+
+    public void setPeTelefonosList(List<PeTelefonos> peTelefonosList) {
+        this.peTelefonosList = peTelefonosList;
     }
 
     @XmlTransient

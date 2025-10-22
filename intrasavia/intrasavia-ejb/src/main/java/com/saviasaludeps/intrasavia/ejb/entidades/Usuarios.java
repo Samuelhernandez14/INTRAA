@@ -133,10 +133,22 @@ public class Usuarios implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "usuariosId", fetch = FetchType.LAZY)
+    private List<PeUsuariosProgramas> peUsuariosProgramasList;
     @OneToMany(mappedBy = "usuariosId", fetch = FetchType.LAZY)
     private List<Personas> personasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "usuariosId", fetch = FetchType.LAZY)
-    private List<HistDescargas> histDescargasList;
+    private List<PeProgramas> peProgramasList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "usuariosId", fetch = FetchType.LAZY)
+    private List<RolesUsuario> rolesUsuarioList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "usuariosId", fetch = FetchType.LAZY)
+    private List<GsZonaUsuarios> gsZonaUsuariosList;
+    @OneToMany(mappedBy = "usuariosId", fetch = FetchType.LAZY)
+    private List<GsSolicitudes> gsSolicitudesList;
+    @OneToMany(mappedBy = "usuariosId", fetch = FetchType.LAZY)
+    private List<PeAfiliadosProgramas> peAfiliadosProgramasList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "usuariosId", fetch = FetchType.LAZY)
+    private List<PeGestiones> peGestionesList;
     @JoinColumn(name = "empresas_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private Empresas empresasId;
@@ -152,18 +164,12 @@ public class Usuarios implements Serializable {
     @JoinColumn(name = "zonas_horarias_id", referencedColumnName = "id")
     @ManyToOne(fetch = FetchType.LAZY)
     private ZonasHorarias zonasHorariasId;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "usuariosId", fetch = FetchType.LAZY)
-    private List<RolesUsuario> rolesUsuarioList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "usuariosId", fetch = FetchType.LAZY)
-    private List<GsZonaUsuarios> gsZonaUsuariosList;
     @OneToMany(mappedBy = "gestor", fetch = FetchType.LAZY)
     private List<RecobrosTutela> recobrosTutelaList;
     @OneToMany(mappedBy = "evaluador", fetch = FetchType.LAZY)
     private List<RecobrosTutela> recobrosTutelaList1;
     @OneToMany(mappedBy = "medicoAuditor", fetch = FetchType.LAZY)
     private List<RecobrosTutela> recobrosTutelaList2;
-    @OneToMany(mappedBy = "usuariosId", fetch = FetchType.LAZY)
-    private List<GsSolicitudes> gsSolicitudesList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "usuariosId", fetch = FetchType.LAZY)
     private List<GsGestiones> gsGestionesList;
 
@@ -340,6 +346,15 @@ public class Usuarios implements Serializable {
     }
 
     @XmlTransient
+    public List<PeUsuariosProgramas> getPeUsuariosProgramasList() {
+        return peUsuariosProgramasList;
+    }
+
+    public void setPeUsuariosProgramasList(List<PeUsuariosProgramas> peUsuariosProgramasList) {
+        this.peUsuariosProgramasList = peUsuariosProgramasList;
+    }
+
+    @XmlTransient
     public List<Personas> getPersonasList() {
         return personasList;
     }
@@ -349,12 +364,57 @@ public class Usuarios implements Serializable {
     }
 
     @XmlTransient
-    public List<HistDescargas> getHistDescargasList() {
-        return histDescargasList;
+    public List<PeProgramas> getPeProgramasList() {
+        return peProgramasList;
     }
 
-    public void setHistDescargasList(List<HistDescargas> histDescargasList) {
-        this.histDescargasList = histDescargasList;
+    public void setPeProgramasList(List<PeProgramas> peProgramasList) {
+        this.peProgramasList = peProgramasList;
+    }
+
+    @XmlTransient
+    public List<RolesUsuario> getRolesUsuarioList() {
+        return rolesUsuarioList;
+    }
+
+    public void setRolesUsuarioList(List<RolesUsuario> rolesUsuarioList) {
+        this.rolesUsuarioList = rolesUsuarioList;
+    }
+
+    @XmlTransient
+    public List<GsZonaUsuarios> getGsZonaUsuariosList() {
+        return gsZonaUsuariosList;
+    }
+
+    public void setGsZonaUsuariosList(List<GsZonaUsuarios> gsZonaUsuariosList) {
+        this.gsZonaUsuariosList = gsZonaUsuariosList;
+    }
+
+    @XmlTransient
+    public List<GsSolicitudes> getGsSolicitudesList() {
+        return gsSolicitudesList;
+    }
+
+    public void setGsSolicitudesList(List<GsSolicitudes> gsSolicitudesList) {
+        this.gsSolicitudesList = gsSolicitudesList;
+    }
+
+    @XmlTransient
+    public List<PeAfiliadosProgramas> getPeAfiliadosProgramasList() {
+        return peAfiliadosProgramasList;
+    }
+
+    public void setPeAfiliadosProgramasList(List<PeAfiliadosProgramas> peAfiliadosProgramasList) {
+        this.peAfiliadosProgramasList = peAfiliadosProgramasList;
+    }
+
+    @XmlTransient
+    public List<PeGestiones> getPeGestionesList() {
+        return peGestionesList;
+    }
+
+    public void setPeGestionesList(List<PeGestiones> peGestionesList) {
+        this.peGestionesList = peGestionesList;
     }
 
     public Empresas getEmpresasId() {
@@ -398,24 +458,6 @@ public class Usuarios implements Serializable {
     }
 
     @XmlTransient
-    public List<RolesUsuario> getRolesUsuarioList() {
-        return rolesUsuarioList;
-    }
-
-    public void setRolesUsuarioList(List<RolesUsuario> rolesUsuarioList) {
-        this.rolesUsuarioList = rolesUsuarioList;
-    }
-
-    @XmlTransient
-    public List<GsZonaUsuarios> getGsZonaUsuariosList() {
-        return gsZonaUsuariosList;
-    }
-
-    public void setGsZonaUsuariosList(List<GsZonaUsuarios> gsZonaUsuariosList) {
-        this.gsZonaUsuariosList = gsZonaUsuariosList;
-    }
-
-    @XmlTransient
     public List<RecobrosTutela> getRecobrosTutelaList() {
         return recobrosTutelaList;
     }
@@ -440,15 +482,6 @@ public class Usuarios implements Serializable {
 
     public void setRecobrosTutelaList2(List<RecobrosTutela> recobrosTutelaList2) {
         this.recobrosTutelaList2 = recobrosTutelaList2;
-    }
-
-    @XmlTransient
-    public List<GsSolicitudes> getGsSolicitudesList() {
-        return gsSolicitudesList;
-    }
-
-    public void setGsSolicitudesList(List<GsSolicitudes> gsSolicitudesList) {
-        this.gsSolicitudesList = gsSolicitudesList;
     }
 
     @XmlTransient

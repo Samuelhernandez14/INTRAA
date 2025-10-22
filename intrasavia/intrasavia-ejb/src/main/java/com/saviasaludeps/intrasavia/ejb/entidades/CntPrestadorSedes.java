@@ -127,6 +127,10 @@ public class CntPrestadorSedes implements Serializable {
     @JoinColumn(name = "cnt_prestadores_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private CntPrestadores cntPrestadoresId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cntPrestadorSedesId", fetch = FetchType.LAZY)
+    private List<PeIpsProgramas> peIpsProgramasList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cntPrestadorSedesId", fetch = FetchType.LAZY)
+    private List<PeAfiliadosProgramas> peAfiliadosProgramasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "primariaCntPrestadorSedesId", fetch = FetchType.LAZY)
     private List<AsegAfiliados> asegAfiliadosList;
     @OneToMany(mappedBy = "portabilidadCntPrestadorSedesId", fetch = FetchType.LAZY)
@@ -322,6 +326,24 @@ public class CntPrestadorSedes implements Serializable {
 
     public void setCntPrestadoresId(CntPrestadores cntPrestadoresId) {
         this.cntPrestadoresId = cntPrestadoresId;
+    }
+
+    @XmlTransient
+    public List<PeIpsProgramas> getPeIpsProgramasList() {
+        return peIpsProgramasList;
+    }
+
+    public void setPeIpsProgramasList(List<PeIpsProgramas> peIpsProgramasList) {
+        this.peIpsProgramasList = peIpsProgramasList;
+    }
+
+    @XmlTransient
+    public List<PeAfiliadosProgramas> getPeAfiliadosProgramasList() {
+        return peAfiliadosProgramasList;
+    }
+
+    public void setPeAfiliadosProgramasList(List<PeAfiliadosProgramas> peAfiliadosProgramasList) {
+        this.peAfiliadosProgramasList = peAfiliadosProgramasList;
     }
 
     @XmlTransient

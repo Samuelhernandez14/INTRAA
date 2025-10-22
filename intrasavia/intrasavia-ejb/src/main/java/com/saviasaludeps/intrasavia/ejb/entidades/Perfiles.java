@@ -89,14 +89,14 @@ public class Perfiles implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "perfiles", fetch = FetchType.LAZY)
-    private List<Permisos> permisosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "perfilesId", fetch = FetchType.LAZY)
     private List<RolesPerfiles> rolesPerfilesList;
     @OneToMany(mappedBy = "perfilesId", fetch = FetchType.LAZY)
-    private List<Usuarios> usuariosList;
-    @OneToMany(mappedBy = "perfilesId", fetch = FetchType.LAZY)
     private List<FeProveedores> feProveedoresList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "perfiles", fetch = FetchType.LAZY)
+    private List<Permisos> permisosList;
+    @OneToMany(mappedBy = "perfilesId", fetch = FetchType.LAZY)
+    private List<Usuarios> usuariosList;
 
     public Perfiles() {
     }
@@ -195,15 +195,6 @@ public class Perfiles implements Serializable {
     }
 
     @XmlTransient
-    public List<Permisos> getPermisosList() {
-        return permisosList;
-    }
-
-    public void setPermisosList(List<Permisos> permisosList) {
-        this.permisosList = permisosList;
-    }
-
-    @XmlTransient
     public List<RolesPerfiles> getRolesPerfilesList() {
         return rolesPerfilesList;
     }
@@ -213,21 +204,30 @@ public class Perfiles implements Serializable {
     }
 
     @XmlTransient
-    public List<Usuarios> getUsuariosList() {
-        return usuariosList;
-    }
-
-    public void setUsuariosList(List<Usuarios> usuariosList) {
-        this.usuariosList = usuariosList;
-    }
-
-    @XmlTransient
     public List<FeProveedores> getFeProveedoresList() {
         return feProveedoresList;
     }
 
     public void setFeProveedoresList(List<FeProveedores> feProveedoresList) {
         this.feProveedoresList = feProveedoresList;
+    }
+
+    @XmlTransient
+    public List<Permisos> getPermisosList() {
+        return permisosList;
+    }
+
+    public void setPermisosList(List<Permisos> permisosList) {
+        this.permisosList = permisosList;
+    }
+
+    @XmlTransient
+    public List<Usuarios> getUsuariosList() {
+        return usuariosList;
+    }
+
+    public void setUsuariosList(List<Usuarios> usuariosList) {
+        this.usuariosList = usuariosList;
     }
 
     @Override

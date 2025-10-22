@@ -90,8 +90,6 @@ public class CmSincronizaciones implements Serializable {
     @NotNull
     @Column(name = "paquetes_exitosos")
     private int paquetesExitosos;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmSincronizacionesId", fetch = FetchType.LAZY)
-    private List<CmSincronizacionPaquetes> cmSincronizacionPaquetesList;
     @JoinColumn(name = "cm_glosa_respuestas_id", referencedColumnName = "id")
     @ManyToOne(fetch = FetchType.LAZY)
     private CmGlosaRespuestas cmGlosaRespuestasId;
@@ -101,6 +99,8 @@ public class CmSincronizaciones implements Serializable {
     @JoinColumn(name = "cm_radicados_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private CmRadicados cmRadicadosId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "cmSincronizacionesId", fetch = FetchType.LAZY)
+    private List<CmSincronizacionPaquetes> cmSincronizacionPaquetesList;
 
     public CmSincronizaciones() {
     }
@@ -206,15 +206,6 @@ public class CmSincronizaciones implements Serializable {
         this.paquetesExitosos = paquetesExitosos;
     }
 
-    @XmlTransient
-    public List<CmSincronizacionPaquetes> getCmSincronizacionPaquetesList() {
-        return cmSincronizacionPaquetesList;
-    }
-
-    public void setCmSincronizacionPaquetesList(List<CmSincronizacionPaquetes> cmSincronizacionPaquetesList) {
-        this.cmSincronizacionPaquetesList = cmSincronizacionPaquetesList;
-    }
-
     public CmGlosaRespuestas getCmGlosaRespuestasId() {
         return cmGlosaRespuestasId;
     }
@@ -237,6 +228,15 @@ public class CmSincronizaciones implements Serializable {
 
     public void setCmRadicadosId(CmRadicados cmRadicadosId) {
         this.cmRadicadosId = cmRadicadosId;
+    }
+
+    @XmlTransient
+    public List<CmSincronizacionPaquetes> getCmSincronizacionPaquetesList() {
+        return cmSincronizacionPaquetesList;
+    }
+
+    public void setCmSincronizacionPaquetesList(List<CmSincronizacionPaquetes> cmSincronizacionPaquetesList) {
+        this.cmSincronizacionPaquetesList = cmSincronizacionPaquetesList;
     }
 
     @Override

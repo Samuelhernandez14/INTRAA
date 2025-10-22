@@ -79,14 +79,14 @@ public class GpSolicitudHistoricos implements Serializable {
     @Column(name = "fecha_hora_crea")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraCrea;
-    @OneToMany(mappedBy = "gpSolicitudHistoricosId", fetch = FetchType.LAZY)
-    private List<GpSolicitudAdjuntos> gpSolicitudAdjuntosList;
     @JoinColumn(name = "gp_solicitudes_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private GpSolicitudes gpSolicitudesId;
     @JoinColumn(name = "personas_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    private Personas personasId;
+    private IntPersonas personasId;
+    @OneToMany(mappedBy = "gpSolicitudHistoricosId", fetch = FetchType.LAZY)
+    private List<GpSolicitudAdjuntos> gpSolicitudAdjuntosList;
 
     public GpSolicitudHistoricos() {
     }
@@ -161,15 +161,6 @@ public class GpSolicitudHistoricos implements Serializable {
         this.fechaHoraCrea = fechaHoraCrea;
     }
 
-    @XmlTransient
-    public List<GpSolicitudAdjuntos> getGpSolicitudAdjuntosList() {
-        return gpSolicitudAdjuntosList;
-    }
-
-    public void setGpSolicitudAdjuntosList(List<GpSolicitudAdjuntos> gpSolicitudAdjuntosList) {
-        this.gpSolicitudAdjuntosList = gpSolicitudAdjuntosList;
-    }
-
     public GpSolicitudes getGpSolicitudesId() {
         return gpSolicitudesId;
     }
@@ -178,12 +169,21 @@ public class GpSolicitudHistoricos implements Serializable {
         this.gpSolicitudesId = gpSolicitudesId;
     }
 
-    public Personas getPersonasId() {
+    public IntPersonas getPersonasId() {
         return personasId;
     }
 
-    public void setPersonasId(Personas personasId) {
+    public void setPersonasId(IntPersonas personasId) {
         this.personasId = personasId;
+    }
+
+    @XmlTransient
+    public List<GpSolicitudAdjuntos> getGpSolicitudAdjuntosList() {
+        return gpSolicitudAdjuntosList;
+    }
+
+    public void setGpSolicitudAdjuntosList(List<GpSolicitudAdjuntos> gpSolicitudAdjuntosList) {
+        this.gpSolicitudAdjuntosList = gpSolicitudAdjuntosList;
     }
 
     @Override

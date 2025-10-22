@@ -93,11 +93,11 @@ public class MsCategorias implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "msCategoriasId", fetch = FetchType.LAZY)
+    private List<MsTikets> msTiketsList;
     @JoinColumn(name = "ms_servicios_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private MsServicios msServiciosId;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "msCategoriasId", fetch = FetchType.LAZY)
-    private List<MsTikets> msTiketsList;
     @OneToMany(mappedBy = "msCategoriasId", fetch = FetchType.LAZY)
     private List<MsSolicitudes> msSolicitudesList;
 
@@ -198,14 +198,6 @@ public class MsCategorias implements Serializable {
         this.fechaHoraModifica = fechaHoraModifica;
     }
 
-    public MsServicios getMsServiciosId() {
-        return msServiciosId;
-    }
-
-    public void setMsServiciosId(MsServicios msServiciosId) {
-        this.msServiciosId = msServiciosId;
-    }
-
     @XmlTransient
     public List<MsTikets> getMsTiketsList() {
         return msTiketsList;
@@ -213,6 +205,14 @@ public class MsCategorias implements Serializable {
 
     public void setMsTiketsList(List<MsTikets> msTiketsList) {
         this.msTiketsList = msTiketsList;
+    }
+
+    public MsServicios getMsServiciosId() {
+        return msServiciosId;
+    }
+
+    public void setMsServiciosId(MsServicios msServiciosId) {
+        this.msServiciosId = msServiciosId;
     }
 
     @XmlTransient

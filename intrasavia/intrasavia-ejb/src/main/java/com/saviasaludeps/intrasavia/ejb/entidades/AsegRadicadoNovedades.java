@@ -79,11 +79,11 @@ public class AsegRadicadoNovedades implements Serializable {
     private String terminalModifica;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "radicadoNovedadesId", fetch = FetchType.LAZY)
     private List<AsegAdjuntos> asegAdjuntosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "radicadoNovedadesId", fetch = FetchType.LAZY)
+    private List<AsegRegistroNovedades> asegRegistroNovedadesList;
     @JoinColumn(name = "aseg_afiliados_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private AsegAfiliados asegAfiliadosId;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "radicadoNovedadesId", fetch = FetchType.LAZY)
-    private List<AsegRegistroNovedades> asegRegistroNovedadesList;
 
     public AsegRadicadoNovedades() {
     }
@@ -173,14 +173,6 @@ public class AsegRadicadoNovedades implements Serializable {
         this.asegAdjuntosList = asegAdjuntosList;
     }
 
-    public AsegAfiliados getAsegAfiliadosId() {
-        return asegAfiliadosId;
-    }
-
-    public void setAsegAfiliadosId(AsegAfiliados asegAfiliadosId) {
-        this.asegAfiliadosId = asegAfiliadosId;
-    }
-
     @XmlTransient
     public List<AsegRegistroNovedades> getAsegRegistroNovedadesList() {
         return asegRegistroNovedadesList;
@@ -188,6 +180,14 @@ public class AsegRadicadoNovedades implements Serializable {
 
     public void setAsegRegistroNovedadesList(List<AsegRegistroNovedades> asegRegistroNovedadesList) {
         this.asegRegistroNovedadesList = asegRegistroNovedadesList;
+    }
+
+    public AsegAfiliados getAsegAfiliadosId() {
+        return asegAfiliadosId;
+    }
+
+    public void setAsegAfiliadosId(AsegAfiliados asegAfiliadosId) {
+        this.asegAfiliadosId = asegAfiliadosId;
     }
 
     @Override

@@ -68,7 +68,7 @@ public class GpProyectos implements Serializable {
     private boolean tipoGenerico;
     @Basic(optional = false)
     @NotNull
-    @Size(min = 1, max = 64)
+    @Size(min = 1, max = 256)
     @Column(name = "nombre")
     private String nombre;
     @Basic(optional = false)
@@ -129,25 +129,25 @@ public class GpProyectos implements Serializable {
     private Date fechaHoraModifica;
     @JoinColumn(name = "areas_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    private Areas areasId;
+    private IntAreas areasId;
     @JoinColumn(name = "empresas_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    private Empresas empresasId;
+    private GnEmpresas empresasId;
     @JoinColumn(name = "pc_contratos_id", referencedColumnName = "id")
     @ManyToOne(fetch = FetchType.LAZY)
     private PcContratos pcContratosId;
     @JoinColumn(name = "personas_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    private Personas personasId;
+    private IntPersonas personasId;
     @JoinColumn(name = "personas_id_crea", referencedColumnName = "id")
     @ManyToOne(fetch = FetchType.LAZY)
-    private Personas personasIdCrea;
+    private IntPersonas personasIdCrea;
     @JoinColumn(name = "proveedores_id", referencedColumnName = "id")
     @ManyToOne(fetch = FetchType.LAZY)
-    private Proveedores proveedoresId;
+    private IntProveedores proveedoresId;
     @JoinColumn(name = "sistemas_id", referencedColumnName = "id")
     @ManyToOne(fetch = FetchType.LAZY)
-    private Sistemas sistemasId;
+    private IntSistemas sistemasId;
     @OneToMany(mappedBy = "gpProyectosId", fetch = FetchType.LAZY)
     private List<GpAgrupadores> gpAgrupadoresList;
 
@@ -308,19 +308,19 @@ public class GpProyectos implements Serializable {
         this.fechaHoraModifica = fechaHoraModifica;
     }
 
-    public Areas getAreasId() {
+    public IntAreas getAreasId() {
         return areasId;
     }
 
-    public void setAreasId(Areas areasId) {
+    public void setAreasId(IntAreas areasId) {
         this.areasId = areasId;
     }
 
-    public Empresas getEmpresasId() {
+    public GnEmpresas getEmpresasId() {
         return empresasId;
     }
 
-    public void setEmpresasId(Empresas empresasId) {
+    public void setEmpresasId(GnEmpresas empresasId) {
         this.empresasId = empresasId;
     }
 
@@ -332,35 +332,35 @@ public class GpProyectos implements Serializable {
         this.pcContratosId = pcContratosId;
     }
 
-    public Personas getPersonasId() {
+    public IntPersonas getPersonasId() {
         return personasId;
     }
 
-    public void setPersonasId(Personas personasId) {
+    public void setPersonasId(IntPersonas personasId) {
         this.personasId = personasId;
     }
 
-    public Personas getPersonasIdCrea() {
+    public IntPersonas getPersonasIdCrea() {
         return personasIdCrea;
     }
 
-    public void setPersonasIdCrea(Personas personasIdCrea) {
+    public void setPersonasIdCrea(IntPersonas personasIdCrea) {
         this.personasIdCrea = personasIdCrea;
     }
 
-    public Proveedores getProveedoresId() {
+    public IntProveedores getProveedoresId() {
         return proveedoresId;
     }
 
-    public void setProveedoresId(Proveedores proveedoresId) {
+    public void setProveedoresId(IntProveedores proveedoresId) {
         this.proveedoresId = proveedoresId;
     }
 
-    public Sistemas getSistemasId() {
+    public IntSistemas getSistemasId() {
         return sistemasId;
     }
 
-    public void setSistemasId(Sistemas sistemasId) {
+    public void setSistemasId(IntSistemas sistemasId) {
         this.sistemasId = sistemasId;
     }
 

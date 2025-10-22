@@ -2,7 +2,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-
 package com.saviasaludeps.intrasavia.ejb.entidades;
 
 import java.io.Serializable;
@@ -98,7 +97,7 @@ public class GpActividades implements Serializable {
     private GpTareas gpTareasId;
     @JoinColumn(name = "personas_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    private Personas personasId;
+    private IntPersonas personasId;
 
     public GpActividades() {
     }
@@ -213,11 +212,11 @@ public class GpActividades implements Serializable {
         this.gpTareasId = gpTareasId;
     }
 
-    public Personas getPersonasId() {
+    public IntPersonas getPersonasId() {
         return personasId;
     }
 
-    public void setPersonasId(Personas personasId) {
+    public void setPersonasId(IntPersonas personasId) {
         this.personasId = personasId;
     }
 
@@ -245,5 +244,5 @@ public class GpActividades implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GpActividades[ id=" + id + " ]";
     }
-
+    
 }

@@ -115,14 +115,18 @@ public class Ubicaciones implements Serializable {
     private Date fechaHoraModifica;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId", fetch = FetchType.LAZY)
     private List<Sedes> sedesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId", fetch = FetchType.LAZY)
-    private List<Proveedores> proveedoresList;
     @OneToMany(mappedBy = "residenciaUbicacionesId", fetch = FetchType.LAZY)
-    private List<GsafiliadosMALA> gsafiliadosMALAList;
+    private List<GsAfiliados> gsAfiliadosList;
     @OneToMany(mappedBy = "atencionUbicacionesId", fetch = FetchType.LAZY)
-    private List<GsafiliadosMALA> gsafiliadosMALAList1;
+    private List<GsAfiliados> gsAfiliadosList1;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId", fetch = FetchType.LAZY)
     private List<Empresas> empresasList;
+    @OneToMany(mappedBy = "ubicacionesId", fetch = FetchType.LAZY)
+    private List<FeProveedores> feProveedoresList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId", fetch = FetchType.LAZY)
+    private List<GsZonas> gsZonasList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId", fetch = FetchType.LAZY)
+    private List<Proveedores> proveedoresList;
     @OneToMany(mappedBy = "ubicacionesId", fetch = FetchType.LAZY)
     private List<Ubicaciones> ubicacionesList;
     @JoinColumn(name = "ubicaciones_id", referencedColumnName = "id")
@@ -131,10 +135,6 @@ public class Ubicaciones implements Serializable {
     @JoinColumn(name = "zonas_horarias_id", referencedColumnName = "id")
     @ManyToOne(fetch = FetchType.LAZY)
     private ZonasHorarias zonasHorariasId;
-    @OneToMany(mappedBy = "ubicacionesId", fetch = FetchType.LAZY)
-    private List<FeProveedores> feProveedoresList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "ubicacionesId", fetch = FetchType.LAZY)
-    private List<GsZonas> gsZonasList;
 
     public Ubicaciones() {
     }
@@ -290,30 +290,21 @@ public class Ubicaciones implements Serializable {
     }
 
     @XmlTransient
-    public List<Proveedores> getProveedoresList() {
-        return proveedoresList;
+    public List<GsAfiliados> getGsAfiliadosList() {
+        return gsAfiliadosList;
     }
 
-    public void setProveedoresList(List<Proveedores> proveedoresList) {
-        this.proveedoresList = proveedoresList;
-    }
-
-    @XmlTransient
-    public List<GsafiliadosMALA> getGsafiliadosMALAList() {
-        return gsafiliadosMALAList;
-    }
-
-    public void setGsafiliadosMALAList(List<GsafiliadosMALA> gsafiliadosMALAList) {
-        this.gsafiliadosMALAList = gsafiliadosMALAList;
+    public void setGsAfiliadosList(List<GsAfiliados> gsAfiliadosList) {
+        this.gsAfiliadosList = gsAfiliadosList;
     }
 
     @XmlTransient
-    public List<GsafiliadosMALA> getGsafiliadosMALAList1() {
-        return gsafiliadosMALAList1;
+    public List<GsAfiliados> getGsAfiliadosList1() {
+        return gsAfiliadosList1;
     }
 
-    public void setGsafiliadosMALAList1(List<GsafiliadosMALA> gsafiliadosMALAList1) {
-        this.gsafiliadosMALAList1 = gsafiliadosMALAList1;
+    public void setGsAfiliadosList1(List<GsAfiliados> gsAfiliadosList1) {
+        this.gsAfiliadosList1 = gsAfiliadosList1;
     }
 
     @XmlTransient
@@ -323,6 +314,33 @@ public class Ubicaciones implements Serializable {
 
     public void setEmpresasList(List<Empresas> empresasList) {
         this.empresasList = empresasList;
+    }
+
+    @XmlTransient
+    public List<FeProveedores> getFeProveedoresList() {
+        return feProveedoresList;
+    }
+
+    public void setFeProveedoresList(List<FeProveedores> feProveedoresList) {
+        this.feProveedoresList = feProveedoresList;
+    }
+
+    @XmlTransient
+    public List<GsZonas> getGsZonasList() {
+        return gsZonasList;
+    }
+
+    public void setGsZonasList(List<GsZonas> gsZonasList) {
+        this.gsZonasList = gsZonasList;
+    }
+
+    @XmlTransient
+    public List<Proveedores> getProveedoresList() {
+        return proveedoresList;
+    }
+
+    public void setProveedoresList(List<Proveedores> proveedoresList) {
+        this.proveedoresList = proveedoresList;
     }
 
     @XmlTransient
@@ -348,24 +366,6 @@ public class Ubicaciones implements Serializable {
 
     public void setZonasHorariasId(ZonasHorarias zonasHorariasId) {
         this.zonasHorariasId = zonasHorariasId;
-    }
-
-    @XmlTransient
-    public List<FeProveedores> getFeProveedoresList() {
-        return feProveedoresList;
-    }
-
-    public void setFeProveedoresList(List<FeProveedores> feProveedoresList) {
-        this.feProveedoresList = feProveedoresList;
-    }
-
-    @XmlTransient
-    public List<GsZonas> getGsZonasList() {
-        return gsZonasList;
-    }
-
-    public void setGsZonasList(List<GsZonas> gsZonasList) {
-        this.gsZonasList = gsZonasList;
     }
 
     @Override

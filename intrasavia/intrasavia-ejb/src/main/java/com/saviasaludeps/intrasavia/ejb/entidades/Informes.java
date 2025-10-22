@@ -135,9 +135,9 @@ public class Informes implements Serializable {
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "informesId", fetch = FetchType.LAZY)
-    private List<InformesZonas> informesZonasList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "informesId", fetch = FetchType.LAZY)
     private List<Campos> camposList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "informesId", fetch = FetchType.LAZY)
+    private List<InformesZonas> informesZonasList;
     @JoinColumn(name = "bases_datos_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private BasesDatos basesDatosId;
@@ -321,21 +321,21 @@ public class Informes implements Serializable {
     }
 
     @XmlTransient
-    public List<InformesZonas> getInformesZonasList() {
-        return informesZonasList;
-    }
-
-    public void setInformesZonasList(List<InformesZonas> informesZonasList) {
-        this.informesZonasList = informesZonasList;
-    }
-
-    @XmlTransient
     public List<Campos> getCamposList() {
         return camposList;
     }
 
     public void setCamposList(List<Campos> camposList) {
         this.camposList = camposList;
+    }
+
+    @XmlTransient
+    public List<InformesZonas> getInformesZonasList() {
+        return informesZonasList;
+    }
+
+    public void setInformesZonasList(List<InformesZonas> informesZonasList) {
+        this.informesZonasList = informesZonasList;
     }
 
     public BasesDatos getBasesDatosId() {

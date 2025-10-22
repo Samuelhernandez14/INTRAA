@@ -127,7 +127,7 @@ public class GsSolicitudes implements Serializable {
     private List<GsNotificaciones> gsNotificacionesList;
     @JoinColumn(name = "gs_afiliados_id", referencedColumnName = "id")
     @ManyToOne(fetch = FetchType.LAZY)
-    private GsafiliadosMALA gsAfiliadosId;
+    private GsAfiliados gsAfiliadosId;
     @JoinColumn(name = "gs_mensajes_id", referencedColumnName = "id")
     @ManyToOne(fetch = FetchType.LAZY)
     private GsMensajes gsMensajesId;
@@ -318,11 +318,11 @@ public class GsSolicitudes implements Serializable {
         this.gsNotificacionesList = gsNotificacionesList;
     }
 
-    public GsafiliadosMALA getGsAfiliadosId() {
+    public GsAfiliados getGsAfiliadosId() {
         return gsAfiliadosId;
     }
 
-    public void setGsAfiliadosId(GsafiliadosMALA gsAfiliadosId) {
+    public void setGsAfiliadosId(GsAfiliados gsAfiliadosId) {
         this.gsAfiliadosId = gsAfiliadosId;
     }
 

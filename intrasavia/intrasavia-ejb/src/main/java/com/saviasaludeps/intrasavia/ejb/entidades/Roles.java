@@ -91,10 +91,10 @@ public class Roles implements Serializable {
     private Date fechaHoraModifica;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "rolesId", fetch = FetchType.LAZY)
     private List<RolesPerfiles> rolesPerfilesList;
-    @OneToMany(mappedBy = "rolesId", fetch = FetchType.LAZY)
-    private List<Usuarios> usuariosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "rolesId", fetch = FetchType.LAZY)
     private List<RolesUsuario> rolesUsuarioList;
+    @OneToMany(mappedBy = "rolesId", fetch = FetchType.LAZY)
+    private List<Usuarios> usuariosList;
 
     public Roles() {
     }
@@ -202,21 +202,21 @@ public class Roles implements Serializable {
     }
 
     @XmlTransient
-    public List<Usuarios> getUsuariosList() {
-        return usuariosList;
-    }
-
-    public void setUsuariosList(List<Usuarios> usuariosList) {
-        this.usuariosList = usuariosList;
-    }
-
-    @XmlTransient
     public List<RolesUsuario> getRolesUsuarioList() {
         return rolesUsuarioList;
     }
 
     public void setRolesUsuarioList(List<RolesUsuario> rolesUsuarioList) {
         this.rolesUsuarioList = rolesUsuarioList;
+    }
+
+    @XmlTransient
+    public List<Usuarios> getUsuariosList() {
+        return usuariosList;
+    }
+
+    public void setUsuariosList(List<Usuarios> usuariosList) {
+        this.usuariosList = usuariosList;
     }
 
     @Override

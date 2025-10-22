@@ -128,19 +128,19 @@ public class PcContratos implements Serializable {
     private List<PcContratoSupervisiones> pcContratoSupervisionesList;
     @OneToMany(mappedBy = "pcContratosId", fetch = FetchType.LAZY)
     private List<GpProyectos> gpProyectosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId", fetch = FetchType.LAZY)
-    private List<PcContratoPagos> pcContratoPagosList;
     @OneToMany(mappedBy = "pcContratosId", fetch = FetchType.LAZY)
     private List<Proyectos> proyectosList;
-    @JoinColumn(name = "empresas_id", referencedColumnName = "id")
+    @JoinColumn(name = "gn_empresas_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    private Empresas empresasId;
-    @JoinColumn(name = "proveedores_id", referencedColumnName = "id")
+    private GnEmpresas gnEmpresasId;
+    @JoinColumn(name = "int_proveedores_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    private Proveedores proveedoresId;
-    @JoinColumn(name = "personas_id", referencedColumnName = "id")
+    private IntProveedores intProveedoresId;
+    @JoinColumn(name = "int_personas_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    private Personas personasId;
+    private IntPersonas intPersonasId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId", fetch = FetchType.LAZY)
+    private List<PcContratoPagos> pcContratoPagosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId", fetch = FetchType.LAZY)
     private List<PcContratoAdjuntos> pcContratoAdjuntosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "pcContratosId", fetch = FetchType.LAZY)
@@ -317,15 +317,6 @@ public class PcContratos implements Serializable {
     }
 
     @XmlTransient
-    public List<PcContratoPagos> getPcContratoPagosList() {
-        return pcContratoPagosList;
-    }
-
-    public void setPcContratoPagosList(List<PcContratoPagos> pcContratoPagosList) {
-        this.pcContratoPagosList = pcContratoPagosList;
-    }
-
-    @XmlTransient
     public List<Proyectos> getProyectosList() {
         return proyectosList;
     }
@@ -334,28 +325,37 @@ public class PcContratos implements Serializable {
         this.proyectosList = proyectosList;
     }
 
-    public Empresas getEmpresasId() {
-        return empresasId;
+    public GnEmpresas getGnEmpresasId() {
+        return gnEmpresasId;
     }
 
-    public void setEmpresasId(Empresas empresasId) {
-        this.empresasId = empresasId;
+    public void setGnEmpresasId(GnEmpresas gnEmpresasId) {
+        this.gnEmpresasId = gnEmpresasId;
     }
 
-    public Proveedores getProveedoresId() {
-        return proveedoresId;
+    public IntProveedores getIntProveedoresId() {
+        return intProveedoresId;
     }
 
-    public void setProveedoresId(Proveedores proveedoresId) {
-        this.proveedoresId = proveedoresId;
+    public void setIntProveedoresId(IntProveedores intProveedoresId) {
+        this.intProveedoresId = intProveedoresId;
     }
 
-    public Personas getPersonasId() {
-        return personasId;
+    public IntPersonas getIntPersonasId() {
+        return intPersonasId;
     }
 
-    public void setPersonasId(Personas personasId) {
-        this.personasId = personasId;
+    public void setIntPersonasId(IntPersonas intPersonasId) {
+        this.intPersonasId = intPersonasId;
+    }
+
+    @XmlTransient
+    public List<PcContratoPagos> getPcContratoPagosList() {
+        return pcContratoPagosList;
+    }
+
+    public void setPcContratoPagosList(List<PcContratoPagos> pcContratoPagosList) {
+        this.pcContratoPagosList = pcContratoPagosList;
     }
 
     @XmlTransient

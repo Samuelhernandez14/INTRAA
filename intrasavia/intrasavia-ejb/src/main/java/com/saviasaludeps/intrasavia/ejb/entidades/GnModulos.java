@@ -175,6 +175,8 @@ public class GnModulos implements Serializable {
     private Date fechaHoraModifica;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnModulosId", fetch = FetchType.LAZY)
     private List<GnModuloManuales> gnModuloManualesList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnModulos", fetch = FetchType.LAZY)
+    private List<GnPermisos> gnPermisosList;
     @OneToMany(mappedBy = "gnModulosId", fetch = FetchType.LAZY)
     private List<GnModulos> gnModulosList;
     @JoinColumn(name = "gn_modulos_id", referencedColumnName = "id")
@@ -182,8 +184,6 @@ public class GnModulos implements Serializable {
     private GnModulos gnModulosId;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnModulosId", fetch = FetchType.LAZY)
     private List<GnModuloVersiones> gnModuloVersionesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnModulos", fetch = FetchType.LAZY)
-    private List<GnPermisos> gnPermisosList;
 
     public GnModulos() {
     }
@@ -447,6 +447,15 @@ public class GnModulos implements Serializable {
     }
 
     @XmlTransient
+    public List<GnPermisos> getGnPermisosList() {
+        return gnPermisosList;
+    }
+
+    public void setGnPermisosList(List<GnPermisos> gnPermisosList) {
+        this.gnPermisosList = gnPermisosList;
+    }
+
+    @XmlTransient
     public List<GnModulos> getGnModulosList() {
         return gnModulosList;
     }
@@ -470,15 +479,6 @@ public class GnModulos implements Serializable {
 
     public void setGnModuloVersionesList(List<GnModuloVersiones> gnModuloVersionesList) {
         this.gnModuloVersionesList = gnModuloVersionesList;
-    }
-
-    @XmlTransient
-    public List<GnPermisos> getGnPermisosList() {
-        return gnPermisosList;
-    }
-
-    public void setGnPermisosList(List<GnPermisos> gnPermisosList) {
-        this.gnPermisosList = gnPermisosList;
     }
 
     @Override

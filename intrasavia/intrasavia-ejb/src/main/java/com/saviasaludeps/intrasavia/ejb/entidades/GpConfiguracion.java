@@ -109,7 +109,7 @@ public class GpConfiguracion implements Serializable {
     private Date fechaHoraModifica;
     @JoinColumn(name = "personas_id", referencedColumnName = "id")
     @ManyToOne(fetch = FetchType.LAZY)
-    private Personas personasId;
+    private IntPersonas personasId;
 
     public GpConfiguracion() {
     }
@@ -244,11 +244,11 @@ public class GpConfiguracion implements Serializable {
         this.fechaHoraModifica = fechaHoraModifica;
     }
 
-    public Personas getPersonasId() {
+    public IntPersonas getPersonasId() {
         return personasId;
     }
 
-    public void setPersonasId(Personas personasId) {
+    public void setPersonasId(IntPersonas personasId) {
         this.personasId = personasId;
     }
 

@@ -188,41 +188,21 @@ public class Personas implements Serializable {
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId", fetch = FetchType.LAZY)
     private List<PcContratoSupervisiones> pcContratoSupervisionesList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId", fetch = FetchType.LAZY)
-    private List<GpProyectos> gpProyectosList;
-    @OneToMany(mappedBy = "personasIdCrea", fetch = FetchType.LAZY)
-    private List<GpProyectos> gpProyectosList1;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId", fetch = FetchType.LAZY)
     private List<Proyectos> proyectosList;
-    @OneToMany(mappedBy = "personasId", fetch = FetchType.LAZY)
-    private List<GpTareas> gpTareasList;
-    @OneToMany(mappedBy = "personasIdCrea", fetch = FetchType.LAZY)
-    private List<GpTareas> gpTareasList1;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId", fetch = FetchType.LAZY)
-    private List<PcContratos> pcContratosList;
-    @OneToMany(mappedBy = "personasId", fetch = FetchType.LAZY)
-    private List<SistemaModulos> sistemaModulosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId", fetch = FetchType.LAZY)
-    private List<GpActividades> gpActividadesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId", fetch = FetchType.LAZY)
-    private List<PcContratoSupervisores> pcContratoSupervisoresList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId", fetch = FetchType.LAZY)
-    private List<GpSolicitudHistoricos> gpSolicitudHistoricosList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId", fetch = FetchType.LAZY)
-    private List<Actividades> actividadesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "asignadoPersonasId", fetch = FetchType.LAZY)
-    private List<GpSolicitudes> gpSolicitudesList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "solicitantePersonasId", fetch = FetchType.LAZY)
-    private List<GpSolicitudes> gpSolicitudesList1;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "sistemaPersonasId", fetch = FetchType.LAZY)
-    private List<GpSolicitudes> gpSolicitudesList2;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "directivoPersonasId", fetch = FetchType.LAZY)
-    private List<GpSolicitudes> gpSolicitudesList3;
+    private List<EvdeFormularios> evdeFormulariosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId", fetch = FetchType.LAZY)
     private List<Tareas> tareasList;
     @OneToMany(mappedBy = "personasId", fetch = FetchType.LAZY)
-    private List<Sistemas> sistemasList;
+    private List<EvdeFormularioAsignaciones> evdeFormularioAsignacionesList;
     @OneToMany(mappedBy = "personasId", fetch = FetchType.LAZY)
-    private List<GpConfiguracion> gpConfiguracionList;
+    private List<SistemaModulos> sistemaModulosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId", fetch = FetchType.LAZY)
+    private List<PcContratoSupervisores> pcContratoSupervisoresList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId", fetch = FetchType.LAZY)
+    private List<Actividades> actividadesList;
+    @OneToMany(mappedBy = "personasId", fetch = FetchType.LAZY)
+    private List<Sistemas> sistemasList;
 
     public Personas() {
     }
@@ -518,24 +498,6 @@ public class Personas implements Serializable {
     }
 
     @XmlTransient
-    public List<GpProyectos> getGpProyectosList() {
-        return gpProyectosList;
-    }
-
-    public void setGpProyectosList(List<GpProyectos> gpProyectosList) {
-        this.gpProyectosList = gpProyectosList;
-    }
-
-    @XmlTransient
-    public List<GpProyectos> getGpProyectosList1() {
-        return gpProyectosList1;
-    }
-
-    public void setGpProyectosList1(List<GpProyectos> gpProyectosList1) {
-        this.gpProyectosList1 = gpProyectosList1;
-    }
-
-    @XmlTransient
     public List<Proyectos> getProyectosList() {
         return proyectosList;
     }
@@ -545,111 +507,12 @@ public class Personas implements Serializable {
     }
 
     @XmlTransient
-    public List<GpTareas> getGpTareasList() {
-        return gpTareasList;
+    public List<EvdeFormularios> getEvdeFormulariosList() {
+        return evdeFormulariosList;
     }
 
-    public void setGpTareasList(List<GpTareas> gpTareasList) {
-        this.gpTareasList = gpTareasList;
-    }
-
-    @XmlTransient
-    public List<GpTareas> getGpTareasList1() {
-        return gpTareasList1;
-    }
-
-    public void setGpTareasList1(List<GpTareas> gpTareasList1) {
-        this.gpTareasList1 = gpTareasList1;
-    }
-
-    @XmlTransient
-    public List<PcContratos> getPcContratosList() {
-        return pcContratosList;
-    }
-
-    public void setPcContratosList(List<PcContratos> pcContratosList) {
-        this.pcContratosList = pcContratosList;
-    }
-
-    @XmlTransient
-    public List<SistemaModulos> getSistemaModulosList() {
-        return sistemaModulosList;
-    }
-
-    public void setSistemaModulosList(List<SistemaModulos> sistemaModulosList) {
-        this.sistemaModulosList = sistemaModulosList;
-    }
-
-    @XmlTransient
-    public List<GpActividades> getGpActividadesList() {
-        return gpActividadesList;
-    }
-
-    public void setGpActividadesList(List<GpActividades> gpActividadesList) {
-        this.gpActividadesList = gpActividadesList;
-    }
-
-    @XmlTransient
-    public List<PcContratoSupervisores> getPcContratoSupervisoresList() {
-        return pcContratoSupervisoresList;
-    }
-
-    public void setPcContratoSupervisoresList(List<PcContratoSupervisores> pcContratoSupervisoresList) {
-        this.pcContratoSupervisoresList = pcContratoSupervisoresList;
-    }
-
-    @XmlTransient
-    public List<GpSolicitudHistoricos> getGpSolicitudHistoricosList() {
-        return gpSolicitudHistoricosList;
-    }
-
-    public void setGpSolicitudHistoricosList(List<GpSolicitudHistoricos> gpSolicitudHistoricosList) {
-        this.gpSolicitudHistoricosList = gpSolicitudHistoricosList;
-    }
-
-    @XmlTransient
-    public List<Actividades> getActividadesList() {
-        return actividadesList;
-    }
-
-    public void setActividadesList(List<Actividades> actividadesList) {
-        this.actividadesList = actividadesList;
-    }
-
-    @XmlTransient
-    public List<GpSolicitudes> getGpSolicitudesList() {
-        return gpSolicitudesList;
-    }
-
-    public void setGpSolicitudesList(List<GpSolicitudes> gpSolicitudesList) {
-        this.gpSolicitudesList = gpSolicitudesList;
-    }
-
-    @XmlTransient
-    public List<GpSolicitudes> getGpSolicitudesList1() {
-        return gpSolicitudesList1;
-    }
-
-    public void setGpSolicitudesList1(List<GpSolicitudes> gpSolicitudesList1) {
-        this.gpSolicitudesList1 = gpSolicitudesList1;
-    }
-
-    @XmlTransient
-    public List<GpSolicitudes> getGpSolicitudesList2() {
-        return gpSolicitudesList2;
-    }
-
-    public void setGpSolicitudesList2(List<GpSolicitudes> gpSolicitudesList2) {
-        this.gpSolicitudesList2 = gpSolicitudesList2;
-    }
-
-    @XmlTransient
-    public List<GpSolicitudes> getGpSolicitudesList3() {
-        return gpSolicitudesList3;
-    }
-
-    public void setGpSolicitudesList3(List<GpSolicitudes> gpSolicitudesList3) {
-        this.gpSolicitudesList3 = gpSolicitudesList3;
+    public void setEvdeFormulariosList(List<EvdeFormularios> evdeFormulariosList) {
+        this.evdeFormulariosList = evdeFormulariosList;
     }
 
     @XmlTransient
@@ -662,21 +525,48 @@ public class Personas implements Serializable {
     }
 
     @XmlTransient
+    public List<EvdeFormularioAsignaciones> getEvdeFormularioAsignacionesList() {
+        return evdeFormularioAsignacionesList;
+    }
+
+    public void setEvdeFormularioAsignacionesList(List<EvdeFormularioAsignaciones> evdeFormularioAsignacionesList) {
+        this.evdeFormularioAsignacionesList = evdeFormularioAsignacionesList;
+    }
+
+    @XmlTransient
+    public List<SistemaModulos> getSistemaModulosList() {
+        return sistemaModulosList;
+    }
+
+    public void setSistemaModulosList(List<SistemaModulos> sistemaModulosList) {
+        this.sistemaModulosList = sistemaModulosList;
+    }
+
+    @XmlTransient
+    public List<PcContratoSupervisores> getPcContratoSupervisoresList() {
+        return pcContratoSupervisoresList;
+    }
+
+    public void setPcContratoSupervisoresList(List<PcContratoSupervisores> pcContratoSupervisoresList) {
+        this.pcContratoSupervisoresList = pcContratoSupervisoresList;
+    }
+
+    @XmlTransient
+    public List<Actividades> getActividadesList() {
+        return actividadesList;
+    }
+
+    public void setActividadesList(List<Actividades> actividadesList) {
+        this.actividadesList = actividadesList;
+    }
+
+    @XmlTransient
     public List<Sistemas> getSistemasList() {
         return sistemasList;
     }
 
     public void setSistemasList(List<Sistemas> sistemasList) {
         this.sistemasList = sistemasList;
-    }
-
-    @XmlTransient
-    public List<GpConfiguracion> getGpConfiguracionList() {
-        return gpConfiguracionList;
-    }
-
-    public void setGpConfiguracionList(List<GpConfiguracion> gpConfiguracionList) {
-        this.gpConfiguracionList = gpConfiguracionList;
     }
 
     @Override
