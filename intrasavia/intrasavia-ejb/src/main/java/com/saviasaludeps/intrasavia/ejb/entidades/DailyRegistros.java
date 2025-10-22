@@ -42,7 +42,9 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "DailyRegistros.findByTerminalCrea", query = "SELECT d FROM DailyRegistros d WHERE d.terminalCrea = :terminalCrea"),
     @NamedQuery(name = "DailyRegistros.findByFechaHoraCrea", query = "SELECT d FROM DailyRegistros d WHERE d.fechaHoraCrea = :fechaHoraCrea"),
     @NamedQuery(name = "DailyRegistros.findByUsuarioModifica", query = "SELECT d FROM DailyRegistros d WHERE d.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "DailyRegistros.findByTerminalModifica", query = "SELECT d FROM DailyRegistros d WHERE d.terminalModifica = :terminalModifica")})
+    @NamedQuery(name = "DailyRegistros.findByTerminalModifica", query = "SELECT d FROM DailyRegistros d WHERE d.terminalModifica = :terminalModifica"),
+    @NamedQuery(name = "DailyRegistros.findByFechaHoraModifica", query = "SELECT d FROM DailyRegistros d WHERE d.fechaHoraModifica = :fechaHoraModifica"),
+    @NamedQuery(name = "DailyRegistros.findByDescripcion", query = "SELECT d FROM DailyRegistros d WHERE d.descripcion = :descripcion")})
 public class DailyRegistros implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -81,6 +83,12 @@ public class DailyRegistros implements Serializable {
     @Size(max = 16)
     @Column(name = "terminal_modifica")
     private String terminalModifica;
+    @Column(name = "fecha_hora_modifica")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date fechaHoraModifica;
+    @Size(max = 2048)
+    @Column(name = "descripcion")
+    private String descripcion;
     @JoinColumn(name = "daily_dias_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private DailyDias dailyDiasId;
@@ -180,6 +188,22 @@ public class DailyRegistros implements Serializable {
 
     public void setTerminalModifica(String terminalModifica) {
         this.terminalModifica = terminalModifica;
+    }
+
+    public Date getFechaHoraModifica() {
+        return fechaHoraModifica;
+    }
+
+    public void setFechaHoraModifica(Date fechaHoraModifica) {
+        this.fechaHoraModifica = fechaHoraModifica;
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
     }
 
     public DailyDias getDailyDiasId() {

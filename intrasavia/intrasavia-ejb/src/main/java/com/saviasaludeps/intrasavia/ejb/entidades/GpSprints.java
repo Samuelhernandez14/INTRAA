@@ -2,7 +2,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-
 package com.saviasaludeps.intrasavia.ejb.entidades;
 
 import java.io.Serializable;
@@ -296,5 +295,5 @@ public class GpSprints implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GpSprints[ id=" + id + " ]";
     }
-
+    
 }

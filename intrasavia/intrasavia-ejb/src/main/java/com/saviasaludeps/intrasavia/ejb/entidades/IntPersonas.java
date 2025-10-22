@@ -232,10 +232,6 @@ public class IntPersonas implements Serializable {
     @OneToMany(mappedBy = "personasId", fetch = FetchType.LAZY)
     private List<IntSistemaModulos> intSistemaModulosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId", fetch = FetchType.LAZY)
-    private List<DailyTareas> dailyTareasList;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasIdCrea", fetch = FetchType.LAZY)
-    private List<DailyTareas> dailyTareasList1;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId", fetch = FetchType.LAZY)
     private List<IntPersonaHistoricos> intPersonaHistoricosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "personasId", fetch = FetchType.LAZY)
     private List<IntPersonaNovedades> intPersonaNovedadesList;
@@ -682,24 +678,6 @@ public class IntPersonas implements Serializable {
 
     public void setIntSistemaModulosList(List<IntSistemaModulos> intSistemaModulosList) {
         this.intSistemaModulosList = intSistemaModulosList;
-    }
-
-    @XmlTransient
-    public List<DailyTareas> getDailyTareasList() {
-        return dailyTareasList;
-    }
-
-    public void setDailyTareasList(List<DailyTareas> dailyTareasList) {
-        this.dailyTareasList = dailyTareasList;
-    }
-
-    @XmlTransient
-    public List<DailyTareas> getDailyTareasList1() {
-        return dailyTareasList1;
-    }
-
-    public void setDailyTareasList1(List<DailyTareas> dailyTareasList1) {
-        this.dailyTareasList1 = dailyTareasList1;
     }
 
     @XmlTransient

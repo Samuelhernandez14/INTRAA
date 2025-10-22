@@ -9,12 +9,9 @@ import java.util.Date;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
-import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
 import javax.persistence.Table;
@@ -34,6 +31,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 @NamedQueries({
     @NamedQuery(name = "DailyTareas.findAll", query = "SELECT d FROM DailyTareas d"),
     @NamedQuery(name = "DailyTareas.findById", query = "SELECT d FROM DailyTareas d WHERE d.id = :id"),
+    @NamedQuery(name = "DailyTareas.findByPersonasId", query = "SELECT d FROM DailyTareas d WHERE d.personasId = :personasId"),
     @NamedQuery(name = "DailyTareas.findByEstado", query = "SELECT d FROM DailyTareas d WHERE d.estado = :estado"),
     @NamedQuery(name = "DailyTareas.findByNombre", query = "SELECT d FROM DailyTareas d WHERE d.nombre = :nombre"),
     @NamedQuery(name = "DailyTareas.findByRecurrencia", query = "SELECT d FROM DailyTareas d WHERE d.recurrencia = :recurrencia"),
@@ -41,16 +39,12 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "DailyTareas.findByDescripcion", query = "SELECT d FROM DailyTareas d WHERE d.descripcion = :descripcion"),
     @NamedQuery(name = "DailyTareas.findByFechaInicio", query = "SELECT d FROM DailyTareas d WHERE d.fechaInicio = :fechaInicio"),
     @NamedQuery(name = "DailyTareas.findByFechaFin", query = "SELECT d FROM DailyTareas d WHERE d.fechaFin = :fechaFin"),
-    @NamedQuery(name = "DailyTareas.findByFechaInicioReal", query = "SELECT d FROM DailyTareas d WHERE d.fechaInicioReal = :fechaInicioReal"),
-    @NamedQuery(name = "DailyTareas.findByFechaFinReal", query = "SELECT d FROM DailyTareas d WHERE d.fechaFinReal = :fechaFinReal"),
-    @NamedQuery(name = "DailyTareas.findByAvance", query = "SELECT d FROM DailyTareas d WHERE d.avance = :avance"),
-    @NamedQuery(name = "DailyTareas.findByPriorizacion", query = "SELECT d FROM DailyTareas d WHERE d.priorizacion = :priorizacion"),
-    @NamedQuery(name = "DailyTareas.findByMaeEstado", query = "SELECT d FROM DailyTareas d WHERE d.maeEstado = :maeEstado"),
     @NamedQuery(name = "DailyTareas.findByUsuarioCrea", query = "SELECT d FROM DailyTareas d WHERE d.usuarioCrea = :usuarioCrea"),
     @NamedQuery(name = "DailyTareas.findByTerminalCrea", query = "SELECT d FROM DailyTareas d WHERE d.terminalCrea = :terminalCrea"),
     @NamedQuery(name = "DailyTareas.findByFechaHoraCrea", query = "SELECT d FROM DailyTareas d WHERE d.fechaHoraCrea = :fechaHoraCrea"),
     @NamedQuery(name = "DailyTareas.findByUsuarioModifica", query = "SELECT d FROM DailyTareas d WHERE d.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "DailyTareas.findByTerminalModifica", query = "SELECT d FROM DailyTareas d WHERE d.terminalModifica = :terminalModifica")})
+    @NamedQuery(name = "DailyTareas.findByTerminalModifica", query = "SELECT d FROM DailyTareas d WHERE d.terminalModifica = :terminalModifica"),
+    @NamedQuery(name = "DailyTareas.findByFechaHoraModifica", query = "SELECT d FROM DailyTareas d WHERE d.fechaHoraModifica = :fechaHoraModifica")})
 public class DailyTareas implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -59,6 +53,10 @@ public class DailyTareas implements Serializable {
     @Basic(optional = false)
     @Column(name = "id")
     private Integer id;
+    @Basic(optional = false)
+    @NotNull
+    @Column(name = "personas_id")
+    private int personasId;
     @Column(name = "estado")
     private Integer estado;
     @Size(max = 256)
@@ -77,18 +75,6 @@ public class DailyTareas implements Serializable {
     @Column(name = "fecha_fin")
     @Temporal(TemporalType.DATE)
     private Date fechaFin;
-    @Column(name = "fecha_inicio_real")
-    @Temporal(TemporalType.DATE)
-    private Date fechaInicioReal;
-    @Column(name = "fecha_fin_real")
-    @Temporal(TemporalType.DATE)
-    private Date fechaFinReal;
-    @Column(name = "avance")
-    private Integer avance;
-    @Column(name = "priorizacion")
-    private Integer priorizacion;
-    @Column(name = "mae_estado")
-    private Integer maeEstado;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
@@ -110,12 +96,9 @@ public class DailyTareas implements Serializable {
     @Size(max = 16)
     @Column(name = "terminal_modifica")
     private String terminalModifica;
-    @JoinColumn(name = "personas_id", referencedColumnName = "id")
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    private IntPersonas personasId;
-    @JoinColumn(name = "personas_id_crea", referencedColumnName = "id")
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    private IntPersonas personasIdCrea;
+    @Column(name = "fecha_hora_modifica")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date fechaHoraModifica;
 
     public DailyTareas() {
     }
@@ -124,8 +107,9 @@ public class DailyTareas implements Serializable {
         this.id = id;
     }
 
-    public DailyTareas(Integer id, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public DailyTareas(Integer id, int personasId, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
+        this.personasId = personasId;
         this.usuarioCrea = usuarioCrea;
         this.terminalCrea = terminalCrea;
         this.fechaHoraCrea = fechaHoraCrea;
@@ -137,6 +121,14 @@ public class DailyTareas implements Serializable {
 
     public void setId(Integer id) {
         this.id = id;
+    }
+
+    public int getPersonasId() {
+        return personasId;
+    }
+
+    public void setPersonasId(int personasId) {
+        this.personasId = personasId;
     }
 
     public Integer getEstado() {
@@ -195,46 +187,6 @@ public class DailyTareas implements Serializable {
         this.fechaFin = fechaFin;
     }
 
-    public Date getFechaInicioReal() {
-        return fechaInicioReal;
-    }
-
-    public void setFechaInicioReal(Date fechaInicioReal) {
-        this.fechaInicioReal = fechaInicioReal;
-    }
-
-    public Date getFechaFinReal() {
-        return fechaFinReal;
-    }
-
-    public void setFechaFinReal(Date fechaFinReal) {
-        this.fechaFinReal = fechaFinReal;
-    }
-
-    public Integer getAvance() {
-        return avance;
-    }
-
-    public void setAvance(Integer avance) {
-        this.avance = avance;
-    }
-
-    public Integer getPriorizacion() {
-        return priorizacion;
-    }
-
-    public void setPriorizacion(Integer priorizacion) {
-        this.priorizacion = priorizacion;
-    }
-
-    public Integer getMaeEstado() {
-        return maeEstado;
-    }
-
-    public void setMaeEstado(Integer maeEstado) {
-        this.maeEstado = maeEstado;
-    }
-
     public String getUsuarioCrea() {
         return usuarioCrea;
     }
@@ -275,20 +227,12 @@ public class DailyTareas implements Serializable {
         this.terminalModifica = terminalModifica;
     }
 
-    public IntPersonas getPersonasId() {
-        return personasId;
+    public Date getFechaHoraModifica() {
+        return fechaHoraModifica;
     }
 
-    public void setPersonasId(IntPersonas personasId) {
-        this.personasId = personasId;
-    }
-
-    public IntPersonas getPersonasIdCrea() {
-        return personasIdCrea;
-    }
-
-    public void setPersonasIdCrea(IntPersonas personasIdCrea) {
-        this.personasIdCrea = personasIdCrea;
+    public void setFechaHoraModifica(Date fechaHoraModifica) {
+        this.fechaHoraModifica = fechaHoraModifica;
     }
 
     @Override

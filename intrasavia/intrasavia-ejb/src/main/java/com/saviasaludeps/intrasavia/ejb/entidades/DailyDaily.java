@@ -45,7 +45,8 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "DailyDaily.findByTerminalCrea", query = "SELECT d FROM DailyDaily d WHERE d.terminalCrea = :terminalCrea"),
     @NamedQuery(name = "DailyDaily.findByFechaHoraCrea", query = "SELECT d FROM DailyDaily d WHERE d.fechaHoraCrea = :fechaHoraCrea"),
     @NamedQuery(name = "DailyDaily.findByUsuarioModifica", query = "SELECT d FROM DailyDaily d WHERE d.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "DailyDaily.findByTerminalModifica", query = "SELECT d FROM DailyDaily d WHERE d.terminalModifica = :terminalModifica")})
+    @NamedQuery(name = "DailyDaily.findByTerminalModifica", query = "SELECT d FROM DailyDaily d WHERE d.terminalModifica = :terminalModifica"),
+    @NamedQuery(name = "DailyDaily.findByFechaHoraModifica", query = "SELECT d FROM DailyDaily d WHERE d.fechaHoraModifica = :fechaHoraModifica")})
 public class DailyDaily implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -84,6 +85,9 @@ public class DailyDaily implements Serializable {
     @Size(max = 16)
     @Column(name = "terminal_modifica")
     private String terminalModifica;
+    @Column(name = "fecha_hora_modifica")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date fechaHoraModifica;
     @JoinColumn(name = "int_areas_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private IntAreas intAreasId;
@@ -174,6 +178,14 @@ public class DailyDaily implements Serializable {
 
     public void setTerminalModifica(String terminalModifica) {
         this.terminalModifica = terminalModifica;
+    }
+
+    public Date getFechaHoraModifica() {
+        return fechaHoraModifica;
+    }
+
+    public void setFechaHoraModifica(Date fechaHoraModifica) {
+        this.fechaHoraModifica = fechaHoraModifica;
     }
 
     public IntAreas getIntAreasId() {

@@ -39,11 +39,15 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "DailyDias.findAll", query = "SELECT d FROM DailyDias d"),
     @NamedQuery(name = "DailyDias.findById", query = "SELECT d FROM DailyDias d WHERE d.id = :id"),
     @NamedQuery(name = "DailyDias.findByFecha", query = "SELECT d FROM DailyDias d WHERE d.fecha = :fecha"),
+    @NamedQuery(name = "DailyDias.findByMaeEstadoValor", query = "SELECT d FROM DailyDias d WHERE d.maeEstadoValor = :maeEstadoValor"),
+    @NamedQuery(name = "DailyDias.findByMaeEstadoCodigo", query = "SELECT d FROM DailyDias d WHERE d.maeEstadoCodigo = :maeEstadoCodigo"),
+    @NamedQuery(name = "DailyDias.findByMaeEstadoId", query = "SELECT d FROM DailyDias d WHERE d.maeEstadoId = :maeEstadoId"),
     @NamedQuery(name = "DailyDias.findByUsuarioCrea", query = "SELECT d FROM DailyDias d WHERE d.usuarioCrea = :usuarioCrea"),
     @NamedQuery(name = "DailyDias.findByTerminalCrea", query = "SELECT d FROM DailyDias d WHERE d.terminalCrea = :terminalCrea"),
     @NamedQuery(name = "DailyDias.findByFechaHoraCrea", query = "SELECT d FROM DailyDias d WHERE d.fechaHoraCrea = :fechaHoraCrea"),
     @NamedQuery(name = "DailyDias.findByUsuarioModifica", query = "SELECT d FROM DailyDias d WHERE d.usuarioModifica = :usuarioModifica"),
-    @NamedQuery(name = "DailyDias.findByTerminalModifica", query = "SELECT d FROM DailyDias d WHERE d.terminalModifica = :terminalModifica")})
+    @NamedQuery(name = "DailyDias.findByTerminalModifica", query = "SELECT d FROM DailyDias d WHERE d.terminalModifica = :terminalModifica"),
+    @NamedQuery(name = "DailyDias.findByFechaHoraModifica", query = "SELECT d FROM DailyDias d WHERE d.fechaHoraModifica = :fechaHoraModifica")})
 public class DailyDias implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -55,6 +59,14 @@ public class DailyDias implements Serializable {
     @Column(name = "fecha")
     @Temporal(TemporalType.DATE)
     private Date fecha;
+    @Size(max = 128)
+    @Column(name = "mae_estado_valor")
+    private String maeEstadoValor;
+    @Size(max = 8)
+    @Column(name = "mae_estado_codigo")
+    private String maeEstadoCodigo;
+    @Column(name = "mae_estado_id")
+    private Integer maeEstadoId;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
@@ -76,6 +88,9 @@ public class DailyDias implements Serializable {
     @Size(max = 16)
     @Column(name = "terminal_modifica")
     private String terminalModifica;
+    @Column(name = "fecha_hora_modifica")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date fechaHoraModifica;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "dailyDiasId", fetch = FetchType.LAZY)
     private List<DailyRegistros> dailyRegistrosList;
     @JoinColumn(name = "daily_daily_id", referencedColumnName = "id")
@@ -113,6 +128,30 @@ public class DailyDias implements Serializable {
 
     public void setFecha(Date fecha) {
         this.fecha = fecha;
+    }
+
+    public String getMaeEstadoValor() {
+        return maeEstadoValor;
+    }
+
+    public void setMaeEstadoValor(String maeEstadoValor) {
+        this.maeEstadoValor = maeEstadoValor;
+    }
+
+    public String getMaeEstadoCodigo() {
+        return maeEstadoCodigo;
+    }
+
+    public void setMaeEstadoCodigo(String maeEstadoCodigo) {
+        this.maeEstadoCodigo = maeEstadoCodigo;
+    }
+
+    public Integer getMaeEstadoId() {
+        return maeEstadoId;
+    }
+
+    public void setMaeEstadoId(Integer maeEstadoId) {
+        this.maeEstadoId = maeEstadoId;
     }
 
     public String getUsuarioCrea() {
@@ -153,6 +192,14 @@ public class DailyDias implements Serializable {
 
     public void setTerminalModifica(String terminalModifica) {
         this.terminalModifica = terminalModifica;
+    }
+
+    public Date getFechaHoraModifica() {
+        return fechaHoraModifica;
+    }
+
+    public void setFechaHoraModifica(Date fechaHoraModifica) {
+        this.fechaHoraModifica = fechaHoraModifica;
     }
 
     @XmlTransient
