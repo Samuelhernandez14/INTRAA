@@ -166,8 +166,7 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
     private void modificarDiasDelDaily(DailyDailyBean bean) {
         try {
             for (DailyDia dia : bean.getDiasModificar()) {
-                dia.setUsuarioModifica(bean.getConexion().getUsuario().getUsuarioNombre());
-                dia.setTerminalModifica(bean.getConexion().getIp());
+                bean.auditoriaModificar(dia);
                 getDailyDiaRemoto().actualizar(dia);
             }
         } catch (Exception e) {

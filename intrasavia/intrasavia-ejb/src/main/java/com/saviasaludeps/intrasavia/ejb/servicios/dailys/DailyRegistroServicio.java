@@ -32,14 +32,14 @@ import javax.persistence.Query;
 @Remote(DailyRegistroRemoto.class)
 @Local(DailyRegistroLocal.class)
 public class DailyRegistroServicio extends GenericoServicio implements DailyRegistroLocal, DailyRegistroRemoto {
-    
+
     @Override
     public int consultarCantidadLista(ParamConsulta paramConsulta) throws java.lang.Exception {
         int cant = 0;
         try {
             String strQuery = "SELECT COUNT(d) FROM DailyRegistros d"
                     + "WHERE 1 = 1";
-            
+
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
@@ -55,9 +55,9 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
                     }
                 }
             }
-            
+
             Query query = getEntityManager().createQuery(strQuery);
-            
+
             cant = (int) (long) query.getSingleResult();
         } catch (NoResultException e) {
             cant = 0;
@@ -66,17 +66,17 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
         } finally {
             cerrarEntityManager();
         }
-        
+
         return cant;
     }
-    
+
     @Override
     public List<DailyRegistro> consultarLista(ParamConsulta paramConsulta) throws java.lang.Exception {
         List<DailyRegistro> listResult = new ArrayList();
         try {
-            String strQuery = " FROM DailyRegistros d"
-                    + "WHERE 1 = 1";
-            
+            String strQuery = " FROM DailyRegistros d "
+                    + " WHERE 1 = 1 ";
+
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
@@ -92,28 +92,28 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
                     }
                 }
             }
-            
-            strQuery += "ORDER BY ";
+
+            strQuery += " ORDER BY ";
             if (paramConsulta.getOrden() != null) {
                 strQuery += "d." + paramConsulta.getOrden() + " "
                         + (paramConsulta.isAscendente() ? "DESC" : "ASC");
             } else {
-                strQuery += "d.DESC";
+                strQuery += "d.id DESC";
             }
-            
+
             Query query = getEntityManager().createQuery(strQuery);
-            
+
             List<DailyRegistros> list = query
                     .setFirstResult(paramConsulta.getPrimerRegistro())
                     .setMaxResults(paramConsulta.getRegistrosPagina())
                     .getResultList();
-            
+
             for (DailyRegistros per : list) {
                 DailyRegistro dailyRegistro = castEntidadNegocio(per);
                 listResult.add(dailyRegistro);
-                
+
             }
-            
+
             listResult = new ArrayList();
         } catch (NoResultException e) {
             listResult = new ArrayList();
@@ -123,29 +123,29 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
             cerrarEntityManager();
         }
         return listResult;
-        
+
     }
-    
+
     @Override
     public DailyRegistro consultar(int id) throws java.lang.Exception {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
-    
+
     @Override
     public int insertar(DailyRegistro obj) throws java.lang.Exception {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
-    
+
     @Override
     public void actualizar(DailyRegistro obj) throws java.lang.Exception {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
-    
+
     @Override
     public DailyRegistro eliminar(int id) throws java.lang.Exception {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
-    
+
     public static DailyRegistro castEntidadNegocio(DailyRegistros per) {
         DailyRegistro obj = new DailyRegistro();
         obj.setId(per.getId());
@@ -154,15 +154,15 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
         if (per.getDailyDiasId() != null) {
             obj.setDailyDia(castEntidadNegocio(per.getDailyDiasId()));
         }
-        
+
         if (per.getGnUsuariosId() != null) {
             obj.setUsuario(new Usuario(per.getGnUsuariosId().getId()));
-            
+
         }
         return obj;
-        
+
     }
-    
+
     public static DailyDia castEntidadNegocio(DailyDias per) {
         DailyDia obj = new DailyDia();
         obj.setId(per.getId());
@@ -170,34 +170,30 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
         if (per.getIntAreasId() != null) {
             obj.setArea(castEntidadNegocio(per.getIntAreasId()));
         }
-        
+
         if (per.getDailyDailyId() != null) {
             obj.setDailyDaily(new DailyDailys(per.getDailyDailyId().getId()));
         }
-        
+
         return obj;
     }
-    
+
     public static Area castEntidadNegocio(IntAreas per) {
-        
+
         Area obj = new Area();
         obj.setId(per.getId());
         obj.setNombre(per.getNombre());
         obj.setDescripcion(per.getDescripcion());
         return obj;
-        
+
     }
-    
+
     public static DailyDailys castEntidadNegocio(DailyDailys per) {
         DailyDailys obj = new DailyDailys();
         obj.setId(per.getId());
         obj.setDias(per.getDias());
-//        if (per.getArea() != null) {
-//            obj.setArea(castEntidadNegocio(per.getArea())));
-//        }
         obj.setPeriodicidad(per.getPeriodicidad());
         return obj;
     }
-    
-    
+
 }

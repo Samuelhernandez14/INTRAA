@@ -80,9 +80,6 @@
                         </f:facet>
                         <h:outputText value="#{obj.estadoString}"/>
                     </p:column>
-                    <p:column colspan="1" rowspan="1" headerText="Avance" >
-                        <h:outputText value="#{obj.avance.toString()}"/>
-                    </p:column>
                     <p:column colspan="1" rowspan="1" sortBy="#{obj.fechaInicio}"  headerText="Inicio" >
                         <h:outputText value="#{obj.fechaInicio}">
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota" />

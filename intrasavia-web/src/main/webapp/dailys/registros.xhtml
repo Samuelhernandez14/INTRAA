@@ -22,7 +22,11 @@
                 </p:row>
                 <p:toolbar>
                     <f:facet name="right">
-                        <p:commandButton rendered="#{dailyRegistroBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{dailyRegistroBean.refrescar()}" icon="ui-icon-refresh"/>
+                        <div class="grid mt-3">
+                            <div class="col-12">
+                                <p:commandButton value="Add new row"/>
+                            </div>
+                        </div>                       
                         <p:commandButton rendered="#{dailyRegistroBean.accionCrear}" title="Crear" actionListener="#{dailyRegistroBean.crear}" icon="ui-icon-document"/>
                     </f:facet>
                 </p:toolbar>
@@ -32,7 +36,7 @@
                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                              rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
                              widgetVar="tablaWidget" 
-                             rowKey="#{obj.id}" reflow="true">
+                             rowKey="#{obj.id}" reflow="true" editable="true">
                     <p:column headerText="Dia">
                         <h:outputText value="#{obj.dailyDia.fecha}"/>
                     </p:column>

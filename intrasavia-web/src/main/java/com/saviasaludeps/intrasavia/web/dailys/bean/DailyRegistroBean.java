@@ -14,6 +14,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import org.primefaces.PrimeFaces;
@@ -90,6 +91,11 @@ public class DailyRegistroBean extends Url {
         }
     }
 
+    @PostConstruct
+    public void postConstruct() {
+        listar();
+    }
+
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
         getDailyRegistroServicio().Accion(this);
@@ -99,8 +105,8 @@ public class DailyRegistroBean extends Url {
         super.setAccion(Url.ACCION_LISTAR);
         procesoFinal();
     }
-    
-    public void crear(){
+
+    public void crear() {
         super.setAccion(Url.ACCION_CREAR);
     }
 

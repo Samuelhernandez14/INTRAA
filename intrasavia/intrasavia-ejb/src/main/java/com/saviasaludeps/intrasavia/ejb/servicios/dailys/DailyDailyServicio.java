@@ -174,8 +174,9 @@ public class DailyDailyServicio extends GenericoServicio implements DailyDailyLo
                     + " dias = :dias, "
                     + " intAreasId = :intAreasId, "
                     + " usuarioModifica = :usuarioModifica, "
+                    + " terminalModifica = :terminalModifica, "
+                    + " fechaHoraModifica = :fechaHoraModifica, "
                     + " terminalModifica = :terminalModifica "
-                    // + " fechaHoraModifica = :fechaHoraModifica "
                     + " WHERE id = :id";
 
             Query query = getEntityManager().createQuery(hql);
@@ -187,6 +188,9 @@ public class DailyDailyServicio extends GenericoServicio implements DailyDailyLo
 
             query.setParameter("usuarioModifica", obj.getUsuarioModifica());
             query.setParameter("terminalModifica", obj.getTerminalModifica());
+            query.setParameter("fechaHoraModifica", obj.getFechaHoraModifica());
+            query.setParameter("fechaHoraModifica", obj.getFechaHoraModifica());
+
             query.setParameter("id", obj.getId());
 
             query.executeUpdate();
