@@ -9,9 +9,12 @@ import java.util.Date;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
 import javax.persistence.Table;
@@ -31,7 +34,6 @@ import javax.xml.bind.annotation.XmlRootElement;
 @NamedQueries({
     @NamedQuery(name = "DailyTareas.findAll", query = "SELECT d FROM DailyTareas d"),
     @NamedQuery(name = "DailyTareas.findById", query = "SELECT d FROM DailyTareas d WHERE d.id = :id"),
-    @NamedQuery(name = "DailyTareas.findByPersonasId", query = "SELECT d FROM DailyTareas d WHERE d.personasId = :personasId"),
     @NamedQuery(name = "DailyTareas.findByEstado", query = "SELECT d FROM DailyTareas d WHERE d.estado = :estado"),
     @NamedQuery(name = "DailyTareas.findByNombre", query = "SELECT d FROM DailyTareas d WHERE d.nombre = :nombre"),
     @NamedQuery(name = "DailyTareas.findByRecurrencia", query = "SELECT d FROM DailyTareas d WHERE d.recurrencia = :recurrencia"),
@@ -53,10 +55,6 @@ public class DailyTareas implements Serializable {
     @Basic(optional = false)
     @Column(name = "id")
     private Integer id;
-    @Basic(optional = false)
-    @NotNull
-    @Column(name = "personas_id")
-    private int personasId;
     @Column(name = "estado")
     private Integer estado;
     @Size(max = 256)
@@ -99,6 +97,9 @@ public class DailyTareas implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
+    @JoinColumn(name = "personas_id", referencedColumnName = "id")
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    private IntPersonas personasId;
 
     public DailyTareas() {
     }
@@ -107,9 +108,8 @@ public class DailyTareas implements Serializable {
         this.id = id;
     }
 
-    public DailyTareas(Integer id, int personasId, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
+    public DailyTareas(Integer id, String usuarioCrea, String terminalCrea, Date fechaHoraCrea) {
         this.id = id;
-        this.personasId = personasId;
         this.usuarioCrea = usuarioCrea;
         this.terminalCrea = terminalCrea;
         this.fechaHoraCrea = fechaHoraCrea;
@@ -121,14 +121,6 @@ public class DailyTareas implements Serializable {
 
     public void setId(Integer id) {
         this.id = id;
-    }
-
-    public int getPersonasId() {
-        return personasId;
-    }
-
-    public void setPersonasId(int personasId) {
-        this.personasId = personasId;
     }
 
     public Integer getEstado() {
@@ -233,6 +225,14 @@ public class DailyTareas implements Serializable {
 
     public void setFechaHoraModifica(Date fechaHoraModifica) {
         this.fechaHoraModifica = fechaHoraModifica;
+    }
+
+    public IntPersonas getPersonasId() {
+        return personasId;
+    }
+
+    public void setPersonasId(IntPersonas personasId) {
+        this.personasId = personasId;
     }
 
     @Override
