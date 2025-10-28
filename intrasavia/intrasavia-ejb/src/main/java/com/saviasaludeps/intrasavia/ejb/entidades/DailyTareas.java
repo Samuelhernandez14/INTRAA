@@ -6,6 +6,7 @@ package com.saviasaludeps.intrasavia.ejb.entidades;
 
 import java.io.Serializable;
 import java.util.Date;
+import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -17,12 +18,14 @@ import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
@@ -97,6 +100,10 @@ public class DailyTareas implements Serializable {
     @Column(name = "fecha_hora_modifica")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaHoraModifica;
+    @OneToMany(mappedBy = "dailyTareasIdHace", fetch = FetchType.LAZY)
+    private List<DailyRegistros> dailyRegistrosList;
+    @OneToMany(mappedBy = "dailyTareasIdHice", fetch = FetchType.LAZY)
+    private List<DailyRegistros> dailyRegistrosList1;
     @JoinColumn(name = "personas_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private IntPersonas personasId;
@@ -225,6 +232,24 @@ public class DailyTareas implements Serializable {
 
     public void setFechaHoraModifica(Date fechaHoraModifica) {
         this.fechaHoraModifica = fechaHoraModifica;
+    }
+
+    @XmlTransient
+    public List<DailyRegistros> getDailyRegistrosList() {
+        return dailyRegistrosList;
+    }
+
+    public void setDailyRegistrosList(List<DailyRegistros> dailyRegistrosList) {
+        this.dailyRegistrosList = dailyRegistrosList;
+    }
+
+    @XmlTransient
+    public List<DailyRegistros> getDailyRegistrosList1() {
+        return dailyRegistrosList1;
+    }
+
+    public void setDailyRegistrosList1(List<DailyRegistros> dailyRegistrosList1) {
+        this.dailyRegistrosList1 = dailyRegistrosList1;
     }
 
     public IntPersonas getPersonasId() {

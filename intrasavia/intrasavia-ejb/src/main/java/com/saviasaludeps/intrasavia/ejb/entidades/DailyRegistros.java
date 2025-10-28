@@ -35,8 +35,6 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "DailyRegistros.findAll", query = "SELECT d FROM DailyRegistros d"),
     @NamedQuery(name = "DailyRegistros.findById", query = "SELECT d FROM DailyRegistros d WHERE d.id = :id"),
     @NamedQuery(name = "DailyRegistros.findByTipo", query = "SELECT d FROM DailyRegistros d WHERE d.tipo = :tipo"),
-    @NamedQuery(name = "DailyRegistros.findByHice", query = "SELECT d FROM DailyRegistros d WHERE d.hice = :hice"),
-    @NamedQuery(name = "DailyRegistros.findByHace", query = "SELECT d FROM DailyRegistros d WHERE d.hace = :hace"),
     @NamedQuery(name = "DailyRegistros.findByImpedimento", query = "SELECT d FROM DailyRegistros d WHERE d.impedimento = :impedimento"),
     @NamedQuery(name = "DailyRegistros.findByUsuarioCrea", query = "SELECT d FROM DailyRegistros d WHERE d.usuarioCrea = :usuarioCrea"),
     @NamedQuery(name = "DailyRegistros.findByTerminalCrea", query = "SELECT d FROM DailyRegistros d WHERE d.terminalCrea = :terminalCrea"),
@@ -55,10 +53,6 @@ public class DailyRegistros implements Serializable {
     private Integer id;
     @Column(name = "tipo")
     private Integer tipo;
-    @Column(name = "hice")
-    private Integer hice;
-    @Column(name = "hace")
-    private Integer hace;
     @Size(max = 256)
     @Column(name = "impedimento")
     private String impedimento;
@@ -92,6 +86,12 @@ public class DailyRegistros implements Serializable {
     @JoinColumn(name = "daily_dias_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private DailyDias dailyDiasId;
+    @JoinColumn(name = "daily_tareas_id_hace", referencedColumnName = "id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private DailyTareas dailyTareasIdHace;
+    @JoinColumn(name = "daily_tareas_id_hice", referencedColumnName = "id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private DailyTareas dailyTareasIdHice;
     @JoinColumn(name = "gn_usuarios_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private GnUsuarios gnUsuariosId;
@@ -124,22 +124,6 @@ public class DailyRegistros implements Serializable {
 
     public void setTipo(Integer tipo) {
         this.tipo = tipo;
-    }
-
-    public Integer getHice() {
-        return hice;
-    }
-
-    public void setHice(Integer hice) {
-        this.hice = hice;
-    }
-
-    public Integer getHace() {
-        return hace;
-    }
-
-    public void setHace(Integer hace) {
-        this.hace = hace;
     }
 
     public String getImpedimento() {
@@ -212,6 +196,22 @@ public class DailyRegistros implements Serializable {
 
     public void setDailyDiasId(DailyDias dailyDiasId) {
         this.dailyDiasId = dailyDiasId;
+    }
+
+    public DailyTareas getDailyTareasIdHace() {
+        return dailyTareasIdHace;
+    }
+
+    public void setDailyTareasIdHace(DailyTareas dailyTareasIdHace) {
+        this.dailyTareasIdHace = dailyTareasIdHace;
+    }
+
+    public DailyTareas getDailyTareasIdHice() {
+        return dailyTareasIdHice;
+    }
+
+    public void setDailyTareasIdHice(DailyTareas dailyTareasIdHice) {
+        this.dailyTareasIdHice = dailyTareasIdHice;
     }
 
     public GnUsuarios getGnUsuariosId() {
