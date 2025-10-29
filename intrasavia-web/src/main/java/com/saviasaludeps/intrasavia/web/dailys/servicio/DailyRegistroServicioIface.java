@@ -12,4 +12,9 @@ import com.saviasaludeps.intrasavia.web.dailys.bean.DailyRegistroBean;
  */
 public interface DailyRegistroServicioIface {
     void Accion(DailyRegistroBean bean);
+    /**
+     *  Cargar filtros
+     * @param bean
+     */
+    void cargaInial(DailyRegistroBean bean);
 }

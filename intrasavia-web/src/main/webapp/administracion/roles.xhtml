@@ -85,12 +85,13 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
-                        <p:commandButton rendered="#{rolBean.accionVer}" title="Ver" actionListener="#{rolBean.ver(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{rolBean.accionEditar}" title="Editar" actionListener="#{rolBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                        <p:commandButton rendered="#{rolBean.accionVer}" title="Ver" actionListener="#{rolBean.ver(obj.id)}" icon="pi pi-search
+"/>
+                        <p:commandButton rendered="#{rolBean.accionEditar}" title="Editar" actionListener="#{rolBean.editar(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
                         <p:commandButton rendered="#{rolBean.accionAdicional1}" title="Restaurar Contraseña" action="#{rolBean.restaurarContrasena(obj.id)}" icon="ui-icon-unlocked">
                             <p:confirm header="Confirmación" message="Está seguro que desea restaurar la contraseña para este usuario?" icon="ui-icon-alert" />
                         </p:commandButton>
-                        <p:commandButton rendered="#{rolBean.accionBorrar}" title="Borrar" action="#{rolBean.borrar(obj.id)}" icon="ui-icon-trash">
+                        <p:commandButton rendered="#{rolBean.accionBorrar}" title="Borrar" action="#{rolBean.borrar(obj.id)}"icon="pi pi-trash" class="boton-normal btn1">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
                     </p:column>

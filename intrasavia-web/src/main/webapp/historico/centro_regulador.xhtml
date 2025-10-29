@@ -35,7 +35,8 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
-                        <p:commandButton rendered="#{centroReguladorBean.accionVer}" title="Ver" actionListener="#{centroReguladorBean.ver(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{centroReguladorBean.accionVer}" title="Ver" actionListener="#{centroReguladorBean.ver(obj.id)}" icon="pi pi-search
+"/>
                         <p:commandButton rendered="#{centroReguladorBean.accionAdicional1}" title="Ver bitácora" actionListener="#{centroReguladorBean.verBitacora(obj.id)}" icon="ui-icon-bookmark"/>
                         <p:commandButton rendered="#{centroReguladorBean.accionAdicional2}" title="Archivos anexos" actionListener="#{centroReguladorBean.verArchivosAnexos(obj.id)}" icon="ui-icon-lightbulb"/>
                     </p:column>

@@ -598,7 +598,7 @@
                                     </h:outputText>
                                 </p:column>
                                 <p:column headerText="Acciones">
-                                    <p:commandButton title="Borrar" action="#{kanbanBean.retirarAdjunto(adjunto.idInsertar)}" icon="ui-icon-trash" update="tablaAdjuntos" immediate="true">
+                                    <p:commandButton title="Borrar" action="#{kanbanBean.retirarAdjunto(adjunto.idInsertar)}"icon="pi pi-trash" class="boton-normal btn1" update="tablaAdjuntos" immediate="true">
                                         <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                                     </p:commandButton>
                                 </p:column>

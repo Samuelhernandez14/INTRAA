@@ -166,6 +166,7 @@ public class DailyTareaServicio extends GenericoServicio implements DailyTareaLo
                     + "fechaInicio = :fechaInicio, "
                     + "fechaFin = :fechaFin, "
                     + "usuarioModifica = :usuarioModifica, "
+                    + "fechaHoraModifica = :fechaHoraModifica,"
                     + "terminalModifica = :terminalModifica";
 
             if (obj.getPersona() != null && obj.getPersona().getId() > 0) {
@@ -184,7 +185,8 @@ public class DailyTareaServicio extends GenericoServicio implements DailyTareaLo
 
             query.setParameter("usuarioModifica", obj.getUsuarioModifica());
             query.setParameter("terminalModifica", obj.getTerminalModifica());
-
+            query.setParameter("fechaHoraModifica", obj.getFechaHoraModifica());
+            
             if (obj.getPersona() != null && obj.getPersona().getId() > 0) {
                 // Pasar referencia a la entidad
                 IntPersonas personaRef = getEntityManager().getReference(IntPersonas.class, obj.getPersona().getId());
@@ -269,9 +271,8 @@ public class DailyTareaServicio extends GenericoServicio implements DailyTareaLo
         obj.setRecurrencia(per.getRecurrencia());
         obj.setRecurrenciaDuracion(per.getRecurrenciaDuracionTarea());
         // Personas 
-        if (per.getPersonasId() != 0) {
-            // obj.setPersona(castEntidadNegocio(per.getPersonasId()));
-
+        if (per.getPersonasId() != null) {
+            obj.setPersona(castEntidadNegocio(per.getPersonasId()));
         }
 
         // Auditoria
@@ -284,14 +285,14 @@ public class DailyTareaServicio extends GenericoServicio implements DailyTareaLo
         return obj;
     }
 
-    public static IntPersonas castEntidadNegocio(Persona per) {
-        IntPersonas persona = new IntPersonas();
+    public static Persona castEntidadNegocio(IntPersonas per) {
+        Persona persona = new Persona();
         persona.setId(per.getId());
         persona.setNombreCompleto(per.getNombreCompleto());
         persona.setNombres(per.getNombres());
         persona.setApellidos(per.getApellidos());
-        if (per.getArea() != null) {
-            persona.setAreasId(castEntidadNegocio(per.getArea()));
+        if (per.getAreasId() != null) {
+            persona.setArea(castEntidadNegocio(per.getAreasId()));
         }
         persona.setCelular(per.getCelular());
         persona.setCorreoElectronico(per.getCorreoElectronico());
@@ -299,9 +300,9 @@ public class DailyTareaServicio extends GenericoServicio implements DailyTareaLo
         return persona;
     }
 
-    public static IntAreas castEntidadNegocio(Area per) {
+    public static Area castEntidadNegocio(IntAreas per) {
 
-        IntAreas obj = new IntAreas();
+        Area obj = new Area();
         obj.setId(per.getId());
         obj.setNombre(per.getNombre());
         obj.setDescripcion(per.getDescripcion());
@@ -330,10 +331,8 @@ public class DailyTareaServicio extends GenericoServicio implements DailyTareaLo
         entidad.setFechaInicio(obj.getFechaInicio());
         entidad.setFechaFin(obj.getFechaFin());
 
-        if (obj.getPersona() != null && obj.getPersona().getId() != null) {
-            IntPersonas persona = new IntPersonas();
-            persona.setId(obj.getPersona().getId());
-            entidad.setPersonasId(persona.getId());
+        if (obj.getPersona() != null) {
+            entidad.setPersonasId(castNegocioEntidad(obj.getPersona()));
         }
 
         // Campos de auditoría
@@ -344,6 +343,23 @@ public class DailyTareaServicio extends GenericoServicio implements DailyTareaLo
         entidad.setTerminalModifica(obj.getTerminalModifica());
         entidad.setFechaHoraModifica(obj.getFechaHoraModifica());
 
+        return entidad;
+    }
+
+    public static IntPersonas castNegocioEntidad(Persona obj) {
+        if (obj == null) {
+            return null;
+        }
+        IntPersonas entidad = new IntPersonas();
+        entidad.setId(obj.getId());
+        entidad.setNombreCompleto(obj.getNombreCompleto());
+        entidad.setNombres(obj.getNombres());
+        entidad.setApellidos(obj.getApellidos());
+        if (obj.getArea() != null) {
+            IntAreas area = new IntAreas();
+            area.setId(obj.getArea().getId());
+            entidad.setAreasId(area);
+        }
         return entidad;
     }
 

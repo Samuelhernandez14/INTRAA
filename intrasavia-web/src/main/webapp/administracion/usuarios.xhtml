@@ -100,12 +100,13 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
-                        <p:commandButton rendered="#{usuarioBean.accionVer}" title="Ver" actionListener="#{usuarioBean.ver(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{usuarioBean.accionEditar}" title="Editar" actionListener="#{usuarioBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                        <p:commandButton rendered="#{usuarioBean.accionVer}" title="Ver" actionListener="#{usuarioBean.ver(obj.id)}" icon="pi pi-search
+"/>
+                        <p:commandButton rendered="#{usuarioBean.accionEditar}" title="Editar" actionListener="#{usuarioBean.editar(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
                         <p:commandButton rendered="#{usuarioBean.accionAdicional1}" title="Restaurar Contraseña" action="#{usuarioBean.restaurarContrasena(obj.id)}" icon="ui-icon-unlocked">
                             <p:confirm header="Confirmación" message="Está seguro que desea restaurar la contraseña para este usuario?" icon="ui-icon-alert" />
                         </p:commandButton>
-                        <p:commandButton rendered="#{usuarioBean.accionBorrar}" title="Borrar" action="#{usuarioBean.borrar(obj.id)}" icon="ui-icon-trash">
+                        <p:commandButton rendered="#{usuarioBean.accionBorrar}" title="Borrar" action="#{usuarioBean.borrar(obj.id)}"icon="pi pi-trash" class="boton-normal btn1">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
                     </p:column>

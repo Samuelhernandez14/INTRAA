@@ -8,6 +8,7 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.dailys.DailyDailys;
 import com.saviasaludeps.intrasavia.dominio.dailys.DailyDia;
 import com.saviasaludeps.intrasavia.dominio.dailys.DailyRegistro;
+import com.saviasaludeps.intrasavia.dominio.dailys.DailyTarea;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.ejb.entidades.DailyDias;
@@ -38,7 +39,7 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
         int cant = 0;
         try {
             String strQuery = "SELECT COUNT(d) FROM DailyRegistros d"
-                    + "WHERE 1 = 1";
+                    + " WHERE 1 = 1";
 
             if (paramConsulta.getFiltros() != null) {
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
@@ -114,7 +115,6 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
 
             }
 
-            listResult = new ArrayList();
         } catch (NoResultException e) {
             listResult = new ArrayList();
         } catch (Exception e) {
@@ -124,6 +124,42 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
         }
         return listResult;
 
+    }
+
+    @Override
+    public int consultarCantidadListaTodos(ParamConsulta paramConsulta) throws java.lang.Exception {
+        int cant = 0;
+        try {
+            String strQuery = "SELECT COUNT(d) FROM DailyRegistros d"
+                    + "WHERE 1 = 1";
+
+            if (paramConsulta.getFiltros() != null) {
+                for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
+                    switch ((String) e.getKey()) {
+                        case "dailyDiasId":
+                            strQuery += "AND  d.dailyDiasId.id" + (String) e.getValue() + "";
+                            break;
+                    }
+                }
+            }
+
+            Query query = getEntityManager().createQuery(strQuery);
+
+            cant = (int) (long) query.getSingleResult();
+        } catch (NoResultException e) {
+            cant = 0;
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+
+        return cant;
+    }
+
+    @Override
+    public List<DailyRegistro> consultarListaTodos(ParamConsulta paramConsulta) throws java.lang.Exception {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 
     @Override
@@ -159,6 +195,7 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
             obj.setUsuario(new Usuario(per.getGnUsuariosId().getId()));
 
         }
+
         return obj;
 
     }

@@ -5,6 +5,8 @@
 package com.saviasaludeps.intrasavia.web.dailys.bean;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
+import com.saviasaludeps.intrasavia.dominio.dailys.DailyDailys;
+import com.saviasaludeps.intrasavia.dominio.dailys.DailyDia;
 import com.saviasaludeps.intrasavia.dominio.dailys.DailyRegistro;
 import com.saviasaludeps.intrasavia.dominio.dailys.DailyTarea;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
@@ -42,6 +44,25 @@ public class DailyRegistroBean extends Url {
     private LazyDataModel<DailyTarea> lazyTarea;
     private DailyTarea dailyTarea;
 
+    // Dailys 
+    private ParamConsulta paramConsultaDailys;
+    private List<DailyDailys> listaDailys;
+    private HashMap<Integer, DailyDailys> hashDailys;
+    private LazyDataModel<DailyDailys> lazyDailys;
+    private DailyDailys dailyDailys;
+    private int dailySeleccionado;
+
+    // Dias
+    private ParamConsulta paramConsultaDias;
+    private List<DailyDia> listaDias;
+    private HashMap<Integer, DailyDia> hashDias;
+    private LazyDataModel<DailyDia> lazyDias;
+    private DailyDia dailyDias;
+    private int diaSeleccionado;
+
+    // Boton agregar registro
+    private boolean agregarRegistro = false;
+
     public DailyRegistroBean() {
         this.objeto = new DailyRegistro();
         Modulo mod = super.validarModulo(Modulo.ID_DAILY_REGISTROS);
@@ -77,27 +98,97 @@ public class DailyRegistroBean extends Url {
                 private List<DailyTarea> listaTareas;
 
                 @Override
-                public int count(Map<String, FilterMeta> filterBy) {
-                    throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+                public int count(Map<String, FilterMeta> filtros) {
+                    return getParamConsulta().getCantidadRegistros();
                 }
 
                 @Override
-                public List<DailyTarea> load(int first, int pageSize, Map<String, SortMeta> sortBy, Map<String, FilterMeta> filterBy) {
-                    throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+                public List<DailyTarea> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
+                    getParamConsulta().setPrimerRegistro(primerRegistro);
+                    getParamConsulta().setRegistrosPagina(registrosPagina);
+                    getParamConsulta().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
+                    refrescarTareas();
+                    listaTareas = getListaTareas();
+                    setRowCount(getParamConsulta().getCantidadRegistros());
+                    return listaTareas;
                 }
 
             };
 
+            lazyDailys = new LazyDataModel<DailyDailys>() {
+                private List<DailyDailys> listaDailys;
+
+                @Override
+                public int count(Map<String, FilterMeta> filtros) {
+                    return getParamConsulta().getCantidadRegistros();
+                }
+
+                @Override
+                public List<DailyDailys> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
+                    getParamConsulta().setPrimerRegistro(primerRegistro);
+                    getParamConsulta().setRegistrosPagina(registrosPagina);
+                    getParamConsulta().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
+                    refrescarDailys();
+                    listaDailys = getListaDailys();
+                    setRowCount(getParamConsulta().getCantidadRegistros());
+                    return listaDailys;
+                }
+
+            };
+
+            lazyDias = new LazyDataModel<DailyDia>() {
+                private List<DailyDia> listaDias;
+
+                @Override
+                public int count(Map<String, FilterMeta> filtros) {
+                    return getParamConsulta().getCantidadRegistros();
+                }
+
+                @Override
+                public List<DailyDia> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
+                    getParamConsulta().setPrimerRegistro(primerRegistro);
+                    getParamConsulta().setRegistrosPagina(registrosPagina);
+                    getParamConsulta().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
+                    refrescarDias();
+                    listaDias = getListaDias();
+                    setRowCount(getParamConsulta().getCantidadRegistros());
+                    return listaDias;
+                }
+
+            };
         }
     }
 
     @PostConstruct
     public void postConstruct() {
+        getDailyRegistroServicio().cargaInial(this);
         listar();
     }
 
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
+        getDailyRegistroServicio().Accion(this);
+    }
+
+    public void refrescarDias() {
+        super.setAccion(Url.ACCION_LISTAR);
+        super.setDoAccion(ACCION_ADICIONAL_2);
+        getDailyRegistroServicio().Accion(this);
+    }
+
+    public void refrescarDailys() {
+        super.setAccion(Url.ACCION_LISTAR);
+        super.setDoAccion(ACCION_ADICIONAL_1);
+
+        getDailyRegistroServicio().Accion(this);
+    }
+
+    public void refrescarTareas() {
+        super.setAccion(Url.ACCION_LISTAR);
+        super.setDoAccion(ACCION_ADICIONAL_3);
         getDailyRegistroServicio().Accion(this);
     }
 
@@ -129,11 +220,44 @@ public class DailyRegistroBean extends Url {
         generarMensajes();
     }
 
+    /* ---------------------
+    -- METODOS AUXILIARES --
+    ------------------------
+     */
+    public void onDailyChange() {
+        refrescarDias();
+        validarDailyYDia();
+
+    }
+
+    public void onDiaChange() {
+        validarDailyYDia();
+    }
+
+    public void validarDailyYDia() {
+        if (diaSeleccionado != 0 && dailySeleccionado != 0) {
+            agregarRegistro = true;     
+            refrescar();
+        } else {
+            agregarRegistro = false;
+        }
+
+        PrimeFaces.current().ajax().update("frmRegistros:panelTabla");
+    }
+
     public DailyRegistroServicioIface getDailyRegistroServicio() {
         return controlador;
     }
 
-    public void setDailyRegistroServicio(DailyRegistroServicioIface controlador) {
+    public void setDailyRegistroServicio(DailyRegistroServicioIface dailyRegistroServicio) {
+        this.controlador = dailyRegistroServicio;
+    }
+
+    public DailyRegistroServicioIface getControlador() {
+        return controlador;
+    }
+
+    public void setControlador(DailyRegistroServicioIface controlador) {
         this.controlador = controlador;
     }
 
@@ -199,6 +323,110 @@ public class DailyRegistroBean extends Url {
 
     public void setDailyTarea(DailyTarea dailyTarea) {
         this.dailyTarea = dailyTarea;
+    }
+
+    public ParamConsulta getParamConsultaDailys() {
+        return paramConsultaDailys;
+    }
+
+    public void setParamConsultaDailys(ParamConsulta paramConsultaDailys) {
+        this.paramConsultaDailys = paramConsultaDailys;
+    }
+
+    public List<DailyDailys> getListaDailys() {
+        return listaDailys;
+    }
+
+    public void setListaDailys(List<DailyDailys> listaDailys) {
+        this.listaDailys = listaDailys;
+    }
+
+    public HashMap<Integer, DailyDailys> getHashDailys() {
+        return hashDailys;
+    }
+
+    public void setHashDailys(HashMap<Integer, DailyDailys> hashDailys) {
+        this.hashDailys = hashDailys;
+    }
+
+    public LazyDataModel<DailyDailys> getLazyDailys() {
+        return lazyDailys;
+    }
+
+    public void setLazyDailys(LazyDataModel<DailyDailys> lazyDailys) {
+        this.lazyDailys = lazyDailys;
+    }
+
+    public DailyDailys getDailyDailys() {
+        return dailyDailys;
+    }
+
+    public void setDailyDailys(DailyDailys dailyDailys) {
+        this.dailyDailys = dailyDailys;
+    }
+
+    public int getDailySeleccionado() {
+        return dailySeleccionado;
+    }
+
+    public void setDailySeleccionado(int dailySeleccionado) {
+        this.dailySeleccionado = dailySeleccionado;
+    }
+
+    public ParamConsulta getParamConsultaDias() {
+        return paramConsultaDias;
+    }
+
+    public void setParamConsultaDias(ParamConsulta paramConsultaDias) {
+        this.paramConsultaDias = paramConsultaDias;
+    }
+
+    public List<DailyDia> getListaDias() {
+        return listaDias;
+    }
+
+    public void setListaDias(List<DailyDia> listaDias) {
+        this.listaDias = listaDias;
+    }
+
+    public HashMap<Integer, DailyDia> getHashDias() {
+        return hashDias;
+    }
+
+    public void setHashDias(HashMap<Integer, DailyDia> hashDias) {
+        this.hashDias = hashDias;
+    }
+
+    public LazyDataModel<DailyDia> getLazyDias() {
+        return lazyDias;
+    }
+
+    public void setLazyDias(LazyDataModel<DailyDia> lazyDias) {
+        this.lazyDias = lazyDias;
+    }
+
+    public DailyDia getDailyDias() {
+        return dailyDias;
+    }
+
+    public void setDailyDias(DailyDia dailyDias) {
+        this.dailyDias = dailyDias;
+    }
+
+    public int getDiaSeleccionado() {
+        return diaSeleccionado;
+    }
+
+    public void setDiaSeleccionado(int diaSeleccionado) {
+        this.diaSeleccionado = diaSeleccionado;
+    }
+
+    public boolean isAgregarRegistro() {
+        return agregarRegistro;
+    }
+
+    public void setAgregarRegistro(boolean agregarRegistro) {
+        this.agregarRegistro = agregarRegistro;
     }
 
 }

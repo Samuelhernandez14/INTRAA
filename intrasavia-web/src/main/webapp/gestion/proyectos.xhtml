@@ -97,8 +97,9 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
-                        <p:commandButton rendered="#{proyectoBean.accionVer}" title="Ver" actionListener="#{proyectoBean.ver(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{proyectoBean.accionEditar}" title="Editar" actionListener="#{proyectoBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                        <p:commandButton rendered="#{proyectoBean.accionVer}" title="Ver" actionListener="#{proyectoBean.ver(obj.id)}" icon="pi pi-search
+"/>
+                        <p:commandButton rendered="#{proyectoBean.accionEditar}" title="Editar" actionListener="#{proyectoBean.editar(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
                     </p:column>
 
                 </p:dataTable>
@@ -519,8 +520,8 @@
                                     <h:outputText value="#{agrupador.descripcion}"/>
                                 </p:column>
                                 <p:column headerText="Acciones" style="text-align: center;">
-                                    <p:commandButton rendered="#{proyectoBean.accionAdicional2 and agrupador.id != null}" title="Editar Carpeta" action="#{proyectoBean.editarAgrupador(agrupador.id)}" icon="ui-icon-pencil" immediate="true"/>
-                                    <p:commandButton rendered="#{proyectoBean.accionAdicional2 and agrupador.id != null}" title="Borrar Carpeta" action="#{proyectoBean.borrarAgrupador(agrupador.id)}" icon="ui-icon-trash" immediate="true">
+                                    <p:commandButton rendered="#{proyectoBean.accionAdicional2 and agrupador.id != null}" title="Editar Carpeta" action="#{proyectoBean.editarAgrupador(agrupador.id)}" icon="pi pi-pencil" class="boton-normal btn1" immediate="true"/>
+                                    <p:commandButton rendered="#{proyectoBean.accionAdicional2 and agrupador.id != null}" title="Borrar Carpeta" action="#{proyectoBean.borrarAgrupador(agrupador.id)}"icon="pi pi-trash" class="boton-normal btn1" immediate="true">
                                         <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                                     </p:commandButton>
                                     <p:commandButton rendered="#{proyectoBean.accionAdicional2 and agrupador.id == null}" title="Retirar Carpeta" action="#{proyectoBean.retirarAgrupador(agrupador.idInsertar)}" icon="ui-icon-close" immediate="true">

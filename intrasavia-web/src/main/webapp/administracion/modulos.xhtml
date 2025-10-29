@@ -77,7 +77,7 @@
                     </p:column>
 
                     <p:column style="text-align: center;" headerText="Acciones">
-                        <p:commandButton title="Editar" actionListener="#{moduloBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                        <p:commandButton title="Editar" actionListener="#{moduloBean.editar(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
                         <p:commandButton title="Versión" rendered="#{moduloBean.accionAdicional1 and obj.tipo != 'O'.charAt(0)}" actionListener="#{moduloBean.crearVersion(obj.id)}" icon="ui-icon-tag"/>
                         <p:commandButton title="Manual" rendered="#{moduloBean.accionAdicional2 and obj.tipo != 'M'.charAt(0)}" actionListener="#{moduloBean.crearManual(obj.id, obj.nombre)}" icon="ui-icon-bookmark"/>
                     </p:column>

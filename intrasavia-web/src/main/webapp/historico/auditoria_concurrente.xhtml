@@ -34,7 +34,8 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
-                        <p:commandButton rendered="#{auditoriaConcurrenteBean.accionVer}" title="Ver" actionListener="#{auditoriaConcurrenteBean.ver(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{auditoriaConcurrenteBean.accionVer}" title="Ver" actionListener="#{auditoriaConcurrenteBean.ver(obj.id)}" icon="pi pi-search
+"/>
                     </p:column>
 
                     <p:column width="200" headerText="Nombres" sortBy="#{obj.afiliado.primerNombre}" filterBy="#{obj.afiliado.primerNombre}">

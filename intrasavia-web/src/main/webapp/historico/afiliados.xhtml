@@ -34,7 +34,8 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
-                        <p:commandButton rendered="#{afiliadoBean.accionVer}" title="Ver" actionListener="#{afiliadoBean.ver(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{afiliadoBean.accionVer}" title="Ver" actionListener="#{afiliadoBean.ver(obj.id)}" icon="pi pi-search
+"/>
                         <p:commandButton rendered="#{afiliadoBean.accionAdicional1}" title="Archivos anexos" actionListener="#{afiliadoBean.verArchivosAnexos(obj.id)}" icon="ui-icon-lightbulb"/>
                         <p:commandButton rendered="#{afiliadoBean.accionAdicional2}" title="Historial Novedades" actionListener="#{afiliadoBean.verHistorialNovedades(obj.id)}" icon="ui-icon-calendar"/>
                     </p:column>

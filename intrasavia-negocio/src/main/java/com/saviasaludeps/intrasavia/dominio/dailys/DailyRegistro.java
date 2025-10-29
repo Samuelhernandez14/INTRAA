@@ -16,8 +16,8 @@ public class DailyRegistro {
     private DailyDia dailyDia;
     private Usuario usuario;
     private Integer tipo;
-    private Tarea hice;
-    private Tarea hace;
+    private DailyTarea hice;
+    private DailyTarea hace;
     private String impedimento;
 
     public DailyRegistro() {
@@ -45,7 +45,7 @@ public class DailyRegistro {
         this.tipo = tipo;
     }
 
-    public DailyRegistro(Integer id, DailyDia dailyDia, Usuario usuario, Integer tipo, Tarea hice) {
+    public DailyRegistro(Integer id, DailyDia dailyDia, Usuario usuario, Integer tipo, DailyTarea hice) {
         this.id = id;
         this.dailyDia = dailyDia;
         this.usuario = usuario;
@@ -53,7 +53,7 @@ public class DailyRegistro {
         this.hice = hice;
     }
 
-    public DailyRegistro(Integer id, DailyDia dailyDia, Usuario usuario, Integer tipo, Tarea hice, Tarea hace) {
+    public DailyRegistro(Integer id, DailyDia dailyDia, Usuario usuario, Integer tipo, DailyTarea hice, DailyTarea hace) {
         this.id = id;
         this.dailyDia = dailyDia;
         this.usuario = usuario;
@@ -62,7 +62,7 @@ public class DailyRegistro {
         this.hace = hace;
     }
 
-    public DailyRegistro(Integer id, DailyDia dailyDia, Usuario usuario, Integer tipo, Tarea hice, Tarea hace, String impedimento) {
+    public DailyRegistro(Integer id, DailyDia dailyDia, Usuario usuario, Integer tipo, DailyTarea hice, DailyTarea hace, String impedimento) {
         this.id = id;
         this.dailyDia = dailyDia;
         this.usuario = usuario;
@@ -104,19 +104,19 @@ public class DailyRegistro {
         this.tipo = tipo;
     }
 
-    public Tarea getHice() {
+    public DailyTarea getHice() {
         return hice;
     }
 
-    public void setHice(Tarea hice) {
+    public void setHice(DailyTarea hice) {
         this.hice = hice;
     }
 
-    public Tarea getHace() {
+    public DailyTarea getHace() {
         return hace;
     }
 
-    public void setHace(Tarea hace) {
+    public void setHace(DailyTarea hace) {
         this.hace = hace;
     }
 

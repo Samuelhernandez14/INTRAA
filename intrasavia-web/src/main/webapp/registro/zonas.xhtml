@@ -46,9 +46,10 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
-                        <p:commandButton rendered="#{zonaBean.accionVer}" title="Ver" actionListener="#{zonaBean.ver(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{zonaBean.accionEditar}" title="Editar" actionListener="#{zonaBean.editar(obj.id)}" icon="ui-icon-pencil"/>
-                        <p:commandButton rendered="#{zonaBean.accionBorrar}" title="Borrar" action="#{zonaBean.borrar(obj.id)}" icon="ui-icon-trash">
+                        <p:commandButton rendered="#{zonaBean.accionVer}" title="Ver" actionListener="#{zonaBean.ver(obj.id)}" icon="pi pi-search
+"/>
+                        <p:commandButton rendered="#{zonaBean.accionEditar}" title="Editar" actionListener="#{zonaBean.editar(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{zonaBean.accionBorrar}" title="Borrar" action="#{zonaBean.borrar(obj.id)}"icon="pi pi-trash" class="boton-normal btn1">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
                     </p:column>

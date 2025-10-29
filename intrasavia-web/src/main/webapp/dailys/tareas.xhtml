@@ -12,18 +12,17 @@
         <h:outputStylesheet name="css/gp.css"/>
         <h:outputScript name="js/calendar-localization.js"/>
         <h:outputScript name="js/anchorme.min.js"/>
+        <h:outputStylesheet name="css/newInterfaz.css"/>
         <center>
             <!-- Listar -->
-            <h:form id="frmTareas">
-                <p:row>
-                    <span title="#{dailyTareaBean.modulo.nombre}" style="text-align: left;display: inherit;padding-left: 2px;margin-bottom: 3px;margin-top: 3px; font-weight: bold; background-color: #fafafa ;">
-                        #{dailyTareaBean.modulo.nombre}
-                    </span>
-                </p:row>    
+            <h:form id="frmTareas">  
                 <p:toolbar>
+                    <f:facet name="left">
+                        <span title="#{dailyTareaBean.modulo.nombre}"> #{dailyTareaBean.modulo.nombre} </span>
+                    </f:facet>
                     <f:facet name="right">
-                        <p:commandButton rendered="#{dailyTareaBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{dailyTareaBean.refrescar()}" icon="ui-icon-refresh"/>
-                        <p:commandButton rendered="#{dailyTareaBean.accionCrear}" title="Crear" actionListener="#{dailyTareaBean.crear()}" icon="ui-icon-document"/>
+                        <p:commandButton rendered="#{dailyTareaBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{dailyTareaBean.refrescar()}" icon="pi pi-sync" class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{dailyTareaBean.accionCrear}" title="Crear" actionListener="#{dailyTareaBean.crear()}" icon="pi pi-file-o" class="boton-normal btn1"/>
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable var="obj" value="#{dailyTareaBean.lazyTarea}" paginator="true" rows="#{dailyDailyBean.tamanoPagina}"
@@ -97,9 +96,9 @@
 
                     </p:column>
                     <p:column style="text-align: center;" headerText="Acciones">
-                        <p:commandButton rendered="#{dailyTareaBean.accionVer}" title="Ver" actionListener="#{dailyTareaBean.ver(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{dailyTareaBean.accionEditar}" title="Editar" actionListener="#{dailyTareaBean.editar(obj.id)}" icon="ui-icon-pencil"/>
-                        <p:commandButton rendered="#{dailyTareaBean.accionBorrar}" title="Borrar" action="#{dailyTareaBean.borrar(obj.id)}" icon="ui-icon-trash">
+                        <p:commandButton rendered="#{dailyTareaBean.accionVer}" title="Ver" actionListener="#{dailyTareaBean.ver(obj.id)}" icon="pi pi-search" class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{dailyTareaBean.accionEditar}" title="Editar" actionListener="#{dailyTareaBean.editar(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{dailyTareaBean.accionBorrar}" title="Borrar" action="#{dailyTareaBean.borrar(obj.id)}" icon="pi pi-trash" class="boton-normal btn1">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
                     </p:column>
@@ -222,7 +221,7 @@
                             </p:row>
                             <p:row>
                                 <p:column class="ui-widget-header ui-g-2">
-                                    <p:outputLabel value="Persona Asignada *" for="personaAsignada"/>
+                                    <p:outputLabel value="Persona Asignada " for="personaAsignada"/>
                                 </p:column>
                                 <p:column class="ui-g-10">
                                     <p:selectOneMenu id="personaAsignada" 
@@ -357,33 +356,6 @@
                                 </p:column>
                             </p:row>
 
-                            <p:row>
-                                <p:column class="ui-widget-header ui-g-2">
-                                    <p:outputLabel value="Fecha Inicio Real" />
-                                </p:column>
-                                <p:column class="ui-g-4">
-                                    <p:outputLabel value="#{dailyTareaBean.objeto.fechaInicioReal}" >
-                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
-                                    </p:outputLabel>
-                                </p:column>
-                                <p:column class="ui-widget-header ui-g-2">
-                                    <p:outputLabel value="Fecha Fin Real" />
-                                </p:column>
-                                <p:column class="ui-g-4">
-                                    <p:outputLabel value="#{dailyTareaBean.objeto.fechaFinReal}" >
-                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
-                                    </p:outputLabel>
-                                </p:column>
-                            </p:row>
-                            <p:row>
-                                <p:column class="ui-widget-header ui-g-2">
-                                    <p:outputLabel value="Tarea creada por"/>
-                                </p:column>
-                                <p:column class="ui-g-10">
-                                    <p:outputLabel value="#{dailyTareaBean.objeto.personaCrea.nombreCompleto}" >
-                                    </p:outputLabel>
-                                </p:column>
-                            </p:row>
                         </p:panelGrid>
 
                         <p:panelGrid  style="width:100%;margin:10px 0px">
@@ -445,23 +417,32 @@
                             </p:row>
                             <p:row>
                                 <p:column class="ui-widget-header ui-g-2">
-                                    <p:outputLabel value="Fecha Inicio" for="fechaInicio"/>
+                                    <p:outputLabel value="Fecha Inicio " for="fechaInicio"/>
                                 </p:column>
                                 <p:column class="ui-g-4">
-                                    <p:datePicker id="fechaInicio" label="Fecha Inicio"
-                                                  monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{dailyTareaBean.objeto.fechaInicio}" 
-                                                  size="7" maxlength="10" required="true">
-                                    </p:datePicker>
+
+                                    <p:datePicker id="fechaInicio" 
+                                                  value="#{dailyTareaBean.objeto.fechaInicio}"
+                                                  pattern="dd/MM/yyyy"
+                                                  required="true"
+                                                  requiredMessage="La fecha de inicio es obligatoria"
+                                                  showIcon="true"/>
                                 </p:column>
+
                                 <p:column class="ui-widget-header ui-g-2">
-                                    <p:outputLabel value="Fecha Fin" for="fechaFin"/>
+                                    <p:outputLabel value="Fecha Fin " for="fechaFin"/>                                
                                 </p:column>
+
                                 <p:column class="ui-g-4">
-                                    <p:datePicker id="fechaFin" label="Fecha Fin" monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{dailyTareaBean.objeto.fechaFin}" size="7" maxlength="10">
-                                        <f:validator validatorId="validarIntervaloFechas" />
-                                    </p:datePicker>
+
+                                    <p:datePicker id="fechaFin" 
+                                                  value="#{dailyTareaBean.objeto.fechaFin}"
+                                                  pattern="dd/MM/yyyy"
+                                                  showIcon="true"/>
                                 </p:column>
+
                             </p:row>
+
                         </p:panelGrid>
                     </p:panel>
                     <p:panelGrid  style="width:100%;margin:10px 0px">

@@ -85,7 +85,7 @@ public class DailyDiaServicio extends GenericoServicio implements DailyDiaLocal,
                             strQuery += " AND d.intAreasId.id " + (String) e.getValue() + " ";
                             break;
                         case "dailyDailyId":
-                            strQuery += " AND d.dailyDailyId.id " + (String) e.getValue() + " ";
+                            strQuery += " AND d.dailyDailyId = " +  e.getValue().toString() + " ";
                             break;
                     }
                 }

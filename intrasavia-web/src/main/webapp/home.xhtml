@@ -11,11 +11,11 @@
             <h:outputStylesheet name="css/cssLayout.css"/>
             <h:outputStylesheet name="css/inicio.css"/>
             <h:outputStylesheet name="css/sistema.css"/>
+            <h:outputStylesheet name="css/menuLateral.css"/>
             <h:outputStylesheet name="primeicons/primeicons.css" library="primefaces" />
             <h:outputStylesheet library="webjars" name="primeflex/3.3.1/primeflex.min.css" />
             <meta content='text/html; charset=UTF-8' http-equiv="Content-Type"/>
             <link rel="icon" type="image/x-icon" href="/intrasavia/resources/images/icono.png"/>
-            <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css"/>
             <title>IntraSavia</title>
         </f:facet>
     </h:head>
@@ -24,6 +24,11 @@
             overflow-y: hidden!important;
             overflow-x: hidden!important;
             margin:0px;
+        }
+        .ui-dialog.ui-widget-content .ui-dialog-titlebar {
+
+            border-bottom: 1px solid #eee;
+            background-color: #f5f5f5;
         }
         .growl {
             width: 300px;
@@ -42,11 +47,20 @@
             padding-left: 5px;
         }
         .ui-panelgrid .ui-panelgrid-footer {
-            text-align: center;
+            text-align: center!important;
+
         }
-        .ui-dialog .ui-dialog-titlebar .ui-dialog-titlebar-maximize {
-            margin-right: 2em; /* Dar espacio para el botón close */
+        .ui-menu.ui-widget li > .ui-menuitem-link {
+            padding: 0.3em 0;
+            width: 100%;
+            border-width: 1px 0px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: -4px;
         }
+
+
     </style>
 
     <script type="text/javascript">
@@ -57,54 +71,47 @@
     <div id="overlay">
         <div class="loader">Cargando...</div>
     </div>
-    <h:body style="background: white;">
+    <h:body style="background: #F8FAFD;">
         <f:view>
             <p:splitter layout="vertical" style="width: 100%">
-                <p:splitterPanel size="10" style="background: white">
-                    <table style="width: 100%;">
-                        <tr>
-                            <th style="width: 50%;text-align: left;">
-                        <h:graphicImage value="/resources/images/logo_aplicacion.png" style="height: 50px;" title="Sistema IntraSavia" />
-                        </th>
-                        <th style="text-align: right;">
-                        <h:form id="frmModulo">                                    
-                            <p:inputText id="txtModulo" class="txtModulo" value="#{homeBean.moduloAbierto}" style="visibility: hidden"/>
-                            <p:commandLink onclick="PrimeFaces.monitorDownload();" title="Ayuda" ajax="false" process="@form">
-                                <h:graphicImage value="/resources/images/ayuda.png" />
-                                <p:fileDownload value="#{homeBean.generarManual()}" />
-                            </p:commandLink>
-                        </h:form>                                
-                        </th>
-                        </tr>
-                    </table>
+                <p:splitterPanel size="10" style="background: #F8FAFD;">
+                    <div class="cabecera">
+                        <h:graphicImage value="/resources/images/logo_aplicacion.png" style="height: 44px; margin-left: 0.6rem;" title="Intrasavia" />
+                        <div>
+                            <h:form id="frmModulo" styleClass="opcionesCabecera" >
+                                <p:inputText id="txtModulo" class="txtModulo" value="#{homeBean.moduloAbierto}" style="visibility: hidden"/>
+
+                                <p:selectOneMenu value="#{homeBean.empresa.id}" filter="true" filterMatchMode="contains" styleClass="cambioSede" required="true" style="width: 160px;" rendered="#{sessionScope.conexion.usuario.empresa.administradora}"> 
+                                    <p:ajax listener="#{homeBean.cambioEmpresa}" />
+                                    <f:selectItem itemLabel="#{sessionScope.conexion.empresa.nombreComercial}" itemValue="#{sessionScope.conexion.empresa.id}" />
+                                    <f:selectItems value="#{homeBean.empresasConFiltro}" var="emp" itemValue="#{emp.id}" itemLabel="#{emp.nombreComercial}" itemDescription="#{emp.nombreComercial} - #{emp.descripcion}"/>
+                                </p:selectOneMenu> 
+
+                                <p:commandLink onclick="PrimeFaces.monitorDownload();" title="Ayuda" ajax="false" process="@form" style="margin-right: 0.6rem; "  >
+                                    <h:graphicImage value="/resources/images/ayuda.png" width="22" />
+                                    <p:fileDownload value="#{homeBean.generarManual()}" />
+                                </p:commandLink>
+
+                                <p:menuButton value="#{sessionScope.conexion.usuario.nombre}" iconPos="right" styleClass="botonUsuario"  >
+                                    <p:menuitem value="Cambio Contraseña" action="#{homeBean.cambiarContrasena}" ajax="false"  icon="pi pi-key" styleClass="itemMenuDesplegable"/>                                 
+                                    <p:menuitem value="Salir del Sistema" action="#{homeBean.salir}" icon="pi pi-power-off" oncomplete="sessionStorage.clear();" styleClass="itemMenuDesplegable" />
+                                </p:menuButton>
+
+                            </h:form>
+                        </div>                        
+                    </div>
                 </p:splitterPanel>
                 <p:splitterPanel size="90" style="background: white">
                     <p:splitter>
-                        <p:splitterPanel styleClass="flex" size="10" style="max-width: 15vw" class="card" >    
-                            <p:scrollPanel style="max-height:88vh" mode="native">
+                        <p:splitterPanel styleClass="flex" size="10" style="min-width: 15vw;max-width: 15vw;" class="card" >    
+                            <p:scrollPanel style="max-height:88vh; border: 0px;" mode="native">
                                 <h:form id="frmSelEmpBoton">
                                     <p:growl id="mensajeGeneral" escape="false" showSummary="true" showDetail="true" sticky="false" class="growl">
                                         <p:autoUpdate />
                                     </p:growl>
-                                    <p:panel header="Menu Principal" footer="Ver. #{homeBean.moduloVersion.version} (#{homeBean.moduloVersion.fechaVersion})">
-                                        <p:menu style="width: 100%;">
-                                            <p:submenu label="#{sessionScope.conexion.usuario.nombre}">
-                                                <p:menuitem>
-                                                    <h:selectOneMenu value="#{homeBean.empresa.id}" required="true" style="width: 170px;" rendered="#{sessionScope.conexion.usuario.empresa.administradora}"> 
-                                                        <p:ajax listener="#{homeBean.cambioEmpresa}" />
-                                                        <f:selectItem itemLabel="#{sessionScope.conexion.empresa.nombreComercial}" itemValue="#{sessionScope.conexion.empresa.id}" />
-                                                        <f:selectItems value="#{homeBean.empresasConFiltro}" var="emp" itemValue="#{emp.id}" itemLabel="#{emp.nombreComercial}" itemDescription="#{emp.nombreComercial} - #{emp.descripcion}"/>
-                                                    </h:selectOneMenu>
-                                                </p:menuitem>
-                                                <p:menuitem>
-                                                    <p:commandButton action="#{homeBean.refrescar}" title="Inicio" icon="ui-icon-home" oncomplete="sessionStorage.clear();"/>
-                                                    <p:commandButton action="#{homeBean.cambiarContrasena}" title="Cambio Contraseña" icon="ui-icon-key" />
-                                                    <p:commandButton action="#{homeBean.salir}" title="Salir del Sistema" icon="ui-icon-power" oncomplete="sessionStorage.clear();"/>
-                                                </p:menuitem>
-                                            </p:submenu>
-                                        </p:menu>
-                                        <p:panelMenu style="padding-top: 2px;" model="#{sessionScope.conexion.menuModel}"/>
-                                    </p:panel>                                    
+                                        <p:panel  footer="Ver. #{homeBean.moduloVersion.version} (#{homeBean.moduloVersion.fechaVersion})" styleClass="principalLateral" >                                        
+                                            <p:panelMenu  style="padding-top: 2px;" model="#{sessionScope.conexion.menuModel}"/>
+                                       </p:panel>                                    
                                 </h:form>
                             </p:scrollPanel>
                         </p:splitterPanel>
@@ -124,28 +131,107 @@
                             </p:scrollPanel>
                         </p:splitterPanel>
                     </p:splitter>
-                </p:splitterPanel>
+                                                            </p:splitterPanel>
             </p:splitter>
             <script>
-<!--TODO: add event, xhr, options> -->
-                $(document).on("ajaxStart pfAjaxSend", function () {
-                    $("html").addClass("progress");
-                    $("#overlay").css("display", "block");
-                }).on("ajaxStop pfAjaxComplete", function () {
-                    $("html").removeClass("progress");
-                    $("#overlay").css("display", "none");
-                });
-                function do_nothing() {
-                    return false;
-                }
-                function disableF5(e) {
-                    if ((e.which || e.keyCode) == 116)
-                        e.preventDefault();
-                }
-                ;
-                $(document).ready(function () {
-                    $(document).on("keydown", disableF5);
-                });
+                                                            <!--TODO: add event, xhr, options> -->
+      $(document).on("ajaxStart pfAjaxSend", function () {
+                                                                    $("html").addClass("progress");
+                                                            $("#overlay").css("display", "block");
+            }).on("ajaxStop pfAjaxComplete", function () {
+                                                                    $("html").removeClass("progress");
+                                                            $("#overlay").css("display", "none");
+            }).on("ajaxError", function () {
+                                                                    $("html").removeClass("progress");
+                                                            $("#overlay").css("display", "none");
+    });
+    function do_nothing() 
+        
+        
+                                                            {
+                                                                    return false;
+        }
+                                                            
+            
+            
+            function disableF5(e) {
+                                                                    if ((e.which || e.keyCode) == 116)
+                                                                e.preventDefault();
+            }
+                                                            
+            
+            
+        ;
+        
+        $(document).ready(function () 
+            
+            
+                                                            {
+                                                                    $(document).on("keydown", disableF5);
+            });
+            
+            /* document.addEventListener('DOMContentLoaded', function() 
+            
+            
+                                                            {
+                                                                    const enlaces = document.querySelectorAll('.ui-menuitem-link');
+                                                                    const modulo = sessionStorage.getItem('Modulo');
+                                                                    console.log("encontrado sesion " + modulo);
+                                                                    if (modulo){
+                                                            enlaces.forEach(a => {
+                                                            if (a.classList.contains('subitem' + modulo)) {
+                                                            a.classList.add('subitemActivo'); // agrega la clase al que coincide
+                                    }
+                                    });
+                                    } else{
+                                    const itemPadre = document.querySelectorAll('.itemPadre');
+                                            itemPadre.forEach(a => {
+                                            const itemPadreSelect = a.querySelector('h3');
+                                                    if (itemPadreSelect) {
+                                                itemPadreSelect.classList.remove('ui-state-active');
+                                                }
+                                                });
+                                        }
+                                    }); */
+                                    
+                                    
+                                    
+                                    window.addEventListener("load", function() {
+                                                const modulo = sessionStorage.getItem('Modulo');
+                                        const enlaces = document.querySelectorAll('.ui-menuitem-link');
+                                        if (modulo) {
+                                            const subitem = document.querySelector('a.subitem' + modulo);
+                                            if (subitem) {
+                                                subitem.classList.add('subitemActivo');
+                                            }
+                                            const moduloPadre = sessionStorage.getItem('ModuloPadre');
+                                            if (moduloPadre) {
+                                                const modpadreseled = document.querySelector('.itemmenu' + moduloPadre);
+                                                if (modpadreseled) {
+                                                    modpadreseled.querySelector('h3').classList.add('ui-state-active');
+                                                    modpadreseled.querySelector('div').style.display = 'block';
+                                                }
+                                            }
+                                        } else {
+                                            const itemPadre = document.querySelectorAll('.itemPadre');
+                                            itemPadre.forEach(a => {
+                                                const itemPadreSelect = a.querySelector('h3');
+                                                const contentSelect = a.querySelector('div');
+                                                const icono = itemPadreSelect.querySelector('span.ui-icon');
+                                                if (itemPadreSelect) {
+                                                    itemPadreSelect.classList.remove('ui-state-active');
+                                                    contentSelect.style.display = 'none';
+                                                }
+                                                if (icono) {
+                                                    icono.classList.remove('ui-icon-triangle-1-s');
+                                                    icono.classList.add('ui-icon-triangle-1-e');
+                                                }
+                                            });
+                                        }
+                        });
+                        
+                        
+                
             </script>
         </f:view>
     </h:body>

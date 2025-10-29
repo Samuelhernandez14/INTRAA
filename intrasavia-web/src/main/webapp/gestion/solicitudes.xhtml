@@ -130,15 +130,16 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
-                        <p:commandButton title="Ver" rendered="#{solicitudBean.accionVer}" actionListener="#{solicitudBean.ver(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton title="Editar" rendered="#{solicitudBean.accionEditar}"  actionListener="#{solicitudBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                        <p:commandButton title="Ver" rendered="#{solicitudBean.accionVer}" actionListener="#{solicitudBean.ver(obj.id)}" icon="pi pi-search
+"/>
+                        <p:commandButton title="Editar" rendered="#{solicitudBean.accionEditar}"  actionListener="#{solicitudBean.editar(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
                         <p:commandButton title="Autorizar" rendered="#{solicitudBean.isAccionAutorizar(obj.personaDirectivo.id ,obj.maeEstado)}"
                                          actionListener="#{solicitudBean.autorizar(obj.id)}" icon="ui-icon-alert"/>
                         <p:commandButton title="Gestionar" rendered="#{solicitudBean.isAccionGestionar(obj.personaAsignada.id, obj.personaSistema.id ,obj.maeEstado)}"
                                          actionListener="#{solicitudBean.gestionar(obj.id)}" icon="ui-icon-seek-next"/>
                         <p:commandButton title="Sprint" rendered="#{obj.gpSprintId == null and solicitudBean.accionAdicional4 and solicitudBean.validarEstadoSprint(obj.maeEstado)}" icon="ui-icon-bookmark"
                                          actionListener="#{solicitudBean.ventanaSprints(obj.id)}"/>
-                        <p:commandButton title="Borrar" rendered="#{solicitudBean.accionBorrar}" action="#{solicitudBean.borrar(obj.id)}" icon="ui-icon-trash">
+                        <p:commandButton title="Borrar" rendered="#{solicitudBean.accionBorrar}" action="#{solicitudBean.borrar(obj.id)}"icon="pi pi-trash" class="boton-normal btn1">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
                     </p:column>
@@ -667,7 +668,7 @@
                                     </h:outputText>
                                 </p:column>
                                 <p:column headerText="Acciones" style="text-align: center;">
-                                    <p:commandButton title="Borrar" action="#{solicitudBean.retirarAdjunto(adjunto.idInsertar)}" icon="ui-icon-trash" update="tablaAdjuntos" immediate="true">
+                                    <p:commandButton title="Borrar" action="#{solicitudBean.retirarAdjunto(adjunto.idInsertar)}"icon="pi pi-trash" class="boton-normal btn1" update="tablaAdjuntos" immediate="true">
                                         <p:confirm header="Confirmación" message="¿Está seguro que desea eliminar el adjunto?" icon="ui-icon-alert" />
                                     </p:commandButton>
                                 </p:column>
@@ -708,7 +709,7 @@
             <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" draggable="false" resizable="false"
                       styleClass="fullscreen-dialog" closable="true">
                 <h:form id="frmEditar">
-                    <p:scrollPanel mode="native" style="height:500px">
+                    <p:scrollPanel mode="native" style="height:85vh">
                         <p:panelGrid id="panelEditar" style="width: 100%;">
                             <p:row>
                                 <p:column class="ui-widget-header ui-g-2">
@@ -1060,7 +1061,7 @@
                                     </h:outputText>
                                 </p:column>
                                 <p:column headerText="Acciones" style="text-align: center;">
-                                    <p:commandButton rendered="#{adjunto.id != null}" title="Borrar Adjunto" action="#{solicitudBean.borrarAdjunto(adjunto.id)}" icon="ui-icon-trash" immediate="true">
+                                    <p:commandButton rendered="#{adjunto.id != null}" title="Borrar Adjunto" action="#{solicitudBean.borrarAdjunto(adjunto.id)}"icon="pi pi-trash" class="boton-normal btn1" immediate="true">
                                         <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                                     </p:commandButton>
                                     <p:commandButton rendered="#{adjunto.id == null}" title="Retirar Adjunto" action="#{solicitudBean.retirarAdjunto(adjunto.idInsertar)}" icon="ui-icon-close" immediate="true">
@@ -1105,7 +1106,7 @@
             <p:dialog header="Autorizar" widgetVar="dialogoAutorizar" appendTo="@(body)" modal="true" draggable="false" resizable="false"
                       styleClass="fullscreen-dialog" closable="true">
                 <h:form id="frmAutorizar">
-                    <p:scrollPanel mode="native" style="height:500px">
+                    <p:scrollPanel mode="native" style="height:85vh">
                         <p:panelGrid id="panelAutorizar" style="width: 100%;">
                             <p:row>
                                 <p:column class="ui-widget-header ui-g-2">
@@ -1324,7 +1325,7 @@
             <p:dialog header="Gestionar" widgetVar="dialogoGestionar" appendTo="@(body)" modal="true" draggable="false" resizable="false"
                       styleClass="fullscreen-dialog" closable="true">
                 <h:form id="frmGestionar">
-                    <p:scrollPanel mode="native" style="height:500px">
+                    <p:scrollPanel mode="native" style="height:85vh">
                         <p:panel id="pSolicitud" header="Solicitud" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                             <p:panelGrid id="panelGestionarEncabezado">
                                 <p:row>
@@ -1459,7 +1460,7 @@
                                     </h:outputText>
                                 </p:column>
                                 <p:column headerText="Acciones" style="text-align: center;">
-                                    <p:commandButton rendered="#{adjunto.id != null}" title="Borrar Adjunto" action="#{solicitudBean.borrarAdjunto(adjunto.id)}" icon="ui-icon-trash" immediate="true">
+                                    <p:commandButton rendered="#{adjunto.id != null}" title="Borrar Adjunto" action="#{solicitudBean.borrarAdjunto(adjunto.id)}"icon="pi pi-trash" class="boton-normal btn1" immediate="true">
                                         <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                                     </p:commandButton>
                                     <p:commandButton rendered="#{adjunto.id == null}" title="Retirar Adjunto" action="#{solicitudBean.retirarAdjunto(adjunto.idInsertar)}" icon="ui-icon-close" immediate="true">
