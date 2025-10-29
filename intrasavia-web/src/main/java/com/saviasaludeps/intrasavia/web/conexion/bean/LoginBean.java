@@ -170,7 +170,6 @@ public class LoginBean extends Url {
         } catch (Exception ex) {
             streamedContent = null;
             this.addError("Error al descargar el manual: " + ex.toString() + ex.getMessage());
-            System.out.println("Error al descargar el manual: " + ex.toString() + ex.getMessage());
             generarMensajes();
         }
         return streamedContent;

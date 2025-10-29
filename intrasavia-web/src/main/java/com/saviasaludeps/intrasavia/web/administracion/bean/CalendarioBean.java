@@ -59,19 +59,31 @@ public class CalendarioBean extends Url {
 
     @PostConstruct
     public void init() {
-        lazyEventModel = new LazyScheduleModel() {
-            @Override
-            public void loadEvents(LocalDateTime start, LocalDateTime end) {
-                getParamConsulta().setParametroConsulta1(DateUtils.asDate(start));
-                getParamConsulta().setParametroConsulta2(DateUtils.asDate(end));
-                refrescar();
-                for (GnDiaHabil obj : getRegistros()) {
-                    DefaultScheduleEvent event = DefaultScheduleEvent.builder().title("").startDate(DateUtils.asLocalDateTime(obj.getFecha())).endDate(DateUtils.asLocalDateTime(obj.getFecha())).editable(true).build();
-                    event.setStyleClass("myclass");
-                    addEvent(event);
+        try {
+            lazyEventModel = new LazyScheduleModel() {
+                @Override
+                public void loadEvents(LocalDateTime start, LocalDateTime end) {
+                    try {
+                        getParamConsulta().setParametroConsulta1(DateUtils.asDate(start));
+                        getParamConsulta().setParametroConsulta2(DateUtils.asDate(end));
+                        refrescar();
+                        if (getRegistros() != null) {
+                            for (GnDiaHabil obj : getRegistros()) {
+                                DefaultScheduleEvent event = DefaultScheduleEvent.builder().title("").startDate(DateUtils.asLocalDateTime(obj.getFecha())).endDate(DateUtils.asLocalDateTime(obj.getFecha())).editable(true).build();
+                                event.setStyleClass("myclass");
+                                addEvent(event);
+                            }
+                        }
+                    } catch (Exception e) {
+                        System.err.println("CalendarioBean - Error in loadEvents: " + e.getMessage());
+                        e.printStackTrace();
+                    }
                 }
-            }
-        };
+            };
+        } catch (Exception e) {
+            System.err.println("CalendarioBean - Error in init(): " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 
     public CalendarioServicioIface getCalendarioServicio() {
@@ -110,8 +122,13 @@ public class CalendarioBean extends Url {
     }
 
     public void refrescar() {
-        super.setAccion(Url.ACCION_LISTAR);
-        getCalendarioServicio().Accion(this);
+        try {
+            super.setAccion(Url.ACCION_LISTAR);
+            getCalendarioServicio().Accion(this);
+        } catch (Exception e) {
+            System.err.println("CalendarioBean - Error in refrescar(): " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 
     public void onEventSelect(SelectEvent selectEvent) {

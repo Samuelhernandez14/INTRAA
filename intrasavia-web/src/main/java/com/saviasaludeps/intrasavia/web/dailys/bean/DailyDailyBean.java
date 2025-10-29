@@ -1,0 +1,1031 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.saviasaludeps.intrasavia.web.dailys.bean;
+
+import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
+import static com.saviasaludeps.intrasavia.dominio.administracion.Modulo.ID_DAILY;
+import com.saviasaludeps.intrasavia.dominio.dailys.DailyDailys;
+import com.saviasaludeps.intrasavia.dominio.dailys.DailyDia;
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.dominio.registro.Area;
+import com.saviasaludeps.intrasavia.web.dailys.servicio.DailyDailyServicioIface;
+import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
+import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import javax.annotation.PostConstruct;
+import javax.faces.bean.ManagedBean;
+import javax.faces.bean.ViewScoped;
+import org.primefaces.PrimeFaces;
+import org.primefaces.model.FilterMeta;
+import org.primefaces.model.LazyDataModel;
+import org.primefaces.model.SortMeta;
+
+/**
+ *
+ * @author AYPUERTA03-0347
+ */
+@ManagedBean
+@ViewScoped
+public class DailyDailyBean extends Url {
+
+    private DailyDailyServicioIface controlador;
+    private DailyDailys objeto;
+    private List<DailyDailys> registros;
+    private LazyDataModel<DailyDailys> lazyDaily;
+
+    // Dias
+    private ParamConsulta paramConsultaDias;
+    private List<DailyDia> listaDias;
+    private HashMap<Integer, DailyDia> hashDias;
+    private LazyDataModel<DailyDia> lazyDia;
+    private DailyDia dia;
+    private List<DailyDia> diasNuevos; // Días pendientes de guardar
+    private List<DailyDia> diasModificar;
+    private List<DailyDia> diasEliminar = new ArrayList<>();
+    private List<Area> listaAreas;
+    private List<Area> listaAreasFiltro;
+    private HashMap<Integer, Area> hashAreas;
+    private HashMap<Integer, Area> hashAreasFiltro;
+    private List<Map.Entry<String, String>> listaPeriodicidadFiltro;
+    private List<Map.Entry<String, String>> listaDiasFiltro;
+
+    // Variables periocidad y dias 
+    private static final char UNICA = '0';
+    private static final char DIARIA = '1';
+    private static final char SEMANAL = '2';
+    private static final char MENSUAL = '3';
+    private static final char TRIMESTRAL = '4';
+    private static final char SEMESTRAL = '5';
+    private static final char ANUAL = '6';
+
+    private static final char DOMINGO = '0';
+    private static final char LUNES = '1';
+    private static final char MARTES = '2';
+    private static final char MIERCOLES = '3';
+    private static final char JUEVES = '4';
+    private static final char VIERNES = '5';
+    private static final char SABADO = '6';
+
+    private HashMap<String, String> dias;
+    private HashMap<String, String> periodicidad;
+    private int indiceDiaNuevoEnEdicion = -1;
+
+    public DailyDailyBean() {
+        this.objeto = new DailyDailys();
+        this.paramConsultaDias = new ParamConsulta();
+        this.diasNuevos = new ArrayList<>();
+        this.diasEliminar  = new ArrayList<>();
+        Modulo mod = super.validarModulo(ID_DAILY);
+        if (mod == null || getConexion().getUsuario().getPersona() == null || (getConexion().getUsuario().getPersona().isModProyectos() == false)) {
+            super.redireccionar("/intrasavia/home.faces");
+        } else {
+            super.setModulo(mod);
+            super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
+            lazyDaily = new LazyDataModel<DailyDailys>() {
+                private List<DailyDailys> dailys;
+
+                @Override
+                public int count(Map<String, FilterMeta> filtros) {
+                    return getParamConsulta().getCantidadRegistros();
+                }
+
+                @Override
+                public List<DailyDailys> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
+                    getParamConsulta().setPrimerRegistro(primerRegistro);
+                    getParamConsulta().setRegistrosPagina(registrosPagina);
+                    getParamConsulta().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
+                    refrescar();
+                    registros = getRegistros();
+                    setRowCount(getParamConsulta().getCantidadRegistros());
+                    return registros;
+                }
+
+                @Override
+                public String getRowKey(DailyDailys vendedor) {
+                    return vendedor.getId().toString();
+                }
+
+                @Override
+                public DailyDailys getRowData(String vendedorId) {
+                    Integer id = Integer.valueOf(vendedorId);
+                    for (DailyDailys vendedor : dailys) {
+                        if (id.equals(vendedor.getId())) {
+                            return vendedor;
+                        }
+                    }
+                    return null;
+                }
+
+            };
+
+            //Lazy dias
+            lazyDia = new LazyDataModel<DailyDia>() {
+                private List<DailyDia> dias2;
+
+                @Override
+                public int count(Map<String, FilterMeta> filterBy) {
+                    // Incluir días nuevos en el conteo
+                    return getParamConsultaDias().getCantidadRegistros() + (diasNuevos != null ? diasNuevos.size() : 0);
+                }
+
+                @Override
+                public List<DailyDia> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
+                    getParamConsultaDias().setPrimerRegistro(primerRegistro);
+                    getParamConsultaDias().setRegistrosPagina(registrosPagina);
+                    getParamConsultaDias().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
+                    getParamConsultaDias().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
+                    refrescarDias();
+                    listaDias = getListaDias();
+
+                    // Combinar días de BD con días nuevos
+                    List<DailyDia> diasCombinados = new ArrayList<>();
+                    if (diasNuevos != null) {
+                        diasCombinados.addAll(diasNuevos);
+                    }
+                    if (listaDias != null) {
+                        diasCombinados.addAll(listaDias);
+                    }
+
+                    setRowCount(getParamConsultaDias().getCantidadRegistros() + (diasNuevos != null ? diasNuevos.size() : 0));
+                    return diasCombinados;
+
+                }
+
+                @Override
+                public String getRowKey(DailyDia vendedor) {
+                    return vendedor.getId().toString();
+                }
+
+                @Override
+                public DailyDia getRowData(String vendedorId) {
+                    Integer id = Integer.valueOf(vendedorId);
+                    for (DailyDia vendedor : dias2) {
+                        if (id.equals(vendedor.getId())) {
+                            return vendedor;
+                        }
+                    }
+                    return null;
+                }
+
+            };
+        }
+    }
+
+    @PostConstruct
+    public void postConstruct() {
+        getDailyDailyServicio().cargaInial(this);
+        listar();
+    }
+
+    /*----------
+     * METODOS--
+    ------------
+     */
+    public void refrescar() {
+        super.setAccion(Url.ACCION_LISTAR);
+        getDailyDailyServicio().Accion(this);
+    }
+
+    public void refrescarDias() {
+        super.setAccion(Url.ACCION_LISTAR);
+        getDailyDailyServicio().Accion(this);
+    }
+
+    public void listar() {
+        super.setAccion(Url.ACCION_LISTAR);
+        procesoFinal();
+    }
+
+    public void ver(int id) {
+        getObjeto().setId(id);
+        super.setAccion(ACCION_VER);
+        super.setDoAccion(Url.ACCION_LISTAR);
+
+        if (getParamConsultaDias().getFiltros() == null) {
+            getParamConsultaDias().setFiltros(new HashMap<>());
+        }
+        getParamConsultaDias().getFiltros().put("dailyDailyId", "= " + id);
+
+        getDailyDailyServicio().Accion(this);
+
+        if (!super.isError()) {
+            PrimeFaces.current().ajax().update("frmVer");
+            PrimeFaces.current().executeScript("PF('dialogoVer').show()");
+        }
+        procesoFinal();
+    }
+
+    public void crear() {
+        super.setAccion(ACCION_CREAR);
+        getDailyDailyServicio().Accion(this);
+        PrimeFaces.current().ajax().update("frmCrear");
+        PrimeFaces.current().executeScript("PF('dialogoCrear').show()");
+        procesoFinal();
+    }
+
+    public void editar(int id) {
+        getObjeto().setId(id);
+        super.setAccion(ACCION_EDITAR);
+        super.setDoAccion(Url.ACCION_LISTAR);
+
+        if (getParamConsultaDias().getFiltros() == null) {
+            getParamConsultaDias().setFiltros(new HashMap<>());
+        }
+        getParamConsultaDias().getFiltros().put("dailyDailyId", "= " + id);
+
+        getDailyDailyServicio().Accion(this);
+
+        if (!super.isError()) {
+            PrimeFaces.current().ajax().update("frmEditar");
+            PrimeFaces.current().executeScript("PF('dialogoEditar').show()");
+        }
+        procesoFinal();
+    }
+
+    public void guardar() {
+        super.setAccion(ACCION_GUARDAR);
+        getDailyDailyServicio().Accion(this);
+        if (!super.isError()) {
+            diasNuevos = new ArrayList<>();
+            PrimeFaces.current().executeScript("PF('dialogoCrear').hide();");
+        }
+        procesoFinal();
+    }
+
+    public void crearDia() {
+        // Inicializar un nuevo día vinculado al daily actual
+        dia = new DailyDia();
+        dia.setDailyDaily(objeto);
+        dia.setFecha(new java.util.Date());
+    }
+
+    public void guardarDia() {
+        try {
+            if (dia == null || dia.getFecha() == null) {
+                addError("Debe ingresar una fecha");
+                return;
+            }
+
+            //  VALIDAR FECHA DUPLICADA
+            if (esFechaDuplicada(dia.getFecha())) {
+                SimpleDateFormat formatoFecha = new SimpleDateFormat("dd/MM/yyyy");
+                String fechaFormateada = formatoFecha.format(dia.getFecha());
+
+                addError("La fecha " + fechaFormateada + " ya fue seleccionada. Seleccione una fecha diferente.");
+
+            } else {
+
+                // Marcar como pendiente de guardar
+                dia.setPendienteGuardar(true);
+
+                // Asignar ID temporal para el LazyDataModel
+                dia.setId(-(diasNuevos.size() + 1));
+
+                // Agregar a la lista de días nuevos
+                if (diasNuevos == null) {
+                    diasNuevos = new ArrayList<>();
+                }
+
+                diasNuevos.add(dia);
+                addMensaje("Día agregado exitosamente");
+                // Limpiar el objeto dia para el próximo
+                dia = null;
+            }
+
+            generarMensajes();
+
+        } catch (Exception e) {
+            addError("Error al agregar el día: " + e.getMessage());
+        }
+    }
+
+    public void eliminarDiaNuevoPorIndice(int indice) {
+        try {
+
+            if (diasNuevos != null && indice >= 0 && indice < diasNuevos.size()) {
+                diasNuevos.remove(indice);
+            }
+        } catch (Exception e) {
+            addError("Error al eliminar día: " + e.getMessage());
+        }
+    }
+
+    public void editarDiaNuevo(DailyDia diaAEditar, int indice) {
+        try {
+            if (diaAEditar == null) {
+                addError("Error: Día no encontrado");
+                return;
+            }
+
+            if (indice < 0 || indice >= diasNuevos.size()) {
+                addError("Error: Índice inválido");
+                return;
+            }
+
+            // Guardar el índice que se está editando
+            indiceDiaNuevoEnEdicion = indice;
+
+            // Clonar el día para edición
+            dia = new DailyDia();
+            dia.setId(diaAEditar.getId());
+            dia.setFecha(diaAEditar.getFecha());
+            dia.setArea(diaAEditar.getArea());
+            dia.setDailyDaily(diaAEditar.getDailyDaily());
+            dia.setPendienteGuardar(true);
+
+            // Campos de auditoría
+            dia.setUsuarioCrea(diaAEditar.getUsuarioCrea());
+            dia.setTerminalCrea(diaAEditar.getTerminalCrea());
+            dia.setFechaHoraCrea(diaAEditar.getFechaHoraCrea());
+
+        } catch (Exception e) {
+            addError("Error al cargar día para edición: " + e.getMessage());
+        }
+    }
+
+    public void editarDiaGuardado(DailyDia diaAEditar) {
+        try {
+            if (diaAEditar == null) {
+                addError("Error: Día no encontrado");
+                return;
+            }
+
+            // Clonar el día para edición
+            dia = new DailyDia();
+            dia.setId(diaAEditar.getId());
+            dia.setFecha(diaAEditar.getFecha());
+            dia.setArea(diaAEditar.getArea());
+            dia.setDailyDaily(diaAEditar.getDailyDaily());
+            dia.setPendienteGuardar(true);
+            dia.setPendienteModificar(true);
+
+            // Campos de auditoría
+            dia.setUsuarioCrea(diaAEditar.getUsuarioCrea());
+            dia.setTerminalCrea(diaAEditar.getTerminalCrea());
+            dia.setFechaHoraCrea(diaAEditar.getFechaHoraCrea());
+        } catch (Exception e) {
+            addError("Error al cargar día para edición: " + e.getMessage());
+        }
+    }
+
+    public void eliminarDiaGuardado(DailyDia diaAEliminar) {
+
+        try {
+            if (diaAEliminar != null) {
+                diasEliminar.add(diaAEliminar);
+                if (listaDias != null) {
+                    for (int i = 0; i < listaDias.size(); i++) {
+                        if (listaDias.get(i).getId().equals(diaAEliminar.getId())) {
+                            listaDias.remove(i);
+                            break;
+                        }
+                    }
+                }
+            }
+        } catch (Exception e) {
+            addError("Error al eliminar dia " + e.getMessage());
+        }
+    }
+
+    public void modificarDiaGuardado() {
+        try {
+            if (dia == null || dia.getFecha() == null) {
+                addError("Debe ingresar una fecha");
+                return;
+            }
+
+            // Establecer campos de modificación
+            dia.setUsuarioModifica(getConexion().getUsuario().getUsuario());
+            dia.setTerminalModifica(getConexion().getIp());
+            dia.setFechaHoraModifica(new Date());
+
+            // Inicializar diasModificar si es null
+            if (diasModificar == null) {
+                diasModificar = new ArrayList<>();
+            }
+
+            // Verificar si ya está en la lista de modificaciones
+            boolean yaEnLista = false;
+            for (int i = 0; i < diasModificar.size(); i++) {
+                if (diasModificar.get(i).getId().equals(dia.getId())) {
+                    diasModificar.set(i, dia); // Reemplazar el existente
+                    yaEnLista = true;
+                    break;
+                }
+            }
+
+            // Si no está en la lista, agregarlo
+            if (!yaEnLista) {
+                diasModificar.add(dia);
+            }
+
+            // Encontrar y reemplazar en el array original (listaDias)
+            if (listaDias != null) {
+                for (int i = 0; i < listaDias.size(); i++) {
+                    if (listaDias.get(i).getId().equals(dia.getId())) {
+                        listaDias.set(i, dia); // Reemplazar en el array original
+                        break;
+                    }
+                }
+            }
+
+            // También actualizar en el LazyDataModel si es necesario
+            if (lazyDia != null) {
+                // Forzar recarga del LazyDataModel
+                lazyDia.setRowCount(0);
+            }
+
+            addMensaje("Día marcado para modificación y actualizado visualmente");
+
+            // Limpiar variables de edición
+            dia = null;
+
+            generarMensajes();
+
+        } catch (Exception e) {
+            addError("Error al modificar día: " + e.getMessage());
+        }
+    }
+
+    public void modificarDiaNuevo() {
+        try {
+            if (dia == null || dia.getFecha() == null) {
+                addError("Debe ingresar una fecha");
+                return;
+            }
+
+            if (indiceDiaNuevoEnEdicion < 0 || indiceDiaNuevoEnEdicion >= diasNuevos.size()) {
+                addError("Error: Índice de edición inválido");
+                return;
+            }
+
+            // Validar fecha duplicada (excluyendo el día que se está editando)
+            if (esFechaDuplicadaParaEdicionNuevos(dia.getFecha(), indiceDiaNuevoEnEdicion)) {
+                SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy");
+                addError("La fecha " + formato.format(dia.getFecha()) + " ya fue seleccionada. Seleccione una fecha diferente.");
+                return;
+            }
+
+            // Establecer campos de modificación
+            dia.setUsuarioModifica(getConexion().getUsuario().getUsuario());
+            dia.setTerminalModifica(getConexion().getIp());
+            dia.setFechaHoraModifica(new Date());
+
+            // Actualizar el día en el índice específico
+            diasNuevos.set(indiceDiaNuevoEnEdicion, dia);
+
+            addMensaje("Día actualizado exitosamente");
+
+            // Limpiar variables de edición
+            dia = null;
+            indiceDiaNuevoEnEdicion = -1;
+
+            generarMensajes();
+
+        } catch (Exception e) {
+            addError("Error al modificar día: " + e.getMessage());
+        }
+    }
+
+    public void borrar(int id) {
+        getObjeto().setId(id);
+        super.setAccion(ACCION_BORRAR);
+        getDailyDailyServicio().Accion(this);
+        procesoFinal();
+    }
+
+    public void modificar() {
+        super.setAccion(ACCION_MODIFICAR);
+        getDailyDailyServicio().Accion(this);
+        if (!super.isError()) {
+            diasNuevos = new ArrayList<>();
+            diasModificar = new ArrayList<>();
+            diasEliminar = new ArrayList<>();
+            PrimeFaces.current().executeScript("PF('dialogoEditar').hide();");
+        }
+        procesoFinal();
+
+    }
+
+    private void procesoFinal() {
+        if (!super.isError()) {
+            switch (getAccion()) {
+                case Url.ACCION_CREAR:
+                    crearLog(getObjeto().toString());
+                    break;
+                case Url.ACCION_EDITAR:
+                    crearLog(getObjeto().toString());
+                    break;
+                case Url.ACCION_GUARDAR:
+                    crearLog(getObjeto().toString());
+                    PrimeFaces.current().ajax().update("frmDailys");
+                case Url.ACCION_MODIFICAR:
+                    crearLog(getObjeto().toString());
+                    PrimeFaces.current().ajax().update("frmDailys");
+                case Url.ACCION_BORRAR:
+                    crearLog(getObjeto().toString());
+                    PrimeFaces.current().ajax().update("frmDailys");
+                case Url.ACCION_LISTAR:
+                    crearLog(getObjeto().toString());
+                    PrimeFaces.current().ajax().update("frmDailys");
+                    break;
+                case Url.ACCION_VER:
+                    crearLog(getObjeto().toString());
+                    break;
+            }
+        }
+        generarMensajes();
+    }
+
+    /*------------------
+    METODOS AUXILIARES--
+    --------------------
+     */
+    public void limpiarDiasNuevos() {
+        try {
+            if (diasNuevos != null) {
+                diasNuevos.clear();
+            }
+            diasNuevos = new ArrayList<>();
+
+            // También limpiar el día actual si existe
+            dia = null;
+            PrimeFaces.current().executeScript("PF('dialogoCrear').hide(); PF('dialogoEditar').hide();");
+        } catch (Exception e) {
+            System.out.println("Error limpiando días nuevos: " + e.getMessage());
+        }
+    }
+
+    private boolean esFechaDuplicada(Date fechaNueva) {
+        if (fechaNueva == null) {
+            return false;
+        }
+
+        SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
+        String fechaNuevaStr = formatter.format(fechaNueva);
+
+        // 1. Validar contra días nuevos (lista temporal)
+        if (diasNuevos != null && !diasNuevos.isEmpty()) {
+            for (DailyDia diaExistente : diasNuevos) {
+                if (diaExistente.getFecha() != null) {
+                    String fechaExistenteStr = formatter.format(diaExistente.getFecha());
+                    if (fechaNuevaStr.equals(fechaExistenteStr)) {
+                        return true; // Duplicado encontrado en días nuevos
+                    }
+                }
+            }
+        }
+
+        // 2. Validar contra días ya guardados en BD
+        if (listaDias != null && !listaDias.isEmpty()) {
+            for (DailyDia diaGuardado : listaDias) {
+                if (diaGuardado.getFecha() != null) {
+                    String fechaGuardadaStr = formatter.format(diaGuardado.getFecha());
+                    if (fechaNuevaStr.equals(fechaGuardadaStr)) {
+                        return true; // Duplicado encontrado en días guardados
+                    }
+                }
+            }
+        }
+
+        // 3. Validar contra Lazy Model (por si acaso)
+        if (lazyDia != null && getAccion() == ACCION_EDITAR) {
+            try {
+                // Obtener datos del LazyDataModel
+                List<DailyDia> diasLazy = lazyDia.load(0, 1000, null, null);
+                if (diasLazy != null) {
+                    for (DailyDia diaLazy : diasLazy) {
+                        if (diaLazy.getFecha() != null) {
+                            String fechaLazyStr = formatter.format(diaLazy.getFecha());
+                            if (fechaNuevaStr.equals(fechaLazyStr)) {
+                                return true; // Duplicado encontrado en LazyModel
+                            }
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                System.out.println("Error validando en LazyModel: " + e.getMessage());
+            }
+        }
+
+        return false; // No hay duplicados
+    }
+
+    private boolean esFechaDuplicadaParaEdicionNuevos(Date fechaNueva, int indiceExcluir) {
+        if (fechaNueva == null || diasNuevos == null) {
+            return false;
+        }
+
+        SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
+        String fechaNuevaStr = formatter.format(fechaNueva);
+
+        // Validar contra otros días nuevos (excluyendo el que se está editando)
+        for (int i = 0; i < diasNuevos.size(); i++) {
+            if (i != indiceExcluir && diasNuevos.get(i).getFecha() != null) {
+                String fechaExistenteStr = formatter.format(diasNuevos.get(i).getFecha());
+                if (fechaNuevaStr.equals(fechaExistenteStr)) {
+                    return true;
+                }
+            }
+        }
+
+        // Validar contra días guardados
+        if (listaDias != null) {
+            for (DailyDia diaGuardado : listaDias) {
+                if (diaGuardado.getFecha() != null) {
+                    String fechaGuardadaStr = formatter.format(diaGuardado.getFecha());
+                    if (fechaNuevaStr.equals(fechaGuardadaStr)) {
+                        return true;
+                    }
+                }
+            }
+        }
+
+        return false;
+    }
+
+    public String getNombrePeriodicidad(String periodicidad) {
+        if (periodicidad == null || periodicidad.isEmpty()) {
+            return "Desconocido";
+        }
+
+        char p = periodicidad.charAt(0);
+        switch (p) {
+            case UNICA:
+                return "Unica";
+            case DIARIA:
+                return "Diaria";
+            case SEMANAL:
+                return "Semanal";
+            case MENSUAL:
+                return "Mensual";
+            case TRIMESTRAL:
+                return "Trimestral";
+            case SEMESTRAL:
+                return "Semestral";
+            case ANUAL:
+                return "Anual";
+            default:
+                return "Desconocido";
+        }
+    }
+
+    public static String getDias(String dias) {
+        if (dias == null || dias.trim().isEmpty()) {
+            return "";
+        }
+
+        StringBuilder resultado = new StringBuilder();
+
+        for (int i = 0; i < dias.length(); i++) {
+            char dia = dias.charAt(i);
+
+            switch (dia) {
+                case DOMINGO:
+                    if (resultado.length() > 0) {
+                        resultado.append(",");
+                    }
+                    resultado.append("Domingo");
+                    break;
+                case LUNES:
+                    if (resultado.length() > 0) {
+                        resultado.append(",");
+                    }
+                    resultado.append("Lunes");
+                    break;
+                case MARTES:
+                    if (resultado.length() > 0) {
+                        resultado.append(",");
+                    }
+                    resultado.append("Martes");
+                    break;
+                case MIERCOLES:
+                    if (resultado.length() > 0) {
+                        resultado.append(",");
+                    }
+                    resultado.append("Miércoles");
+                    break;
+                case JUEVES:
+                    if (resultado.length() > 0) {
+                        resultado.append(",");
+                    }
+                    resultado.append("Jueves");
+                    break;
+                case VIERNES:
+                    if (resultado.length() > 0) {
+                        resultado.append(",");
+                    }
+                    resultado.append("Viernes");
+                    break;
+                case SABADO:
+                    if (resultado.length() > 0) {
+                        resultado.append(",");
+                    }
+                    resultado.append("Sábado");
+                    break;
+                default:
+                    // Ignorar caracteres que no sean dígitos válidos (0-6)
+                    break;
+            }
+        }
+
+        return resultado.toString();
+    }
+
+    private void inicializarDias() {
+        dias = new HashMap<>();
+        dias.put(String.valueOf(DOMINGO), "Domingo");
+        dias.put(String.valueOf(LUNES), "Lunes");
+        dias.put(String.valueOf(MARTES), "Martes");
+        dias.put(String.valueOf(MIERCOLES), "Miércoles");
+        dias.put(String.valueOf(JUEVES), "Jueves");
+        dias.put(String.valueOf(VIERNES), "Viernes");
+        dias.put(String.valueOf(SABADO), "Sábado");
+    }
+
+    private void inicializarPeriodicidad() {
+        periodicidad = new HashMap<>();
+        periodicidad.put(String.valueOf(UNICA), "Unica");
+        periodicidad.put(String.valueOf(DIARIA), "Diaria");
+        periodicidad.put(String.valueOf(SEMANAL), "Semanal");
+        periodicidad.put(String.valueOf(MENSUAL), "Mensual");
+        periodicidad.put(String.valueOf(TRIMESTRAL), "Trimestral");
+        periodicidad.put(String.valueOf(SEMESTRAL), "Semestral");
+        periodicidad.put(String.valueOf(ANUAL), "Anual");
+    }
+
+    public List<String> getDiasSeleccionados() {
+        List<String> seleccionados = new ArrayList<>();
+        if (objeto != null && objeto.getDias() != null && !objeto.getDias().isEmpty()) {
+            for (char c : objeto.getDias().toCharArray()) {
+                seleccionados.add(String.valueOf(c));
+            }
+        }
+        return seleccionados;
+    }
+
+    public void setDiasSeleccionados(List<String> seleccionados) {
+        if (seleccionados == null || seleccionados.isEmpty()) {
+            objeto.setDias("");
+        } else {
+            StringBuilder sb = new StringBuilder();
+            for (String s : seleccionados) {
+                sb.append(s);
+            }
+            objeto.setDias(sb.toString());
+        }
+    }
+
+    public List<javax.faces.model.SelectItem> getListaDiasSelectItems() {
+        List<javax.faces.model.SelectItem> items = new ArrayList<>();
+        if (dias == null) {
+            inicializarDias();
+        }
+        for (Map.Entry<String, String> entry : dias.entrySet()) {
+            items.add(new javax.faces.model.SelectItem(entry.getKey(), entry.getValue()));
+        }
+        return items;
+    }
+
+    public List<javax.faces.model.SelectItem> getListaPeriodicidadSelectItems() {
+        List<javax.faces.model.SelectItem> items = new ArrayList<>();
+        if (periodicidad == null) {
+            inicializarPeriodicidad();
+        }
+        for (Map.Entry<String, String> entry : periodicidad.entrySet()) {
+            items.add(new javax.faces.model.SelectItem(entry.getKey(), entry.getValue()));
+        }
+        return items;
+    }
+
+    public List<String> getPeriodicidadSeleccionada() {
+        List<String> seleccionados = new ArrayList<>();
+        if (objeto != null && objeto.getPeriodicidad() != null && !objeto.getPeriodicidad().isEmpty()) {
+            seleccionados.add(objeto.getPeriodicidad());
+        }
+        return seleccionados;
+    }
+
+    public void setPeriodicidadSeleccionada(List<String> seleccionados) {
+        if (seleccionados != null && !seleccionados.isEmpty()) {
+            objeto.setPeriodicidad(seleccionados.get(0));
+        } else {
+            objeto.setPeriodicidad("");
+        }
+    }
+
+    /*----------------------
+     * GETTERS AND SETTERS--
+     *----------------------
+     */
+    public DailyDailyServicioIface getDailyDailyServicio() {
+        return controlador;
+    }
+
+    public void setDailyDailyServicio(DailyDailyServicioIface dailyDailyServicio) {
+        this.controlador = dailyDailyServicio;
+    }
+
+    public DailyDailyServicioIface getControlador() {
+        return controlador;
+    }
+
+    public void setControlador(DailyDailyServicioIface controlador) {
+        this.controlador = controlador;
+    }
+
+    public DailyDailys getObjeto() {
+        return objeto;
+    }
+
+    public void setObjeto(DailyDailys objeto) {
+        this.objeto = objeto;
+    }
+
+    public List<DailyDailys> getRegistros() {
+        return registros;
+    }
+
+    public void setRegistros(List<DailyDailys> registros) {
+        this.registros = registros;
+    }
+
+    public LazyDataModel<DailyDailys> getLazyDaily() {
+        return lazyDaily;
+    }
+
+    public void setLazyDaily(LazyDataModel<DailyDailys> lazyDaily) {
+        this.lazyDaily = lazyDaily;
+    }
+
+    public List<Area> getListaAreas() {
+        return listaAreas;
+    }
+
+    public void setListaAreas(List<Area> listaAreas) {
+        this.listaAreas = listaAreas;
+    }
+
+    public HashMap<Integer, Area> getHashAreas() {
+        return hashAreas;
+    }
+
+    public void setHashAreas(HashMap<Integer, Area> hashAreas) {
+        this.hashAreas = hashAreas;
+    }
+
+    public List<Area> getListaAreasFiltro() {
+        return listaAreasFiltro;
+    }
+
+    public void setListaAreasFiltro(List<Area> listaAreasFiltro) {
+        this.listaAreasFiltro = listaAreasFiltro;
+    }
+
+    public HashMap<Integer, Area> getHashAreasFiltro() {
+        return hashAreasFiltro;
+    }
+
+    public void setHashAreasFiltro(HashMap<Integer, Area> hashAreasFiltro) {
+        this.hashAreasFiltro = hashAreasFiltro;
+    }
+
+    public List<Map.Entry<String, String>> getListaPeriodicidadFiltro() {
+        if (listaPeriodicidadFiltro == null) {
+            listaPeriodicidadFiltro = new ArrayList<>();
+            // Usar el HashMap de periodicidad ya existente
+            if (periodicidad == null) {
+                inicializarPeriodicidad();
+            }
+            for (Map.Entry<String, String> entry : periodicidad.entrySet()) {
+                listaPeriodicidadFiltro.add(entry);
+            }
+        }
+        return listaPeriodicidadFiltro;
+    }
+
+    public void setListaPeriodicidadFiltro(List<Map.Entry<String, String>> listaPeriodicidadFiltro) {
+        this.listaPeriodicidadFiltro = listaPeriodicidadFiltro;
+    }
+
+    public List<Map.Entry<String, String>> getListaDiasFiltro() {
+        if (listaDiasFiltro == null) {
+            listaDiasFiltro = new ArrayList<>();
+            // Usar el HashMap de días ya existente
+            if (dias == null) {
+                inicializarDias();
+            }
+            for (Map.Entry<String, String> entry : dias.entrySet()) {
+                listaDiasFiltro.add(entry);
+            }
+        }
+        return listaDiasFiltro;
+    }
+
+    public void setListaDiasFiltro(List<Map.Entry<String, String>> listaDiasFiltro) {
+        this.listaDiasFiltro = listaDiasFiltro;
+    }
+
+    public HashMap<String, String> getDias() {
+        if (dias == null) {
+            inicializarDias();
+        }
+        return dias;
+    }
+
+    public void setDias(HashMap<String, String> dias) {
+        this.dias = dias;
+    }
+
+    public HashMap<String, String> getPeriodicidad() {
+        if (periodicidad == null) {
+            inicializarPeriodicidad();
+        }
+        return periodicidad;
+    }
+
+    public void setPeriodicidad(HashMap<String, String> periodicidad) {
+        this.periodicidad = periodicidad;
+    }
+
+    public ParamConsulta getParamConsultaDias() {
+        return paramConsultaDias;
+    }
+
+    public void setParamConsultaDias(ParamConsulta paramConsultaDias) {
+        this.paramConsultaDias = paramConsultaDias;
+    }
+
+    public List<DailyDia> getListaDias() {
+        return listaDias;
+    }
+
+    public void setListaDias(List<DailyDia> listaDias) {
+        this.listaDias = listaDias;
+    }
+
+    public HashMap<Integer, DailyDia> getHashDias() {
+        return hashDias;
+    }
+
+    public void setHashDias(HashMap<Integer, DailyDia> hashDias) {
+        this.hashDias = hashDias;
+    }
+
+    public LazyDataModel<DailyDia> getLazyDia() {
+        return lazyDia;
+    }
+
+    public void setLazyDia(LazyDataModel<DailyDia> lazyDia) {
+        this.lazyDia = lazyDia;
+    }
+
+    public DailyDia getDia() {
+        return dia;
+    }
+
+    public void setDia(DailyDia dia) {
+        this.dia = dia;
+    }
+
+    public List<DailyDia> getDiasNuevos() {
+        return diasNuevos;
+    }
+
+    public void setDiasNuevos(List<DailyDia> diasNuevos) {
+        this.diasNuevos = diasNuevos;
+    }
+
+    public int getIndiceDiaNuevoEnEdicion() {
+        return indiceDiaNuevoEnEdicion;
+    }
+
+    public void setIndiceDiaNuevoEnEdicion(int indiceDiaNuevoEnEdicion) {
+        this.indiceDiaNuevoEnEdicion = indiceDiaNuevoEnEdicion;
+    }
+
+    public List<DailyDia> getDiasModificar() {
+        return diasModificar;
+    }
+
+    public void setDiasModificar(List<DailyDia> diasModificar) {
+        this.diasModificar = diasModificar;
+    }
+
+    public List<DailyDia> getDiasEliminar() {
+        return diasEliminar;
+    }
+
+    public void setDiasEliminar(List<DailyDia> diasEliminar) {
+        this.diasEliminar = diasEliminar;
+    }
+
+}

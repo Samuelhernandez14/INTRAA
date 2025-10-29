@@ -30,10 +30,12 @@ public class CalendarioServicio extends GenericoServicio implements CalendarioRe
 
     @Override
     public List<GnDiaHabil> consultarTodos(ParamConsulta paramConsulta) throws Exception {
+
         List<GnDiaHabil> listResult = new ArrayList();
         String strQuery = "FROM GnDiasHabiles "
                 + "WHERE fecha BETWEEN :fh_desde AND :fh_hasta";
         try {
+            
             List<GnDiasHabiles> list = getEntityManager().createQuery(strQuery)
                     .setParameter("fh_desde", ((Date) paramConsulta.getParametroConsulta1()), TemporalType.TIMESTAMP)
                     .setParameter("fh_hasta", ((Date) paramConsulta.getParametroConsulta2()), TemporalType.TIMESTAMP)
@@ -114,7 +116,6 @@ public class CalendarioServicio extends GenericoServicio implements CalendarioRe
         GnDiasHabiles _per = new GnDiasHabiles();
         _per.setId(_obj.getId());
         _per.setAgno(_obj.getAgno());
-        _obj.setHabil(_per.getHabil());
         _per.setFecha(_obj.getFecha());
         _per.setHabil(_obj.isHabil());
         //Auditoria

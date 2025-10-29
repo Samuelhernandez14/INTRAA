@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<ui:composition template="/home.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+
+    <ui:define name="bodyJR">
+        <h:outputStylesheet name="css/modulo.css"/>
+        <h:outputStylesheet name="css/gp.css"/>
+        <h:outputScript name="js/calendar-localization.js"/>
+        <h:outputScript name="js/anchorme.min.js"/>
+        <center>
+            <!-- Listar  -->
+            <h:form id="frmRegistros">
+                <p:row>
+                    <span title="#{dailyRegistroBean.modulo.descripcion}" style="text-align: left;display: inherit;padding-left: 2px;margin-bottom: 3px;margin-top: 3px; font-weight: bold; background-color: #fafafa ;">
+                        #{dailyRegistroBean.modulo.nombre}
+                    </span>
+                </p:row>
+                <p:toolbar>
+                    <f:facet name="right">
+                        <p:commandButton rendered="#{dailyRegistroBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{dailyRegistroBean.refrescar()}" icon="ui-icon-refresh"/>
+                        <p:commandButton rendered="#{dailyRegistroBean.accionCrear}" title="Crear" actionListener="#{dailyRegistroBean.crear}" icon="ui-icon-document"/>
+                    </f:facet>
+                </p:toolbar>
+                <p:dataTable var="obj" value="#{dailyRegistroBean.lazyRegistro}" paginator="true" rows="#{dailyRegistroBean.tamanoPagina}"
+                             emptyMessage="No se encontraron registros"
+                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
+                             widgetVar="tablaWidget" 
+                             rowKey="#{obj.id}" reflow="true">
+                    <p:column headerText="Dia">
+                        <h:outputText value="#{obj.dailyDia.fecha}"/>
+                    </p:column>
+                    <p:column style="text-align: center;">
+                        <p:commandButton rendered="#{dailyRegistroBean.accionVer}" title="Ver" actionListener="#{tareaBean.ver(obj.id)}" icon="ui-icon-search"/>
+                    </p:column>
+
+                </p:dataTable>
+            </h:form>
+        </center>
+    </ui:define>
+</ui:composition>
