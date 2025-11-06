@@ -31,6 +31,8 @@ public interface DailyTareaRemoto {
      * @throws Exception
      */
     public List<DailyTarea> consultarLista(ParamConsulta paramConsulta) throws Exception;
+    
+    
 
     /**
      * Metodo para consultar un registro por id

@@ -115,7 +115,7 @@
         <filter-name>SessionValidator</filter-name>
         <url-pattern>/especial/*</url-pattern>
     </filter-mapping>
-        <filter-mapping>
+    <filter-mapping>
         <filter-name>SessionValidator</filter-name>
         <url-pattern>/dailys/*</url-pattern>
     </filter-mapping>

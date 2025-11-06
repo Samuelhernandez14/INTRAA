@@ -5,13 +5,15 @@
 package com.saviasaludeps.intrasavia.dominio.dailys;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
+import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
+import java.io.Serializable;
 
 /**
  *
  * @author AYPUERTA03-0347
  */
-public class DailyRegistro {
+public class DailyRegistro extends Auditoria implements Serializable {
     private Integer id;
     private DailyDia dailyDia;
     private Usuario usuario;
@@ -19,6 +21,7 @@ public class DailyRegistro {
     private DailyTarea hice;
     private DailyTarea hace;
     private String impedimento;
+    private transient boolean pendienteGuardar = false;
 
     public DailyRegistro() {
     }
@@ -72,6 +75,7 @@ public class DailyRegistro {
         this.impedimento = impedimento;
     }
 
+    
     public Integer getId() {
         return id;
     }
@@ -128,6 +132,15 @@ public class DailyRegistro {
         this.impedimento = impedimento;
     }
 
+    public boolean isPendienteGuardar() {
+        return pendienteGuardar;
+    }
+
+    public void setPendienteGuardar(boolean pendienteGuardar) {
+        this.pendienteGuardar = pendienteGuardar;
+    }
+
+    
     @Override
     public String toString() {
         return "DailyRegistro{" + "id=" + id + ", dailyDia=" + dailyDia + ", usuario=" + usuario + ", tipo=" + tipo + ", hice=" + hice + ", hace=" + hace + ", impedimento=" + impedimento + '}';

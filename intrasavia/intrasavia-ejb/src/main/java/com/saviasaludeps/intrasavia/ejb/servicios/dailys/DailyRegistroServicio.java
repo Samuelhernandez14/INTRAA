@@ -11,8 +11,10 @@ import com.saviasaludeps.intrasavia.dominio.dailys.DailyRegistro;
 import com.saviasaludeps.intrasavia.dominio.dailys.DailyTarea;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
+import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.ejb.entidades.DailyDias;
 import com.saviasaludeps.intrasavia.ejb.entidades.DailyRegistros;
+import com.saviasaludeps.intrasavia.ejb.entidades.DailyTareas;
 import com.saviasaludeps.intrasavia.ejb.entidades.IntAreas;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.dailys.DailyRegistroRemoto;
@@ -122,7 +124,7 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
         } finally {
             cerrarEntityManager();
         }
-        return listResult;
+         return listResult;
 
     }
 
@@ -196,6 +198,15 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
 
         }
 
+        if (per.getDailyTareasIdHace() != null) {
+            obj.setHace(castEntidadNegocio(per.getDailyTareasIdHace()));
+        }
+
+        if (per.getDailyTareasIdHice() != null) {
+            obj.setHice(castEntidadNegocio(per.getDailyTareasIdHice()));
+
+        }
+
         return obj;
 
     }
@@ -230,6 +241,20 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
         obj.setId(per.getId());
         obj.setDias(per.getDias());
         obj.setPeriodicidad(per.getPeriodicidad());
+        return obj;
+    }
+
+    public static DailyTarea castEntidadNegocio(DailyTareas per) {
+        DailyTarea obj = new DailyTarea();
+        obj.setId(per.getId());
+        obj.setDescripcion(per.getDescripcion());
+        obj.setEstado(per.getEstado());
+        obj.setFechaFin(per.getFechaFin());
+        obj.setFechaHoraCrea(per.getFechaHoraCrea());
+        obj.setFechaHoraModifica(per.getFechaHoraModifica());
+        obj.setFechaInicio(per.getFechaInicio());
+        obj.setNombre(per.getNombre());
+        obj.setPersona(new Persona(per.getPersonasId().getId()));
         return obj;
     }
 

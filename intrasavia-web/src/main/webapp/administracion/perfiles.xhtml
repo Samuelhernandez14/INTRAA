@@ -8,32 +8,6 @@
                 xmlns:p="http://primefaces.org/ui">
     <ui:define name="bodyJR">
         <center>
-                        <style>
-                .ui-panelgrid-footer{
-                    width:100%;
-                    margin:10px 0px;
-                    position: fixed !important;
-                    bottom: 0 !important;
-                    left: 0;
-                    width: 100%;
-                }
-                .ui-panelgrid-footer ui-widget-header{
-                    width:100%;
-                    margin:10px 0px;
-                    position: fixed !important;
-                    bottom: 0 !important;
-                    left: 0;
-                    width: 100%;
-                }
-                .div.ui-panelgrid-footer ui-widget-header{
-                    width:100%;
-                    margin:10px 0px;
-                    position: fixed !important;
-                    bottom: 0 !important;
-                    left: 0;
-                    width: 100%;
-                }
-            </style>
             <!-- Listar -->
             <h:form id="frmPerfiles">
                 <p:toolbar>
@@ -79,11 +53,10 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
-                        <p:commandButton rendered="#{perfilBean.accionVer}" title="Ver" actionListener="#{perfilBean.ver(obj.id)}" icon="pi pi-search
-"/>
-                        <p:commandButton rendered="#{perfilBean.accionEditar}" title="Editar" actionListener="#{perfilBean.editar(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{perfilBean.accionVer}" title="Ver" actionListener="#{perfilBean.ver(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{perfilBean.accionEditar}" title="Editar" actionListener="#{perfilBean.editar(obj.id)}" icon="ui-icon-pencil"/>
                         <p:commandButton rendered="#{perfilBean.accionAdicional1}" title="Permisos" actionListener="#{perfilBean.editarPermisos(obj)}" icon="ui-icon-transferthick-e-w"/>
-                        <p:commandButton rendered="#{perfilBean.accionBorrar}" title="Borrar" action="#{perfilBean.borrar(obj.id)}"icon="pi pi-trash" class="boton-normal btn1">
+                        <p:commandButton rendered="#{perfilBean.accionBorrar}" title="Borrar" action="#{perfilBean.borrar(obj.id)}" icon="ui-icon-trash">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
                     </p:column>
@@ -94,10 +67,9 @@
                 </p:confirmDialog>
             </h:form>
             <!-- Ver -->
-            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" draggable="false" resizable="false"
-                      styleClass="fullscreen-dialog" closable="true">
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" width="60%">
                 <h:form id="frmVer">
-                    <p:panel id="pVer" header="Información Perfil" style="margin-bottom:10px; width: 100%; height: 100%;" collapsed="false" toggleable="true" >
+                    <p:panel id="pVer" header="Información Perfil" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                         <p:panelGrid id="panelVer">
                             <p:row>
                                 <p:column class="ui-widget-header ui-g-2">
@@ -135,12 +107,10 @@
                 </h:form>
             </p:dialog>
             <!-- Crear -->
-            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true" draggable="false" resizable="false"
-                      styleClass="fullscreen-dialog" closable="true">
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true">
                 <h:form id="frmCrear">
                     <p:panel id="pCrear" header="Información Perfil" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                         <p:panelGrid id="panelCrear">
-
                             <p:row>
                                 <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Nombre" for="nombre"/>
@@ -182,8 +152,7 @@
                 </h:form>
             </p:dialog>
             <!-- Editar -->
-            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" draggable="false" resizable="false"
-                      styleClass="fullscreen-dialog" closable="true">
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true">
                 <h:form id="frmEditar">
                     <p:panel id="pEditar" header="Información Perfil" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                         <p:panelGrid id="panelEditar">
@@ -235,12 +204,11 @@
                     color: #000000 !important;
                 }
             </style>
- 
-            <p:dialog header="Editar Permisos" widgetVar="dialogoEditarPermisos" appendTo="@(body)" modal="true" draggable="false" resizable="false"
-                      styleClass="fullscreen-dialog" closable="true">
-                <h:form id="frmEditarPermisos" >
+
+            <p:dialog header="Editar Permisos" widgetVar="dialogoEditarPermisos" appendTo="@(body)" modal="true" resizable="false">
+                <h:form id="frmEditarPermisos">
                     <p:panelGrid id="panelEditarPermisos" columns="1">
-                        <p:dataTable id="tablaPermisos" var="permiso" value="#{perfilBean.permisos}" editable="true" widgetVar="tablaPermisosWidget" rowStyleClass="#{(permiso.modulo.tipoModulo)? 'modulo' : null}" scrollHeight="80vh" scrollable="true">
+                        <p:dataTable id="tablaPermisos" var="permiso" value="#{perfilBean.permisos}" editable="true" widgetVar="tablaPermisosWidget" rowStyleClass="#{(permiso.modulo.tipoModulo)? 'modulo' : null}">
 
                             <f:facet name="header"> #{perfilBean.objeto.nombre} </f:facet>
                             <p:ajax event="rowEdit" listener="#{perfilBean.modificarPermiso}"/>
@@ -424,9 +392,8 @@
                             <p:column>
                                 <p:rowEditor />
                             </p:column>
-                    </p:dataTable>
+                        </p:dataTable>
                     </p:panelGrid>
-
                 </h:form>
             </p:dialog>
 

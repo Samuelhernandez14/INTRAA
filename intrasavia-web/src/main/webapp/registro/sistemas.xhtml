@@ -62,7 +62,7 @@
                         <p:commandButton rendered="#{sistemaBean.accionVer}" title="Ver" actionListener="#{sistemaBean.ver(obj.id)}" icon="pi pi-search
 "/>
                         <p:commandButton rendered="#{sistemaBean.accionEditar}" title="Editar" actionListener="#{sistemaBean.editar(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
-                        <p:commandButton rendered="#{sistemaBean.accionBorrar}" title="Borrar" action="#{sistemaBean.borrar(obj.id)}"icon="pi pi-trash" class="boton-normal btn1">
+                        <p:commandButton rendered="#{sistemaBean.accionBorrar}" title="Borrar" action="#{sistemaBean.borrar(obj.id)}" icon="pi pi-trash" class="boton-normal btn1">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
                     </p:column>

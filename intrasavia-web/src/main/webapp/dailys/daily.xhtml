@@ -8,13 +8,9 @@
                 xmlns:p="http://primefaces.org/ui">
 
     <ui:define name="bodyJR">
-        <h:outputStylesheet name="css/modulo.css"/>
-        <h:outputStylesheet name="css/gp.css"/>
-        <h:outputScript name="js/calendar-localization.js"/>
-        <h:outputScript name="js/anchorme.min.js"/>
-                <h:outputStylesheet name="css/newInterfaz.css"/>
-                <center>
-                    <!-- Listar  -->
+        <h:outputStylesheet name="css/newInterfaz.css"/>
+        <center>
+            <!-- Listar  -->
             <h:form id="frmDailys">
                 <p:row>
                     <span title="#{dailyDailyBean.modulo.nombre}" style="text-align: left;display: inherit;padding-left: 2px;margin-bottom: 3px;margin-top: 3px; font-weight: bold; background-color: #fafafa ;">
@@ -78,9 +74,9 @@
                     </p:column>
                     <p:column style="text-align: center;" headerText="Acciones">
                         <p:commandButton rendered="#{dailyDailyBean.accionVer}" title="Ver" actionListener="#{dailyDailyBean.ver(obj.id)}" icon="pi pi-search
-"/>
+                                         "/>
                         <p:commandButton rendered="#{dailyDailyBean.accionEditar}" title="Editar" actionListener="#{dailyDailyBean.editar(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
-                        <p:commandButton rendered="#{dailyDailyBean.accionBorrar}" title="Borrar" action="#{dailyDailyBean.borrar(obj.id)}"icon="pi pi-trash" class="boton-normal btn1">
+                        <p:commandButton rendered="#{dailyDailyBean.accionBorrar}" title="Borrar" action="#{dailyDailyBean.borrar(obj.id)}" icon="pi pi-trash" class="boton-normal btn1">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
                     </p:column>
@@ -243,7 +239,7 @@
                                                  oncomplete="PF('dialogoEditarDia').show()" />
                                 <p:commandButton title="Eliminar" 
                                                  actionListener="#{dailyDailyBean.eliminarDiaNuevoPorIndice(rowIndex)}" 
-                                                icon="pi pi-trash" class="boton-normal btn1"
+                                                 icon="pi pi-trash" class="boton-normal btn1"
                                                  update="tablaDias">
                                     <p:confirm header="Confirmación" 
                                                message="¿Está seguro que desea eliminar este día?" 
@@ -356,7 +352,7 @@
                                 <p:commandButton title="Eliminar" 
                                                  rendered="#{obj.pendienteGuardar}" 
                                                  actionListener="#{dailyDailyBean.eliminarDiaNuevoPorIndice(rowIndex)}" 
-                                                icon="pi pi-trash" class="boton-normal btn1"
+                                                 icon="pi pi-trash" class="boton-normal btn1"
                                                  update="tablaDias" >
                                     <p:confirm header="Confirmación" 
                                                message="¿Está seguro que desea eliminar este día?" 
@@ -369,7 +365,7 @@
                                                  oncomplete="PF('dialogoEditarDia').show()"  />
                                 <p:commandButton title="Eliminar2" 
                                                  rendered="#{!obj.pendienteGuardar}"
-                                                icon="pi pi-trash" class="boton-normal btn1"
+                                                 icon="pi pi-trash" class="boton-normal btn1"
                                                  actionListener="#{dailyDailyBean.eliminarDiaGuardado(obj)}" 
 
                                                  update="tablaDias" >

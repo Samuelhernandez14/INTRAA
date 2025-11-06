@@ -90,7 +90,7 @@
                         <p:commandButton rendered="#{msAnsBean.accionVer}" title="Ver" actionListener="#{msAnsBean.ver(obj.id)}" icon="pi pi-search
 "/>
                         <p:commandButton rendered="#{msAnsBean.accionEditar and obj.activo }" title="Editar" actionListener="#{msAnsBean.editar(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
-                        <p:commandButton rendered="#{msAnsBean.accionBorrar and obj.activo }" title="Borrar" action="#{msAnsBean.borrar(obj.id)}"icon="pi pi-trash" class="boton-normal btn1">
+                        <p:commandButton rendered="#{msAnsBean.accionBorrar and obj.activo }" title="Borrar" action="#{msAnsBean.borrar(obj.id)}" icon="pi pi-trash" class="boton-normal btn1">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
                     </p:column>

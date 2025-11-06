@@ -229,7 +229,7 @@
                         <p:commandButton rendered="#{tareaBean.accionEditar and obj.recurrencia gt 0}" title="Editar Plantilla" actionListener="#{tareaBean.editarPlantilla(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
                         <p:commandButton rendered="#{tareaBean.accionAdicional2 and obj.recurrencia eq 0 and obj.estado != 3}" title="Gestionar" actionListener="#{tareaBean.gestionar(obj.id)}" icon="ui-icon-document"/>
                         <p:commandButton rendered="#{tareaBean.accionAdicional3 and obj.recurrencia eq 0}" title="Reasignar" actionListener="#{tareaBean.editarAsignadoLista(obj.id)}" icon="ui-icon-transfer-e-w"/>
-                        <p:commandButton rendered="#{tareaBean.accionBorrar}" title="Borrar" action="#{tareaBean.borrar(obj.id)}"icon="pi pi-trash" class="boton-normal btn1">
+                        <p:commandButton rendered="#{tareaBean.accionBorrar}" title="Borrar" action="#{tareaBean.borrar(obj.id)}" icon="pi pi-trash" class="boton-normal btn1">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
                     </p:column>
@@ -842,7 +842,7 @@
                                     </h:outputText>
                                 </p:column>
                                 <p:column headerText="Acciones" style="text-align: center;">
-                                    <p:commandButton title="Borrar" action="#{tareaBean.retirarAdjunto(adjunto.idInsertar)}"icon="pi pi-trash" class="boton-normal btn1" update="tablaAdjuntos" immediate="true">
+                                    <p:commandButton title="Borrar" action="#{tareaBean.retirarAdjunto(adjunto.idInsertar)}" icon="pi pi-trash" class="boton-normal btn1" update="tablaAdjuntos" immediate="true">
                                         <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                                     </p:commandButton>
                                 </p:column>
@@ -1105,7 +1105,7 @@
                                     </h:outputText>
                                 </p:column>
                                 <p:column headerText="Acciones" style="text-align: center;">
-                                    <p:commandButton rendered="#{adjunto.id != null}" title="Borrar Adjunto" action="#{tareaBean.borrarAdjunto(adjunto.id)}"icon="pi pi-trash" class="boton-normal btn1" immediate="true">
+                                    <p:commandButton rendered="#{adjunto.id != null}" title="Borrar Adjunto" action="#{tareaBean.borrarAdjunto(adjunto.id)}" icon="pi pi-trash" class="boton-normal btn1" immediate="true">
                                         <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                                     </p:commandButton>
                                     <p:commandButton rendered="#{adjunto.id == null}" title="Retirar Adjunto" action="#{tareaBean.retirarAdjunto(adjunto.idInsertar)}" icon="ui-icon-close" immediate="true">
@@ -1334,7 +1334,7 @@
                                     </h:outputText>
                                 </p:column>
                                 <p:column headerText="Acciones" style="text-align: center;">
-                                    <p:commandButton rendered="#{adjunto.id != null}" title="Borrar Adjunto" action="#{tareaBean.borrarAdjunto(adjunto.id)}"icon="pi pi-trash" class="boton-normal btn1" immediate="true">
+                                    <p:commandButton rendered="#{adjunto.id != null}" title="Borrar Adjunto" action="#{tareaBean.borrarAdjunto(adjunto.id)}" icon="pi pi-trash" class="boton-normal btn1" immediate="true">
                                         <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                                     </p:commandButton>
                                     <p:commandButton rendered="#{adjunto.id == null}" title="Retirar Adjunto" action="#{tareaBean.retirarAdjunto(adjunto.idInsertar)}" icon="ui-icon-close" immediate="true">

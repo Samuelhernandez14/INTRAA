@@ -31,8 +31,7 @@ public interface DailyDailyRemoto {
      * @throws Exception
      */
     List<DailyDailys> consultarLista(ParamConsulta paramConsulta) throws Exception;
-    
-    
+
     /**
      * Consultar
      *

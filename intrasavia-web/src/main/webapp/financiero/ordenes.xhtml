@@ -92,7 +92,7 @@
                         <p:commandButton rendered="#{ordenBean.accionVer}" title="Ver" actionListener="#{ordenBean.ver(obj.id)}" icon="pi pi-search
 "/>
                         <p:commandButton rendered="#{ordenBean.accionEditar and ordenBean.isPermisoEditar(obj)}" title="Editar" actionListener="#{ordenBean.editar(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
-                        <p:commandButton rendered="#{ordenBean.accionBorrar}" title="Borrar" action="#{ordenBean.borrar(obj.id)}"icon="pi pi-trash" class="boton-normal btn1">
+                        <p:commandButton rendered="#{ordenBean.accionBorrar}" title="Borrar" action="#{ordenBean.borrar(obj.id)}" icon="pi pi-trash" class="boton-normal btn1">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
                     </p:column>
@@ -525,7 +525,7 @@
                                 <f:facet name="header">
                                     <h:outputText value="Borrar"/>
                                 </f:facet>    
-                                <p:commandButton title="Borrar" action="#{ordenBean.borrarDetalle(detalle.pos)}" immediate="true"icon="pi pi-trash" class="boton-normal btn1">
+                                <p:commandButton title="Borrar" action="#{ordenBean.borrarDetalle(detalle.pos)}" immediate="true" icon="pi pi-trash" class="boton-normal btn1">
                                     <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                                 </p:commandButton>
                             </p:column>
@@ -813,7 +813,7 @@
                                 <f:facet name="header">
                                     <h:outputText value="Borrar"/>
                                 </f:facet>    
-                                <p:commandButton title="Borrar" action="#{ordenBean.borrarDetalle(detalle.pos)}" immediate="true"icon="pi pi-trash" class="boton-normal btn1">
+                                <p:commandButton title="Borrar" action="#{ordenBean.borrarDetalle(detalle.pos)}" immediate="true" icon="pi pi-trash" class="boton-normal btn1">
                                     <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                                 </p:commandButton>
                             </p:column>

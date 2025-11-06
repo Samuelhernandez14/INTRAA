@@ -13,13 +13,19 @@ import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.web.dailys.servicio.DailyRegistroServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.util.Comparator;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.PostConstruct;
+import javax.faces.application.FacesMessage;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
+import javax.faces.context.FacesContext;
 import org.primefaces.PrimeFaces;
+import org.primefaces.event.CellEditEvent;
+import org.primefaces.event.RowEditEvent;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortMeta;
@@ -165,7 +171,6 @@ public class DailyRegistroBean extends Url {
     @PostConstruct
     public void postConstruct() {
         getDailyRegistroServicio().cargaInial(this);
-        listar();
     }
 
     public void refrescar() {
@@ -199,6 +204,27 @@ public class DailyRegistroBean extends Url {
 
     public void crear() {
         super.setAccion(Url.ACCION_CREAR);
+    }
+
+    public void onRowEdit(RowEditEvent<DailyRegistro> event) {
+        Object oldRegistro = event.getObject();
+        FacesMessage msg = new FacesMessage("Registro editado", String.valueOf(event.getObject().getId()));
+        FacesContext.getCurrentInstance().addMessage(null, msg);
+    }
+
+    public void onAddNew() {
+        DailyTarea registroNuevo = new DailyTarea();
+        registroNuevo.setNombre("Tarea Nueva");
+        DailyRegistro newRegistro = new DailyRegistro();
+        newRegistro.setPendienteGuardar(true);
+        newRegistro.setDailyDia(new DailyDia());
+        newRegistro.setFechaHoraCrea(new Date());
+        newRegistro.setHace(registroNuevo);
+        newRegistro.setHice(registroNuevo);
+        newRegistro.setImpedimento(null);
+        newRegistro.setTipo(0);
+        newRegistro.setUsuario(super.getConexion().getUsuario());
+        registros.add(newRegistro);
     }
 
     private void procesoFinal() {
@@ -236,7 +262,9 @@ public class DailyRegistroBean extends Url {
 
     public void validarDailyYDia() {
         if (diaSeleccionado != 0 && dailySeleccionado != 0) {
-            agregarRegistro = true;     
+            agregarRegistro = true;
+            PrimeFaces.current().ajax().update("frmRegistros:mensajeWrapper");
+
             refrescar();
         } else {
             agregarRegistro = false;

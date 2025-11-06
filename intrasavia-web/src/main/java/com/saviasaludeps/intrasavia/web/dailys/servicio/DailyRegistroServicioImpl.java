@@ -5,6 +5,7 @@
 package com.saviasaludeps.intrasavia.web.dailys.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.dailys.DailyDailys;
+import com.saviasaludeps.intrasavia.dominio.dailys.DailyTarea;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.negocio.dailys.DailyDailyRemoto;
 import com.saviasaludeps.intrasavia.negocio.dailys.DailyDiaRemoto;
@@ -84,31 +85,17 @@ public class DailyRegistroServicioImpl extends AccionesBO implements DailyRegist
 
     ;
 
-    private void listar(DailyRegistroBean bean) {
+private void listar(DailyRegistroBean bean) {
         try {
-            // Buscamos el daily en el hashDailys 
 
-             bean.getParamConsulta().setFiltros(new HashMap<>());
-             bean.getParamConsulta().setListaOrden(new HashMap<>());
-             bean.getParamConsulta().setPrimerRegistro(0);
-             bean.getParamConsulta().setRegistrosPagina(Integer.MAX_VALUE);
-            if (bean.getDailySeleccionado() != 0 && bean.getDiaSeleccionado()!=0) {
-                DailyDailys daily = bean.getHashDailys().get(bean.getDailySeleccionado());
-                
-                if (daily.getArea().getPersona().getId().equals(bean.getConexion().getUsuario().getPersona().getId())) {
-                    bean.getParamConsulta().setCantidadRegistros(getDailyRegistroRemoto().consultarCantidadListaTodos(bean.getParamConsulta()));
-                    bean.setRegistros(getDailyRegistroRemoto().consultarListaTodos(bean.getParamConsulta()));
-                } else {
-                    bean.getParamConsulta().setCantidadRegistros(getDailyRegistroRemoto().consultarCantidadLista(bean.getParamConsulta()));
-                    bean.setRegistros(getDailyRegistroRemoto().consultarLista(bean.getParamConsulta()));
-                }
-            } else {
-                bean.getParamConsulta().setCantidadRegistros(getDailyRegistroRemoto().consultarCantidadLista(bean.getParamConsulta()));
-                bean.setRegistros(getDailyRegistroRemoto().consultarLista(bean.getParamConsulta()));
-            }
+            bean.getParamConsulta().setCantidadRegistros(
+                    getDailyRegistroRemoto().consultarCantidadLista(bean.getParamConsulta()));
+            bean.setRegistros(
+                    getDailyRegistroRemoto().consultarLista(bean.getParamConsulta()));
 
         } catch (Exception e) {
-            bean.addError("Error listando los registros" + e);
+            bean.addError("Error listando los registros: " + e.getMessage());
+            e.printStackTrace();
         }
     }
 
@@ -129,7 +116,6 @@ public class DailyRegistroServicioImpl extends AccionesBO implements DailyRegist
             if (bean.getParamConsultaDias().getFiltros() == null) {
                 bean.getParamConsultaDias().setFiltros(new HashMap<>());
             }
-
             bean.getParamConsultaDias().getFiltros().put("dailyDailyId", bean.getDailySeleccionado());
             bean.getParamConsultaDias().setRegistrosPagina(Integer.MAX_VALUE);
             bean.setListaDias(getDailyDiaRemoto().consultarLista(bean.getParamConsultaDias()));
@@ -187,6 +173,20 @@ public class DailyRegistroServicioImpl extends AccionesBO implements DailyRegist
                 hashDailys.put(daily.getId(), daily);
             }
             bean.setHashDailys(hashDailys);
+
+            // Cargamos las tareas
+            HashMap<Integer, DailyTarea> hashTareas = new HashMap<>();
+            List<DailyTarea> listaTareas = new ArrayList<>();
+            ParamConsulta paramTareas = new ParamConsulta();
+            paramTareas.setRegistrosPagina(Integer.MAX_VALUE);
+            if (paramTareas.getFiltros() == null) {
+                paramTareas.setFiltros(new HashMap<>());
+            }
+            paramTareas.getFiltros().put("estado", "0");
+
+            // Cargamos todas las tareas 
+            listaTareas.addAll(getDailyTareaRemoto().consultarLista(paramTareas));
+            bean.setListaTareas(listaTareas);
         } catch (Exception ex) {
             bean.addError("Error cargando dailys: " + ex.getMessage());
 
