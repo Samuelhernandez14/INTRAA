@@ -9,26 +9,26 @@
     <ui:define name="bodyJR">
         <h:outputStylesheet name="css/modulo.css"/>
         <center>
-            
-            
-                        <style>
-                            .ui-panelgrid-footer{
-                                width:100%;
-                                margin:10px 0px;
-                                position: fixed !important;
-                                bottom: 0 !important;
-                                left: 0;
-                                width: 100%;
-                            }
-                            .ui-panelgrid-footer ui-widget-header{
-                                width:100%;
-                                margin:10px 0px;
-                                position: fixed !important;
-                                bottom: 0 !important;
-                                left: 0;
-                                width: 100%;
-                            }
-                        </style>
+
+
+            <style>
+                .ui-panelgrid-footer{
+                    width:100%;
+                    margin:10px 0px;
+                    position: fixed !important;
+                    bottom: 0 !important;
+                    left: 0;
+                    width: 100%;
+                }
+                .ui-panelgrid-footer ui-widget-header{
+                    width:100%;
+                    margin:10px 0px;
+                    position: fixed !important;
+                    bottom: 0 !important;
+                    left: 0;
+                    width: 100%;
+                }
+            </style>
             <!-- Listar -->
             <h:form id="frmUbicaciones">
                 <p:toolbar>
@@ -36,8 +36,8 @@
                         <span title="#{ubicacionBean.modulo.descripcion}">#{ubicacionBean.modulo.nombre}</span>
                     </f:facet>
                     <f:facet name="right">
-                        <p:commandButton rendered="#{ubicacionBean.accionListar}" title="Refrescar" ajax="false" action="#{ubicacionBean.refrescar}" icon="ui-icon-refresh"/>
-                        <p:commandButton rendered="#{ubicacionBean.accionCrear}" title="Crear" actionListener="#{ubicacionBean.crear}" icon="ui-icon-document"/>
+                        <p:commandButton rendered="#{ubicacionBean.accionListar}" title="Refrescar" ajax="false" action="#{ubicacionBean.refrescar}"  icon="pi pi-sync" class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{ubicacionBean.accionCrear}" title="Crear" actionListener="#{ubicacionBean.crear}" icon="pi pi-file-o" class="boton-normal btn1" />
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="obj" value="#{ubicacionBean.lazyUbicacion}" rowKey="#{obj.id}"
@@ -76,10 +76,10 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>
-                        <p:commandButton rendered="#{ubicacionBean.accionVer}" title="Ver" actionListener="#{ubicacionBean.ver(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{ubicacionBean.accionEditar}" title="Editar" actionListener="#{ubicacionBean.editar(obj)}" icon="ui-icon-pencil"/>
-                        <p:commandButton rendered="#{ubicacionBean.accionBorrar}" title="Borrar" action="#{ubicacionBean.borrar(obj)}" icon="ui-icon-trash">
-                            <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
+                        <p:commandButton rendered="#{ubicacionBean.accionVer}" title="Ver" actionListener="#{ubicacionBean.ver(obj.id)}" icon="pi pi-search" class="boton-normal btn1" />
+                        <p:commandButton rendered="#{ubicacionBean.accionEditar}" title="Editar" actionListener="#{ubicacionBean.editar(obj)}" icon="pi pi-pencil" class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{ubicacionBean.accionBorrar}" title="Borrar" action="#{ubicacionBean.borrar(obj)}" icon="pi pi-trash" class="boton-normal btn1" >
+                            <p:confirm header="Confirmación" message="¿Está seguro que desea eliminar?" icon="pi pi-exclamation-circle" />
                         </p:commandButton>
                     </p:column>
                 </p:dataTable>
@@ -122,7 +122,7 @@
                             <f:facet name="footer" >
                                 <p:row >
                                     <p:column colspan="4" style="text-align: center">
-                                        <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
+                                        <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true" class="boton-normal btn1"/>
                                     </p:column>
                                 </p:row>
                             </f:facet>

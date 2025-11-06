@@ -5,20 +5,23 @@
 package com.saviasaludeps.intrasavia.dominio.dailys;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
+import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
+import java.io.Serializable;
 
 /**
  *
  * @author AYPUERTA03-0347
  */
-public class DailyRegistro {
+public class DailyRegistro extends Auditoria implements Serializable {
     private Integer id;
     private DailyDia dailyDia;
     private Usuario usuario;
     private Integer tipo;
-    private Tarea hice;
-    private Tarea hace;
+    private DailyTarea hice;
+    private DailyTarea hace;
     private String impedimento;
+    private transient boolean pendienteGuardar = false;
 
     public DailyRegistro() {
     }
@@ -45,7 +48,7 @@ public class DailyRegistro {
         this.tipo = tipo;
     }
 
-    public DailyRegistro(Integer id, DailyDia dailyDia, Usuario usuario, Integer tipo, Tarea hice) {
+    public DailyRegistro(Integer id, DailyDia dailyDia, Usuario usuario, Integer tipo, DailyTarea hice) {
         this.id = id;
         this.dailyDia = dailyDia;
         this.usuario = usuario;
@@ -53,7 +56,7 @@ public class DailyRegistro {
         this.hice = hice;
     }
 
-    public DailyRegistro(Integer id, DailyDia dailyDia, Usuario usuario, Integer tipo, Tarea hice, Tarea hace) {
+    public DailyRegistro(Integer id, DailyDia dailyDia, Usuario usuario, Integer tipo, DailyTarea hice, DailyTarea hace) {
         this.id = id;
         this.dailyDia = dailyDia;
         this.usuario = usuario;
@@ -62,7 +65,7 @@ public class DailyRegistro {
         this.hace = hace;
     }
 
-    public DailyRegistro(Integer id, DailyDia dailyDia, Usuario usuario, Integer tipo, Tarea hice, Tarea hace, String impedimento) {
+    public DailyRegistro(Integer id, DailyDia dailyDia, Usuario usuario, Integer tipo, DailyTarea hice, DailyTarea hace, String impedimento) {
         this.id = id;
         this.dailyDia = dailyDia;
         this.usuario = usuario;
@@ -72,6 +75,7 @@ public class DailyRegistro {
         this.impedimento = impedimento;
     }
 
+    
     public Integer getId() {
         return id;
     }
@@ -104,19 +108,19 @@ public class DailyRegistro {
         this.tipo = tipo;
     }
 
-    public Tarea getHice() {
+    public DailyTarea getHice() {
         return hice;
     }
 
-    public void setHice(Tarea hice) {
+    public void setHice(DailyTarea hice) {
         this.hice = hice;
     }
 
-    public Tarea getHace() {
+    public DailyTarea getHace() {
         return hace;
     }
 
-    public void setHace(Tarea hace) {
+    public void setHace(DailyTarea hace) {
         this.hace = hace;
     }
 
@@ -128,6 +132,15 @@ public class DailyRegistro {
         this.impedimento = impedimento;
     }
 
+    public boolean isPendienteGuardar() {
+        return pendienteGuardar;
+    }
+
+    public void setPendienteGuardar(boolean pendienteGuardar) {
+        this.pendienteGuardar = pendienteGuardar;
+    }
+
+    
     @Override
     public String toString() {
         return "DailyRegistro{" + "id=" + id + ", dailyDia=" + dailyDia + ", usuario=" + usuario + ", tipo=" + tipo + ", hice=" + hice + ", hace=" + hace + ", impedimento=" + impedimento + '}';

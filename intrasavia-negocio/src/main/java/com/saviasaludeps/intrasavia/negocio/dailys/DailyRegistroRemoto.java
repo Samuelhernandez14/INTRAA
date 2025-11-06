@@ -31,6 +31,22 @@ public interface DailyRegistroRemoto {
      * @throws Exception
      */
     List<DailyRegistro> consultarLista(ParamConsulta paramConsulta) throws Exception;
+    
+    /**
+     * Consultar cantidad de registros en total
+     * @param paramConsulta 
+     * @return 
+     * @throws Exception
+     */
+    int consultarCantidadListaTodos(ParamConsulta paramConsulta) throws Exception;
+    
+    /**
+     * Consultar lista de registros en total
+     * @param paramConsulta
+     * @return 
+     * @throws Exception
+     */
+    List<DailyRegistro> consultarListaTodos(ParamConsulta paramConsulta) throws Exception;
 
     /**
      * Consultar

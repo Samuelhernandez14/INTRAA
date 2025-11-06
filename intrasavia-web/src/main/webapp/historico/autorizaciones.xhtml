@@ -51,7 +51,8 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
-                        <p:commandButton rendered="#{autorizacionBean.accionVer}" title="Ver" actionListener="#{autorizacionBean.ver(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{autorizacionBean.accionVer}" title="Ver" actionListener="#{autorizacionBean.ver(obj.id)}" icon="pi pi-search
+"/>
                     </p:column>
 
                     <p:column width="120" headerText="Tipo documento" sortBy="#{obj.anexo3.afiliado.codTipoDocumento}" filterBy="#{obj.anexo3.afiliado.codTipoDocumento}">

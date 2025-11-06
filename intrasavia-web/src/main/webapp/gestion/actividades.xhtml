@@ -119,9 +119,10 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
-                        <p:commandButton rendered="#{actividadBean.accionVer}" title="Ver" actionListener="#{actividadBean.ver(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{actividadBean.accionEditar}" title="Editar" actionListener="#{actividadBean.editar(obj.id)}" icon="ui-icon-pencil"/>
-                        <p:commandButton rendered="#{actividadBean.accionBorrar}" title="Borrar" action="#{actividadBean.borrar(obj.id)}" icon="ui-icon-trash">
+                        <p:commandButton rendered="#{actividadBean.accionVer}" title="Ver" actionListener="#{actividadBean.ver(obj.id)}" icon="pi pi-search
+"/>
+                        <p:commandButton rendered="#{actividadBean.accionEditar}" title="Editar" actionListener="#{actividadBean.editar(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{actividadBean.accionBorrar}" title="Borrar" action="#{actividadBean.borrar(obj.id)}" icon="pi pi-trash" class="boton-normal btn1">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
                     </p:column>

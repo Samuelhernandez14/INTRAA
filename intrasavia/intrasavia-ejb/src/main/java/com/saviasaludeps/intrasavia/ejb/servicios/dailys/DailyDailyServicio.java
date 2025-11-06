@@ -7,8 +7,10 @@ package com.saviasaludeps.intrasavia.ejb.servicios.dailys;
 import com.saviasaludeps.intrasavia.dominio.dailys.DailyDailys;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
+import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.ejb.entidades.DailyDaily;
 import com.saviasaludeps.intrasavia.ejb.entidades.IntAreas;
+import com.saviasaludeps.intrasavia.ejb.entidades.IntPersonas;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.dailys.DailyDailyRemoto;
 import java.util.ArrayList;
@@ -92,6 +94,7 @@ public class DailyDailyServicio extends GenericoServicio implements DailyDailyLo
                             break;
                         case "nombre":
                             strQuery += "AND d.nombre LIKE '%" + (String) e.getValue() + "%' ";
+                            break;
                         case "dias":
                             strQuery += construirFiltroDias(e.getValue());
                             break;
@@ -173,8 +176,9 @@ public class DailyDailyServicio extends GenericoServicio implements DailyDailyLo
                     + " dias = :dias, "
                     + " intAreasId = :intAreasId, "
                     + " usuarioModifica = :usuarioModifica, "
+                    + " terminalModifica = :terminalModifica, "
+                    + " fechaHoraModifica = :fechaHoraModifica, "
                     + " terminalModifica = :terminalModifica "
-                    // + " fechaHoraModifica = :fechaHoraModifica "
                     + " WHERE id = :id";
 
             Query query = getEntityManager().createQuery(hql);
@@ -186,6 +190,9 @@ public class DailyDailyServicio extends GenericoServicio implements DailyDailyLo
 
             query.setParameter("usuarioModifica", obj.getUsuarioModifica());
             query.setParameter("terminalModifica", obj.getTerminalModifica());
+            query.setParameter("fechaHoraModifica", obj.getFechaHoraModifica());
+            query.setParameter("fechaHoraModifica", obj.getFechaHoraModifica());
+
             query.setParameter("id", obj.getId());
 
             query.executeUpdate();
@@ -227,6 +234,11 @@ public class DailyDailyServicio extends GenericoServicio implements DailyDailyLo
             obj.setArea(castEntidadNegocio(per.getIntAreasId()));
         }
         obj.setPeriodicidad(per.getPeriodicidad());
+        obj.setFechaHoraCrea(per.getFechaHoraCrea());
+        obj.setTerminalCrea(per.getTerminalCrea());
+        obj.setUsuarioModifica(per.getUsuarioModifica());
+        obj.setFechaHoraCrea(per.getFechaHoraCrea());
+        obj.setTerminalModifica(per.getTerminalModifica());
         return obj;
     }
 
@@ -236,8 +248,16 @@ public class DailyDailyServicio extends GenericoServicio implements DailyDailyLo
         obj.setId(per.getId());
         obj.setNombre(per.getNombre());
         obj.setDescripcion(per.getDescripcion());
+        obj.setPersona(castEntidadNegocio(per.getPersonasId()));
         return obj;
 
+    }
+    
+    public static Persona castEntidadNegocio(IntPersonas per){
+        Persona obj = new Persona();
+        obj.setId(per.getId());
+        obj.setNombreCompleto(per.getNombreCompleto());
+        return obj;
     }
 
     public static DailyDaily castNegocioEntidad(DailyDailys obj) {

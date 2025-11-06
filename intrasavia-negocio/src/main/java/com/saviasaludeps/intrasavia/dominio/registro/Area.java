@@ -8,13 +8,14 @@ package com.saviasaludeps.intrasavia.dominio.registro;
 import com.saviasaludeps.intrasavia.dominio.administracion.GnEmpresa;
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
+import java.io.Serializable;
 import java.util.List;
 
 /**
  *
  * @author rpalacic
  */
-public class Area extends Auditoria{
+public class Area extends Auditoria implements Serializable{
 
     private Integer id;
     private Integer maeTipoArea;

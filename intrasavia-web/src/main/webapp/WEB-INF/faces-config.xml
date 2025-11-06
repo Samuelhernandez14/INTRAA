@@ -493,4 +493,14 @@
             <value>#{dailyDailyServicio}</value>
         </managed-property>
     </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>dailyTareaBean</managed-bean-name>
+        <managed-bean-class>com.saviasaludeps.intrasavia.web.dailys.bean.DailyTareaBean</managed-bean-class>
+        <managed-bean-scope>view</managed-bean-scope>
+        <managed-property>
+            <property-name>dailyTareaServicio</property-name>
+            <value>#{dailyTareaServicio}</value>
+        </managed-property>
+    </managed-bean>
 </faces-config>

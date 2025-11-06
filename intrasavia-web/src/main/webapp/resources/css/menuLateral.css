@@ -1,0 +1,273 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : 27/10/2025, 3:35:34 p. m.
+    Author     : AYPUERTA03-0347
+*/
+
+@import url('https://cdnjs.cloudflare.com/ajax/libs/primeicons/7.0.0/primeicons.min.css');
+
+.ui-panelmenu .ui-panelmenu-panel{
+    background: #F8FAFD;
+}
+.ui-panelmenu .ui-panelmenu-header {
+    background: #F8FAFD;
+    border: 0px !important;
+    padding: 2px 0 2px 0;
+    margin: 2px 0 2px 0;
+    transition: all 0.3s ease;
+}
+.ui-state-default, .ui-widget-content .ui-state-default {
+    -webkit-box-shadow: none !important;
+    box-shadow: none !important;
+}
+.ui-panelmenu .ui-panelmenu-content{
+    /*background: #E9EEF6;*/
+    background: transparent;
+    /*background: #dcdee082;*/
+    border-radius: 0 0 9px 9px;
+    border: 0px;
+}
+.ui-panelmenu .ui-panelmenu-header.ui-state-active{
+    /*background: #1c7acb !important;*/
+    /*background: #E9EEF6 !important;*/
+    /*background: #2759a9 !important;*/
+    /*background: #DCDEE0 !important;*/
+    background: #1e6fefde !important;
+    border-radius: 11px;
+    margin: 3px 1px 1px 1px;
+}
+.ui-panelmenu .ui-panelmenu-header.ui-state-active > a{
+    font-weight: bold !important;
+    font-size: .72rem !important;
+    color: white !important;
+}
+.ui-panelmenu .ui-panelmenu-header:hover > a{
+    /*color: white !important;*/
+    /*    font-weight: bold;
+        font-size: .76rem;*/
+}
+.ui-panelmenu .ui-panelmenu-header a {
+    text-decoration: none !important;
+    -webkit-font-smoothing: antialiased;
+    font-family: "Google Sans", Roboto, RobotoDraft, Helvetica, Arial, sans-serif;
+    font-size: .78rem;
+    letter-spacing: normal;
+    color: rgb(32, 33, 36);
+    text-shadow: none;
+    font-weight: normal;
+}
+.ui-panelmenu .ui-panelmenu-header:hover {
+    /*background: #1c7acb;*/
+    /*background: #EBEDF0;*/
+    background: #dbdee1;
+    color: white !important;
+}
+.ui-panelmenu .ui-menuitem-text{
+    -webkit-font-smoothing: antialiased;
+    font-family: "Google Sans", Roboto, RobotoDraft, Helvetica, Arial, sans-serif;
+    font-size: .78rem;
+    letter-spacing: normal;
+    color: rgb(32, 33, 36);
+    text-shadow: none;
+    text-decoration: none;
+    margin-left: 0.3rem;
+}
+.ui-menuitem-outline{
+    outline: 0px !important;
+}
+.ui-panelmenu .ui-menuitem-link {
+    text-decoration: none !important;
+    border-radius: 9px;
+}
+.ui-panelmenu .ui-menuitem-link:hover {
+    /*background: #DCDEE0;*/
+    background: #22bd99;
+    font-weight: normal !important;
+}
+a.ui-menuitem-link:hover > span.ui-menuitem-icon,
+a.ui-menuitem-link:hover > span.ui-menuitem-text{
+    color: #fff !important;
+}
+.ui-panelmenu-panel:has(> h3.ui-state-active)  {
+    /*background: #E9EEF6 !important;*/
+    background: #8daddf38 !important;
+    border-radius: 9px;
+    padding: 3px !important;
+    margin-bottom: 0.4rem;
+}
+a.ui-menuitem-link {
+    margin: 0px 4px 0px 4px;
+}
+.subitemActivo{
+    /*background: #2759a9 !important;*/
+    /*background: #D1D5DC !important;*/
+    background: #22bd99 !important;
+    border-radius: 9px;
+    margin: 0px 4px 0px 4px !important;
+}
+a.subitemActivo > .ui-menuitem-text{
+    color: white !important;
+    font-weight: bold;
+}
+a.subitemActivo > .ui-menuitem-icon{
+    color: white !important;
+    line-height: inherit;
+}
+a.ui-menuitem-link > span.ui-menuitem-icon{
+    line-height: inherit;
+    /*color: rgb(32, 33, 36);*/
+    color: #22bd99;
+    font-size: 1.2em;
+    width: fit-content;
+    height: fit-content;
+}
+.ui-panel .ui-panel-content {
+    padding: 0 4px 0 4px !important;
+}
+div.ui-panel-footer.ui-widget-content{
+    font-size: 0.7rem !important;
+    text-align: center !important;
+    font-style: italic !important;
+    margin-top: 0.8rem !important;
+    margin-bottom: 0.4rem !important;
+    border: 0px;
+}
+.principalLateral{
+    border: 0px !important;
+    background: #F8FAFD !important;
+    
+}
+.cabecera{
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    margin-top: 0.3rem !important;
+    margin-bottom: 0.3rem !important;
+    background: white;
+    border-bottom-color: black;
+}
+.opcionesCabecera {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 5px !important;
+}
+.itemOpcionCabecera{
+    background: white;
+    border: 2px solid #e2e8f0;
+    height: 30px;
+    border-radius: 50%;
+    width: 30px !important;
+    outline: none !important;
+}
+.itemOpcionCabecera > span.ui-button-icon-left{
+    color: #334155 !important;
+    line-height: inherit  !important;
+    font-size: 1rem;
+}
+.badgetItemCabecera{
+    background-color: #10c3a0 !important;
+    color: white;
+    font-size: 0.8em !important;
+    width: fit-content !important;
+    padding: 0 5px 0 4px !important;
+    outline: none !important;
+    right: 7px !important;
+}
+.itemOpcionCabecera:hover{
+    background: #00000021;
+}
+.botonUsuario{
+    background: #0a0a0a14 !important;
+    border: 0px !important;
+    border-radius: 16px !important;
+    padding: 0.8rem !important;
+    margin-right: 0.3rem !important;
+    margin-top: 2px;
+    margin-bottom: 2px;
+}
+.botonUsuario>button{
+    background: transparent !important;
+    border: 0px !important;
+    outline: none !important;
+    font-weight: bold !important;
+}
+.botonUsuario>button:focus-visible{
+    border: 0px !important;
+    outline: none !important;
+}
+.itemMenuDesplegable  {
+    width: 300px !important;
+    display: flex !important;
+    justify-content: left !important;
+    align-items: center !important;
+    margin-right: 20px;
+    margin: 0px !important;
+    border-radius: 9px !important;
+    box-shadow: none !important;
+}
+.ui-menu.ui-menu-dynamic{
+    margin-top: 10px !important;
+    margin-left: -10px  !important;
+    margin-right: 4px !important;
+    width: 300px;
+    top: 37px !important;
+    left: unset !important;
+    right: 2px !important;
+
+    padding-left: 4px;
+    padding-right: 4px;
+    border: 1px solid #e2e8f0;
+
+}
+a.itemMenuDesplegable > span.ui-menuitem-text{
+    margin-left: 0.7rem !important;
+}
+a.itemMenuDesplegable > span.ui-menuitem-icon{
+    color: #334155 !important;
+}
+li:has(> a.itemMenuDesplegable) {
+    border-radius: 9px !important;
+    box-shadow: none !important;
+}
+.itemMenuDesplegable:hover > span {
+    color: white !important;
+}
+.itemMenuDesplegable > span.ui-menuitem-icon {
+    font-size: 13px !important;
+}
+.cambioSede{
+    border-radius: 9px;
+    border: 1px solid;
+    outline: none !important;
+    border: 1px solid #e2e8f0;
+}
+.cambioSede > span.ui-selectonemenu-label{
+    border-radius: 9px;
+    outline: none !important;
+    background: white !important;
+    border: 0px;
+    box-shadow: none;
+}
+.cambioSede > div.ui-selectonemenu-trigger{
+    border-radius: 0 9px 9px 0;
+    outline: none !important;
+}
+.pi {
+    font-family: 'primeicons' !important;
+    font-weight: normal !important;
+    font-style: normal !important;
+    font-variant: normal !important;
+    text-transform: none !important;
+    line-height: 1 !important;
+    speak: none !important;
+    display: inline-block !important;
+    -webkit-font-smoothing: antialiased !important; /* 🔹 mejora nitidez en WebKit */
+    -moz-osx-font-smoothing: grayscale !important;  /* 🔹 mejora en macOS/Firefox */
+}

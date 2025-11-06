@@ -85,7 +85,7 @@ public class DailyDiaServicio extends GenericoServicio implements DailyDiaLocal,
                             strQuery += " AND d.intAreasId.id " + (String) e.getValue() + " ";
                             break;
                         case "dailyDailyId":
-                            strQuery += " AND d.dailyDailyId.id " + (String) e.getValue() + " ";
+                            strQuery += " AND d.dailyDailyId = " +  e.getValue().toString() + " ";
                             break;
                     }
                 }
@@ -160,6 +160,7 @@ public class DailyDiaServicio extends GenericoServicio implements DailyDiaLocal,
                     + ", fechaHoraCrea = :fechaHoraCrea"
                     + ", usuarioModifica = :usuarioModifica"
                     + ", terminalModifica = :terminalModifica"
+                    + ", fechaHoraModifica = :fechaHoraModifica"
                     + " WHERE id = :id";
 
             Query query = getEntityManager().createQuery(hql);
@@ -180,6 +181,8 @@ public class DailyDiaServicio extends GenericoServicio implements DailyDiaLocal,
             query.setParameter("fechaHoraCrea", obj.getFechaHoraCrea());
             query.setParameter("usuarioModifica", obj.getUsuarioModifica());
             query.setParameter("terminalModifica", obj.getTerminalModifica());
+            query.setParameter("fechaHoraModifica", obj.getFechaHoraModifica());
+
             query.setParameter("id", obj.getId());
             query.executeUpdate();
         } catch (NoResultException e) {

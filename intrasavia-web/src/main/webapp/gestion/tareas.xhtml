@@ -72,7 +72,8 @@
                         <p:row>
                             <p:column colspan="3" headerText="Proyecto" />
                             <p:column colspan="8" headerText="Tarea" />
-                            <p:column colspan="1" rowspan="2" headerText="Acciones" />
+                            <p:column colspan="2" headerText="Solicitud" />
+                            <p:column colspan="1" rowspan="2"  headerText="Acciones" />
                         </p:row>
                         <p:row>
                             <p:column headerText="Nombre" colspan="1" filterBy="#{obj.proyecto.id}" class="mw100" >
@@ -151,6 +152,9 @@
                             <p:column colspan="1" rowspan="2" sortBy="#{obj.fechaInicio}"  headerText="Inicio" />
                             <p:column colspan="1" rowspan="2" sortBy="#{obj.fechaFin}" headerText="Fin" />
                             <p:column colspan="1" rowspan="2" sortBy="#{obj.fechaHoraCrea}" headerText="Fecha Creacion"/>
+                            <p:column colspan="1" rowspan="2" sortBy="#{obj.solicitud.id}" headerText="ID" />
+                            <p:column colspan="1" rowspan="2" sortBy="#{obj.solicitud.nombre}" headerText="Nombre" />
+
 
                         </p:row>
                     </p:columnGroup> 
@@ -205,14 +209,27 @@
                             <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                         </h:outputText>
                     </p:column>
+                    <p:column  colspan="1" class="centered-align" filterBy="#{obj.solicitud.id}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{tareaBean.listaSolicitudes}" var="solicitud" itemValue="#{solicitud.id}" itemLabel="#{solicitud.id}" itemDescription="#{solicitud.id}"   />
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.solicitud.id}" title="#{obj.solicitud.id}"/>
+                    </p:column>
+                    <p:column colspan="1" class="centered-align" filterBy="#{obj.solicitud.nombre}" headerText="Nombre">
+                        <h:outputText value="#{obj.solicitud.nombreCorto}" title="#{obj.solicitud.nombreCorto}"/>
 
+                    </p:column>
                     <p:column style="text-align: center;">
-                        <p:commandButton rendered="#{tareaBean.accionVer}" title="Ver" actionListener="#{tareaBean.ver(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{tareaBean.accionEditar and obj.recurrencia eq 0}" title="Editar" actionListener="#{tareaBean.editar(obj.id)}" icon="ui-icon-pencil"/>
-                        <p:commandButton rendered="#{tareaBean.accionEditar and obj.recurrencia gt 0}" title="Editar Plantilla" actionListener="#{tareaBean.editarPlantilla(obj.id)}" icon="ui-icon-pencil"/>
+                        <p:commandButton rendered="#{tareaBean.accionVer}" title="Ver" actionListener="#{tareaBean.ver(obj.id)}" icon="pi pi-search
+"/>
+                        <p:commandButton rendered="#{tareaBean.accionEditar and obj.recurrencia eq 0}" title="Editar" actionListener="#{tareaBean.editar(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{tareaBean.accionEditar and obj.recurrencia gt 0}" title="Editar Plantilla" actionListener="#{tareaBean.editarPlantilla(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
                         <p:commandButton rendered="#{tareaBean.accionAdicional2 and obj.recurrencia eq 0 and obj.estado != 3}" title="Gestionar" actionListener="#{tareaBean.gestionar(obj.id)}" icon="ui-icon-document"/>
                         <p:commandButton rendered="#{tareaBean.accionAdicional3 and obj.recurrencia eq 0}" title="Reasignar" actionListener="#{tareaBean.editarAsignadoLista(obj.id)}" icon="ui-icon-transfer-e-w"/>
-                        <p:commandButton rendered="#{tareaBean.accionBorrar}" title="Borrar" action="#{tareaBean.borrar(obj.id)}" icon="ui-icon-trash">
+                        <p:commandButton rendered="#{tareaBean.accionBorrar}" title="Borrar" action="#{tareaBean.borrar(obj.id)}" icon="pi pi-trash" class="boton-normal btn1">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
                     </p:column>
@@ -825,7 +842,7 @@
                                     </h:outputText>
                                 </p:column>
                                 <p:column headerText="Acciones" style="text-align: center;">
-                                    <p:commandButton title="Borrar" action="#{tareaBean.retirarAdjunto(adjunto.idInsertar)}" icon="ui-icon-trash" update="tablaAdjuntos" immediate="true">
+                                    <p:commandButton title="Borrar" action="#{tareaBean.retirarAdjunto(adjunto.idInsertar)}" icon="pi pi-trash" class="boton-normal btn1" update="tablaAdjuntos" immediate="true">
                                         <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                                     </p:commandButton>
                                 </p:column>
@@ -1088,7 +1105,7 @@
                                     </h:outputText>
                                 </p:column>
                                 <p:column headerText="Acciones" style="text-align: center;">
-                                    <p:commandButton rendered="#{adjunto.id != null}" title="Borrar Adjunto" action="#{tareaBean.borrarAdjunto(adjunto.id)}" icon="ui-icon-trash" immediate="true">
+                                    <p:commandButton rendered="#{adjunto.id != null}" title="Borrar Adjunto" action="#{tareaBean.borrarAdjunto(adjunto.id)}" icon="pi pi-trash" class="boton-normal btn1" immediate="true">
                                         <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                                     </p:commandButton>
                                     <p:commandButton rendered="#{adjunto.id == null}" title="Retirar Adjunto" action="#{tareaBean.retirarAdjunto(adjunto.idInsertar)}" icon="ui-icon-close" immediate="true">
@@ -1317,7 +1334,7 @@
                                     </h:outputText>
                                 </p:column>
                                 <p:column headerText="Acciones" style="text-align: center;">
-                                    <p:commandButton rendered="#{adjunto.id != null}" title="Borrar Adjunto" action="#{tareaBean.borrarAdjunto(adjunto.id)}" icon="ui-icon-trash" immediate="true">
+                                    <p:commandButton rendered="#{adjunto.id != null}" title="Borrar Adjunto" action="#{tareaBean.borrarAdjunto(adjunto.id)}" icon="pi pi-trash" class="boton-normal btn1" immediate="true">
                                         <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                                     </p:commandButton>
                                     <p:commandButton rendered="#{adjunto.id == null}" title="Retirar Adjunto" action="#{tareaBean.retirarAdjunto(adjunto.idInsertar)}" icon="ui-icon-close" immediate="true">
@@ -1786,18 +1803,18 @@
 
                         </p:panelGrid>
 
-                    <p:panelGrid  style="width:100%;margin:10px 0px">
-                        <f:facet name="footer">
-                            <p:row>
-                                <p:column style="text-align: center">
-                                    <h:panelGroup style="display:block; text-align:center;">
-                                        <p:commandButton action="#{tareaBean.modificarAsignado()}" value="Confirmar">
-                                        </p:commandButton>
-                                    </h:panelGroup>
-                                </p:column>
-                            </p:row>
-                        </f:facet>
-                    </p:panelGrid>
+                        <p:panelGrid  style="width:100%;margin:10px 0px">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center;">
+                                            <p:commandButton action="#{tareaBean.modificarAsignado()}" value="Confirmar">
+                                            </p:commandButton>
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
                     </p:scrollPanel>
 
                 </h:form>
