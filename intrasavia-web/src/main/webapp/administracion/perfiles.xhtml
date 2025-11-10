@@ -205,198 +205,284 @@
                 }
             </style>
 
-            <p:dialog header="Editar Permisos" widgetVar="dialogoEditarPermisos" appendTo="@(body)" modal="true" resizable="false">
+            <p:dialog header="Editar Permisos" 
+                      widgetVar="dialogoEditarPermisos" 
+                      appendTo="@(body)" 
+                      modal="true" 
+                      resizable="false"
+                      width="95%"
+                      height="80%">
                 <h:form id="frmEditarPermisos">
-                    <p:panelGrid id="panelEditarPermisos" columns="1">
-                        <p:dataTable id="tablaPermisos" var="permiso" value="#{perfilBean.permisos}" editable="true" widgetVar="tablaPermisosWidget" rowStyleClass="#{(permiso.modulo.tipoModulo)? 'modulo' : null}">
+                    <p:dataTable id="tablaPermisos" 
+                                 var="permiso" 
+                                 value="#{perfilBean.permisos}" 
+                                 editable="true" 
+                                 editMode="row"
+                                 widgetVar="tablaPermisosWidget" 
+                                 rowStyleClass="#{(permiso.modulo.tipoModulo)? 'modulo' : null}"
+                                 scrollable="true"
+                                 scrollHeight="500">
 
-                            <f:facet name="header"> #{perfilBean.objeto.nombre} </f:facet>
-                            <p:ajax event="rowEdit" listener="#{perfilBean.modificarPermiso}"/>
+                        <f:facet name="header">#{perfilBean.objeto.nombre}</f:facet>
 
-                            <p:column headerText="Módulo" style="width:100px">
-                                <p:cellEditor>
-                                    <f:facet name="output">
-                                        <h:outputText value="#{permiso.modulo.nombre} (#{permiso.modulo.tipoStr})" title="#{permiso.modulo.descripcion}"/>
-                                    </f:facet>
-                                    <f:facet name="input">
-                                        <h:outputText value="#{permiso.modulo.nombre} (#{permiso.modulo.tipoStr})" title="#{permiso.modulo.descripcion}"/>
-                                    </f:facet>
-                                </p:cellEditor>
-                            </p:column>
+                        <p:ajax event="rowEdit" 
+                                listener="#{perfilBean.modificarPermiso}" 
+                                update="@none" />
 
-                            <p:column headerText="L">
-                                <p:cellEditor>
-                                    <f:facet name="output">
-                                        <h:selectBooleanCheckbox rendered="#{permiso.modulo.listarPermiso}" value="#{permiso.listarPermiso}" onclick="return false;" title="Listar" readonly="true"/>
-                                    </f:facet>
-                                    <f:facet name="input">
-                                        <h:selectBooleanCheckbox id="listar" rendered="#{permiso.modulo.listarPermiso}" value="#{permiso.listarPermiso}" title="Listar"/>
-                                    </f:facet>
-                                </p:cellEditor>
-                            </p:column>
+                        <p:column headerText="Módulo" style="width:150px">
+                            <h:outputText value="#{permiso.modulo.nombre} (#{permiso.modulo.tipoStr})" 
+                                          title="#{permiso.modulo.descripcion}"/>
+                        </p:column>
 
-                            <p:column headerText="V">
-                                <p:cellEditor>
-                                    <f:facet name="output">
-                                        <h:selectBooleanCheckbox rendered="#{permiso.modulo.verPermiso}" value="#{permiso.verPermiso}" onclick="return false;" title="Ver" readonly="true"/>
-                                    </f:facet>
-                                    <f:facet name="input">
-                                        <h:selectBooleanCheckbox id="ver" rendered="#{permiso.modulo.verPermiso}" value="#{permiso.verPermiso}" title="Ver"/>
-                                    </f:facet>
-                                </p:cellEditor>
-                            </p:column>
+                        <p:column headerText="L" style="width:50px;text-align:center">
+                            <p:cellEditor>
+                                <f:facet name="output">
+                                    <h:selectBooleanCheckbox rendered="#{permiso.modulo.listarPermiso}" 
+                                                             value="#{permiso.listarPermiso}" 
+                                                             disabled="true" 
+                                                             title="Listar"/>
+                                </f:facet>
+                                <f:facet name="input">
+                                    <h:selectBooleanCheckbox rendered="#{permiso.modulo.listarPermiso}" 
+                                                             value="#{permiso.listarPermiso}" 
+                                                             title="Listar"/>
+                                </f:facet>
+                            </p:cellEditor>
+                        </p:column>
 
-                            <p:column headerText="C">
-                                <p:cellEditor>
-                                    <f:facet name="output">
-                                        <h:selectBooleanCheckbox rendered="#{permiso.modulo.crearPermiso}" value="#{permiso.crearPermiso}" onclick="return false;" title="Crear" readonly="true"/>
-                                    </f:facet>
-                                    <f:facet name="input">
-                                        <h:selectBooleanCheckbox id="crear" rendered="#{permiso.modulo.crearPermiso}" value="#{permiso.crearPermiso}" title="Crear"/>
-                                    </f:facet>
-                                </p:cellEditor>
-                            </p:column>
+                        <p:column headerText="V" style="width:50px;text-align:center">
+                            <p:cellEditor>
+                                <f:facet name="output">
+                                    <h:selectBooleanCheckbox rendered="#{permiso.modulo.verPermiso}" 
+                                                             value="#{permiso.verPermiso}" 
+                                                             disabled="true" 
+                                                             title="Ver"/>
+                                </f:facet>
+                                <f:facet name="input">
+                                    <h:selectBooleanCheckbox rendered="#{permiso.modulo.verPermiso}" 
+                                                             value="#{permiso.verPermiso}" 
+                                                             title="Ver"/>
+                                </f:facet>
+                            </p:cellEditor>
+                        </p:column>
 
-                            <p:column headerText="E">
-                                <p:cellEditor>
-                                    <f:facet name="output">
-                                        <h:selectBooleanCheckbox rendered="#{permiso.modulo.editarPermiso}" value="#{permiso.editarPermiso}" onclick="return false;" title="Editar" readonly="true"/>
-                                    </f:facet>
-                                    <f:facet name="input">
-                                        <h:selectBooleanCheckbox id="editar" rendered="#{permiso.modulo.editarPermiso}" value="#{permiso.editarPermiso}" title="Editar"/>
-                                    </f:facet>
-                                </p:cellEditor>
-                            </p:column>
+                        <p:column headerText="C" style="width:50px;text-align:center">
+                            <p:cellEditor>
+                                <f:facet name="output">
+                                    <h:selectBooleanCheckbox rendered="#{permiso.modulo.crearPermiso}" 
+                                                             value="#{permiso.crearPermiso}" 
+                                                             disabled="true" 
+                                                             title="Crear"/>
+                                </f:facet>
+                                <f:facet name="input">
+                                    <h:selectBooleanCheckbox rendered="#{permiso.modulo.crearPermiso}" 
+                                                             value="#{permiso.crearPermiso}" 
+                                                             title="Crear"/>
+                                </f:facet>
+                            </p:cellEditor>
+                        </p:column>
 
-                            <p:column headerText="B">
-                                <p:cellEditor>
-                                    <f:facet name="output">
-                                        <h:selectBooleanCheckbox rendered="#{permiso.modulo.borrarPermiso}" value="#{permiso.borrarPermiso}" onclick="return false;" title="Borrar" readonly="true"/>
-                                    </f:facet>
-                                    <f:facet name="input">
-                                        <h:selectBooleanCheckbox id="borrar" rendered="#{permiso.modulo.borrarPermiso}" value="#{permiso.borrarPermiso}" title="Borrar"/>
-                                    </f:facet>
-                                </p:cellEditor>
-                            </p:column>
+                        <p:column headerText="E" style="width:50px;text-align:center">
+                            <p:cellEditor>
+                                <f:facet name="output">
+                                    <h:selectBooleanCheckbox rendered="#{permiso.modulo.editarPermiso}" 
+                                                             value="#{permiso.editarPermiso}" 
+                                                             disabled="true" 
+                                                             title="Editar"/>
+                                </f:facet>
+                                <f:facet name="input">
+                                    <h:selectBooleanCheckbox rendered="#{permiso.modulo.editarPermiso}" 
+                                                             value="#{permiso.editarPermiso}" 
+                                                             title="Editar"/>
+                                </f:facet>
+                            </p:cellEditor>
+                        </p:column>
 
-                            <p:column headerText="Adi 1">
-                                <p:cellEditor>
-                                    <f:facet name="output">
-                                        <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional1Permiso}" value="#{permiso.accionAdicional1Permiso}" onclick="return false;" readonly="true" title="#{permiso.modulo.adicional1Nombre}"/>
-                                    </f:facet>
-                                    <f:facet name="input">
-                                        <h:selectBooleanCheckbox id="adicional1" rendered="#{permiso.modulo.accionAdicional1Permiso}" value="#{permiso.accionAdicional1Permiso}" title="#{permiso.modulo.adicional1Nombre}"/>
-                                    </f:facet>
-                                </p:cellEditor>
-                            </p:column>
+                        <p:column headerText="B" style="width:50px;text-align:center">
+                            <p:cellEditor>
+                                <f:facet name="output">
+                                    <h:selectBooleanCheckbox rendered="#{permiso.modulo.borrarPermiso}" 
+                                                             value="#{permiso.borrarPermiso}" 
+                                                             disabled="true" 
+                                                             title="Borrar"/>
+                                </f:facet>
+                                <f:facet name="input">
+                                    <h:selectBooleanCheckbox rendered="#{permiso.modulo.borrarPermiso}" 
+                                                             value="#{permiso.borrarPermiso}" 
+                                                             title="Borrar"/>
+                                </f:facet>
+                            </p:cellEditor>
+                        </p:column>
 
-                            <p:column headerText="Adi 2">
-                                <p:cellEditor>
-                                    <f:facet name="output">
-                                        <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional2Permiso}" value="#{permiso.accionAdicional2Permiso}" onclick="return false;" readonly="true" title="#{permiso.modulo.adicional2Nombre}"/>
-                                    </f:facet>
-                                    <f:facet name="input">
-                                        <h:selectBooleanCheckbox id="adicional2" rendered="#{permiso.modulo.accionAdicional2Permiso}" value="#{permiso.accionAdicional2Permiso}" title="#{permiso.modulo.adicional2Nombre}"/>
-                                    </f:facet>
-                                </p:cellEditor>
-                            </p:column>
+                        <p:column headerText="Adi 1" style="width:50px;text-align:center">
+                            <p:cellEditor>
+                                <f:facet name="output">
+                                    <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional1Permiso}" 
+                                                             value="#{permiso.accionAdicional1Permiso}" 
+                                                             disabled="true" 
+                                                             title="#{permiso.modulo.adicional1Nombre}"/>
+                                </f:facet>
+                                <f:facet name="input">
+                                    <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional1Permiso}" 
+                                                             value="#{permiso.accionAdicional1Permiso}" 
+                                                             title="#{permiso.modulo.adicional1Nombre}"/>
+                                </f:facet>
+                            </p:cellEditor>
+                        </p:column>
 
-                            <p:column headerText="Adi 3">
-                                <p:cellEditor>
-                                    <f:facet name="output">
-                                        <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional3Permiso}" value="#{permiso.accionAdicional3Permiso}" onclick="return false;" readonly="true" title="#{permiso.modulo.adicional3Nombre}"/>
-                                    </f:facet>
-                                    <f:facet name="input">
-                                        <h:selectBooleanCheckbox id="adicional3" rendered="#{permiso.modulo.accionAdicional3Permiso}" value="#{permiso.accionAdicional3Permiso}" title="#{permiso.modulo.adicional3Nombre}"/>
-                                    </f:facet>
-                                </p:cellEditor>
-                            </p:column>
+                        <!-- Repite el mismo patrón para Adi 2 a Adi 10 -->
+                        <p:column headerText="Adi 2" style="width:50px;text-align:center">
+                            <p:cellEditor>
+                                <f:facet name="output">
+                                    <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional2Permiso}" 
+                                                             value="#{permiso.accionAdicional2Permiso}" 
+                                                             disabled="true" 
+                                                             title="#{permiso.modulo.adicional2Nombre}"/>
+                                </f:facet>
+                                <f:facet name="input">
+                                    <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional2Permiso}" 
+                                                             value="#{permiso.accionAdicional2Permiso}" 
+                                                             title="#{permiso.modulo.adicional2Nombre}"/>
+                                </f:facet>
+                            </p:cellEditor>
+                        </p:column>
 
-                            <p:column headerText="Adi 4">
-                                <p:cellEditor>
-                                    <f:facet name="output">
-                                        <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional4Permiso}" value="#{permiso.accionAdicional4Permiso}" onclick="return false;" readonly="true" title="#{permiso.modulo.adicional4Nombre}"/>
-                                    </f:facet>
-                                    <f:facet name="input">
-                                        <h:selectBooleanCheckbox id="adicional4" rendered="#{permiso.modulo.accionAdicional4Permiso}" value="#{permiso.accionAdicional4Permiso}" title="#{permiso.modulo.adicional4Nombre}"/>
-                                    </f:facet>
-                                </p:cellEditor>
-                            </p:column>
+                        <p:column headerText="Adi 3" style="width:50px;text-align:center">
+                            <p:cellEditor>
+                                <f:facet name="output">
+                                    <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional3Permiso}" 
+                                                             value="#{permiso.accionAdicional3Permiso}" 
+                                                             disabled="true" 
+                                                             title="#{permiso.modulo.adicional3Nombre}"/>
+                                </f:facet>
+                                <f:facet name="input">
+                                    <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional3Permiso}" 
+                                                             value="#{permiso.accionAdicional3Permiso}" 
+                                                             title="#{permiso.modulo.adicional3Nombre}"/>
+                                </f:facet>
+                            </p:cellEditor>
+                        </p:column>
 
-                            <p:column headerText="Adi 5">
-                                <p:cellEditor>
-                                    <f:facet name="output">
-                                        <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional5Permiso}" value="#{permiso.accionAdicional5Permiso}" onclick="return false;" readonly="true" title="#{permiso.modulo.adicional5Nombre}"/>
-                                    </f:facet>
-                                    <f:facet name="input">
-                                        <h:selectBooleanCheckbox id="adicional5" rendered="#{permiso.modulo.accionAdicional5Permiso}" value="#{permiso.accionAdicional5Permiso}" title="#{permiso.modulo.adicional5Nombre}"/>
-                                    </f:facet>
-                                </p:cellEditor>
-                            </p:column>  
+                        <p:column headerText="Adi 4" style="width:50px;text-align:center">
+                            <p:cellEditor>
+                                <f:facet name="output">
+                                    <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional4Permiso}" 
+                                                             value="#{permiso.accionAdicional4Permiso}" 
+                                                             disabled="true" 
+                                                             title="#{permiso.modulo.adicional4Nombre}"/>
+                                </f:facet>
+                                <f:facet name="input">
+                                    <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional4Permiso}" 
+                                                             value="#{permiso.accionAdicional4Permiso}" 
+                                                             title="#{permiso.modulo.adicional4Nombre}"/>
+                                </f:facet>
+                            </p:cellEditor>
+                        </p:column>
 
-                            <p:column headerText="Adi 6">
-                                <p:cellEditor>
-                                    <f:facet name="output">
-                                        <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional6Permiso}" value="#{permiso.accionAdicional6Permiso}" onclick="return false;" readonly="true" title="#{permiso.modulo.adicional6Nombre}"/>
-                                    </f:facet>
-                                    <f:facet name="input">
-                                        <h:selectBooleanCheckbox id="adicional6" rendered="#{permiso.modulo.accionAdicional6Permiso}" value="#{permiso.accionAdicional6Permiso}" title="#{permiso.modulo.adicional6Nombre}"/>
-                                    </f:facet>
-                                </p:cellEditor>
-                            </p:column>   
+                        <p:column headerText="Adi 5" style="width:50px;text-align:center">
+                            <p:cellEditor>
+                                <f:facet name="output">
+                                    <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional5Permiso}" 
+                                                             value="#{permiso.accionAdicional5Permiso}" 
+                                                             disabled="true" 
+                                                             title="#{permiso.modulo.adicional5Nombre}"/>
+                                </f:facet>
+                                <f:facet name="input">
+                                    <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional5Permiso}" 
+                                                             value="#{permiso.accionAdicional5Permiso}" 
+                                                             title="#{permiso.modulo.adicional5Nombre}"/>
+                                </f:facet>
+                            </p:cellEditor>
+                        </p:column>
 
-                            <p:column headerText="Adi 7">
-                                <p:cellEditor>
-                                    <f:facet name="output">
-                                        <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional7Permiso}" value="#{permiso.accionAdicional7Permiso}" onclick="return false;" readonly="true" title="#{permiso.modulo.adicional7Nombre}"/>
-                                    </f:facet>
-                                    <f:facet name="input">
-                                        <h:selectBooleanCheckbox id="adicional7" rendered="#{permiso.modulo.accionAdicional7Permiso}" value="#{permiso.accionAdicional7Permiso}" title="#{permiso.modulo.adicional7Nombre}"/>
-                                    </f:facet>
-                                </p:cellEditor>
-                            </p:column>
+                        <p:column headerText="Adi 6" style="width:50px;text-align:center">
+                            <p:cellEditor>
+                                <f:facet name="output">
+                                    <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional6Permiso}" 
+                                                             value="#{permiso.accionAdicional6Permiso}" 
+                                                             disabled="true" 
+                                                             title="#{permiso.modulo.adicional6Nombre}"/>
+                                </f:facet>
+                                <f:facet name="input">
+                                    <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional6Permiso}" 
+                                                             value="#{permiso.accionAdicional6Permiso}" 
+                                                             title="#{permiso.modulo.adicional6Nombre}"/>
+                                </f:facet>
+                            </p:cellEditor>
+                        </p:column>
 
-                            <p:column headerText="Adi 8">
-                                <p:cellEditor>
-                                    <f:facet name="output">
-                                        <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional8Permiso}" value="#{permiso.accionAdicional8Permiso}" onclick="return false;" readonly="true" title="#{permiso.modulo.adicional8Nombre}"/>
-                                    </f:facet>
-                                    <f:facet name="input">
-                                        <h:selectBooleanCheckbox id="adicional8" rendered="#{permiso.modulo.accionAdicional8Permiso}" value="#{permiso.accionAdicional8Permiso}" title="#{permiso.modulo.adicional8Nombre}"/>
-                                    </f:facet>
-                                </p:cellEditor>
-                            </p:column>
+                        <p:column headerText="Adi 7" style="width:50px;text-align:center">
+                            <p:cellEditor>
+                                <f:facet name="output">
+                                    <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional7Permiso}" 
+                                                             value="#{permiso.accionAdicional7Permiso}" 
+                                                             disabled="true" 
+                                                             title="#{permiso.modulo.adicional7Nombre}"/>
+                                </f:facet>
+                                <f:facet name="input">
+                                    <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional7Permiso}" 
+                                                             value="#{permiso.accionAdicional7Permiso}" 
+                                                             title="#{permiso.modulo.adicional7Nombre}"/>
+                                </f:facet>
+                            </p:cellEditor>
+                        </p:column>
 
-                            <p:column headerText="Adi 9">
-                                <p:cellEditor>
-                                    <f:facet name="output">
-                                        <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional9Permiso}" value="#{permiso.accionAdicional9Permiso}" onclick="return false;" readonly="true" title="#{permiso.modulo.adicional9Nombre}"/>
-                                    </f:facet>
-                                    <f:facet name="input">
-                                        <h:selectBooleanCheckbox id="adicional9" rendered="#{permiso.modulo.accionAdicional9Permiso}" value="#{permiso.accionAdicional9Permiso}" title="#{permiso.modulo.adicional9Nombre}"/>
-                                    </f:facet>
-                                </p:cellEditor>
-                            </p:column>
+                        <p:column headerText="Adi 8" style="width:50px;text-align:center">
+                            <p:cellEditor>
+                                <f:facet name="output">
+                                    <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional8Permiso}" 
+                                                             value="#{permiso.accionAdicional8Permiso}" 
+                                                             disabled="true" 
+                                                             title="#{permiso.modulo.adicional8Nombre}"/>
+                                </f:facet>
+                                <f:facet name="input">
+                                    <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional8Permiso}" 
+                                                             value="#{permiso.accionAdicional8Permiso}" 
+                                                             title="#{permiso.modulo.adicional8Nombre}"/>
+                                </f:facet>
+                            </p:cellEditor>
+                        </p:column>
 
-                            <p:column headerText="Adi 10">
-                                <p:cellEditor>
-                                    <f:facet name="output">
-                                        <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional10Permiso}" value="#{permiso.accionAdicional10Permiso}" onclick="return false;" readonly="true" title="#{permiso.modulo.adicional10Nombre}"/>
-                                    </f:facet>
-                                    <f:facet name="input">
-                                        <h:selectBooleanCheckbox id="adicional10" rendered="#{permiso.modulo.accionAdicional10Permiso}" value="#{permiso.accionAdicional10Permiso}" title="#{permiso.modulo.adicional10Nombre}"/>
-                                    </f:facet>
-                                </p:cellEditor>
-                            </p:column>
+                        <p:column headerText="Adi 9" style="width:50px;text-align:center">
+                            <p:cellEditor>
+                                <f:facet name="output">
+                                    <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional9Permiso}" 
+                                                             value="#{permiso.accionAdicional9Permiso}" 
+                                                             disabled="true" 
+                                                             title="#{permiso.modulo.adicional9Nombre}"/>
+                                </f:facet>
+                                <f:facet name="input">
+                                    <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional9Permiso}" 
+                                                             value="#{permiso.accionAdicional9Permiso}" 
+                                                             title="#{permiso.modulo.adicional9Nombre}"/>
+                                </f:facet>
+                            </p:cellEditor>
+                        </p:column>
 
-                            <p:column>
-                                <p:rowEditor />
-                            </p:column>
-                        </p:dataTable>
-                    </p:panelGrid>
+                        <p:column headerText="Adi 10" style="width:50px;text-align:center">
+                            <p:cellEditor>
+                                <f:facet name="output">
+                                    <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional10Permiso}" 
+                                                             value="#{permiso.accionAdicional10Permiso}" 
+                                                             disabled="true" 
+                                                             title="#{permiso.modulo.adicional10Nombre}"/>
+                                </f:facet>
+                                <f:facet name="input">
+                                    <h:selectBooleanCheckbox rendered="#{permiso.modulo.accionAdicional10Permiso}" 
+                                                             value="#{permiso.accionAdicional10Permiso}" 
+                                                             title="#{permiso.modulo.adicional10Nombre}"/>
+                                </f:facet>
+                            </p:cellEditor>
+                        </p:column>
+
+                        <p:column style="width:80px;text-align:center">
+                            <p:rowEditor editTitle="Editar" 
+                                         cancelTitle="Cancelar" 
+                                         saveTitle="Guardar"/>
+                        </p:column>
+                    </p:dataTable>
                 </h:form>
             </p:dialog>
-
         </center>
     </ui:define>
 </ui:composition>

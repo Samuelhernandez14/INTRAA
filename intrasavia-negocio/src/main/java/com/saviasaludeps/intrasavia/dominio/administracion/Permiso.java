@@ -1,9 +1,10 @@
 package com.saviasaludeps.intrasavia.dominio.administracion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
+import java.io.Serializable;
 import java.util.Objects;
 
-public class Permiso extends Auditoria {
+public class Permiso extends Auditoria implements Serializable {
 
     private Modulo modulo;
     private Perfil perfil;
