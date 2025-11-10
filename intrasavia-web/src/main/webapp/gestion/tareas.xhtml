@@ -13,6 +13,35 @@
         <h:outputScript name="js/calendar-localization.js"/>
         <h:outputScript name="js/anchorme.min.js"/>
         <center>
+               <style>
+                .ui-panelgrid-footer{
+                    width:100%;
+                    margin:10px 0px;
+                    position: fixed !important;
+                    bottom: 0 !important;
+                    left: 0;
+                    width: 100%;
+                }
+                .ui-panelgrid-footer ui-widget-header{
+                    width:100%;
+                    margin:10px 0px;
+                    position: fixed !important;
+                    bottom: 0 !important;
+                    left: 0;
+                    width: 100%;
+                }
+                .div.ui-panelgrid-footer ui-widget-header{
+                    width:100%;
+                    margin:10px 0px;
+                    position: fixed !important;
+                    bottom: 0 !important;
+                    left: 0;
+                    width: 100%;
+                }
+                .botonUsuario>button{
+                    width: 250px;
+                }
+            </style>
             <!-- Listar -->
             <h:form id="frmTareas">
                 <p:row>
@@ -211,10 +240,6 @@
                     </p:column>
                     <p:column  colspan="1" class="centered-align" filterBy="#{obj.solicitud.id}">
                         <f:facet name="filter">
-                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
-                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                                <f:selectItems value="#{tareaBean.listaSolicitudes}" var="solicitud" itemValue="#{solicitud.id}" itemLabel="#{solicitud.id}" itemDescription="#{solicitud.id}"   />
-                            </p:selectOneMenu>
                         </f:facet>
                         <h:outputText value="#{obj.solicitud.id}" title="#{obj.solicitud.id}"/>
                     </p:column>
