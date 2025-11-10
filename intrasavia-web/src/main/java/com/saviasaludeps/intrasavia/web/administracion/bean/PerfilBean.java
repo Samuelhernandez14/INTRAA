@@ -35,7 +35,7 @@ public class PerfilBean extends Url {
     private Perfil objeto;
     private List<Perfil> registros;
     private LazyDataModel<Perfil> lazyPerfil;
-    
+
     private List<Permiso> permisos;
     private Permiso objetoPermiso;
 
@@ -46,17 +46,17 @@ public class PerfilBean extends Url {
         super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
         if (_mod == null) {
             super.redireccionar("/intrasavia/home.faces");
-        }else{
+        } else {
             super.setModulo(_mod);
             lazyPerfil = new LazyDataModel<Perfil>() {
 
                 private List<Perfil> lista;
-                
+
                 @Override
                 public int count(Map<String, FilterMeta> filtros) {
                     return getParamConsulta().getCantidadRegistros();
                 }
-                
+
                 @Override
                 public List<Perfil> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
                     getParamConsulta().setPrimerRegistro(primerRegistro);
@@ -144,8 +144,8 @@ public class PerfilBean extends Url {
     public void setPermisos(List<Permiso> permisos) {
         this.permisos = permisos;
     }
-    
-    public void listar(){
+
+    public void listar() {
         super.setAccion(ACCION_LISTAR);
         procesoFinal();
     }
@@ -219,7 +219,7 @@ public class PerfilBean extends Url {
                     PrimeFaces.current().ajax().update("frmPerfiles");
                     break;
                 case Url.ACCION_ADICIONAL_1:
-                    if(getDoAccion()==ACCION_MODIFICAR){
+                    if (getDoAccion() == ACCION_MODIFICAR) {
                         crearLog("Asignar Permisos", getObjetoPermiso().toString());
                     }
                     break;
@@ -228,21 +228,33 @@ public class PerfilBean extends Url {
         }
         generarMensajes();
     }
-    
+
     public void editarPermisos(Perfil obj) {
         setObjeto(obj);
+        this.permisos = null;
+
         getPerfilServicio().consultarListaPermisos(this);
-        PrimeFaces.current().ajax().update("frmEditarPermisos:panelEditarPermisos");
+
+
+        PrimeFaces.current().ajax().update("frmEditarPermisos:tablaPermisos");
         PrimeFaces.current().executeScript("PF('dialogoEditarPermisos').show()");
-        procesoFinal();
     }
-    
-    public void modificarPermiso(RowEditEvent event) {
-        setObjetoPermiso((Permiso) event.getObject());
+
+    public void modificarPermiso(RowEditEvent<Permiso> event) {
+        setObjetoPermiso(event.getObject());
+
+
         super.setAccion(ACCION_ADICIONAL_1);
+        super.setDoAccion(ACCION_MODIFICAR);
         getPerfilServicio().Accion(this);
+
+        // Crear log manualmente
+        if (!super.isError()) {
+            crearLog("Modificar Permiso", getObjetoPermiso().toString());
+        }
+
+        // Solo generar mensajes, NO actualizar nada
         generarMensajes();
     }
-     
 
 }
