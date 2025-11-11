@@ -1106,7 +1106,6 @@
                                     <p:column class="ui-g-4">
                                         <p:datePicker id="fechaFinReal" label="Fecha Fin Real" monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaFinReal}" size="7" maxlength="10">
                                             <f:validator validatorId="validarIntervaloFechasModificar" />
-                                            <f:attribute name="fechaDesde" value="#{fechaDesdeReal}" />
                                         </p:datePicker>
                                     </p:column>
                                 </p:row>
@@ -1520,7 +1519,7 @@
                                         <p:outputLabel value="Nombre" />
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:outputLabel value="#{tareaBean.objeto.nombre}" />
+                                        <p:inputTextarea value="#{tareaBean.objeto.nombre}" readonly="true" />
                                     </p:column>                                    
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Asignado"/>
@@ -1535,7 +1534,7 @@
                                         <p:outputLabel value="Descripción" />
                                     </p:column>
                                     <p:column class="ui-g-10">
-                                        <p:outputLabel value="#{tareaBean.objeto.descripcion}" />
+                                        <p:inputTextarea readonly="true" value="#{tareaBean.objeto.descripcion}" />
                                     </p:column>
                                 </p:row>
 
@@ -1595,7 +1594,6 @@
                                     <p:column class="ui-g-4">
                                         <p:datePicker id="fechaFinReal" label="Fecha Fin Real" monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{tareaBean.objeto.fechaFinReal}" size="7" maxlength="10">
                                             <f:validator validatorId="validarIntervaloFechasModificar" />
-                                            <f:attribute name="fechaDesde" value="#{fechaDesdeGestionar}" />
                                         </p:datePicker>
                                     </p:column>
                                 </p:row>
@@ -1737,7 +1735,7 @@
                 </h:form>
             </p:dialog>
             <!-- Crear Actividad -->
-            <p:dialog header="Crear Actividad"  widgetVar="dialogoCrearActividad" appendTo="@(body)" modal="true" width="90%" height="50%" dynamic="true">
+            <p:dialog header="Crear Actividad"  widgetVar="dialogoCrearActividad" appendTo="@(body)" modal="true" styleClass="fullscreen-dialog" dynamic="true">
                 <p:scrollPanel mode="native" style="height:205px">
                     <h:form id="frmCrearActividad">
                         <p:panelGrid id="panelCrearActividad" style="width:100%; margin:10px 0px;" >

@@ -115,8 +115,13 @@ public class DailyTareaServicioImpl extends AccionesBO implements DailyTareaServ
             bean.auditoriaGuardar(bean.getObjeto());
 
             bean.getObjeto().setEstado(0);
-            if (bean.getObjeto().getRecurrencia() == DailyTarea.RECURRENCIA_NO_RECURRENTE) {
+            if (bean.getObjeto().getRecurrencia() != null) {
+                if (bean.getObjeto().getRecurrencia() == DailyTarea.RECURRENCIA_NO_RECURRENTE) {
+                    bean.getObjeto().setRecurrenciaDuracion(0);
+                }
+            } else {
                 bean.getObjeto().setRecurrenciaDuracion(0);
+
             }
 
             bean.auditoriaGuardar(bean.getObjeto());
