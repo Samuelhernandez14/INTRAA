@@ -240,21 +240,11 @@ public class PerfilBean extends Url {
         PrimeFaces.current().executeScript("PF('dialogoEditarPermisos').show()");
     }
 
-    public void modificarPermiso(RowEditEvent<Permiso> event) {
-        setObjetoPermiso(event.getObject());
-
-
+    public void modificarPermiso(RowEditEvent event) {
+        setObjetoPermiso((Permiso) event.getObject());
         super.setAccion(ACCION_ADICIONAL_1);
-        super.setDoAccion(ACCION_MODIFICAR);
         getPerfilServicio().Accion(this);
-
-        // Crear log manualmente
-        if (!super.isError()) {
-            crearLog("Modificar Permiso", getObjetoPermiso().toString());
-        }
-
-        // Solo generar mensajes, NO actualizar nada
         generarMensajes();
-    }
+    } 
 
 }
