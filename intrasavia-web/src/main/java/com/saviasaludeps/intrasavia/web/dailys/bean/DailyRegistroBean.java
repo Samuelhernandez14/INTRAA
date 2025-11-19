@@ -13,8 +13,8 @@ import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.web.dailys.servicio.DailyRegistroServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
-import java.util.Comparator;
-import java.util.Date;
+import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_GUARDAR;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -24,11 +24,10 @@ import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import javax.faces.context.FacesContext;
 import org.primefaces.PrimeFaces;
-import org.primefaces.event.CellEditEvent;
-import org.primefaces.event.RowEditEvent;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortMeta;
+import org.primefaces.event.RowEditEvent;
 
 /**
  *
@@ -42,19 +41,16 @@ public class DailyRegistroBean extends Url {
     private DailyRegistro objeto;
     private List<DailyRegistro> registros;
     private LazyDataModel<DailyRegistro> lazyRegistro;
+    private List<DailyRegistro> registrosTemporal;
 
-    // Tareas 
-    private ParamConsulta paramConsultaTareas;
+    // Tareas
     private List<DailyTarea> listaTareas;
     private HashMap<Integer, DailyTarea> hashTareas;
-    private LazyDataModel<DailyTarea> lazyTarea;
     private DailyTarea dailyTarea;
 
     // Dailys 
-    private ParamConsulta paramConsultaDailys;
     private List<DailyDailys> listaDailys;
     private HashMap<Integer, DailyDailys> hashDailys;
-    private LazyDataModel<DailyDailys> lazyDailys;
     private DailyDailys dailyDailys;
     private int dailySeleccionado;
 
@@ -65,9 +61,12 @@ public class DailyRegistroBean extends Url {
     private LazyDataModel<DailyDia> lazyDias;
     private DailyDia dailyDias;
     private int diaSeleccionado;
+    private List<DailyDia> dias;
 
     // Boton agregar registro
     private boolean agregarRegistro = false;
+    private boolean isLider = false;
+    private String tituloPanel = "Crear Registro";
 
     public DailyRegistroBean() {
         this.objeto = new DailyRegistro();
@@ -78,6 +77,7 @@ public class DailyRegistroBean extends Url {
             super.setModulo(mod);
             super.getParamConsulta().setEmpresaId(super.getConexion().getEmpresa().getId());
 
+            // Lazy del registro
             lazyRegistro = new LazyDataModel<DailyRegistro>() {
                 private List<DailyRegistro> registros;
 
@@ -99,102 +99,13 @@ public class DailyRegistroBean extends Url {
                 }
 
             };
-
-            lazyTarea = new LazyDataModel<DailyTarea>() {
-                private List<DailyTarea> listaTareas;
-
-                @Override
-                public int count(Map<String, FilterMeta> filtros) {
-                    return getParamConsulta().getCantidadRegistros();
-                }
-
-                @Override
-                public List<DailyTarea> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
-                    getParamConsulta().setPrimerRegistro(primerRegistro);
-                    getParamConsulta().setRegistrosPagina(registrosPagina);
-                    getParamConsulta().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
-                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
-                    refrescarTareas();
-                    listaTareas = getListaTareas();
-                    setRowCount(getParamConsulta().getCantidadRegistros());
-                    return listaTareas;
-                }
-
-            };
-
-            lazyDailys = new LazyDataModel<DailyDailys>() {
-                private List<DailyDailys> listaDailys;
-
-                @Override
-                public int count(Map<String, FilterMeta> filtros) {
-                    return getParamConsulta().getCantidadRegistros();
-                }
-
-                @Override
-                public List<DailyDailys> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
-                    getParamConsulta().setPrimerRegistro(primerRegistro);
-                    getParamConsulta().setRegistrosPagina(registrosPagina);
-                    getParamConsulta().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
-                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
-                    refrescarDailys();
-                    listaDailys = getListaDailys();
-                    setRowCount(getParamConsulta().getCantidadRegistros());
-                    return listaDailys;
-                }
-
-            };
-
-            lazyDias = new LazyDataModel<DailyDia>() {
-                private List<DailyDia> listaDias;
-
-                @Override
-                public int count(Map<String, FilterMeta> filtros) {
-                    return getParamConsulta().getCantidadRegistros();
-                }
-
-                @Override
-                public List<DailyDia> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
-                    getParamConsulta().setPrimerRegistro(primerRegistro);
-                    getParamConsulta().setRegistrosPagina(registrosPagina);
-                    getParamConsulta().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
-                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
-                    refrescarDias();
-                    listaDias = getListaDias();
-                    setRowCount(getParamConsulta().getCantidadRegistros());
-                    return listaDias;
-                }
-
-            };
         }
     }
 
+    // METODOS 
     @PostConstruct
     public void postConstruct() {
         getDailyRegistroServicio().cargaInial(this);
-    }
-
-    public void refrescar() {
-        super.setAccion(Url.ACCION_LISTAR);
-        getDailyRegistroServicio().Accion(this);
-    }
-
-    public void refrescarDias() {
-        super.setAccion(Url.ACCION_LISTAR);
-        super.setDoAccion(ACCION_ADICIONAL_2);
-        getDailyRegistroServicio().Accion(this);
-    }
-
-    public void refrescarDailys() {
-        super.setAccion(Url.ACCION_LISTAR);
-        super.setDoAccion(ACCION_ADICIONAL_1);
-
-        getDailyRegistroServicio().Accion(this);
-    }
-
-    public void refrescarTareas() {
-        super.setAccion(Url.ACCION_LISTAR);
-        super.setDoAccion(ACCION_ADICIONAL_3);
-        getDailyRegistroServicio().Accion(this);
     }
 
     public void listar() {
@@ -202,29 +113,42 @@ public class DailyRegistroBean extends Url {
         procesoFinal();
     }
 
+    public void refrescar() {
+
+        super.setAccion(Url.ACCION_LISTAR);
+        getDailyRegistroServicio().Accion(this);
+
+    }
+
     public void crear() {
         super.setAccion(Url.ACCION_CREAR);
+        getDailyRegistroServicio().Accion(this);
+        PrimeFaces.current().ajax().update("frmCrear");
+        PrimeFaces.current().executeScript("PF('dialogoCrear').show()");
+        procesoFinal();
     }
 
-    public void onRowEdit(RowEditEvent<DailyRegistro> event) {
-        Object oldRegistro = event.getObject();
-        FacesMessage msg = new FacesMessage("Registro editado", String.valueOf(event.getObject().getId()));
-        FacesContext.getCurrentInstance().addMessage(null, msg);
+    public void guardar() {
+        DailyDia dia = hashDias.get(diaSeleccionado);
+        getObjeto().setDailyDia(dia);
+        getObjeto().setUsuario(super.getConexion().getUsuario());
+        super.setAccion(ACCION_GUARDAR);
+        getDailyRegistroServicio().Accion(this);
+        if (!super.isError()) {
+            PrimeFaces.current().executeScript("PF('dialogoCrear').hide()");
+            limpiarCampos();
+        }
+        procesoFinal();
+
     }
 
-    public void onAddNew() {
-        DailyTarea registroNuevo = new DailyTarea();
-        registroNuevo.setNombre("Tarea Nueva");
-        DailyRegistro newRegistro = new DailyRegistro();
-        newRegistro.setPendienteGuardar(true);
-        newRegistro.setDailyDia(new DailyDia());
-        newRegistro.setFechaHoraCrea(new Date());
-        newRegistro.setHace(registroNuevo);
-        newRegistro.setHice(registroNuevo);
-        newRegistro.setImpedimento(null);
-        newRegistro.setTipo(0);
-        newRegistro.setUsuario(super.getConexion().getUsuario());
-        registros.add(newRegistro);
+    public void editar(DailyRegistro registro) {
+        this.objeto = registro;
+        super.setAccion(Url.ACCION_EDITAR);
+        getDailyRegistroServicio().Accion(this);
+        PrimeFaces.current().ajax().update("frmRegistros");
+        PrimeFaces.current().executeScript("PF('dialogoCrear').show()");
+        procesoFinal();
     }
 
     private void procesoFinal() {
@@ -232,6 +156,7 @@ public class DailyRegistroBean extends Url {
             switch (getAccion()) {
                 case Url.ACCION_CREAR:
                 case Url.ACCION_EDITAR:
+                    crearLog(getObjeto().toString());
                     break;
                 case Url.ACCION_GUARDAR:
                     PrimeFaces.current().ajax().update("frmRegistros");
@@ -250,10 +175,12 @@ public class DailyRegistroBean extends Url {
     -- METODOS AUXILIARES --
     ------------------------
      */
-    public void onDailyChange() {
-        refrescarDias();
-        validarDailyYDia();
+    public void limpiarCampos() {
+        objeto = new DailyRegistro();
+    }
 
+    public void onDailyChange() {
+        validarDailyYDia();
     }
 
     public void onDiaChange() {
@@ -262,17 +189,69 @@ public class DailyRegistroBean extends Url {
 
     public void validarDailyYDia() {
         if (diaSeleccionado != 0 && dailySeleccionado != 0) {
+            List<DailyDia> diasFiltrados = new ArrayList<>();
+            if (listaDias != null) {
+                for (DailyDia d : listaDias) {
+                    if (d.getDailyDaily() != null
+                            && d.getDailyDaily().getId() != null
+                            && d.getDailyDaily().getId().equals(dailySeleccionado)) {
+                        diasFiltrados.add(d);
+                    }
+                }
+                dias = diasFiltrados;
+            }
             agregarRegistro = true;
             PrimeFaces.current().ajax().update("frmRegistros:mensajeWrapper");
 
+            // CARGAR LOS REGISTROS
             refrescar();
+
+            // Si la lista viene null, inicializarla vacía
+            if (registros == null) {
+                registros = new java.util.ArrayList<>();
+            }
+        } else if (dailySeleccionado != 0 && diaSeleccionado == 0) {
+            agregarRegistro = false;
+            // Filtramos los dias por los que pertenezcan al daily seleccionado 
+            List<DailyDia> diasFiltrados = new ArrayList<>();
+            if (listaDias != null) {
+                for (DailyDia d : listaDias) {
+                    if (d.getDailyDaily() != null
+                            && d.getDailyDaily().getId() != null
+                            && d.getDailyDaily().getId().equals(dailySeleccionado)) {
+                        diasFiltrados.add(d);
+                    }
+                }
+                dias = diasFiltrados;
+            }
         } else {
             agregarRegistro = false;
         }
-
-        PrimeFaces.current().ajax().update("frmRegistros:panelTabla");
     }
 
+    public void onAddNew() {
+        // preparar para crear
+        objeto = new DailyRegistro();
+        super.setAccion(Url.ACCION_CREAR);
+        // permite al servicio inicializar campos por defecto si es necesario
+        getDailyRegistroServicio().Accion(this);
+
+        // mostrar panel y ajustar título
+        setAgregarRegistro(true);
+        setTituloPanel("Crear Registro");
+
+        // actualizar vista (panel y tabla en caso que sea necesario)
+        PrimeFaces.current().ajax().update("frmRegistros:Crear");
+        PrimeFaces.current().ajax().update("frmRegistros:tablaRegistros");
+        procesoFinal();
+    }
+
+    public void onRowEdit(RowEditEvent<DailyRegistro> event) {
+        super.setAccion(ACCION_MODIFICAR);
+        getDailyRegistroServicio().Accion(this);
+    }
+
+    // Getters and setters
     public DailyRegistroServicioIface getDailyRegistroServicio() {
         return controlador;
     }
@@ -305,20 +284,20 @@ public class DailyRegistroBean extends Url {
         this.registros = registros;
     }
 
+    public List<DailyRegistro> getRegistrosTemporal() {
+        return registrosTemporal;
+    }
+
+    public void setRegistrosTemporal(List<DailyRegistro> registrosTemporal) {
+        this.registrosTemporal = registrosTemporal;
+    }
+
     public LazyDataModel<DailyRegistro> getLazyRegistro() {
         return lazyRegistro;
     }
 
     public void setLazyRegistro(LazyDataModel<DailyRegistro> lazyRegistro) {
         this.lazyRegistro = lazyRegistro;
-    }
-
-    public ParamConsulta getParamConsultaTareas() {
-        return paramConsultaTareas;
-    }
-
-    public void setParamConsultaTareas(ParamConsulta paramConsultaTareas) {
-        this.paramConsultaTareas = paramConsultaTareas;
     }
 
     public List<DailyTarea> getListaTareas() {
@@ -337,28 +316,12 @@ public class DailyRegistroBean extends Url {
         this.hashTareas = hashTareas;
     }
 
-    public LazyDataModel<DailyTarea> getLazyTarea() {
-        return lazyTarea;
-    }
-
-    public void setLazyTarea(LazyDataModel<DailyTarea> lazyTarea) {
-        this.lazyTarea = lazyTarea;
-    }
-
     public DailyTarea getDailyTarea() {
         return dailyTarea;
     }
 
     public void setDailyTarea(DailyTarea dailyTarea) {
         this.dailyTarea = dailyTarea;
-    }
-
-    public ParamConsulta getParamConsultaDailys() {
-        return paramConsultaDailys;
-    }
-
-    public void setParamConsultaDailys(ParamConsulta paramConsultaDailys) {
-        this.paramConsultaDailys = paramConsultaDailys;
     }
 
     public List<DailyDailys> getListaDailys() {
@@ -375,14 +338,6 @@ public class DailyRegistroBean extends Url {
 
     public void setHashDailys(HashMap<Integer, DailyDailys> hashDailys) {
         this.hashDailys = hashDailys;
-    }
-
-    public LazyDataModel<DailyDailys> getLazyDailys() {
-        return lazyDailys;
-    }
-
-    public void setLazyDailys(LazyDataModel<DailyDailys> lazyDailys) {
-        this.lazyDailys = lazyDailys;
     }
 
     public DailyDailys getDailyDailys() {
@@ -455,6 +410,30 @@ public class DailyRegistroBean extends Url {
 
     public void setAgregarRegistro(boolean agregarRegistro) {
         this.agregarRegistro = agregarRegistro;
+    }
+
+    public List<DailyDia> getDias() {
+        return dias;
+    }
+
+    public void setDias(List<DailyDia> dias) {
+        this.dias = dias;
+    }
+
+    public boolean isIsLider() {
+        return isLider;
+    }
+
+    public void setIsLider(boolean isLider) {
+        this.isLider = isLider;
+    }
+
+    public String getTituloPanel() {
+        return tituloPanel;
+    }
+
+    public void setTituloPanel(String tituloPanel) {
+        this.tituloPanel = tituloPanel;
     }
 
 }

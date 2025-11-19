@@ -9,11 +9,13 @@ import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.gestion.Adjunto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
+import com.saviasaludeps.intrasavia.dominio.gestion.GpSprint;
 import com.saviasaludeps.intrasavia.dominio.gestion.Proyecto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Solicitud;
 import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
+import com.saviasaludeps.intrasavia.dominio.registro.Sistema;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpAdjuntos;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpAgrupadores;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpProyectos;
@@ -542,10 +544,7 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
         obj.setId(per.getId());
         // Solicitudes
         if (per.getGpSolicitudesId() != null) {
-            Solicitud solicitud = new Solicitud();
-            solicitud.setId(per.getGpSolicitudesId().getId());
-            solicitud.setNombre(per.getGpSolicitudesId().getNombre());
-            obj.setSolicitud(solicitud);
+            obj.setSolicitud(castEntidadNegocio(per.getGpSolicitudesId()));
         }
 
         if (per.getPersonasId() != null) {
@@ -610,6 +609,38 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
         obj.setFechaHoraModifica(per.getFechaHoraModifica());
         asignarAgrupadoresArbol(obj, per);
         return obj;
+    }
+
+    public static Solicitud castEntidadNegocio(GpSolicitudes per) {
+        Solicitud solicitud = new Solicitud();
+        solicitud.setId(per.getId());
+        solicitud.setNombre(per.getNombre());
+        solicitud.setComo(per.getComo());
+        solicitud.setCriteriosAceptacion(per.getCriteriosAceptacion());
+        solicitud.setMaeEstado(per.getMaeEstado());
+        if (per.getSistemasId() != null) {
+            solicitud.setSistemas(new Sistema(
+                    per.getSistemasId().getId(),
+                    per.getSistemasId().getNombre(),
+                    per.getSistemasId().getDescripcion(),
+                    per.getSistemasId().getMaeTipoSistema()
+            ));
+            if (solicitud.getSistemas().getPersona() != null) {
+                solicitud.getSistemas().setPersona(new Persona(
+                        per.getSistemasId().getPersonasId().getId(),
+                        per.getSistemasId().getPersonasId().getNombreCompleto(),
+                        per.getSistemasId().getPersonasId().getMaeEstadoId()
+                ));
+            }
+
+        }  if (per.getGpSprintsId() != null) {
+            solicitud.setGpSprintId(new GpSprint(
+                    per.getGpSprintsId().getId(),
+                    per.getGpSprintsId().getNombre(),
+                    per.getGpSprintsId().getDescripcion()
+            ));
+        }
+        return solicitud;
     }
 
     public static void asignarAgrupadoresArbol(Tarea obj, GpTareas per) {

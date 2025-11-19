@@ -6,7 +6,6 @@ package com.saviasaludeps.intrasavia.dominio.dailys;
 
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
-import com.saviasaludeps.intrasavia.dominio.gestion.Tarea;
 import java.io.Serializable;
 
 /**
@@ -14,6 +13,7 @@ import java.io.Serializable;
  * @author AYPUERTA03-0347
  */
 public class DailyRegistro extends Auditoria implements Serializable {
+
     private Integer id;
     private DailyDia dailyDia;
     private Usuario usuario;
@@ -21,7 +21,7 @@ public class DailyRegistro extends Auditoria implements Serializable {
     private DailyTarea hice;
     private DailyTarea hace;
     private String impedimento;
-    private transient boolean pendienteGuardar = false;
+    private String descripcion;
 
     public DailyRegistro() {
     }
@@ -75,7 +75,17 @@ public class DailyRegistro extends Auditoria implements Serializable {
         this.impedimento = impedimento;
     }
 
-    
+    public DailyRegistro(Integer id, DailyDia dailyDia, Usuario usuario, Integer tipo, DailyTarea hice, DailyTarea hace, String impedimento, String descripcion) {
+        this.id = id;
+        this.dailyDia = dailyDia;
+        this.usuario = usuario;
+        this.tipo = tipo;
+        this.hice = hice;
+        this.hace = hace;
+        this.impedimento = impedimento;
+        this.descripcion = descripcion;
+    }
+
     public Integer getId() {
         return id;
     }
@@ -132,18 +142,18 @@ public class DailyRegistro extends Auditoria implements Serializable {
         this.impedimento = impedimento;
     }
 
-    public boolean isPendienteGuardar() {
-        return pendienteGuardar;
+
+    public String getDescripcion() {
+        return descripcion;
     }
 
-    public void setPendienteGuardar(boolean pendienteGuardar) {
-        this.pendienteGuardar = pendienteGuardar;
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
     }
 
-    
     @Override
     public String toString() {
-        return "DailyRegistro{" + "id=" + id + ", dailyDia=" + dailyDia + ", usuario=" + usuario + ", tipo=" + tipo + ", hice=" + hice + ", hace=" + hace + ", impedimento=" + impedimento + '}';
+        return "DailyRegistro{" + "id=" + id + ", dailyDia=" + dailyDia + ", usuario=" + usuario + ", tipo=" + tipo + ", hice=" + hice + ", hace=" + hace + ", impedimento=" + impedimento + ", descripcion=" + descripcion + '}';
     }
-    
+
 }

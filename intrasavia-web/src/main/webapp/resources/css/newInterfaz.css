@@ -772,7 +772,6 @@ div.ui-panelgrid-cell:has(label[class*='header-back']){
     margin-left: 0px !important;
 }
 .ui-toolbar.ui-widget-header {
-    background: #e8e8e8!important;
     border: 0px !important;
     padding-top: 0.3rem !important;
     padding-bottom: 0.3rem !important;
