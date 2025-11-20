@@ -146,6 +146,26 @@ public class DailyRegistroBean extends Url {
         this.objeto = registro;
         super.setAccion(Url.ACCION_EDITAR);
         getDailyRegistroServicio().Accion(this);
+        if (objeto != null && objeto.getHice() != null) {
+            Integer tareaId = objeto.getHice().getId();
+            if (tareaId != null) {
+                DailyTarea match = null;
+                if (hashTareas != null) {
+                    match = hashTareas.get(tareaId);
+                }
+                if (match == null && listaTareas != null) {
+                    for (DailyTarea t : listaTareas) {
+                        if (t != null && t.getId() != null && t.getId().equals(tareaId)) {
+                            match = t;
+                            break;
+                        }
+                    }
+                }
+                if (match != null) {
+                    objeto.setHice(match);
+                }
+            }
+        }
         PrimeFaces.current().ajax().update("frmRegistros");
         PrimeFaces.current().executeScript("PF('dialogoCrear').show()");
         procesoFinal();

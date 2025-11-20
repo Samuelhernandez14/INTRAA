@@ -136,7 +136,7 @@ private void listar(DailyRegistroBean bean) {
             bean.setObjeto(registro);
             
         } catch (Exception e) {
-            bean.addError("Error al cargar la información del registro: " + e.getMessage());
+            
         }
     }
     
