@@ -172,9 +172,10 @@
 
                                 <p:commandButton icon="pi pi-trash" 
                                                  title="Eliminar registro"
-                                                 action="#{dailyRegistroBean.borrar(obj.id)}"
+                                                 rendered="#{dailyRegistroBean.accionBorrar}"
+                                                 actionListener="#{dailyRegistroBean.borrar(obj.id)}"
                                                  styleClass="btn-icono ui-button-danger"
-                                                 update=":frmRegistros:tablaRegistros :frmRegistros:msgs">
+                                                 >
                                     <p:confirm header="Confirmación" 
                                                message="¿Está seguro de eliminar este registro?" 
                                                icon="pi pi-exclamation-triangle"/>
@@ -197,6 +198,10 @@
                                      detail="Seleccione un daily y un día para ver los registros"
                                      rendered="#{!dailyRegistroBean.agregarRegistro}"/>
                 </h:panelGroup>
+                <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" responsive="true">
+                    <p:commandButton value="Sí" type="button" styleClass="ui-confirmdialog-yes" icon="pi pi-check" />
+                    <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="pi pi-times" />
+                </p:confirmDialog>
 
             </h:form>
         </center>

@@ -195,6 +195,8 @@ public class DailyRegistroBean extends Url {
         super.setAccion(ACCION_BORRAR);
         getDailyRegistroServicio().Accion(this);
         procesoFinal();
+        this.objeto = new DailyRegistro();
+        PrimeFaces.current().ajax().update("frmRegistros");
     }
 
     private void procesoFinal() {
