@@ -58,7 +58,6 @@ public class DailyRegistroBean extends Url {
     private ParamConsulta paramConsultaDias;
     private List<DailyDia> listaDias;
     private HashMap<Integer, DailyDia> hashDias;
-    private LazyDataModel<DailyDia> lazyDias;
     private DailyDia dailyDias;
     private int diaSeleccionado;
     private List<DailyDia> dias;
@@ -166,8 +165,35 @@ public class DailyRegistroBean extends Url {
                 }
             }
         }
+        this.tituloPanel = "Editar Registro";
         PrimeFaces.current().ajax().update("frmRegistros");
         PrimeFaces.current().executeScript("PF('dialogoCrear').show()");
+        procesoFinal();
+    }
+
+    public void cancelar() {
+        this.objeto = new DailyRegistro();
+        this.tituloPanel = "Crear Registro";
+        PrimeFaces.current().ajax().update("frmRegistros");
+        PrimeFaces.current().executeScript("PF('dialogoCrear').show()");
+    }
+
+    public void modificar() {
+        super.setAccion(ACCION_MODIFICAR);
+        getDailyRegistroServicio().Accion(this);
+        if (!super.isError()) {
+            this.objeto = new DailyRegistro();
+            this.tituloPanel = "Crear Registro";
+            PrimeFaces.current().ajax().update("frmRegistros");
+
+        }
+        procesoFinal();
+    }
+
+    public void borrar(int id) {
+        getObjeto().setId(id);
+        super.setAccion(ACCION_BORRAR);
+        getDailyRegistroServicio().Accion(this);
         procesoFinal();
     }
 
@@ -249,26 +275,12 @@ public class DailyRegistroBean extends Url {
         }
     }
 
-    public void onAddNew() {
-        // preparar para crear
-        objeto = new DailyRegistro();
-        super.setAccion(Url.ACCION_CREAR);
-        // permite al servicio inicializar campos por defecto si es necesario
-        getDailyRegistroServicio().Accion(this);
-
-        // mostrar panel y ajustar título
-        setAgregarRegistro(true);
-        setTituloPanel("Crear Registro");
-
-        // actualizar vista (panel y tabla en caso que sea necesario)
-        PrimeFaces.current().ajax().update("frmRegistros:Crear");
-        PrimeFaces.current().ajax().update("frmRegistros:tablaRegistros");
-        procesoFinal();
-    }
-
-    public void onRowEdit(RowEditEvent<DailyRegistro> event) {
-        super.setAccion(ACCION_MODIFICAR);
-        getDailyRegistroServicio().Accion(this);
+    public void isEditar() {
+        if (getObjeto().getId() != null) {
+            modificar();
+        } else {
+            guardar();
+        }
     }
 
     // Getters and setters
@@ -398,14 +410,6 @@ public class DailyRegistroBean extends Url {
 
     public void setHashDias(HashMap<Integer, DailyDia> hashDias) {
         this.hashDias = hashDias;
-    }
-
-    public LazyDataModel<DailyDia> getLazyDias() {
-        return lazyDias;
-    }
-
-    public void setLazyDias(LazyDataModel<DailyDia> lazyDias) {
-        this.lazyDias = lazyDias;
     }
 
     public DailyDia getDailyDias() {

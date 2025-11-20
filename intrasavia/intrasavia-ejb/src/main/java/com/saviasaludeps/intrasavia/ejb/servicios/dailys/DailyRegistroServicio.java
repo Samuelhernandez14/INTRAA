@@ -199,12 +199,61 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
 
     @Override
     public void actualizar(DailyRegistro obj) throws java.lang.Exception {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        try {
+            String hql = "UPDATE DailyRegistros SET "
+                    + " descripcion = :descripcion,"
+                    + " impedimento = :impedimento,"
+                    + " dailyDiasId = :dailyDiasId,"
+                    + " dailyTareasIdHice = :dailyTareasIdHice,"
+                    + " dailyTareasIdHace = :dailyTareasIdHace,"
+                    + " usuarioModifica = :usuarioModifica, "
+                    + " terminalModifica = :terminalModifica, "
+                    + " fechaHoraModifica = :fechaHoraModifica, "
+                    + " terminalModifica = :terminalModifica "
+                    + " WHERE id = :id";
+
+            Query query = getEntityManager().createQuery(hql);
+            query.setParameter("descripcion", obj.getDescripcion());
+            query.setParameter("impedimento", obj.getImpedimento());
+            DailyDias dia = getEntityManager().find(DailyDias.class, obj.getDailyDia().getId());
+            query.setParameter("dailyDiasId", dia);
+            DailyTareas tarea = getEntityManager().find(DailyTareas.class, obj.getHice().getId());
+            query.setParameter("dailyTareasIdHice", tarea);
+            query.setParameter("dailyTareasIdHace", tarea);
+            query.setParameter("usuarioModifica", obj.getUsuarioModifica());
+            query.setParameter("terminalModifica", obj.getTerminalModifica());
+            query.setParameter("fechaHoraModifica", obj.getFechaHoraModifica());
+            query.setParameter("fechaHoraModifica", obj.getFechaHoraModifica());
+
+            query.setParameter("id", obj.getId());
+
+            query.executeUpdate();
+        } catch (NoResultException e) {
+
+        } catch (Exception e) {
+            Exception(ACTUALIZAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
     }
 
     @Override
     public DailyRegistro eliminar(int id) throws java.lang.Exception {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        DailyRegistro obj = null;
+        try {
+            DailyRegistros ent = getEntityManager().find(DailyRegistros.class, id);
+            if (ent != null) {
+                obj = castEntidadNegocio(ent);
+                getEntityManager().remove(ent);
+            }
+        } catch (NoResultException e) {
+            obj = null;
+        } catch (Exception e) {
+            Exception(ELIMINAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return obj;
     }
 
     public static DailyRegistro castEntidadNegocio(DailyRegistros per) {
@@ -234,8 +283,8 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
         return obj;
 
     }
-    
-    public static Usuario castEntidadNegocio(GnUsuarios per){
+
+    public static Usuario castEntidadNegocio(GnUsuarios per) {
         Usuario obj = new Usuario();
         obj.setId(per.getId());
         obj.setActivo(per.getActivo());
@@ -243,7 +292,6 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
         return obj;
     }
 
-    
     public static DailyDia castEntidadNegocio(DailyDias per) {
         DailyDia obj = new DailyDia();
         obj.setId(per.getId());

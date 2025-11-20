@@ -82,7 +82,7 @@
 
                 <!-- Tabla de Registros -->
                 <p:panel id="panelTabla">
-                    <p:panel id="Crear" rendered="#{dailyRegistroBean.agregarRegistro and dailyRegistroBean.accionCrear}" header="Crear Registro"> 
+                    <p:panel id="Crear" rendered="#{dailyRegistroBean.agregarRegistro and dailyRegistroBean.accionCrear}" header="#{dailyRegistroBean.tituloPanel}"> 
                         <p:panelGrid columns="3" styleClass="ui-panelgrid ui-fluid" columnClasses="ui-g-4,ui-g-4,ui-g-4"> 
                             <p:outputLabel value="Hice" for="Hice"/> 
                             <p:outputLabel value="Descripción" for="Descripcion"/> <p:outputLabel value="Impedimento" for="Impedimento"/> 
@@ -95,8 +95,8 @@
                         <p:panelGrid columns="1" style="display:block; text-align:center; align-items: center;" > 
                             <f:facet name="footer"> <p:column style="text-align: center"> 
                                     <h:panelGroup style="display:block; text-align:center; align-items: center;"> 
-                                        <p:commandButton action="#{dailyRegistroBean.guardar()}" value="Guardar"/> 
-                                        <p:commandButton value="Cancelar" actionListener="#{dailyRegistroBean.limpiarCampos()}" oncomplete="PF('dialogoCrear').hide();" immediate="true" /> 
+                                        <p:commandButton action="#{dailyRegistroBean.isEditar()}" value="Guardar"/> 
+                                        <p:commandButton value="Cancelar" actionListener="#{dailyRegistroBean.cancelar}" /> 
                                     </h:panelGroup> 
                                 </p:column> 
                             </f:facet> 
@@ -124,13 +124,6 @@
                             Registros del Daily
                         </f:facet>
 
-                        <!-- MODIFICAR Eventos de edición -->
-                        <p:ajax event="rowEdit" 
-                                listener="#{dailyRegistroBean.onRowEdit}" 
-                                update=":frmRegistros:tablaRegistros :frmRegistros:msgs"/>
-                        <p:ajax event="rowEditCancel" 
-                                listener="#{dailyRegistroBean.onRowCancel}" 
-                                update=":frmRegistros:tablaRegistros :frmRegistros:msgs"/>
 
                         <!-- Columna: Tarea (Hice) -->
                         <p:column headerText="Tarea">
@@ -179,12 +172,14 @@
 
                                 <p:commandButton icon="pi pi-trash" 
                                                  title="Eliminar registro"
+                                                 action="#{dailyRegistroBean.borrar(obj.id)}"
                                                  styleClass="btn-icono ui-button-danger"
                                                  update=":frmRegistros:tablaRegistros :frmRegistros:msgs">
                                     <p:confirm header="Confirmación" 
                                                message="¿Está seguro de eliminar este registro?" 
                                                icon="pi pi-exclamation-triangle"/>
                                 </p:commandButton>
+
                             </h:panelGroup>
                         </p:column>
 
