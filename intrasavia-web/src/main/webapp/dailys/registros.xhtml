@@ -82,14 +82,30 @@
 
                 <!-- Tabla de Registros -->
                 <p:panel id="panelTabla">
+
                     <p:panel id="Crear" rendered="#{dailyRegistroBean.agregarRegistro and dailyRegistroBean.accionCrear}" header="#{dailyRegistroBean.tituloPanel}"> 
                         <p:panelGrid columns="3" styleClass="ui-panelgrid ui-fluid" columnClasses="ui-g-4,ui-g-4,ui-g-4"> 
                             <p:outputLabel value="Hice" for="Hice"/> 
                             <p:outputLabel value="Descripción" for="Descripcion"/> <p:outputLabel value="Impedimento" for="Impedimento"/> 
-                            <p:selectOneMenu id="Hice" value="#{dailyRegistroBean.objeto.hice}" converter="dailyTareaConverter" > 
-                                <f:selectItem itemLabel="--" itemValue="#{null}" noSelectionOption="true"/> 
-                                <f:selectItems value="#{dailyRegistroBean.listaTareas}" var="t" itemLabel="#{t.nombre}" itemValue="#{t}" /> 
-                            </p:selectOneMenu> <p:inputTextarea id="Descripcion" value="#{dailyRegistroBean.objeto.descripcion}"/>
+                            <p:outputPanel>
+                                <p:selectOneMenu id="Hice" value="#{dailyRegistroBean.objeto.hice}" filterMatchMode="contains"  filter="true" converter="dailyTareaConverter" style="width: 200px"> 
+                                    <f:selectItem itemLabel="--" itemValue="#{null}" noSelectionOption="true"/> 
+                                    <f:selectItems value="#{dailyRegistroBean.listaTareas}" var="t" itemLabel="#{t.nombre}" itemValue="#{t}" /> 
+                                </p:selectOneMenu> 
+                                <p:commandButton icon="pi pi-plus" 
+                                                 styleClass="ui-button-success btn-icono"
+                                                 actionListener="#{dailyRegistroBean.crearTarea()}" 
+                                                 oncomplete="PF('dialogoCrear').show()"
+                                                 title="Agregar nueva tarea" style="width: 20px; margin-left: 5px; height: 25px;"/>
+                                <p:commandButton icon="pi pi-check-circle" 
+                                                 styleClass="ui-button-success btn-icono"
+                                                 actionListener="#{dailyRegistroBean.finalizarTarea}" 
+                                                 title="Finalizar Tarea" 
+                                                 style="width: 20px; margin-left: 5px; height: 25px;"/>
+
+                            </p:outputPanel>
+
+                            <p:inputTextarea id="Descripcion" value="#{dailyRegistroBean.objeto.descripcion}"/>
                             <p:selectBooleanButton id="Impedimento" onLabel="SI" offLabel="NO" value="#{dailyRegistroBean.objeto.impedimento}" /> 
                         </p:panelGrid> 
                         <p:panelGrid columns="1" style="display:block; text-align:center; align-items: center;" > 
@@ -203,7 +219,174 @@
                     <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="pi pi-times" />
                 </p:confirmDialog>
 
+
             </h:form>
+            <!-- Dialogo Crear Tarea -->
+            <p:dialog header="Crear Tarea" widgetVar="dialogoCrear" styleClass="fullscreen-dialog" >
+                <h:form id="frmCrear">
+                    <p:panel id="pTarea" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                        <f:facet name="header">
+                            <h:panelGroup id="estadoSwitchContainer" layout="block" styleClass="toggle-container">
+                                <p:toggleSwitch id="tareaToggle" 
+                                                value="#{dailyRegistroBean.tareaSwitch}" 
+                                                styleClass="custom-toggle">
+                                    <p:ajax event="change" 
+                                            listener="#{dailyRegistroBean.switchTarea}" 
+                                            update="estadoSwitchContainer"
+                                            process="@this"
+                                            partialSubmit="true" />
+                                </p:toggleSwitch>
+                                <h:outputText id="estadoLabel" 
+                                              value="#{dailyRegistroBean.tareaSwitch ? 'Tarea' : 'Programado'}" 
+                                              styleClass="toggle-label" />
+                            </h:panelGroup>
+
+                            <style>
+                                .toggle-container {
+                                    display: flex;
+                                    align-items: center;
+                                    gap: 10px;
+                                }
+
+                                .custom-toggle {
+                                    display: inline-block  ;
+                                    position: relative  ;
+                                    width: 110px  ;
+                                    height: 25px  ;
+                                    background-color: #6c757d  ;
+                                    border-radius: 5px  ;
+                                    transition: all 0.3s ease  ;
+                                    border: none  ;
+                                }
+
+                                .custom-toggle .ui-toggleswitch-slider {
+                                    position: absolute  ;
+                                    height: 21px  ;
+                                    width: 48px  ;
+                                    left: 2px  ;
+                                    top: 2px  ;
+                                    background-color: #fff  ;
+                                    border-radius: 3px  ;
+                                    transition: all 0.4s ease  ;
+                                    box-shadow: 0 1px 3px rgba(0,0,0,0.3)  ;
+                                }
+
+                                .custom-toggle.ui-toggleswitch-checked {
+                                    background-color: #2c5aa0  ;
+                                }
+
+                                .custom-toggle.ui-toggleswitch-checked .ui-toggleswitch-slider {
+                                    transform: translateX(58px)  ;
+                                }
+
+                                .toggle-label {
+                                    font-weight: bold;
+                                    color: #495057;
+                                    font-size: 14px;
+                                }
+                            </style>
+                        </f:facet>
+                        <p:panelGrid id="panelTarea" class="tblTareasModal" style="width:100%;margin:10px 0px;">
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2" rendered="#{!dailyTareaBean.tareaSwitch}">
+                                    <p:outputLabel value="Programación"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:selectOneRadio label="Programación" class="radio-button-tareas" 
+                                                      value="#{dailyRegistroBean.dailyTarea.recurrencia}"
+                                                      rendered="#{!dailyRegistroBean.tareaSwitch}">
+                                        <f:selectItem itemLabel="Única" itemValue="1"/>
+                                        <f:selectItem itemLabel="Diaria" itemValue="2" />
+                                        <f:selectItem itemLabel="Semanal" itemValue="3" />
+                                        <f:selectItem itemLabel="Quincenal" itemValue="4" />
+                                        <f:selectItem itemLabel="Mensual" itemValue="5" />
+                                        <f:selectItem itemLabel="Bimensual" itemValue="6" />
+                                        <f:selectItem itemLabel="Trimestral" itemValue="7" />
+                                        <f:selectItem itemLabel="Semestral" itemValue="8" />
+                                        <f:selectItem itemLabel="Anual" itemValue="9" />
+                                        <p:ajax update="fechaFin,lblFechaHasta,contenedorFechaFin,contenedorLabelFechaFin" />
+                                    </p:selectOneRadio>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Nombre" for="nombre" />
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:inputTextarea id="nombre" label="Nombre" value="#{dailyRegistroBean.dailyTarea.nombre}" maxlength="128"
+                                                     required="true" style="width:98%;padding-right:3px;">
+                                    </p:inputTextarea>
+                                </p:column>
+                            </p:row>
+                            <p:row>                            
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Descripción" for="descripcion"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:inputTextarea id="descripcion" label="Descripción" 
+                                                     value="#{dailyRegistroBean.dailyTarea.descripcion}" 
+                                                     style="min-width:98%;" maxlength="2048"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Fecha Inicio " for="fechaInicio"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+
+                                    <p:datePicker id="fechaInicio" 
+                                                  value="#{dailyRegistroBean.dailyTarea.fechaInicio}"
+                                                  pattern="dd/MM/yyyy"
+                                                  required="true"
+                                                  requiredMessage="La fecha de inicio es obligatoria"
+                                                  />
+                                </p:column>
+
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Fecha Fin " for="fechaFin"/>                                
+                                </p:column>
+
+                                <p:column class="ui-g-4">
+
+                                    <p:datePicker id="fechaFin" 
+                                                  value="#{dailyRegistroBean.dailyTarea.fechaFin}"
+                                                  pattern="dd/MM/yyyy"
+                                                  />
+                                </p:column>
+
+                            </p:row>
+
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel rendered="#{!dailyRegistroBean.tareaSwitch}" value="Duración de la tarea (días)" />
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:inputNumber rendered="#{!dailyRegistroBean.tareaSwitch}" minValue="0" maxValue="3650" decimalPlaces="0" value="#{dailyTareaBean.objeto.recurrenciaDuracion}" />
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
+                        <p:panelGrid  style="width:100%;margin:10px 0px 6px 0px">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center;">
+                                            <p:commandButton action="#{dailyRegistroBean.guardarTarea()}" 
+                                                             value="Guardar"
+                                                             oncomplete="if (args &amp;&amp; !args.validationFailed) { PF('dialogoCrear').hide(); }"
+                                                             update="frmRegistros">
+                                                <f:setPropertyActionListener 
+                                                    target="#{dailyRegistroBean.tareaRecienCreada}" 
+                                                    value="#{dailyRegistroBean.dailyTarea}"/>
+                                            </p:commandButton>
+                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                    </p:panel> 
+                </h:form>
+            </p:dialog>
         </center>
     </ui:define>
 </ui:composition>

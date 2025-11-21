@@ -11,6 +11,7 @@ import com.saviasaludeps.intrasavia.dominio.dailys.DailyRegistro;
 import com.saviasaludeps.intrasavia.dominio.dailys.DailyTarea;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.web.dailys.servicio.DailyRegistroServicioIface;
+import com.saviasaludeps.intrasavia.web.dailys.servicio.DailyTareaServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_GUARDAR;
@@ -19,15 +20,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.PostConstruct;
-import javax.faces.application.FacesMessage;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import javax.faces.context.FacesContext;
 import org.primefaces.PrimeFaces;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortMeta;
-import org.primefaces.event.RowEditEvent;
 
 /**
  *
@@ -42,11 +40,15 @@ public class DailyRegistroBean extends Url {
     private List<DailyRegistro> registros;
     private LazyDataModel<DailyRegistro> lazyRegistro;
     private List<DailyRegistro> registrosTemporal;
+    private DailyTareaServicioIface dailyTareaServicio;
 
     // Tareas
     private List<DailyTarea> listaTareas;
     private HashMap<Integer, DailyTarea> hashTareas;
     private DailyTarea dailyTarea;
+    private DailyTarea tareaRecienCreada;
+    private Boolean tareaSwitch;
+    private DailyTarea tareaFinalizar;
 
     // Dailys 
     private List<DailyDailys> listaDailys;
@@ -123,8 +125,17 @@ public class DailyRegistroBean extends Url {
         super.setAccion(Url.ACCION_CREAR);
         getDailyRegistroServicio().Accion(this);
         PrimeFaces.current().ajax().update("frmCrear");
-        PrimeFaces.current().executeScript("PF('dialogoCrear').show()");
         procesoFinal();
+    }
+
+    public void crearTarea() {
+        dailyTarea = new DailyTarea();
+    }
+
+    public void guardarTarea() {
+        getDailyTarea();
+        dailyTarea.setPersona(super.getConexion().getUsuario().getPersona());
+        objeto.setHice(dailyTarea);
     }
 
     public void guardar() {
@@ -134,8 +145,9 @@ public class DailyRegistroBean extends Url {
         super.setAccion(ACCION_GUARDAR);
         getDailyRegistroServicio().Accion(this);
         if (!super.isError()) {
-            PrimeFaces.current().executeScript("PF('dialogoCrear').hide()");
+
             limpiarCampos();
+            this.dailyTarea = new DailyTarea();
         }
         procesoFinal();
 
@@ -167,15 +179,15 @@ public class DailyRegistroBean extends Url {
         }
         this.tituloPanel = "Editar Registro";
         PrimeFaces.current().ajax().update("frmRegistros");
-        PrimeFaces.current().executeScript("PF('dialogoCrear').show()");
         procesoFinal();
     }
 
     public void cancelar() {
         this.objeto = new DailyRegistro();
+        this.dailyTarea = new DailyTarea();
+        listaTareas.removeIf(t -> t.getId() == null);
         this.tituloPanel = "Crear Registro";
         PrimeFaces.current().ajax().update("frmRegistros");
-        PrimeFaces.current().executeScript("PF('dialogoCrear').show()");
     }
 
     public void modificar() {
@@ -183,6 +195,8 @@ public class DailyRegistroBean extends Url {
         getDailyRegistroServicio().Accion(this);
         if (!super.isError()) {
             this.objeto = new DailyRegistro();
+            this.dailyTarea = new DailyTarea();
+
             this.tituloPanel = "Crear Registro";
             PrimeFaces.current().ajax().update("frmRegistros");
 
@@ -197,6 +211,11 @@ public class DailyRegistroBean extends Url {
         procesoFinal();
         this.objeto = new DailyRegistro();
         PrimeFaces.current().ajax().update("frmRegistros");
+    }
+
+    public void finalizarTarea() {
+        // Asignar la tarea seleccionada en el combo Hice
+        this.tareaFinalizar = this.objeto.getHice();
     }
 
     private void procesoFinal() {
@@ -285,6 +304,13 @@ public class DailyRegistroBean extends Url {
         }
     }
 
+    public void switchTarea() {
+        if (tareaSwitch) {
+            getDailyTarea().setRecurrencia(0);
+        }
+        PrimeFaces.current().ajax().update("frmCrear:panelTarea");
+    }
+
     // Getters and setters
     public DailyRegistroServicioIface getDailyRegistroServicio() {
         return controlador;
@@ -332,6 +358,14 @@ public class DailyRegistroBean extends Url {
 
     public void setLazyRegistro(LazyDataModel<DailyRegistro> lazyRegistro) {
         this.lazyRegistro = lazyRegistro;
+    }
+
+    public DailyTareaServicioIface getDailyTareaServicio() {
+        return dailyTareaServicio;
+    }
+
+    public void setDailyTareaServicio(DailyTareaServicioIface dailyTareaServicio) {
+        this.dailyTareaServicio = dailyTareaServicio;
     }
 
     public List<DailyTarea> getListaTareas() {
@@ -460,6 +494,50 @@ public class DailyRegistroBean extends Url {
 
     public void setTituloPanel(String tituloPanel) {
         this.tituloPanel = tituloPanel;
+    }
+
+    public DailyTarea getTareaRecienCreada() {
+        return tareaRecienCreada;
+    }
+
+    public void setTareaRecienCreada(DailyTarea tarea) {
+        this.tareaRecienCreada = tarea;
+
+        if (tarea == null) {
+            return;
+        }
+
+        if (hashTareas == null) {
+            hashTareas = new HashMap<>();
+        }
+        if (listaTareas == null) {
+            listaTareas = new ArrayList<>();
+        }
+
+        // Agrega incluso si el id es null; luego se puede actualizar la referencia
+        if (tarea.getId() != null) {
+            hashTareas.put(tarea.getId(), tarea);
+        }
+
+        if (!listaTareas.contains(tarea)) {
+            listaTareas.add(tarea);
+        }
+    }
+
+    public Boolean getTareaSwitch() {
+        return tareaSwitch;
+    }
+
+    public void setTareaSwitch(Boolean tareaSwitch) {
+        this.tareaSwitch = tareaSwitch;
+    }
+
+    public DailyTarea getTareaFinalizar() {
+        return tareaFinalizar;
+    }
+
+    public void setTareaFinalizar(DailyTarea tareaFinalizar) {
+        this.tareaFinalizar = tareaFinalizar;
     }
 
 }

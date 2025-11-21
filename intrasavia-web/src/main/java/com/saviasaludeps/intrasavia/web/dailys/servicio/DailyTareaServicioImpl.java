@@ -181,11 +181,6 @@ public class DailyTareaServicioImpl extends AccionesBO implements DailyTareaServ
             bean.setListaPersonasFiltro(listaPersonas);  // ← Para filtros de tabla
             bean.setHashPersonas(hashPersonas);
 
-            // Debug para verificar
-            System.out.println("Personas cargadas: " + listaPersonas.size());
-            if (!listaPersonas.isEmpty()) {
-                System.out.println("Primera persona: " + listaPersonas.get(0).getNombreCompleto());
-            }
 
         } catch (Exception ex) {
             bean.addError("Error cargando personas: " + ex.getMessage());

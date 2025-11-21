@@ -114,9 +114,47 @@ private void listar(DailyRegistroBean bean) {
 
     private void guardar(DailyRegistroBean bean) {
         try {
+
+            if (bean.getTareaFinalizar() != null && bean.getTareaFinalizar().getId() != 0) {
+                getDailyTareaRemoto().finalizarTarea(bean.getTareaFinalizar());
+            }
+            if (bean.getDailyTarea() != null) {
+                bean.auditoriaGuardar(bean.getDailyTarea());
+                bean.getDailyTarea().setEstado(0);
+                if (bean.getTareaFinalizar().getId() != 0) {
+                    bean.getDailyTarea().setEstado(1);
+                }
+                int idTarea = getDailyTareaRemoto().insertar(bean.getDailyTarea());
+
+                // Asignamos el id obtenido al objeto DailyTarea
+                bean.getDailyTarea().setId(idTarea);
+
+                bean.getObjeto().setHice(bean.getDailyTarea());
+                bean.getObjeto().setHace(bean.getDailyTarea());
+
+            }
+
             bean.auditoriaGuardar(bean.getObjeto());
             bean.getObjeto().setTerminalCrea(bean.getConexion().getIp());
             getDailyRegistroRemoto().insertar(bean.getObjeto());
+            // Cargamos las tareas
+            HashMap<Integer, DailyTarea> hashTareas = new HashMap<>();
+            List<DailyTarea> listaTareas = new ArrayList<>();
+            ParamConsulta paramTareas = new ParamConsulta();
+            paramTareas.setRegistrosPagina(Integer.MAX_VALUE);
+            if (paramTareas.getFiltros() == null) {
+                paramTareas.setFiltros(new HashMap<>());
+            }
+            paramTareas.getFiltros().put("estado", "0");
+
+            // Cargamos todas las tareas 
+            listaTareas.addAll(getDailyTareaRemoto().consultarLista(paramTareas));
+            bean.setListaTareas(listaTareas);
+
+            for (DailyTarea tarea : listaTareas) {
+                hashTareas.put(tarea.getId(), tarea);
+            }
+            bean.setHashTareas(hashTareas);
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -141,8 +179,44 @@ private void listar(DailyRegistroBean bean) {
 
     private void modificar(DailyRegistroBean bean) {
         try {
+            if (bean.getTareaFinalizar() != null && bean.getTareaFinalizar().getId() != 0) {
+                getDailyTareaRemoto().finalizarTarea(bean.getTareaFinalizar());
+            }
+            if (bean.getDailyTarea() != null) {
+                bean.auditoriaGuardar(bean.getDailyTarea());
+                bean.getDailyTarea().setEstado(0);
+                if (bean.getTareaFinalizar().getId() != 0) {
+                    bean.getDailyTarea().setEstado(1);
+                }
+                int idTarea = getDailyTareaRemoto().insertar(bean.getDailyTarea());
+
+                // Asignamos el id obtenido al objeto DailyTarea
+                bean.getDailyTarea().setId(idTarea);
+
+                bean.getObjeto().setHice(bean.getDailyTarea());
+                bean.getObjeto().setHace(bean.getDailyTarea());
+
+            }
             bean.auditoriaModificar(bean.getObjeto());
             getDailyRegistroRemoto().actualizar(bean.getObjeto());
+            // Cargamos las tareas
+            HashMap<Integer, DailyTarea> hashTareas = new HashMap<>();
+            List<DailyTarea> listaTareas = new ArrayList<>();
+            ParamConsulta paramTareas = new ParamConsulta();
+            paramTareas.setRegistrosPagina(Integer.MAX_VALUE);
+            if (paramTareas.getFiltros() == null) {
+                paramTareas.setFiltros(new HashMap<>());
+            }
+            paramTareas.getFiltros().put("estado", "0");
+
+            // Cargamos todas las tareas 
+            listaTareas.addAll(getDailyTareaRemoto().consultarLista(paramTareas));
+            bean.setListaTareas(listaTareas);
+
+            for (DailyTarea tarea : listaTareas) {
+                hashTareas.put(tarea.getId(), tarea);
+            }
+            bean.setHashTareas(hashTareas);
             bean.addMensaje("Se actualizó un registro de manera exitosa");
         } catch (Exception e) {
             bean.addError(e.getMessage());

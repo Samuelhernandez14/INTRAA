@@ -560,7 +560,6 @@ public class DailyDailyBean extends Url {
             dia = null;
             PrimeFaces.current().executeScript("PF('dialogoCrear').hide(); PF('dialogoEditar').hide();");
         } catch (Exception e) {
-            System.out.println("Error limpiando días nuevos: " + e.getMessage());
         }
     }
 
@@ -612,7 +611,7 @@ public class DailyDailyBean extends Url {
                     }
                 }
             } catch (Exception e) {
-                System.out.println("Error validando en LazyModel: " + e.getMessage());
+
             }
         }
 
