@@ -5,6 +5,8 @@
 package com.saviasaludeps.intrasavia.web.dailys.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.dailys.DailyDailys;
+import com.saviasaludeps.intrasavia.dominio.dailys.DailyDia;
+import com.saviasaludeps.intrasavia.dominio.dailys.DailyRegistro;
 import com.saviasaludeps.intrasavia.dominio.dailys.DailyTarea;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.negocio.dailys.DailyDailyRemoto;
@@ -47,19 +49,7 @@ public class DailyRegistroServicioImpl extends AccionesBO implements DailyRegist
         if (super.ValidarSesion(bean)) {
             switch (bean.getAccion()) {
                 case Url.ACCION_LISTAR:
-                    switch (bean.getDoAccion()) {
-                        case Url.ACCION_ADICIONAL_1:
-                            listarDailys(bean);
-                            break;
-                        case Url.ACCION_ADICIONAL_2:
-                            listarDias(bean);
-                            break;
-                        case Url.ACCION_ADICIONAL_3:
-                            listarTareas(bean);
-                            break;
-                    }
                     listar(bean);
-
                     break;
                 case Url.ACCION_VER:
                     ver(bean);
@@ -87,6 +77,18 @@ public class DailyRegistroServicioImpl extends AccionesBO implements DailyRegist
 
 private void listar(DailyRegistroBean bean) {
         try {
+            int diaSeleccionado = bean.getDiaSeleccionado();
+            String dia = String.valueOf(diaSeleccionado);
+
+            if (!Objects.equals(bean.getConexion().getUsuario().getPersona().getId(), bean.getHashDailys().get(bean.getDailySeleccionado()).getArea().getPersona().getId())) {
+                // Usaurio
+                String usuario = bean.getConexion().getUsuario().getId().toString();
+                bean.getParamConsulta().getFiltros().put("gnUsuariosId", usuario);
+
+            } else {
+                bean.setIsLider(true);
+            }
+            bean.getParamConsulta().getFiltros().put("dailyDiasId", dia);
 
             bean.getParamConsulta().setCantidadRegistros(
                     getDailyRegistroRemoto().consultarCantidadLista(bean.getParamConsulta()));
@@ -94,41 +96,7 @@ private void listar(DailyRegistroBean bean) {
                     getDailyRegistroRemoto().consultarLista(bean.getParamConsulta()));
 
         } catch (Exception e) {
-            bean.addError("Error listando los registros: " + e.getMessage());
             e.printStackTrace();
-        }
-    }
-
-    private void listarDailys(DailyRegistroBean bean) {
-        try {
-            bean.setListaDailys(getDailyDailyRemoto().consultarLista(bean.getParamConsultaDailys()));
-        } catch (Exception e) {
-
-        }
-    }
-
-    private void listarDias(DailyRegistroBean bean) {
-        try {
-            if (bean.getParamConsultaDias() == null) {
-                bean.setParamConsultaDias(new ParamConsulta());
-            }
-
-            if (bean.getParamConsultaDias().getFiltros() == null) {
-                bean.getParamConsultaDias().setFiltros(new HashMap<>());
-            }
-            bean.getParamConsultaDias().getFiltros().put("dailyDailyId", bean.getDailySeleccionado());
-            bean.getParamConsultaDias().setRegistrosPagina(Integer.MAX_VALUE);
-            bean.setListaDias(getDailyDiaRemoto().consultarLista(bean.getParamConsultaDias()));
-        } catch (Exception e) {
-            bean.addError("Errror al listar dias" + e);
-        }
-    }
-
-    private void listarTareas(DailyRegistroBean bean) {
-        try {
-            bean.setListaTareas(getDailyTareaRemoto().consultarLista(bean.getParamConsultaTareas()));
-        } catch (Exception e) {
-
         }
     }
 
@@ -137,23 +105,131 @@ private void listar(DailyRegistroBean bean) {
     }
 
     private void crear(DailyRegistroBean bean) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        try {
+            bean.setObjeto(new DailyRegistro());
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
     }
 
     private void guardar(DailyRegistroBean bean) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        try {
+
+            if (bean.getTareaFinalizar() != null && bean.getTareaFinalizar().getId() != 0) {
+                getDailyTareaRemoto().finalizarTarea(bean.getTareaFinalizar());
+            }
+            if (bean.getDailyTarea() != null) {
+                bean.auditoriaGuardar(bean.getDailyTarea());
+                bean.getDailyTarea().setEstado(0);
+                if (bean.getTareaFinalizar().getId() != 0) {
+                    bean.getDailyTarea().setEstado(1);
+                }
+                int idTarea = getDailyTareaRemoto().insertar(bean.getDailyTarea());
+
+                // Asignamos el id obtenido al objeto DailyTarea
+                bean.getDailyTarea().setId(idTarea);
+
+                bean.getObjeto().setHice(bean.getDailyTarea());
+                bean.getObjeto().setHace(bean.getDailyTarea());
+
+            }
+
+            bean.auditoriaGuardar(bean.getObjeto());
+            bean.getObjeto().setTerminalCrea(bean.getConexion().getIp());
+            getDailyRegistroRemoto().insertar(bean.getObjeto());
+            // Cargamos las tareas
+            HashMap<Integer, DailyTarea> hashTareas = new HashMap<>();
+            List<DailyTarea> listaTareas = new ArrayList<>();
+            ParamConsulta paramTareas = new ParamConsulta();
+            paramTareas.setRegistrosPagina(Integer.MAX_VALUE);
+            if (paramTareas.getFiltros() == null) {
+                paramTareas.setFiltros(new HashMap<>());
+            }
+            paramTareas.getFiltros().put("estado", "0");
+
+            // Cargamos todas las tareas 
+            listaTareas.addAll(getDailyTareaRemoto().consultarLista(paramTareas));
+            bean.setListaTareas(listaTareas);
+
+            for (DailyTarea tarea : listaTareas) {
+                hashTareas.put(tarea.getId(), tarea);
+            }
+            bean.setHashTareas(hashTareas);
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
     }
 
     private void editar(DailyRegistroBean bean) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        try {
+
+            DailyRegistro registro = getDailyRegistroRemoto().consultar(bean.getObjeto().getId());
+
+            if (registro == null) {
+                bean.addError("No se encontró el registro con ID: " + bean.getObjeto().getId());
+                return;
+            }
+
+            bean.setObjeto(registro);
+
+        } catch (Exception e) {
+
+        }
     }
 
     private void modificar(DailyRegistroBean bean) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        try {
+            if (bean.getTareaFinalizar() != null && bean.getTareaFinalizar().getId() != 0) {
+                getDailyTareaRemoto().finalizarTarea(bean.getTareaFinalizar());
+            }
+            if (bean.getDailyTarea() != null) {
+                bean.auditoriaGuardar(bean.getDailyTarea());
+                bean.getDailyTarea().setEstado(0);
+                if (bean.getTareaFinalizar().getId() != 0) {
+                    bean.getDailyTarea().setEstado(1);
+                }
+                int idTarea = getDailyTareaRemoto().insertar(bean.getDailyTarea());
+
+                // Asignamos el id obtenido al objeto DailyTarea
+                bean.getDailyTarea().setId(idTarea);
+
+                bean.getObjeto().setHice(bean.getDailyTarea());
+                bean.getObjeto().setHace(bean.getDailyTarea());
+
+            }
+            bean.auditoriaModificar(bean.getObjeto());
+            getDailyRegistroRemoto().actualizar(bean.getObjeto());
+            // Cargamos las tareas
+            HashMap<Integer, DailyTarea> hashTareas = new HashMap<>();
+            List<DailyTarea> listaTareas = new ArrayList<>();
+            ParamConsulta paramTareas = new ParamConsulta();
+            paramTareas.setRegistrosPagina(Integer.MAX_VALUE);
+            if (paramTareas.getFiltros() == null) {
+                paramTareas.setFiltros(new HashMap<>());
+            }
+            paramTareas.getFiltros().put("estado", "0");
+
+            // Cargamos todas las tareas 
+            listaTareas.addAll(getDailyTareaRemoto().consultarLista(paramTareas));
+            bean.setListaTareas(listaTareas);
+
+            for (DailyTarea tarea : listaTareas) {
+                hashTareas.put(tarea.getId(), tarea);
+            }
+            bean.setHashTareas(hashTareas);
+            bean.addMensaje("Se actualizó un registro de manera exitosa");
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
     }
 
     private void borrar(DailyRegistroBean bean) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        try {
+            bean.setObjeto(getDailyRegistroRemoto().eliminar(bean.getObjeto().getId()));
+            bean.addMensaje("Se elimino un registro de manera exitosa");
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+        }
     }
 
     @Override
@@ -187,6 +263,25 @@ private void listar(DailyRegistroBean bean) {
             // Cargamos todas las tareas 
             listaTareas.addAll(getDailyTareaRemoto().consultarLista(paramTareas));
             bean.setListaTareas(listaTareas);
+
+            for (DailyTarea tarea : listaTareas) {
+                hashTareas.put(tarea.getId(), tarea);
+            }
+            bean.setHashTareas(hashTareas);
+
+            // Cargamos  los dias 
+            HashMap<Integer, DailyDia> hashDias = new HashMap<>();
+            List<DailyDia> listaDias = new ArrayList<>();
+            ParamConsulta paramDias = new ParamConsulta();
+            paramDias.setRegistrosPagina(Integer.MAX_VALUE);
+            listaDias.addAll(getDailyDiaRemoto().consultarLista(paramDias));
+
+            // Cargamos todos los dias
+            bean.setListaDias(listaDias);
+            for (DailyDia dias : listaDias) {
+                hashDias.put(dias.getId(), dias);
+            }
+            bean.setHashDias(hashDias);
         } catch (Exception ex) {
             bean.addError("Error cargando dailys: " + ex.getMessage());
 

@@ -15,6 +15,7 @@ import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.ejb.entidades.DailyDias;
 import com.saviasaludeps.intrasavia.ejb.entidades.DailyRegistros;
 import com.saviasaludeps.intrasavia.ejb.entidades.DailyTareas;
+import com.saviasaludeps.intrasavia.ejb.entidades.GnUsuarios;
 import com.saviasaludeps.intrasavia.ejb.entidades.IntAreas;
 import com.saviasaludeps.intrasavia.ejb.utilidades.GenericoServicio;
 import com.saviasaludeps.intrasavia.negocio.dailys.DailyRegistroRemoto;
@@ -47,13 +48,13 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "id":
-                            strQuery += "AND d.id" + (String) e.getValue() + "";
+                            strQuery += "AND d.id = " + (String) e.getValue() + "";
                             break;
                         case "dailyDiasId":
-                            strQuery += "AND  d.dailyDiasId.id" + (String) e.getValue() + "";
+                            strQuery += "AND  d.dailyDiasId = " + (String) e.getValue() + "";
                             break;
                         case "gnUsuariosId":
-                            strQuery += "AND d.gnUsuariosId.id " + (String) e.getValue() + "";
+                            strQuery += " AND d.gnUsuariosId =  " + (String) e.getValue() + "";
                             break;
                     }
                 }
@@ -87,10 +88,10 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
                             strQuery += "AND d.id" + (String) e.getValue() + "";
                             break;
                         case "dailyDiasId":
-                            strQuery += "AND  d.dailyDiasId.id" + (String) e.getValue() + "";
+                            strQuery += "AND  d.dailyDiasId = " + (String) e.getValue() + "";
                             break;
                         case "gnUsuariosId":
-                            strQuery += "AND d.gnUsuariosId.id " + (String) e.getValue() + "";
+                            strQuery += "AND d.gnUsuariosId = " + (String) e.getValue() + "";
                             break;
                     }
                 }
@@ -124,7 +125,7 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
         } finally {
             cerrarEntityManager();
         }
-         return listResult;
+        return listResult;
 
     }
 
@@ -166,22 +167,93 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
 
     @Override
     public DailyRegistro consultar(int id) throws java.lang.Exception {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        DailyRegistro objRes = null;
+        try {
+            DailyRegistros entity = (DailyRegistros) getEntityManager().find(DailyRegistros.class, id);
+            if (entity != null) {
+                objRes = castEntidadNegocio(entity);
+            }
+        } catch (Exception e) {
+            Exception(CONSULTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return objRes;
     }
 
     @Override
     public int insertar(DailyRegistro obj) throws java.lang.Exception {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        int id = 0;
+        try {
+            id = (int) getEntityManager().merge(castNegocioEntidad(obj)).getId();
+            obj.setId(id);
+        } catch (NoResultException e) {
+            id = 0;
+        } catch (Exception e) {
+            Exception(INSERTAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return id;
     }
 
     @Override
     public void actualizar(DailyRegistro obj) throws java.lang.Exception {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        try {
+            String hql = "UPDATE DailyRegistros SET "
+                    + " descripcion = :descripcion,"
+                    + " impedimento = :impedimento,"
+                    + " dailyDiasId = :dailyDiasId,"
+                    + " dailyTareasIdHice = :dailyTareasIdHice,"
+                    + " dailyTareasIdHace = :dailyTareasIdHace,"
+                    + " usuarioModifica = :usuarioModifica, "
+                    + " terminalModifica = :terminalModifica, "
+                    + " fechaHoraModifica = :fechaHoraModifica, "
+                    + " terminalModifica = :terminalModifica "
+                    + " WHERE id = :id";
+
+            Query query = getEntityManager().createQuery(hql);
+            query.setParameter("descripcion", obj.getDescripcion());
+            query.setParameter("impedimento", obj.getImpedimento());
+            DailyDias dia = getEntityManager().find(DailyDias.class, obj.getDailyDia().getId());
+            query.setParameter("dailyDiasId", dia);
+            DailyTareas tarea = getEntityManager().find(DailyTareas.class, obj.getHice().getId());
+            query.setParameter("dailyTareasIdHice", tarea);
+            query.setParameter("dailyTareasIdHace", tarea);
+            query.setParameter("usuarioModifica", obj.getUsuarioModifica());
+            query.setParameter("terminalModifica", obj.getTerminalModifica());
+            query.setParameter("fechaHoraModifica", obj.getFechaHoraModifica());
+            query.setParameter("fechaHoraModifica", obj.getFechaHoraModifica());
+
+            query.setParameter("id", obj.getId());
+
+            query.executeUpdate();
+        } catch (NoResultException e) {
+
+        } catch (Exception e) {
+            Exception(ACTUALIZAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
     }
 
     @Override
     public DailyRegistro eliminar(int id) throws java.lang.Exception {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        DailyRegistro obj = null;
+        try {
+            DailyRegistros ent = getEntityManager().find(DailyRegistros.class, id);
+            if (ent != null) {
+                obj = castEntidadNegocio(ent);
+                getEntityManager().remove(ent);
+            }
+        } catch (NoResultException e) {
+            obj = null;
+        } catch (Exception e) {
+            Exception(ELIMINAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return obj;
     }
 
     public static DailyRegistro castEntidadNegocio(DailyRegistros per) {
@@ -194,7 +266,7 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
         }
 
         if (per.getGnUsuariosId() != null) {
-            obj.setUsuario(new Usuario(per.getGnUsuariosId().getId()));
+            obj.setUsuario(castEntidadNegocio(per.getGnUsuariosId()));
 
         }
 
@@ -207,8 +279,17 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
 
         }
 
+        obj.setDescripcion(per.getDescripcion());
         return obj;
 
+    }
+
+    public static Usuario castEntidadNegocio(GnUsuarios per) {
+        Usuario obj = new Usuario();
+        obj.setId(per.getId());
+        obj.setActivo(per.getActivo());
+        obj.setNombre(per.getNombre());
+        return obj;
     }
 
     public static DailyDia castEntidadNegocio(DailyDias per) {
@@ -256,6 +337,41 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
         obj.setNombre(per.getNombre());
         obj.setPersona(new Persona(per.getPersonasId().getId()));
         return obj;
+    }
+
+    public static DailyRegistros castNegocioEntidad(DailyRegistro obj) {
+        DailyRegistros per = new DailyRegistros();
+        per.setId(obj.getId());
+        if (obj.getDailyDia() != null) {
+            DailyDias dia = new DailyDias();
+            dia.setId(obj.getDailyDia().getId());
+            per.setDailyDiasId(dia);
+        }
+        if (obj.getUsuario() != null) {
+            GnUsuarios usuario = new GnUsuarios();
+            usuario.setId(obj.getUsuario().getId());
+            per.setGnUsuariosId(usuario);
+        }
+
+        if (obj.getHice() != null) {
+            DailyTareas hice = new DailyTareas();
+            hice.setId(obj.getHice().getId());
+            per.setDailyTareasIdHace(hice);
+            per.setDailyTareasIdHice(hice);
+        }
+
+        per.setImpedimento(obj.getImpedimento());
+        per.setDescripcion(obj.getDescripcion());
+        //AUDITORIA
+        per.setFechaHoraCrea(obj.getFechaHoraCrea());
+        per.setFechaHoraModifica(obj.getFechaHoraModifica());
+        per.setTipo(0);
+        per.setUsuarioModifica(obj.getUsuarioModifica());
+        per.setUsuarioCrea(obj.getUsuarioCrea());
+        per.setTerminalCrea(obj.getTerminalCrea());
+        per.setTerminalModifica(obj.getTerminalModifica());
+
+        return per;
     }
 
 }

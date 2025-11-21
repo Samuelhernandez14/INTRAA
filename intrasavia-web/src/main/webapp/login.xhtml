@@ -41,14 +41,14 @@
 
                                 <p:inputText id="usuario" label="Usuario" required="true" value="#{loginBean.objeto.usuario.usuario}" 
                                              styleClass="inputLogin"
-                                             maxlength="12">
+                                             maxlength="12" placeholder="Usuario">
                                     <f:validateLength minimum="4" maximum="12" />
                                 </p:inputText>
                             </div>
 
                             <div style="position: relative; margin-top: 2em;">
                                 <i class="pi pi-lock icono-input iconoLogin"></i> 
-                                <p:password id="contrasena" label="Contraseña" required="true" value="#{loginBean.objeto.usuario.contrasena}" styleClass="inputLogin"
+                                <p:password id="contrasena" label="Contraseña" required="true" value="#{loginBean.objeto.usuario.contrasena}" styleClass="inputLogin" placeholder="Contraseña"
                                             style="width: 45%; padding-left: 35px ;background-color: #E8F0FE " maxlength="16">
                                     <f:validateLength minimum="5" maximum="16" />
                                 </p:password>

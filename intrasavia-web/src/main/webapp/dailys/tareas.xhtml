@@ -14,6 +14,97 @@
         <h:outputScript name="js/anchorme.min.js"/>
         <h:outputStylesheet name="css/newInterfaz.css"/>
         <center>
+            <style>
+                .ui-panelgrid-footer{
+                    width:100%;
+                    margin:10px 0px;
+                    position: fixed !important;
+                    bottom: 0 !important;
+                    left: 0;
+                    width: 100%;
+                }
+                .ui-panelgrid-footer ui-widget-header{
+                    width:100%;
+                    margin:10px 0px;
+                    position: fixed !important;
+                    bottom: 0 !important;
+                    left: 0;
+                    width: 100%;
+                }
+                .div.ui-panelgrid-footer ui-widget-header{
+                    width:100%;
+                    margin:10px 0px;
+                    position: fixed !important;
+                    bottom: 0 !important;
+                    left: 0;
+                    width: 100%;
+                }
+                .botonUsuario>button{
+                    width: 250px;
+                }
+
+                /* CSS PARA TODOS LOS CHECKBOXES CON COLOR #336bdd */
+
+                /* Para p:selectManyCheckbox (días en crear/editar) */
+                .ui-selectmanycheckbox .ui-chkbox-box.ui-state-active,
+                #dias .ui-chkbox-box.ui-state-active,
+                #diasEditar .ui-chkbox-box.ui-state-active {
+                    background-color: #336bdd !important;
+                    border-color: #336bdd !important;
+                }
+
+                .ui-selectmanycheckbox .ui-chkbox-box.ui-state-active .ui-chkbox-icon,
+                #dias .ui-chkbox-box.ui-state-active .ui-chkbox-icon,
+                #diasEditar .ui-chkbox-box.ui-state-active .ui-chkbox-icon {
+                    color: #ffffff !important;
+                    display: inline-block !important;
+                }
+
+                /* Para p:selectCheckboxMenu (filtro de días) */
+                .ui-selectcheckboxmenu-panel .ui-chkbox-box.ui-state-active,
+                .ui-selectcheckboxmenu .ui-chkbox-box.ui-state-active {
+                    background-color: #336bdd !important;
+                    border-color: #336bdd !important;
+                }
+
+                .ui-selectcheckboxmenu-panel .ui-chkbox-box.ui-state-active .ui-chkbox-icon,
+                .ui-selectcheckboxmenu .ui-chkbox-box.ui-state-active .ui-chkbox-icon {
+                    color: #ffffff !important;
+                    display: inline-block !important;
+                }
+
+                /* Hover para todos los checkboxes */
+                .ui-selectmanycheckbox .ui-chkbox-box:not(.ui-state-disabled):hover,
+                .ui-selectcheckboxmenu-panel .ui-chkbox-box:not(.ui-state-disabled):hover {
+                    border-color: #336bdd !important;
+                }
+
+                /* Asegurar fuente de íconos */
+                .ui-chkbox-icon {
+                    font-family: 'primeicons' !important;
+                }
+
+                /* Fallback: crear el check manualmente si el ícono no aparece */
+                .ui-selectmanycheckbox .ui-chkbox-box.ui-state-active::before,
+                .ui-selectcheckboxmenu-panel .ui-chkbox-box.ui-state-active::before {
+                    content: '\e98c';
+                    position: absolute;
+                    color: white;
+                    font-size: 14px;
+                    font-weight: bold;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    pointer-events: none;
+                    z-index: 1;
+                }
+
+                .ui-radiobutton .ui-radiobutton-box.ui-state-active {
+                    background-color: #336bdd !important;
+                    border-color: #336bdd !important;
+                }
+
+            </style>
             <!-- Listar -->
             <h:form id="frmTareas">  
                 <p:toolbar>
