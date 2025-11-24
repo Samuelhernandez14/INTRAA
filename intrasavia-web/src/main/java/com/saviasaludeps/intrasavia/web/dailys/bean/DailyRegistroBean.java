@@ -145,10 +145,10 @@ public class DailyRegistroBean extends Url {
         super.setAccion(ACCION_GUARDAR);
         getDailyRegistroServicio().Accion(this);
         if (!super.isError()) {
-
             limpiarCampos();
             this.dailyTarea = new DailyTarea();
         }
+        this.dailyTarea = new DailyTarea();
         procesoFinal();
 
     }
@@ -201,6 +201,7 @@ public class DailyRegistroBean extends Url {
             PrimeFaces.current().ajax().update("frmRegistros");
 
         }
+        this.dailyTarea = new DailyTarea();
         procesoFinal();
     }
 

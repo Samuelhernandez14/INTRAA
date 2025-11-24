@@ -121,8 +121,10 @@ private void listar(DailyRegistroBean bean) {
             if (bean.getDailyTarea() != null) {
                 bean.auditoriaGuardar(bean.getDailyTarea());
                 bean.getDailyTarea().setEstado(0);
-                if (bean.getTareaFinalizar().getId() != 0) {
-                    bean.getDailyTarea().setEstado(1);
+                if (bean.getTareaFinalizar() != null) {
+                    if (bean.getTareaFinalizar().getId() != 0) {
+                        bean.getDailyTarea().setEstado(1);
+                    }
                 }
                 int idTarea = getDailyTareaRemoto().insertar(bean.getDailyTarea());
 
@@ -185,8 +187,10 @@ private void listar(DailyRegistroBean bean) {
             if (bean.getDailyTarea() != null) {
                 bean.auditoriaGuardar(bean.getDailyTarea());
                 bean.getDailyTarea().setEstado(0);
-                if (bean.getTareaFinalizar().getId() != 0) {
-                    bean.getDailyTarea().setEstado(1);
+                if (bean.getTareaFinalizar() != null) {
+                    if (bean.getTareaFinalizar().getId() != 0) {
+                        bean.getDailyTarea().setEstado(1);
+                    }
                 }
                 int idTarea = getDailyTareaRemoto().insertar(bean.getDailyTarea());
 
