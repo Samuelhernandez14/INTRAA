@@ -289,9 +289,9 @@ public class ModuloBean extends Url {
         setObjetoModVer(new ModuloVersion());
         getObjetoModVer().setModulo(new Modulo(id));
         lazyModuloVersion = new LazyDataModel<ModuloVersion>() {
-            
+
             private List<ModuloVersion> moduloVersiones;
-            
+
             @Override
             public int count(Map<String, FilterMeta> filtros) {
                 return getParamConsulta().getCantidadRegistros();
@@ -356,16 +356,16 @@ public class ModuloBean extends Url {
         getObjetoModMan().setActual(true);
         this.setParamConsultaManual(new ParamConsulta());
         lazyManual = new LazyDataModel<ModuloManual>() {
-            
+
             private List<ModuloManual> moduloManuales;
-            
+
             @Override
             public int count(Map<String, FilterMeta> filtros) {
                 return getParamConsultaManual().getCantidadRegistros();
             }
 
             @Override
-            public List<ModuloManual> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros){
+            public List<ModuloManual> load(int primerRegistro, int registrosPagina, Map<String, SortMeta> listaOrdenes, Map<String, FilterMeta> filtros) {
                 filtros.put("id", FilterMeta.builder().field("id").filterValue(String.valueOf(getObjetoModMan().getModulo().getId())).build());
                 getParamConsultaManual().setPrimerRegistro(primerRegistro);
                 getParamConsultaManual().setRegistrosPagina(registrosPagina);
@@ -397,7 +397,7 @@ public class ModuloBean extends Url {
         PrimeFaces.current().executeScript("PF('dialogoManual').show()");
         procesoFinal();
     }
-    
+
     public void refrescarModManual() {
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_LISTAR);
@@ -414,7 +414,6 @@ public class ModuloBean extends Url {
             getObjetoModMan().setExtensión(nombreAdjunto.substring(indiceExtension, nombreAdjunto.length()));
             getObjetoModMan().setNombre(nombreAdjunto);
             mostrarBorrarDocumento = true;
-
         } catch (Exception ex) {
             this.addError(ex.toString());
             generarMensajes();
@@ -445,7 +444,7 @@ public class ModuloBean extends Url {
         PrimeFaces.current().ajax().update("frmManual");
         procesoFinal();
     }
-    
+
     public void modificarManualActual(ModuloManual manual) {
         super.setAccion(ACCION_ADICIONAL_2);
         super.setDoAccion(ACCION_MODIFICAR);

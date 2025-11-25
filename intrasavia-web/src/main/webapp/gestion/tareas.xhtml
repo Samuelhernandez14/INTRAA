@@ -13,7 +13,7 @@
         <h:outputScript name="js/calendar-localization.js"/>
         <h:outputScript name="js/anchorme.min.js"/>
         <center>
-               <style>
+            <style>
                 .ui-panelgrid-footer{
                     width:100%;
                     margin:10px 0px;
@@ -244,12 +244,12 @@
                         <h:outputText value="#{obj.solicitud.id}" title="#{obj.solicitud.id}"/>
                     </p:column>
                     <p:column colspan="1" class="centered-align" filterBy="#{obj.solicitud.nombre}" headerText="Nombre">
-                        <h:outputText value="#{obj.solicitud.nombreCorto}" title="#{obj.solicitud.nombreCorto}"/>
+                        <h:outputText value="#{obj.solicitud.nombreCorto}" title="#{obj.solicitud.nombre}"/>
 
                     </p:column>
                     <p:column style="text-align: center;">
                         <p:commandButton rendered="#{tareaBean.accionVer}" title="Ver" actionListener="#{tareaBean.ver(obj.id)}" icon="pi pi-search
-"/>
+                                         "/>
                         <p:commandButton rendered="#{tareaBean.accionEditar and obj.recurrencia eq 0}" title="Editar" actionListener="#{tareaBean.editar(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
                         <p:commandButton rendered="#{tareaBean.accionEditar and obj.recurrencia gt 0}" title="Editar Plantilla" actionListener="#{tareaBean.editarPlantilla(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
                         <p:commandButton rendered="#{tareaBean.accionAdicional2 and obj.recurrencia eq 0 and obj.estado != 3}" title="Gestionar" actionListener="#{tareaBean.gestionar(obj.id)}" icon="ui-icon-document"/>

@@ -157,6 +157,7 @@ private void listar(DailyRegistroBean bean) {
                 hashTareas.put(tarea.getId(), tarea);
             }
             bean.setHashTareas(hashTareas);
+            bean.setDailyTarea(new DailyTarea());
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -222,6 +223,8 @@ private void listar(DailyRegistroBean bean) {
             }
             bean.setHashTareas(hashTareas);
             bean.addMensaje("Se actualizó un registro de manera exitosa");
+            bean.setDailyTarea(new DailyTarea());
+
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
