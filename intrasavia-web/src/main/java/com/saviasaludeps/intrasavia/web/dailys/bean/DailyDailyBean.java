@@ -15,6 +15,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -55,7 +56,9 @@ public class DailyDailyBean extends Url {
     private HashMap<Integer, Area> hashAreasFiltro;
     private List<Map.Entry<String, String>> listaPeriodicidadFiltro;
     private List<Map.Entry<String, String>> listaDiasFiltro;
-
+    private String tipoSeleccion = "unica"; // Por defecto fecha única
+    private Date fechaInicio;
+    private Date fechaFin;
     // Variables periocidad y dias 
     private static final char UNICA = '0';
     private static final char DIARIA = '1';
@@ -269,42 +272,101 @@ public class DailyDailyBean extends Url {
 
     public void guardarDia() {
         try {
-            if (dia == null || dia.getFecha() == null) {
-                addError("Debe ingresar una fecha");
-                return;
-            }
-
-            //  VALIDAR FECHA DUPLICADA
-            if (esFechaDuplicada(dia.getFecha(), objeto)) {
-                SimpleDateFormat formatoFecha = new SimpleDateFormat("dd/MM/yyyy");
-                String fechaFormateada = formatoFecha.format(dia.getFecha());
-
-                addError("La fecha " + fechaFormateada + " ya fue seleccionada. Seleccione una fecha diferente.");
-
-            } else {
-
-                // Marcar como pendiente de guardar
-                dia.setPendienteGuardar(true);
-
-                // Asignar ID temporal para el LazyDataModel
-                dia.setId(-(diasNuevos.size() + 1));
-
-                // Agregar a la lista de días nuevos
-                if (diasNuevos == null) {
-                    diasNuevos = new ArrayList<>();
-                }
-
-                diasNuevos.add(dia);
-                addMensaje("Día agregado exitosamente");
-                // Limpiar el objeto dia para el próximo
-                dia = null;
+            // Si es fecha única, usar la lógica original
+            if ("unica".equals(tipoSeleccion)) {
+                guardarDiaUnico();
+            } else if ("rango".equals(tipoSeleccion)) {
+                guardarRangoFechas();
             }
 
             generarMensajes();
-
         } catch (Exception e) {
             addError("Error al agregar el día: " + e.getMessage());
         }
+
+    }
+
+    private void guardarDiaUnico() {
+        if (dia == null || dia.getFecha() == null) {
+            addError("Debe ingresar una fecha");
+            return;
+        }
+
+        // VALIDAR FECHA DUPLICADA
+        if (esFechaDuplicada(dia.getFecha())) {
+            SimpleDateFormat formatoFecha = new SimpleDateFormat("dd/MM/yyyy");
+            String fechaFormateada = formatoFecha.format(dia.getFecha());
+            addError("La fecha " + fechaFormateada + " ya fue seleccionada. Seleccione una fecha diferente.");
+        } else {
+            // Marcar como pendiente de guardar
+            dia.setPendienteGuardar(true);
+            // Asignar ID temporal para el LazyDataModel
+            dia.setId(-(diasNuevos.size() + 1));
+            // Agregar a la lista de días nuevos
+            if (diasNuevos == null) {
+                diasNuevos = new ArrayList<>();
+            }
+            diasNuevos.add(dia);
+            addMensaje("Día agregado exitosamente");
+            // Limpiar el objeto dia para el próximo
+            dia = null;
+        }
+    }
+
+    private void guardarRangoFechas() {
+        if (fechaInicio == null || fechaFin == null) {
+            addError("Debe ingresar ambas fechas del rango");
+            return;
+        }
+
+        // Validar que fecha inicio sea menor o igual a fecha fin
+        if (fechaInicio.after(fechaFin)) {
+            addError("La fecha de inicio debe ser anterior o igual a la fecha fin");
+            return;
+        }
+
+        if (diasNuevos == null) {
+            diasNuevos = new ArrayList<>();
+        }
+
+        SimpleDateFormat formatoFecha = new SimpleDateFormat("dd/MM/yyyy");
+        List<Date> fechasDelRango = generarRangoFechas(fechaInicio, fechaFin);
+
+        int diasAgregados = 0;
+        int diasDuplicados = 0;
+        List<String> fechasDuplicadasStr = new ArrayList<>();
+
+        for (Date fecha : fechasDelRango) {
+            if (esFechaDuplicada(fecha)) {
+                diasDuplicados++;
+                fechasDuplicadasStr.add(formatoFecha.format(fecha));
+            } else {
+                // Crear nuevo día
+                DailyDia nuevoDia = new DailyDia();
+                nuevoDia.setFecha(fecha);
+                nuevoDia.setPendienteGuardar(true);
+                nuevoDia.setId(-(diasNuevos.size() + 1));
+
+                diasNuevos.add(nuevoDia);
+                diasAgregados++;
+            }
+        }
+
+        // Mostrar mensajes
+        if (diasAgregados > 0) {
+            addMensaje(diasAgregados + " día(s) agregado(s) exitosamente");
+        }
+
+        if (diasDuplicados > 0) {
+            String mensaje = diasDuplicados + " fecha(s) duplicada(s): "
+                    + String.join(", ", fechasDuplicadasStr);
+            addError(mensaje);
+        }
+
+        // Limpiar campos del rango
+        fechaInicio = null;
+        fechaFin = null;
+        tipoSeleccion = "unica";
     }
 
     public void eliminarDiaNuevoPorIndice(int indice) {
@@ -424,6 +486,11 @@ public class DailyDailyBean extends Url {
 
             // Si no está en la lista, agregarlo
             if (!yaEnLista) {
+                if (esFechaDuplicada(dia.getFecha())) {
+                    SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy");
+                    addError("La fecha " + formato.format(dia.getFecha()) + " ya fue seleccionada. Seleccione una fecha diferente.");
+                    return;
+                }
                 diasModificar.add(dia);
             }
 
@@ -563,7 +630,20 @@ public class DailyDailyBean extends Url {
         }
     }
 
-    private boolean esFechaDuplicada(Date fechaNueva, DailyDailys dailyActual) {
+    private List<Date> generarRangoFechas(Date inicio, Date fin) {
+        List<Date> fechas = new ArrayList<>();
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(inicio);
+
+        while (!calendar.getTime().after(fin)) {
+            fechas.add(calendar.getTime());
+            calendar.add(Calendar.DAY_OF_MONTH, 1);
+        }
+
+        return fechas;
+    }
+
+    private boolean esFechaDuplicada(Date fechaNueva) {
         if (fechaNueva == null) {
             return false;
         }
@@ -993,6 +1073,30 @@ public class DailyDailyBean extends Url {
 
     public void setDiasEliminar(List<DailyDia> diasEliminar) {
         this.diasEliminar = diasEliminar;
+    }
+
+    public String getTipoSeleccion() {
+        return tipoSeleccion;
+    }
+
+    public void setTipoSeleccion(String tipoSeleccion) {
+        this.tipoSeleccion = tipoSeleccion;
+    }
+
+    public Date getFechaInicio() {
+        return fechaInicio;
+    }
+
+    public void setFechaInicio(Date fechaInicio) {
+        this.fechaInicio = fechaInicio;
+    }
+
+    public Date getFechaFin() {
+        return fechaFin;
+    }
+
+    public void setFechaFin(Date fechaFin) {
+        this.fechaFin = fechaFin;
     }
 
 }

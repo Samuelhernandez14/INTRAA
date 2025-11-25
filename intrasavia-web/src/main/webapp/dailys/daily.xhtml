@@ -94,6 +94,25 @@
                     pointer-events: none;
                     z-index: 1;
                 }
+                .ui-selectoneradio .ui-radiobutton-box.ui-state-active::before {
+                    content: '';
+                    position: absolute;
+                    color: white;
+                    font-size: 14px;
+                    font-weight: bold;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    pointer-events: none;
+                    z-index: 1;
+                }
+
+                .ui-selectoneradio .ui-radiobutton-box.ui-state-active {
+                    background-color: #336bdd; /* verde */
+                    border-color: #336bdd;
+                }
+
+
             </style>
             <h:outputScript>
                 // Asegurar que los íconos de PrimeIcons estén cargados
@@ -504,13 +523,47 @@
                     <p:panelGrid style="width: 100%; margin: 10px 0px;">
                         <p:row>
                             <p:column class="ui-widget-header ui-g-4">
+                                <p:outputLabel value="Tipo de Selección" for="tipoSeleccion" />
+                            </p:column>
+                            <p:column class="ui-g-8">
+                                <p:selectOneRadio id="tipoSeleccion" value="#{dailyDailyBean.tipoSeleccion}">
+                                    <f:selectItem itemLabel="Fecha única" itemValue="unica" />
+                                    <f:selectItem itemLabel="Rango de fechas" itemValue="rango" />
+                                    <p:ajax update="panelFechas" />
+                                </p:selectOneRadio>
+                            </p:column>
+                        </p:row>
+                    </p:panelGrid>
+
+                    <p:panelGrid id="panelFechas" style="width: 100%; margin: 10px 0px;">
+                        <p:row rendered="#{dailyDailyBean.tipoSeleccion eq 'unica'}">
+                            <p:column class="ui-widget-header ui-g-4">
                                 <p:outputLabel value="Fecha" for="fechaDia" />
                             </p:column>
                             <p:column class="ui-g-8">
                                 <p:datePicker id="fechaDia" value="#{dailyDailyBean.dia.fecha}" pattern="dd/MM/yyyy" required="true" showIcon="true" />
                             </p:column>
                         </p:row>
+
+                        <p:row rendered="#{dailyDailyBean.tipoSeleccion eq 'rango'}">
+                            <p:column class="ui-widget-header ui-g-4">
+                                <p:outputLabel value="Fecha Inicio" for="fechaInicio" />
+                            </p:column>
+                            <p:column class="ui-g-8">
+                                <p:datePicker id="fechaInicio" value="#{dailyDailyBean.fechaInicio}" pattern="dd/MM/yyyy" required="true" showIcon="true" />
+                            </p:column>
+                        </p:row>
+
+                        <p:row rendered="#{dailyDailyBean.tipoSeleccion eq 'rango'}">
+                            <p:column class="ui-widget-header ui-g-4">
+                                <p:outputLabel value="Fecha Fin" for="fechaFin" />
+                            </p:column>
+                            <p:column class="ui-g-8">
+                                <p:datePicker id="fechaFin" value="#{dailyDailyBean.fechaFin}" pattern="dd/MM/yyyy" required="true" showIcon="true" />
+                            </p:column>
+                        </p:row>
                     </p:panelGrid>
+
                     <p:panelGrid style="width:100%;margin:10px 0px">
                         <f:facet name="footer">
                             <p:row>
@@ -528,7 +581,6 @@
                     </p:panelGrid>
                 </h:form>
             </p:dialog>
-
             <!-- Dialogo Editar Dia -->
             <p:dialog header="Editar Día" widgetVar="dialogoEditarDia" appendTo="@(body)" modal="true" styleClass="fullscreen-dialog" draggable="false" resizable="false" closable="true" dynamic="true">
                 <h:form id="frmEditarDia">
