@@ -43,7 +43,7 @@ public class MaestroBean extends Url {
     private List<GnMaestro> registros;
     private LazyDataModel<GnMaestro> lazyMaestro;
 
-    private List<GnMaestroTipo> listaTipoMaestros; 
+    private List<GnMaestroTipo> listaTipoMaestros;
     private List<GnMaestro> listaDependencias;
     private HashMap<Integer, GnMaestro> hashListaDependencias;
 
@@ -364,10 +364,11 @@ public class MaestroBean extends Url {
 
     public String getNombreTipo(String tipo) {
         return listaTipoMaestros.stream()
-                .map(name -> name.getNombre())
+                .filter(m -> m.getTipo().equals(tipo))
+                .map(m -> m.getNombre()) 
                 .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("Tipo no encontrado: " + tipo));
-    } 
-     
+                .orElse("Tipo Desconocido");
+
+    }
 
 }

@@ -189,7 +189,11 @@
             </h:form>
             <!-- Dialogo Ver -->
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  draggable="false" resizable="false"
-                      styleClass="fullscreen-dialog" closable="true" dynamic="true">
+                      styleClass="fullscreen-dialog" closable="true" dynamic="true" >
+                <p:scrollPanel mode="native" style="height:80vh">
+
+
+                </p:scrollPanel>
                 <h:form id="frmVer">
                     <p:panel id="pnlDaily" header="Daily" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                         <p:panelGrid id="panelDaily" style="width: 100%; margin: 10px 0px;">
@@ -228,12 +232,12 @@
                     <p:panel id="pnlDias" header="Dias">
                         <p:dataTable 
                             var="obj" value="#{dailyDailyBean.listaDias}" rowKey="#{obj.id}"
-                            rows="#{dailyDailyBean.tamanoPagina}" paginator="true"
+                            rows="10" paginator="true"
                             emptyMessage="No se encontraron registros"
                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                             rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
-                            widgetVar="tablaWidget" >
+                            widgetVar="tablaWidget" scrollable="true" scrollHeight="380px">
 
                             <p:column headerText="Fecha" sortBy="#{obj.fecha}">
                                 <h:outputText value="#{obj.fecha}">
@@ -322,8 +326,8 @@
                             var="obj" 
                             value="#{dailyDailyBean.diasNuevos}"
                             emptyMessage="No hay días agregados"
-                            id="tablaDias"
-                            rowIndexVar="rowIndex">
+                            id="tablaDias" 
+                            rowIndexVar="rowIndex"  scrollHeight="380px">
 
                             <p:column headerText="Fecha">
                                 <h:outputText value="#{obj.fecha}">
@@ -376,7 +380,7 @@
                                     <p:outputLabel value="Nombre" for="nombreEditar"/>
                                 </p:column>
                                 <p:column class="ui-g-8">
-                                    <p:inputText id="nombreEditar" value="#{dailyDailyBean.objeto.nombre}" required="true" requiredMessage="El campo nombre es requerido"/>
+                                    <p:inputTextarea style="width: 100%" id="nombreEditar" value="#{dailyDailyBean.objeto.nombre}" required="true" requiredMessage="El campo nombre es requerido"/>
                                 </p:column>
                             </p:row>
                             <p:row>
@@ -424,11 +428,11 @@
                         </p:toolbar>
                         <p:dataTable
                             var="obj" value="#{dailyDailyBean.lazyDia}" rowKey="#{obj.id}"   rowIndexVar="rowIndex"
-                            rows="#{dailyDailyBean.tamanoPagina}" paginator="true"
+                            rows="10" paginator="true"
                             emptyMessage="No se encontraron registros"
                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                            rowsPerPageTemplate="5,10,30,50,100" id="tablaDias" lazy="true"
+                            rowsPerPageTemplate="5,10,30,50,100" id="tablaDias" lazy="true" scrollable="true" scrollHeight="380px"
                             widgetVar="tablaDiasWidget" >
 
                             <p:column headerText="Fecha" sortBy="#{obj.fecha}">

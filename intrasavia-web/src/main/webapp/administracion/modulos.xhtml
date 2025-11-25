@@ -248,7 +248,7 @@
                 </h:form>
             </p:dialog>
 
-            <p:dialog header="Manual" widgetVar="dialogoManual" appendTo="@(body)" position="center" width="95%" modal="true" maximizable="true" responsive="true" draggable="false">
+            <p:dialog header="Manual" widgetVar="dialogoManual" appendTo="@(body)" styleClass="fullscreen-dialog" modal="true"  responsive="true" draggable="false">
                 <h:form id="frmManual">
                     <p:panel id="pnlCrear" header="Crear" style="margin-bottom:10px;" toggleable="true">
                         <p:panelGrid id="panelCrearVersion">
@@ -293,13 +293,17 @@
                                     <p:outputLabel value="Versión" style="font-weight:bold" for="version"/>
                                 </p:column>
                                 <p:column class="ui-g-8">
-                                    <p:fileUpload id="adjuntomanual" label="Adjunto Manual" mode="advanced"
+                                    
+                                    <p:fileUpload id="adjuntomanual" 
+                                                  label="Adjunto Manual" 
+                                                  mode="simple"
                                                   skinSimple="true"
                                                   value="#{moduloBean.archivoManual}"
                                                   listener="#{moduloBean.cargarArchivoDocumento}"
                                                   multiple="false"
                                                   auto="true"
-                                                  uploadLabel="Subir"  cancelLabel="Cancelar"
+                                                  uploadLabel="Subir"  
+                                                  cancelLabel="Cancelar"
                                                   widgetVar="subirManual"
                                                   update="lblManual cmdManual"
                                                   required="true">
@@ -307,8 +311,9 @@
                                             sizeLimit="5000000"
                                             allowTypes="/(\.|\/)(pdf|PDF)$/"
                                             />
-
                                     </p:fileUpload>
+
+
 
                                     <p:outputLabel id="lblManual" style="font-weight:bold" styleClass="texto-adjuntos" value="#{moduloBean.nombreDocumento}"/>
                                     <p:spacer width="10" height="0"/>
