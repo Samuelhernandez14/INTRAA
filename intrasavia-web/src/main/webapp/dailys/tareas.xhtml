@@ -335,13 +335,18 @@
                                     <p:outputLabel value="Fecha Inicio " for="fechaInicio"/>
                                 </p:column>
                                 <p:column class="ui-g-4">
-
                                     <p:datePicker id="fechaInicio" 
                                                   value="#{dailyTareaBean.objeto.fechaInicio}"
                                                   pattern="dd/MM/yyyy"
                                                   required="true"
                                                   requiredMessage="La fecha de inicio es obligatoria"
-                                                  showIcon="true"/>
+                                                  showIcon="true"
+                                                  >
+                                        <p:ajax event="dateSelect" 
+                                                update="fechaFin" 
+                                                listener="#{dailyTareaBean.validarFechas()}"/>
+                                    </p:datePicker>
+                                    <p:message for="fechaInicio"/>
                                 </p:column>
 
                                 <p:column class="ui-widget-header ui-g-2">
@@ -349,11 +354,16 @@
                                 </p:column>
 
                                 <p:column class="ui-g-4">
-
-                                    <p:datePicker id="fechaFin" 
+                                    <p:datePicker id="fechaFin"
                                                   value="#{dailyTareaBean.objeto.fechaFin}"
                                                   pattern="dd/MM/yyyy"
-                                                  showIcon="true"/>
+                                                  showIcon="true" 
+                                                  mindate="#{dailyTareaBean.objeto.fechaInicio}">
+                                        <p:ajax event="dateSelect" 
+                                                update="fechaInicio" 
+                                                listener="#{dailyTareaBean.validarFechas()}"/>
+                                    </p:datePicker>
+                                    <p:message for="fechaFin"/>
                                 </p:column>
 
                             </p:row>
@@ -511,13 +521,18 @@
                                     <p:outputLabel value="Fecha Inicio " for="fechaInicio"/>
                                 </p:column>
                                 <p:column class="ui-g-4">
-
                                     <p:datePicker id="fechaInicio" 
                                                   value="#{dailyTareaBean.objeto.fechaInicio}"
                                                   pattern="dd/MM/yyyy"
                                                   required="true"
                                                   requiredMessage="La fecha de inicio es obligatoria"
-                                                  showIcon="true"/>
+                                                  showIcon="true"
+                                                  >
+                                        <p:ajax event="dateSelect" 
+                                                update="fechaFin" 
+                                                listener="#{dailyTareaBean.validarFechas()}"/>
+                                    </p:datePicker>
+                                    <p:message for="fechaInicio"/>
                                 </p:column>
 
                                 <p:column class="ui-widget-header ui-g-2">
@@ -525,12 +540,18 @@
                                 </p:column>
 
                                 <p:column class="ui-g-4">
-
-                                    <p:datePicker id="fechaFin" 
+                                    <p:datePicker id="fechaFin"
                                                   value="#{dailyTareaBean.objeto.fechaFin}"
                                                   pattern="dd/MM/yyyy"
-                                                  showIcon="true"/>
+                                                  showIcon="true" 
+                                                  mindate="#{dailyTareaBean.objeto.fechaInicio}">
+                                        <p:ajax event="dateSelect" 
+                                                update="fechaInicio" 
+                                                listener="#{dailyTareaBean.validarFechas()}"/>
+                                    </p:datePicker>
+                                    <p:message for="fechaFin"/>
                                 </p:column>
+
 
                             </p:row>
 

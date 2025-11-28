@@ -83,7 +83,7 @@
                 /* Fallback: crear el check manualmente si el ícono no aparece */
                 .ui-selectmanycheckbox .ui-chkbox-box.ui-state-active::before,
                 .ui-selectcheckboxmenu-panel .ui-chkbox-box.ui-state-active::before {
-                    content: 'ꪜ';
+                    content: '';
                     position: absolute;
                     color: white;
                     font-size: 14px;
@@ -151,7 +151,7 @@
                              rowKey="#{obj.id}" reflow="true">
                     <p:column headerText="Nombre" filterBy="#{obj.nombre}" sortBy="#{obj.nombre}">
                         <f:facet name="filter">
-                            <p:inputText label="Nombres" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                            <p:inputText label="Nombres" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()" size="128"/>
                         </f:facet>
                         <h:outputText value="#{obj.nombre}" title="#{obj.nombre}"/>
                     </p:column>
@@ -180,7 +180,7 @@
                         <f:facet name="filter">
                             <p:selectCheckboxMenu onchange="PF('tablaWidget').filter()" 
                                                   style="width: 85%;" 
-                                                  filter="true" 
+                                                  filter="true"
                                                   filterMatchMode="contains"
                                                   panelStyle="width:200px">
                                 <f:selectItems value="#{dailyDailyBean.listaDiasFiltro}" 
@@ -208,11 +208,7 @@
             </h:form>
             <!-- Dialogo Ver -->
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  draggable="false" resizable="false"
-                      styleClass="fullscreen-dialog" closable="true" dynamic="true" >
-                <p:scrollPanel mode="native" style="height:80vh">
-
-
-                </p:scrollPanel>
+                      styleClass="fullscreen-dialog" dynamic="true" >
                 <h:form id="frmVer">
                     <p:panel id="pnlDaily" header="Daily" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                         <p:panelGrid id="panelDaily" style="width: 100%; margin: 10px 0px;">
@@ -251,7 +247,7 @@
                     <p:panel id="pnlDias" header="Dias">
                         <p:dataTable 
                             var="obj" value="#{dailyDailyBean.listaDias}" rowKey="#{obj.id}"
-                            rows="10" paginator="true"
+                            rows="#{dailyDailyBean.tamanoPagina}" paginator="true"
                             emptyMessage="No se encontraron registros"
                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
@@ -282,7 +278,7 @@
             </p:dialog>
             <!-- Dialogo Crear -->
             <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true"  draggable="false" resizable="false"
-                      styleClass="fullscreen-dialog" closable="true" dynamic="true" onHide="limpiarDiasNuevos();" >
+                      styleClass="fullscreen-dialog"  dynamic="true" onHide="limpiarDiasNuevos();" >
                 <h:form id="frmCrear">
                     <p:panel id="pnlDaily" header="Daily" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                         <p:panelGrid id="panelDaily" style="width: 100%; margin: 10px 0px;">
@@ -291,7 +287,7 @@
                                     <p:outputLabel value="Nombre" for="nombre"/>
                                 </p:column>
                                 <p:column class="ui-g-8">
-                                    <p:inputText id="nombre" value="#{dailyDailyBean.objeto.nombre}" required="true" requiredMessage="El campo Nombre es requerido"/>
+                                    <p:inputText id="nombre" value="#{dailyDailyBean.objeto.nombre}" required="true" requiredMessage="El campo Nombre es requerido" size="128"/>
                                 </p:column>
                             </p:row>
                             <p:row>
@@ -390,7 +386,7 @@
             </p:dialog>
             <!-- Dialogo Editar -->
             <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true"  draggable="false" resizable="false"
-                      styleClass="fullscreen-dialog" closable="true" dynamic="true">
+                      styleClass="fullscreen-dialog"  dynamic="true">
                 <h:form id="frmEditar">
                     <p:panel id="pnlDaily" header="Daily" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                         <p:panelGrid id="panelDaily" style="width: 100%; margin: 10px 0px;">
@@ -447,7 +443,7 @@
                         </p:toolbar>
                         <p:dataTable
                             var="obj" value="#{dailyDailyBean.lazyDia}" rowKey="#{obj.id}"   rowIndexVar="rowIndex"
-                            rows="10" paginator="true"
+                            rows="#{dailyDailyBean.tamanoPagina}" paginator="true"
                             emptyMessage="No se encontraron registros"
                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
@@ -541,7 +537,7 @@
                                 <p:outputLabel value="Fecha" for="fechaDia" />
                             </p:column>
                             <p:column class="ui-g-8">
-                                <p:datePicker id="fechaDia" value="#{dailyDailyBean.dia.fecha}" pattern="dd/MM/yyyy" required="true" showIcon="true" />
+                                <p:datePicker id="fechaDia" value="#{dailyDailyBean.dia.fecha}" pattern="dd/MM/yyyy" monthNavigator="true" yearNavigator="true" required="true" showIcon="true" />
                             </p:column>
                         </p:row>
 
@@ -550,7 +546,7 @@
                                 <p:outputLabel value="Fecha Inicio" for="fechaInicio" />
                             </p:column>
                             <p:column class="ui-g-8">
-                                <p:datePicker id="fechaInicio" value="#{dailyDailyBean.fechaInicio}" pattern="dd/MM/yyyy" required="true" showIcon="true" />
+                                <p:datePicker id="fechaInicio" value="#{dailyDailyBean.fechaInicio}" pattern="dd/MM/yyyy" monthNavigator="true" yearNavigator="true" required="true" showIcon="true" />
                             </p:column>
                         </p:row>
 

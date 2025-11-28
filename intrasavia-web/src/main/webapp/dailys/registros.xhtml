@@ -11,6 +11,32 @@
         <h:outputStylesheet name="css/newInterfaz.css"/>
         <h:outputStylesheet name="css/gp.css"/>
         <h:outputScript name="js/calendar-localization.js"/>
+        <style>
+            /* Botón Guardar */
+            .btn-guardar {
+                background-color: #e0e9f6 !important; /* verde */
+                color: white;
+                border: none;
+                transition: background-color 0.3s ease;
+            }
+
+            .btn-guardar:hover {
+                background-color: #e0e9f6 !important; /* verde más oscuro al pasar el mouse */
+            }
+
+            /* Botón Cancelar */
+            .btn-cancelar {
+                background-color: #e0e9f6 !important; /* rojo */
+                color: white;
+                border: none;
+                transition: background-color 0.3s ease;
+            }
+
+            .btn-cancelar:hover {
+                background-color: #e0e9f6 !important; /* rojo más oscuro al pasar el mouse */
+            }
+
+        </style>
 
         <center>
             <h:form id="frmRegistros">
@@ -46,7 +72,7 @@
                                                  value="#{dailyRegistroBean.dailySeleccionado}"
                                                  filter="true" 
                                                  converter="javax.faces.Integer"
-                                                 filterMatchMode="contains">
+                                                 filterMatchMode="contains" style="width: 100%">
                                     <f:selectItem itemLabel="--" itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{dailyRegistroBean.listaDailys}" 
                                                    var="daily" 
@@ -61,21 +87,16 @@
                                 <p:outputLabel value="Día:" for="selectDia"/>
                             </p:column>
                             <p:column class="ui-g-4">
-                                <p:selectOneMenu id="selectDia" 
-                                                 filter="true"
-                                                 value="#{dailyRegistroBean.diaSeleccionado}"
-                                                 converter="javax.faces.Integer"
-                                                 filterMatchMode="contains">
-                                    <f:selectItem itemLabel="--" itemValue="#{null}" noSelectionOption="true"/>
-                                    <f:selectItems value="#{dailyRegistroBean.dias}" 
-                                                   var="dia" 
-                                                   itemLabel="#{dia.fecha}" 
-                                                   itemValue="#{dia.id}"/>
-                                    <p:ajax event="change"  
-                                            update="panelTabla mensajeWrapper" 
-                                            listener="#{dailyRegistroBean.onDiaChange()}"/>
-                                </p:selectOneMenu>
+                                <p:datePicker id="selectDia"
+                                              value="#{dailyRegistroBean.fechaSeleccionada}"
+                                              pattern="dd/MM/yyyy" monthNavigator="true" yearNavigator="true"
+                                             >
+                                    <p:ajax event="dateSelect"
+                                            update="panelTabla mensajeWrapper"
+                                            listener="#{dailyRegistroBean.onDiaChange}" />
+                                </p:datePicker>
                             </p:column>
+
                         </p:row>
                     </p:panelGrid>
                 </p:panel>
@@ -88,10 +109,16 @@
                             <p:outputLabel value="Hice" for="Hice"/> 
                             <p:outputLabel value="Descripción" for="Descripcion"/> <p:outputLabel value="Impedimento" for="Impedimento"/> 
                             <p:outputPanel>
-                                <p:selectOneMenu id="Hice" value="#{dailyRegistroBean.objeto.hice}" filterMatchMode="contains"  filter="true" converter="dailyTareaConverter" style="width: 200px"> 
+                                <p:selectOneMenu id="Hice" value="#{dailyRegistroBean.objeto.hice}" 
+                                                 filterMatchMode="contains" filter="true" 
+                                                 converter="dailyTareaConverter" style="width: 200px"> 
                                     <f:selectItem itemLabel="--" itemValue="#{null}" noSelectionOption="true"/> 
-                                    <f:selectItems value="#{dailyRegistroBean.listaTareas}" var="t" itemLabel="#{t.nombre}" itemValue="#{t}" /> 
-                                </p:selectOneMenu> 
+                                    <f:selectItems value="#{dailyRegistroBean.listaTareas}" var="t" 
+                                                   itemLabel="#{t.nombre}" itemValue="#{t}" /> 
+
+                                    <!-- Detectar cambio -->
+                                    <p:ajax event="change" listener="#{dailyRegistroBean.onCampoChange}" update="botonesPanel"/>
+                                </p:selectOneMenu>
                                 <p:commandButton icon="pi pi-plus" 
                                                  styleClass="ui-button-success btn-icono"
                                                  actionListener="#{dailyRegistroBean.crearTarea()}" 
@@ -104,19 +131,31 @@
                                                  style="width: 20px; margin-left: 5px; height: 25px;"/>
 
                             </p:outputPanel>
+                            <p:inputTextarea id="Descripcion" value="#{dailyRegistroBean.objeto.descripcion}">
+                            </p:inputTextarea>
 
-                            <p:inputTextarea id="Descripcion" value="#{dailyRegistroBean.objeto.descripcion}"/>
-                            <p:selectBooleanButton id="Impedimento" onLabel="SI" offLabel="NO" value="#{dailyRegistroBean.objeto.impedimento}" /> 
+                            <p:selectBooleanButton id="Impedimento" onLabel="SI" offLabel="NO" 
+                                                   value="#{dailyRegistroBean.objeto.impedimento}">
+                            </p:selectBooleanButton>
                         </p:panelGrid> 
-                        <p:panelGrid columns="1" style="display:block; text-align:center; align-items: center;" > 
-                            <f:facet name="footer"> <p:column style="text-align: center"> 
+                        <p:panelGrid id="botonesPanel" columns="1" style="display:block; text-align:center; align-items: center;"> 
+                            <f:facet name="footer">
+                                <p:column style="text-align: center"> 
                                     <h:panelGroup style="display:block; text-align:center; align-items: center;"> 
-                                        <p:commandButton action="#{dailyRegistroBean.isEditar()}" value="Guardar"/> 
-                                        <p:commandButton value="Cancelar" actionListener="#{dailyRegistroBean.cancelar}" /> 
+                                        <p:commandButton action="#{dailyRegistroBean.isEditar()}" 
+                                                         value="Guardar" 
+                                                         styleClass="btn-guardar" 
+                                                         disabled="#{dailyRegistroBean.habilitarGuardado}" />
+
+                                        <p:commandButton value="Cancelar" 
+                                                         actionListener="#{dailyRegistroBean.cancelar}" 
+                                                         styleClass="btn-cancelar" 
+                                                         disabled="#{dailyRegistroBean.habilitarGuardado}" />
                                     </h:panelGroup> 
                                 </p:column> 
                             </f:facet> 
                         </p:panelGrid>
+
                     </p:panel>
 
 

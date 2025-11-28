@@ -13,12 +13,17 @@ import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.web.dailys.servicio.DailyTareaServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.PostConstruct;
+import javax.faces.application.FacesMessage;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
+import javax.faces.component.UIComponent;
+import javax.faces.context.FacesContext;
+import javax.faces.validator.ValidatorException;
 import org.primefaces.PrimeFaces;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
@@ -225,6 +230,23 @@ public class DailyTareaBean extends Url {
             getObjeto().setRecurrencia(0);
         }
         PrimeFaces.current().ajax().update("frmCrear:panelTarea");
+    }
+
+
+
+    /**
+     * Valida que la fecha de inicio no sea mayor a la fecha fin
+     */
+    public void validarFechas() {
+        if (objeto.getFechaInicio() != null && objeto.getFechaFin() != null) {
+            if (objeto.getFechaInicio().after(objeto.getFechaFin())) {
+                // La fecha de inicio es posterior a la fecha fin
+                addMensaje("La fecha de inicio no puede ser mayor a la fecha fin");
+                generarMensajes();
+                objeto.setFechaFin(null); // Limpiar fecha fin inválida
+                PrimeFaces.current().ajax().update("frmCrear:fechaFin");
+            }
+        }
     }
 
     /*----------------------
