@@ -81,7 +81,7 @@ private void listar(DailyRegistroBean bean) {
             String dia = String.valueOf(diaSeleccionado);
 
             if (!Objects.equals(bean.getConexion().getUsuario().getPersona().getId(), bean.getHashDailys().get(bean.getDailySeleccionado()).getArea().getPersona().getId())) {
-                // Usaurio
+                
                 String usuario = bean.getConexion().getUsuario().getId().toString();
                 bean.getParamConsulta().getFiltros().put("gnUsuariosId", usuario);
 
@@ -127,7 +127,7 @@ private void listar(DailyRegistroBean bean) {
                 }
                 int idTarea = getDailyTareaRemoto().insertar(bean.getDailyTarea());
 
-                // Asignamos el id obtenido al objeto DailyTarea
+      
                 bean.getDailyTarea().setId(idTarea);
 
                 bean.getObjeto().setHice(bean.getDailyTarea());
@@ -138,7 +138,7 @@ private void listar(DailyRegistroBean bean) {
             bean.auditoriaGuardar(bean.getObjeto());
             bean.getObjeto().setTerminalCrea(bean.getConexion().getIp());
             getDailyRegistroRemoto().insertar(bean.getObjeto());
-            // Cargamos las tareas
+ 
             HashMap<Integer, DailyTarea> hashTareas = new HashMap<>();
             List<DailyTarea> listaTareas = new ArrayList<>();
             ParamConsulta paramTareas = new ParamConsulta();
@@ -148,7 +148,7 @@ private void listar(DailyRegistroBean bean) {
             }
             paramTareas.getFiltros().put("estado", "0");
 
-            // Cargamos todas las tareas 
+    
             listaTareas.addAll(getDailyTareaRemoto().consultarLista(paramTareas));
             bean.setListaTareas(listaTareas);
 
@@ -194,7 +194,7 @@ private void listar(DailyRegistroBean bean) {
                 }
                 int idTarea = getDailyTareaRemoto().insertar(bean.getDailyTarea());
 
-                // Asignamos el id obtenido al objeto DailyTarea
+                
                 bean.getDailyTarea().setId(idTarea);
 
                 bean.getObjeto().setHice(bean.getDailyTarea());
@@ -203,7 +203,7 @@ private void listar(DailyRegistroBean bean) {
             }
             bean.auditoriaModificar(bean.getObjeto());
             getDailyRegistroRemoto().actualizar(bean.getObjeto());
-            // Cargamos las tareas
+     
             HashMap<Integer, DailyTarea> hashTareas = new HashMap<>();
             List<DailyTarea> listaTareas = new ArrayList<>();
             ParamConsulta paramTareas = new ParamConsulta();
@@ -213,7 +213,7 @@ private void listar(DailyRegistroBean bean) {
             }
             paramTareas.getFiltros().put("estado", "0");
 
-            // Cargamos todas las tareas 
+
             listaTareas.addAll(getDailyTareaRemoto().consultarLista(paramTareas));
             bean.setListaTareas(listaTareas);
 
@@ -241,22 +241,20 @@ private void listar(DailyRegistroBean bean) {
     @Override
     public void cargaInial(DailyRegistroBean bean) {
         try {
-            // CARGAMOS LOS DAILYS
+
             HashMap<Integer, DailyDailys> hashDailys = new HashMap<>();
             List<DailyDailys> listaDailys = new ArrayList<>();
             ParamConsulta paramDailys = new ParamConsulta();
             paramDailys.setRegistrosPagina(Integer.MAX_VALUE);
-            // Cargamos todos los dailys
+          
             listaDailys.addAll(getDailyDailyRemoto().consultarLista(paramDailys));
             bean.setListaDailys(listaDailys);
-
-            // Creamos el hash para busquedas rapidas
+  
             for (DailyDailys daily : listaDailys) {
                 hashDailys.put(daily.getId(), daily);
             }
             bean.setHashDailys(hashDailys);
 
-            // Cargamos las tareas
             HashMap<Integer, DailyTarea> hashTareas = new HashMap<>();
             List<DailyTarea> listaTareas = new ArrayList<>();
             ParamConsulta paramTareas = new ParamConsulta();
@@ -266,7 +264,7 @@ private void listar(DailyRegistroBean bean) {
             }
             paramTareas.getFiltros().put("estado", "0");
             paramTareas.getFiltros().put("persona.id", bean.getConexion().getUsuario().getPersona().getId().toString());
-            // Cargamos todas las tareas 
+
             listaTareas.addAll(getDailyTareaRemoto().consultarLista(paramTareas));
             bean.setListaTareas(listaTareas);
 
@@ -275,14 +273,12 @@ private void listar(DailyRegistroBean bean) {
             }
             bean.setHashTareas(hashTareas);
 
-            // Cargamos  los dias 
             HashMap<Integer, DailyDia> hashDias = new HashMap<>();
             List<DailyDia> listaDias = new ArrayList<>();
             ParamConsulta paramDias = new ParamConsulta();
             paramDias.setRegistrosPagina(Integer.MAX_VALUE);
             listaDias.addAll(getDailyDiaRemoto().consultarLista(paramDias));
 
-            // Cargamos todos los dias
             bean.setListaDias(listaDias);
             for (DailyDia dias : listaDias) {
                 hashDias.put(dias.getId(), dias);

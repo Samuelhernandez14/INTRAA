@@ -13,17 +13,12 @@ import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.web.dailys.servicio.DailyTareaServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.PostConstruct;
-import javax.faces.application.FacesMessage;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import javax.faces.component.UIComponent;
-import javax.faces.context.FacesContext;
-import javax.faces.validator.ValidatorException;
 import org.primefaces.PrimeFaces;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
@@ -43,11 +38,10 @@ public class DailyTareaBean extends Url {
     private LazyDataModel<DailyTarea> lazyTarea;
     private Boolean tareaSwitch;
 
-    //Areas 
     private List<Area> listaAreas;
     private List<Area> listaAreasFiltro;
     private HashMap<Integer, Area> hashAreas;
-    //Personas
+
     private List<Persona> listaPersonasFiltro;
     private List<Persona> listaPersonas;
     private HashMap<Integer, Persona> hashPersonas;
@@ -233,10 +227,6 @@ public class DailyTareaBean extends Url {
     }
 
 
-
-    /**
-     * Valida que la fecha de inicio no sea mayor a la fecha fin
-     */
     public void validarFechas() {
         if (objeto.getFechaInicio() != null && objeto.getFechaFin() != null) {
             if (objeto.getFechaInicio().after(objeto.getFechaFin())) {
@@ -293,7 +283,6 @@ public class DailyTareaBean extends Url {
         this.tareaSwitch = tareaSwitch;
     }
 
-    // Areas 
     public List<Area> getListaAreas() {
         return listaAreas;
     }
@@ -318,7 +307,6 @@ public class DailyTareaBean extends Url {
         this.hashAreas = hashAreas;
     }
 
-    // Personas
     public List<Persona> getListaPersonasFiltro() {
         return listaPersonasFiltro;
     }
@@ -358,7 +346,6 @@ public class DailyTareaBean extends Url {
     public void setPersonaSeleccionadaId(Integer personaSeleccionadaId) {
         this.personaSeleccionadaId = personaSeleccionadaId;
 
-        // Buscar la persona completa cuando se selecciona el ID
         if (personaSeleccionadaId != null && hashPersonas != null) {
             Persona personaCompleta = hashPersonas.get(personaSeleccionadaId);
             if (personaCompleta != null) {
