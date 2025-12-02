@@ -38,11 +38,10 @@ public class DailyTareaBean extends Url {
     private LazyDataModel<DailyTarea> lazyTarea;
     private Boolean tareaSwitch;
 
-    //Areas 
     private List<Area> listaAreas;
     private List<Area> listaAreasFiltro;
     private HashMap<Integer, Area> hashAreas;
-    //Personas
+
     private List<Persona> listaPersonasFiltro;
     private List<Persona> listaPersonas;
     private HashMap<Integer, Persona> hashPersonas;
@@ -227,6 +226,19 @@ public class DailyTareaBean extends Url {
         PrimeFaces.current().ajax().update("frmCrear:panelTarea");
     }
 
+
+    public void validarFechas() {
+        if (objeto.getFechaInicio() != null && objeto.getFechaFin() != null) {
+            if (objeto.getFechaInicio().after(objeto.getFechaFin())) {
+                // La fecha de inicio es posterior a la fecha fin
+                addMensaje("La fecha de inicio no puede ser mayor a la fecha fin");
+                generarMensajes();
+                objeto.setFechaFin(null); // Limpiar fecha fin inválida
+                PrimeFaces.current().ajax().update("frmCrear:fechaFin");
+            }
+        }
+    }
+
     /*----------------------
     -- GETTER AND SETTERS --
     ------------------------
@@ -271,7 +283,6 @@ public class DailyTareaBean extends Url {
         this.tareaSwitch = tareaSwitch;
     }
 
-    // Areas 
     public List<Area> getListaAreas() {
         return listaAreas;
     }
@@ -296,7 +307,6 @@ public class DailyTareaBean extends Url {
         this.hashAreas = hashAreas;
     }
 
-    // Personas
     public List<Persona> getListaPersonasFiltro() {
         return listaPersonasFiltro;
     }
@@ -336,7 +346,6 @@ public class DailyTareaBean extends Url {
     public void setPersonaSeleccionadaId(Integer personaSeleccionadaId) {
         this.personaSeleccionadaId = personaSeleccionadaId;
 
-        // Buscar la persona completa cuando se selecciona el ID
         if (personaSeleccionadaId != null && hashPersonas != null) {
             Persona personaCompleta = hashPersonas.get(personaSeleccionadaId);
             if (personaCompleta != null) {
