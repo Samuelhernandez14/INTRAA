@@ -81,7 +81,7 @@ private void listar(DailyRegistroBean bean) {
             String dia = String.valueOf(diaSeleccionado);
 
             if (!Objects.equals(bean.getConexion().getUsuario().getPersona().getId(), bean.getHashDailys().get(bean.getDailySeleccionado()).getArea().getPersona().getId())) {
-                
+
                 String usuario = bean.getConexion().getUsuario().getId().toString();
                 bean.getParamConsulta().getFiltros().put("gnUsuariosId", usuario);
 
@@ -119,26 +119,31 @@ private void listar(DailyRegistroBean bean) {
                 getDailyTareaRemoto().finalizarTarea(bean.getTareaFinalizar());
             }
             if (bean.getDailyTarea() != null) {
-                bean.auditoriaGuardar(bean.getDailyTarea());
-                bean.getDailyTarea().setEstado(0);
-                if (bean.getTareaFinalizar() != null) {
-                    bean.getDailyTarea().setEstado(1);
 
+                if (bean.getDailyTarea().getNombre() == null) {
+
+                } else {
+                    bean.auditoriaGuardar(bean.getDailyTarea());
+                    bean.getDailyTarea().setEstado(0);
+                    if (bean.getTareaFinalizar() != null) {
+
+                        bean.getDailyTarea().setEstado(1);
+
+                    }
+                    int idTarea = getDailyTareaRemoto().insertar(bean.getDailyTarea());
+
+                    bean.getDailyTarea().setId(idTarea);
+
+                    bean.getObjeto().setHice(bean.getDailyTarea());
+                    bean.getObjeto().setHace(bean.getDailyTarea());
                 }
-                int idTarea = getDailyTareaRemoto().insertar(bean.getDailyTarea());
 
-      
-                bean.getDailyTarea().setId(idTarea);
-
-                bean.getObjeto().setHice(bean.getDailyTarea());
-                bean.getObjeto().setHace(bean.getDailyTarea());
-                bean.setDailyTarea(new DailyTarea());
             }
 
             bean.auditoriaGuardar(bean.getObjeto());
             bean.getObjeto().setTerminalCrea(bean.getConexion().getIp());
             getDailyRegistroRemoto().insertar(bean.getObjeto());
- 
+
             HashMap<Integer, DailyTarea> hashTareas = new HashMap<>();
             List<DailyTarea> listaTareas = new ArrayList<>();
             ParamConsulta paramTareas = new ParamConsulta();
@@ -147,8 +152,8 @@ private void listar(DailyRegistroBean bean) {
                 paramTareas.setFiltros(new HashMap<>());
             }
             paramTareas.getFiltros().put("estado", "0");
+            paramTareas.getFiltros().put("persona.id", bean.getConexion().getUsuario().getPersona().getId().toString());
 
-    
             listaTareas.addAll(getDailyTareaRemoto().consultarLista(paramTareas));
             bean.setListaTareas(listaTareas);
 
@@ -185,25 +190,29 @@ private void listar(DailyRegistroBean bean) {
                 getDailyTareaRemoto().finalizarTarea(bean.getTareaFinalizar());
             }
             if (bean.getDailyTarea() != null) {
-                bean.auditoriaGuardar(bean.getDailyTarea());
-                bean.getDailyTarea().setEstado(0);
-                if (bean.getTareaFinalizar() != null) {
 
-                    bean.getDailyTarea().setEstado(1);
+                if (bean.getDailyTarea().getNombre() == null) {
 
+                } else {
+                    bean.auditoriaGuardar(bean.getDailyTarea());
+                    bean.getDailyTarea().setEstado(0);
+                    if (bean.getTareaFinalizar() != null) {
+
+                        bean.getDailyTarea().setEstado(1);
+
+                    }
+                    int idTarea = getDailyTareaRemoto().insertar(bean.getDailyTarea());
+
+                    bean.getDailyTarea().setId(idTarea);
+
+                    bean.getObjeto().setHice(bean.getDailyTarea());
+                    bean.getObjeto().setHace(bean.getDailyTarea());
                 }
-                int idTarea = getDailyTareaRemoto().insertar(bean.getDailyTarea());
-
-                
-                bean.getDailyTarea().setId(idTarea);
-
-                bean.getObjeto().setHice(bean.getDailyTarea());
-                bean.getObjeto().setHace(bean.getDailyTarea());
 
             }
             bean.auditoriaModificar(bean.getObjeto());
             getDailyRegistroRemoto().actualizar(bean.getObjeto());
-     
+
             HashMap<Integer, DailyTarea> hashTareas = new HashMap<>();
             List<DailyTarea> listaTareas = new ArrayList<>();
             ParamConsulta paramTareas = new ParamConsulta();
@@ -212,7 +221,7 @@ private void listar(DailyRegistroBean bean) {
                 paramTareas.setFiltros(new HashMap<>());
             }
             paramTareas.getFiltros().put("estado", "0");
-
+            paramTareas.getFiltros().put("persona.id", bean.getConexion().getUsuario().getPersona().getId().toString());
 
             listaTareas.addAll(getDailyTareaRemoto().consultarLista(paramTareas));
             bean.setListaTareas(listaTareas);
@@ -246,10 +255,10 @@ private void listar(DailyRegistroBean bean) {
             List<DailyDailys> listaDailys = new ArrayList<>();
             ParamConsulta paramDailys = new ParamConsulta();
             paramDailys.setRegistrosPagina(Integer.MAX_VALUE);
-          
+
             listaDailys.addAll(getDailyDailyRemoto().consultarLista(paramDailys));
             bean.setListaDailys(listaDailys);
-  
+
             for (DailyDailys daily : listaDailys) {
                 hashDailys.put(daily.getId(), daily);
             }

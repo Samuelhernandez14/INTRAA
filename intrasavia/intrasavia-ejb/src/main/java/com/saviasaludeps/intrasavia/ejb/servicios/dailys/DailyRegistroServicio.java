@@ -212,7 +212,7 @@ public class DailyRegistroServicio extends GenericoServicio implements DailyRegi
                     + " terminalModifica = :terminalModifica "
                     + " WHERE id = :id";
 
-            Query query = getEntityManager().createQuery(hql);
+             Query query = getEntityManager().createQuery(hql);
             query.setParameter("descripcion", obj.getDescripcion());
             query.setParameter("impedimento", obj.getImpedimento());
             DailyDias dia = getEntityManager().find(DailyDias.class, obj.getDailyDia().getId());
