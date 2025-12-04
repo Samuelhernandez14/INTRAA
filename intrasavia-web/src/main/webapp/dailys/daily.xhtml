@@ -195,7 +195,7 @@
                         <p:commandButton rendered="#{dailyDailyBean.accionVer}" title="Ver" actionListener="#{dailyDailyBean.ver(obj.id)}" icon="pi pi-search
                                          "/>
                         <p:commandButton rendered="#{dailyDailyBean.accionEditar}" title="Editar" actionListener="#{dailyDailyBean.editar(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
-                        <p:commandButton rendered="#{dailyDailyBean.accionBorrar}" title="Borrar" action="#{dailyDailyBean.borrar(obj.id)}" icon="pi pi-trash" class="boton-normal btn1">
+                        <p:commandButton rendered="#{dailyDailyBean.accionBorrar and obj.registros}" title="Borrar" action="#{dailyDailyBean.borrar(obj.id)}" icon="pi pi-trash" class="boton-normal btn1">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
                     </p:column>

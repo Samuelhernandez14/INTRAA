@@ -120,7 +120,12 @@ private void listar(DailyRegistroBean bean) {
             if (bean.getTareaFinalizar() != null && bean.getTareaFinalizar().getId() != 0) {
                 bean.getDailyTarea().setFechaFin(java.sql.Date.valueOf(LocalDate.now()));
 
-                getDailyTareaRemoto().finalizarTarea(bean.getTareaFinalizar());
+                try {
+                    getDailyTareaRemoto().finalizarTarea(bean.getTareaFinalizar());
+                    bean.addMensaje("Tarea Finalizada con exito");
+                } catch (Exception e) {
+                    bean.addError("Error al finalizar la tarea : " + e);
+                }
             }
             if (bean.getDailyTarea() != null) {
 
@@ -129,7 +134,6 @@ private void listar(DailyRegistroBean bean) {
                 } else {
                     bean.auditoriaGuardar(bean.getDailyTarea());
                     if (bean.getTareaFinalizar() != null) {
-
 
                         bean.getDailyTarea().setFechaFin(java.sql.Date.valueOf(LocalDate.now()));
 
@@ -193,7 +197,12 @@ private void listar(DailyRegistroBean bean) {
             if (bean.getTareaFinalizar() != null && bean.getTareaFinalizar().getId() != 0) {
                 bean.getDailyTarea().setFechaFin(java.sql.Date.valueOf(LocalDate.now()));
 
-                getDailyTareaRemoto().finalizarTarea(bean.getTareaFinalizar());
+                try {
+                    getDailyTareaRemoto().finalizarTarea(bean.getTareaFinalizar());
+                    bean.addMensaje("Tarea Finalizada con exito");
+                } catch (Exception e) {
+                    bean.addError("Error al finalizar la tarea : " + e);
+                }
             }
             if (bean.getDailyTarea() != null) {
 
