@@ -251,11 +251,9 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
             for (DailyDailys daily : bean.getRegistros()) {
                 boolean tieneRegistros = false;
 
-                // obtener todos los días del daily (si hay muchos puede optimizarse por count)
                 List<DailyDia> dias = getDailyDiaRemoto().consultarListaPorDaily(daily.getId(), 0, Integer.MAX_VALUE);
                 if (dias != null && !dias.isEmpty()) {
                     for (DailyDia dia : dias) {
-                        // preparar filtro para contar registros por dailyDia
                         ParamConsulta pc = new ParamConsulta();
                         pc.setRegistrosPagina(Integer.MAX_VALUE);
                         if (pc.getFiltros() == null) {
@@ -271,12 +269,10 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
                     }
                 }
 
-                // Si tiene registros asociados, seteamos registros = false (para bloquear eliminar)
-                // Si no tiene registros, lo ponemos true (se puede eliminar)
+
                 daily.setRegistros(!tieneRegistros);
             }
 
-            // actualizar bean si es necesario (se ejecuta en el contexto donde se llamó)
         } catch (Exception ex) {
             bean.addError("Error al verificar registros asociados: " + ex.getMessage());
         }
