@@ -10,6 +10,7 @@ import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.negocio.dailys.DailyDailyRemoto;
 import com.saviasaludeps.intrasavia.negocio.dailys.DailyDiaRemoto;
+import com.saviasaludeps.intrasavia.negocio.dailys.DailyRegistroRemoto;
 import com.saviasaludeps.intrasavia.negocio.registro.AreaRemoto;
 import com.saviasaludeps.intrasavia.web.dailys.bean.DailyDailyBean;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
@@ -36,6 +37,10 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
 
     private AreaRemoto getAreaRemoto() throws Exception {
         return (AreaRemoto) com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB.getEJBRemoto("AreaServicio", AreaRemoto.class.getName());
+    }
+
+    private DailyRegistroRemoto getDailyRegistroRemoto() throws Exception {
+        return (DailyRegistroRemoto) RemotoEJB.getEJBRemoto("DailyRegistroServicio", DailyRegistroRemoto.class.getName());
     }
 
     @Override
@@ -81,10 +86,14 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
 
     
     
+
     private void listar(DailyDailyBean bean) {
         try {
             bean.getParamConsulta().setCantidadRegistros(getDailyDailyRemoto().consultarCantidadLista(bean.getParamConsulta()));
             bean.setRegistros(getDailyDailyRemoto().consultarLista(bean.getParamConsulta()));
+
+            marcarRegistrosAsociados(bean);
+
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -214,7 +223,7 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
                 bean.getObjeto().getId();
                 modificarDiasDelDaily(bean);
             }
-            if(bean.getDiasEliminar() != null && !bean.getDiasEliminar().isEmpty()){
+            if (bean.getDiasEliminar() != null && !bean.getDiasEliminar().isEmpty()) {
                 eliminarDiasDelDaily(bean);
             }
         } catch (Exception e) {
@@ -228,6 +237,44 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
             bean.addMensaje("Se elimino un registro de manera exitosa");
         } catch (Exception e) {
             bean.addError(e.getMessage());
+        }
+    }
+
+    private void marcarRegistrosAsociados(DailyDailyBean bean) {
+        try {
+            if (bean.getRegistros() == null || bean.getRegistros().isEmpty()) {
+                return;
+            }
+
+            DailyRegistroRemoto registroRemoto = getDailyRegistroRemoto();
+
+            for (DailyDailys daily : bean.getRegistros()) {
+                boolean tieneRegistros = false;
+
+                List<DailyDia> dias = getDailyDiaRemoto().consultarListaPorDaily(daily.getId(), 0, Integer.MAX_VALUE);
+                if (dias != null && !dias.isEmpty()) {
+                    for (DailyDia dia : dias) {
+                        ParamConsulta pc = new ParamConsulta();
+                        pc.setRegistrosPagina(Integer.MAX_VALUE);
+                        if (pc.getFiltros() == null) {
+                            pc.setFiltros(new HashMap<>());
+                        }
+                        pc.getFiltros().put("dailyDiasId", dia.getId().toString());
+
+                        int cant = registroRemoto.consultarCantidadLista(pc);
+                        if (cant > 0) {
+                            tieneRegistros = true;
+                            break;
+                        }
+                    }
+                }
+
+
+                daily.setRegistros(!tieneRegistros);
+            }
+
+        } catch (Exception ex) {
+            bean.addError("Error al verificar registros asociados: " + ex.getMessage());
         }
     }
 

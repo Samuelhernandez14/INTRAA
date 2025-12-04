@@ -17,7 +17,9 @@ import com.saviasaludeps.intrasavia.web.dailys.bean.DailyRegistroBean;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
@@ -116,7 +118,14 @@ private void listar(DailyRegistroBean bean) {
         try {
 
             if (bean.getTareaFinalizar() != null && bean.getTareaFinalizar().getId() != 0) {
-                getDailyTareaRemoto().finalizarTarea(bean.getTareaFinalizar());
+                bean.getDailyTarea().setFechaFin(java.sql.Date.valueOf(LocalDate.now()));
+
+                try {
+                    getDailyTareaRemoto().finalizarTarea(bean.getTareaFinalizar());
+                    bean.addMensaje("Tarea Finalizada con exito");
+                } catch (Exception e) {
+                    bean.addError("Error al finalizar la tarea : " + e);
+                }
             }
             if (bean.getDailyTarea() != null) {
 
@@ -124,10 +133,9 @@ private void listar(DailyRegistroBean bean) {
 
                 } else {
                     bean.auditoriaGuardar(bean.getDailyTarea());
-                    bean.getDailyTarea().setEstado(0);
                     if (bean.getTareaFinalizar() != null) {
 
-                        bean.getDailyTarea().setEstado(1);
+                        bean.getDailyTarea().setFechaFin(java.sql.Date.valueOf(LocalDate.now()));
 
                     }
                     int idTarea = getDailyTareaRemoto().insertar(bean.getDailyTarea());
@@ -187,7 +195,14 @@ private void listar(DailyRegistroBean bean) {
     private void modificar(DailyRegistroBean bean) {
         try {
             if (bean.getTareaFinalizar() != null && bean.getTareaFinalizar().getId() != 0) {
-                getDailyTareaRemoto().finalizarTarea(bean.getTareaFinalizar());
+                bean.getDailyTarea().setFechaFin(java.sql.Date.valueOf(LocalDate.now()));
+
+                try {
+                    getDailyTareaRemoto().finalizarTarea(bean.getTareaFinalizar());
+                    bean.addMensaje("Tarea Finalizada con exito");
+                } catch (Exception e) {
+                    bean.addError("Error al finalizar la tarea : " + e);
+                }
             }
             if (bean.getDailyTarea() != null) {
 
@@ -195,10 +210,9 @@ private void listar(DailyRegistroBean bean) {
 
                 } else {
                     bean.auditoriaGuardar(bean.getDailyTarea());
-                    bean.getDailyTarea().setEstado(0);
                     if (bean.getTareaFinalizar() != null) {
 
-                        bean.getDailyTarea().setEstado(1);
+                        bean.getDailyTarea().setFechaFin(java.sql.Date.valueOf(LocalDate.now()));
 
                     }
                     int idTarea = getDailyTareaRemoto().insertar(bean.getDailyTarea());

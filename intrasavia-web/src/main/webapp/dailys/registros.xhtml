@@ -36,6 +36,12 @@
                 background-color: #e0e9f6 !important; /* rojo más oscuro al pasar el mouse */
             }
 
+            .tachado {
+                text-decoration: line-through;
+                color: gray; /* opcional, para dar un efecto visual más claro */
+            }
+
+
         </style>
 
         <center>
@@ -90,7 +96,7 @@
                                 <p:datePicker id="selectDia"
                                               value="#{dailyRegistroBean.fechaSeleccionada}"
                                               pattern="dd/MM/yyyy" monthNavigator="true" yearNavigator="true"
-                                             >
+                                              >
                                     <p:ajax event="dateSelect"
                                             update="panelTabla mensajeWrapper"
                                             listener="#{dailyRegistroBean.onDiaChange}" />
@@ -184,7 +190,9 @@
                         <p:column headerText="Tarea">
                             <p:cellEditor>
                                 <f:facet name="output">
-                                    <h:outputText value="#{obj.hice != null ? obj.hice.nombre : 'Sin asignar'}"/>
+                                    <h:outputText 
+                                        value="#{obj.hice != null ? obj.hice.nombre : 'Sin asignar'}"
+                                        styleClass="#{obj.hice.estado == 1 ? 'tachado' : ''}" />
                                 </f:facet>
                                 <f:facet name="input">
                                     <p:selectOneMenu value="#{obj.hice}" converter="dailyTareaConverter">
@@ -195,6 +203,7 @@
                                 </f:facet>
                             </p:cellEditor>
                         </p:column>
+
 
                         <p:column headerText="Descripción">
                             <p:cellEditor>

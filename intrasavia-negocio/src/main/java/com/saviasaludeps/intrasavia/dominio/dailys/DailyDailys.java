@@ -20,6 +20,8 @@ public class DailyDailys extends Auditoria implements Serializable {
     private Area area;
     private String nombre;
 
+    private transient boolean registros = false;
+
     public DailyDailys() {
     }
 
@@ -85,9 +87,17 @@ public class DailyDailys extends Auditoria implements Serializable {
         this.nombre = nombre;
     }
 
+    public boolean isRegistros() {
+        return registros;
+    }
+
+    public void setRegistros(boolean registros) {
+        this.registros = registros;
+    }
+
     @Override
     public String toString() {
-        return "DailyDailys{" + "id=" + id + ", periodicidad=" + periodicidad + ", dias=" + dias + ", area=" + area + ", nombre=" + nombre + '}';
+        return "DailyDailys{" + "id=" + id + ", periodicidad=" + periodicidad + ", dias=" + dias + ", area=" + area + ", nombre=" + nombre + ", registros=" + registros + '}';
     }
 
 }

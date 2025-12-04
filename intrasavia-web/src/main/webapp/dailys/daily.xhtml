@@ -195,7 +195,7 @@
                         <p:commandButton rendered="#{dailyDailyBean.accionVer}" title="Ver" actionListener="#{dailyDailyBean.ver(obj.id)}" icon="pi pi-search
                                          "/>
                         <p:commandButton rendered="#{dailyDailyBean.accionEditar}" title="Editar" actionListener="#{dailyDailyBean.editar(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
-                        <p:commandButton rendered="#{dailyDailyBean.accionBorrar}" title="Borrar" action="#{dailyDailyBean.borrar(obj.id)}" icon="pi pi-trash" class="boton-normal btn1">
+                        <p:commandButton rendered="#{dailyDailyBean.accionBorrar and obj.registros}" title="Borrar" action="#{dailyDailyBean.borrar(obj.id)}" icon="pi pi-trash" class="boton-normal btn1">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
                     </p:column>
@@ -278,7 +278,7 @@
             </p:dialog>
             <!-- Dialogo Crear -->
             <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true"  draggable="false" resizable="false"
-                      styleClass="fullscreen-dialog"  dynamic="true" onHide="limpiarDiasNuevos();" >
+                      styleClass="fullscreen-dialog"  dynamic="true" onHide="limpiarDiasNuevos();"  closable="false">
                 <h:form id="frmCrear">
                     <p:panel id="pnlDaily" header="Daily" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                         <p:panelGrid id="panelDaily" style="width: 100%; margin: 10px 0px;">
@@ -342,7 +342,7 @@
                             value="#{dailyDailyBean.diasNuevos}"
                             emptyMessage="No hay días agregados"
                             id="tablaDias" 
-                            rowIndexVar="rowIndex"  scrollHeight="380px">
+                            rowIndexVar="rowIndex" scrollable="true"  scrollHeight="300px">
 
                             <p:column headerText="Fecha">
                                 <h:outputText value="#{obj.fecha}">
@@ -386,7 +386,7 @@
             </p:dialog>
             <!-- Dialogo Editar -->
             <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true"  draggable="false" resizable="false"
-                      styleClass="fullscreen-dialog"  dynamic="true">
+                      styleClass="fullscreen-dialog"  dynamic="true" closable="false">
                 <h:form id="frmEditar">
                     <p:panel id="pnlDaily" header="Daily" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                         <p:panelGrid id="panelDaily" style="width: 100%; margin: 10px 0px;">

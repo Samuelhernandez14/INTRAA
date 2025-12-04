@@ -19,7 +19,7 @@ public class DailyDia extends Auditoria implements Serializable {
     private Area area;
     private Date fecha;
     private transient boolean pendienteGuardar = false;
-    private transient boolean pendienteModificar = false;
+    private transient boolean pendienteModificar = true;
 
     public DailyDia() {
     }
