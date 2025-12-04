@@ -224,6 +224,8 @@ public class DailyRegistroBean extends Url {
 
         this.tareaFinalizar = objeto.getHice();
         this.tareaFinalizar = objeto.getHace();
+        setTareaFinalizar(objeto.getHice());
+       
     }
 
     private void procesoFinal() {

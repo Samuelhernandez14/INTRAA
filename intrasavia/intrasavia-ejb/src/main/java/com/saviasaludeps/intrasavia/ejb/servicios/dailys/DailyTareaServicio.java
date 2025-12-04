@@ -186,7 +186,7 @@ public class DailyTareaServicio extends GenericoServicio implements DailyTareaLo
             query.setParameter("usuarioModifica", obj.getUsuarioModifica());
             query.setParameter("terminalModifica", obj.getTerminalModifica());
             query.setParameter("fechaHoraModifica", obj.getFechaHoraModifica());
-            
+
             if (obj.getPersona() != null && obj.getPersona().getId() > 0) {
                 // Pasar referencia a la entidad
                 IntPersonas personaRef = getEntityManager().getReference(IntPersonas.class, obj.getPersona().getId());
@@ -243,9 +243,10 @@ public class DailyTareaServicio extends GenericoServicio implements DailyTareaLo
     @Override
     public void finalizarTarea(DailyTarea obj) throws java.lang.Exception {
         try {
-            String hql = "UPDATE DailyTareas SET estado = 1 WHERE id = :id";
+            String hql = "UPDATE DailyTareas SET fechaFin = :fechaFin, estado = 1 WHERE id = :id";
 
             Query query = getEntityManager().createQuery(hql);
+            query.setParameter("fechaFin", obj.getFechaFin());
             query.setParameter("id", obj.getId());
             query.executeUpdate();
 
