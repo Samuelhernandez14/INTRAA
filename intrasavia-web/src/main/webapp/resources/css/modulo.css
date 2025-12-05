@@ -20,3 +20,49 @@
     margin: 0;
     position: fixed !important;
 }
+
+.tablaNueva{
+    margin-left: 0.4rem;
+    margin-right: 0.4rem;
+    border: 1px solid #f7f7f7;
+    border-radius: 0.6rem;
+    padding: 0.6rem;
+    background: #ffffff;
+    box-shadow: 0px 0px 29px -22px rgb(0 0 0 / 73%);
+}
+
+.tablaNueva table>thead>tr>th {
+    border: 0px !important;
+    background: #f1f5f8 !important;
+    border-radius: 0px !important;
+}
+.tablaNueva table>thead{
+    font-size: 0.9em;
+    /*white-space: nowrap;*/
+    color: #f1f5f8;
+}
+
+.tablaNueva table>tbody{
+    border: 1px solid #f2f4f5;
+}
+.tablaNueva table>tbody>tr{
+    border: 0px !important;
+    background: transparent !important;
+    border-radius: 0px !important;
+    text-align: center;
+    color: #6e6f72;
+    font-size: 1em;WW
+    border-bottom: 1px solid #efefef !important;
+}
+.tablaNueva table>tbody>tr>td{
+    border: 0px !important;
+    background: transparent !important;
+    border-radius: 0px !important;
+    text-align: center;
+    color: #f1f5f8;
+    font-size: 1em;
+}
+.tablaNueva table {
+    background: #F2F4F5;
+    border-radius: 0.6rem;
+}

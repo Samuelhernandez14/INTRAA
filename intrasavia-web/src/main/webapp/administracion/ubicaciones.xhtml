@@ -45,7 +45,7 @@
                              currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                              rowsPerPageTemplate="5,10,30,50,100" 
-                             emptyMessage="No se encontraron registros">
+                             emptyMessage="No se encontraron registros" style=" background:  #f1f5f8;" >
                     <p:column headerText="Tipo" filterBy="#{obj.tipo}" >
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >

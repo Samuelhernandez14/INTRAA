@@ -1382,6 +1382,6 @@ div[style*="position: relative"] .ui-password {
 }
 /* home */
 
-
-
-
+.ui-toolbar.ui-widget-header{
+    background: #f1f5f8;
+}

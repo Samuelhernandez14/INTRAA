@@ -19,7 +19,7 @@
             <title>IntraSavia</title>
         </f:facet>
     </h:head>
-    <style>
+<style>
         body {
             overflow-y: hidden!important;
             overflow-x: hidden!important;
@@ -74,11 +74,11 @@
     <h:body style="background: #F8FAFD;">
         <f:view>
             <p:splitter layout="vertical" style="width: 100%">
-                <p:splitterPanel size="10" style="background: #F8FAFD;">
+                <p:splitterPanel size="12" style="background: #F8FAFD;">
                     <div class="cabecera">
                         <h:graphicImage value="/resources/images/logo_aplicacion.png" style="height: 44px; margin-left: 0.6rem;" title="Intrasavia" />
                         <div>
-                            <h:form id="frmModulo" styleClass="opcionesCabecera" >
+                            <h:form id="frmModulo" styleClass="opcionesCabecera"  >
                                 <p:inputText id="txtModulo" class="txtModulo" value="#{homeBean.moduloAbierto}" style="visibility: hidden"/>
 
                                 <p:selectOneMenu value="#{homeBean.empresa.id}" filter="true" filterMatchMode="contains" styleClass="cambioSede" required="true" style="width: 160px;" rendered="#{sessionScope.conexion.usuario.empresa.administradora}"> 
@@ -131,9 +131,9 @@
                             </p:scrollPanel>
                         </p:splitterPanel>
                     </p:splitter>
-                                                            </p:splitterPanel>
+                                    </p:splitterPanel>
             </p:splitter>
-            <script>
+           <script>
                                                             <!--TODO: add event, xhr, options> -->
       $(document).on("ajaxStart pfAjaxSend", function () {
                                                                     $("html").addClass("progress");
@@ -146,33 +146,23 @@
                                                             $("#overlay").css("display", "none");
     });
     function do_nothing() 
-        
-        
                                                             {
                                                                     return false;
         }
                                                             
-            
-            
             function disableF5(e) {
                                                                     if ((e.which || e.keyCode) == 116)
                                                                 e.preventDefault();
-            }
+        }
                                                             
-            
-            
         ;
         
         $(document).ready(function () 
-            
-            
                                                             {
                                                                     $(document).on("keydown", disableF5);
             });
             
-            /* document.addEventListener('DOMContentLoaded', function() 
-            
-            
+        /* document.addEventListener('DOMContentLoaded', function() 
                                                             {
                                                                     const enlaces = document.querySelectorAll('.ui-menuitem-link');
                                                                     const modulo = sessionStorage.getItem('Modulo');

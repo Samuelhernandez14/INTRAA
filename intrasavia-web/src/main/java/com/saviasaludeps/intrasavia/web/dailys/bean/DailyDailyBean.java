@@ -643,6 +643,7 @@ public class DailyDailyBean extends Url {
         return fechas;
     }
 
+// ...existing code...
     private boolean esFechaDuplicada(Date fechaNueva) {
         if (fechaNueva == null) {
             return false;
@@ -651,10 +652,10 @@ public class DailyDailyBean extends Url {
         SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
         String fechaNuevaStr = formatter.format(fechaNueva);
 
-        // 1. Validar contra días nuevos (lista temporal)
+
         if (diasNuevos != null && !diasNuevos.isEmpty()) {
             for (DailyDia diaExistente : diasNuevos) {
-                if (diaExistente.getFecha() != null) {
+                if (diaExistente != null && diaExistente.getFecha() != null) {
                     String fechaExistenteStr = formatter.format(diaExistente.getFecha());
                     if (fechaNuevaStr.equals(fechaExistenteStr)) {
                         return true; // Duplicado encontrado en días nuevos
@@ -663,7 +664,24 @@ public class DailyDailyBean extends Url {
             }
         }
 
-        return false; // No hay duplicados
+
+        if (listaDias != null && !listaDias.isEmpty()) {
+            Integer excluirId = (dia != null ? dia.getId() : null);
+            for (DailyDia diaGuardado : listaDias) {
+                if (diaGuardado == null || diaGuardado.getFecha() == null) {
+                    continue;
+                }
+                if (excluirId != null && diaGuardado.getId() != null && diaGuardado.getId().equals(excluirId)) {
+                    continue; 
+                }
+                String fechaGuardadaStr = formatter.format(diaGuardado.getFecha());
+                if (fechaNuevaStr.equals(fechaGuardadaStr)) {
+                    return true; 
+                }
+            }
+        }
+
+        return false; 
     }
 
     private boolean esFechaDuplicadaParaEdicionNuevos(Date fechaNueva, int indiceExcluir) {

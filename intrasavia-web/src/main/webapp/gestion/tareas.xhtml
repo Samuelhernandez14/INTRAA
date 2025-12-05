@@ -41,11 +41,32 @@
                 .botonUsuario>button{
                     width: 250px;
                 }
+
+                /* Estilo para el contador debajo del textarea */
+                .contador-textarea {
+                    display: flex;        /* fuerza que quede en una nueva línea */
+                    margin-top: 90px;       /* espacio respecto al textarea */
+                    font-size: 12px;       /* tamaño más pequeño */
+                    color: gray;           /* color gris para diferenciarlo */
+                    text-align: start;     /* opcional: alineado a la derecha */
+                    align-items: start;
+                    align-content: start;
+                    margin-left: -100%;
+                    margin-right: 0%;
+
+                }
+              
             </style>
             <!-- Listar -->
             <h:form id="frmTareas">
                 <p:row>
-                    <span title="#{tareaBean.modulo.descripcion}" style="text-align: left;display: inherit;padding-left: 2px;margin-bottom: 3px;margin-top: 3px; font-weight: bold; background-color: #fafafa ;">#{tareaBean.modulo.nombre}</span>
+                    <span title="#{tareaBean.modulo.descripcion}" style="text-align: left;
+                          display: inherit;
+                          padding-left: 2px;
+                          margin-bottom: 3px;
+                          margin-top: 3px;
+                          font-weight: bold;
+                          background-color: #fafafa ;">#{tareaBean.modulo.nombre}</span>
                 </p:row>
                 <p:toolbar>
                     <f:facet name="left" >
@@ -96,7 +117,7 @@
                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                              rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
                              widgetVar="tablaWidget" 
-                             rowKey="#{obj.id}" reflow="true">                    
+                             rowKey="#{obj.id}" reflow="true" styleClass="tablaNueva">                    
                     <p:columnGroup type="header">
                         <p:row>
                             <p:column colspan="3" headerText="Proyecto" />
@@ -272,7 +293,8 @@
                 <p:scrollPanel mode="native" style="height: 90vh">
                     <h:form id="frmVer">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;" collapsed="true" toggleable="true">
-                            <p:panelGrid id="panelProyecto" style="width:100%;margin:10px 0px;">
+                            <p:panelGrid id="panelProyecto" style="width:100%;
+                                         margin:10px 0px;">
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Nombre"/>
@@ -387,7 +409,8 @@
                         </p:panel>
 
                         <p:panel id="pTarea" header="Tarea" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:panelGrid id="panelTarea" style="width:100%;margin:10px 0px;">
+                            <p:panelGrid id="panelTarea" style="width:100%;
+                                         margin:10px 0px;">
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Nombre" />
@@ -545,11 +568,13 @@
                             </p:dataTable>
                         </p:panel>
 
-                        <p:panelGrid  style="width:100%;margin:10px 0px">
+                        <p:panelGrid  style="width:100%;
+                                      margin:10px 0px">
                             <f:facet name="footer">
                                 <p:row>
                                     <p:column style="text-align: center">
-                                        <h:panelGroup style="display:block; text-align:center;">
+                                        <h:panelGroup style="display:block;
+                                                      text-align:center;">
                                             <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true" />
                                         </h:panelGroup>
                                     </p:column>
@@ -567,7 +592,9 @@
                 <h:form id="frmCrear">
                     <p:scrollPanel mode="native" style="height: 80vh">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:panelGrid id="panelProyecto" class="tblModal tblFixed" style="width:100%;margin:10px 0px; height: 100%;">
+                            <p:panelGrid id="panelProyecto" class="tblModal tblFixed" style="width:100%;
+                                         margin:10px 0px;
+                                         height: 100%;">
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Nombre" for="proyecto"/>
@@ -765,7 +792,8 @@
                                     }
                                 </style>
                             </f:facet>
-                            <p:panelGrid id="panelTarea" class="tblTareasModal" style="width:100%;margin:10px 0px;">
+                            <p:panelGrid id="panelTarea" class="tblTareasModal" style="width:100%;
+                                         margin:10px 0px;">
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-2" rendered="#{!tareaBean.tareaSwitch}">
                                         <p:outputLabel value="Programación"/>
@@ -792,10 +820,20 @@
                                         <p:outputLabel value="Nombre" for="nombre" />
                                     </p:column>
                                     <p:column class="ui-g-10">
-                                        <p:inputTextarea id="nombre" label="Nombre" value="#{tareaBean.objeto.nombre}" maxlength="128"
-                                                         required="true" style="width:98%;padding-right:3px;">
-                                        </p:inputTextarea>
+                                        <p:inputTextarea id="nombre" label="Nombre"
+                                                         value="#{tareaBean.objeto.nombre}"
+                                                         maxlength="128"
+                                                         counter="display"
+                                                         counterTemplate="{0} Caracteres faltantes"
+                                                         required="true"
+                                                         style="width:100%;
+                                                         margin-top: 0px !important;
+                                                         padding-top: 0px;" />
+
+                                        <!-- Contador debajo del textarea -->
+                                        <h:outputText id="display" styleClass="contador-textarea" />
                                     </p:column>
+
                                 </p:row>
                                 <p:row> 
                                     <p:column class="ui-widget-header ui-g-2">
@@ -813,10 +851,10 @@
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Descripción" for="descripcion"/>
                                     </p:column>
-                                    <p:column class="ui-g-10">
-                                        <p:inputTextarea id="descripcion" label="Descripción" 
-                                                         value="#{tareaBean.objeto.descripcion}" 
-                                                         style="min-width:98%;" maxlength="2048"/>
+                                    <p:column class="ui-g-10" >
+                                        <p:textEditor id="descripcion"
+                                                      value="#{tareaBean.objeto.descripcion}" height="200px" 
+                                                      style="width:99%;" />
                                     </p:column>
                                 </p:row>
                                 <p:row>
@@ -887,11 +925,13 @@
                             </p:fileUpload>
                         </p:panel>
                     </p:scrollPanel>
-                    <p:panelGrid  style="width:100%;margin:10px 0px 6px 0px">
+                    <p:panelGrid  style="width:100%;
+                                  margin:10px 0px 6px 0px">
                         <f:facet name="footer">
                             <p:row>
                                 <p:column style="text-align: center">
-                                    <h:panelGroup style="display:block; text-align:center;">
+                                    <h:panelGroup style="display:block;
+                                                  text-align:center;">
                                         <p:commandButton action="#{tareaBean.guardar()}" value="Guardar"/>
                                         <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
                                     </h:panelGroup>
@@ -909,7 +949,8 @@
                 <p:scrollPanel mode="native" style="height: 80vh">
                     <h:form id="frmEditar">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:panelGrid id="panelProyecto" style="width:100%;margin:10px 0px;">
+                            <p:panelGrid id="panelProyecto" style="width:100%;
+                                         margin:10px 0px;">
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Nombre" for="proyecto"/>
@@ -1025,14 +1066,25 @@
                             </p:panelGrid>
                         </p:panel>
                         <p:panel id="pTarea" header="Tarea" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:panelGrid id="panelTarea" style="width:100%;margin:10px 0px;">
+                            <p:panelGrid id="panelTarea" style="width:100%;
+                                         margin:10px 0px;">
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Nombre" for="nombre" />
                                     </p:column>
                                     <p:column class="ui-g-10">
-                                        <p:inputTextarea id="nombre" label="Nombre" value="#{tareaBean.objeto.nombre}" maxlength="128" required="true">
-                                        </p:inputTextarea>
+                                        <p:inputTextarea id="nombre" label="Nombre"
+                                                         value="#{tareaBean.objeto.nombre}"
+                                                         maxlength="128"
+                                                         counter="display"
+                                                         counterTemplate="{0} Caracteres faltantes"
+                                                         required="true"
+                                                         style="width:100%;
+                                                         margin-top: 0px !important;
+                                                         padding-top: 0px;" />
+
+                                        <!-- Contador debajo del textarea -->
+                                        <h:outputText id="display" styleClass="contador-textarea" />
                                     </p:column>
                                 </p:row>
                                 <p:row>
@@ -1048,8 +1100,11 @@
                                         <p:outputLabel value="Descripción" for="descripcion"/>
                                     </p:column>
                                     <p:column class="ui-g-10">
-                                        <p:inputTextarea id="descripcion" label="Descripción" value="#{tareaBean.objeto.descripcion}" cols="100" maxlength="2048"/>
+                                        <p:textEditor id="descripcion"
+                                                      value="#{tareaBean.objeto.descripcion}" height="200px"
+                                                      style="width:99%;" />
                                     </p:column>
+
                                 </p:row>
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-2">
@@ -1189,11 +1244,13 @@
                             </p:dataTable>
                         </p:panel>
 
-                        <p:panelGrid  style="width:100%;margin:10px 0px">
+                        <p:panelGrid  style="width:100%;
+                                      margin:10px 0px">
                             <f:facet name="footer">
                                 <p:row>
                                     <p:column style="text-align: center">
-                                        <h:panelGroup style="display:block; text-align:center;">
+                                        <h:panelGroup style="display:block;
+                                                      text-align:center;">
                                             <p:commandButton action="#{tareaBean.modificar()}" value="Modificar"/>
                                             <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px;"/>
                                         </h:panelGroup>
@@ -1211,7 +1268,8 @@
                 <p:scrollPanel mode="native" style="height: 80vh">
                     <h:form id="frmEditarPlantilla">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:panelGrid id="panelProyecto" style="width:100%;margin:10px 0px;">
+                            <p:panelGrid id="panelProyecto" style="width:100%;
+                                         margin:10px 0px;">
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Nombre" for="proyecto"/>
@@ -1277,7 +1335,8 @@
                             </p:panelGrid>
                         </p:panel>
                         <p:panel id="pTarea" header="Tarea" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:panelGrid id="panelTarea" style="width:100%;margin:10px 0px;">
+                            <p:panelGrid id="panelTarea" style="width:100%;
+                                         margin:10px 0px;">
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Nombre" for="nombre" />
@@ -1380,11 +1439,13 @@
                                     />
                             </p:fileUpload>
                         </p:panel>
-                        <p:panelGrid  style="width:100%;margin:10px 0px">
+                        <p:panelGrid  style="width:100%;
+                                      margin:10px 0px">
                             <f:facet name="footer">
                                 <p:row>
                                     <p:column style="text-align: center">
-                                        <h:panelGroup style="display:block; text-align:center;">
+                                        <h:panelGroup style="display:block;
+                                                      text-align:center;">
                                             <p:commandButton action="#{tareaBean.modificar()}" value="Modificar"/>
                                             <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditarPlantilla').hide()" immediate="true" style="margin-left: 5px;"/>
                                         </h:panelGroup>
@@ -1401,7 +1462,8 @@
                 <h:form id="frmGestionar">    
                     <p:scrollPanel mode="native" style="height: 80vh">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;" collapsed="true" toggleable="true">
-                            <p:panelGrid id="panelProyecto" style="width:100%;margin:10px 0px;">
+                            <p:panelGrid id="panelProyecto" style="width:100%;
+                                         margin:10px 0px;">
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Nombre"/>
@@ -1513,7 +1575,8 @@
                             </p:panelGrid>
                         </p:panel>
                         <p:panel id="pTarea" header="Tarea" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:panelGrid id="panelTarea" style="width:100%;margin:10px 0px;">
+                            <p:panelGrid id="panelTarea" style="width:100%;
+                                         margin:10px 0px;">
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Nombre" />
@@ -1534,7 +1597,9 @@
                                         <p:outputLabel value="Descripción" />
                                     </p:column>
                                     <p:column class="ui-g-10">
-                                        <p:inputTextarea readonly="true" value="#{tareaBean.objeto.descripcion}" />
+                                        <p:textEditor id="descripcion"
+                                                      value="#{tareaBean.objeto.descripcion}" height="200px"
+                                                      style="width:99%;" readonly="true" toolbarVisible="false" />
                                     </p:column>
                                 </p:row>
 
@@ -1703,11 +1768,13 @@
                         </p:panel>
 
                     </p:scrollPanel>
-                    <p:panelGrid  style="width:100%;margin:10px 0px">
+                    <p:panelGrid  style="width:100%;
+                                  margin:10px 0px">
                         <f:facet name="footer">
                             <p:row>
                                 <p:column style="text-align: center">
-                                    <h:panelGroup style="display:block; text-align:center;">
+                                    <h:panelGroup style="display:block;
+                                                  text-align:center;">
                                         <p:commandButton action="#{tareaBean.modificarGestion()}" value="Guardar" />
 
                                         <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoGestionar').hide()" immediate="true" style="margin-left: 5px;">
@@ -1738,7 +1805,8 @@
             <p:dialog header="Crear Actividad"  widgetVar="dialogoCrearActividad" appendTo="@(body)" modal="true" styleClass="fullscreen-dialog" dynamic="true">
                 <p:scrollPanel mode="native" style="height:205px">
                     <h:form id="frmCrearActividad">
-                        <p:panelGrid id="panelCrearActividad" style="width:100%; margin:10px 0px;" >
+                        <p:panelGrid id="panelCrearActividad" style="width:100%;
+                                     margin:10px 0px;" >
                             <p:row>
                                 <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel rendered="#{tareaBean.actividad.tipo eq 0}" value="Fecha" for="fechaHora"/>
@@ -1768,11 +1836,14 @@
                             </p:row>
                         </p:panelGrid>
 
-                        <p:panelGrid style="width:100%; margin:10px 0px;">
+                        <p:panelGrid style="width:100%;
+                                     margin:10px 0px;">
                             <f:facet name="footer">
                                 <p:row>
                                     <p:column colspan="4" style="text-align: center;">
-                                        <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                        <h:panelGroup style="display:block;
+                                                      text-align:center;
+                                                      margin-top: 10px;">
                                             <p:commandButton value="Guardar" type="button" onclick="guardarActividadRemote()" validateClient="true"/>
                                             <p:remoteCommand name="guardarActividadRemote" action="#{tareaBean.guardarActividad()}"  />
                                             <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrearActividad').hide()" immediate="true" style="margin-left: 5px;"/>                                           
@@ -1788,7 +1859,8 @@
             <p:dialog header="Asignar" widgetVar="dialogoAsignar" appendTo="@(body)" closable="false" modal="true" styleClass="fullscreen-dialog" dynamic="true">
                 <h:form id="frmAsignar">
                     <p:scrollPanel mode="native" style="height:auto;">
-                        <p:panelGrid id="panelTarea" style="width:100%;margin:10px 0px;">
+                        <p:panelGrid id="panelTarea" style="width:100%;
+                                     margin:10px 0px;">
                             <p:row>
                                 <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Área" for="areas" />
@@ -1810,7 +1882,8 @@
                                 </p:column>
                                 <p:column class="ui-g-10">
                                     <p:selectCheckboxMenu class="multi-select" id="personasFiltro" value="#{tareaBean.personasSeleccionadas}"  label="Personas" multiple="true"
-                                                          filter="true" filterMatchMode="contains" panelStyle="width:350px; color:black; background-color: white;" style="color:black; background-color: white;">
+                                                          filter="true" filterMatchMode="contains" panelStyle="width:350px; color:black; background-color: white;" style="color:black;
+                                                          background-color: white;">
                                         <f:selectItems value="#{tareaBean.listaPersonas}"
                                                        var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona.id}" />
                                     </p:selectCheckboxMenu>
@@ -1826,11 +1899,13 @@
 
                         </p:panelGrid>
 
-                        <p:panelGrid  style="width:100%;margin:10px 0px">
+                        <p:panelGrid  style="width:100%;
+                                      margin:10px 0px">
                             <f:facet name="footer">
                                 <p:row>
                                     <p:column style="text-align: center">
-                                        <h:panelGroup style="display:block; text-align:center;">
+                                        <h:panelGroup style="display:block;
+                                                      text-align:center;">
                                             <p:commandButton action="#{tareaBean.modificarAsignado()}" value="Confirmar">
                                             </p:commandButton>
                                         </h:panelGroup>
@@ -1868,14 +1943,16 @@
                             <p:outputLabel value="Área:" style="font-weight:bold;" class="lblDatos fwb" />
                             <p:outputLabel value="#{tareaBean.objeto.persona.area.nombre}" class="lblDatos" />
                         </p:panel>
-                        <p:panelGrid id="panelTarea" style="width:100%;margin:10px 0px;">
+                        <p:panelGrid id="panelTarea" style="width:100%;
+                                     margin:10px 0px;">
                             <p:row>
                                 <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Área" for="areas" />
                                 </p:column>
                                 <p:column class="ui-g-10">
                                     <p:selectOneMenu id="areas" value="#{tareaBean.objeto.area}"
-                                                     var="a" style="width:95%;min-width:100px;" filter="true" filterMatchMode="contains" converter="areaConverterTarea">
+                                                     var="a" style="width:95%;
+                                                     min-width:100px;" filter="true" filterMatchMode="contains" converter="areaConverterTarea">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{tareaBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}"/>
                                         <p:ajax listener="#{tareaBean.cargarPersonasFiltro(tareaBean.objeto.area.id)}" update="personasFiltro" />
@@ -1895,7 +1972,8 @@
                                 </p:column>
                                 <p:column class="ui-g-10">
                                     <p:selectOneMenu id="personasFiltro" value="#{tareaBean.objeto.persona}" required="true"
-                                                     var="per" style="width:99%;min-width:100px;" filter="true" filterMatchMode="contains" converter="personaConverterTarea">
+                                                     var="per" style="width:99%;
+                                                     min-width:100px;" filter="true" filterMatchMode="contains" converter="personaConverterTarea">
                                         <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                         <f:selectItems value="#{tareaBean.listaPersonas}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona}" />
                                         <p:ajax update="datosNuevoAsignado" />
@@ -1910,7 +1988,10 @@
                             </p:row>
                         </p:panelGrid>
                         <p:panel>
-                            <p:outputLabel style="font-weight:bold;display:inline-block;text-align:center;font-size:14px;" value="Motivo de reasignación" for="descripcion"/>
+                            <p:outputLabel style="font-weight:bold;
+                                           display:inline-block;
+                                           text-align:center;
+                                           font-size:14px;" value="Motivo de reasignación" for="descripcion"/>
                             <p:inputTextarea id="descripcion" label="Motivo de reasignación" 
                                              value="#{tareaBean.motivoReasignacion}" 
                                              style="min-width:98%;" maxlength="512" required="true" requiredMessage="El campo Motivo de reasignación es obligatorio"/>
@@ -1921,7 +2002,8 @@
                         <f:facet name="footer">
                             <p:row>
                                 <p:column style="text-align: center">
-                                    <h:panelGroup style="display:block; text-align:center;">
+                                    <h:panelGroup style="display:block;
+                                                  text-align:center;">
                                         <p:commandButton action="#{tareaBean.modificarAsignadoLista()}" value="Confirmar"/>
                                         <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoReasignar').hide()" 
                                                          immediate="true" style="margin-left: 5px;"/>
@@ -1933,7 +2015,8 @@
                 </h:form>
             </p:dialog>
             <!-- Consultar Solicitudes Crear -->
-            <p:dialog header="Consultar Solicitudes" widgetVar="dialogoSolicitudCrear" appendTo="@(body)" modal="true" style="max-width: 90%;max-height: 90%;" dynamic="true" onShow="PF('tablaWidget').filter()" onHide="asignarSolicitud()">
+            <p:dialog header="Consultar Solicitudes" widgetVar="dialogoSolicitudCrear" appendTo="@(body)" modal="true" style="max-width: 90%;
+                      max-height: 90%;" dynamic="true" onShow="PF('tablaWidget').filter()" onHide="asignarSolicitud()">
                 <h:form id="frmSolicitudCrear">
                     <div align="right">
                         <p:commandButton rendered="#{tareaBean.accionAdicional1}" title="Refrescar" actionListener="#{tareaBean.refrescarSolicitud()}" oncomplete="PF('tablaWidget').filter()" icon="ui-icon-refresh"/>
@@ -2003,7 +2086,8 @@
             </p:dialog>
 
             <!-- Consultar Solicitudes Editar  -->        
-            <p:dialog header="Consultar Solicitudes" widgetVar="dialogoSolicitudEditar" appendTo="@(body)" modal="true" style="max-width: 90%;max-height: 90%;" dynamic="true" onShow="PF('tablaWidget').filter()" onHide="asignarSolicitud()">
+            <p:dialog header="Consultar Solicitudes" widgetVar="dialogoSolicitudEditar" appendTo="@(body)" modal="true" style="max-width: 90%;
+                      max-height: 90%;" dynamic="true" onShow="PF('tablaWidget').filter()" onHide="asignarSolicitud()">
                 <h:form id="frmSolicitudEditar">
                     <div align="right">
                         <p:commandButton rendered="#{tareaBean.accionAdicional1}" title="Refrescar" actionListener="#{tareaBean.refrescarSolicitud()}" oncomplete="PF('tablaWidget').filter()" icon="ui-icon-refresh"/>

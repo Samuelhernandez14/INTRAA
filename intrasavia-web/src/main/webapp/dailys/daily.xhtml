@@ -443,11 +443,9 @@
                         </p:toolbar>
                         <p:dataTable
                             var="obj" value="#{dailyDailyBean.lazyDia}" rowKey="#{obj.id}"   rowIndexVar="rowIndex"
-                            rows="#{dailyDailyBean.tamanoPagina}" paginator="true"
-                            emptyMessage="No se encontraron registros"
-                            currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
-                            paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                            rowsPerPageTemplate="5,10,30,50,100" id="tablaDias" lazy="true" scrollable="true" scrollHeight="380px"
+                            rows="#{dailyDailyBean.tamanoPagina}"
+
+                            rowsPerPageTemplate="5,10,30,50,100" id="tablaDias" lazy="true" scrollable="true" scrollHeight="200px"
                             widgetVar="tablaDiasWidget" >
 
                             <p:column headerText="Fecha" sortBy="#{obj.fecha}">
