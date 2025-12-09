@@ -777,7 +777,7 @@ div.ui-panelgrid-cell:has(label[class*='header-back']){
     padding-bottom: 0.3rem !important;
     margin-bottom: 0.3rem;
     margin-right: .1rem;
-    
+
 }
 .ui-splitter .ui-splitter-panel:last-child {
     /*    margin-right: 0.16rem !important;
@@ -971,4 +971,56 @@ button.ui-state-focus.ui-state-active{
     padding: .06rem .2rem .1rem .2rem !important;
     background-color: #1a1627cf !important;
     font-size: 0.74em !important;
+}
+.ui-toolbar.ui-widget-header {
+    background: #f1f5f8 !important;
+    border: 0px !important;
+    padding-top: 0.3rem !important;
+    padding-bottom: 0.3rem !important;
+    margin-bottom: 0.3rem;
+}
+.tablaNueva{
+    margin-left: 0.4rem;
+    margin-right: 0.4rem;
+    border: 1px solid #f7f7f7;
+    border-radius: 0.6rem;
+    padding: 0.6rem;
+    background: #ffffff;
+    box-shadow: 0px 0px 29px -22px rgb(0 0 0 / 73%);
+}
+
+.tablaNueva table>thead>tr>th {
+    border: 0px !important;
+    background: transparent !important;
+    border-radius: 0px !important;
+}
+.tablaNueva table>thead{
+    font-size: 0.9em;S
+    /*white-space: nowrap;*/
+    color: #f1f5f8;
+}
+
+.tablaNueva table>tbody{
+    border: 1px solid #f2f4f5;
+}
+.tablaNueva table>tbody>tr{
+    border: 0px !important;
+    background: transparent !important;
+    border-radius: 0px !important;
+    text-align: center;
+    color: #6e6f72;
+    font-size: 1em;
+    border-bottom: 1px solid #efefef !important;
+}
+.tablaNueva table>tbody>tr>td{
+    border: 0px !important;
+    background: transparent !important;
+    border-radius: 0px !important;
+    text-align: center;
+    color: #6e6f72;
+    font-size: 1em;
+}
+.tablaNueva table {
+    background: #F2F4F5;
+    border-radius: 0.6rem;
 }

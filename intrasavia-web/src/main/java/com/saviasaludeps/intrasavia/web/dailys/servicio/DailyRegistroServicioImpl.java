@@ -133,6 +133,7 @@ private void listar(DailyRegistroBean bean) {
 
                 } else {
                     bean.auditoriaGuardar(bean.getDailyTarea());
+                    bean.getDailyTarea().setEstado(0);
                     if (bean.getTareaFinalizar() != null) {
 
                         bean.getDailyTarea().setFechaFin(java.sql.Date.valueOf(LocalDate.now()));
@@ -210,6 +211,7 @@ private void listar(DailyRegistroBean bean) {
 
                 } else {
                     bean.auditoriaGuardar(bean.getDailyTarea());
+                    bean.getDailyTarea().setEstado(0);
                     if (bean.getTareaFinalizar() != null) {
 
                         bean.getDailyTarea().setFechaFin(java.sql.Date.valueOf(LocalDate.now()));

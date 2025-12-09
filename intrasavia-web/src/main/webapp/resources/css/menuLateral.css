@@ -143,6 +143,7 @@ div.ui-panel-footer.ui-widget-content{
     align-items: center !important;
     margin-top: 0.3rem !important;
     margin-bottom: 0.3rem !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* sombra suave abajo */
 }
 .opcionesCabecera {
     display: flex !important;
@@ -150,6 +151,8 @@ div.ui-panel-footer.ui-widget-content{
     justify-content: center !important;
     align-items: center !important;
     gap: 5px !important;
+    margin-top: 10px;
+    margin-bottom: 15px;
 }
 .itemOpcionCabecera{
     background: white;

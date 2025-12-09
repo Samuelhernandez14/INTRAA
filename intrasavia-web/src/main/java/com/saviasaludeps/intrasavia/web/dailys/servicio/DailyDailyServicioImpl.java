@@ -103,7 +103,6 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
         try {
             int dailyId = bean.getObjeto().getId();
 
-            // Usar métodos simples sin ParamConsulta
             bean.getParamConsultaDias().setCantidadRegistros(getDailyDiaRemoto().consultarCantidadPorDaily(dailyId));
 
             bean.setListaDias(getDailyDiaRemoto().consultarListaPorDaily(
