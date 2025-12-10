@@ -16,7 +16,7 @@
                         <span title="#{afiliadoBean.modulo.descripcion}">#{afiliadoBean.modulo.nombre}</span>
                     </f:facet>
                     <f:facet name="right">
-                        <p:commandButton rendered="#{afiliadoBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{afiliadoBean.refrescar()}" icon="ui-icon-refresh"/>
+                        <p:commandButton rendered="#{afiliadoBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{afiliadoBean.refrescar()}" icon="pi pi-sync " class="boton-normal btn1"/>
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable var="obj" value="#{afiliadoBean.lazyAfiliado}" paginator="true" rows="#{afiliadoBean.tamanoPagina}" 
@@ -28,7 +28,7 @@
                              style="font-size:11px;"
                              scrollable="true"
                              scrollWidth="100%"
-                             rowKey="#{obj.id}" reflow="true">
+                             rowKey="#{obj.id}" reflow="true" styleClass="tablaNueva"  >
 
                     <p:column width="50" style="text-align: center;">
                         <f:facet name="header">

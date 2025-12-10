@@ -8,7 +8,8 @@
                 xmlns:p="http://primefaces.org/ui">
 
     <ui:define name="bodyJR">
-        <h:outputStylesheet name="css/newInterfaz.css"/>
+        <h:outputStylesheet name="css/modulo.css"/>
+        
         <center>
             <style>
                 .ui-panelgrid-footer{
@@ -39,80 +40,7 @@
                     width: 250px;
                 }
 
-                /* CSS PARA TODOS LOS CHECKBOXES CON COLOR #336bdd */
-
-                /* Para p:selectManyCheckbox (días en crear/editar) */
-                .ui-selectmanycheckbox .ui-chkbox-box.ui-state-active,
-                #dias .ui-chkbox-box.ui-state-active,
-                #diasEditar .ui-chkbox-box.ui-state-active {
-                    background-color: #336bdd !important;
-                    border-color: #336bdd !important;
-                }
-
-                .ui-selectmanycheckbox .ui-chkbox-box.ui-state-active .ui-chkbox-icon,
-                #dias .ui-chkbox-box.ui-state-active .ui-chkbox-icon,
-                #diasEditar .ui-chkbox-box.ui-state-active .ui-chkbox-icon {
-                    color: #ffffff !important;
-                    display: inline-block !important;
-                }
-
-                /* Para p:selectCheckboxMenu (filtro de días) */
-                .ui-selectcheckboxmenu-panel .ui-chkbox-box.ui-state-active,
-                .ui-selectcheckboxmenu .ui-chkbox-box.ui-state-active {
-                    background-color: #336bdd !important;
-                    border-color: #336bdd !important;
-                }
-
-                .ui-selectcheckboxmenu-panel .ui-chkbox-box.ui-state-active .ui-chkbox-icon,
-                .ui-selectcheckboxmenu .ui-chkbox-box.ui-state-active .ui-chkbox-icon {
-                    color: #ffffff !important;
-                    display: inline-block !important;
-                }
-
-                /* Hover para todos los checkboxes */
-                .ui-selectmanycheckbox .ui-chkbox-box:not(.ui-state-disabled):hover,
-                .ui-selectcheckboxmenu-panel .ui-chkbox-box:not(.ui-state-disabled):hover {
-                    border-color: #336bdd !important;
-                }
-
-                /* Asegurar fuente de íconos */
-                .ui-chkbox-icon {
-                    font-family: 'primeicons' !important;
-                }
-
-                /* Fallback: crear el check manualmente si el ícono no aparece */
-                .ui-selectmanycheckbox .ui-chkbox-box.ui-state-active::before,
-                .ui-selectcheckboxmenu-panel .ui-chkbox-box.ui-state-active::before {
-                    content: '';
-                    position: absolute;
-                    color: white;
-                    font-size: 14px;
-                    font-weight: bold;
-                    top: 50%;
-                    left: 50%;
-                    transform: translate(-50%, -50%);
-                    pointer-events: none;
-                    z-index: 1;
-                }
-                .ui-selectoneradio .ui-radiobutton-box.ui-state-active::before {
-                    content: '';
-                    position: absolute;
-                    color: white;
-                    font-size: 14px;
-                    font-weight: bold;
-                    top: 50%;
-                    left: 50%;
-                    transform: translate(-50%, -50%);
-                    pointer-events: none;
-                    z-index: 1;
-                }
-
-                .ui-selectoneradio .ui-radiobutton-box.ui-state-active {
-                    background-color: #336bdd; /* verde */
-                    border-color: #336bdd;
-                }
-
-
+            
             </style>
             <h:outputScript>
                 // Asegurar que los íconos de PrimeIcons estén cargados
@@ -138,8 +66,8 @@
                         </span>
                     </f:facet>
                     <f:facet name="right">
-                        <p:commandButton rendered="#{dailyDailyBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{dailyDailyBean.refrescar()}" icon="ui-icon-refresh"/>
-                        <p:commandButton rendered="#{dailyDailyBean.accionCrear}" title="Crear" actionListener="#{dailyDailyBean.crear()}" icon="ui-icon-document"/>
+                        <p:commandButton rendered="#{dailyDailyBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{dailyDailyBean.refrescar()}" icon="pi pi-sync " class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{dailyDailyBean.accionCrear}" title="Crear" actionListener="#{dailyDailyBean.crear()}" icon="pi pi-file-o" class="boton-normal btn1"/>
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable var="obj" value="#{dailyDailyBean.lazyDaily}" paginator="true" rows="#{dailyDailyBean.tamanoPagina}"
@@ -148,7 +76,7 @@
                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                              rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
                              widgetVar="tablaWidget" 
-                             rowKey="#{obj.id}" reflow="true">
+                             rowKey="#{obj.id}" reflow="true" styleClass="tablaNueva"  >
                     <p:column headerText="Nombre" filterBy="#{obj.nombre}" sortBy="#{obj.nombre}">
                         <f:facet name="filter">
                             <p:inputText label="Nombres" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()" size="128"/>
@@ -192,8 +120,7 @@
                         <h:outputText value="#{dailyDailyBean.getDias(obj.dias)}" />
                     </p:column>
                     <p:column style="text-align: center;" headerText="Acciones">
-                        <p:commandButton rendered="#{dailyDailyBean.accionVer}" title="Ver" actionListener="#{dailyDailyBean.ver(obj.id)}" icon="pi pi-search
-                                         "/>
+                        <p:commandButton rendered="#{dailyDailyBean.accionVer}" title="Ver" actionListener="#{dailyDailyBean.ver(obj.id)}" icon="pi pi-search" class="boton-normal btn1"/>
                         <p:commandButton rendered="#{dailyDailyBean.accionEditar}" title="Editar" actionListener="#{dailyDailyBean.editar(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
                         <p:commandButton rendered="#{dailyDailyBean.accionBorrar and obj.registros}" title="Borrar" action="#{dailyDailyBean.borrar(obj.id)}" icon="pi pi-trash" class="boton-normal btn1">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
@@ -252,7 +179,7 @@
                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                             rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
-                            widgetVar="tablaWidget" scrollable="true" scrollHeight="380px">
+                            widgetVar="tablaWidget" scrollable="true" scrollHeight="380px" styleClass="tablaNueva" >
 
                             <p:column headerText="Fecha" sortBy="#{obj.fecha}">
                                 <h:outputText value="#{obj.fecha}">
@@ -267,7 +194,7 @@
                             <p:row>
                                 <p:column style="text-align: center">
                                     <h:panelGroup style="display:block; text-align:center;">
-                                        <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true" />
+                                        <p:commandButton value="Salir" class="boton-normal btn1" type="button" onclick="PF('dialogoVer').hide()" immediate="true" />
                                     </h:panelGroup>
                                 </p:column>
                             </p:row>
@@ -332,7 +259,7 @@
                             <f:facet name="right">
                                 <p:commandButton title="Agregar Día" 
                                                  actionListener="#{dailyDailyBean.crearDia()}" 
-                                                 icon="ui-icon-document" 
+                                                 icon="pi pi-file-o" class="boton-normal btn1" 
                                                  update="frmCrearDia" 
                                                  oncomplete="PF('dialogoCrearDia').show()"/>
                             </f:facet>
@@ -341,7 +268,7 @@
                             var="obj" 
                             value="#{dailyDailyBean.diasNuevos}"
                             emptyMessage="No hay días agregados"
-                            id="tablaDias" 
+                            id="tablaDias" styleClass="tablaNueva"
                             rowIndexVar="rowIndex" scrollable="true"  scrollHeight="300px">
 
                             <p:column headerText="Fecha">
@@ -372,8 +299,8 @@
                             <p:row>
                                 <p:column style="text-align: center">
                                     <h:panelGroup style="display:block; text-align:center;">
-                                        <p:commandButton action="#{dailyDailyBean.guardar()}" value="Guardar"/>
-                                        <p:commandButton value="Cancelar" 
+                                        <p:commandButton action="#{dailyDailyBean.guardar()}" value="Guardar" class="boton btn-azul"/>
+                                        <p:commandButton value="Cancelar" class="boton btn-rojo"
                                                          actionListener="#{dailyDailyBean.limpiarDiasNuevos()}"
                                                          oncomplete="PF('dialogoCrear').hide();" 
                                                          immediate="true" />
@@ -438,13 +365,13 @@
                     <p:panel id="pnlDias" header="Dias">
                         <p:toolbar>
                             <f:facet name="right">
-                                <p:commandButton title="Crear Día" actionListener="#{dailyDailyBean.crearDia()}" icon="ui-icon-document" update="frmCrearDia" oncomplete="PF('dialogoCrearDia').show()"/>
+                                <p:commandButton title="Crear Día" actionListener="#{dailyDailyBean.crearDia()}" icon="pi pi-file-o" class="boton-normal btn1" update="frmCrearDia" oncomplete="PF('dialogoCrearDia').show()"/>
                             </f:facet>
                         </p:toolbar>
                         <p:dataTable
                             var="obj" value="#{dailyDailyBean.lazyDia}" rowKey="#{obj.id}"   rowIndexVar="rowIndex"
                             rows="#{dailyDailyBean.tamanoPagina}"
-
+                            styleClass="tablaNueva"
                             rowsPerPageTemplate="5,10,30,50,100" id="tablaDias" lazy="true" scrollable="true" scrollHeight="200px"
                             widgetVar="tablaDiasWidget" >
 
@@ -498,8 +425,8 @@
                             <p:row>
                                 <p:column style="text-align: center">
                                     <h:panelGroup style="display:block; text-align:center;">
-                                        <p:commandButton action="#{dailyDailyBean.modificar()}" value="Modificar"/>
-                                        <p:commandButton value="Cancelar" 
+                                        <p:commandButton action="#{dailyDailyBean.modificar()}" value="Modificar" class="boton btn-azul" />
+                                        <p:commandButton value="Cancelar" class="boton btn-rojo"
                                                          actionListener="#{dailyDailyBean.limpiarDiasNuevos()}"
                                                          oncomplete="PF('dialogoEditar').hide();" 
                                                          immediate="true" />
@@ -563,11 +490,11 @@
                             <p:row>
                                 <p:column style="text-align: center">
                                     <h:panelGroup style="display:block; text-align:center;">
-                                        <p:commandButton value="Guardar" 
+                                        <p:commandButton value="Guardar" class="boton btn-azul"
                                                          actionListener="#{dailyDailyBean.guardarDia()}" 
                                                          update="frmEditar:tablaDias frmCrear:tablaDias" 
                                                          oncomplete="if(!args.validationFailed) PF('dialogoCrearDia').hide()" />                                        
-                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrearDia').hide()" immediate="true" />
+                                        <p:commandButton value="Cancelar"  type="button" class="boton btn-rojo" onclick="PF('dialogoCrearDia').hide()" immediate="true" />
                                     </h:panelGroup>
                                 </p:column>
                             </p:row>
@@ -601,12 +528,12 @@
 
 
                                         <!-- Dia guardado en la bd -->
-                                        <p:commandButton value="Modificar"
+                                        <p:commandButton value="Modificar" class="boton btn-azul"
                                                          rendered="#{!obj.pendienteGuardar}" 
                                                          actionListener="#{dailyDailyBean.modificarDiaGuardado()}" 
                                                          update="frmEditar:tablaDias frmCrear:tablaDias" 
                                                          oncomplete="if(!args.validationFailed) PF('dialogoEditarDia').hide()" />   
-                                        <p:commandButton value="Cancelar" 
+                                        <p:commandButton value="Cancelar" class="boton btn-rojo"
                                                          oncomplete="PF('dialogoEditarDia').hide()" 
                                                          immediate="true" />
 

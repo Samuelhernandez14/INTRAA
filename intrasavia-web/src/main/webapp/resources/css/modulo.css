@@ -22,13 +22,29 @@
 }
 
 .tablaNueva{
-    margin-left: 0.4rem;
-    margin-right: 0.4rem;
+    margin-top: 10px;
     border: 1px solid #f7f7f7;
-    border-radius: 0.6rem;
-    padding: 0.6rem;
     background: #ffffff;
-    box-shadow: 0px 0px 29px -22px rgb(0 0 0 / 73%);
+    box-shadow: 0px 0px 29px -22px rgba(0, 0, 0, 0.73);
+    border-radius: 0.6rem;
+}
+.ui-paginator-center-content{
+    height: 45px;
+}
+.ui-paginator-center-content, .ui-paginator.ui-paginator-top .ui-paginator-top-left-content, .ui-paginator.ui-paginator-top .ui-paginator-top-right-content, .ui-paginator.ui-paginator-bottom .ui-paginator-bottom-left-content, .ui-paginator.ui-paginator-bottom .ui-paginator-bottom-right-content{
+    background-color: #e9ebec !important; /* el color que quieras */
+    border-radius: 0.6rem;
+    border: none; /* opcional */
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+}
+.tablaNueva table>tbody>tr:nth-child(odd) {
+    background-color: #ffffff !important; /* filas impares */
+}
+
+.tablaNueva table>tbody>tr:nth-child(even) {
+    background-color: #e9ebec !important; /* filas pares */
 }
 
 .tablaNueva table>thead>tr>th {
@@ -43,15 +59,21 @@
 }
 
 .tablaNueva table>tbody{
-    border: 1px solid #f2f4f5;
+    border: 0px solid #f2f4f5;
+    margin: 0px;
+
 }
+
+
+
 .tablaNueva table>tbody>tr{
     border: 0px !important;
     background: transparent !important;
     border-radius: 0px !important;
     text-align: center;
     color: #6e6f72;
-    font-size: 1em;WW
+    font-size: 1em;
+
     border-bottom: 1px solid #efefef !important;
 }
 .tablaNueva table>tbody>tr>td{
@@ -59,10 +81,100 @@
     background: transparent !important;
     border-radius: 0px !important;
     text-align: center;
-    color: #f1f5f8;
+    color: black;
     font-size: 1em;
 }
 .tablaNueva table {
     background: #F2F4F5;
     border-radius: 0.6rem;
+}
+.boton {
+    border: 0px !important;
+    border-radius: 0.25rem !important;
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+    text-transform: uppercase;
+    vertical-align: bottom;
+    font-family: "Roboto", sans-serif !important;
+    font-size: 0.75rem !important;
+    font-weight: 300;
+    line-height: 1.5;
+    text-align: center;
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+    margin: 0.3rem;
+}
+
+button.ui-button.btn-azul,
+.ui-button.btn-azul {
+    background-color: #0d6efd  !important;
+    color: white !important;
+    border-radius: 10px !important;
+    border: none !important;
+}
+
+
+.ui-button.btn-azul:hover {
+    background-color: #cfe2ff !important; /* Un tono más oscuro para el hover */
+    color: white !important;
+    border-radius: 10px !important;
+}
+
+.ui-button.btn-rojo {
+    margin-top: 5px;
+    background: #dc3545 !important;
+    color: #fff !important;
+    border-radius: 10px !important;
+
+    /*box-shadow: 0 4px 9px -4px #ff4747 !important;*/
+    font-weight: lighter;
+    font-family: "Roboto", sans-serif !important;
+    font-size: 0.76rem !important;
+    line-height: 1.5;
+    text-align: center;
+    border: 1px solid #ff4747e0 !important;
+}
+
+.ui-button.btn-rojo:hover {
+    background: #ff4747e0 !important;
+    color: #fff !important;
+    /*box-shadow: 0 4px 9px -4px #ff4747 !important;*/
+    font-weight: lighter;
+    font-family: "Roboto", sans-serif !important;
+    font-size: 0.76rem !important;
+    line-height: 1.5;
+    text-align: center;
+    border: 1px solid #ff4747e0 !important;
+}
+
+
+/* Guardar - Verde */
+.ui-row-editor-check .ui-icon-check {
+    filter: invert(36%) sepia(100%) saturate(7470%) hue-rotate(211deg) brightness(101%) contrast(101%);
+}
+
+/* Cancelar - Rojo */
+.ui-row-editor-close .ui-icon-close {
+    filter: invert(29%) sepia(93%) saturate(7481%) hue-rotate(356deg) brightness(93%) contrast(92%);
+}
+
+/* Editar - Azul */
+.ui-row-editor-pencil .ui-icon-pencil {
+    color: black !important;
+}
+
+/* Hover effects */
+.ui-row-editor-check:hover .ui-icon-check {
+    filter: invert(36%) sepia(100%) saturate(7470%) hue-rotate(211deg) brightness(101%) contrast(101%);
+}
+
+.ui-row-editor-close:hover .ui-icon-close {
+
+    filter: invert(29%) sepia(93%) saturate(7481%) hue-rotate(356deg) brightness(110%) contrast(92%
+
+}
+
+.ui-row-editor-pencil:hover .ui-icon-pencil {
+    filter: invert(36%) sepia(100%) saturate(7470%) hue-rotate(211deg) brightness(101%) contrast(101%);
+
 }

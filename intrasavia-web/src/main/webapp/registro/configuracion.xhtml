@@ -8,6 +8,8 @@
                 xmlns:p="http://primefaces.org/ui">
     <ui:define name="bodyJR">
         <h:outputStylesheet name="css/modulo.css"/>
+
+
         <center>
             <!-- Listar -->
             <h:form id="frmPersonas" style="width: 85vw">
@@ -130,9 +132,9 @@
                             <p:row>
                                 <p:column style="text-align: center; width: 100%;">
                                     <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                        <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true" disabled="#{configuracionBean.error}" style="width: 20%"/>
+                                        <p:commandButton value="Modificar" type="button" class="boton btn-azul"   onclick="modificarRemote()" validateClient="true" disabled="#{configuracionBean.error}" style="width: 20%"/>
                                         <p:remoteCommand name="modificarRemote" action="#{configuracionBean.modificar()}" update="frmPersonas" />
-                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px;width: 20%"/>
+                                        <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px;width: 20%"/>
                                     </h:panelGroup>
                                 </p:column>
                             </p:row>

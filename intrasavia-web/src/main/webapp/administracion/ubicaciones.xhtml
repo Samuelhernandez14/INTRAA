@@ -31,7 +31,7 @@
             </style>
             <!-- Listar -->
             <h:form id="frmUbicaciones">
-                <p:toolbar>
+                <p:toolbar style="border: 1px solid #aeb1b2;">
                     <f:facet name="left" >
                         <span title="#{ubicacionBean.modulo.descripcion}">#{ubicacionBean.modulo.nombre}</span>
                     </f:facet>
@@ -41,11 +41,11 @@
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="obj" value="#{ubicacionBean.lazyUbicacion}" rowKey="#{obj.id}"
-                             rows="#{ubicacionBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
+                             rows="#{ubicacionBean.tamanoPagina}" paginator="true" lazy="true" reflow="true" styleClass="tablaNueva"  />
                              currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                              rowsPerPageTemplate="5,10,30,50,100" 
-                             emptyMessage="No se encontraron registros" style=" background:  #f1f5f8;" >
+                             emptyMessage="No se encontraron registros" style=" background:  #f1f5f8;" styleClass="tablaNueva" >
                     <p:column headerText="Tipo" filterBy="#{obj.tipo}" >
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
@@ -76,7 +76,7 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>
-                        <p:commandButton rendered="#{ubicacionBean.accionVer}" title="Ver" actionListener="#{ubicacionBean.ver(obj.id)}" icon="pi pi-search" class="boton-normal btn1" />
+                        <p:commandButton rendered="#{ubicacionBean.accionVer}" title="Ver" actionListener="#{ubicacionBean.ver(obj.id)}" icon="pi pi-search" class="boton-normal btn1" class="boton-normal btn1" />
                         <p:commandButton rendered="#{ubicacionBean.accionEditar}" title="Editar" actionListener="#{ubicacionBean.editar(obj)}" icon="pi pi-pencil" class="boton-normal btn1"/>
                         <p:commandButton rendered="#{ubicacionBean.accionBorrar}" title="Borrar" action="#{ubicacionBean.borrar(obj)}" icon="pi pi-trash" class="boton-normal btn1" >
                             <p:confirm header="Confirmación" message="¿Está seguro que desea eliminar?" icon="pi pi-exclamation-circle" />
@@ -122,7 +122,7 @@
                             <f:facet name="footer" >
                                 <p:row >
                                     <p:column colspan="4" style="text-align: center">
-                                        <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true" class="boton-normal btn1"/>
+                                        <p:commandButton value="Salir" class="boton-normal btn1" type="button" onclick="PF('dialogoVer').hide()" immediate="true" class="boton-normal btn1"/>
                                     </p:column>
                                 </p:row>
                             </f:facet>
@@ -133,7 +133,7 @@
             </p:dialog>
             <!-- Crear -->
             <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true" draggable="false" resizable="false"
-                      styleClass="fullscreen-dialog" closable="true">
+                      styleClass="fullscreen-dialog" closable="false">
                 <h:form id="frmCrear" style="width: 100%; height: 100%;">
                     <p:panelGrid id="panelCrear" >
                         <p:row>
@@ -168,9 +168,9 @@
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="2" style="text-align: center">
-                                    <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
-                                    <p:remoteCommand name="guardarRemote" action ="#{ubicacionBean.guardar}" update="panelCrear"/>
-                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true"/>
+                                   <p:commandButton value="Guardar" type="button" class="boton btn-azul" onclick="guardarRemote()" validateClient="true" styleClass="boton btn-azul"/>
+                                    <p:remoteCommand name="guardarRemote" action ="#{ubicacionBean.guardar}" update="panelCrear" />
+                                    <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoCrear').hide()" immediate="true" styleClass="boton btn-rojo"/>
                                 </p:column>
                             </p:row>
                         </f:facet>
@@ -214,9 +214,9 @@
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="2" style="text-align: center">
-                                    <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true"/>
+                                    <p:commandButton value="Modificar" type="button" class="boton btn-azul"   onclick="modificarRemote()" validateClient="true" styleClass="boton btn-azul" />
                                     <p:remoteCommand name="modificarRemote" action="#{ubicacionBean.modificar}" update="panelEditar" />
-                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true"/>
+                                    <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoEditar').hide()" immediate="true" styleClass="boton btn-rojo" />
                                 </p:column>
                             </p:row>
                         </f:facet>                        

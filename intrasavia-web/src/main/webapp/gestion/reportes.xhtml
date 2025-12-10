@@ -10,6 +10,8 @@
     <ui:define name="bodyJR">
         <h:outputStylesheet name="css/gp-reportes.css"/>
         <h:outputScript name="js/calendar-localization.js"/>
+        <h:outputStylesheet name="css/modulo.css"/>
+
         <style>
             .customPanelGrid .ui-panelgrid-content {
                 align-items: center;
@@ -62,8 +64,8 @@
                         <f:facet name="footer">
                             <p:row>
                                 <p:column style="text-align: center">
-                                    <h:panelGroup style="display:block; text-align:center;">
-                                        <p:commandButton action="#{gpReporteBean.filtrar()}" value="Filtrar"/>
+                                    <h:panelGroup style="display:block; text-align:center; margin-top: 10px">
+                                        <p:commandButton action="#{gpReporteBean.filtrar()}" value="Filtrar" styleClass="boton btn-azul"/>
                                     </h:panelGroup>
                                 </p:column>
                             </p:row>

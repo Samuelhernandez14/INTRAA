@@ -27,7 +27,7 @@ public class Area extends Auditoria implements Serializable{
     private List<Proyecto> listaProyectos;
     private List<Persona> listaPersonas;
     private List<Area> listaAreas;
-
+    public static final int LONGITUD_CAMPO_CORTO = 80;
     public Area() {
     }
 
@@ -120,7 +120,16 @@ public class Area extends Auditoria implements Serializable{
     public void setListaAreas(List<Area> listaAreas) {
         this.listaAreas = listaAreas;
     }
-
+  public String getDescripcionCorto() {
+        String descripcionCorto = "";
+        if (getDescripcion() != null) {
+            descripcionCorto = getDescripcion();
+            if (getDescripcion().length() >= LONGITUD_CAMPO_CORTO) {
+                return descripcionCorto.substring(0, LONGITUD_CAMPO_CORTO) + "...";
+            }
+        }
+        return descripcionCorto;
+    }
     @Override
     public String toString() {
         return "Area{" + "id=" + id + ", maeTipoArea=" + maeTipoArea + ", empresa=" + empresa + ", area=" + area + ", persona=" + persona + ", nombre=" + nombre + ", descripcion=" + descripcion + ", listaProyectos=" + listaProyectos + ", listaPersonas=" + listaPersonas + ", listaAreas=" + listaAreas + '}';

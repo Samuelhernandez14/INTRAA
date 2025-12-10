@@ -39,51 +39,7 @@
                 .botonUsuario>button{
                     width: 250px;
                 }
-                    .tablaNueva{
-                    margin-left: 0.4rem;
-                    margin-right: 0.4rem;
-                    border: 1px solid #f7f7f7;
-                    border-radius: 0.6rem;
-                    padding: 0.6rem;
-                    background: #ffffff;
-                    box-shadow: 0px 0px 29px -22px rgb(0 0 0 / 73%);
-                }
 
-                .tablaNueva table>thead>tr>th {
-                    border: 0px !important;
-                    background: transparent !important;
-                    border-radius: 0px !important;
-                }
-                .tablaNueva table>thead{
-                    font-size: 0.9em;
-                    /*white-space: nowrap;*/
-                    color: #232D42;
-                }
-
-                .tablaNueva table>tbody{
-                    border: 1px solid #f2f4f5;
-                }
-                .tablaNueva table>tbody>tr{
-                    border: 0px !important;
-                    background: transparent !important;
-                    border-radius: 0px !important;
-                    text-align: center;
-                    color: #6e6f72;
-                    font-size: 1em;
-                    border-bottom: 1px solid #efefef !important;
-                }
-                .tablaNueva table>tbody>tr>td{
-                    border: 0px !important;
-                    background: transparent !important;
-                    border-radius: 0px !important;
-                    text-align: center;
-                    color: #6e6f72;
-                    font-size: 1em;
-                }
-                .tablaNueva table {
-                    background: #F2F4F5;
-                    border-radius: 0.6rem;
-                }
             </style>
             <!-- Listado Inicial -->
             <h:form id="frmSolicitudes">
@@ -92,8 +48,8 @@
                         <span title="#{solicitudBean.modulo.descripcion}">#{solicitudBean.modulo.nombre}</span>
                     </f:facet>
                     <f:facet name="right">
-                        <p:commandButton rendered="#{solicitudBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{solicitudBean.refrescar}" icon="pi pi-sync"/>
-                        <p:commandButton rendered="#{solicitudBean.accionCrear}" title="Crear" actionListener="#{solicitudBean.crear}" icon="pi pi-file-o"/>
+                        <p:commandButton rendered="#{solicitudBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{solicitudBean.refrescar}" icon="pi pi-sync" class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{solicitudBean.accionCrear}" title="Crear" actionListener="#{solicitudBean.crear}" icon="pi pi-file-o" class="boton-normal btn1"/>
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable var="obj" value="#{solicitudBean.lazyProyecto}" paginator="true" rows="#{solicitudBean.tamanoPagina}" 
@@ -102,7 +58,7 @@
                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                              rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
                              widgetVar="tablaWidget" styleClass="tablaNueva"
-                             rowKey="#{obj.id}" reflow="true" draggableRows="true">
+                             rowKey="#{obj.id}" reflow="true"  draggableRows="true">
 
                     <p:ajax event="rowReorder" listener="#{solicitudBean.onRowReorder}" />
 
@@ -203,14 +159,13 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
-                        <p:commandButton title="Ver" rendered="#{solicitudBean.accionVer}" actionListener="#{solicitudBean.ver(obj.id)}" icon="pi pi-search
-                                         "/>
+                        <p:commandButton title="Ver" rendered="#{solicitudBean.accionVer}" actionListener="#{solicitudBean.ver(obj.id)}" icon="pi pi-search " class="boton-normal btn1"/>
                         <p:commandButton title="Editar" rendered="#{solicitudBean.accionEditar}"  actionListener="#{solicitudBean.editar(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
                         <p:commandButton title="Autorizar" rendered="#{solicitudBean.isAccionAutorizar(obj.personaDirectivo.id ,obj.maeEstado)}"
-                                         actionListener="#{solicitudBean.autorizar(obj.id)}" icon="ui-icon-alert"/>
+                                         actionListener="#{solicitudBean.autorizar(obj.id)}" icon="pi pi-info-circle" class="boton-normal btn1"/>
                         <p:commandButton title="Gestionar" rendered="#{solicitudBean.isAccionGestionar(obj.personaAsignada.id, obj.personaSistema.id ,obj.maeEstado)}"
-                                         actionListener="#{solicitudBean.gestionar(obj.id)}" icon="ui-icon-seek-next"/>
-                        <p:commandButton title="Sprint" rendered="#{obj.gpSprintId == null and solicitudBean.accionAdicional4 and solicitudBean.validarEstadoSprint(obj.maeEstado)}" icon="ui-icon-bookmark"
+                                         actionListener="#{solicitudBean.gestionar(obj.id)}" icon="pi pi-forward" class="boton-normal btn1"/>
+                        <p:commandButton title="Sprint" rendered="#{obj.gpSprintId == null and solicitudBean.accionAdicional4 and solicitudBean.validarEstadoSprint(obj.maeEstado)}" icon="pi pi-bookmark" class="boton-normal btn1"
                                          actionListener="#{solicitudBean.ventanaSprints(obj.id)}"/>
                         <p:commandButton title="Borrar" rendered="#{solicitudBean.accionBorrar}" action="#{solicitudBean.borrar(obj.id)}" icon="pi pi-trash" class="boton-normal btn1">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
@@ -384,7 +339,12 @@
                             </p:row>
                         </p:panelGrid>
                         <p:panel id="pHistorico" style="" class="tblModal" header="Historicos" collapsed="false" toggleable="true">
-                            <p:dataTable id="tablaHistoricos" var="historico" value="#{solicitudBean.objeto.listaSolicitudHistoricos}" widgetVar="tablaWidgetHistoricos" scrollable="true"               rows="10"                                         paginator="true"                                          currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"                                         paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}  {RowsPerPageDropdown}"                                         rowsPerPageTemplate="5,10,15" lazy="false" emptyMessage="No se encontraron registros">
+                            <p:dataTable id="tablaHistoricos" var="historico" value="#{solicitudBean.objeto.listaSolicitudHistoricos}" widgetVar="tablaWidgetHistoricos" scrollable="true"               
+                                         rows="10"                                         
+                                         paginator="true"                                          
+                                         currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"                                         
+                                         paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}  {RowsPerPageDropdown}"                                         
+                                         rowsPerPageTemplate="5,10,15" lazy="false" emptyMessage="No se encontraron registros" styleClass="tablaNueva" >
                                 <p:column headerText="Tipo">
                                     <h:outputText value="#{historico.tipoStr}"/>
                                 </p:column>
@@ -424,7 +384,7 @@
                             <p:row>
                                 <p:column colspan="6" style="text-align: center">
                                     <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                        <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
+                                        <p:commandButton value="Salir" class="boton-normal btn1" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
                                     </h:panelGroup>
                                 </p:column>
                             </p:row>
@@ -768,9 +728,9 @@
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
                                     <h:panelGroup style="display:block; text-align:center;">
-                                        <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
+                                        <p:commandButton value="Guardar" type="button" class="boton btn-azul" onclick="guardarRemote()" validateClient="true"/>
                                         <p:remoteCommand name="guardarRemote" action="#{solicitudBean.guardar}" update="frmCrear" />
-                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
+                                        <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
                                     </h:panelGroup>
                                 </p:column>
                             </p:row>
@@ -1106,7 +1066,7 @@
                                          paginator="true" 
                                          currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                                          paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}  {RowsPerPageDropdown}"
-                                         rowsPerPageTemplate="5,10,15" lazy="false" emptyMessage="No se encontraron registros">
+                                         rowsPerPageTemplate="5,10,15" lazy="false" emptyMessage="No se encontraron registros" styleClass="tablaNueva" >
                                 <p:column headerText="Tipo">
                                     <h:outputText value="#{historico.tipoStr}"/>
                                 </p:column>
@@ -1121,7 +1081,7 @@
                             </p:dataTable>
                         </p:panel>
                         <p:panel id="pAdjuntos" style="" class="tblModal" header="Adjuntos" collapsed="false" toggleable="true">
-                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{solicitudBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros">
+                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{solicitudBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros" styleClass="tablaNueva" >
                                 <p:column headerText="Nombre">
                                     <h:outputText value="#{adjunto.nombre}"/>
                                 </p:column>
@@ -1163,9 +1123,9 @@
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
                                     <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                        <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true"/>
+                                        <p:commandButton value="Modificar" type="button" class="boton btn-azul"   onclick="modificarRemote()" validateClient="true"/>
                                         <p:remoteCommand name="modificarRemote" action="#{solicitudBean.modificar}" update="panelEditar" />
-                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px;"/>
+                                        <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px;"/>
                                     </h:panelGroup>
                                 </p:column>
                             </p:row>
@@ -1177,7 +1137,7 @@
 
             <!-- Autorizar -->
             <p:dialog header="Autorizar" widgetVar="dialogoAutorizar" appendTo="@(body)" modal="true" draggable="false" resizable="false"
-                      styleClass="fullscreen-dialog" closable="true">
+                      styleClass="fullscreen-dialog" closable="false">
                 <h:form id="frmAutorizar">
                     <p:scrollPanel mode="native" style="height:80vh">
                         <p:panelGrid id="panelAutorizar" style="width: 100%;">
@@ -1341,7 +1301,7 @@
                                          paginator="true" 
                                          currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                                          paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}  {RowsPerPageDropdown}"
-                                         rowsPerPageTemplate="5,10,15" lazy="false" emptyMessage="No se encontraron registros">
+                                         rowsPerPageTemplate="5,10,15" lazy="false" emptyMessage="No se encontraron registros" styleClass="tablaNueva" >
                                 <p:column headerText="Tipo">
                                     <h:outputText value="#{historico.tipoStr}"/>
                                 </p:column>
@@ -1381,11 +1341,11 @@
                             <p:row>
                                 <p:column colspan="6" style="text-align: center">
                                     <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                        <p:commandButton value="Autorizar" type="button" onclick="autorizarRemote()" validateClient="true"/>
+                                        <p:commandButton value="Autorizar" type="button" onclick="autorizarRemote()" validateClient="true" styleClass="boton btn-azul" />
                                         <p:remoteCommand name="autorizarRemote" action ="#{solicitudBean.guardarAutorizacion(1)}" update="panelAutorizar"/>
-                                        <p:commandButton value="Rechazar" type="button" onclick="rechazarRemote()"/>
+                                        <p:commandButton value="Rechazar" type="button" onclick="rechazarRemote()" class="boton btn-rojo" />
                                         <p:remoteCommand name="rechazarRemote" action ="#{solicitudBean.guardarAutorizacion(0)}" update="panelAutorizar"/>
-                                        <p:commandButton value="Salir" type="button" onclick="PF('dialogoAutorizar').hide()" immediate="true"/>
+                                        <p:commandButton value="Salir" class="boton btn-rojo"  type="button" onclick="PF('dialogoAutorizar').hide()" immediate="true"   />
                                     </h:panelGroup>
                                 </p:column>
                             </p:row>
@@ -1504,7 +1464,7 @@
                                          paginator="true" 
                                          currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                                          paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}  {RowsPerPageDropdown}"
-                                         rowsPerPageTemplate="5,10,15" lazy="false" emptyMessage="No se encontraron registros">
+                                         rowsPerPageTemplate="5,10,15" lazy="false" emptyMessage="No se encontraron registros" styleClass="tablaNueva" >
                                 <p:column headerText="Tipo">
                                     <h:outputText value="#{historico.tipoStr}"/>
                                 </p:column>
@@ -1520,7 +1480,7 @@
 
                         </p:panel>
                         <p:panel id="pAdjuntos" style="" class="tblModal" header="Adjuntos" collapsed="false" toggleable="true">
-                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{solicitudBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros">
+                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{solicitudBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros" styleClass="tablaNueva" >
                                 <p:column headerText="Nombre">
                                     <h:outputText value="#{adjunto.nombre}"/>
                                 </p:column>
@@ -1561,9 +1521,9 @@
                                 <p:row>
                                     <p:column colspan="4" style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center;">
-                                            <p:commandButton value="Modificar" type="button" onclick="guardarGestionRemote()" validateClient="true"/>
+                                            <p:commandButton value="Modificar" type="button" class="boton btn-azul"   onclick="guardarGestionRemote()" validateClient="true"/>
                                             <p:remoteCommand name="guardarGestionRemote" action="#{solicitudBean.guardarGestion()}" update="frmGestionar" />
-                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoGestionar').hide()" immediate="true" style="margin-left: 5px;"/>
+                                            <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoGestionar').hide()" immediate="true" style="margin-left: 5px;"/>
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
@@ -1578,10 +1538,10 @@
                 <p:scrollPanel mode="native" style="max-height: 550px;">
                     <h:form id="frmSprintLista">
                         <div align="right">
-                            <p:commandButton title="Refrescar" actionListener="#{solicitudBean.refrescarSprints()}" oncomplete="PF('tablaWidgetSprints').filter()" icon="ui-icon-refresh"/>
+                            <p:commandButton title="Refrescar" actionListener="#{solicitudBean.refrescarSprints()}" oncomplete="PF('tablaWidgetSprints').filter()" icon="pi pi-sync" class="boton-normal btn1"/>
                         </div>
                         <p:dataTable id="tablaRegistrosSprints" widgetVar="tablaWidgetSprints" var="sprint" value="#{solicitudBean.lazySprints}" rowKey="#{sprint.id}"
-                                     rows="#{solicitudBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
+                                     rows="#{solicitudBean.tamanoPagina}" paginator="true" lazy="true" reflow="true" styleClass="tablaNueva"
                                      currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                                      paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                                      rowsPerPageTemplate="5,10,30,50,100" style="align-items: center"
@@ -1638,7 +1598,7 @@
                                         <h:panelGroup style="display:block; text-align:center;">
                                             <p:commandButton value="Agregar" type="button" onclick="guardarComentarioRemote()" validateClient="true"/>
                                             <p:remoteCommand name="guardarComentarioRemote" action="#{solicitudBean.agregarComentario()}" />
-                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoComentario').hide()" immediate="true" style="margin-left: 5px;"/>
+                                            <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoComentario').hide()" immediate="true" style="margin-left: 5px;"/>
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>

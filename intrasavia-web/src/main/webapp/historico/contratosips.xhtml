@@ -17,7 +17,7 @@
                     </f:facet>
                     <f:facet name="right">
                         <p:commandButton rendered="#{contratoIpsBean.accionAdicional8}" title="Extaer" actionListener="#{contratoIpsBean.verExtraer()}" icon=" ui-icon-document"/>
-                        <p:commandButton rendered="#{contratoIpsBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{contratoIpsBean.refrescar()}" icon="ui-icon-refresh"/>
+                        <p:commandButton rendered="#{contratoIpsBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{contratoIpsBean.refrescar()}" icon="pi pi-sync " class="boton-normal btn1"/>
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable var="obj" value="#{contratoIpsBean.lazyContrato}" paginator="true" rows="#{contratoIpsBean.tamanoPagina}" 
@@ -29,7 +29,7 @@
                              scrollable="true"
                              scrollWidth="99%"
                              style="font-size:11px;"
-                             rowKey="#{obj.id}" reflow="true">
+                             rowKey="#{obj.id}" reflow="true" styleClass="tablaNueva"  >
 
                     <p:column width="150" style="text-align: center;">
                         <f:facet name="header">
@@ -822,7 +822,7 @@
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmExtracciones">
                         <div class="ui-fluid">
-                            <p:commandButton rendered="#{contratoIpsBean.accionAdicional9}" title="Refrescar" value="Extraer tabla" ajax="false" actionListener="#{contratoIpsBean.extraer()}" icon="ui-icon-document"/>
+                            <p:commandButton rendered="#{contratoIpsBean.accionAdicional9}" title="Refrescar" value="Extraer tabla" ajax="false" actionListener="#{contratoIpsBean.extraer()}" icon="pi pi-file-o" class="boton-normal btn1"/>
                             <p:dataTable var="obj" value="#{contratoIpsBean.listaDescargas}" widgetVar="anexoTable"
                                          emptyMessage="No se encontraron extracciones">
 

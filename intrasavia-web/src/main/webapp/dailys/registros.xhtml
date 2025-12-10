@@ -8,7 +8,8 @@
                 xmlns:p="http://primefaces.org/ui">
 
     <ui:define name="bodyJR">
-        <h:outputStylesheet name="css/newInterfaz.css"/>
+        <h:outputStylesheet name="css/modulo.css"/>
+
         <h:outputStylesheet name="css/gp.css"/>
         <h:outputScript name="js/calendar-localization.js"/>
         <style>
@@ -150,12 +151,12 @@
                                     <h:panelGroup style="display:block; text-align:center; align-items: center;"> 
                                         <p:commandButton action="#{dailyRegistroBean.isEditar()}" 
                                                          value="Guardar" 
-                                                         styleClass="btn-guardar" 
+                                                         styleClass="btn-azul" 
                                                          disabled="#{dailyRegistroBean.habilitarGuardado}" />
 
                                         <p:commandButton value="Cancelar" 
                                                          actionListener="#{dailyRegistroBean.cancelar}" 
-                                                         styleClass="btn-cancelar" 
+                                                         styleClass="btn-rojo" 
                                                          disabled="#{dailyRegistroBean.habilitarGuardado}" />
                                     </h:panelGroup> 
                                 </p:column> 
@@ -179,7 +180,7 @@
                                  editMode="row"
                                  widgetVar="tablaWidget" 
                                  rowKey="#{obj.id}" 
-                                 reflow="true">
+                                 reflow="true" styleClass="tablaNueva"  >
 
                         <f:facet name="header">
                             Registros del Daily
@@ -238,7 +239,7 @@
                                                  title="Eliminar registro"
                                                  rendered="#{dailyRegistroBean.accionBorrar}"
                                                  actionListener="#{dailyRegistroBean.borrar(obj.id)}"
-                                                 styleClass="btn-icono ui-button-danger"
+                                                 class="boton-normal btn1"
                                                  >
                                     <p:confirm header="Confirmación" 
                                                message="¿Está seguro de eliminar este registro?" 
@@ -419,14 +420,14 @@
                                     <p:column style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center;">
                                             <p:commandButton action="#{dailyRegistroBean.guardarTarea()}" 
-                                                             value="Guardar"
+                                                             value="Guardar" class="boton btn-azul"
                                                              oncomplete="if (args &amp;&amp; !args.validationFailed) { PF('dialogoCrear').hide(); }"
                                                              update="frmRegistros">
                                                 <f:setPropertyActionListener 
                                                     target="#{dailyRegistroBean.tareaRecienCreada}" 
                                                     value="#{dailyRegistroBean.dailyTarea}"/>
                                             </p:commandButton>
-                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
+                                            <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>

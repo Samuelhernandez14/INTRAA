@@ -17,7 +17,7 @@
                     </f:facet>
                     <f:facet name="right">
                         <p:commandButton rendered="#{centroReguladorBean.accionAdicional4}" title="Extaer" actionListener="#{centroReguladorBean.verExtraer()}" icon=" ui-icon-document"/>
-                        <p:commandButton rendered="#{centroReguladorBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{centroReguladorBean.refrescar()}" icon="ui-icon-refresh"/>
+                        <p:commandButton rendered="#{centroReguladorBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{centroReguladorBean.refrescar()}" icon="pi pi-sync " class="boton-normal btn1"/>
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable var="obj" value="#{centroReguladorBean.lazyCrDatoClinico}" paginator="true" rows="#{centroReguladorBean.tamanoPagina}" 
@@ -29,7 +29,7 @@
                              style="font-size:11px;"
                              scrollable="true"
                              scrollWidth="100%"
-                             rowKey="#{obj.id}" reflow="true">
+                             rowKey="#{obj.id}" reflow="true" styleClass="tablaNueva"  >
 
                     <p:column width="50" style="text-align: center;">
                         <f:facet name="header">
@@ -510,7 +510,7 @@
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmExtracciones">
                         <div class="ui-fluid">
-                            <p:commandButton rendered="#{centroReguladorBean.accionAdicional5}" title="Refrescar" value="Extraer tabla" actionListener="#{centroReguladorBean.extraer()}" icon="ui-icon-document"/>
+                            <p:commandButton rendered="#{centroReguladorBean.accionAdicional5}" title="Refrescar" value="Extraer tabla" actionListener="#{centroReguladorBean.extraer()}" icon="pi pi-file-o" class="boton-normal btn1"/>
                             <p:dataTable var="obj" value="#{centroReguladorBean.listaDescargas}" widgetVar="anexoTable"
                                          emptyMessage="No se encontraron extracciones">
 
