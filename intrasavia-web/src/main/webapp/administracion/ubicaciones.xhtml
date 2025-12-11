@@ -41,7 +41,7 @@
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="obj" value="#{ubicacionBean.lazyUbicacion}" rowKey="#{obj.id}"
-                             rows="#{ubicacionBean.tamanoPagina}" paginator="true" lazy="true" reflow="true" styleClass="tablaNueva"  />
+                             rows="#{ubicacionBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
                              currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                              rowsPerPageTemplate="5,10,30,50,100" 
@@ -76,7 +76,7 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>
-                        <p:commandButton rendered="#{ubicacionBean.accionVer}" title="Ver" actionListener="#{ubicacionBean.ver(obj.id)}" icon="pi pi-search" class="boton-normal btn1" class="boton-normal btn1" />
+                        <p:commandButton rendered="#{ubicacionBean.accionVer}" title="Ver" actionListener="#{ubicacionBean.ver(obj.id)}" icon="pi pi-search" class="boton-normal btn1" />
                         <p:commandButton rendered="#{ubicacionBean.accionEditar}" title="Editar" actionListener="#{ubicacionBean.editar(obj)}" icon="pi pi-pencil" class="boton-normal btn1"/>
                         <p:commandButton rendered="#{ubicacionBean.accionBorrar}" title="Borrar" action="#{ubicacionBean.borrar(obj)}" icon="pi pi-trash" class="boton-normal btn1" >
                             <p:confirm header="Confirmación" message="¿Está seguro que desea eliminar?" icon="pi pi-exclamation-circle" />
@@ -122,7 +122,7 @@
                             <f:facet name="footer" >
                                 <p:row >
                                     <p:column colspan="4" style="text-align: center">
-                                        <p:commandButton value="Salir" class="boton-normal btn1" type="button" onclick="PF('dialogoVer').hide()" immediate="true" class="boton-normal btn1"/>
+                                        <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true" class="boton-normal btn1"/>
                                     </p:column>
                                 </p:row>
                             </f:facet>

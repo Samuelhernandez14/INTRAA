@@ -21,7 +21,7 @@
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="obj" value="#{msCategoriaBean.lazyCategorias}" rowKey="#{obj.id}"
-                             rows="#{msCategoriaBean.tamanoPagina}" paginator="true" lazy="true" reflow="true" styleClass="tablaNueva"  />
+                             rows="#{msCategoriaBean.tamanoPagina}" paginator="true" lazy="true" reflow="true" styleClass="tablaNueva"
                              currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                              rowsPerPageTemplate="5,10,30,50,100" 
