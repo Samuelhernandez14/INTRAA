@@ -42,18 +42,6 @@
 
             
             </style>
-            <h:outputScript>
-                // Asegurar que los íconos de PrimeIcons estén cargados
-                PrimeFaces.onload(function() {
-                // Verificar que los checkboxes tengan la clase correcta del ícono
-                jQuery('.ui-selectmanycheckbox .ui-chkbox-box.ui-state-active .ui-chkbox-icon').each(function() {
-                if (!jQuery(this).hasClass('pi-check')) {
-                jQuery(this).addClass('pi-check');
-                }
-                });
-                });
-
-            </h:outputScript>
             <!-- Listar  -->
             <h:form id="frmDailys">
                 <p:row>

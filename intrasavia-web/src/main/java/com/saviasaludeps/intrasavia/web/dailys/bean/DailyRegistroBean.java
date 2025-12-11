@@ -43,7 +43,6 @@ public class DailyRegistroBean extends Url {
     private List<DailyRegistro> registrosTemporal;
     private DailyTareaServicioIface dailyTareaServicio;
 
-
     private List<DailyTarea> listaTareas;
     private HashMap<Integer, DailyTarea> hashTareas;
     private DailyTarea dailyTarea;
@@ -51,12 +50,10 @@ public class DailyRegistroBean extends Url {
     private Boolean tareaSwitch;
     private DailyTarea tareaFinalizar;
 
-
     private List<DailyDailys> listaDailys;
     private HashMap<Integer, DailyDailys> hashDailys;
     private DailyDailys dailyDailys;
     private int dailySeleccionado;
-
 
     private ParamConsulta paramConsultaDias;
     private List<DailyDia> listaDias;
@@ -65,7 +62,6 @@ public class DailyRegistroBean extends Url {
     private int diaSeleccionado;
     private List<DailyDia> dias;
     private Date fechaSeleccionada;
-
 
     private boolean agregarRegistro = false;
     private boolean isLider = false;
@@ -104,7 +100,6 @@ public class DailyRegistroBean extends Url {
             };
         }
     }
-
 
     @PostConstruct
     public void postConstruct() {
@@ -154,6 +149,7 @@ public class DailyRegistroBean extends Url {
             this.dailyTarea = new DailyTarea();
         }
         this.dailyTarea = new DailyTarea();
+        this.habilitarGuardado = true;
         procesoFinal();
 
     }
@@ -163,6 +159,7 @@ public class DailyRegistroBean extends Url {
         super.setAccion(Url.ACCION_EDITAR);
         getDailyRegistroServicio().Accion(this);
         if (objeto != null && objeto.getHice() != null) {
+            this.habilitarGuardado = false;
             Integer tareaId = objeto.getHice().getId();
             if (tareaId != null) {
                 DailyTarea match = null;
@@ -225,7 +222,7 @@ public class DailyRegistroBean extends Url {
         this.tareaFinalizar = objeto.getHice();
         this.tareaFinalizar = objeto.getHace();
         setTareaFinalizar(objeto.getHice());
-       
+
     }
 
     private void procesoFinal() {
@@ -265,7 +262,7 @@ public class DailyRegistroBean extends Url {
     }
 
     public void onDailyChange() {
-        fechaSeleccionada = null; 
+        fechaSeleccionada = null;
         diaSeleccionado = 0;
         validarDailyYDia();
     }
@@ -288,9 +285,8 @@ public class DailyRegistroBean extends Url {
 
                         diasFiltrados.add(d);
 
-        
                         if (d.getFecha() != null && compararFechas(d.getFecha(), fechaSeleccionada)) {
-                            diaSeleccionado = d.getId(); 
+                            diaSeleccionado = d.getId();
                             diaEncontrado = true;
                         }
                     }
@@ -339,7 +335,6 @@ public class DailyRegistroBean extends Url {
         try {
             Date date1;
 
-
             if (fecha1 instanceof String) {
                 java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy");
                 date1 = sdf.parse((String) fecha1);
@@ -375,7 +370,6 @@ public class DailyRegistroBean extends Url {
         PrimeFaces.current().ajax().update("frmCrear:panelTarea");
     }
 
-    
     public DailyRegistroServicioIface getDailyRegistroServicio() {
         return controlador;
     }
