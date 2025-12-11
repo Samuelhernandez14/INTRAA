@@ -7,11 +7,11 @@
         <p:scrollPanel mode="native" style="max-height: 550px;">
             <h:form id="frmSolicitudBusqueda">
                 <div align="right">
-                    <p:commandButton title="Refrescar" actionListener="#{selSolicitudBean.refrescar()}" oncomplete="PF('tablaWidgetSolicitud').filter()" icon="ui-icon-refresh"/>
+                    <p:commandButton title="Refrescar" actionListener="#{selSolicitudBean.refrescar()}" oncomplete="PF('tablaWidgetSolicitud').filter()" icon="pi pi-sync"/>
                 </div>
                 <p:panelGrid id="panelSolicitudLista" style="height:auto;" columns="1">
                     <p:dataTable id="tablaRegistrosSolicitudes" widgetVar="tablaWidgetSolicitud" var="obj" value="#{selSolicitudBean.lazyRegistros}" rowKey="#{obj.id}"
-                                 rows="10" paginator="true" lazy="true" reflow="true"
+                                 rows="10" paginator="true" lazy="true" reflow="true" styleClass="tablaNueva"  />
                                  currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                                  paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                                  rowsPerPageTemplate="5,10,30,50,100" 

@@ -7,7 +7,10 @@
                 xmlns:ui="http://java.sun.com/jsf/facelets"
                 xmlns:p="http://primefaces.org/ui">
     <ui:define name="bodyJR">
+        <h:outputStylesheet name="css/modulo.css"/>
+
         <center>
+
             <style>
                 .ui-panelgrid-footer{
                     width:100%;
@@ -34,6 +37,25 @@
                     width: 100%;
                 }
 
+                .tablaNueva table>tbody>tr:nth-child(odd) {
+                    background-color: #ffffff !important; /* filas impares */
+                }
+
+                .tablaNueva table>tbody>tr:nth-child(even) {
+                    background-color: #e9ebec !important; /* filas pares */
+                }
+
+                .tablaNueva table>thead>tr>th {
+                    border: 0px !important;
+                    background: #f1f5f8 !important;
+                    border-radius: 0px !important;
+                }
+                .tablaNueva table>thead{
+                    font-size: 0.9em;
+                    /*white-space: nowrap;*/
+                    color: #f1f5f8;
+                }
+          
             </style>
             <!-- Listar -->
             <h:form id="frmPerfiles">
@@ -42,16 +64,16 @@
                         <span title="#{perfilBean.modulo.descripcion}">#{perfilBean.modulo.nombre}</span>
                     </f:facet>
                     <f:facet name="right">
-                        <p:commandButton rendered="#{perfilBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{perfilBean.refrescar()}" icon="ui-icon-refresh"/>
-                        <p:commandButton rendered="#{perfilBean.accionCrear}" title="Crear" actionListener="#{perfilBean.crear()}" icon="ui-icon-document"/>
+                        <p:commandButton rendered="#{perfilBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{perfilBean.refrescar()}" icon="pi pi-sync"/>
+                        <p:commandButton rendered="#{perfilBean.accionCrear}" title="Crear" actionListener="#{perfilBean.crear()}" icon="pi pi-file-o"/>
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="obj" value="#{perfilBean.lazyPerfil}" rowKey="#{obj.id}"
-                             rows="#{perfilBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
+                             rows="#{perfilBean.tamanoPagina}" paginator="true" lazy="true" reflow="true" styleClass="tablaNueva"  />
                              currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                              rowsPerPageTemplate="5,10,30,50,100" 
-                             emptyMessage="No se encontraron registros">
+                             emptyMessage="No se encontraron registros" styleClass="tablaNueva">
                     <p:column headerText="Nombre" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}">
                         <f:facet name="filter">
                             <p:inputText label="Nombre" maxlength="16" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
@@ -80,10 +102,10 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
-                        <p:commandButton rendered="#{perfilBean.accionVer}" title="Ver" actionListener="#{perfilBean.ver(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{perfilBean.accionEditar}" title="Editar" actionListener="#{perfilBean.editar(obj.id)}" icon="ui-icon-pencil"/>
-                        <p:commandButton rendered="#{perfilBean.accionAdicional1}" title="Permisos" actionListener="#{perfilBean.editarPermisos(obj)}" icon="ui-icon-transferthick-e-w"/>
-                        <p:commandButton rendered="#{perfilBean.accionBorrar}" title="Borrar" action="#{perfilBean.borrar(obj.id)}" icon="ui-icon-trash">
+                        <p:commandButton rendered="#{perfilBean.accionVer}" title="Ver" actionListener="#{perfilBean.ver(obj.id)}" icon="pi pi-search" class="boton-normal btn1" class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{perfilBean.accionEditar}" title="Editar" actionListener="#{perfilBean.editar(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1" />
+                        <p:commandButton rendered="#{perfilBean.accionAdicional1}" title="Permisos" actionListener="#{perfilBean.editarPermisos(obj)}" icon="pi pi-arrow-right-arrow-left"  class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{perfilBean.accionBorrar}" title="Borrar" action="#{perfilBean.borrar(obj.id)}" icon="pi pi-trash" class="boton-normal btn1">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
                     </p:column>
@@ -126,7 +148,7 @@
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="2" style="text-align: center">
-                                    <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
+                                    <p:commandButton value="Salir" class="boton-normal btn1" type="button" onclick="PF('dialogoVer').hide()" immediate="true" class="boton-normal btn1"/>
                                 </p:column>
                             </p:row>
                         </f:facet>
@@ -169,9 +191,9 @@
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="2" style="text-align: center">
-                                    <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
+                                   <p:commandButton value="Guardar" type="button" class="boton btn-azul" onclick="guardarRemote()" validateClient="true" styleClass="boton btn-azul"/>
                                     <p:remoteCommand name="guardarRemote" action ="#{perfilBean.guardar}" update="panelCrear"/>
-                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
+                                    <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoCrear').hide()" immediate="true" styleClass="boton btn-rojo"/>
                                 </p:column>
                             </p:row>
                         </f:facet>
@@ -214,9 +236,9 @@
                         <f:facet name="footer">                            
                             <p:row>
                                 <p:column colspan="2" style="text-align: center">
-                                    <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true" style=" width: 20%"/>
+                                    <p:commandButton value="Modificar" type="button" class="boton btn-azul"   onclick="modificarRemote()" validateClient="true" styleClass="boton btn-azul"/>
                                     <p:remoteCommand name="modificarRemote" action="#{perfilBean.modificar}" update="panelEditar" />
-                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px; width: 20%"/>
+                                    <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoEditar').hide()" immediate="true" styleClass="boton btn-rojo"/>
                                 </p:column>
                             </p:row>
                         </f:facet>
@@ -247,7 +269,7 @@
                                      editMode="row"
                                      widgetVar="tablaPermisosWidget" 
                                      rowStyleClass="#{(permiso.modulo.tipoModulo)? 'modulo' : null}"
-
+                                     styleClass="tablaNueva"
                                      >
 
                             <f:facet name="header">#{perfilBean.objeto.nombre}</f:facet>

@@ -48,16 +48,16 @@
                         <span title="#{usuarioBean.modulo.descripcion}">#{usuarioBean.modulo.nombre}</span>
                     </f:facet>
                     <f:facet name="right">
-                        <p:commandButton rendered="#{usuarioBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{usuarioBean.refrescar}" icon="ui-icon-refresh"/>
-                        <p:commandButton rendered="#{usuarioBean.accionCrear}" title="Crear" actionListener="#{usuarioBean.crear}" icon="ui-icon-document"/>
+                        <p:commandButton rendered="#{usuarioBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{usuarioBean.refrescar}" icon="pi pi-sync" class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{usuarioBean.accionCrear}" title="Crear" actionListener="#{usuarioBean.crear}" icon="pi pi-file-o" class="boton-normal btn1"/>
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="obj" value="#{usuarioBean.lazyUsuario}" rowKey="#{obj.id}"
-                             rows="#{usuarioBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
+                             rows="#{usuarioBean.tamanoPagina}" paginator="true" lazy="true" reflow="true" styleClass="tablaNueva"  />
                              currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                              rowsPerPageTemplate="5,10,30,50,100" 
-                             emptyMessage="No se encontraron registros">
+                             emptyMessage="No se encontraron registros" styleClass="tablaNueva" >
                     <p:column headerText="Usuario" sortBy="#{obj.usuario}" filterBy="#{obj.usuario}">
                         <f:facet name="filter">
                             <p:inputText label="Usuario" maxlength="128" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
@@ -100,10 +100,9 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
-                        <p:commandButton rendered="#{usuarioBean.accionVer}" title="Ver" actionListener="#{usuarioBean.ver(obj.id)}" icon="pi pi-search
-"/>
+                        <p:commandButton rendered="#{usuarioBean.accionVer}" title="Ver" actionListener="#{usuarioBean.ver(obj.id)}" icon="pi pi-search" class="boton-normal btn1" class="boton-normal btn1"/>
                         <p:commandButton rendered="#{usuarioBean.accionEditar}" title="Editar" actionListener="#{usuarioBean.editar(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
-                        <p:commandButton rendered="#{usuarioBean.accionAdicional1}" title="Restaurar Contraseña" action="#{usuarioBean.restaurarContrasena(obj.id)}" icon="ui-icon-unlocked">
+                        <p:commandButton rendered="#{usuarioBean.accionAdicional1}" title="Restaurar Contraseña" action="#{usuarioBean.restaurarContrasena(obj.id)}" icon="pi pi-unlock " class="boton-normal btn1">
                             <p:confirm header="Confirmación" message="Está seguro que desea restaurar la contraseña para este usuario?" icon="ui-icon-alert" />
                         </p:commandButton>
                         <p:commandButton rendered="#{usuarioBean.accionBorrar}" title="Borrar" action="#{usuarioBean.borrar(obj.id)}" icon="pi pi-trash" class="boton-normal btn1">
@@ -118,7 +117,7 @@
             </h:form>
             <!-- Ver -->
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" draggable="false" resizable="false"
-                      styleClass="fullscreen-dialog" closable="true">
+                      styleClass="fullscreen-dialog" closable="false">
                 <h:form id="frmVer">
                     <p:panelGrid id="panelVer">
                         <p:row>
@@ -199,7 +198,8 @@
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
-                                    <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
+                                    <p:commandButton value="Salir" class="boton-normal btn1" type="button" onclick="PF('dialogoVer').hide()" immediate="true" class="boton-normal btn1"
+                                                     />
                                 </p:column>
                             </p:row>
                         </f:facet>                        
@@ -208,7 +208,7 @@
             </p:dialog>
             <!-- Crear -->
             <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true" draggable="false" resizable="false"
-                      styleClass="fullscreen-dialog" closable="true">
+                      styleClass="fullscreen-dialog" closable="false">
                 <h:form id="frmCrear">
                     <p:panelGrid id="panelCrear">
                         <p:row>
@@ -295,9 +295,11 @@
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
-                                    <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
+                                   <p:commandButton value="Guardar" type="button" class="boton btn-azul" onclick="guardarRemote()" validateClient="true" styleClass="boton btn-azul"
+                                                     />
                                     <p:remoteCommand name="guardarRemote" action ="#{usuarioBean.guardar}" update="panelCrear"/>
-                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true"/>
+                                    <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoCrear').hide()" immediate="true" styleClass="boton btn-rojo"
+                                                     />
                                 </p:column>
                             </p:row>
                         </f:facet>
@@ -306,7 +308,7 @@
             </p:dialog>
             <!-- Editar -->
             <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" draggable="false" resizable="false"
-                      styleClass="fullscreen-dialog" closable="true">
+                      styleClass="fullscreen-dialog" closable="false">
                 <h:form id="frmEditar">
                     <p:panelGrid id="panelEditar">
                         <p:row>
@@ -393,9 +395,9 @@
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
-                                    <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true"/>
+                                    <p:commandButton value="Modificar" type="button" class="boton btn-azul"   onclick="modificarRemote()" validateClient="true" styleClass="boton btn-azul" />
                                     <p:remoteCommand name="modificarRemote" action="#{usuarioBean.modificar}" update="panelEditar" />
-                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true"/>
+                                    <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoEditar').hide()" immediate="true" styleClass="boton btn-rojo"/>
                                 </p:column>
                             </p:row>
                         </f:facet>

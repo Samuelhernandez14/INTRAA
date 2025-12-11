@@ -55,7 +55,7 @@
                     margin-right: 0%;
 
                 }
-              
+
             </style>
             <!-- Listar -->
             <h:form id="frmTareas">
@@ -107,8 +107,8 @@
                         </p:panelGrid>
                     </f:facet>
                     <f:facet name="right">
-                        <p:commandButton rendered="#{tareaBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{tareaBean.refrescar()}" icon="ui-icon-refresh"/>
-                        <p:commandButton rendered="#{tareaBean.accionCrear}" title="Crear" actionListener="#{tareaBean.crear}" icon="ui-icon-document"/>
+                        <p:commandButton rendered="#{tareaBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{tareaBean.refrescar()}" icon="pi pi-sync" class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{tareaBean.accionCrear}" title="Crear" actionListener="#{tareaBean.crear}" icon="pi pi-file-o" class="boton-normal btn1"/>
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable var="obj" value="#{tareaBean.lazyTarea}" paginator="true" rows="#{tareaBean.tamanoPagina}" 
@@ -117,7 +117,7 @@
                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                              rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
                              widgetVar="tablaWidget" 
-                             rowKey="#{obj.id}" reflow="true" styleClass="tablaNueva">                    
+                             rowKey="#{obj.id}" reflow="true" styleClass="tablaNueva">                
                     <p:columnGroup type="header">
                         <p:row>
                             <p:column colspan="3" headerText="Proyecto" />
@@ -269,12 +269,11 @@
 
                     </p:column>
                     <p:column style="text-align: center;">
-                        <p:commandButton rendered="#{tareaBean.accionVer}" title="Ver" actionListener="#{tareaBean.ver(obj.id)}" icon="pi pi-search
-                                         "/>
+                        <p:commandButton rendered="#{tareaBean.accionVer}" title="Ver" actionListener="#{tareaBean.ver(obj.id)}" icon="pi pi-search" class="boton-normal btn1" />
                         <p:commandButton rendered="#{tareaBean.accionEditar and obj.recurrencia eq 0}" title="Editar" actionListener="#{tareaBean.editar(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
                         <p:commandButton rendered="#{tareaBean.accionEditar and obj.recurrencia gt 0}" title="Editar Plantilla" actionListener="#{tareaBean.editarPlantilla(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
-                        <p:commandButton rendered="#{tareaBean.accionAdicional2 and obj.recurrencia eq 0 and obj.estado != 3}" title="Gestionar" actionListener="#{tareaBean.gestionar(obj.id)}" icon="ui-icon-document"/>
-                        <p:commandButton rendered="#{tareaBean.accionAdicional3 and obj.recurrencia eq 0}" title="Reasignar" actionListener="#{tareaBean.editarAsignadoLista(obj.id)}" icon="ui-icon-transfer-e-w"/>
+                        <p:commandButton rendered="#{tareaBean.accionAdicional2 and obj.recurrencia eq 0 and obj.estado != 3}" title="Gestionar" actionListener="#{tareaBean.gestionar(obj.id)}" icon="pi pi-file-o" class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{tareaBean.accionAdicional3 and obj.recurrencia eq 0}" title="Reasignar" actionListener="#{tareaBean.editarAsignadoLista(obj.id)}" icon="pi pi-arrow-right-arrow-left" class="boton-normal btn1"  />
                         <p:commandButton rendered="#{tareaBean.accionBorrar}" title="Borrar" action="#{tareaBean.borrar(obj.id)}" icon="pi pi-trash" class="boton-normal btn1">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
@@ -289,7 +288,7 @@
             </h:form>
             <!-- Ver -->
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  draggable="false" resizable="false"
-                      styleClass="fullscreen-dialog" closable="true" dynamic="true">
+                      styleClass="fullscreen-dialog" closable="false" dynamic="true">
                 <p:scrollPanel mode="native" style="height: 90vh">
                     <h:form id="frmVer">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;" collapsed="true" toggleable="true">
@@ -500,7 +499,7 @@
                         </p:panel>
 
                         <p:panel id="pAdjuntos" header="Adjuntos" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{tareaBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros">
+                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{tareaBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros" styleClass="tablaNueva" >
                                 <p:column headerText="Nombre">
                                     <h:outputText value="#{adjunto.nombre}"/>
                                 </p:column>
@@ -524,7 +523,7 @@
                         </p:panel>
 
                         <p:panel id="pActividades" header="Actividades" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:dataTable id="tablaActividades" var="actividad" value="#{tareaBean.listaActividades}" widgetVar="tablaWidgetActividadesVer" scrollable="true" emptyMessage="No se encontraron registros">
+                            <p:dataTable id="tablaActividades" var="actividad" value="#{tareaBean.listaActividades}" widgetVar="tablaWidgetActividadesVer" scrollable="true" emptyMessage="No se encontraron registros" styleClass="tablaNueva" >
                                 <p:column headerText="Nombre" filterBy="#{actividad.persona.id}">
                                     <f:facet name="filter">
                                         <p:selectOneMenu onchange="PF('tablaWidgetActividadesVer').filter()" style="width: 85%;">
@@ -575,7 +574,7 @@
                                     <p:column style="text-align: center">
                                         <h:panelGroup style="display:block;
                                                       text-align:center;">
-                                            <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true" />
+                                            <p:commandButton value="Salir" class="boton-normal btn1" type="button" onclick="PF('dialogoVer').hide()" immediate="true" />
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
@@ -588,7 +587,7 @@
             <p:dialog header="Crear" widgetVar="dialogoCrear" 
                       appendTo="@(body)"
                       modal="true"  dynamic="true" draggable="false" resizable="false"
-                      styleClass="fullscreen-dialog" closable="true">
+                      styleClass="fullscreen-dialog" closable="false">
                 <h:form id="frmCrear">
                     <p:scrollPanel mode="native" style="height: 80vh">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;" collapsed="false" toggleable="true">
@@ -889,7 +888,7 @@
                         </p:panel>
 
                         <p:panel id="pAdjuntos" header="Adjuntos" style="margin-bottom:10px;" collapsed="true" toggleable="true">
-                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{tareaBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros">
+                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{tareaBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros" styleClass="tablaNueva" >
                                 <p:column headerText="Nombre">
                                     <h:outputText value="#{adjunto.nombre}"/>
                                 </p:column>
@@ -932,8 +931,8 @@
                                 <p:column style="text-align: center">
                                     <h:panelGroup style="display:block;
                                                   text-align:center;">
-                                        <p:commandButton action="#{tareaBean.guardar()}" value="Guardar"/>
-                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
+                                        <p:commandButton action="#{tareaBean.guardar()}" value="Guardar" class="boton btn-azul" />
+                                        <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
                                     </h:panelGroup>
                                 </p:column>
                             </p:row>
@@ -1168,7 +1167,7 @@
                         </p:panel>
 
                         <p:panel id="pAdjuntos" header="Adjuntos" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{tareaBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros">
+                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{tareaBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros" styleClass="tablaNueva" >
                                 <p:column headerText="Nombre">
                                     <h:outputText value="#{adjunto.nombre}"/>
                                 </p:column>
@@ -1208,7 +1207,7 @@
                         </p:panel>
 
                         <p:panel id="pActividades" header="Actividades" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:dataTable id="tablaActividades" var="actividad" value="#{tareaBean.listaActividades}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros">
+                            <p:dataTable id="tablaActividades" var="actividad" value="#{tareaBean.listaActividades}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros" styleClass="tablaNueva" >
                                 <p:column headerText="Nombre">
                                     <h:outputText value="#{actividad.persona.nombreCompleto}" title="#{actividad.persona.nombreCompleto}"/>
                                 </p:column>
@@ -1251,8 +1250,8 @@
                                     <p:column style="text-align: center">
                                         <h:panelGroup style="display:block;
                                                       text-align:center;">
-                                            <p:commandButton action="#{tareaBean.modificar()}" value="Modificar"/>
-                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px;"/>
+                                            <p:commandButton action="#{tareaBean.modificar()}" value="Modificar" class="boton btn-azul"  />
+                                            <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px;"/>
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
@@ -1401,7 +1400,7 @@
                         </p:panel>
 
                         <p:panel id="pAdjuntos" header="Adjuntos" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{tareaBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros">
+                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{tareaBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros" styleClass="tablaNueva" >
                                 <p:column headerText="Nombre">
                                     <h:outputText value="#{adjunto.nombre}"/>
                                 </p:column>
@@ -1446,8 +1445,8 @@
                                     <p:column style="text-align: center">
                                         <h:panelGroup style="display:block;
                                                       text-align:center;">
-                                            <p:commandButton action="#{tareaBean.modificar()}" value="Modificar"/>
-                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditarPlantilla').hide()" immediate="true" style="margin-left: 5px;"/>
+                                            <p:commandButton action="#{tareaBean.modificar()}" value="Modificar" class="boton btn-azul" />
+                                            <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoEditarPlantilla').hide()" immediate="true" style="margin-left: 5px;"/>
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
@@ -1674,8 +1673,8 @@
                             </p:panelGrid>
                         </p:panel>
 
-                        <p:panel id="pAdjuntos" header="Adjuntos" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{tareaBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros">
+                        <p:panel id="pAdjuntos" header="Adjuntos" style="margin-bottom:10px;" collapsed="false" toggleable="true" >
+                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{tareaBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros" styleClass="tablaNueva" >
                                 <p:column headerText="Nombre">
                                     <h:outputText value="#{adjunto.nombre}"/>
                                 </p:column>
@@ -1709,13 +1708,14 @@
                                     allowTypes="/(\.|\/)(gif|jpe?g|png|pdf|doc|docx|xls|xlsx)$/"
                                     />
                             </p:fileUpload>
+
                         </p:panel>
 
                         <p:panel id="pActividades" header="Actividades" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                             <p:toolbar>
                                 <f:facet name="left" >
                                     <p:commandButton title="Registrar Tiempo" actionListener="#{tareaBean.adicionarActividad(0)}" icon="ui-icon-clock" immediate="true"/>
-                                    <p:commandButton title="Registrar Comentario" actionListener="#{tareaBean.adicionarActividad(2)}" icon="ui-icon-document" immediate="true"/>
+                                    <p:commandButton title="Registrar Comentario" actionListener="#{tareaBean.adicionarActividad(2)}" icon="pi pi-file-o" class="boton-normal btn1" immediate="true"/>
                                 </f:facet>
                                 <f:facet name="right">
 
@@ -1725,7 +1725,7 @@
                                          widgetVar="tablaWidgetActividades" 
                                          scrollable="true" 
                                          emptyMessage="No se encontraron registros"
-                                         rowKey="#{actividad.id}" reflow="true">
+                                         rowKey="#{actividad.id}" reflow="true" styleClass="tablaNueva">
                                 <p:column headerText="Nombre" filterBy="#{actividad.persona.id}" >
                                     <f:facet name="filter">
                                         <p:selectOneMenu onchange="PF('tablaWidgetActividades').filter()" style="width: 88%;" >
@@ -1775,9 +1775,9 @@
                                 <p:column style="text-align: center">
                                     <h:panelGroup style="display:block;
                                                   text-align:center;">
-                                        <p:commandButton action="#{tareaBean.modificarGestion()}" value="Guardar" />
+                                        <p:commandButton action="#{tareaBean.modificarGestion()}" value="Guardar" class="boton btn-azul"   />
 
-                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoGestionar').hide()" immediate="true" style="margin-left: 5px;">
+                                        <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoGestionar').hide()" immediate="true" style="margin-left: 5px;">
                                             <p:confirm header="Confirmación" message="¿Estás seguro que deseas salir sin guardar los cambios?" icon="pi pi-exclamation-triangle" />
                                         </p:commandButton> 
                                         <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" >
@@ -1844,9 +1844,9 @@
                                         <h:panelGroup style="display:block;
                                                       text-align:center;
                                                       margin-top: 10px;">
-                                            <p:commandButton value="Guardar" type="button" onclick="guardarActividadRemote()" validateClient="true"/>
+                                            <p:commandButton value="Guardar" type="button" class="boton btn-azul" onclick="guardarActividadRemote()" validateClient="true"/>
                                             <p:remoteCommand name="guardarActividadRemote" action="#{tareaBean.guardarActividad()}"  />
-                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrearActividad').hide()" immediate="true" style="margin-left: 5px;"/>                                           
+                                            <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoCrearActividad').hide()" immediate="true" style="margin-left: 5px;"/>                                           
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
@@ -2004,8 +2004,8 @@
                                 <p:column style="text-align: center">
                                     <h:panelGroup style="display:block;
                                                   text-align:center;">
-                                        <p:commandButton action="#{tareaBean.modificarAsignadoLista()}" value="Confirmar"/>
-                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoReasignar').hide()" 
+                                        <p:commandButton action="#{tareaBean.modificarAsignadoLista()}" value="Confirmar" class="boton btn-azul" />
+                                        <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoReasignar').hide()" 
                                                          immediate="true" style="margin-left: 5px;"/>
                                     </h:panelGroup>
                                 </p:column>
@@ -2019,15 +2019,15 @@
                       max-height: 90%;" dynamic="true" onShow="PF('tablaWidget').filter()" onHide="asignarSolicitud()">
                 <h:form id="frmSolicitudCrear">
                     <div align="right">
-                        <p:commandButton rendered="#{tareaBean.accionAdicional1}" title="Refrescar" actionListener="#{tareaBean.refrescarSolicitud()}" oncomplete="PF('tablaWidget').filter()" icon="ui-icon-refresh"/>
+                        <p:commandButton rendered="#{tareaBean.accionAdicional1}" title="Refrescar" actionListener="#{tareaBean.refrescarSolicitud()}" oncomplete="PF('tablaWidget').filter()" icon="pi pi-sync"/>
                     </div>
                     <p:scrollPanel mode="native" style="max-height: 550px;">
                         <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="obj" value="#{tareaBean.lazySolicitud}" rowKey="#{obj.id}"
-                                     rows="#{tareaBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
+                                     rows="#{tareaBean.tamanoPagina}" paginator="true" lazy="true" reflow="true" styleClass="tablaNueva" 
                                      currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                                      paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                                      rowsPerPageTemplate="5,10,30,50,100" 
-                                     emptyMessage="No se encontraron registros" selectionMode="single">
+                                     emptyMessage="No se encontraron registros" selectionMode="single" >
                             <p:ajax event="rowSelect" listener="#{tareaBean.onRowSelectCrear}" />
                             <p:column headerText="Id Solicitud" sortBy="#{obj.id}" filterBy="#{obj.id}">
                                 <f:facet name="filter">
@@ -2090,11 +2090,11 @@
                       max-height: 90%;" dynamic="true" onShow="PF('tablaWidget').filter()" onHide="asignarSolicitud()">
                 <h:form id="frmSolicitudEditar">
                     <div align="right">
-                        <p:commandButton rendered="#{tareaBean.accionAdicional1}" title="Refrescar" actionListener="#{tareaBean.refrescarSolicitud()}" oncomplete="PF('tablaWidget').filter()" icon="ui-icon-refresh"/>
+                        <p:commandButton rendered="#{tareaBean.accionAdicional1}" title="Refrescar" actionListener="#{tareaBean.refrescarSolicitud()}" oncomplete="PF('tablaWidget').filter()" icon="pi pi-sync"/>
                     </div>
                     <p:scrollPanel mode="native" style="max-height: 550px;">
                         <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="obj" value="#{tareaBean.lazySolicitud}" rowKey="#{obj.id}"
-                                     rows="10" paginator="true" lazy="true" reflow="true"
+                                     rows="10" paginator="true" lazy="true" reflow="true" styleClass="tablaNueva" 
                                      currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                                      paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                                      rowsPerPageTemplate="5,10,30,50,100" 

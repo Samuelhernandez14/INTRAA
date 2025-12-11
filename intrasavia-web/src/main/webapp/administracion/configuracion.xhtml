@@ -7,6 +7,29 @@
                 xmlns:ui="http://java.sun.com/jsf/facelets"
                 xmlns:p="http://primefaces.org/ui">
     <ui:define name="bodyJR">
+        <style>
+
+            .tablaNueva table>tbody>tr:nth-child(odd) {
+                background-color: #ffffff !important; /* filas impares */
+            }
+
+            .tablaNueva table>tbody>tr:nth-child(even) {
+                background-color: #e9ebec !important; /* filas pares */
+            }
+
+            .tablaNueva table>thead>tr>th {
+                border: 0px !important;
+                background: #f1f5f8 !important;
+                border-radius: 0px !important;
+            }
+            .tablaNueva table>thead{
+                font-size: 0.9em;
+                /*white-space: nowrap;*/
+                color: #f1f5f8;
+            }
+        </style>
+
+
         <center>
             <h:form id="frmConfiguracion">
                 <p:toolbar>
@@ -14,13 +37,13 @@
                         <span title="#{gnConfiguracionBean.modulo.descripcion}">#{gnConfiguracionBean.modulo.nombre}</span>
                     </f:facet>
                     <f:facet name="right">
-                        <p:commandButton rendered="#{gnConfiguracionBean.accionListar}" title="Refrescar" ajax="false" immediate="true" actionListener="#{gnConfiguracionBean.refrescar}" icon="ui-icon-refresh"/>                        
-                        <p:commandButton title="Refrescar Configuración" rendered="#{gnConfiguracionBean.accionCrear or gnConfiguracionBean.accionEditar}" ajax="false" immediate="true" actionListener="#{gnConfiguracionBean.refrescarConfiguracion}" icon="ui-icon-plusthick"/>
+                        <p:commandButton rendered="#{gnConfiguracionBean.accionListar}" title="Refrescar" ajax="false" immediate="true" actionListener="#{gnConfiguracionBean.refrescar}" icon="pi pi-sync" class="boton-normal btn1"/>                        
+                        <p:commandButton title="Refrescar Configuración" rendered="#{gnConfiguracionBean.accionCrear or gnConfiguracionBean.accionEditar}" ajax="false" immediate="true" actionListener="#{gnConfiguracionBean.refrescarConfiguracion}" icon="pi pi-plus" class="boton-normal btn1"/>
                     </f:facet>
                 </p:toolbar>
-                
+
                 <p:panel id="pnlCrear" header="Crear" style="margin-bottom:10px;" toggleable="true" rendered="#{gnConfiguracionBean.accionCrear}">
-                    <p:panelGrid id="panelCrearVersion" style="width: 99%;">
+                    <p:panelGrid id="panelCrearVersion" style="width: 100%;">
                         <p:row>
                             <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Nombre" for="nombre"/> 
@@ -35,7 +58,7 @@
                                 <p:inputText value="#{gnConfiguracionBean.objeto.valor}" id="valor" required="true" maxlength="256" style="width: 99%;"/>
                             </p:column>
                             <p:column class="ui-g-2">
-                                <p:commandButton title="Crear" actionListener="#{gnConfiguracionBean.crear}" icon="ui-icon-plus"/>
+                                <p:commandButton title="Crear" actionListener="#{gnConfiguracionBean.crear}" icon="pi pi-plus"/>
                             </p:column>
                         </p:row>
                     </p:panelGrid>
@@ -52,7 +75,7 @@
                                  style="font-size:11px;"
                                  scrollable="true"
                                  scrollWidth="100%"
-                                 rowKey="#{obj.id}" reflow="true">
+                                 rowKey="#{obj.id}" reflow="true" styleClass="tablaNueva"  /> styleClass="tablaNueva">
 
                         <p:ajax event="rowEdit" listener="#{gnConfiguracionBean.modificarConfiguracion}"/>
 

@@ -8,7 +8,24 @@
                 xmlns:p="http://primefaces.org/ui">
     <ui:define name="bodyJR">
         <h:outputStylesheet name="css/modulo.css"/>
-        
+                    <style>
+                .ui-panelgrid-footer{
+                    width:100%;
+                    margin:10px 0px;
+                    position: fixed !important;
+                    bottom: 0 !important;
+                    left: 0;
+                    width: 100%;
+                }
+                .ui-panelgrid-footer ui-widget-header{
+                    width:100%;
+                    margin:10px 0px;
+                    position: fixed !important;
+                    bottom: 0 !important;
+                    left: 0;
+                    width: 100%;
+                }
+            </style>
         <center>
             <!-- Listar -->
             <h:form id="frmPersonas">
@@ -17,8 +34,8 @@
                         <span title="#{personaBean.modulo.descripcion}">#{personaBean.modulo.nombre}</span>
                     </f:facet>
                     <f:facet name="right">
-                        <p:commandButton rendered="#{personaBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{personaBean.refrescar()}" icon="ui-icon-refresh"/>
-                        <p:commandButton rendered="#{personaBean.accionCrear}" title="Crear" actionListener="#{personaBean.crear()}" icon="ui-icon-document"/>
+                        <p:commandButton rendered="#{personaBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{personaBean.refrescar()}" icon="pi pi-sync " class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{personaBean.accionCrear}" title="Crear" actionListener="#{personaBean.crear()}" icon="pi pi-file-o" class="boton-normal btn1"/>
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable var="obj" value="#{personaBean.lazyPersona}" paginator="true" rows="#{personaBean.tamanoPagina}" 
@@ -27,7 +44,7 @@
                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                              rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
                              widgetVar="tablaWidget"
-                             rowKey="#{obj.id}" reflow="true">
+                             rowKey="#{obj.id}" reflow="true" styleClass="tablaNueva"  /> styleClass="tablaNueva">
 
                     <p:column headerText="Tipo" filterBy="#{obj.maeTipo}">
                         <f:facet name="filter">
@@ -107,8 +124,7 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
-                        <p:commandButton rendered="#{personaBean.accionVer}" title="Ver" actionListener="#{personaBean.ver(obj.id)}" icon="pi pi-search
-"/>
+                        <p:commandButton rendered="#{personaBean.accionVer}" title="Ver" actionListener="#{personaBean.ver(obj.id)}" icon="pi pi-search" class="boton-normal btn1" />
                         <p:commandButton rendered="#{personaBean.accionEditar}" title="Editar" actionListener="#{personaBean.editar(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
                         <p:commandButton rendered="#{personaBean.accionBorrar}" title="Borrar" action="#{personaBean.borrar(obj.id)}" icon="pi pi-trash" class="boton-normal btn1">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
@@ -318,7 +334,7 @@
                                 <p:row>
                                     <p:column colspan="4" style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                            <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
+                                            <p:commandButton value="Salir" class="boton-normal btn1" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
@@ -546,9 +562,9 @@
                                 <p:row>
                                     <p:column colspan="4" style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                            <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
+                                           <p:commandButton value="Guardar" type="button" class="boton btn-azul" onclick="guardarRemote()" validateClient="true"/>
                                             <p:remoteCommand name="guardarRemote" action ="#{personaBean.guardar}" update="frmCrear"/>
-                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true"/>
+                                            <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoCrear').hide()" immediate="true"/>
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
@@ -774,9 +790,9 @@
                                 <p:row>
                                     <p:column colspan="4" style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                            <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true"/>
+                                            <p:commandButton value="Modificar" type="button" class="boton btn-azul"   onclick="modificarRemote()" validateClient="true"/>
                                             <p:remoteCommand name="modificarRemote" action="#{personaBean.modificar}" update="panelEditar" />
-                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true"/>
+                                            <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoEditar').hide()" immediate="true"/>
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
@@ -789,12 +805,12 @@
             <p:dialog header="Consultar Usuarios" widgetVar="dialogoUsuarioCrear" appendTo="@(body)" modal="true" style="max-width: 90%;max-height: 90%;" dynamic="true" onShow="PF('tablaWidget').filter()" onHide="asignarUsuario()">
                 <h:form id="frmUsuarioCrear">
                     <div align="right">
-                        <p:commandButton rendered="#{personaBean.accionAdicional1}" title="Refrescar" actionListener="#{personaBean.refrescarUsuario()}" oncomplete="PF('tablaWidget').filter()" icon="ui-icon-refresh"/>
-                        <p:commandButton rendered="#{personaBean.accionAdicional2}" immediate="true" action="#{personaBean.crearUsuario()}" icon="ui-icon-document" title="Crear"/>
+                        <p:commandButton rendered="#{personaBean.accionAdicional1}" title="Refrescar" actionListener="#{personaBean.refrescarUsuario()}" oncomplete="PF('tablaWidget').filter()" icon="pi pi-sync " class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{personaBean.accionAdicional2}" immediate="true" action="#{personaBean.crearUsuario()}" icon="pi pi-file-o" class="boton-normal btn1" title="Crear"/>
                     </div>
                     <p:scrollPanel mode="native" style="max-height: 550px;">
                         <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="obj" value="#{personaBean.lazyUsuario}" rowKey="#{obj.id}"
-                                     rows="#{personaBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
+                                     rows="#{personaBean.tamanoPagina}" paginator="true" lazy="true" reflow="true" styleClass="tablaNueva"  />
                                      currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                                      paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                                      rowsPerPageTemplate="5,10,30,50,100" 
@@ -836,12 +852,12 @@
             <p:dialog header="Consultar Usuarios" widgetVar="dialogoUsuarioEditar" appendTo="@(body)" modal="true" style="max-width: 90%;max-height: 90%;" dynamic="true" onShow="PF('tablaWidget').filter()" onHide="asignarUsuario()">
                 <h:form id="frmUsuarioEditar">
                     <div align="right">
-                        <p:commandButton rendered="#{personaBean.accionAdicional1}" title="Refrescar" actionListener="#{personaBean.refrescarUsuario()}" oncomplete="PF('tablaWidget').filter()" icon="ui-icon-refresh"/>
-                        <p:commandButton rendered="#{personaBean.accionAdicional2}" immediate="true" action="#{personaBean.crearUsuario()}" icon="ui-icon-document" title="Crear"/>
+                        <p:commandButton rendered="#{personaBean.accionAdicional1}" title="Refrescar" actionListener="#{personaBean.refrescarUsuario()}" oncomplete="PF('tablaWidget').filter()" icon="pi pi-sync " class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{personaBean.accionAdicional2}" immediate="true" action="#{personaBean.crearUsuario()}" icon="pi pi-file-o" class="boton-normal btn1" title="Crear"/>
                     </div>
                     <p:scrollPanel mode="native" style="max-height: 550px;">
                         <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="obj" value="#{personaBean.lazyUsuario}" rowKey="#{obj.id}"
-                                     rows="#{personaBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
+                                     rows="#{personaBean.tamanoPagina}" paginator="true" lazy="true" reflow="true" styleClass="tablaNueva"  />
                                      currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                                      paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                                      rowsPerPageTemplate="5,10,30,50,100" 
@@ -991,9 +1007,9 @@
                             <f:facet name="footer">
                                 <p:row>
                                     <p:column colspan="4" style="text-align: center">
-                                        <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true" style="width: 20%"/>
+                                       <p:commandButton value="Guardar" type="button" class="boton btn-azul" onclick="guardarRemote()" validateClient="true" style="width: 20%"/>
                                         <p:remoteCommand name="guardarRemote" action ="#{personaBean.guardarUsuario()}" update="panelCrear" />
-                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoUsuarioNuevo').hide()" immediate="true" style="margin-left: 5px; width: 20%"/>
+                                        <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoUsuarioNuevo').hide()" immediate="true" style="margin-left: 5px; width: 20%"/>
                                     </p:column>
                                 </p:row>
                             </f:facet>

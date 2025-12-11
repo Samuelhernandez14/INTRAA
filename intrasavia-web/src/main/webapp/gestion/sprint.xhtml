@@ -10,6 +10,25 @@
         <h:outputStylesheet name="css/modulo.css"/>
         <h:outputStylesheet name="css/gp.css"/>
         <h:outputScript name="js/calendar-localization.js"/>
+
+        <style>
+            .ui-panelgrid-footer{
+                width:100%;
+                margin:10px 0px;
+                position: fixed !important;
+                bottom: 0 !important;
+                left: 0;
+                width: 100%;
+            }
+            .ui-panelgrid-footer ui-widget-header{
+                width:100%;
+                margin:10px 0px;
+                position: fixed !important;
+                bottom: 0 !important;
+                left: 0;
+                width: 100%;
+            }
+        </style>
         <center>            
             <!-- Lista Inicial -->
             <h:form id="frmSprints">
@@ -19,8 +38,8 @@
                         <a href="sprint.xhtml"></a>
                     </f:facet>
                     <f:facet name="right">
-                        <p:commandButton rendered="#{gpSprintBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{gpSprintBean.refrescar()}" icon="ui-icon-refresh"/>
-                        <p:commandButton rendered="#{gpSprintBean.accionCrear}" title="Crear" actionListener="#{gpSprintBean.crear()}" icon="ui-icon-document"/>
+                        <p:commandButton rendered="#{gpSprintBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{gpSprintBean.refrescar()}" icon="pi pi-sync" class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{gpSprintBean.accionCrear}" title="Crear" actionListener="#{gpSprintBean.crear()}" icon="pi pi-file-o" class="boton-normal btn1"/>
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable var="obj" value="#{gpSprintBean.lazyGpSprint}" paginator="true" rows="#{gpSprintBean.tamanoPagina}" 
@@ -29,7 +48,7 @@
                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                              rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
                              widgetVar="tablaWidget"
-                             rowKey="#{obj.id}" reflow="true">
+                             rowKey="#{obj.id}" reflow="true" styleClass="tablaNueva"  >
 
 
                     <p:column headerText="Id" filterBy="#{obj.id}" style="text-align: center">
@@ -82,8 +101,7 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>
-                        <p:commandButton title="Ver" rendered="#{gpSprintBean.accionVer}" actionListener="#{gpSprintBean.ver(obj.id)}" icon="pi pi-search
-"/>
+                        <p:commandButton title="Ver" rendered="#{gpSprintBean.accionVer}" actionListener="#{gpSprintBean.ver(obj.id)}" icon="pi pi-search " class="boton-normal btn1"/>
                         <p:commandButton title="Editar" rendered="#{gpSprintBean.accionEditar}" actionListener="#{gpSprintBean.editar(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
                         <p:commandButton title="Borrar" rendered="#{gpSprintBean.accionBorrar}" action="#{gpSprintBean.borrar(obj.id)}" icon="pi pi-trash" class="boton-normal btn1">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
@@ -197,7 +215,7 @@
                                          emptyMessage="No se encontraron registros"
                                          currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                                          paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                                         rowsPerPageTemplate="5,10,30,50,100" reflow="true" scrollable="true" rows="5"
+                                         rowsPerPageTemplate="5,10,30,50,100" reflow="true" styleClass="tablaNueva"  scrollable="true" rows="5"
                                          style="text-align: center">
                                 <p:column headerText="Id" filterBy="#{solicitud.id}" sortBy="#{solicitud.id}">
                                     <f:facet name="filter">
@@ -245,9 +263,9 @@
                                 <p:row>
                                     <p:column colspan="4" style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center;">
-                                            <p:commandButton value="Guardar" type="button" onclick="guardarRemote();" validateClient="true"/>
+                                            <p:commandButton value="Guardar" type="button" class="boton btn-azul" onclick="guardarRemote();" validateClient="true"/>
                                             <p:remoteCommand name="guardarRemote" action="#{gpSprintBean.guardar}" update="frmCrear" oncomplete="PF('tablaCrearSolicitudes').clearFilters(); PF('dialogoCrear').hide();" />
-                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide(); PF('tablaCrearSolicitudes').clearFilters();" immediate="true" style="margin-left: 5px;"/>
+                                            <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoCrear').hide(); PF('tablaCrearSolicitudes').clearFilters();" immediate="true" style="margin-left: 5px;"/>
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
@@ -350,7 +368,7 @@
                                          emptyMessage="No se encontraron registros"
                                          currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                                          paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                                         rowsPerPageTemplate="5,10,30,50,100" reflow="true" rows="5" style="text-align: center">
+                                         rowsPerPageTemplate="5,10,30,50,100" reflow="true" styleClass="tablaNueva"   rows="5" style="text-align: center">
                                 <p:column headerText="Id" filterBy="#{solicitud.id}" sortBy="#{solicitud.id}">
                                     <f:facet name="filter">
                                         <p:inputText label="Id" style="width: 95%;" onchange="PF('tablaVerSolicitudes').filter()" />
@@ -392,7 +410,7 @@
                                 <p:row>
                                     <p:column colspan="4" style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center;">
-                                            <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide(); PF('tablaVerSolicitudes').clearFilters();" immediate="true" style="margin-left: 5px;"/>
+                                            <p:commandButton value="Salir" class="boton-normal btn1" type="button" onclick="PF('dialogoVer').hide(); PF('tablaVerSolicitudes').clearFilters();" immediate="true" style="margin-left: 5px;"/>
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
@@ -504,7 +522,7 @@
                                          emptyMessage="No se encontraron registros"
                                          currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                                          paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                                         rowsPerPageTemplate="5,10,30,50,100" reflow="true" rows="5" style="text-align: center">
+                                         rowsPerPageTemplate="5,10,30,50,100" reflow="true" styleClass="tablaNueva"  rows="5" style="text-align: center">
                                 <p:column headerText="Id" filterBy="#{solicitud.id}" sortBy="#{solicitud.id}">
                                     <f:facet name="filter">
                                         <p:inputText label="Id" style="width: 95%;" onchange="PF('tablaEditarSolicitudes').filter()" />
@@ -551,9 +569,9 @@
                                 <p:row>
                                     <p:column colspan="4" style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center;">
-                                            <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true"/>
+                                            <p:commandButton value="Modificar" type="button" class="boton btn-azul"   onclick="modificarRemote()" validateClient="true"/>
                                             <p:remoteCommand name="modificarRemote" action="#{gpSprintBean.modificar}" update="frmEditar" />
-                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px;"/>
+                                            <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px;"/>
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
@@ -567,10 +585,10 @@
                 <p:scrollPanel mode="native" style="height: 80vh">
                     <h:form id="frmSolicitudLista">
                         <div align="right">
-                            <p:commandButton title="Refrescar" actionListener="#{gpSprintBean.refrescarSolicitudes()}" oncomplete="PF('tablaWidgetSolicitudes').filter()" icon="ui-icon-refresh"/>
+                            <p:commandButton title="Refrescar" actionListener="#{gpSprintBean.refrescarSolicitudes()}" oncomplete="PF('tablaWidgetSolicitudes').filter()" icon="pi pi-sync"/>
                         </div>
                         <p:dataTable id="tablaRegistrosSolicitudes" widgetVar="tablaWidgetSolicitudes" var="solicitud" value="#{gpSprintBean.lazySolicitudes}" rowKey="#{solicitud.id}"
-                                     rows="#{gpSprintBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
+                                     rows="#{gpSprintBean.tamanoPagina}" paginator="true" lazy="true" reflow="true" styleClass="tablaNueva" 
                                      currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                                      paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                                      rowsPerPageTemplate="5,10,30,50,100" style="align-items: center"
