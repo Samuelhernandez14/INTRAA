@@ -52,11 +52,6 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
                     break;
                 case Url.ACCION_VER:
                     ver(bean);
-                    switch (bean.getDoAccion()) {
-                        case Url.ACCION_LISTAR:
-                            listarDias(bean);
-                            break;
-                    }
                     break;
                 case Url.ACCION_CREAR:
                     crear(bean);
@@ -103,13 +98,25 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
         try {
             int dailyId = bean.getObjeto().getId();
 
-            bean.getParamConsultaDias().setCantidadRegistros(getDailyDiaRemoto().consultarCantidadPorDaily(dailyId));
+            // Crear ParamConsulta limpio para pasar al remoto (evita pasar objetos JSF contaminados)
+            ParamConsulta pc = new ParamConsulta();
+            pc.setRegistrosPagina(bean.getParamConsultaDias().getRegistrosPagina());
+            pc.setPrimerRegistro(bean.getParamConsultaDias().getPrimerRegistro());
+            pc.setListaOrden(bean.getParamConsultaDias().getListaOrden());
 
-            bean.setListaDias(getDailyDiaRemoto().consultarListaPorDaily(
-                    dailyId,
-                    bean.getParamConsultaDias().getPrimerRegistro(),
-                    bean.getParamConsultaDias().getRegistrosPagina()
-            ));
+            if (pc.getFiltros() == null) {
+                pc.setFiltros(new HashMap<>());
+            } else {
+                // Copiar filtros existentes
+                pc.setFiltros(new HashMap<>(bean.getParamConsultaDias().getFiltros() != null
+                        ? bean.getParamConsultaDias().getFiltros() : new HashMap<>()));
+            }
+
+            // Setear el filtro de dailyId (SIN operador, el backend lo agrega)
+            pc.getFiltros().put("dailyDailyId", String.valueOf(dailyId));
+
+            bean.getParamConsultaDias().setCantidadRegistros(getDailyDiaRemoto().consultarCantidadPorDaily(dailyId));
+            bean.setListaDias(getDailyDiaRemoto().consultarListaPorDaily(dailyId, pc.getPrimerRegistro(), pc.getRegistrosPagina()));
 
         } catch (Exception e) {
             bean.addError("Error al cargar los días: " + e.getMessage());
@@ -128,6 +135,7 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
         try {
             DailyDailys daily = getDailyDailyRemoto().consultar(bean.getObjeto().getId());
             bean.setObjeto(daily);
+            listarDias(bean);
         } catch (Exception e) {
             bean.addError("Error al cargar la información del daily: " + e.getMessage());
         }
@@ -250,15 +258,20 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
             for (DailyDailys daily : bean.getRegistros()) {
                 boolean tieneRegistros = false;
 
+                // Usar parámetros primitivos (sin ParamConsulta - el remoto no los acepta)
                 List<DailyDia> dias = getDailyDiaRemoto().consultarListaPorDaily(daily.getId(), 0, Integer.MAX_VALUE);
+
                 if (dias != null && !dias.isEmpty()) {
                     for (DailyDia dia : dias) {
+                        // Usar ParamConsulta limpio para verificar registros
                         ParamConsulta pc = new ParamConsulta();
                         pc.setRegistrosPagina(Integer.MAX_VALUE);
+                        pc.setPrimerRegistro(0);
                         if (pc.getFiltros() == null) {
                             pc.setFiltros(new HashMap<>());
                         }
-                        pc.getFiltros().put("dailyDiasId", dia.getId().toString());
+                        // SIN operador, solo el valor/ID
+                        pc.getFiltros().put("dailyDiasId", String.valueOf(dia.getId()));
 
                         int cant = registroRemoto.consultarCantidadLista(pc);
                         if (cant > 0) {
@@ -267,7 +280,6 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
                         }
                     }
                 }
-
 
                 daily.setRegistros(!tieneRegistros);
             }

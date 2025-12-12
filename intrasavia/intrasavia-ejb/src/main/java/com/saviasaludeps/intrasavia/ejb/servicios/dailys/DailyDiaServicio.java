@@ -214,7 +214,7 @@ public class DailyDiaServicio extends GenericoServicio implements DailyDiaLocal,
 
     }
 
-    // En DailyDiaServicio.java - implementar métodos simples
+
     @Override
     public int consultarCantidadPorDaily(int dailyId) throws Exception {
         try {
