@@ -264,6 +264,7 @@ public class DailyRegistroBean extends Url {
     public void onDailyChange() {
         fechaSeleccionada = null;
         diaSeleccionado = 0;
+       
         validarDailyYDia();
     }
 

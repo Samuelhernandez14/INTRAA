@@ -52,11 +52,6 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
                     break;
                 case Url.ACCION_VER:
                     ver(bean);
-                    switch (bean.getDoAccion()) {
-                        case Url.ACCION_LISTAR:
-                            listarDias(bean);
-                            break;
-                    }
                     break;
                 case Url.ACCION_CREAR:
                     crear(bean);
@@ -103,13 +98,30 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
         try {
             int dailyId = bean.getObjeto().getId();
 
-            bean.getParamConsultaDias().setCantidadRegistros(getDailyDiaRemoto().consultarCantidadPorDaily(dailyId));
+            // Crear ParamConsulta limpio para pasar al remoto
+            ParamConsulta pc = new ParamConsulta();
+            pc.setRegistrosPagina(bean.getParamConsultaDias().getRegistrosPagina());
+            pc.setPrimerRegistro(bean.getParamConsultaDias().getPrimerRegistro());
 
-            bean.setListaDias(getDailyDiaRemoto().consultarListaPorDaily(
-                    dailyId,
-                    bean.getParamConsultaDias().getPrimerRegistro(),
-                    bean.getParamConsultaDias().getRegistrosPagina()
-            ));
+            // IMPORTANTE: Pasar los parámetros de ordenamiento
+            pc.setListaOrden(bean.getParamConsultaDias().getListaOrden());
+
+            if (pc.getFiltros() == null) {
+                pc.setFiltros(new HashMap<>());
+            } else {
+                pc.setFiltros(new HashMap<>(bean.getParamConsultaDias().getFiltros() != null
+                        ? bean.getParamConsultaDias().getFiltros() : new HashMap<>()));
+            }
+
+
+            pc.getFiltros().put("dailyDailyId", String.valueOf(dailyId));
+
+            bean.getParamConsultaDias().setCantidadRegistros(
+                    getDailyDiaRemoto().consultarCantidadPorDaily(dailyId)
+            );
+
+
+            bean.setListaDias(getDailyDiaRemoto().consultarListaPorDaily(dailyId, pc));
 
         } catch (Exception e) {
             bean.addError("Error al cargar los días: " + e.getMessage());
@@ -128,6 +140,7 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
         try {
             DailyDailys daily = getDailyDailyRemoto().consultar(bean.getObjeto().getId());
             bean.setObjeto(daily);
+            listarDias(bean);
         } catch (Exception e) {
             bean.addError("Error al cargar la información del daily: " + e.getMessage());
         }
@@ -244,21 +257,28 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
             if (bean.getRegistros() == null || bean.getRegistros().isEmpty()) {
                 return;
             }
-
             DailyRegistroRemoto registroRemoto = getDailyRegistroRemoto();
-
             for (DailyDailys daily : bean.getRegistros()) {
                 boolean tieneRegistros = false;
 
-                List<DailyDia> dias = getDailyDiaRemoto().consultarListaPorDaily(daily.getId(), 0, Integer.MAX_VALUE);
+                // Crear ParamConsulta para consultar días
+                ParamConsulta pcDias = new ParamConsulta();
+                pcDias.setRegistrosPagina(Integer.MAX_VALUE);
+                pcDias.setPrimerRegistro(0);
+                pcDias.setListaOrden(new HashMap<>());
+
+                List<DailyDia> dias = getDailyDiaRemoto().consultarListaPorDaily(daily.getId(), pcDias);
+
                 if (dias != null && !dias.isEmpty()) {
                     for (DailyDia dia : dias) {
+                        // Crear ParamConsulta para verificar registros
                         ParamConsulta pc = new ParamConsulta();
                         pc.setRegistrosPagina(Integer.MAX_VALUE);
+                        pc.setPrimerRegistro(0);
                         if (pc.getFiltros() == null) {
                             pc.setFiltros(new HashMap<>());
                         }
-                        pc.getFiltros().put("dailyDiasId", dia.getId().toString());
+                        pc.getFiltros().put("dailyDiasId", String.valueOf(dia.getId()));
 
                         int cant = registroRemoto.consultarCantidadLista(pc);
                         if (cant > 0) {
@@ -267,11 +287,8 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
                         }
                     }
                 }
-
-
                 daily.setRegistros(!tieneRegistros);
             }
-
         } catch (Exception ex) {
             bean.addError("Error al verificar registros asociados: " + ex.getMessage());
         }
