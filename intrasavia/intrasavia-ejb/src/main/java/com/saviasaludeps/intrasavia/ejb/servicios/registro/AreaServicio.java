@@ -51,6 +51,10 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
                         case "nombre":
                             strQuery += "AND a.nombre LIKE '" + (String) e.getValue() + "%' ";
                             break;
+                        case "persona.nombreCompleto":
+                            strQuery += "AND UPPER(a.personasId.nombreCompleto) LIKE UPPER('%" + ((String) e.getValue()) + "%') ";
+                            break;
+
                     }
                 }
             }
@@ -84,6 +88,9 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
                             break;
                         case "nombre":
                             strQuery += "AND a.nombre LIKE '" + (String) e.getValue() + "%' ";
+                            break;
+   case "persona.nombreCompleto":
+                            strQuery += "AND UPPER(a.personasId.nombreCompleto) LIKE UPPER('%" + ((String) e.getValue()) + "%') ";
                             break;
                     }
                 }
@@ -127,22 +134,22 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
         }
         return objRes;
     }
-    
+
     @Override
     public List<Area> consultarListaPersonaProyecto(int empresaId, int personaId) throws Exception {
         List<Area> listResult = new ArrayList();
         try {
             String strQuery = "SELECT DISTINCT a FROM GpProyectos p "
-                    + "INNER JOIN p.personasId per " 
-                    + "INNER JOIN per.areasId a " 
+                    + "INNER JOIN p.personasId per "
+                    + "INNER JOIN per.areasId a "
                     + "WHERE (a.empresasId.id = :empresa_id) "
                     + "AND (p.personasId.id = :persona_id "
                     + "OR p.personasIdCrea.id = :persona_id_crea) ";
             List<IntAreas> list = getEntityManager().createQuery(strQuery)
-                .setParameter("persona_id_crea", personaId)
-                .setParameter("persona_id", personaId)
-                .setParameter("empresa_id", empresaId)
-                .getResultList();
+                    .setParameter("persona_id_crea", personaId)
+                    .setParameter("persona_id", personaId)
+                    .setParameter("empresa_id", empresaId)
+                    .getResultList();
             for (IntAreas per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
@@ -250,7 +257,7 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
             List<IntAreas> list = getEntityManager().createQuery(strQuery)
                     .setParameter("empresa_id", empresaId)
                     .getResultList();
-            
+
             for (IntAreas per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
@@ -287,49 +294,49 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
         }
         return hashIntAreas;
     }
-    
+
     @Override
     public List<Area> consultarTodasFiltro(int empresaId, Integer areaId, Integer areaCargoId, Integer personaId) throws Exception {
         List<Area> listResult = new ArrayList();
         try {
             String strQuery = "SELECT DISTINCT ar.* FROM gp_tareas t "
-                        + "INNER JOIN gp_agrupadores a ON a.id= t.gp_agrupadores_id "
-                        + "INNER JOIN gp_proyectos p ON p.id = a.gp_proyectos_id " 
-                        + "INNER JOIN int_personas per "
-                        + "ON (per.areas_id = p.personas_id OR per.areas_id = p.personas_id_crea "
-                        + "OR t.personas_id_crea = p.personas_id) "
-                        + "INNER JOIN int_areas ar ON ar.personas_id = per.id "
-                        + "WHERE ar.empresas_id = :empresa_id ";
-            if (areaId!=null || areaCargoId!=null || areaCargoId!=null){
-                strQuery +="AND ( ";
+                    + "INNER JOIN gp_agrupadores a ON a.id= t.gp_agrupadores_id "
+                    + "INNER JOIN gp_proyectos p ON p.id = a.gp_proyectos_id "
+                    + "INNER JOIN int_personas per "
+                    + "ON (per.areas_id = p.personas_id OR per.areas_id = p.personas_id_crea "
+                    + "OR t.personas_id_crea = p.personas_id) "
+                    + "INNER JOIN int_areas ar ON ar.personas_id = per.id "
+                    + "WHERE ar.empresas_id = :empresa_id ";
+            if (areaId != null || areaCargoId != null || areaCargoId != null) {
+                strQuery += "AND ( ";
             }
-            if (areaId!=null){
+            if (areaId != null) {
                 strQuery += "ar.id = :area_id ";
             }
-            if (areaCargoId!=null){
+            if (areaCargoId != null) {
                 strQuery += "OR ar.id = :area_cargo_id ";
             }
-            if (personaId!=null) {
+            if (personaId != null) {
                 strQuery += "OR t.personas_id = :persona_tarea_id OR p.personas_id_crea = :persona_proyecto_crea OR t.personas_id_crea = :persona_tarea_crea ";
             }
-            if (areaId!=null || areaCargoId!=null || areaCargoId!=null){
-                strQuery +=") ";
+            if (areaId != null || areaCargoId != null || areaCargoId != null) {
+                strQuery += ") ";
             }
             strQuery += "ORDER BY ar.nombre ASC";
-            Query query = em.createNativeQuery(strQuery,IntAreas.class);
-            query.setParameter("empresa_id",empresaId);
-            if (areaId!=null){
-                query.setParameter("area_id",areaId);
+            Query query = em.createNativeQuery(strQuery, IntAreas.class);
+            query.setParameter("empresa_id", empresaId);
+            if (areaId != null) {
+                query.setParameter("area_id", areaId);
             }
-            if (areaCargoId!=null){
-                query.setParameter("area_cargo_id",areaCargoId);
+            if (areaCargoId != null) {
+                query.setParameter("area_cargo_id", areaCargoId);
             }
-            if (personaId!=null) {
-                query.setParameter("persona_id",personaId);
-                query.setParameter("persona_proyecto_crea",personaId);
-                query.setParameter("persona_tarea_crea",personaId);
+            if (personaId != null) {
+                query.setParameter("persona_id", personaId);
+                query.setParameter("persona_proyecto_crea", personaId);
+                query.setParameter("persona_tarea_crea", personaId);
             }
-             List<IntAreas> list = query.getResultList();
+            List<IntAreas> list = query.getResultList();
             for (IntAreas per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
@@ -406,7 +413,7 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
             List<IntAreas> list = getEntityManager().createQuery(strQuery)
                     .setParameter("personasId", idPersona)
                     .getResultList();
-            
+
             if (!list.isEmpty()) {
                 area = castEntidadNegocio(list.get(0));
             }
@@ -419,6 +426,5 @@ public class AreaServicio extends GenericoServicio implements AreaLocal, AreaRem
         }
         return area;
     }
-
 
 }

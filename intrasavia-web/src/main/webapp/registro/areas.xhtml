@@ -8,25 +8,25 @@
                 xmlns:p="http://primefaces.org/ui">
     <ui:define name="bodyJR"> 
         <h:outputStylesheet name="css/modulo.css"/>
-        
-            <style>
-                .ui-panelgrid-footer{
-                    width:100%;
-                    margin:10px 0px;
-                    position: fixed !important;
-                    bottom: 0 !important;
-                    left: 0;
-                    width: 100%;
-                }
-                .ui-panelgrid-footer ui-widget-header{
-                    width:100%;
-                    margin:10px 0px;
-                    position: fixed !important;
-                    bottom: 0 !important;
-                    left: 0;
-                    width: 100%;
-                }
-            </style>
+
+        <style>
+            .ui-panelgrid-footer{
+                width:100%;
+                margin:10px 0px;
+                position: fixed !important;
+                bottom: 0 !important;
+                left: 0;
+                width: 100%;
+            }
+            .ui-panelgrid-footer ui-widget-header{
+                width:100%;
+                margin:10px 0px;
+                position: fixed !important;
+                bottom: 0 !important;
+                left: 0;
+                width: 100%;
+            }
+        </style>
         <center>
             <!-- Listar -->
             <h:form id="frmAreas">
@@ -69,6 +69,12 @@
                             <p:inputText label="Nombre" maxlength="128" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
                         </f:facet>
                         <h:outputText value="#{obj.nombre}" />
+                    </p:column>
+                    <p:column headerText="Jefe Area" filterBy="#{obj.persona.nombreCompleto}" filterMatchMode="contains">
+                        <f:facet name="filter">
+                            <p:inputText label="Jefe Area" maxlength="128" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.persona.nombreCompleto}" />
                     </p:column>
                     <p:column headerText="Descripcion">
                         <h:outputText value="#{obj.descripcionCorto}" />
@@ -207,7 +213,7 @@
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
-                                   <p:commandButton value="Guardar" type="button" class="boton btn-azul" onclick="guardarRemote()" validateClient="true"/>
+                                    <p:commandButton value="Guardar" type="button" class="boton btn-azul" onclick="guardarRemote()" validateClient="true"/>
                                     <p:remoteCommand name="guardarRemote" action ="#{areaBean.guardar}" update="panelCrear"/>
                                     <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoCrear').hide()" immediate="true"/>
                                 </p:column>
@@ -218,7 +224,7 @@
             </p:dialog>
             <!-- Editar -->
             <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" draggable="false" resizable="false"
-                     styleClass="fullscreen-dialog" closable="true">
+                      styleClass="fullscreen-dialog" closable="true">
                 <h:form id="frmEditar">
                     <p:panelGrid id="panelEditar">
                         <p:row>
