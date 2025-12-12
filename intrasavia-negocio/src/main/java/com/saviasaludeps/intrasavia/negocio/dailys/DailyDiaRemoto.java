@@ -69,6 +69,6 @@ public interface DailyDiaRemoto {
 
     int consultarCantidadPorDaily(int dailyId) throws Exception;
 
-    List<DailyDia> consultarListaPorDaily(int dailyId, int primerRegistro, int registrosPagina) throws Exception;
+    List<DailyDia> consultarListaPorDaily(int dailyId, ParamConsulta pc ) throws Exception;
 
 }

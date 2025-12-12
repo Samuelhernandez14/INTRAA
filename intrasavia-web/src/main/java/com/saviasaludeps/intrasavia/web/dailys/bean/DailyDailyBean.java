@@ -133,7 +133,9 @@ public class DailyDailyBean extends Url {
 
                 @Override
                 public int count(Map<String, FilterMeta> filterBy) {
-                    return getParamConsultaDias().getCantidadRegistros();
+                    int bd = (getParamConsultaDias() != null) ? getParamConsultaDias().getCantidadRegistros() : 0;
+                    int nuevos = (diasNuevos != null) ? diasNuevos.size() : 0;
+                    return bd + nuevos;
                 }
 
                 @Override
@@ -145,8 +147,39 @@ public class DailyDailyBean extends Url {
                     refrescarDias();
                     listaDias = getListaDias();
 
-                    setRowCount(getParamConsultaDias().getCantidadRegistros());
-                    return listaDias != null ? listaDias : new ArrayList<>();
+                    int totalBD = (getParamConsultaDias() != null) ? getParamConsultaDias().getCantidadRegistros() : 0;
+                    int totalNuevos = (diasNuevos != null) ? diasNuevos.size() : 0;
+                    int total = totalBD + totalNuevos;
+
+                    int start = primerRegistro;
+                    int end = primerRegistro + registrosPagina;
+
+                    List<DailyDia> resultado = new ArrayList<>();
+
+                    if (start < totalBD) {
+                        if (listaDias != null && !listaDias.isEmpty()) {
+                            resultado.addAll(listaDias);
+                        }
+                        if (end > totalBD && totalNuevos > 0) {
+                            int newStart = Math.max(0, start - totalBD);
+                            int newEnd = Math.min(totalNuevos, end - totalBD);
+                            if (newStart < newEnd) {
+                                resultado.addAll(diasNuevos.subList(newStart, newEnd));
+                            }
+                        }
+                    } else {
+                        if (totalNuevos > 0) {
+                            int newStart = start - totalBD;
+                            int newEnd = Math.min(totalNuevos, end - totalBD);
+                            if (newStart < newEnd) {
+                                resultado.addAll(diasNuevos.subList(newStart, newEnd));
+                            }
+                        }
+                    }
+
+                    setRowCount(total);
+                    this.dias2 = resultado;
+                    return resultado;
 
                 }
 
@@ -183,25 +216,18 @@ public class DailyDailyBean extends Url {
     }
 
     public void refrescarDias() {
-        // Para listar los días debemos indicar que estamos en contexto de EDITAR
-        // y pedir la acción de LISTAR de días (doAccion). Así el servicio
-        // ejecutará listarDias(this).
         super.setAccion(Url.ACCION_EDITAR);
         super.setDoAccion(Url.ACCION_LISTAR);
         getDailyDailyServicio().Accion(this);
     }
 
-    /**
-     * Método invocado desde la vista al cerrar el diálogo de ver/editar.
-     * Pone el primer registro en 0 y recarga la lista de días.
-     */
+
     public void resetPaginaDias() {
         try {
             if (this.paramConsultaDias == null) {
                 this.paramConsultaDias = new ParamConsulta();
             }
             this.paramConsultaDias.setPrimerRegistro(0);
-            // Forzar recarga
             refrescarDias();
         } catch (Exception e) {
             addError("Error al reiniciar paginador de días: " + e.getMessage());

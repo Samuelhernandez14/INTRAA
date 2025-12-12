@@ -85,7 +85,7 @@ public class DailyDiaServicio extends GenericoServicio implements DailyDiaLocal,
                             strQuery += " AND d.intAreasId.id " + (String) e.getValue() + " ";
                             break;
                         case "dailyDailyId":
-                            strQuery += " AND d.dailyDailyId = " +  e.getValue().toString() + " ";
+                            strQuery += " AND d.dailyDailyId = " + e.getValue().toString() + " ";
                             break;
                     }
                 }
@@ -214,7 +214,6 @@ public class DailyDiaServicio extends GenericoServicio implements DailyDiaLocal,
 
     }
 
-
     @Override
     public int consultarCantidadPorDaily(int dailyId) throws Exception {
         try {
@@ -231,33 +230,61 @@ public class DailyDiaServicio extends GenericoServicio implements DailyDiaLocal,
     }
 
     @Override
-    public List<DailyDia> consultarListaPorDaily(int dailyId, int primerRegistro, int registrosPagina) throws Exception {
+    public List<DailyDia> consultarListaPorDaily(int dailyId, ParamConsulta pc) throws Exception {
         List<DailyDia> listResult = new ArrayList<>();
         try {
-            String strQuery = "FROM DailyDias d WHERE d.dailyDailyId.id = :dailyId ORDER BY d.fecha DESC";
+            String orderBy = "d.fecha DESC"; 
 
+            if (pc.getListaOrden() != null && !pc.getListaOrden().isEmpty()) {
+                StringBuilder orderClause = new StringBuilder();
+                for (Map.Entry<String, String> entry : pc.getListaOrden().entrySet()) {
+                    String campo = entry.getKey();
+                    String orden = entry.getValue();
+
+                    if (orderClause.length() > 0) {
+                        orderClause.append(", ");
+                    }
+
+                    String campoEntidad = mapearCampo(campo);
+                    orderClause.append(campoEntidad).append(" ").append(orden);
+                }
+
+                if (orderClause.length() > 0) {
+                    orderBy = orderClause.toString();
+                }
+            }
+
+            String strQuery = "FROM DailyDias d WHERE d.dailyDailyId.id = :dailyId ORDER BY " + orderBy;
             Query query = getEntityManager().createQuery(strQuery);
             query.setParameter("dailyId", dailyId);
 
             // Aplicar paginación
-            if (registrosPagina > 0) {
-                query.setFirstResult(primerRegistro);
-                query.setMaxResults(registrosPagina);
+            if (pc.getRegistrosPagina() > 0) {
+                query.setFirstResult(pc.getPrimerRegistro());
+                query.setMaxResults(pc.getRegistrosPagina());
             }
 
             List<DailyDias> list = query.getResultList();
-
             for (DailyDias per : list) {
                 DailyDia dailyDia = castEntidadNegocio(per);
                 listResult.add(dailyDia);
             }
-
         } catch (Exception e) {
             System.err.println("Error consultando lista por daily: " + e.getMessage());
         } finally {
             cerrarEntityManager();
         }
         return listResult;
+    }
+
+    private String mapearCampo(String campoFrontend) {
+        switch (campoFrontend) {
+            case "fecha":
+                return "d.fecha";
+
+            default:
+                return "d.fecha";
+        }
     }
 
     public static DailyDia castEntidadNegocio(DailyDias per) {
