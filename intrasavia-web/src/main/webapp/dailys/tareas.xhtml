@@ -333,6 +333,9 @@
             <!-- Dialogo Ver  -->
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  draggable="false" resizable="false"
                       styleClass="fullscreen-dialog" closable="true" dynamic="true">
+                <h:form class="frmAuditoria" style="text-align: right;">
+                    <p:commandButton id="auditoria" class="boton-normal btn1" action="#{dailyTareaBean.getAuditoria(dailyTareaBean.objeto.auditoriaStrHTML)}" icon="pi pi-comment" title="Auditoria" />
+                </h:form>
                 <h:form id="frmVer">
                     <p:panel id="pTarea" header="Tarea" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                         <p:panelGrid id="panelTarea" style="width:100%;margin:10px 0px;">
@@ -414,6 +417,9 @@
             <!-- Dialogo Editar -->
             <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true"  draggable="false" resizable="false"
                       styleClass="fullscreen-dialog" closable="true" dynamic="true">
+                <h:form class="frmAuditoria" style="text-align: right;">
+                    <p:commandButton id="auditoria" class="boton-normal btn1" action="#{dailyTareaBean.getAuditoria(dailyTareaBean.objeto.auditoriaStrHTML)}" icon="pi pi-comment" title="Auditoria" />
+                </h:form>
                 <h:form id="frmEditar">
                     <p:panel id="pTarea" header="Tarea" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                         <p:panelGrid id="panelTarea" style="width:100%;margin:10px 0px;">

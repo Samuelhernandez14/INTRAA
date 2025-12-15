@@ -192,9 +192,9 @@ public class Url implements Serializable {
             this.errores.add(error);
         }
     }
-    
+
     public void addErrores(List<String> lista) {
-        for(String msg : lista){
+        for (String msg : lista) {
             addError(msg);
         }
     }
@@ -487,6 +487,16 @@ public class Url implements Serializable {
         au.setUsuarioModifica(getConexion().getUsuario().getUsuarioNombre());
         au.setTerminalModifica(getConexion().getIp());
         au.setFechaHoraModifica(new Date());
+    }
+
+    public void getAuditoria(String str) {
+        if (str != null && !str.equals("")) {
+            String[] strs = str.split("&&");
+            FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_WARN, "CREACIÓN", strs[0]));
+            if (strs.length > 1) {
+                FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_WARN, "ÚLTIMA EDICIÓN", strs[1]));
+            }
+        }
     }
 
     public ParamConsulta getParamConsulta() {

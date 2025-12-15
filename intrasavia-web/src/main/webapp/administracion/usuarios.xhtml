@@ -108,6 +108,7 @@
                         <p:commandButton rendered="#{usuarioBean.accionBorrar}" title="Borrar" action="#{usuarioBean.borrar(obj.id)}" icon="pi pi-trash" class="boton-normal btn1">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
+
                     </p:column>
                 </p:dataTable>
                 <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
@@ -118,6 +119,9 @@
             <!-- Ver -->
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" draggable="false" resizable="false"
                       styleClass="fullscreen-dialog" closable="false">
+                <h:form class="frmAuditoria" style="text-align: right;">
+                    <p:commandButton id="auditoria" class="boton-normal btn1" action="#{usuarioBean.getAuditoria(usuarioBean.objeto.auditoriaStrHTML)}" icon="pi pi-comment" title="Auditoria" />
+                </h:form>
                 <h:form id="frmVer">
                     <p:panelGrid id="panelVer">
                         <p:row>
@@ -295,7 +299,7 @@
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
-                                   <p:commandButton value="Guardar" type="button" class="boton btn-azul" onclick="guardarRemote()" validateClient="true" styleClass="boton btn-azul"
+                                    <p:commandButton value="Guardar" type="button" class="boton btn-azul" onclick="guardarRemote()" validateClient="true" styleClass="boton btn-azul"
                                                      />
                                     <p:remoteCommand name="guardarRemote" action ="#{usuarioBean.guardar}" update="panelCrear"/>
                                     <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoCrear').hide()" immediate="true" styleClass="boton btn-rojo"
@@ -309,6 +313,9 @@
             <!-- Editar -->
             <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" draggable="false" resizable="false"
                       styleClass="fullscreen-dialog" closable="false">
+                <h:form class="frmAuditoria" style="text-align: right;">
+                    <p:commandButton id="auditoria" class="boton-normal btn1" action="#{usuarioBean.getAuditoria(usuarioBean.objeto.auditoriaStrHTML)}" icon="pi pi-comment" title="Auditoria" />
+                </h:form>
                 <h:form id="frmEditar">
                     <p:panelGrid id="panelEditar">
                         <p:row>

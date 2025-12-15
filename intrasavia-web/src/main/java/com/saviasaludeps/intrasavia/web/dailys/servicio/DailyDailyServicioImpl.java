@@ -113,13 +113,11 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
                         ? bean.getParamConsultaDias().getFiltros() : new HashMap<>()));
             }
 
-
             pc.getFiltros().put("dailyDailyId", String.valueOf(dailyId));
 
             bean.getParamConsultaDias().setCantidadRegistros(
                     getDailyDiaRemoto().consultarCantidadPorDaily(dailyId)
             );
-
 
             bean.setListaDias(getDailyDiaRemoto().consultarListaPorDaily(dailyId, pc));
 
@@ -149,6 +147,9 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
     private void guardar(DailyDailyBean bean) {
         try {
             bean.auditoriaGuardar(bean.getObjeto());
+            bean.getObjeto().setUsuarioCrea(bean.getConexion().getUsuario().getUsuarioNombre());
+            bean.getObjeto().setTerminalCrea(bean.getConexion().getIp());
+            bean.getObjeto().setFechaHoraCrea(new Date());
             int dailyId = getDailyDailyRemoto().insertar(bean.getObjeto());
             bean.getObjeto().setId(dailyId);
             if (bean.getDiasNuevos() != null && !bean.getDiasNuevos().isEmpty()) {
@@ -225,6 +226,9 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
     private void modificar(DailyDailyBean bean) {
         try {
             bean.auditoriaModificar(bean.getObjeto());
+            bean.getObjeto().setUsuarioModifica(bean.getConexion().getUsuario().getUsuarioNombre());
+            bean.getObjeto().setTerminalModifica(bean.getConexion().getIp());
+            bean.getObjeto().setFechaHoraModifica(new Date());
             getDailyDailyRemoto().actualizar(bean.getObjeto());
             bean.addMensaje("Se actualizó un registro de manera exitosa");
             if (bean.getDiasNuevos() != null && !bean.getDiasNuevos().isEmpty()) {

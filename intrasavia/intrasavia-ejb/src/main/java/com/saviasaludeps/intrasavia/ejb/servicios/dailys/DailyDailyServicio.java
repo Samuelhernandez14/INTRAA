@@ -236,9 +236,11 @@ public class DailyDailyServicio extends GenericoServicio implements DailyDailyLo
         obj.setPeriodicidad(per.getPeriodicidad());
         obj.setFechaHoraCrea(per.getFechaHoraCrea());
         obj.setTerminalCrea(per.getTerminalCrea());
+        obj.setUsuarioCrea(per.getUsuarioCrea());
         obj.setUsuarioModifica(per.getUsuarioModifica());
         obj.setFechaHoraCrea(per.getFechaHoraCrea());
         obj.setTerminalModifica(per.getTerminalModifica());
+        obj.setFechaHoraModifica(per.getFechaHoraModifica());
         return obj;
     }
 

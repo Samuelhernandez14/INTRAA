@@ -283,6 +283,8 @@ public class DailyTareaServicio extends GenericoServicio implements DailyTareaLo
         obj.setFechaHoraCrea(per.getFechaHoraCrea());
         obj.setTerminalModifica(per.getTerminalModifica());
         obj.setFechaHoraModifica(per.getFechaHoraModifica());
+        obj.setUsuarioCrea(per.getUsuarioCrea());
+
         return obj;
     }
 
