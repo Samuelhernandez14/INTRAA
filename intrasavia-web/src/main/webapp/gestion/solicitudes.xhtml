@@ -180,6 +180,9 @@
             <!-- Ver -->
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" draggable="false" resizable="false"
                       styleClass="fullscreen-dialog" closable="true">
+                <h:form class="frmAuditoria" style="text-align: right;">
+                    <p:commandButton id="auditoria" class="boton-normal btn1" action="#{solicitudBean.getAuditoria(solicitudBean.objeto.auditoriaStrHTML)}" icon="pi pi-comment" title="Auditoria" />
+                </h:form>
                 <h:form id="frmVer">
                     <p:scrollPanel mode="native" style="height:80vh">
                         <p:panelGrid id="panelVer" style="width: 100%;">
@@ -741,6 +744,9 @@
             <!-- Editar -->
             <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" draggable="false" resizable="false"
                       styleClass="fullscreen-dialog" closable="true">
+                <h:form class="frmAuditoria" style="text-align: right;">
+                    <p:commandButton id="auditoria" class="boton-normal btn1" action="#{solicitudBean.getAuditoria(solicitudBean.objeto.auditoriaStrHTML)}" icon="pi pi-comment" title="Auditoria" />
+                </h:form>
                 <h:form id="frmEditar">
                     <p:scrollPanel mode="native" style="height:80vh">
                         <p:panelGrid id="panelEditar" style="width: 100%;">

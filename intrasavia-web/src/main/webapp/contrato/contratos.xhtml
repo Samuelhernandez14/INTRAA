@@ -130,6 +130,9 @@
             <!-- Ver -->
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" draggable="false" resizable="false"
                       styleClass="fullscreen-dialog" closable="true">
+                <h:form class="frmAuditoria" style="text-align: right;">
+                    <p:commandButton id="auditoria" class="boton-normal btn1" action="#{contratoBean.getAuditoria(contratoBean.objeto.auditoriaStrHTML)}" icon="pi pi-comment" title="Auditoria" />
+                </h:form>
                 <h:form id="frmVer">
                     <p:panelGrid id="panelVer">
                         <p:row>
@@ -320,6 +323,9 @@
             <!-- Editar -->
             <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" draggable="false" resizable="false"
                       styleClass="fullscreen-dialog" closable="true">
+                <h:form class="frmAuditoria" style="text-align: right;">
+                    <p:commandButton id="auditoria" class="boton-normal btn1" action="#{contratoBean.getAuditoria(contratoBean.objeto.auditoriaStrHTML)}" icon="pi pi-comment" title="Auditoria" />
+                </h:form>
                 <h:form id="frmEditar">
                     <p:panelGrid id="panelEditar">
                         <p:row>

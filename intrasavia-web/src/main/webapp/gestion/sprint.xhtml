@@ -117,6 +117,7 @@
             <!-- Crear -->
             <p:dialog header="Crear" widgetVar="dialogoCrear" draggable="false" resizable="false"
                       styleClass="fullscreen-dialog" closable="true" appendTo="@(body)" modal="true" dynamic="true">
+
                 <h:form id="frmCrear" style="height: 100vh">    
                     <p:scrollPanel mode="native" style="height: 80vh">                    
                         <p:panel id="pCrearSprint" header="Sprint" style="margin-bottom:10px;" collapsed="false" toggleable="true">
@@ -281,6 +282,9 @@
             <!-- Ver -->
             <p:dialog header="Ver" widgetVar="dialogoVer" draggable="false" resizable="false"
                       styleClass="fullscreen-dialog" closable="true" appendTo="@(body)" modal="true" dynamic="true">
+                <h:form class="frmAuditoria" style="text-align: right;">
+                    <p:commandButton id="auditoria" class="boton-normal btn1" action="#{gpSprintBean.getAuditoria(gpSprintBean.objeto.auditoriaStrHTML)}" icon="pi pi-comment" title="Auditoria" />
+                </h:form>
                 <h:form id="frmVer">
                     <p:scrollPanel mode="native" style="height: 80vh">
                         <p:panel id="pVerSprint" header="Sprint" style="margin-bottom:10px;" collapsed="false" toggleable="true">
@@ -422,6 +426,9 @@
             <!-- Editar -->
             <p:dialog header="Editar" widgetVar="dialogoEditar" draggable="false" resizable="false"
                       styleClass="fullscreen-dialog" closable="true" appendTo="@(body)" modal="true" dynamic="true">
+                <h:form class="frmAuditoria" style="text-align: right;">
+                    <p:commandButton id="auditoria" class="boton-normal btn1" action="#{gpSprintBean.getAuditoria(gpSprintBean.objeto.auditoriaStrHTML)}" icon="pi pi-comment" title="Auditoria" />
+                </h:form>
                 <h:form id="frmEditar">
                     <p:scrollPanel mode="native" style="height: 80vh">
                         <p:panel id="pEditarSprint" header="Sprint" style="margin-bottom:10px;" collapsed="false" toggleable="true">

@@ -16,7 +16,7 @@
                         <span title="#{contratoIpsBean.modulo.descripcion}">#{contratoIpsBean.modulo.nombre}</span>
                     </f:facet>
                     <f:facet name="right">
-                        <p:commandButton rendered="#{contratoIpsBean.accionAdicional8}" title="Extaer" actionListener="#{contratoIpsBean.verExtraer()}" icon=" ui-icon-document"/>
+                        <p:commandButton rendered="#{contratoIpsBean.accionAdicional8}" title="Extaer" actionListener="#{contratoIpsBean.verExtraer()}" icon="pi pi-file-o" class="boton-normal btn1"/>
                         <p:commandButton rendered="#{contratoIpsBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{contratoIpsBean.refrescar()}" icon="pi pi-sync " class="boton-normal btn1"/>
                     </f:facet>
                 </p:toolbar>
@@ -35,14 +35,13 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
-                        <p:commandButton rendered="#{contratoIpsBean.accionVer}" title="Ver" actionListener="#{contratoIpsBean.ver(obj.id)}" icon="ui-icon-script"/>
-                        <p:commandButton rendered="#{contratoIpsBean.accionAdicional1}" title="Ver Detalle Servicios" actionListener="#{contratoIpsBean.verServiciosDetalle(obj.id)}" icon="ui-icon-bullet"/>
-                        <p:commandButton rendered="#{contratoIpsBean.accionAdicional2}" title="Ver Servicios Habilitados" actionListener="#{contratoIpsBean.verServicios(obj.id)}" icon="ui-icon-check"/>
-                        <p:commandButton rendered="#{contratoIpsBean.accionAdicional3}" title="Ver Cobertura" actionListener="#{contratoIpsBean.verCobertura(obj.id)}" icon="pi pi-search
-"/>
-                        <p:commandButton rendered="#{contratoIpsBean.accionAdicional4}" title="Ver IPS" actionListener="#{contratoIpsBean.verIPS(obj.id)}" icon="ui-icon-plusthick"/>
-                        <p:commandButton rendered="#{contratoIpsBean.accionAdicional5}" title="Archivos anexos" actionListener="#{contratoIpsBean.verArchivosAnexos(obj.id)}" icon="ui-icon-lightbulb"/>
-                        <p:commandButton rendered="#{contratoIpsBean.accionAdicional6}" title="Cobertura por municipios" actionListener="#{contratoIpsBean.verCoberturaMunicipios(obj.id)}" icon=" ui-icon-pin-s"/>
+                        <p:commandButton rendered="#{contratoIpsBean.accionVer}" title="Ver" actionListener="#{contratoIpsBean.ver(obj.id)}" icon="ui-icon-script" class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{contratoIpsBean.accionAdicional1}" title="Ver Detalle Servicios" actionListener="#{contratoIpsBean.verServiciosDetalle(obj.id)}" icon="pi pi-circle-fill" class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{contratoIpsBean.accionAdicional2}" title="Ver Servicios Habilitados" actionListener="#{contratoIpsBean.verServicios(obj.id)}" icon="pi pi-check-circle" class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{contratoIpsBean.accionAdicional3}" title="Ver Cobertura" actionListener="#{contratoIpsBean.verCobertura(obj.id)}" icon="pi pi-search" class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{contratoIpsBean.accionAdicional4}" title="Ver IPS" actionListener="#{contratoIpsBean.verIPS(obj.id)}" icon="pi pi-plus" class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{contratoIpsBean.accionAdicional5}" title="Archivos anexos" actionListener="#{contratoIpsBean.verArchivosAnexos(obj.id)}" icon="pi pi-lightbulb" class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{contratoIpsBean.accionAdicional6}" title="Cobertura por municipios" actionListener="#{contratoIpsBean.verCoberturaMunicipios(obj.id)}" icon=" pi pi-map-marker" class="boton-normal btn1"/>
 
                     </p:column>
 

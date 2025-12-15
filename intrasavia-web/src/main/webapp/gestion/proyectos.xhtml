@@ -10,24 +10,24 @@
         <h:outputStylesheet name="css/modulo.css"/>
         <h:outputScript name="js/calendar-localization.js"/>
         <h:outputStylesheet name="css/gp.css"/>
-                    <style>
-                .ui-panelgrid-footer{
-                    width:100%;
-                    margin:10px 0px;
-                    position: fixed !important;
-                    bottom: 0 !important;
-                    left: 0;
-                    width: 100%;
-                }
-                .ui-panelgrid-footer ui-widget-header{
-                    width:100%;
-                    margin:10px 0px;
-                    position: fixed !important;
-                    bottom: 0 !important;
-                    left: 0;
-                    width: 100%;
-                }
-            </style>
+        <style>
+            .ui-panelgrid-footer{
+                width:100%;
+                margin:10px 0px;
+                position: fixed !important;
+                bottom: 0 !important;
+                left: 0;
+                width: 100%;
+            }
+            .ui-panelgrid-footer ui-widget-header{
+                width:100%;
+                margin:10px 0px;
+                position: fixed !important;
+                bottom: 0 !important;
+                left: 0;
+                width: 100%;
+            }
+        </style>
         <center>
             <!-- Listar -->
             <h:form id="frmProyectos">
@@ -48,76 +48,76 @@
                              widgetVar="tablaWidget"
                              rowKey="#{obj.id}" reflow="true" styleClass="tablaNueva">
 
-                <p:column headerText="Nombre" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}">
-                    <f:facet name="filter">
-                        <p:inputText label="Nombre" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
-                    </f:facet>
-                    <h:outputText value="#{obj.nombre}" title="#{obj.descripcion}"/>
-                </p:column>
+                    <p:column headerText="Nombre" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}">
+                        <f:facet name="filter">
+                            <p:inputText label="Nombre" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.nombre}" title="#{obj.descripcion}"/>
+                    </p:column>
 
-                <p:column headerText="Area" filterBy="#{obj.area.id}">
-                    <f:facet name="filter">
-                        <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
-                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                            <f:selectItems value="#{proyectoBean.listaAreasFiltro}" var="area" itemValue="#{area.id}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
-                        </p:selectOneMenu>
-                    </f:facet>
-                    <h:outputText value="#{obj.area.nombre}" title="#{obj.area.descripcion}"/>
-                </p:column>
+                    <p:column headerText="Area" filterBy="#{obj.area.id}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{proyectoBean.listaAreasFiltro}" var="area" itemValue="#{area.id}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.area.nombre}" title="#{obj.area.descripcion}"/>
+                    </p:column>
 
-                <p:column headerText="Responsable" filterBy="#{obj.persona.id}">
-                    <f:facet name="filter">
-                        <p:selectOneMenu id="responsable" onchange="PF('tablaWidget').filter()" style="width:95%" filter="true" filterMatchMode="contains">
-                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
-                            <f:selectItems value="#{proyectoBean.listaPersonasFiltro}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona.id}" />
-                            <p:column>
-                                <f:facet name="header">
-                                    <h:outputText value="Nombre de la persona"/>
-                                </f:facet>
-                                <h:outputText value="#{p.nombreCompleto}" />
-                            </p:column>
-                        </p:selectOneMenu>
-                    </f:facet>
-                    <h:outputText value="#{obj.persona.nombreCompleto}" title="#{obj.persona.documento}"/>
-                </p:column>
+                    <p:column headerText="Responsable" filterBy="#{obj.persona.id}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu id="responsable" onchange="PF('tablaWidget').filter()" style="width:95%" filter="true" filterMatchMode="contains">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{proyectoBean.listaPersonasFiltro}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona.id}" />
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="Nombre de la persona"/>
+                                    </f:facet>
+                                    <h:outputText value="#{p.nombreCompleto}" />
+                                </p:column>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.persona.nombreCompleto}" title="#{obj.persona.documento}"/>
+                    </p:column>
 
-                <p:column headerText="Estado" filterBy="#{obj.estado}">
-                    <f:facet name="filter">
-                        <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
-                            <f:selectItem itemLabel=" --" itemValue="#{null}" noSelectionOption="true" />
-                            <f:selectItem itemLabel="Pendiente" itemValue="0" />
-                            <f:selectItem itemLabel="En proceso" itemValue="1"/>
-                            <f:selectItem itemLabel="Suspendido" itemValue="2"/>
-                            <f:selectItem itemLabel="Finalizado" itemValue="3"/>
-                            <f:selectItem itemLabel="Cancelado" itemValue="4"/>
-                        </p:selectOneMenu>
-                    </f:facet>
-                    <h:outputText title="#{obj.estadoStr}" value="#{obj.estadoStr}"/>
-                </p:column>
+                    <p:column headerText="Estado" filterBy="#{obj.estado}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
+                                <f:selectItem itemLabel=" --" itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItem itemLabel="Pendiente" itemValue="0" />
+                                <f:selectItem itemLabel="En proceso" itemValue="1"/>
+                                <f:selectItem itemLabel="Suspendido" itemValue="2"/>
+                                <f:selectItem itemLabel="Finalizado" itemValue="3"/>
+                                <f:selectItem itemLabel="Cancelado" itemValue="4"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText title="#{obj.estadoStr}" value="#{obj.estadoStr}"/>
+                    </p:column>
 
-                <p:column headerText="Avance" >
-                    <h:outputText title="#{obj.avance}%" value="#{obj.avance}%"/>
-                </p:column>
+                    <p:column headerText="Avance" >
+                        <h:outputText title="#{obj.avance}%" value="#{obj.avance}%"/>
+                    </p:column>
 
-                <p:column headerText="Inicio" sortBy="#{obj.fechaInicio}">
-                    <h:outputText value="#{obj.fechaInicio}" title="#{obj.fechaInicio} - #{obj.fechaInicioReal}">
-                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
-                    </h:outputText>
-                </p:column>
+                    <p:column headerText="Inicio" sortBy="#{obj.fechaInicio}">
+                        <h:outputText value="#{obj.fechaInicio}" title="#{obj.fechaInicio} - #{obj.fechaInicioReal}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
 
-                <p:column headerText="Fin" sortBy="#{obj.fechaFin}">
-                    <h:outputText value="#{obj.fechaFin}" title="#{obj.fechaFin} - #{obj.fechaFinReal}">
-                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
-                    </h:outputText>
-                </p:column>
+                    <p:column headerText="Fin" sortBy="#{obj.fechaFin}">
+                        <h:outputText value="#{obj.fechaFin}" title="#{obj.fechaFin} - #{obj.fechaFinReal}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                        </h:outputText>
+                    </p:column>
 
-                <p:column style="text-align: center;">
-                    <f:facet name="header">
-                        <h:outputText value="Acciones"/>
-                    </f:facet>    
-                    <p:commandButton rendered="#{proyectoBean.accionVer}" title="Ver" actionListener="#{proyectoBean.ver(obj.id)}" icon="pi pi-search" class="boton-normal btn1"/>
-                    <p:commandButton rendered="#{proyectoBean.accionEditar}" title="Editar" actionListener="#{proyectoBean.editar(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
-                </p:column>
+                    <p:column style="text-align: center;">
+                        <f:facet name="header">
+                            <h:outputText value="Acciones"/>
+                        </f:facet>    
+                        <p:commandButton rendered="#{proyectoBean.accionVer}" title="Ver" actionListener="#{proyectoBean.ver(obj.id)}" icon="pi pi-search" class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{proyectoBean.accionEditar}" title="Editar" actionListener="#{proyectoBean.editar(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
+                    </p:column>
 
                 </p:dataTable>
                 <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
@@ -128,6 +128,9 @@
             <!-- Ver -->
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  draggable="false" resizable="false"
                       styleClass="fullscreen-dialog" closable="true" dynamic="true">
+                <h:form class="frmAuditoria" style="text-align: right;">
+                    <p:commandButton id="auditoria" class="boton-normal btn1" action="#{proyectoBean.getAuditoria(proyectoBean.objeto.auditoriaStrHTML)}" icon="pi pi-comment" title="Auditoria" />
+                </h:form>
                 <p:scrollPanel mode="native" style="height: 80vh">
                     <h:form id="frmVer">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;">
@@ -399,6 +402,9 @@
             <!-- Editar -->
             <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" draggable="false" resizable="false"
                       styleClass="fullscreen-dialog" closable="true" dynamic="true">
+                <h:form class="frmAuditoria" style="text-align: right;">
+                    <p:commandButton id="auditoria" class="boton-normal btn1" action="#{proyectoBean.getAuditoria(proyectoBean.objeto.auditoriaStrHTML)}" icon="pi pi-comment" title="Auditoria" />
+                </h:form>
                 <p:scrollPanel mode="native" style="height: 90vh">
                     <h:form id="frmEditar">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;">

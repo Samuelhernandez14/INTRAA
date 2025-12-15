@@ -32,7 +32,7 @@
                         <p:outputLabel value="Fecha de proceso"/>
                     </f:facet>
                     <f:facet id="frmRecobrosRight" name="right">
-                        <p:commandButton rendered="#{recobroBean.accionAdicional1}" title="Extaer" actionListener="#{recobroBean.verExtraer()}" icon=" ui-icon-document"/>
+                        <p:commandButton rendered="#{recobroBean.accionAdicional1}" title="Extaer" actionListener="#{recobroBean.verExtraer()}" icon="pi pi-file-o" class="boton-normal btn1" />
                         <p:commandButton rendered="#{recobroBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{recobroBean.refrescar()}" icon="pi pi-sync " class="boton-normal btn1"/>
                     </f:facet>
                 </p:toolbar>
@@ -50,8 +50,7 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
-                        <p:commandButton rendered="#{recobroBean.accionVer}" title="Ver" actionListener="#{recobroBean.ver(obj.id)}" icon="pi pi-search
-"/>
+                        <p:commandButton rendered="#{recobroBean.accionVer}" title="Ver" actionListener="#{recobroBean.ver(obj.id)}" icon="pi pi-search" class="boton-normal btn1"/>
                     </p:column>
 
                     <p:column width="120" headerText="Conciliación" sortBy="#{obj.numConciliacion}" filterBy="#{obj.numConciliacion}">

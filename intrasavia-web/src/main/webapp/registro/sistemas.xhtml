@@ -9,7 +9,7 @@
     <ui:define name="bodyJR">
         <h:outputStylesheet name="css/modulo.css"/>
         <center>
-                        <style>
+            <style>
                 .ui-panelgrid-footer{
                     width:100%;
                     margin:10px 0px;
@@ -93,6 +93,9 @@
             <!-- Ver -->
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" draggable="false" resizable="false"
                       styleClass="fullscreen-dialog" closable="true">
+                <h:form class="frmAuditoria" style="text-align: right;">
+                    <p:commandButton id="auditoria" class="boton-normal btn1" action="#{sistemaBean.getAuditoria(sistemaBean.objeto.auditoriaStrHTML)}" icon="pi pi-comment" title="Auditoria" />
+                </h:form>
                 <h:form id="frmVer">
                     <p:panelGrid id="panelVer">
                         <p:row>
@@ -181,7 +184,7 @@
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
                                     <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                       <p:commandButton value="Guardar" type="button" class="boton btn-azul" onclick="guardarRemote()" validateClient="true"/>
+                                        <p:commandButton value="Guardar" type="button" class="boton btn-azul" onclick="guardarRemote()" validateClient="true"/>
                                         <p:remoteCommand name="guardarRemote" action ="#{sistemaBean.guardar}" update="panelCrear"/>
                                         <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoCrear').hide()" immediate="true"/>
                                     </h:panelGroup>
@@ -195,6 +198,9 @@
             <!-- Editar -->
             <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" draggable="false" resizable="false"
                       styleClass="fullscreen-dialog" closable="true" >
+                <h:form class="frmAuditoria" style="text-align: right;">
+                    <p:commandButton id="auditoria" class="boton-normal btn1" action="#{sistemaBean.getAuditoria(sistemaBean.objeto.auditoriaStrHTML)}" icon="pi pi-comment" title="Auditoria" />
+                </h:form>
                 <h:form id="frmEditar">
                     <p:panelGrid id="panelEditar" >
                         <p:row>

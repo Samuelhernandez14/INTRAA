@@ -134,6 +134,9 @@
             </h:form>
             <!-- ver -->
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" styleClass="fullscreen-dialog" modal="true">
+                <h:form class="frmAuditoria" style="text-align: right;">
+                    <p:commandButton id="auditoria" class="boton-normal btn1" action="#{ordenBean.getAuditoria(ordenBean.objeto.auditoriaStrHTML)}" icon="pi pi-comment" title="Auditoria" />
+                </h:form>
                 <p:scrollPanel mode="native">
                     <h:form id="frmVer">
                         <p:panelGrid id="panelVer">
@@ -688,6 +691,9 @@
             </p:dialog>
             <!-- Editar -->
             <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" styleClass="fullscreen-dialog">
+                <h:form class="frmAuditoria" style="text-align: right;">
+                    <p:commandButton id="auditoria" class="boton-normal btn1" action="#{ordenBean.getAuditoria(ordenBean.objeto.auditoriaStrHTML)}" icon="pi pi-comment" title="Auditoria" />
+                </h:form>
                 <p:scrollPanel mode="native" style="height:90vh">
                     <h:form id="frmEditar">
                         <p:panelGrid>

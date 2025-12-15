@@ -55,7 +55,7 @@
                     /*white-space: nowrap;*/
                     color: #f1f5f8;
                 }
-          
+
             </style>
             <!-- Listar -->
             <h:form id="frmPerfiles">
@@ -117,6 +117,9 @@
             </h:form>
             <!-- Ver -->
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" styleClass="fullscreen-dialog">
+                <h:form class="frmAuditoria" style="text-align: right;">
+                    <p:commandButton id="auditoria" class="boton-normal btn1" action="#{perfilBean.getAuditoria(perfilBean.objeto.auditoriaStrHTML)}" icon="pi pi-comment" title="Auditoria" />
+                </h:form>
                 <h:form id="frmVer">
                     <p:panel id="pVer" header="Información Perfil" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                         <p:panelGrid id="panelVer">
@@ -191,7 +194,7 @@
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="2" style="text-align: center">
-                                   <p:commandButton value="Guardar" type="button" class="boton btn-azul" onclick="guardarRemote()" validateClient="true" styleClass="boton btn-azul"/>
+                                    <p:commandButton value="Guardar" type="button" class="boton btn-azul" onclick="guardarRemote()" validateClient="true" styleClass="boton btn-azul"/>
                                     <p:remoteCommand name="guardarRemote" action ="#{perfilBean.guardar}" update="panelCrear"/>
                                     <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoCrear').hide()" immediate="true" styleClass="boton btn-rojo"/>
                                 </p:column>
@@ -202,6 +205,9 @@
             </p:dialog>
             <!-- Editar -->
             <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" styleClass="fullscreen-dialog">
+                <h:form class="frmAuditoria" style="text-align: right;">
+                    <p:commandButton id="auditoria" class="boton-normal btn1" action="#{perfilBean.getAuditoria(perfilBean.objeto.auditoriaStrHTML)}" icon="pi pi-comment" title="Auditoria" />
+                </h:form>
                 <h:form id="frmEditar">
                     <p:panel id="pEditar" header="Información Perfil" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                         <p:panelGrid id="panelEditar">
