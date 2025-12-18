@@ -15,6 +15,7 @@ import java.time.LocalDateTime;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
@@ -38,6 +39,7 @@ public class CalendarioBean extends Url {
     private List<GnDiaHabil> registros;
     private ScheduleModel lazyEventModel;
     private Date selectedDate;
+    private Locale locale = new Locale("es", "CO"); // Español de Colombia
 
     public Date getSelectedDate() {
         return selectedDate;
@@ -121,6 +123,14 @@ public class CalendarioBean extends Url {
         this.lazyEventModel = lazyEventModel;
     }
 
+    public Locale getLocale() {
+        return locale;
+    }
+
+    public void setLocale(Locale locale) {
+        this.locale = locale;
+    }
+
     public void refrescar() {
         try {
             super.setAccion(Url.ACCION_LISTAR);
@@ -153,7 +163,7 @@ public class CalendarioBean extends Url {
         PrimeFaces.current().ajax().update("frmCalendario");
         generarMensajes();
     }
-    
+
     public void onDateSelect(SelectEvent selectEvent) {
         LocalDateTime date = (LocalDateTime) selectEvent.getObject();
         Date fechaActual = new Date();
@@ -172,8 +182,10 @@ public class CalendarioBean extends Url {
             super.setAccion(ACCION_MODIFICAR);
             getCalendarioServicio().Accion(this);
         }
+        generarMensajes();
         PrimeFaces.current().ajax().update("frmCalendario");
         generarMensajes();
+
     }
 
 }

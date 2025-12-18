@@ -67,7 +67,7 @@
     text-decoration: none;
     margin-left: .1rem;
     display: inline-block;
-    line-height: 1.1;
+    line-height: 1.2;
 }
 .ui-menuitem-outline{
     outline: 0px !important;
@@ -76,10 +76,11 @@
     text-decoration: none !important;
     border-radius: 9px;
     margin: 0px !important;
+    padding: .366em .1em .3em 2em !important;
 }
 .ui-panelmenu .ui-menuitem-link:hover {
     /*background: #DCDEE0;*/
-    background: #22bd99;
+    background: #02db9d;
     font-weight: normal !important;
 }
 a.ui-menuitem-link:hover > span.ui-menuitem-icon,
@@ -115,7 +116,7 @@ a.ui-menuitem-link > span.ui-menuitem-icon{
     line-height: inherit;
     /*color: rgb(32, 33, 36);*/
     color: #22bd99;
-    font-size: .96rem;
+    font-size: 1.29em;
     width: fit-content;
     height: fit-content;
     left: .3em !important;
@@ -143,18 +144,9 @@ div.ui-panel-footer.ui-widget-content{
     align-items: center !important;
     margin-top: 0.3rem !important;
     margin-bottom: 0.3rem !important;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* sombra suave abajo */
-}
-.opcionesCabecera {
-    display: flex !important;
-    flex-direction: row !important;
-    justify-content: center !important;
-    align-items: center !important;
-    gap: 5px !important;
-    margin-top: 10px;
-    margin-bottom: 15px;
 }
 .itemOpcionCabecera{
+    margin: 0 6px !important;
     background: white;
     border: 0px solid #e2e8f0;
     height: 30px;
@@ -167,7 +159,16 @@ div.ui-panel-footer.ui-widget-content{
     line-height: inherit  !important;
     font-size: 1rem;
 }
+.opcionesCabecera{
+    margin-bottom: 0px;
+}
+.opcionesCabecera .cambioSede{
+    position: absolute;
+    top: 14px;
+    transform: translateX(-100%);
+}
 .badgetItemCabecera{
+    margin: 0 6px !important;
     background-color: #10c3a0 !important;
     color: white;
     font-size: 0.8em !important;
@@ -180,6 +181,7 @@ div.ui-panel-footer.ui-widget-content{
     background: #00000021;
 }
 .botonUsuario {
+    margin-left: 3px !important;
     background: #0a0a0a14 !important;
     border: 0px !important;
     border-radius: 16px !important;
@@ -266,25 +268,21 @@ li:has(> a.itemMenuDesplegable) {
     speak: none !important;
     display: inline-block !important;
     text-rendering: auto !important;
-    -webkit-font-smoothing: antialiased !important; /* 🔹 mejora nitidez en WebKit */
-    -moz-osx-font-smoothing: grayscale !important;  /* 🔹 mejora en macOS/Firefox */
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
 }
 .lateral .ui-scrollpanel::-webkit-scrollbar {
-    width: 4px !important; /* más pequeño */
+    width: 4px !important;
 }
-/* Color de fondo del scrollbar (canal) */
 .lateral .ui-scrollpanel::-webkit-scrollbar-track {
     background: #f1f1f1;
     border-radius: 10px;
 }
 
-/* Color de la barra (thumb) */
 .lateral .ui-scrollpanel::-webkit-scrollbar-thumb {
     background: #888;
     border-radius: 10px;
 }
-
-/* Hover sobre la barra */
 .lateral .ui-scrollpanel::-webkit-scrollbar-thumb:hover {
     background: #555;
 }
@@ -292,3 +290,4 @@ li:has(> a.itemMenuDesplegable) {
     left: 0em !important;
     visibility: hidden;
 }
+
