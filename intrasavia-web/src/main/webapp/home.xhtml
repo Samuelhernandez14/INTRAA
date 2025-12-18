@@ -19,7 +19,7 @@
             <title>IntraSavia</title>
         </f:facet>
     </h:head>
-<style>
+    <style>
         body {
             overflow-y: hidden!important;
             overflow-x: hidden!important;
@@ -59,10 +59,22 @@
             align-items: center;
             margin-bottom: -4px;
         }
+        /* Estilo para el item activo del menú */
+        .ui-menuitem-link.subitemActivo {
+            background-color: #22bd99 !important;
+            color: white !important;
+            font-weight: bold;
+        }
 
+        .ui-menuitem-link.subitemActivo .ui-menuitem-text {
+            color: white !important;
+        }
+
+        .ui-menuitem-link.subitemActivo .ui-menuitem-icon {
+            color: white !important;
+        }
 
     </style>
-
     <script type="text/javascript">
         window.onload = function () {
             document.getElementsByClassName('txtModulo').item(0).value = sessionStorage.getItem('Modulo');
@@ -74,11 +86,11 @@
     <h:body style="background: #F8FAFD;">
         <f:view>
             <p:splitter layout="vertical" style="width: 100%">
-                <p:splitterPanel size="12" style="background: #F8FAFD;">
+                <p:splitterPanel size="10" style="background: #F8FAFD;">
                     <div class="cabecera">
-                        <h:graphicImage value="/resources/images/logo_aplicacion.png" style="height: 44px; margin-left: 0.6rem;" title="Intrasavia" />
+                        <h:graphicImage value="/resources/images/logo_aplicacion.png" style="height: 44px; margin-left: 0.6rem;" title="Sistema Savia" />
                         <div>
-                            <h:form id="frmModulo" styleClass="opcionesCabecera"  >
+                            <h:form id="frmModulo" styleClass="opcionesCabecera" >
                                 <p:inputText id="txtModulo" class="txtModulo" value="#{homeBean.moduloAbierto}" style="visibility: hidden"/>
 
                                 <p:selectOneMenu value="#{homeBean.empresa.id}" filter="true" filterMatchMode="contains" styleClass="cambioSede" required="true" style="width: 160px;" rendered="#{sessionScope.conexion.usuario.empresa.administradora}"> 
@@ -87,12 +99,11 @@
                                     <f:selectItems value="#{homeBean.empresasConFiltro}" var="emp" itemValue="#{emp.id}" itemLabel="#{emp.nombreComercial}" itemDescription="#{emp.nombreComercial} - #{emp.descripcion}"/>
                                 </p:selectOneMenu> 
 
-                                <p:commandLink onclick="PrimeFaces.monitorDownload();" title="Ayuda" ajax="false" process="@form" style="margin-right: 0.6rem; "  >
-                                    <h:graphicImage value="/resources/images/ayuda.png" width="22" />
+                                <p:commandButton action="#{homeBean.refrescar}" title="Inicio" icon="pi pi-building-columns" oncomplete="sessionStorage.clear();" styleClass="itemOpcionCabecera"/>
+                                <p:commandButton onclick="PrimeFaces.monitorDownload();" icon="pi pi-question"  styleClass="itemOpcionCabecera" title="Ayuda" ajax="false" process="@form"  >
                                     <p:fileDownload value="#{homeBean.generarManual()}" />
-                                </p:commandLink>
-
-                                <p:menuButton value="#{sessionScope.conexion.usuario.nombre}" iconPos="right" styleClass="botonUsuario"  >
+                                </p:commandButton>                                
+                                <p:menuButton value="#{sessionScope.conexion.usuario.nombre}" iconPos="right" styleClass="botonUsuario" >
                                     <p:menuitem value="Cambio Contraseña" action="#{homeBean.cambiarContrasena}" ajax="false"  icon="pi pi-key" styleClass="itemMenuDesplegable"/>                                 
                                     <p:menuitem value="Salir del Sistema" action="#{homeBean.salir}" icon="pi pi-power-off" oncomplete="sessionStorage.clear();" styleClass="itemMenuDesplegable" />
                                 </p:menuButton>
@@ -103,20 +114,20 @@
                 </p:splitterPanel>
                 <p:splitterPanel size="90" style="background: white">
                     <p:splitter>
-                        <p:splitterPanel styleClass="flex" size="10" style="min-width: 15vw;max-width: 15vw;" class="card" >    
+                        <p:splitterPanel styleClass="flex" size="10" style="min-width: 15vw;max-width: 15vw;" class="card lateral" >    
                             <p:scrollPanel style="max-height:88vh; border: 0px;" mode="native">
                                 <h:form id="frmSelEmpBoton">
                                     <p:growl id="mensajeGeneral" escape="false" showSummary="true" showDetail="true" sticky="false" class="growl">
                                         <p:autoUpdate />
                                     </p:growl>
-                                        <p:panel  footer="Ver. #{homeBean.moduloVersion.version} (#{homeBean.moduloVersion.fechaVersion})" styleClass="principalLateral" >                                        
-                                            <p:panelMenu  style="padding-top: 2px;" model="#{sessionScope.conexion.menuModel}"/>
-                                       </p:panel>                                    
-                                </h:form>
+                                    <p:panel  footer="Ver. #{homeBean.moduloVersion.version} (#{homeBean.moduloVersion.fechaVersion})" styleClass="principalLateral" >                                        
+                                        <p:panelMenu  style="padding-top: 2px;" model="#{sessionScope.conexion.menuModel}"/>
+                                    </p:panel>                       
+                                </h:form> 
                             </p:scrollPanel>
                         </p:splitterPanel>
-                        <p:splitterPanel id="spliterVista" styleClass="flex" size="90" style="max-width: 85vw" class="card">
-                            <p:scrollPanel mode="native" style="max-height: 88vh;">
+                        <p:splitterPanel id="spliterVista" styleClass="flex" size="90" style="max-width: 85vw;background-color: #ffffff;" class="card">
+                            <p:scrollPanel mode="native" style="max-height: 88vh; background-color: #ffffff; padding: 0 .4em .4em .1em; border: 0px;">
                                 <ui:insert name="bodyJR">
                                     <center>
                                         <h:form id="frmDashBoard">
@@ -126,103 +137,134 @@
                                                 </a>
                                             </div>
                                         </h:form>
+
                                     </center>
-                                </ui:insert>
+                                </ui:insert>      
                             </p:scrollPanel>
                         </p:splitterPanel>
                     </p:splitter>
-                                    </p:splitterPanel>
+
+                </p:splitterPanel>
             </p:splitter>
-           <script>
-                                                            <!--TODO: add event, xhr, options> -->
-      $(document).on("ajaxStart pfAjaxSend", function () {
-                                                                    $("html").addClass("progress");
-                                                            $("#overlay").css("display", "block");
-            }).on("ajaxStop pfAjaxComplete", function () {
-                                                                    $("html").removeClass("progress");
-                                                            $("#overlay").css("display", "none");
-            }).on("ajaxError", function () {
-                                                                    $("html").removeClass("progress");
-                                                            $("#overlay").css("display", "none");
-    });
-    function do_nothing() 
-                                                            {
-                                                                    return false;
-        }
-                                                            
-            function disableF5(e) {
-                                                                    if ((e.which || e.keyCode) == 116)
-                                                                e.preventDefault();
-        }
-                                                            
-        ;
-        
-        $(document).ready(function () 
-                                                            {
-                                                                    $(document).on("keydown", disableF5);
-            });
-            
-        /* document.addEventListener('DOMContentLoaded', function() 
-                                                            {
-                                                                    const enlaces = document.querySelectorAll('.ui-menuitem-link');
-                                                                    const modulo = sessionStorage.getItem('Modulo');
-                                                                    console.log("encontrado sesion " + modulo);
-                                                                    if (modulo){
-                                                            enlaces.forEach(a => {
-                                                            if (a.classList.contains('subitem' + modulo)) {
-                                                            a.classList.add('subitemActivo'); // agrega la clase al que coincide
-                                    }
-                                    });
-                                    } else{
-                                    const itemPadre = document.querySelectorAll('.itemPadre');
-                                            itemPadre.forEach(a => {
-                                            const itemPadreSelect = a.querySelector('h3');
-                                                    if (itemPadreSelect) {
-                                                itemPadreSelect.classList.remove('ui-state-active');
-                                                }
-                                                });
-                                        }
-                                    }); */
-                                    
-                                    
-                                    
-                                    window.addEventListener("load", function() {
-                                                const modulo = sessionStorage.getItem('Modulo');
-                                        const enlaces = document.querySelectorAll('.ui-menuitem-link');
-                                        if (modulo) {
-                                            const subitem = document.querySelector('a.subitem' + modulo);
-                                            if (subitem) {
-                                                subitem.classList.add('subitemActivo');
-                                            }
-                                            const moduloPadre = sessionStorage.getItem('ModuloPadre');
-                                            if (moduloPadre) {
-                                                const modpadreseled = document.querySelector('.itemmenu' + moduloPadre);
-                                                if (modpadreseled) {
-                                                    modpadreseled.querySelector('h3').classList.add('ui-state-active');
-                                                    modpadreseled.querySelector('div').style.display = 'block';
-                                                }
-                                            }
-                                        } else {
-                                            const itemPadre = document.querySelectorAll('.itemPadre');
-                                            itemPadre.forEach(a => {
-                                                const itemPadreSelect = a.querySelector('h3');
-                                                const contentSelect = a.querySelector('div');
-                                                const icono = itemPadreSelect.querySelector('span.ui-icon');
-                                                if (itemPadreSelect) {
-                                                    itemPadreSelect.classList.remove('ui-state-active');
-                                                    contentSelect.style.display = 'none';
-                                                }
-                                                if (icono) {
-                                                    icono.classList.remove('ui-icon-triangle-1-s');
-                                                    icono.classList.add('ui-icon-triangle-1-e');
-                                                }
-                                            });
-                                        }
+            <script>
+                // Manejo de peticiones AJAX con indicadores visuales
+                $(document).on("ajaxStart pfAjaxSend", function () {
+                    $("html").addClass("progress");
+                    $("#overlay").css("display", "block");
+                }).on("ajaxStop pfAjaxComplete", function () {
+                    $("html").removeClass("progress");
+                    $("#overlay").css("display", "none");
+                }).on("ajaxError", function () {
+                    $("html").removeClass("progress");
+                    $("#overlay").css("display", "none");
+                });
+
+// Función auxiliar vacía
+                function do_nothing() {
+                    return false;
+                }
+
+// Deshabilitar tecla F5 (recarga de página)
+                function disableF5(e) {
+                    if ((e.which || e.keyCode) == 116)
+                        e.preventDefault();
+                }
+
+// Activar deshabilitación de F5 cuando el documento esté listo
+                $(document).ready(function () {
+                    $(document).on("keydown", disableF5);
+
+                    // Interceptar clics en items del menú para guardar módulo y módulo padre
+                    $(document).on("click", ".ui-menuitem-link", function () {
+                        const href = $(this).attr("href");
+                        const onclick = $(this).attr("onclick");
+
+                        // Extraer el número de módulo del onclick existente
+                        if (onclick &amp;&amp; onclick.includes("sessionStorage.setItem('Modulo',")) {
+                            const match = onclick.match(/setItem\('Modulo',\s*'(\d+)'\)/);
+                            if (match) {
+                                const moduloId = match[1];
+                                sessionStorage.setItem('Modulo', moduloId);
+
+                                // Buscar el panel padre más cercano
+                                const panelPadre = $(this).closest('.ui-panelmenu-panel');
+                                if (panelPadre.length > 0) {
+                                    // Obtener el índice del panel padre
+                                    const indicePadre = $('.ui-panelmenu-panel').index(panelPadre);
+                                    sessionStorage.setItem('ModuloPadre', indicePadre);
+                                }
+                            }
+                        }
+                    });
+                });
+
+// Manejo del estado del menú al cargar la página
+                window.addEventListener("load", function () {
+                    const modulo = sessionStorage.getItem('Modulo');
+                    const moduloPadre = sessionStorage.getItem('ModuloPadre');
+
+                    if (modulo) {
+                        // Buscar el enlace que contiene este módulo en su onclick
+                        const enlaces = document.querySelectorAll('.ui-menuitem-link');
+                        let enlaceActivo = null;
+
+                        enlaces.forEach(enlace => {
+                            const onclick = enlace.getAttribute('onclick');
+                            if (onclick &amp;&amp; onclick.includes("sessionStorage.setItem('Modulo','" + modulo + "')")) {
+                                enlaceActivo = enlace;
+                                enlace.classList.add('subitemActivo');
+                            }
                         });
-                        
-                        
-                
+
+                        // Si se encontró el enlace activo y hay módulo padre, expandir ese panel
+                        if (enlaceActivo &amp;&amp; moduloPadre !== null) {
+                            const paneles = document.querySelectorAll('.ui-panelmenu-panel');
+                            const panelObjetivo = paneles[parseInt(moduloPadre)];
+
+                            if (panelObjetivo) {
+                                const header = panelObjetivo.querySelector('h3');
+                                const content = panelObjetivo.querySelector('.ui-panelmenu-content');
+                                const icono = header ? header.querySelector('span.ui-icon') : null;
+
+                                if (header &amp;&amp; content) {
+                                    header.classList.add('ui-state-active');
+                                    header.setAttribute('aria-expanded', 'true');
+                                    content.style.display = 'block';
+                                    content.setAttribute('aria-hidden', 'false');
+
+                                    if (icono) {
+                                        icono.classList.remove('ui-icon-triangle-1-e');
+                                        icono.classList.add('ui-icon-triangle-1-s');
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        // Si no hay módulo guardado, colapsar todos los menús padre
+                        const paneles = document.querySelectorAll('.ui-panelmenu-panel');
+                        paneles.forEach(panel => {
+                            const header = panel.querySelector('h3');
+                            const content = panel.querySelector('.ui-panelmenu-content');
+                            const icono = header ? header.querySelector('span.ui-icon') : null;
+
+                            if (header &amp;&amp; content) {
+                                header.classList.remove('ui-state-active');
+                                header.setAttribute('aria-expanded', 'false');
+                                content.style.display = 'none';
+                                content.setAttribute('aria-hidden', 'true');
+
+                                if (icono) {
+                                    icono.classList.remove('ui-icon-triangle-1-s');
+                                    icono.classList.add('ui-icon-triangle-1-e');
+                                }
+                            }
+                        });
+                    }
+                });
             </script>
+            <style>
+
+            </style>
         </f:view>
     </h:body>
 </html>
