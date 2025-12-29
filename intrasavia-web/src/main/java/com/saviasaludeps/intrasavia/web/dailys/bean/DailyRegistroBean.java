@@ -147,6 +147,7 @@ public class DailyRegistroBean extends Url {
             this.objeto.setHice(dailyTarea);
             limpiarCampos();
             this.dailyTarea = new DailyTarea();
+            PrimeFaces.current().ajax().update("frmCrear:panelTarea");
         }
         this.dailyTarea = new DailyTarea();
         this.habilitarGuardado = true;
@@ -199,7 +200,7 @@ public class DailyRegistroBean extends Url {
         if (!super.isError()) {
             this.objeto = new DailyRegistro();
             this.dailyTarea = new DailyTarea();
-
+        PrimeFaces.current().ajax().update("frmCrear:panelTarea");
             this.tituloPanel = "Crear Registro";
             PrimeFaces.current().ajax().update("frmRegistros");
 
@@ -264,7 +265,7 @@ public class DailyRegistroBean extends Url {
     public void onDailyChange() {
         fechaSeleccionada = null;
         diaSeleccionado = 0;
-       
+
         validarDailyYDia();
     }
 

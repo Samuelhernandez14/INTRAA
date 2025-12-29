@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.dominio.dailys;
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import java.io.Serializable;
+import java.util.List;
 
 /**
  *
@@ -19,6 +20,7 @@ public class DailyDailys extends Auditoria implements Serializable {
     private String dias;
     private Area area;
     private String nombre;
+    private List<DailyDia> dailyDiasList;
 
     private transient boolean registros = false;
 
@@ -45,6 +47,15 @@ public class DailyDailys extends Auditoria implements Serializable {
         this.periodicidad = periodicidad;
         this.dias = dias;
         this.area = area;
+    }
+
+    public DailyDailys(Integer id, String periodicidad, String dias, Area area, String nombre, List<DailyDia> dailyDiasList) {
+        this.id = id;
+        this.periodicidad = periodicidad;
+        this.dias = dias;
+        this.area = area;
+        this.nombre = nombre;
+        this.dailyDiasList = dailyDiasList;
     }
 
     public Integer getId() {
@@ -95,9 +106,17 @@ public class DailyDailys extends Auditoria implements Serializable {
         this.registros = registros;
     }
 
+    public List<DailyDia> getDailyDiasList() {
+        return dailyDiasList;
+    }
+
+    public void setDailyDiasList(List<DailyDia> dailyDiasList) {
+        this.dailyDiasList = dailyDiasList;
+    }
+
     @Override
     public String toString() {
-        return "DailyDailys{" + "id=" + id + ", periodicidad=" + periodicidad + ", dias=" + dias + ", area=" + area + ", nombre=" + nombre + ", registros=" + registros + '}';
+        return "DailyDailys{" + "id=" + id + ", periodicidad=" + periodicidad + ", dias=" + dias + ", area=" + area + ", nombre=" + nombre + ", dailyDiasList=" + dailyDiasList + ", registros=" + registros + '}';
     }
 
 }

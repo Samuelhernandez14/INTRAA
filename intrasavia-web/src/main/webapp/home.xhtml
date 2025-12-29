@@ -77,7 +77,7 @@
     </style>
     <script type="text/javascript">
         window.onload = function () {
-            document.getElementsByClassName('txtModulo').item(0).value = sessionStorage.getItem('Modulo');
+        document.getElementsByClassName('txtModulo').item(0).value = sessionStorage.getItem('Modulo');
         }
     </script>
     <div id="overlay">
@@ -91,7 +91,6 @@
                         <h:graphicImage value="/resources/images/logo_aplicacion.png" style="height: 44px; margin-left: 0.6rem;" title="Sistema Savia" />
                         <div>
                             <h:form id="frmModulo" styleClass="opcionesCabecera" >
-                                <p:inputText id="txtModulo" class="txtModulo" value="#{homeBean.moduloAbierto}" style="visibility: hidden"/>
 
                                 <p:selectOneMenu value="#{homeBean.empresa.id}" filter="true" filterMatchMode="contains" styleClass="cambioSede" required="true" style="width: 160px;" rendered="#{sessionScope.conexion.usuario.empresa.administradora}"> 
                                     <p:ajax listener="#{homeBean.cambioEmpresa}" />
@@ -99,7 +98,6 @@
                                     <f:selectItems value="#{homeBean.empresasConFiltro}" var="emp" itemValue="#{emp.id}" itemLabel="#{emp.nombreComercial}" itemDescription="#{emp.nombreComercial} - #{emp.descripcion}"/>
                                 </p:selectOneMenu> 
 
-                                <p:commandButton action="#{homeBean.refrescar}" title="Inicio" icon="pi pi-building-columns" oncomplete="sessionStorage.clear();" styleClass="itemOpcionCabecera"/>
                                 <p:commandButton onclick="PrimeFaces.monitorDownload();" icon="pi pi-question"  styleClass="itemOpcionCabecera" title="Ayuda" ajax="false" process="@form"  >
                                     <p:fileDownload value="#{homeBean.generarManual()}" />
                                 </p:commandButton>                                
@@ -149,117 +147,105 @@
             <script>
                 // Manejo de peticiones AJAX con indicadores visuales
                 $(document).on("ajaxStart pfAjaxSend", function () {
-                    $("html").addClass("progress");
-                    $("#overlay").css("display", "block");
+                $("html").addClass("progress");
+                $("#overlay").css("display", "block");
                 }).on("ajaxStop pfAjaxComplete", function () {
-                    $("html").removeClass("progress");
-                    $("#overlay").css("display", "none");
+                $("html").removeClass("progress");
+                $("#overlay").css("display", "none");
                 }).on("ajaxError", function () {
-                    $("html").removeClass("progress");
-                    $("#overlay").css("display", "none");
+                $("html").removeClass("progress");
+                $("#overlay").css("display", "none");
                 });
-
-// Función auxiliar vacía
+                
+                // Función auxiliar vacía
                 function do_nothing() {
-                    return false;
+                return false;
                 }
 
-// Deshabilitar tecla F5 (recarga de página)
+                // Deshabilitar tecla F5 (recarga de página)
                 function disableF5(e) {
-                    if ((e.which || e.keyCode) == 116)
+                if ((e.which || e.keyCode) == 116)
                         e.preventDefault();
                 }
 
-// Activar deshabilitación de F5 cuando el documento esté listo
+                // Activar deshabilitación de F5 cuando el documento esté listo
                 $(document).ready(function () {
-                    $(document).on("keydown", disableF5);
-
-                    // Interceptar clics en items del menú para guardar módulo y módulo padre
-                    $(document).on("click", ".ui-menuitem-link", function () {
-                        const href = $(this).attr("href");
-                        const onclick = $(this).attr("onclick");
-
-                        // Extraer el número de módulo del onclick existente
-                        if (onclick &amp;&amp; onclick.includes("sessionStorage.setItem('Modulo',")) {
-                            const match = onclick.match(/setItem\('Modulo',\s*'(\d+)'\)/);
-                            if (match) {
-                                const moduloId = match[1];
-                                sessionStorage.setItem('Modulo', moduloId);
-
-                                // Buscar el panel padre más cercano
-                                const panelPadre = $(this).closest('.ui-panelmenu-panel');
-                                if (panelPadre.length > 0) {
-                                    // Obtener el índice del panel padre
-                                    const indicePadre = $('.ui-panelmenu-panel').index(panelPadre);
-                                    sessionStorage.setItem('ModuloPadre', indicePadre);
-                                }
-                            }
-                        }
-                    });
+                $(document).on("keydown", disableF5);
+                // Interceptar clics en items del menú para guardar módulo y módulo padre
+                $(document).on("click", ".ui-menuitem-link", function () {
+                const href = $(this).attr("href");
+                const onclick = $(this).attr("onclick");
+                // Extraer el número de módulo del onclick existente
+                if (onclick &amp;&amp; onclick.includes("sessionStorage.setItem('Modulo',")) {
+                const match = onclick.match(/setItem\('Modulo',\s*'(\d+)'\)/);
+                if (match) {
+                const moduloId = match[1];
+                sessionStorage.setItem('Modulo', moduloId);
+                // Buscar el panel padre más cercano
+                const panelPadre = $(this).closest('.ui-panelmenu-panel');
+                if (panelPadre.length > 0) {
+                // Obtener el índice del panel padre
+                const indicePadre = $('.ui-panelmenu-panel').index(panelPadre);
+                sessionStorage.setItem('ModuloPadre', indicePadre);
+                }
+                }
+                }
                 });
-
-// Manejo del estado del menú al cargar la página
+                });
+                // Manejo del estado del menú al cargar la página
                 window.addEventListener("load", function () {
-                    const modulo = sessionStorage.getItem('Modulo');
-                    const moduloPadre = sessionStorage.getItem('ModuloPadre');
-
-                    if (modulo) {
-                        // Buscar el enlace que contiene este módulo en su onclick
-                        const enlaces = document.querySelectorAll('.ui-menuitem-link');
-                        let enlaceActivo = null;
-
-                        enlaces.forEach(enlace => {
-                            const onclick = enlace.getAttribute('onclick');
-                            if (onclick &amp;&amp; onclick.includes("sessionStorage.setItem('Modulo','" + modulo + "')")) {
-                                enlaceActivo = enlace;
-                                enlace.classList.add('subitemActivo');
-                            }
-                        });
-
-                        // Si se encontró el enlace activo y hay módulo padre, expandir ese panel
-                        if (enlaceActivo &amp;&amp; moduloPadre !== null) {
-                            const paneles = document.querySelectorAll('.ui-panelmenu-panel');
-                            const panelObjetivo = paneles[parseInt(moduloPadre)];
-
-                            if (panelObjetivo) {
-                                const header = panelObjetivo.querySelector('h3');
-                                const content = panelObjetivo.querySelector('.ui-panelmenu-content');
-                                const icono = header ? header.querySelector('span.ui-icon') : null;
-
-                                if (header &amp;&amp; content) {
-                                    header.classList.add('ui-state-active');
-                                    header.setAttribute('aria-expanded', 'true');
-                                    content.style.display = 'block';
-                                    content.setAttribute('aria-hidden', 'false');
-
-                                    if (icono) {
-                                        icono.classList.remove('ui-icon-triangle-1-e');
-                                        icono.classList.add('ui-icon-triangle-1-s');
-                                    }
-                                }
-                            }
-                        }
-                    } else {
-                        // Si no hay módulo guardado, colapsar todos los menús padre
-                        const paneles = document.querySelectorAll('.ui-panelmenu-panel');
-                        paneles.forEach(panel => {
-                            const header = panel.querySelector('h3');
-                            const content = panel.querySelector('.ui-panelmenu-content');
-                            const icono = header ? header.querySelector('span.ui-icon') : null;
-
-                            if (header &amp;&amp; content) {
-                                header.classList.remove('ui-state-active');
-                                header.setAttribute('aria-expanded', 'false');
-                                content.style.display = 'none';
-                                content.setAttribute('aria-hidden', 'true');
-
-                                if (icono) {
-                                    icono.classList.remove('ui-icon-triangle-1-s');
-                                    icono.classList.add('ui-icon-triangle-1-e');
-                                }
-                            }
-                        });
-                    }
+                const modulo = sessionStorage.getItem('Modulo');
+                const moduloPadre = sessionStorage.getItem('ModuloPadre');
+                if (modulo) {
+                // Buscar el enlace que contiene este módulo en su onclick
+                const enlaces = document.querySelectorAll('.ui-menuitem-link');
+                let enlaceActivo = null;
+                enlaces.forEach(enlace => {
+                const onclick = enlace.getAttribute('onclick');
+                if (onclick &amp;&amp; onclick.includes("sessionStorage.setItem('Modulo','" + modulo + "')")) {
+                enlaceActivo = enlace;
+                enlace.classList.add('subitemActivo');
+                }
+                });
+                // Si se encontró el enlace activo y hay módulo padre, expandir ese panel
+                if (enlaceActivo &amp;&amp; moduloPadre !== null) {
+                const paneles = document.querySelectorAll('.ui-panelmenu-panel');
+                const panelObjetivo = paneles[parseInt(moduloPadre)];
+                if (panelObjetivo) {
+                const header = panelObjetivo.querySelector('h3');
+                const content = panelObjetivo.querySelector('.ui-panelmenu-content');
+                const icono = header ? header.querySelector('span.ui-icon') : null;
+                if (header &amp;&amp; content) {
+                header.classList.add('ui-state-active');
+                header.setAttribute('aria-expanded', 'true');
+                content.style.display = 'block';
+                content.setAttribute('aria-hidden', 'false');
+                if (icono) {
+                icono.classList.remove('ui-icon-triangle-1-e');
+                icono.classList.add('ui-icon-triangle-1-s');
+                }
+                }
+                }
+                }
+                } else {
+                // Si no hay módulo guardado, colapsar todos los menús padre
+                const paneles = document.querySelectorAll('.ui-panelmenu-panel');
+                paneles.forEach(panel => {
+                const header = panel.querySelector('h3');
+                const content = panel.querySelector('.ui-panelmenu-content');
+                const icono = header ? header.querySelector('span.ui-icon') : null;
+                if (header &amp;&amp; content) {
+                header.classList.remove('ui-state-active');
+                header.setAttribute('aria-expanded', 'false');
+                content.style.display = 'none';
+                content.setAttribute('aria-hidden', 'true');
+                if (icono) {
+                icono.classList.remove('ui-icon-triangle-1-s');
+                icono.classList.add('ui-icon-triangle-1-e');
+                }
+                }
+                });
+                }
                 });
             </script>
             <style>

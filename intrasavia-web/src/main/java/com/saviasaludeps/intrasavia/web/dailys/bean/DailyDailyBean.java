@@ -46,7 +46,7 @@ public class DailyDailyBean extends Url {
     private HashMap<Integer, DailyDia> hashDias;
     private LazyDataModel<DailyDia> lazyDia;
     private DailyDia dia;
-    private List<DailyDia> diasNuevos; 
+    private List<DailyDia> diasNuevos;
     private List<DailyDia> diasModificar;
     private List<DailyDia> diasEliminar = new ArrayList<>();
     private List<Area> listaAreas;
@@ -55,7 +55,7 @@ public class DailyDailyBean extends Url {
     private HashMap<Integer, Area> hashAreasFiltro;
     private List<Map.Entry<String, String>> listaPeriodicidadFiltro;
     private List<Map.Entry<String, String>> listaDiasFiltro;
-    private String tipoSeleccion = "unica"; 
+    private String tipoSeleccion = "unica";
     private Date fechaInicio;
     private Date fechaFin;
 
@@ -154,33 +154,60 @@ public class DailyDailyBean extends Url {
                     int start = primerRegistro;
                     int end = primerRegistro + registrosPagina;
 
-                    List<DailyDia> resultado = new ArrayList<>();
-
-                    if (start < totalBD) {
-                        if (listaDias != null && !listaDias.isEmpty()) {
-                            resultado.addAll(listaDias);
-                        }
-                        if (end > totalBD && totalNuevos > 0) {
-                            int newStart = Math.max(0, start - totalBD);
-                            int newEnd = Math.min(totalNuevos, end - totalBD);
-                            if (newStart < newEnd) {
-                                resultado.addAll(diasNuevos.subList(newStart, newEnd));
+                    List<DailyDia> combinado = new ArrayList<>();
+                    if (listaDias != null && !listaDias.isEmpty()) {
+                        for (DailyDia dia : listaDias) {
+                            boolean estaEliminado = false;
+                            if (diasEliminar != null) {
+                                for (DailyDia eliminado : diasEliminar) {
+                                    if (eliminado != null && dia != null && eliminado.getId().equals(dia.getId())) {
+                                        estaEliminado = true;
+                                        break;
+                                    }
+                                }
                             }
-                        }
-                    } else {
-                        if (totalNuevos > 0) {
-                            int newStart = start - totalBD;
-                            int newEnd = Math.min(totalNuevos, end - totalBD);
-                            if (newStart < newEnd) {
-                                resultado.addAll(diasNuevos.subList(newStart, newEnd));
+                            if (!estaEliminado) {
+                                combinado.add(dia);
                             }
                         }
                     }
+                    if (diasNuevos != null && !diasNuevos.isEmpty()) {
+                        combinado.addAll(diasNuevos);
+                    }
 
-                    setRowCount(total);
+                    if (listaOrdenes != null && !listaOrdenes.isEmpty()) {
+                        Map.Entry<String, SortMeta> firstOrder = listaOrdenes.entrySet().iterator().next();
+                        String campo = firstOrder.getKey();
+                        SortMeta sm = firstOrder.getValue();
+                        final boolean asc = (sm != null && sm.getOrder() != null) ? sm.getOrder().isAscending() : true;
+                        if ("fecha".equalsIgnoreCase(campo)) {
+                            combinado.sort((a, b) -> {
+                                Date da = a != null ? a.getFecha() : null;
+                                Date db = b != null ? b.getFecha() : null;
+                                if (da == null && db == null) {
+                                    return 0;
+                                }
+                                if (da == null) {
+                                    return asc ? -1 : 1;
+                                }
+                                if (db == null) {
+                                    return asc ? 1 : -1;
+                                }
+                                return asc ? da.compareTo(db) : db.compareTo(da);
+                            });
+                        }
+                    }
+
+                    setRowCount(combinado.size());
+                    int from = Math.max(0, start);
+                    int to = Math.min(combinado.size(), end);
+                    List<DailyDia> resultado = new ArrayList<>();
+                    if (from < to) {
+                        resultado.addAll(combinado.subList(from, to));
+                    }
+
                     this.dias2 = resultado;
                     return resultado;
-
                 }
 
                 @Override
@@ -209,7 +236,6 @@ public class DailyDailyBean extends Url {
         listar();
     }
 
-
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
         getDailyDailyServicio().Accion(this);
@@ -220,7 +246,6 @@ public class DailyDailyBean extends Url {
         super.setDoAccion(Url.ACCION_LISTAR);
         getDailyDailyServicio().Accion(this);
     }
-
 
     public void resetPaginaDias() {
         try {
@@ -333,6 +358,27 @@ public class DailyDailyBean extends Url {
                 diasNuevos = new ArrayList<>();
             }
             diasNuevos.add(dia);
+            if (listaDias == null) {
+                listaDias = new ArrayList<>();
+            }
+            listaDias.add(dia);
+            if (getObjeto() != null) {
+                if (getObjeto().getDailyDiasList() == null) {
+                    getObjeto().setDailyDiasList(new ArrayList<>());
+                }
+                getObjeto().getDailyDiasList().add(dia);
+            }
+
+            // Actualizar las tablas relacionadas (incluye la tabla de edición)
+            try {
+                PrimeFaces.current().ajax().update("frmCrear:tablaDias", "frmEditar:tablaDiasEditar", "frmEditar:pnlDias");
+            } catch (Exception ex) {
+                // no bloquear por error en actualización UI
+            }
+
+            // Forzar recálculo del rowCount del lazy model
+            actualizarTablas();
+
             addMensaje("Día agregado exitosamente");
             dia = null;
         }
@@ -373,6 +419,8 @@ public class DailyDailyBean extends Url {
                 nuevoDia.setDailyDaily(objeto);
 
                 diasNuevos.add(nuevoDia);
+                listaDias.add(nuevoDia);
+
                 diasAgregados++;
             }
         }
@@ -394,9 +442,89 @@ public class DailyDailyBean extends Url {
 
     public void eliminarDiaNuevoPorIndice(int indice) {
         try {
-
+            DailyDia eliminado = null;
             if (diasNuevos != null && indice >= 0 && indice < diasNuevos.size()) {
-                diasNuevos.remove(indice);
+                eliminado = diasNuevos.remove(indice);
+            }
+
+            // Si por alguna razón la lista visual (listaDias) contiene el mismo objeto, eliminarlo también
+            if (eliminado != null && listaDias != null && !listaDias.isEmpty()) {
+                for (int i = 0; i < listaDias.size(); i++) {
+                    DailyDia d = listaDias.get(i);
+                    if (d != null && eliminado.getId().equals(d.getId())) {
+                        listaDias.remove(i);
+                        break;
+                    }
+                }
+            }
+
+            // Actualizar visualmente tablas relacionadas
+            if (eliminado != null) {
+                try {
+                    PrimeFaces.current().ajax().update("frmCrear:tablaDias frmEditar:tablaDiasEditar frmVer:tablaDiasVer");
+                    // ajustar contador de filas para lazy model
+                    if (lazyDia != null) {
+                        int bd = (getParamConsultaDias() != null) ? getParamConsultaDias().getCantidadRegistros() : 0;
+                        int nuevos = (diasNuevos != null) ? diasNuevos.size() : 0;
+                        lazyDia.setRowCount(bd + nuevos);
+                    }
+                } catch (Exception e) {
+                    // no bloquear por error en actualización UI
+                }
+            }
+            // Actualizar visualmente tablas relacionadas
+            try {
+                PrimeFaces.current().ajax().update("frmCrear:tablaDias frmEditar:tablaDiasEditar frmVer:tablaDiasVer");
+                // ajustar contador de filas para lazy model
+                if (lazyDia != null) {
+                    int bd = (getParamConsultaDias() != null) ? getParamConsultaDias().getCantidadRegistros() : 0;
+                    int nuevos = (diasNuevos != null) ? diasNuevos.size() : 0;
+                    lazyDia.setRowCount(bd + nuevos);
+                }
+            } catch (Exception e) {
+                // no bloquear por error en actualización UI
+            }
+        } catch (Exception e) {
+            addError("Error al eliminar día: " + e.getMessage());
+        }
+    }
+
+    public void eliminarDiaNuevoPorId(Integer id) {
+        try {
+            if (id == null) {
+                return;
+            }
+            DailyDia eliminado = null;
+            if (diasNuevos != null && !diasNuevos.isEmpty()) {
+                for (int i = 0; i < diasNuevos.size(); i++) {
+                    DailyDia d = diasNuevos.get(i);
+                    if (d != null && id.equals(d.getId())) {
+                        eliminado = diasNuevos.remove(i);
+                        break;
+                    }
+                }
+            }
+
+            if (eliminado != null && listaDias != null && !listaDias.isEmpty()) {
+                for (int i = 0; i < listaDias.size(); i++) {
+                    DailyDia d = listaDias.get(i);
+                    if (d != null && eliminado.getId().equals(d.getId())) {
+                        listaDias.remove(i);
+                        break;
+                    }
+                }
+            }
+
+            if (eliminado != null) {
+                try {
+                    PrimeFaces.current().ajax().update("frmCrear:tablaDias frmEditar:tablaDiasEditar frmVer:tablaDiasVer");
+                    if (lazyDia != null) {
+                        int bd = (getParamConsultaDias() != null) ? getParamConsultaDias().getCantidadRegistros() : 0;
+                        int nuevos = (diasNuevos != null) ? diasNuevos.size() : 0;
+                        lazyDia.setRowCount(bd + nuevos);
+                    }
+                } catch (Exception e) {
+                }
             }
         } catch (Exception e) {
             addError("Error al eliminar día: " + e.getMessage());
@@ -457,21 +585,55 @@ public class DailyDailyBean extends Url {
     }
 
     public void eliminarDiaGuardado(DailyDia diaAEliminar) {
-
         try {
-            if (diaAEliminar != null) {
-                diasEliminar.add(diaAEliminar);
-                if (listaDias != null) {
-                    for (int i = 0; i < listaDias.size(); i++) {
-                        if (listaDias.get(i).getId().equals(diaAEliminar.getId())) {
-                            listaDias.remove(i);
-                            break;
-                        }
-                    }
+            if (diaAEliminar == null) {
+                return;
+            }
+            if (diaAEliminar.isPendienteGuardar()) {
+                if (diasNuevos != null && !diasNuevos.isEmpty()) {
+                    diasNuevos.removeIf(d -> d != null && diaAEliminar.getId().equals(d.getId()));
                 }
+                if (listaDias != null && !listaDias.isEmpty()) {
+                    listaDias.removeIf(d -> d != null && diaAEliminar.getId().equals(d.getId()));
+                }
+                actualizarTablas();
+                return;
+            }
+
+            diasEliminar.add(diaAEliminar);
+
+            if (listaDias != null) {
+                listaDias.remove(diaAEliminar);
+            }
+
+            if (getParamConsultaDias() != null) {
+                int cantidadActual = getParamConsultaDias().getCantidadRegistros();
+                getParamConsultaDias().setCantidadRegistros(Math.max(0, cantidadActual - 1));
+            }
+
+            actualizarTablas();
+
+        } catch (Exception e) {
+            addError("Error al eliminar día: " + e.getMessage());
+        }
+    }
+
+    private void actualizarTablas() {
+        try {
+            PrimeFaces.current().ajax().update(
+                    "frmEditar:pnlDias",
+                    "frmEditar:tablaDiasEditar",
+                    "frmCrear:tablaDias",
+                    "frmVer:tablaDiasVer"
+            );
+
+            if (lazyDia != null) {
+                int bd = (getParamConsultaDias() != null) ? getParamConsultaDias().getCantidadRegistros() : 0;
+                int nuevos = (diasNuevos != null) ? diasNuevos.size() : 0;
+                lazyDia.setRowCount(Math.max(0, bd + nuevos));
             }
         } catch (Exception e) {
-            addError("Error al eliminar dia " + e.getMessage());
+            System.err.println("Error actualizando tablas: " + e.getMessage());
         }
     }
 
@@ -895,7 +1057,6 @@ public class DailyDailyBean extends Url {
             objeto.setPeriodicidad("");
         }
     }
-
 
     public DailyDailyServicioIface getDailyDailyServicio() {
         return controlador;
