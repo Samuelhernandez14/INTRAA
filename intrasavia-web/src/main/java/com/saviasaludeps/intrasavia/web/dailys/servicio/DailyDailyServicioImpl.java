@@ -119,8 +119,7 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
                     getDailyDiaRemoto().consultarCantidadPorDaily(dailyId)
             );
 
-            bean.setListaDias(getDailyDiaRemoto().consultarListaPorDaily(dailyId, pc));
-
+            // bean.setListaDias(getDailyDiaRemoto().consultarListaPorDaily(dailyId, pc));
         } catch (Exception e) {
             bean.addError("Error al cargar los días: " + e.getMessage());
         }
@@ -138,7 +137,7 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
         try {
             DailyDailys daily = getDailyDailyRemoto().consultar(bean.getObjeto().getId());
             bean.setObjeto(daily);
-            listarDias(bean);
+            bean.getObjeto().setDailyDiasList(getDailyDiaRemoto().consultarListaPorDaily(daily.getId()));
         } catch (Exception e) {
             bean.addError("Error al cargar la información del daily: " + e.getMessage());
         }
@@ -217,7 +216,7 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
             }
 
             bean.setObjeto(daily);
-
+            bean.getObjeto().setDailyDiasList(getDailyDiaRemoto().consultarListaPorDaily(daily.getId()));
         } catch (Exception e) {
             bean.addError("Error al cargar la información del daily: " + e.getMessage());
         }
@@ -271,7 +270,7 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
                 pcDias.setPrimerRegistro(0);
                 pcDias.setListaOrden(new HashMap<>());
 
-                List<DailyDia> dias = getDailyDiaRemoto().consultarListaPorDaily(daily.getId(), pcDias);
+                List<DailyDia> dias = getDailyDiaRemoto().consultarListaPorDaily(daily.getId());
 
                 if (dias != null && !dias.isEmpty()) {
                     for (DailyDia dia : dias) {

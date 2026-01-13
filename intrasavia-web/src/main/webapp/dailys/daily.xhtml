@@ -166,8 +166,7 @@
                     <p:panel id="pnlDias" header="Dias">
 
                         <p:dataTable
-                            var="obj" value="#{dailyDailyBean.lazyDia}" rowKey="#{obj.id}"   rowIndexVar="rowIndex"
-                            rows="#{dailyDailyBean.tamanoPagina}"
+                            var="obj" value="#{dailyDailyBean.objeto.dailyDiasList}" rowKey="#{obj.id}"   rowIndexVar="rowIndex"
                             styleClass="tablaNueva"
                             paginator="true" 
                             emptyMessage="No se encontraron registros"
@@ -278,7 +277,7 @@
                                                  update="frmEditarDia" 
                                                  oncomplete="PF('dialogoEditarDia').show()" />
                                 <p:commandButton title="Eliminar" 
-                                                 actionListener="#{dailyDailyBean.eliminarDiaNuevoPorIndice(rowIndex)}" 
+                                                 actionListener="#{dailyDailyBean.eliminarDiaNuevoPorId(obj.id)}" 
                                                  icon="pi pi-trash" class="boton-normal btn1"
                                                  update="tablaDias">
                                     <p:confirm header="Confirmación" 
@@ -366,10 +365,9 @@
                             </f:facet>
                         </p:toolbar>
                         <p:dataTable
-                            var="obj" value="#{dailyDailyBean.lazyDia}" rowKey="#{obj.id}"   rowIndexVar="rowIndex"
-                            rows="#{dailyDailyBean.tamanoPagina}"
+                            var="obj" value="#{dailyDailyBean.objeto.dailyDiasList}" rowKey="#{obj.id}"   rowIndexVar="rowIndex"
                             styleClass="tablaNueva"
-                            paginator="true" 
+                            paginator="true" rows="30"
                             emptyMessage="No se encontraron registros"
                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
@@ -395,7 +393,7 @@
                                                  oncomplete="PF('dialogoEditarDia').show()"  />
                                 <p:commandButton title="Eliminar" 
                                                  rendered="#{obj.pendienteGuardar}" 
-                                                 actionListener="#{dailyDailyBean.eliminarDiaNuevoPorIndice(rowIndex)}" 
+                                                 actionListener="#{dailyDailyBean.eliminarDiaNuevoPorId(obj.id)}" 
                                                  icon="pi pi-trash" class="boton-normal btn1"
                                                  update="frmEditar:tablaDiasEditar" >
                                     <p:confirm header="Confirmación" 
@@ -412,7 +410,7 @@
                                                  icon="pi pi-trash" class="boton-normal btn1"
                                                  actionListener="#{dailyDailyBean.eliminarDiaGuardado(obj)}" 
 
-                                                 update="frmEditar:tablaDiasEditar" >
+                                                 update="frmEditar:pnlDias" >
                                     <p:confirm header="Confirmación" 
                                                message="¿Está seguro que desea eliminar este día?" 
                                                icon="ui-icon-alert" />

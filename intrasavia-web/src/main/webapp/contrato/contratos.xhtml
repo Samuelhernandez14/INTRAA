@@ -25,6 +25,15 @@
                 left: 0;
                 width: 100%;
             }
+            .ui-fileupload{
+                border: 1px solid #dee2e6;
+                background: #f8f9fa;
+                color: #495057;
+                padding: 1rem;
+                border-top-left-radius: 4px;
+                border-top-right-radius: 4px;
+
+            }
         </style>
         <center>
             <!-- Listar -->
@@ -521,12 +530,19 @@
                                 <p:outputLabel value="Cargar adjunto: " />
                             </p:column>
                             <p:column class="ui-g-10">
-                                <p:fileUpload mode="advanced"
+                                <p:fileUpload mode="simple"
                                               value="#{contratoBean.archivo}"
                                               listener="#{contratoBean.cargarArchivo}"
                                               multiple="true"
                                               uploadLabel="Subir"  cancelLabel="Cancelar" label="Agregar Adjunto"
-                                              widgetVar="archivoSubir">
+                                              widgetVar="archivoSubir" style="background: #2196f3;
+                                              color: #fff;
+                                              border: 1px solid #2196f3;
+                                              margin: 0;
+                                              outline: 0 none;
+                                              border-radius: 4px;
+                                              width: 50%;
+                                              transition: background-color .2s, color .2s, border-color .2s, box-shadow .2s, opacity .2s;">
                                     <p:validateFile
                                         fileLimit="1"
                                         allowTypes="/(\.|\/)(pdf|PDF)$/"
@@ -537,7 +553,7 @@
                         </p:row>
                     </p:panelGrid>
                     <div align="center">
-                        <p:commandButton value="Guardar" process="@form" action="#{contratoBean.guardarAdjunto()}" />
+                        <p:commandButton value="Guardar" process="@form" action="#{contratoBean.guardarAdjunto()}" styleClass="btn btn-azul" style="margin-top: 10px; margin-bottom: 10px;" />
                     </div>
                 </h:form>
             </p:dialog>

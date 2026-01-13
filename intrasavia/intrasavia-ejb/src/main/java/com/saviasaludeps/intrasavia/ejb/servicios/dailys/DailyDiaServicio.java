@@ -230,39 +230,15 @@ public class DailyDiaServicio extends GenericoServicio implements DailyDiaLocal,
     }
 
     @Override
-    public List<DailyDia> consultarListaPorDaily(int dailyId, ParamConsulta pc) throws Exception {
+    public List<DailyDia> consultarListaPorDaily(int dailyId) throws Exception {
         List<DailyDia> listResult = new ArrayList<>();
         try {
-            String orderBy = "d.fecha DESC"; 
 
-            if (pc.getListaOrden() != null && !pc.getListaOrden().isEmpty()) {
-                StringBuilder orderClause = new StringBuilder();
-                for (Map.Entry<String, String> entry : pc.getListaOrden().entrySet()) {
-                    String campo = entry.getKey();
-                    String orden = entry.getValue();
+            String strQuery = "FROM DailyDias d "
+                    + "WHERE d.dailyDailyId =:dailyDailyId ";
 
-                    if (orderClause.length() > 0) {
-                        orderClause.append(", ");
-                    }
-
-                    String campoEntidad = mapearCampo(campo);
-                    orderClause.append(campoEntidad).append(" ").append(orden);
-                }
-
-                if (orderClause.length() > 0) {
-                    orderBy = orderClause.toString();
-                }
-            }
-
-            String strQuery = "FROM DailyDias d WHERE d.dailyDailyId.id = :dailyId ORDER BY " + orderBy;
             Query query = getEntityManager().createQuery(strQuery);
-            query.setParameter("dailyId", dailyId);
-
-            // Aplicar paginación
-            if (pc.getRegistrosPagina() > 0) {
-                query.setFirstResult(pc.getPrimerRegistro());
-                query.setMaxResults(pc.getRegistrosPagina());
-            }
+            query.setParameter("dailyDailyId", new DailyDaily(dailyId));
 
             List<DailyDias> list = query.getResultList();
             for (DailyDias per : list) {

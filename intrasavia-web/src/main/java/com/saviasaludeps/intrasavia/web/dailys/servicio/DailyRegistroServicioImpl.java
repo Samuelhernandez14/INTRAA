@@ -86,6 +86,7 @@ private void listar(DailyRegistroBean bean) {
                 
                 String usuario = bean.getConexion().getUsuario().getId().toString();
                 bean.getParamConsulta().getFiltros().put("gnUsuariosId", usuario);
+                bean.setIsLider(false);
                 
             } else {
                 bean.setIsLider(true);
