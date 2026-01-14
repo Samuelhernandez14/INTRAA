@@ -20,9 +20,9 @@
                     <f:facet name="left">
                         <span class="kanban_titulo_modulo" title="#{kanbanBean.modulo.descripcion}">#{kanbanBean.modulo.nombre}</span>
                         <div id="filtros_kanban">
-                            <p:outputLabel value="Proyecto" style="float:left;padding-top:5px;"></p:outputLabel>
+                            <p:outputLabel value="Proyecto" style="float:left;padding-top:5px; padding-left: 0px !important ; margin-left: 0px  !important;"></p:outputLabel>
                             <p:selectOneMenu value="#{kanbanBean.proyectoFiltro}" converter="proyectoConverterKanban"
-                                             var="p" style="float:left;padding-top:5px;margin-left: 6px;margin-right: 10px;" filter="true" filterMatchMode="contains">
+                                             var="p" style="float:left;padding-top:5px;margin-left: 6px;margin-right: 10px; width: 24%;" filter="true" filterMatchMode="contains">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                 <f:selectItems value="#{kanbanBean.listaProyectos}" var="proyecto" itemLabel="#{proyecto.nombre}" itemValue="#{proyecto}" />
                                 <p:ajax event="change" listener="#{kanbanBean.cargarAgrupacionesFiltro}" update="agrupadorFiltro" oncomplete="remoteActualizarKanban()" />
@@ -35,7 +35,7 @@
                                 <p:ajax listener="#{kanbanBean.cargarAgrupacionesFiltro}" update="agrupadorFiltro" />
                             </p:selectOneMenu>
                             <p:outputLabel value="Carpeta"  style="float:left;padding-top:5px;"></p:outputLabel>
-                            <p:selectOneMenu id="agrupadorFiltro" label="Carpeta" converter="agrupadorConverterKanbanFiltro" value="#{kanbanBean.agrupadorFiltro}" editable="fase" style="width: 15%;float: left;margin-left: 12px;margin-right: 12px;">
+                            <p:selectOneMenu id="agrupadorFiltro" label="Carpeta" converter="agrupadorConverterKanbanFiltro" value="#{kanbanBean.agrupadorFiltro}" editable="fase" style="width: 12%;float: left;margin-left: 12px;margin-right: 12px;">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" />
                                 <f:selectItems value="#{kanbanBean.listaAgrupadoresFiltro}" var="agrupador" itemValue="#{agrupador}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
                                 <p:ajax listener="#{kanbanBean.refrescar}" oncomplete="remoteActualizarKanban()" />
@@ -50,9 +50,9 @@
                                     <f:facet name="header">
                                         <h:outputText value="Asignado"/>
                                     </f:facet>
-                                    <h:outputText value="#{per.nombreCompleto}" />
-                                </p:column>
-                            </p:selectOneMenu>
+                                    <h:outputText value="#{per.nombreCompleto}" style="width: 13%" />
+                                </p:column> 
+                           </p:selectOneMenu>
                             <p:commandButton rendered="#{kanbanBean.accionCrear}" title="Crear" actionListener="#{kanbanBean.crear}" icon="pi pi-file-o" class="boton-normal btn1" style="float:right;"/>
                             <p:commandButton rendered="#{kanbanBean.accionListar}" title="Refrescar" actionListener="#{kanbanBean.listar}"  oncomplete="remoteActualizarKanban()" icon="pi pi-sync" style="float:right;"/>
                         </div>
@@ -78,7 +78,7 @@
                 </div>
                 <h:form id="kanban">
                     <p:dashboard id="kanbanTareas" model="#{kanbanBean.model}"
-                                 binding="#{kanbanBean.dashboard}" >
+                                 binding="#{kanbanBean.dashboard}" styleClass="legacy" >
                         <p:ajax event="reorder" listener="#{kanbanBean.handleReorder}" oncomplete="remoteActualizarKanban()"/>
                     </p:dashboard>
                     <div style="clear:both" />
