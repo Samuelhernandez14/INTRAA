@@ -369,14 +369,11 @@ public class DailyDailyBean extends Url {
                 getObjeto().getDailyDiasList().add(dia);
             }
 
-            // Actualizar las tablas relacionadas (incluye la tabla de edición)
             try {
                 PrimeFaces.current().ajax().update("frmCrear:tablaDias", "frmEditar:tablaDiasEditar", "frmEditar:pnlDias");
             } catch (Exception ex) {
-                // no bloquear por error en actualización UI
             }
 
-            // Forzar recálculo del rowCount del lazy model
             actualizarTablas();
 
             addMensaje("Día agregado exitosamente");
@@ -436,14 +433,11 @@ public class DailyDailyBean extends Url {
 
         if (diasAgregados > 0) {
             addMensaje(diasAgregados + " día(s) agregado(s) exitosamente");
-            // Actualizar las tablas relacionadas (incluye la tabla de edición)
             try {
                 PrimeFaces.current().ajax().update("frmCrear:tablaDias", "frmEditar:tablaDiasEditar", "frmEditar:pnlDias");
             } catch (Exception ex) {
-                // no bloquear por error en actualización UI
             }
 
-            // Forzar recálculo del rowCount del lazy model
             actualizarTablas();
         }
 
@@ -467,7 +461,6 @@ public class DailyDailyBean extends Url {
                 eliminado = diasNuevos.remove(indice);
             }
 
-            // Si por alguna razón la lista visual (listaDias) contiene el mismo objeto, eliminarlo también
             if (eliminado != null && listaDias != null && !listaDias.isEmpty()) {
                 for (int i = 0; i < listaDias.size(); i++) {
                     DailyDia d = listaDias.get(i);
@@ -478,32 +471,26 @@ public class DailyDailyBean extends Url {
                 }
             }
 
-            // Actualizar visualmente tablas relacionadas
             if (eliminado != null) {
                 try {
                     PrimeFaces.current().ajax().update("frmCrear:tablaDias frmEditar:tablaDiasEditar frmVer:tablaDiasVer");
-                    // ajustar contador de filas para lazy model
                     if (lazyDia != null) {
                         int bd = (getParamConsultaDias() != null) ? getParamConsultaDias().getCantidadRegistros() : 0;
                         int nuevos = (diasNuevos != null) ? diasNuevos.size() : 0;
                         lazyDia.setRowCount(bd + nuevos);
                     }
                 } catch (Exception e) {
-                    // no bloquear por error en actualización UI
                 }
             }
-            // Actualizar visualmente tablas relacionadas
             try {
                 PrimeFaces.current().ajax().update("frmCrear:tablaDias frmEditar:tablaDiasEditar frmVer:tablaDiasVer");
                 PrimeFaces.current().ajax().update("frmCrear:tablaDias");
-                // ajustar contador de filas para lazy model
                 if (lazyDia != null) {
                     int bd = (getParamConsultaDias() != null) ? getParamConsultaDias().getCantidadRegistros() : 0;
                     int nuevos = (diasNuevos != null) ? diasNuevos.size() : 0;
                     lazyDia.setRowCount(bd + nuevos);
                 }
             } catch (Exception e) {
-                // no bloquear por error en actualización UI
             }
         } catch (Exception e) {
             addError("Error al eliminar día: " + e.getMessage());
@@ -631,11 +618,9 @@ public class DailyDailyBean extends Url {
                 int cantidadActual = getParamConsultaDias().getCantidadRegistros();
                 getParamConsultaDias().setCantidadRegistros(Math.max(0, cantidadActual - 1));
             }
-            // Actualizar las tablas relacionadas (incluye la tabla de edición)
             try {
                 PrimeFaces.current().ajax().update("frmCrear:tablaDias", "frmEditar:tablaDiasEditar", "frmEditar:pnlDias");
             } catch (Exception ex) {
-                // no bloquear por error en actualización UI
             }
 
             actualizarTablas();
@@ -817,13 +802,11 @@ public class DailyDailyBean extends Url {
      */
     public void limpiarDiasNuevos() {
         try {
-            // Limpiar lista de nuevos
             if (diasNuevos != null) {
                 diasNuevos.clear();
             }
             diasNuevos = new ArrayList<>();
 
-            // Eliminar días pendientes del objeto principal
             if (objeto != null && objeto.getDailyDiasList() != null) {
                 objeto.getDailyDiasList().removeIf(DailyDia::isPendienteGuardar);
             }
@@ -832,7 +815,6 @@ public class DailyDailyBean extends Url {
                 listaDias.removeIf(DailyDia::isPendienteGuardar);
             }
 
-            // Resetear modelo lazy (MUY IMPORTANTE)
             resetLazyModel();
 
             dia = null;
