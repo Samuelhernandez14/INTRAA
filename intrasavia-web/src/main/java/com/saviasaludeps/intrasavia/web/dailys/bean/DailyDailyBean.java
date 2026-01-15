@@ -419,7 +419,16 @@ public class DailyDailyBean extends Url {
                 nuevoDia.setDailyDaily(objeto);
 
                 diasNuevos.add(nuevoDia);
+                if (listaDias == null) {
+                    listaDias = new ArrayList<>();
+                }
                 listaDias.add(nuevoDia);
+                if (getObjeto() != null) {
+                    if (getObjeto().getDailyDiasList() == null) {
+                        getObjeto().setDailyDiasList(new ArrayList<>());
+                    }
+                    getObjeto().getDailyDiasList().add(nuevoDia);
+                }
 
                 diasAgregados++;
             }
@@ -427,6 +436,15 @@ public class DailyDailyBean extends Url {
 
         if (diasAgregados > 0) {
             addMensaje(diasAgregados + " día(s) agregado(s) exitosamente");
+            // Actualizar las tablas relacionadas (incluye la tabla de edición)
+            try {
+                PrimeFaces.current().ajax().update("frmCrear:tablaDias", "frmEditar:tablaDiasEditar", "frmEditar:pnlDias");
+            } catch (Exception ex) {
+                // no bloquear por error en actualización UI
+            }
+
+            // Forzar recálculo del rowCount del lazy model
+            actualizarTablas();
         }
 
         if (diasDuplicados > 0) {
@@ -434,10 +452,12 @@ public class DailyDailyBean extends Url {
                     + String.join(", ", fechasDuplicadasStr);
             addError(mensaje);
         }
-
         fechaInicio = null;
         fechaFin = null;
         tipoSeleccion = "unica";
+        diasDuplicados = 0;
+        fechasDuplicadasStr = new ArrayList<>();
+
     }
 
     public void eliminarDiaNuevoPorIndice(int indice) {
@@ -475,6 +495,7 @@ public class DailyDailyBean extends Url {
             // Actualizar visualmente tablas relacionadas
             try {
                 PrimeFaces.current().ajax().update("frmCrear:tablaDias frmEditar:tablaDiasEditar frmVer:tablaDiasVer");
+                PrimeFaces.current().ajax().update("frmCrear:tablaDias");
                 // ajustar contador de filas para lazy model
                 if (lazyDia != null) {
                     int bd = (getParamConsultaDias() != null) ? getParamConsultaDias().getCantidadRegistros() : 0;
@@ -610,6 +631,12 @@ public class DailyDailyBean extends Url {
                 int cantidadActual = getParamConsultaDias().getCantidadRegistros();
                 getParamConsultaDias().setCantidadRegistros(Math.max(0, cantidadActual - 1));
             }
+            // Actualizar las tablas relacionadas (incluye la tabla de edición)
+            try {
+                PrimeFaces.current().ajax().update("frmCrear:tablaDias", "frmEditar:tablaDiasEditar", "frmEditar:pnlDias");
+            } catch (Exception ex) {
+                // no bloquear por error en actualización UI
+            }
 
             actualizarTablas();
 
@@ -622,9 +649,13 @@ public class DailyDailyBean extends Url {
         try {
             PrimeFaces.current().ajax().update(
                     "frmEditar:pnlDias",
+                    "frmCrear:pnlDiasCrear",
                     "frmEditar:tablaDiasEditar",
                     "frmCrear:tablaDias",
-                    "frmVer:tablaDiasVer"
+                    "frmCrear",
+                    "frmEditar",
+                    "frmVer:tablaDiasVer",
+                    "frmCrear:tablaDias", "frmEditar:tablaDiasEditar", "frmEditar:pnlDias"
             );
 
             if (lazyDia != null) {
@@ -786,13 +817,48 @@ public class DailyDailyBean extends Url {
      */
     public void limpiarDiasNuevos() {
         try {
+            // Limpiar lista de nuevos
             if (diasNuevos != null) {
                 diasNuevos.clear();
             }
             diasNuevos = new ArrayList<>();
+
+            // Eliminar días pendientes del objeto principal
+            if (objeto != null && objeto.getDailyDiasList() != null) {
+                objeto.getDailyDiasList().removeIf(DailyDia::isPendienteGuardar);
+            }
+
+            if (listaDias != null) {
+                listaDias.removeIf(DailyDia::isPendienteGuardar);
+            }
+
+            // Resetear modelo lazy (MUY IMPORTANTE)
+            resetLazyModel();
+
             dia = null;
-            PrimeFaces.current().executeScript("PF('dialogoCrear').hide(); PF('dialogoEditar').hide();");
+            fechaInicio = null;
+            fechaFin = null;
+            tipoSeleccion = "unica";
+
+            PrimeFaces.current().ajax().update(
+                    "frmEditar:tablaDiasEditar",
+                    "frmEditar:pnlDias"
+            );
+
+            PrimeFaces.current().executeScript(
+                    "PF('dialogoCrear').hide(); PF('dialogoEditar').hide();"
+            );
+
         } catch (Exception e) {
+            addError("Error limpiando días temporales");
+        }
+    }
+
+    private void resetLazyModel() {
+        if (lazyDia != null) {
+            int bd = (getParamConsultaDias() != null) ? getParamConsultaDias().getCantidadRegistros() : 0;
+            int nuevos = (diasNuevos != null) ? diasNuevos.size() : 0;
+            lazyDia.setRowCount(bd + nuevos);
         }
     }
 
