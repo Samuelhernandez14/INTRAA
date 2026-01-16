@@ -119,6 +119,23 @@
                                         <p:autoUpdate />
                                     </p:growl>
                                     <p:panel  footer="Ver. #{homeBean.moduloVersion.version} (#{homeBean.moduloVersion.fechaVersion})" styleClass="principalLateral" >                                        
+                                        <div class="card ui-fluid ">
+                                            <p:growl id="msgs" showDetail="true" skipDetailIfEqualsSummary="true"/>
+                                            <div class="barraBuscar">
+                                                <p:outputLabel value="" for="selModulo" />
+                                                <p:selectOneMenu id="selModulo"
+                                                                value="#{homeBean.textoModulo}"
+                                                                filter="true"
+                                                                filterMatchMode="contains"
+                                                                style="width: 100%;">
+                                                    <f:selectItem itemLabel="--" itemValue="" noSelectionOption="true" />
+                                                    <f:selectItems value="#{homeBean.listaModulosDisponibles}" />
+                                                    <p:ajax event="change"
+                                                            listener="#{homeBean.onSelectModulo()}"
+                                                            onstart="document.documentElement.classList.add('progress'); $('#overlay').show();" />
+                                                </p:selectOneMenu>
+                                            </div>
+                                        </div>
                                         <p:panelMenu  style="padding-top: 2px;" model="#{sessionScope.conexion.menuModel}"/>
                                     </p:panel>                       
                                 </h:form> 
@@ -156,7 +173,6 @@
                 $("html").removeClass("progress");
                 $("#overlay").css("display", "none");
                 });
-                
                 // Función auxiliar vacía
                 function do_nothing() {
                 return false;
@@ -202,20 +218,20 @@
                 let enlaceActivo = null;
                 enlaces.forEach(enlace => {
                 const onclick = enlace.getAttribute('onclick');
-                if (onclick &amp;&amp; onclick.includes("sessionStorage.setItem('Modulo','" + modulo + "')")) {
+                if (onclick &amp;&amp;  onclick.includes("sessionStorage.setItem('Modulo','" + modulo + "')")) {
                 enlaceActivo = enlace;
                 enlace.classList.add('subitemActivo');
                 }
                 });
                 // Si se encontró el enlace activo y hay módulo padre, expandir ese panel
-                if (enlaceActivo &amp;&amp; moduloPadre !== null) {
+                if (enlaceActivo &amp;&amp;  moduloPadre !== null) {
                 const paneles = document.querySelectorAll('.ui-panelmenu-panel');
                 const panelObjetivo = paneles[parseInt(moduloPadre)];
                 if (panelObjetivo) {
                 const header = panelObjetivo.querySelector('h3');
                 const content = panelObjetivo.querySelector('.ui-panelmenu-content');
                 const icono = header ? header.querySelector('span.ui-icon') : null;
-                if (header &amp;&amp; content) {
+                if (header &amp;&amp;  content) {
                 header.classList.add('ui-state-active');
                 header.setAttribute('aria-expanded', 'true');
                 content.style.display = 'block';
@@ -234,7 +250,7 @@
                 const header = panel.querySelector('h3');
                 const content = panel.querySelector('.ui-panelmenu-content');
                 const icono = header ? header.querySelector('span.ui-icon') : null;
-                if (header &amp;&amp; content) {
+                if (header &amp;&amp;  content) {
                 header.classList.remove('ui-state-active');
                 header.setAttribute('aria-expanded', 'false');
                 content.style.display = 'none';
@@ -248,9 +264,6 @@
                 }
                 });
             </script>
-            <style>
-
-            </style>
         </f:view>
     </h:body>
 </html>
