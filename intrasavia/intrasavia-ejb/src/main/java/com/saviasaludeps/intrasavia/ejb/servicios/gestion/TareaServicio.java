@@ -132,6 +132,9 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                         case "proyecto.estado":
                             strQuery += "AND t.gpAgrupadoresId.gpProyectosId.estado = " + e.getValue() + " ";
                             break;
+                        case "id":
+                            strQuery += "AND t.id = " + e.getValue() + " ";
+                            break;
                     }
                 }
             }
@@ -258,6 +261,9 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                             break;
                         case "proyecto.estado":
                             strQuery += "AND t.gpAgrupadoresId.gpProyectosId.estado = " + e.getValue() + " ";
+                            break;
+                        case "id":
+                            strQuery += "AND t.id = " + e.getValue() + " ";
                             break;
                     }
                 }
@@ -633,7 +639,8 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                 ));
             }
 
-        }  if (per.getGpSprintsId() != null) {
+        }
+        if (per.getGpSprintsId() != null) {
             solicitud.setGpSprintId(new GpSprint(
                     per.getGpSprintsId().getId(),
                     per.getGpSprintsId().getNombre(),

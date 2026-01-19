@@ -120,12 +120,18 @@
                              rowKey="#{obj.id}" reflow="true" styleClass="tablaNueva">                
                     <p:columnGroup type="header">
                         <p:row>
+                            <p:column colspan="1" headerText="ID" />
                             <p:column colspan="3" headerText="Proyecto" />
                             <p:column colspan="8" headerText="Tarea" />
                             <p:column colspan="2" headerText="Solicitud" />
                             <p:column colspan="1" rowspan="2"  headerText="Acciones" />
                         </p:row>
                         <p:row>
+                            <p:column colspan="1" headerText="ID" sortBy="#{obj.id}" filterBy="#{obj.id}" >
+                                <f:facet name="filter">
+                                    <p:inputText label="ID" maxlength="10" style="width: 84%;" onchange="PF('tablaWidget').filter()"/>
+                                </f:facet>
+                            </p:column>
                             <p:column headerText="Nombre" colspan="1" filterBy="#{obj.proyecto.id}" class="mw100" >
                                 <f:facet name="filter">
                                     <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width:95%" filter="true" filterMatchMode="contains">
@@ -208,6 +214,9 @@
 
                         </p:row>
                     </p:columnGroup> 
+                    <p:column>
+                        <h:outputText value="#{obj.id}" title="#{obj.id}"/>
+                    </p:column>
                     <p:column>
                         <h:outputText value="#{obj.proyectoCorto}" title="#{obj.proyecto.descripcion}"/>
                     </p:column>

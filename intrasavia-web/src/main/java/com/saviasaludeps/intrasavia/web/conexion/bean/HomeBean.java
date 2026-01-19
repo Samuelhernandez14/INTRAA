@@ -83,7 +83,7 @@ public class HomeBean extends Url implements java.io.Serializable {
             }
 
             Modulo nav = primerNavegable(padre);
-            if (nav != null && padre.getNombre() != null) {
+            if (nav != null && padre.getNombre() != null && padre.isActivo()) {
                 String label = padre.getNombre();
                 if (!moduloPorTexto.containsKey(label)) {
                     moduloPorTexto.put(label, nav);
@@ -93,7 +93,7 @@ public class HomeBean extends Url implements java.io.Serializable {
 
             if (padre.getModulosHijos() != null) {
                 for (Modulo hijo : padre.getModulosHijos()) {
-                    if (hijo == null || hijo.getNombre() == null) {
+                    if (hijo == null || hijo.getNombre() == null || !hijo.isActivo()) {
                         continue;
                     }
 
