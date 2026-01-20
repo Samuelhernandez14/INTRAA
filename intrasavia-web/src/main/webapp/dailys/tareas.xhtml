@@ -63,6 +63,14 @@
                              rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
                              widgetVar="tablaWidget" 
                              rowKey="#{obj.id}" reflow="true" styleClass="tablaNueva"  >
+                    <p:column headerText="ID" sortBy="#{obj.id}" filterBy="#{obj.id}" >
+                        <f:facet name="filter">
+                            <p:inputText label="ID" maxlength="10" style="width: 84%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.id}"/>
+
+                    </p:column>
+
                     <p:column  headerText="Nombre" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}">
                         <f:facet name="filter">
                             <p:inputText label="Nombre" maxlength="64" style="width: 84%;" onchange="PF('tablaWidget').filter()"/>
