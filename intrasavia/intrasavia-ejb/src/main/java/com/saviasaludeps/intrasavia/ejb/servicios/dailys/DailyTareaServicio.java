@@ -43,7 +43,7 @@ public class DailyTareaServicio extends GenericoServicio implements DailyTareaLo
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "id":
-                            strQuery += " AND d.id = " + (int) e.getValue() + " ";
+                            strQuery += " AND d.id = " + e.getValue() + " ";
                             break;
                         case "nombre":
                             strQuery += "AND d.nombre LIKE '%" + (String) e.getValue() + "%' ";
@@ -87,7 +87,7 @@ public class DailyTareaServicio extends GenericoServicio implements DailyTareaLo
                 for (Map.Entry e : paramConsulta.getFiltros().entrySet()) {
                     switch ((String) e.getKey()) {
                         case "id":
-                            strQuery += " AND d.id = " + (int) e.getValue() + " ";
+                            strQuery += " AND d.id = " +  e.getValue() + " ";
                             break;
                         case "nombre":
                             strQuery += "AND d.nombre LIKE '%" + (String) e.getValue() + "%' ";

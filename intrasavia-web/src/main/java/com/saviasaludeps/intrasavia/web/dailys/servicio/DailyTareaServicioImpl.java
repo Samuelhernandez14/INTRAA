@@ -22,7 +22,7 @@ import java.util.List;
  *
  * @author AYPUERTA03-0347
  */
-public class DailyTareaServicioImpl extends AccionesBO implements DailyTareaServicioIface {
+ public class DailyTareaServicioImpl extends AccionesBO implements DailyTareaServicioIface {
 
     private DailyTareaRemoto getDailyTareaRemoto() throws Exception {
         return (DailyTareaRemoto) RemotoEJB.getEJBRemoto("DailyTareaServicio", DailyTareaRemoto.class.getName());

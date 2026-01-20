@@ -285,7 +285,7 @@ public class HomeBean extends Url implements java.io.Serializable {
         return "/home?faces-redirect=true";
     }
 
-    public void cambioEmpresa() {
+    public void cambioEmpresa() {   
         FacesContext context = javax.faces.context.FacesContext.getCurrentInstance();
         HttpSession session = (HttpSession) context.getExternalContext().getSession(false);
         Conexion conexion = (Conexion) session.getAttribute("conexion");
