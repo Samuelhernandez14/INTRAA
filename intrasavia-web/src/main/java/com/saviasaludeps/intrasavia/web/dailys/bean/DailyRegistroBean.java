@@ -21,8 +21,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.PostConstruct;
+import javax.faces.application.FacesMessage;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
+import javax.faces.context.FacesContext;
 import org.primefaces.PrimeFaces;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
@@ -67,6 +69,7 @@ public class DailyRegistroBean extends Url {
     private boolean isLider = false;
     private String tituloPanel = "Crear Registro";
     private boolean habilitarGuardado = true;
+    private DailyTarea tareaAnterior;
 
     public DailyRegistroBean() {
         this.objeto = new DailyRegistro();
@@ -119,10 +122,12 @@ public class DailyRegistroBean extends Url {
     }
 
     public void crear() {
+
         super.setAccion(Url.ACCION_CREAR);
         getDailyRegistroServicio().Accion(this);
         PrimeFaces.current().ajax().update("frmCrear");
         procesoFinal();
+
     }
 
     public void crearTarea() {
@@ -141,17 +146,22 @@ public class DailyRegistroBean extends Url {
         DailyDia dia = hashDias.get(diaSeleccionado);
         getObjeto().setDailyDia(dia);
         getObjeto().setUsuario(super.getConexion().getUsuario());
-        super.setAccion(ACCION_GUARDAR);
-        getDailyRegistroServicio().Accion(this);
-        if (!super.isError()) {
-            this.objeto.setHice(dailyTarea);
-            limpiarCampos();
+        if (validarDuplicado()) {
+            super.setAccion(ACCION_GUARDAR);
+            getDailyRegistroServicio().Accion(this);
+            if (!super.isError()) {
+                this.objeto.setHice(dailyTarea);
+                limpiarCampos();
+                this.dailyTarea = new DailyTarea();
+                PrimeFaces.current().ajax().update("frmCrear:panelTarea");
+            }
             this.dailyTarea = new DailyTarea();
-            PrimeFaces.current().ajax().update("frmCrear:panelTarea");
+            this.habilitarGuardado = true;
+            procesoFinal();
+        } else {
+            FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "ADVERTENCIA", "No se puede crear un registro con la misma tarea para el mismo día"));
+            generarMensajes();
         }
-        this.dailyTarea = new DailyTarea();
-        this.habilitarGuardado = true;
-        procesoFinal();
 
     }
 
@@ -159,6 +169,7 @@ public class DailyRegistroBean extends Url {
         this.objeto = registro;
         super.setAccion(Url.ACCION_EDITAR);
         getDailyRegistroServicio().Accion(this);
+
         if (objeto != null && objeto.getHice() != null) {
             this.habilitarGuardado = false;
             Integer tareaId = objeto.getHice().getId();
@@ -180,6 +191,7 @@ public class DailyRegistroBean extends Url {
                 }
             }
         }
+        this.tareaAnterior = objeto.getHice();
         this.tituloPanel = "Editar Registro";
         PrimeFaces.current().ajax().update("frmRegistros");
         procesoFinal();
@@ -195,18 +207,23 @@ public class DailyRegistroBean extends Url {
     }
 
     public void modificar() {
-        super.setAccion(ACCION_MODIFICAR);
-        getDailyRegistroServicio().Accion(this);
-        if (!super.isError()) {
-            this.objeto = new DailyRegistro();
-            this.dailyTarea = new DailyTarea();
-        PrimeFaces.current().ajax().update("frmCrear:panelTarea");
-            this.tituloPanel = "Crear Registro";
-            PrimeFaces.current().ajax().update("frmRegistros");
+        if (validarDuplicadoEditar()) {
+            super.setAccion(ACCION_MODIFICAR);
+            getDailyRegistroServicio().Accion(this);
+            if (!super.isError()) {
+                this.objeto = new DailyRegistro();
+                this.dailyTarea = new DailyTarea();
+                PrimeFaces.current().ajax().update("frmCrear:panelTarea");
+                this.tituloPanel = "Crear Registro";
+                PrimeFaces.current().ajax().update("frmRegistros");
 
+            }
+            this.dailyTarea = new DailyTarea();
+            procesoFinal();
+        } else {
+            FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "ADVERTENCIA", "No se puede crear un registro con la misma tarea para el mismo día"));
+            generarMensajes();
         }
-        this.dailyTarea = new DailyTarea();
-        procesoFinal();
     }
 
     public void borrar(int id) {
@@ -370,6 +387,76 @@ public class DailyRegistroBean extends Url {
             getDailyTarea().setRecurrencia(0);
         }
         PrimeFaces.current().ajax().update("frmCrear:panelTarea");
+    }
+
+    public boolean validarDuplicado() {
+        try {
+            if (getObjeto() == null || getObjeto().getHice() == null || getObjeto().getDailyDia() == null) {
+                return false;
+            }
+
+            int tareaId = getObjeto().getHice().getId();
+            int diaId = getObjeto().getDailyDia().getId();
+            Integer usuarioId = getConexion().getUsuario().getId();
+            // 1) Verificar si listaTareas contiene la tarea por id (anyMatch)
+            boolean existeTarea = listaTareas != null
+                    && listaTareas.stream()
+                            .anyMatch(t -> t != null && t.getId() != null && t.getId().equals(tareaId));
+
+            // 2) Verificar existencia de registro por tarea + día + usuario (anyMatch sobre lista de registros)
+            boolean existeRegistro = registros != null
+                    && registros.stream().anyMatch(r
+                            -> r.getHice() != null && r.getHice().getId() != null && r.getHice().getId().equals(tareaId)
+                    && r.getDailyDia() != null && r.getDailyDia().getId() != null && r.getDailyDia().getId().equals(diaId)
+                    && r.getUsuario() != null && r.getUsuario().getId() != null && r.getUsuario().getId().equals(usuarioId)
+                    );
+
+            if (existeRegistro & existeTarea) {
+                return false;
+            }
+            return true;
+        } catch (Exception e) {
+
+        }
+        return false;
+    }
+
+    ;
+    
+    public boolean validarDuplicadoEditar() {
+        try {
+            if (getObjeto() == null || getObjeto().getHice() == null || getObjeto().getDailyDia() == null) {
+                return false;
+            }
+
+            int tareaId = getObjeto().getHice().getId();
+            int diaId = getObjeto().getDailyDia().getId();
+            Integer usuarioId = getConexion().getUsuario().getId();
+            // 1) Verificar si listaTareas contiene la tarea por id (anyMatch)
+            boolean existeTarea = listaTareas != null
+                    && listaTareas.stream()
+                            .anyMatch(t -> t != null && t.getId() != null && t.getId().equals(tareaId));
+
+            // 2) Verificar existencia de registro por tarea + día + usuario (anyMatch sobre lista de registros)
+            boolean existeRegistro = registros != null
+                    && registros.stream().anyMatch(r
+                            -> r.getHice() != null && r.getHice().getId() != null && r.getHice().getId().equals(tareaId)
+                    && r.getDailyDia() != null && r.getDailyDia().getId() != null && r.getDailyDia().getId().equals(diaId)
+                    && r.getUsuario() != null && r.getUsuario().getId() != null && r.getUsuario().getId().equals(usuarioId)
+                    );
+
+            if (existeRegistro & existeTarea) {
+                if (tareaAnterior != null && tareaAnterior.getId() != null && tareaAnterior.getId().equals(tareaId)) {
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+            return false;
+        } catch (Exception e) {
+
+        }
+        return false;
     }
 
     public DailyRegistroServicioIface getDailyRegistroServicio() {
@@ -613,6 +700,14 @@ public class DailyRegistroBean extends Url {
 
     public void setFechaSeleccionada(Date fechaSeleccionada) {
         this.fechaSeleccionada = fechaSeleccionada;
+    }
+
+    public DailyTarea getTareaAnterior() {
+        return tareaAnterior;
+    }
+
+    public void setTareaAnterior(DailyTarea tareaAnterior) {
+        this.tareaAnterior = tareaAnterior;
     }
 
 }
