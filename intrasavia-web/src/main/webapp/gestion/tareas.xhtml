@@ -678,7 +678,7 @@
                                     </p:column>
                                     <p:column class="ui-g-4">
                                         <p:selectOneMenu id="agrupadorCreacion" label="Agrupador" value="#{tareaBean.objeto.agrupador}" converter="agrupadorConverterTarea"
-                                                         editable="fase" required="true" rendered="true"
+                                                         editable="fase" required="true" rendered="true" filter="true" filterMatchMode="contains"
                                                          requiredMessage="Carpeta : Este campo es obligatorio." >  
                                             <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
                                             <f:selectItems value="#{tareaBean.listaAgrupadores}" var="agrupador" itemValue="#{agrupador}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
