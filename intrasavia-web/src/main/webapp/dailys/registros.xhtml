@@ -72,7 +72,7 @@
                     <p:panelGrid columns="4">
                         <p:row>
                             <p:column class="ui-g-2 ui-widget-header" style="margin-left: -20px">
-                                <p:outputLabel value="Daily:" for="selectDaily"/>
+                                <p:outputLabel value="Reunión" for="selectDaily"/>
                             </p:column>
                             <p:column class="ui-g-4">
                                 <p:selectOneMenu id="selectDaily" 
@@ -116,9 +116,13 @@
                             <p:outputLabel value="Hice" for="Hice"/> 
                             <p:outputLabel value="Descripción" for="Descripcion"/> <p:outputLabel value="Impedimento" for="Impedimento"/> 
                             <p:outputPanel>
-                                <p:selectOneMenu id="Hice" value="#{dailyRegistroBean.objeto.hice}" 
-                                                 filterMatchMode="contains" filter="true" 
-                                                 converter="dailyTareaConverter" style="width: 200px"> 
+                                <p:selectOneMenu id="Hice" 
+                                                 value="#{dailyRegistroBean.objeto.hice}"
+                                                 disabled="#{!dailyRegistroBean.puedeCrearRegistros()}"
+                                                 filterMatchMode="contains" 
+                                                 filter="true" 
+                                                 converter="dailyTareaConverter" 
+                                                 style="width: 200px">
                                     <f:selectItem itemLabel="--" itemValue="#{null}" noSelectionOption="true"/> 
                                     <f:selectItems value="#{dailyRegistroBean.listaTareas}" var="t" 
                                                    itemLabel="#{t.nombre}" itemValue="#{t}" /> 
@@ -127,22 +131,26 @@
                                     <p:ajax event="change" listener="#{dailyRegistroBean.onCampoChange}" update="botonesPanel"/>
                                 </p:selectOneMenu>
                                 <p:commandButton icon="pi pi-plus" 
+                                                 disabled="#{!dailyRegistroBean.puedeCrearRegistros()}"
                                                  styleClass="ui-button-success btn-icono"
                                                  actionListener="#{dailyRegistroBean.crearTarea()}" 
                                                  oncomplete="PF('dialogoCrear').show()"
-                                                 title="Agregar nueva tarea" style="width: 20px; margin-left: 5px; height: 25px;"/>
+                                                 title="Agregar nueva tarea" 
+                                                 style="width: 20px; margin-left: 5px; height: 25px;"/>
+
                                 <p:commandButton icon="pi pi-check-circle" 
+                                                 disabled="#{!dailyRegistroBean.puedeCrearRegistros()}"
                                                  styleClass="ui-button-success btn-icono"
                                                  actionListener="#{dailyRegistroBean.finalizarTarea}" 
                                                  title="Finalizar Tarea" 
                                                  style="width: 20px; margin-left: 5px; height: 25px;"/>
 
                             </p:outputPanel>
-                            <p:inputTextarea id="Descripcion" value="#{dailyRegistroBean.objeto.descripcion}">
+                            <p:inputTextarea id="Descripcion" value="#{dailyRegistroBean.objeto.descripcion}" disabled="#{!dailyRegistroBean.puedeCrearRegistros()}">
                             </p:inputTextarea>
 
                             <p:selectBooleanButton id="Impedimento" onLabel="SI" offLabel="NO" 
-                                                   value="#{dailyRegistroBean.objeto.impedimento}">
+                                                   value="#{dailyRegistroBean.objeto.impedimento}" disabled="#{!dailyRegistroBean.puedeCrearRegistros()}">
                             </p:selectBooleanButton>
                         </p:panelGrid> 
                         <p:panelGrid id="botonesPanel" columns="1" style="display:block; text-align:center; align-items: center;"> 
@@ -183,7 +191,7 @@
                                  reflow="true" styleClass="tablaNueva"  >
 
                         <f:facet name="header">
-                            Registros del Daily
+                            Dailys
                         </f:facet>
 
 
@@ -220,13 +228,13 @@
                         <p:column headerText="Impedimento">
                             <p:selectBooleanButton id="Impedimento" onLabel="SI" offLabel="NO" value="#{obj.impedimento}" disabled="true" /> 
                         </p:column>
-                        <p:column headerText="Usuario" rendered="#{dailyRegistroBean.isLider}">
+                        <p:column headerText="Usuario" rendered="#{dailyRegistroBean.accionAdicional2}">
                             <p:cellEditor>
                                 <f:facet name="output">
-                                    <h:outputText value="#{obj.usuario.nombre}"/>
+                                    <h:outputText value="#{obj.usuario.nombre.toUpperCase()}"/>
                                 </f:facet>
                                 <f:facet name="input">
-                                    <h:inputText value="#{obj.usuario.nombre}" />
+                                    <h:inputText value="#{obj.usuario.nombre.toUpperCase()}" />
                                 </f:facet>
                             </p:cellEditor>
                         </p:column>

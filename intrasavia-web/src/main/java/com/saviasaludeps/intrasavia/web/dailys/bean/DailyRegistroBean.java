@@ -20,6 +20,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import javax.annotation.PostConstruct;
 import javax.faces.application.FacesMessage;
 import javax.faces.bean.ManagedBean;
@@ -67,7 +68,7 @@ public class DailyRegistroBean extends Url {
 
     private boolean agregarRegistro = false;
     private boolean isLider = false;
-    private String tituloPanel = "Crear Registro";
+    private String tituloPanel = "Crear Daily";
     private boolean habilitarGuardado = true;
     private DailyTarea tareaAnterior;
 
@@ -111,6 +112,7 @@ public class DailyRegistroBean extends Url {
 
     public void listar() {
         super.setAccion(Url.ACCION_LISTAR);
+        super.setDoAccion(Url.ACCION_ADICIONAL_1);
         procesoFinal();
     }
 
@@ -192,7 +194,7 @@ public class DailyRegistroBean extends Url {
             }
         }
         this.tareaAnterior = objeto.getHice();
-        this.tituloPanel = "Editar Registro";
+        this.tituloPanel = "Editar Daily";
         PrimeFaces.current().ajax().update("frmRegistros");
         procesoFinal();
     }
@@ -284,6 +286,21 @@ public class DailyRegistroBean extends Url {
         diaSeleccionado = 0;
 
         validarDailyYDia();
+    }
+
+    public boolean puedeCrearRegistros() {
+        // Solo puede crear registros si el daily pertenece a su área
+        if (dailySeleccionado != 0 && hashDailys != null) {
+            DailyDailys dailySeleccionadoObj = hashDailys.get(dailySeleccionado);
+            if (dailySeleccionadoObj != null && dailySeleccionadoObj.getArea() != null) {
+                Integer areaUsuario = getConexion().getUsuario().getPersona().getArea().getId();
+                Integer areaDailySeleccionado = dailySeleccionadoObj.getArea().getId();
+                
+                return Objects.equals(areaUsuario, areaDailySeleccionado);
+            }
+        }
+
+        return false;
     }
 
     public void onDiaChange() {

@@ -312,7 +312,7 @@ public class TareaBean extends Url {
                 if (proyecto != null) {
                     getObjeto().setProyecto(proyecto);
                 }
-            }
+            } 
 
             if (getObjeto() != null && getObjeto().getPersona() != null
                     && getObjeto().getPersona().getId() != null && getHashPersonas() != null) {
