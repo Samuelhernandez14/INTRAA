@@ -191,7 +191,7 @@ public class DailyRegistroBean extends Url {
                 if (match != null) {
                     objeto.setHice(match);
                 }
-            } 
+            }
         }
         this.tareaAnterior = objeto.getHice();
         this.tituloPanel = "Editar Daily";
