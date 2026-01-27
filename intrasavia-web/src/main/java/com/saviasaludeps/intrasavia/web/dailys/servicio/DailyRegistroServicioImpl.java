@@ -83,7 +83,7 @@ private void listar(DailyRegistroBean bean) {
             String dia = String.valueOf(diaSeleccionado);
             if (super.ValidarSesion(bean) && !bean.isAccionAdicional2()) {
                 String usuario = bean.getConexion().getUsuario().getId().toString();
-                bean.getParamConsulta().getFiltros().put("gnUsuariosId", usuario);
+                bean.getParamConsulta().getFiltros().put("gnUsuariosId", usuario); 
             }
          
             bean.getParamConsulta().getFiltros().put("dailyDiasId", dia);
