@@ -8,6 +8,33 @@
                 xmlns:p="http://primefaces.org/ui">
     <ui:define name="bodyJR">
         <h:outputStylesheet name="css/modulo.css"/>
+        <style>
+            .ui-panelgrid-footer{
+                width:100%;
+                margin:10px 0px;
+                position: fixed !important;
+                bottom: 0 !important;
+                left: 0;
+                width: 100%;
+            }
+            .ui-panelgrid-footer ui-widget-header{
+                width:100%;
+                margin:10px 0px;
+                position: fixed !important;
+                bottom: 0 !important;
+                left: 0;
+                width: 100%;
+            }
+            .ui-fileupload{
+                border: 1px solid #dee2e6;
+                background: #f8f9fa;
+                color: #495057;
+                padding: 1rem;
+                border-top-left-radius: 4px;
+                border-top-right-radius: 4px;
+
+            }
+        </style>
         <center>
             <!-- Listar -->
             <h:form id="frmContratos">
@@ -16,8 +43,8 @@
                         <span title="#{contratoBean.modulo.descripcion}">#{contratoBean.modulo.nombre}</span>
                     </f:facet>
                     <f:facet name="right">
-                        <p:commandButton rendered="#{contratoBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{contratoBean.refrescar()}" icon="ui-icon-refresh"/>
-                        <p:commandButton rendered="#{contratoBean.accionCrear}" title="Crear" actionListener="#{contratoBean.crear()}" icon="ui-icon-document"/>
+                        <p:commandButton rendered="#{contratoBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{contratoBean.refrescar()}" icon="pi pi-sync " class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{contratoBean.accionCrear}" title="Crear" actionListener="#{contratoBean.crear()}" icon="pi pi-file-o" class="boton-normal btn1"/>
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable var="obj" value="#{contratoBean.lazyContrato}" paginator="true" rows="#{contratoBean.tamanoPagina}" 
@@ -26,7 +53,7 @@
                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                              rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
                              widgetVar="tablaWidget"
-                             rowKey="#{obj.id}" reflow="true">
+                             rowKey="#{obj.id}" reflow="true" styleClass="tablaNueva"  >
 
                     <p:column headerText="Numero" sortBy="#{obj.numero}" filterBy="#{obj.numero}">
                         <f:facet name="filter">
@@ -89,15 +116,15 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
-                        <p:commandButton rendered="#{contratoBean.accionVer}" title="Ver" actionListener="#{contratoBean.ver(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{contratoBean.accionEditar}" title="Editar" actionListener="#{contratoBean.editar(obj.id)}" icon="ui-icon-pencil"/>
-                        <p:commandButton rendered="#{contratoBean.accionBorrar}" title="Borrar" action="#{contratoBean.borrar(obj.id)}" icon="ui-icon-trash">
+                        <p:commandButton rendered="#{contratoBean.accionVer}" title="Ver" actionListener="#{contratoBean.ver(obj.id)}" icon="pi pi-search" class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{contratoBean.accionEditar}" title="Editar" actionListener="#{contratoBean.editar(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{contratoBean.accionBorrar}" title="Borrar" action="#{contratoBean.borrar(obj.id)}" icon="pi pi-trash" class="boton-normal btn1">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
                         <p:commandButton rendered="#{contratoBean.accionAdicional1}" 
                                          title="Adjuntos" 
                                          action="#{contratoBean.listarAdjuntos(obj.id)}" 
-                                         icon=" ui-icon-document"
+                                         icon=" pi pi-file" class="boton-normal btn1"
                                          oncomplete="PF('dialogoAdjuntar').show()"
                                          update="frmAdjuntos"/>
 
@@ -111,7 +138,10 @@
             </h:form>
             <!-- Ver -->
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" draggable="false" resizable="false"
-                      width="100%" height="100%" closable="true">
+                      styleClass="fullscreen-dialog" closable="true">
+                <h:form class="frmAuditoria" style="text-align: right;">
+                    <p:commandButton id="auditoria" class="boton-normal btn1" action="#{contratoBean.getAuditoria(contratoBean.objeto.auditoriaStrHTML)}" icon="pi pi-comment" title="Auditoria" />
+                </h:form>
                 <h:form id="frmVer">
                     <p:panelGrid id="panelVer">
                         <p:row>
@@ -190,7 +220,7 @@
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
                                     <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                        <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true" />
+                                        <p:commandButton value="Salir" class="boton-normal btn1" type="button" onclick="PF('dialogoVer').hide()" immediate="true" />
                                     </h:panelGroup>
                                 </p:column>
                             </p:row>
@@ -200,7 +230,7 @@
             </p:dialog>
             <!-- Crear -->
             <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true" draggable="false" resizable="false"
-                      width="100%" height="100%" closable="true">
+                      styleClass="fullscreen-dialog" closable="true">
                 <h:form id="frmCrear">
                     <p:panelGrid id="panelCrear">
                         <p:row>
@@ -289,9 +319,9 @@
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
                                     <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                        <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true" />
+                                        <p:commandButton value="Guardar" type="button" class="boton btn-azul" onclick="guardarRemote()" validateClient="true" />
                                         <p:remoteCommand name="guardarRemote" action ="#{contratoBean.guardar}" update="panelCrear" />
-                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" />
+                                        <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoCrear').hide()" immediate="true" />
                                     </h:panelGroup>
                                 </p:column>
                             </p:row>
@@ -301,7 +331,10 @@
             </p:dialog>
             <!-- Editar -->
             <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" draggable="false" resizable="false"
-                      width="100%" height="100%" closable="true">
+                      styleClass="fullscreen-dialog" closable="true">
+                <h:form class="frmAuditoria" style="text-align: right;">
+                    <p:commandButton id="auditoria" class="boton-normal btn1" action="#{contratoBean.getAuditoria(contratoBean.objeto.auditoriaStrHTML)}" icon="pi pi-comment" title="Auditoria" />
+                </h:form>
                 <h:form id="frmEditar">
                     <p:panelGrid id="panelEditar">
                         <p:row>
@@ -390,9 +423,9 @@
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
                                     <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                        <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true"/>
+                                        <p:commandButton value="Modificar" type="button" class="boton btn-azul"   onclick="modificarRemote()" validateClient="true"/>
                                         <p:remoteCommand name="modificarRemote" action="#{contratoBean.modificar}" update="panelEditar" />
-                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true"/>
+                                        <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoEditar').hide()" immediate="true"/>
                                     </h:panelGroup>
                                 </p:column>
                             </p:row>
@@ -419,7 +452,7 @@
                                  paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                                  rowsPerPageTemplate="5,10,30,50,100" id="tablaAdjuntos"
                                  widgetVar="tablaAdjuntosWidget"
-                                 rowKey="#{adj.id}" reflow="true">
+                                 rowKey="#{adj.id}" reflow="true" styleClass="tablaNueva"  >
 
                         <p:column headerText="Tipo Adjunto" sortBy="#{adj.tipoAdjunto}" filterBy="#{adj.tipoAdjunto}" width="35%">
                             <f:facet name="filter">
@@ -454,7 +487,7 @@
                                 <p:fileDownload value="#{contratoBean.verPdfAdjunto(adj.adjunto)}" />
                             </p:commandButton>
 
-                            <p:commandButton icon="ui-icon-trash"
+                            <p:commandButton icon="pi pi-trash" class="boton-normal btn1"
                                              title="Borrar"
                                              action="#{contratoBean.borrarAdjunto(adj.id)}">
                                 <p:confirm header="Confirmation" message="Está seguro que desea eliminar?" icon="pi pi-exclamation-triangle" />
@@ -497,12 +530,19 @@
                                 <p:outputLabel value="Cargar adjunto: " />
                             </p:column>
                             <p:column class="ui-g-10">
-                                <p:fileUpload mode="advanced"
+                                <p:fileUpload mode="simple"
                                               value="#{contratoBean.archivo}"
                                               listener="#{contratoBean.cargarArchivo}"
                                               multiple="true"
                                               uploadLabel="Subir"  cancelLabel="Cancelar" label="Agregar Adjunto"
-                                              widgetVar="archivoSubir">
+                                              widgetVar="archivoSubir" style="background: #2196f3;
+                                              color: #fff;
+                                              border: 1px solid #2196f3;
+                                              margin: 0;
+                                              outline: 0 none;
+                                              border-radius: 4px;
+                                              width: 50%;
+                                              transition: background-color .2s, color .2s, border-color .2s, box-shadow .2s, opacity .2s;">
                                     <p:validateFile
                                         fileLimit="1"
                                         allowTypes="/(\.|\/)(pdf|PDF)$/"
@@ -513,7 +553,7 @@
                         </p:row>
                     </p:panelGrid>
                     <div align="center">
-                        <p:commandButton value="Guardar" process="@form" action="#{contratoBean.guardarAdjunto()}" />
+                        <p:commandButton value="Guardar" process="@form" action="#{contratoBean.guardarAdjunto()}" styleClass="btn btn-azul" style="margin-top: 10px; margin-bottom: 10px;" />
                     </div>
                 </h:form>
             </p:dialog>

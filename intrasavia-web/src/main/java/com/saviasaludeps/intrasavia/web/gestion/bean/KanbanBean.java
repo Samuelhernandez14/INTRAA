@@ -326,7 +326,7 @@ public class KanbanBean extends Url {
                 fechaVencimiento.setStyleClass("kanban_fecha_vencimiento");
                 //Botón ver
                 CommandButton btnVer = new CommandButton();
-                btnVer.setIcon("ui-icon-search");
+                btnVer.setIcon("pi pi-search");
                 btnVer.setTitle("Ver");
                 btnVer.setRendered(isAccionVer());
                 btnVer.setStyleClass("kanban_boton_ver");

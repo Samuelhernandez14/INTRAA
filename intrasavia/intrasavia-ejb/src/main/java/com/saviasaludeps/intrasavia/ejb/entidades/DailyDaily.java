@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author sgiraldov
+ * @author stive
  */
 @Entity
 @Table(name = "daily_daily")
@@ -41,8 +41,6 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "DailyDaily.findByPeriodicidad", query = "SELECT d FROM DailyDaily d WHERE d.periodicidad = :periodicidad"),
     @NamedQuery(name = "DailyDaily.findByDias", query = "SELECT d FROM DailyDaily d WHERE d.dias = :dias"),
     @NamedQuery(name = "DailyDaily.findByNombre", query = "SELECT d FROM DailyDaily d WHERE d.nombre = :nombre"),
-    @NamedQuery(name = "DailyDaily.findByTipo", query = "SELECT d FROM DailyDaily d WHERE d.tipo = :tipo"),
-    @NamedQuery(name = "DailyDaily.findByFechaFin", query = "SELECT d FROM DailyDaily d WHERE d.fechaFin = :fechaFin"),
     @NamedQuery(name = "DailyDaily.findByUsuarioCrea", query = "SELECT d FROM DailyDaily d WHERE d.usuarioCrea = :usuarioCrea"),
     @NamedQuery(name = "DailyDaily.findByTerminalCrea", query = "SELECT d FROM DailyDaily d WHERE d.terminalCrea = :terminalCrea"),
     @NamedQuery(name = "DailyDaily.findByFechaHoraCrea", query = "SELECT d FROM DailyDaily d WHERE d.fechaHoraCrea = :fechaHoraCrea"),
@@ -66,11 +64,6 @@ public class DailyDaily implements Serializable {
     @Size(max = 128)
     @Column(name = "nombre")
     private String nombre;
-    @Column(name = "tipo")
-    private Integer tipo;
-    @Column(name = "fecha_fin")
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date fechaFin;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
@@ -145,22 +138,6 @@ public class DailyDaily implements Serializable {
 
     public void setNombre(String nombre) {
         this.nombre = nombre;
-    }
-
-    public Integer getTipo() {
-        return tipo;
-    }
-
-    public void setTipo(Integer tipo) {
-        this.tipo = tipo;
-    }
-
-    public Date getFechaFin() {
-        return fechaFin;
-    }
-
-    public void setFechaFin(Date fechaFin) {
-        this.fechaFin = fechaFin;
     }
 
     public String getUsuarioCrea() {

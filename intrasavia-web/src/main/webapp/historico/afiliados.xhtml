@@ -16,7 +16,7 @@
                         <span title="#{afiliadoBean.modulo.descripcion}">#{afiliadoBean.modulo.nombre}</span>
                     </f:facet>
                     <f:facet name="right">
-                        <p:commandButton rendered="#{afiliadoBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{afiliadoBean.refrescar()}" icon="ui-icon-refresh"/>
+                        <p:commandButton rendered="#{afiliadoBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{afiliadoBean.refrescar()}" icon="pi pi-sync " class="boton-normal btn1"/>
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable var="obj" value="#{afiliadoBean.lazyAfiliado}" paginator="true" rows="#{afiliadoBean.tamanoPagina}" 
@@ -28,13 +28,14 @@
                              style="font-size:11px;"
                              scrollable="true"
                              scrollWidth="100%"
-                             rowKey="#{obj.id}" reflow="true">
+                             rowKey="#{obj.id}" reflow="true" styleClass="tablaNueva"  >
 
                     <p:column width="50" style="text-align: center;">
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
-                        <p:commandButton rendered="#{afiliadoBean.accionVer}" title="Ver" actionListener="#{afiliadoBean.ver(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{afiliadoBean.accionVer}" title="Ver" actionListener="#{afiliadoBean.ver(obj.id)}" icon="pi pi-search
+"/>
                         <p:commandButton rendered="#{afiliadoBean.accionAdicional1}" title="Archivos anexos" actionListener="#{afiliadoBean.verArchivosAnexos(obj.id)}" icon="ui-icon-lightbulb"/>
                         <p:commandButton rendered="#{afiliadoBean.accionAdicional2}" title="Historial Novedades" actionListener="#{afiliadoBean.verHistorialNovedades(obj.id)}" icon="ui-icon-calendar"/>
                     </p:column>

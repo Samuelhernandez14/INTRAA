@@ -28,7 +28,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author sgiraldov
+ * @author stive
  */
 @Entity
 @Table(name = "cm_rev_autorizaciones")

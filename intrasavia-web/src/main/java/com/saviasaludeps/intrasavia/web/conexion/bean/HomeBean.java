@@ -29,18 +29,22 @@ import java.io.FileInputStream;
 import java.io.InputStream;
 import java.util.Objects;
 import javax.annotation.PostConstruct;
-import javax.faces.bean.RequestScoped;
+import javax.faces.bean.ViewScoped;
+import org.primefaces.event.SelectEvent;
 import org.primefaces.model.DefaultStreamedContent;
 import org.primefaces.model.StreamedContent;
+import javax.faces.event.AjaxBehaviorEvent;
 
 /**
  *
  * @author raul-palacios
  */
 @ManagedBean
-@RequestScoped
-public class HomeBean extends Url {
-    
+@ViewScoped
+public class HomeBean extends Url implements java.io.Serializable {
+
+    private static final long serialVersionUID = 1L;
+
     private Usuario usuario = new Usuario();
     private GnEmpresa empresa = new GnEmpresa();
     private ModuloVersion moduloVersion;
@@ -49,14 +53,121 @@ public class HomeBean extends Url {
     private List<GnEmpresa> empresasConFiltro;
     private int moduloAbierto;
 
+    private String textoModulo;
+    private transient java.util.Map<String, Modulo> moduloPorTexto = new java.util.HashMap<>();
+    private List<String> listaModulosDisponibles = new ArrayList<>();
+
     @PostConstruct
     public void init() {
         try {
             Map<String, Object> sessionMap = FacesContext.getCurrentInstance().getExternalContext().getSessionMap();
             moduloVersion = (ModuloVersion) sessionMap.get("version");
+            cargarModulosDisponibles();
         } catch (Exception e) {
             moduloVersion = null;
         }
+    }
+
+    private void cargarModulosDisponibles() {
+        moduloPorTexto.clear();
+        listaModulosDisponibles.clear();
+
+        List<Modulo> raiz = getConexion() != null ? getConexion().getModulos() : null;
+        if (raiz == null) {
+            return;
+        }
+
+        for (Modulo padre : raiz) {
+            if (padre == null) {
+                continue;
+            }
+
+            Modulo nav = primerNavegable(padre);
+            if (nav != null && padre.getNombre() != null && padre.isActivo()) {
+                String label = padre.getNombre();
+                if (!moduloPorTexto.containsKey(label)) {
+                    moduloPorTexto.put(label, nav);
+                    listaModulosDisponibles.add(label);
+                }
+            }
+
+            if (padre.getModulosHijos() != null) {
+                for (Modulo hijo : padre.getModulosHijos()) {
+                    if (hijo == null || hijo.getNombre() == null || !hijo.isActivo()) {
+                        continue;
+                    }
+
+                    String label = (padre.getNombre() != null) ? (padre.getNombre() + " > " + hijo.getNombre()) : hijo.getNombre();
+                    Modulo navHijo = primerNavegable(hijo);
+                    if (navHijo != null && !moduloPorTexto.containsKey(label)) {
+                        moduloPorTexto.put(label, navHijo);
+                        listaModulosDisponibles.add(label);
+                    }
+                }
+            }
+        }
+    }
+
+    public void onSelectModulo() {
+        if (textoModulo == null || textoModulo.trim().isEmpty()) {
+            return;
+        }
+
+        Modulo nav = moduloPorTexto.get(textoModulo);
+
+        if (nav == null || nav.getUrl() == null || nav.getUrl().trim().isEmpty()) {
+            addError("No se encontró la URL del módulo seleccionado.");
+            generarMensajes();
+            return;
+        }
+
+        FacesContext fc = FacesContext.getCurrentInstance();
+        ExternalContext ec = fc.getExternalContext();
+
+        try {
+            ec.getSessionMap().put("Modulo", nav.getId());
+            ec.redirect(ec.getRequestContextPath() + nav.getUrl());
+            fc.responseComplete();
+        } catch (IOException e) {
+            addError("Error al abrir el módulo.");
+            generarMensajes();
+        }
+    }
+
+    public void onSelectModuloAjax(AjaxBehaviorEvent event) {
+        onSelectModulo();
+    }
+
+    private Modulo primerNavegable(Modulo m) {
+        if (m == null) {
+            return null;
+        }
+
+        if (m.getUrl() != null && !m.getUrl().trim().isEmpty()) {
+            return m;
+        }
+
+        if (m.getModulosHijos() != null) {
+            for (Modulo h : m.getModulosHijos()) {
+                if (h == null) {
+                    continue;
+                }
+
+                if (h.getUrl() != null && !h.getUrl().trim().isEmpty()) {
+                    return h;
+                }
+
+                if (h.getModulosHijos() != null) {
+                    for (Modulo n : h.getModulosHijos()) {
+                        if (n != null && n.getUrl() != null && !n.getUrl().trim().isEmpty()) {
+                            return n;
+                        }
+                    }
+                }
+            }
+        }
+
+        return null;
     }
 
     private ConexionServicioIface conexionServicio;
@@ -174,7 +285,7 @@ public class HomeBean extends Url {
         return "/home?faces-redirect=true";
     }
 
-    public void cambioEmpresa() {
+    public void cambioEmpresa() {   
         FacesContext context = javax.faces.context.FacesContext.getCurrentInstance();
         HttpSession session = (HttpSession) context.getExternalContext().getSession(false);
         Conexion conexion = (Conexion) session.getAttribute("conexion");
@@ -227,7 +338,7 @@ public class HomeBean extends Url {
                 File manual = new File(moduloManual.getRuta().concat(moduloManual.getArchivo()));
                 InputStream stream = new FileInputStream(manual);
                 stream.mark(0); //remember to this position!
-                streamedContent = DefaultStreamedContent.builder().stream(()-> stream).contentType("application/pdf").name(moduloManual.getArchivo()).build();
+                streamedContent = DefaultStreamedContent.builder().stream(() -> stream).contentType("application/pdf").name(moduloManual.getArchivo()).build();
             } else {
                 this.addError("No se encontró manual interno para descargar en esta opción");
                 generarMensajes();
@@ -249,5 +360,32 @@ public class HomeBean extends Url {
     public String navigate(String url) {
         return url + ".xhtml?faces-redirect=true";
     }
-    
+
+    public String getTextoModulo() {
+        return textoModulo;
+    }
+
+    public void setTextoModulo(String textoModulo) {
+        this.textoModulo = textoModulo;
+    }
+
+    public Map<String, Modulo> getModuloPorTexto() {
+        return moduloPorTexto;
+    }
+
+    public void setModuloPorTexto(Map<String, Modulo> moduloPorTexto) {
+        this.moduloPorTexto = moduloPorTexto;
+    }
+
+    public List<String> getListaModulosDisponibles() {
+        if (listaModulosDisponibles == null || listaModulosDisponibles.isEmpty()) {
+            cargarModulosDisponibles();
+        }
+        return listaModulosDisponibles;
+    }
+
+    public void setListaModulosDisponibles(List<String> listaModulosDisponibles) {
+        this.listaModulosDisponibles = listaModulosDisponibles;
+    }
+
 }

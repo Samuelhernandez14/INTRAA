@@ -9,21 +9,23 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.text.SimpleDateFormat;
+
 
 /**
  *
  * @author ripalacios
  */
 public class Auditoria implements Serializable {
-    
+
     private String usuarioCrea;
     private String terminalCrea;
     private Date fechaHoraCrea;
-    
+
     private String usuarioModifica;
     private String terminalModifica;
-    private Date fechaHoraModifica;    
-    
+    private Date fechaHoraModifica;
+
     private List<String> messages = new ArrayList();
     private List<String> errors = new ArrayList();
 
@@ -74,24 +76,27 @@ public class Auditoria implements Serializable {
     public void setFechaHoraModifica(Date fechaHoraModifica) {
         this.fechaHoraModifica = fechaHoraModifica;
     }
-    
+
     public List<String> getMenssages() {
         return messages;
     }
+
     public void addMenssge(String mensaje) {
         this.messages.add(mensaje);
     }
-    
+
     public List<String> getErrors() {
         return errors;
-    }    
+    }
+
     public void addError(String error) {
         this.errors.add(error);
-    }    
-    public boolean isError(){
+    }
+
+    public boolean isError() {
         return (!this.errors.isEmpty());
     }
-    
+
     //Verificar si aplica salto de linea pendiente******
     public String getSaltoLinea(String palabra) {
         String strCss = " ";
@@ -102,16 +107,42 @@ public class Auditoria implements Serializable {
         }
         return strCss;
     }
-    
+
     public String getAuditoriaCrea() {
-         return "USUARIO: " + usuarioCrea + " - FECHA HORA: " + fechaHoraCrea;
+        return "USUARIO: " + usuarioCrea + " - FECHA HORA: " + fechaHoraCrea;
     }
 
     public String getAuditoriaModifica() {
-        if( !"".equals(this.getUsuarioModifica()) && this.getUsuarioModifica() != null ){
+        if (!"".equals(this.getUsuarioModifica()) && this.getUsuarioModifica() != null) {
             return "USUARIO: " + usuarioModifica + " - FECHA HORA: " + fechaHoraModifica;
         }
         return "";
+    }
+
+    public String getAuditoriaStr() {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        String auditoria = "";
+        if (fechaHoraCrea != null) {
+            auditoria += "CREACIÓN: Fecha Hora: " + sdf.format(fechaHoraCrea) + " \n Usuario: " + usuarioCrea;
+        }
+        if (fechaHoraModifica != null) {
+            auditoria += "\n";
+            auditoria += "ÚLTIMA EDICIÓN: Fecha Hora: " + sdf.format(fechaHoraModifica) + " \n Usuario: " + usuarioModifica;
+        }
+        return auditoria;
+    }
+
+    public String getAuditoriaStrHTML() {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        String auditoria = "";
+        if (fechaHoraCrea != null) {
+            auditoria += sdf.format(fechaHoraCrea) + "<br>" + usuarioCrea;
+        }
+        if (fechaHoraModifica != null) {
+            auditoria += "&&";
+            auditoria += sdf.format(fechaHoraModifica) + "<br>" + usuarioModifica;
+        }
+        return auditoria;
     }
 
 }

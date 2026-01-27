@@ -1,0 +1,527 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<ui:composition template="/home.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+
+    <ui:define name="bodyJR">
+        <h:outputStylesheet name="css/modulo.css"/>
+        <h:outputStylesheet name="css/gp.css"/>
+        <h:outputScript name="js/calendar-localization.js"/>
+        <h:outputScript name="js/anchorme.min.js"/>
+        <center>
+            <style>
+                .ui-panelgrid-footer{
+                    width:100%;
+                    margin:10px 0px;
+                    position: fixed !important;
+                    bottom: 0 !important;
+                    left: 0;
+                    width: 100%;
+                }
+                .ui-panelgrid-footer ui-widget-header{
+                    width:100%;
+                    margin:10px 0px;
+                    position: fixed !important;
+                    bottom: 0 !important;
+                    left: 0;
+                    width: 100%;
+                }
+                .div.ui-panelgrid-footer ui-widget-header{
+                    width:100%;
+                    margin:10px 0px;
+                    position: fixed !important;
+                    bottom: 0 !important;
+                    left: 0;
+                    width: 100%;
+                }
+                .botonUsuario>button{
+                    width: 250px;
+                }
+
+
+
+            </style>
+            <!-- Listar -->
+            <h:form id="frmTareas">  
+                <p:toolbar>
+                    <f:facet name="left">
+                        <span title="#{dailyTareaBean.modulo.nombre}"> #{dailyTareaBean.modulo.nombre} </span>
+                    </f:facet>
+                    <f:facet name="right">
+                        <p:commandButton rendered="#{dailyTareaBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{dailyTareaBean.refrescar()}" icon="pi pi-sync" class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{dailyTareaBean.accionCrear}" title="Crear" actionListener="#{dailyTareaBean.crear()}" icon="pi pi-file-o" class="boton-normal btn1"/>
+                    </f:facet>
+                </p:toolbar>
+                <p:dataTable var="obj" value="#{dailyTareaBean.lazyTarea}" paginator="true" rows="#{dailyDailyBean.tamanoPagina}"
+                             emptyMessage="No se encontraron registros"
+                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
+                             widgetVar="tablaWidget" 
+                             rowKey="#{obj.id}" reflow="true" styleClass="tablaNueva"  >
+                    <p:column headerText="ID" sortBy="#{obj.id}" filterBy="#{obj.id}" >
+                        <f:facet name="filter">
+                            <p:inputText label="ID" maxlength="10" style="width: 84%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.id}"/>
+
+                    </p:column>
+
+                    <p:column  headerText="Nombre" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}">
+                        <f:facet name="filter">
+                            <p:inputText label="Nombre" maxlength="64" style="width: 84%;" onchange="PF('tablaWidget').filter()"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.nombre}"/>
+                    </p:column>
+                    <p:column headerText="Asignado" class="leftAlign mw100" filterBy="#{obj.persona.id}">
+                        <f:facet name="filter" >
+                            <p:selectOneMenu id="personasFiltro" onchange="PF('tablaWidget').filter()"
+                                             style="width:95%" filter="true" filterMatchMode="contains">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{dailyTareaBean.listaPersonasFiltro}" var="persona" itemLabel="#{persona.nombreCompleto}" itemValue="#{persona.id}" />
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.persona.nombreCompleto}" />
+                    </p:column>
+                    <p:column  headerText="Recurrencia" filterBy="#{obj.recurrencia}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItem itemLabel="No Recurrente" itemValue="0" />
+                                <f:selectItem itemLabel="Única" itemValue="1" />
+                                <f:selectItem itemLabel="Diaria" itemValue="2" />
+                                <f:selectItem itemLabel="Semanal" itemValue="3" />
+                                <f:selectItem itemLabel="Quincenal" itemValue="4" />
+                                <f:selectItem itemLabel="Mensual" itemValue="5" />
+                                <f:selectItem itemLabel="Bimensual" itemValue="6" />
+                                <f:selectItem itemLabel="Trimestral" itemValue="7" />
+                                <f:selectItem itemLabel="Semestral" itemValue="8" />
+                                <f:selectItem itemLabel="Anual" itemValue="9" />
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.recurrenciaString}" />
+                    </p:column>
+                    <p:column  headerText="Estado" filterBy="#{obj.estado}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;">
+                                <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItem itemLabel="En Proceso" itemValue="0" />
+                                <f:selectItem itemLabel="Finalizado" itemValue="1" />
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.estadoString}"/>
+                    </p:column>
+                    <p:column colspan="1" rowspan="1" sortBy="#{obj.fechaInicio}"  headerText="Inicio" >
+                        <h:outputText value="#{obj.fechaInicio}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota" />
+                        </h:outputText>
+                    </p:column>
+                    <p:column colspan="1" rowspan="1" sortBy="#{obj.fechaFin}" headerText="Fin" >
+                        <h:outputText value="#{obj.fechaFin}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota" />
+                        </h:outputText>
+                    </p:column>
+                    <p:column colspan="1" rowspan="1" sortBy="#{obj.fechaHoraCrea}" headerText="Fecha Creacion">
+                        <h:outputText value="#{obj.fechaHoraCrea}">
+                            <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota" />
+                        </h:outputText>
+
+                    </p:column>
+                    <p:column style="text-align: center;" headerText="Acciones">
+                        <p:commandButton rendered="#{dailyTareaBean.accionVer}" title="Ver" actionListener="#{dailyTareaBean.ver(obj.id)}" icon="pi pi-search"  class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{dailyTareaBean.accionEditar}" title="Editar" actionListener="#{dailyTareaBean.editar(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{dailyTareaBean.accionBorrar}" title="Borrar" action="#{dailyTareaBean.borrar(obj.id)}" icon="pi pi-trash" class="boton-normal btn1">
+                            <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
+                        </p:commandButton>
+                    </p:column>
+                </p:dataTable>
+
+                <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                    <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
+                    <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
+                </p:confirmDialog>
+            </h:form>
+            <!-- Dialogo Crear -->
+            <p:dialog header="Crear" widgetVar="dialogoCrear" 
+                      appendTo="@(body)"
+                      modal="true"  dynamic="true" draggable="false" resizable="false"
+                      styleClass="fullscreen-dialog" closable="false">
+                <h:form id="frmCrear">
+                    <p:panel id="pTarea" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                        <f:facet name="header">
+                            <h:panelGroup id="estadoSwitchContainer" layout="block" styleClass="toggle-container">
+                                <p:toggleSwitch id="tareaToggle" 
+                                                value="#{dailyTareaBean.tareaSwitch}" 
+                                                styleClass="custom-toggle">
+                                    <p:ajax event="change" 
+                                            listener="#{dailyTareaBean.switchTarea}" 
+                                            update="estadoSwitchContainer"
+                                            process="@this"
+                                            partialSubmit="true" />
+                                </p:toggleSwitch>
+                                <h:outputText id="estadoLabel" 
+                                              value="#{dailyTareaBean.tareaSwitch ? 'Tarea' : 'Programado'}" 
+                                              styleClass="toggle-label" />
+                            </h:panelGroup>
+
+                            <style>
+                                .toggle-container {
+                                    display: flex;
+                                    align-items: center;
+                                    gap: 10px;
+                                }
+
+                                .custom-toggle {
+                                    display: inline-block  ;
+                                    position: relative  ;
+                                    width: 110px  ;
+                                    height: 25px  ;
+                                    background-color: #6c757d  ;
+                                    border-radius: 5px  ;
+                                    transition: all 0.3s ease  ;
+                                    border: none  ;
+                                }
+
+                                .custom-toggle .ui-toggleswitch-slider {
+                                    position: absolute  ;
+                                    height: 21px  ;
+                                    width: 48px  ;
+                                    left: 2px  ;
+                                    top: 2px  ;
+                                    background-color: #fff  ;
+                                    border-radius: 3px  ;
+                                    transition: all 0.4s ease  ;
+                                    box-shadow: 0 1px 3px rgba(0,0,0,0.3)  ;
+                                }
+
+                                .custom-toggle.ui-toggleswitch-checked {
+                                    background-color: #2c5aa0  ;
+                                }
+
+                                .custom-toggle.ui-toggleswitch-checked .ui-toggleswitch-slider {
+                                    transform: translateX(58px)  ;
+                                }
+
+                                .toggle-label {
+                                    font-weight: bold;
+                                    color: #495057;
+                                    font-size: 14px;
+                                }
+                            </style>
+                        </f:facet>
+                        <p:panelGrid id="panelTarea" class="tblTareasModal" style="width:100%;margin:10px 0px;">
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2" rendered="#{!dailyTareaBean.tareaSwitch}">
+                                    <p:outputLabel value="Programación"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:selectOneRadio label="Programación" class="radio-button-tareas" 
+                                                      value="#{dailyTareaBean.objeto.recurrencia}"
+                                                      rendered="#{!dailyTareaBean.tareaSwitch}">
+                                        <f:selectItem itemLabel="Única" itemValue="1"/>
+                                        <f:selectItem itemLabel="Diaria" itemValue="2" />
+                                        <f:selectItem itemLabel="Semanal" itemValue="3" />
+                                        <f:selectItem itemLabel="Quincenal" itemValue="4" />
+                                        <f:selectItem itemLabel="Mensual" itemValue="5" />
+                                        <f:selectItem itemLabel="Bimensual" itemValue="6" />
+                                        <f:selectItem itemLabel="Trimestral" itemValue="7" />
+                                        <f:selectItem itemLabel="Semestral" itemValue="8" />
+                                        <f:selectItem itemLabel="Anual" itemValue="9" />
+                                        <p:ajax update="fechaFin,lblFechaHasta,contenedorFechaFin,contenedorLabelFechaFin" />
+                                    </p:selectOneRadio>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Nombre" for="nombre" />
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:inputTextarea id="nombre" label="Nombre" value="#{dailyTareaBean.objeto.nombre}" maxlength="128"
+                                                     required="true" style="width:98%;padding-right:3px;">
+                                    </p:inputTextarea>
+                                </p:column>
+                            </p:row>
+                            <p:row>                            
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Descripción" for="descripcion"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:inputTextarea id="descripcion" label="Descripción" 
+                                                     value="#{dailyTareaBean.objeto.descripcion}" 
+                                                     style="min-width:98%;" maxlength="2048"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Persona Asignada " for="personaAsignada"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:selectOneMenu id="personaAsignada" 
+                                                     required="true" 
+                                                     requiredMessage="Es necesario seleccionar una persona" 
+                                                     value="#{dailyTareaBean.personaSeleccionadaId}"
+                                                     style="width:95%" 
+                                                     filter="true" 
+                                                     filterMatchMode="contains">
+                                        <f:selectItem itemLabel="--" itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItems value="#{dailyTareaBean.listaPersonasFiltro}" 
+                                                       var="persona" 
+                                                       itemLabel="#{persona.nombreCompleto}" 
+                                                       itemValue="#{persona.id}" />
+                                    </p:selectOneMenu>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Fecha Inicio " for="fechaInicio"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:datePicker id="fechaInicio" 
+                                                  value="#{dailyTareaBean.objeto.fechaInicio}"
+                                                  pattern="dd/MM/yyyy"
+                                                  required="true"
+                                                  requiredMessage="La fecha de inicio es obligatoria"
+                                                  showIcon="true"
+                                                  >
+                                        <p:ajax event="dateSelect" 
+                                                update="fechaFin" 
+                                                listener="#{dailyTareaBean.validarFechas()}"/>
+                                    </p:datePicker>
+                                    <p:message for="fechaInicio"/>
+                                </p:column>
+
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Fecha Fin " for="fechaFin"/>                                
+                                </p:column>
+
+                                <p:column class="ui-g-4">
+                                    <p:datePicker id="fechaFin"
+                                                  value="#{dailyTareaBean.objeto.fechaFin}"
+                                                  pattern="dd/MM/yyyy"
+                                                  showIcon="true" 
+                                                  mindate="#{dailyTareaBean.objeto.fechaInicio}">
+                                        <p:ajax event="dateSelect" 
+                                                update="fechaInicio" 
+                                                listener="#{dailyTareaBean.validarFechas()}"/>
+                                    </p:datePicker>
+                                    <p:message for="fechaFin"/>
+                                </p:column>
+
+                            </p:row>
+
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel rendered="#{!dailyTareaBean.tareaSwitch}" value="Duración de la tarea (días)" />
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:inputNumber rendered="#{!dailyTareaBean.tareaSwitch}" minValue="0" maxValue="3650" decimalPlaces="0" value="#{dailyTareaBean.objeto.recurrenciaDuracion}" />
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
+                        <p:panelGrid  style="width:100%;margin:10px 0px 6px 0px">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center;">
+                                            <p:commandButton action="#{dailyTareaBean.guardar()}" value="Guardar" class="boton btn-azul"/>
+                                            <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                    </p:panel>  
+                </h:form>
+            </p:dialog>
+
+            <!-- Dialogo Ver  -->
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  draggable="false" resizable="false"
+                      styleClass="fullscreen-dialog" closable="true" dynamic="true">
+                <h:form class="frmAuditoria" style="text-align: right;">
+                    <p:commandButton id="auditoria" class="boton-normal btn1" action="#{dailyTareaBean.getAuditoria(dailyTareaBean.objeto.auditoriaStrHTML)}" icon="pi pi-comment" title="Auditoria" />
+                </h:form>
+                <h:form id="frmVer">
+                    <p:panel id="pTarea" header="Tarea" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                        <p:panelGrid id="panelTarea" style="width:100%;margin:10px 0px;">
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Nombre" />
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel value="#{dailyTareaBean.objeto.nombre}" />
+                                </p:column>                                    
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Asignado"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel value="#{dailyTareaBean.objeto.persona.nombreCompleto}" title="#{tareaBean.objeto.persona.documento}" />
+                                </p:column> 
+                            </p:row>
+
+                            <p:row>                            
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Descripción" />
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:outputLabel value="#{dailyTareaBean.objeto.descripcion}" />
+                                </p:column>
+                            </p:row>
+
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Estado"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel value="#{dailyTareaBean.objeto.estadoString}" />
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel rendered="#{dailyTareaBean.objeto.recurrencia == 0}" value="Avance" />
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel rendered="#{dailyTareaBean.objeto.recurrencia == 0}" value="#{tareaBean.objeto.avance}%" />
+                                </p:column>
+                            </p:row>
+
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Fecha Inicio" />
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel value="#{dailyTareaBean.objeto.fechaInicio}" >
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                    </p:outputLabel>
+                                </p:column>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Fecha Fin" />
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel value="#{dailyTareaBean.objeto.fechaFin}" >
+                                        <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
+                                    </p:outputLabel>
+                                </p:column>
+                            </p:row>
+
+                        </p:panelGrid>
+
+                        <p:panelGrid  style="width:100%;margin:10px 0px">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center;">
+                                            <p:commandButton value="Salir" class="boton-normal btn1" type="button" onclick="PF('dialogoVer').hide()" immediate="true" />
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                    </p:panel>
+                </h:form>    
+            </p:dialog>
+
+            <!-- Dialogo Editar -->
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true"  draggable="false" resizable="false"
+                      styleClass="fullscreen-dialog" closable="true" dynamic="true">
+                <h:form class="frmAuditoria" style="text-align: right;">
+                    <p:commandButton id="auditoria" class="boton-normal btn1" action="#{dailyTareaBean.getAuditoria(dailyTareaBean.objeto.auditoriaStrHTML)}" icon="pi pi-comment" title="Auditoria" />
+                </h:form>
+                <h:form id="frmEditar">
+                    <p:panel id="pTarea" header="Tarea" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                        <p:panelGrid id="panelTarea" style="width:100%;margin:10px 0px;">
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Nombre" for="nombre" />
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:inputTextarea id="nombre" label="Nombre" value="#{dailyTareaBean.objeto.nombre}" maxlength="128" required="true">
+                                    </p:inputTextarea>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Asignado" for="asignado"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:outputLabel id="asignado" value="#{dailyTareaBean.objeto.persona.nombreCompleto}" />
+                                </p:column>
+                            </p:row>
+                            <p:row>                            
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Descripción" for="descripcion"/>
+                                </p:column>
+                                <p:column class="ui-g-10">
+                                    <p:inputTextarea id="descripcion" label="Descripción" value="#{dailyTareaBean.objeto.descripcion}" cols="100" maxlength="2048"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Estado" for="estado"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:selectOneRadio id="estado" label="Estado" value="#{dailyTareaBean.objeto.estado}" required="true">
+                                        <f:selectItem itemLabel="En Proceso" itemValue="0" />
+                                        <f:selectItem itemLabel="Finalizado" itemValue="1" />
+                                    </p:selectOneRadio>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Fecha Inicio " for="fechaInicio"/>
+                                </p:column>
+                                <p:column class="ui-g-4">
+                                    <p:datePicker id="fechaInicio" 
+                                                  value="#{dailyTareaBean.objeto.fechaInicio}"
+                                                  pattern="dd/MM/yyyy"
+                                                  required="true"
+                                                  requiredMessage="La fecha de inicio es obligatoria"
+                                                  showIcon="true"
+                                                  >
+                                        <p:ajax event="dateSelect" 
+                                                update="fechaFin" 
+                                                listener="#{dailyTareaBean.validarFechas()}"/>
+                                    </p:datePicker>
+                                    <p:message for="fechaInicio"/>
+                                </p:column>
+
+                                <p:column class="ui-widget-header ui-g-2">
+                                    <p:outputLabel value="Fecha Fin " for="fechaFin"/>                                
+                                </p:column>
+
+                                <p:column class="ui-g-4">
+                                    <p:datePicker id="fechaFin"
+                                                  value="#{dailyTareaBean.objeto.fechaFin}"
+                                                  pattern="dd/MM/yyyy"
+                                                  showIcon="true" 
+                                                  mindate="#{dailyTareaBean.objeto.fechaInicio}">
+                                        <p:ajax event="dateSelect" 
+                                                update="fechaInicio" 
+                                                listener="#{dailyTareaBean.validarFechas()}"/>
+                                    </p:datePicker>
+                                    <p:message for="fechaFin"/>
+                                </p:column>
+
+
+                            </p:row>
+
+                        </p:panelGrid>
+                    </p:panel>
+                    <p:panelGrid  style="width:100%;margin:10px 0px">
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column style="text-align: center">
+                                    <h:panelGroup style="display:block; text-align:center;">
+                                        <p:commandButton action="#{dailyTareaBean.modificar()}" value="Modificar" class="boton btn-azul"/>
+                                        <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px;"/>
+                                    </h:panelGroup>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+        </center>
+    </ui:define>
+</ui:composition>

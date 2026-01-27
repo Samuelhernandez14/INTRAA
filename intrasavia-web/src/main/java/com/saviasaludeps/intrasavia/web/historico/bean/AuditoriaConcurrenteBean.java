@@ -88,6 +88,7 @@ public class AuditoriaConcurrenteBean extends Url {
                     getParamConsulta().setRegistrosPagina(registrosPagina);
                     getParamConsulta().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(listaOrdenes));
                     getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
+                    refrescar();
                     vendedores = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
                     return vendedores;

@@ -34,34 +34,31 @@
                         <div style="position:static; padding-top: 20px; color: #000000; font-size: 12px; width: 300px;">                            
                             IntraSavia. Sistema de información On-Line
                         </div>
-                        <div align="center" style="position:static; width: 260px;">
-                            <div style="padding-top: 40px;">
-                                <div style="float: right; padding-left: 10px;">
-                                    <p:inputText id="usuario" label="Usuario" required="true" value="#{loginBean.objeto.usuario.usuario}" style="width: 160px;" maxlength="12">
-                                        <f:validateLength minimum="4" maximum="12" />
-                                    </p:inputText>
-                                </div>
-                                <div style="float: right;">
-                                    <!--<p:graphicImage styleClass="ui-icon ui-icon-person"/>-->
-                                    <h:graphicImage value="/resources/images/ico_usuario.png" title="Usuario"/>
-                                </div>
+                        <div align="center" style="position: static; width: 300px;">
+
+                            <div style="position: relative; margin-top: 3em;">
+                                <i class="pi pi-users icono-input iconoLogin"></i>
+
+                                <p:inputText id="usuario" label="Usuario" required="true" value="#{loginBean.objeto.usuario.usuario}" 
+                                             styleClass="inputLogin"
+                                             maxlength="12" placeholder="Usuario">
+                                    <f:validateLength minimum="4" maximum="12" />
+                                </p:inputText>
                             </div>
-                            <div style="padding-top: 40px;">
-                                <div style="float: right; padding-left: 10px;">
-                                    <p:password id="contrasena" label="Contraseña" required="true" value="#{loginBean.objeto.usuario.contrasena}" style="width: 160px;" maxlength="16">
-                                        <f:validateLength minimum="5" maximum="16" />
-                                    </p:password>
-                                </div>
-                                <div style="float: right;">
-                                    <!--<p:graphicImage styleClass="ui-icon ui-icon-key"/>-->
-                                    <h:graphicImage value="/resources/images/ico_contrasena.png" title="Contraseña"/>
-                                </div>
+
+                            <div style="position: relative; margin-top: 2em;">
+                                <i class="pi pi-lock icono-input iconoLogin"></i> 
+                                <p:password id="contrasena" label="Contraseña" required="true" value="#{loginBean.objeto.usuario.contrasena}" styleClass="inputLogin" placeholder="Contraseña"
+                                            style="width: 45%; padding-left: 35px ;background-color: #E8F0FE " maxlength="16">
+                                    <f:validateLength minimum="5" maximum="16" />
+                                </p:password>
                             </div>
-                            <div style="padding-top: 50px;">
-                                <p:commandButton value="Ingresar" action="#{loginBean.validarConexion}" icon="ui-icon-circle-check" oncomplete="sessionStorage.clear();"/>
+
+                            <div style="margin-top: 2.4em;">
+                                <p:commandButton value="Ingresar" styleClass="boton-ingresar" action="#{loginBean.validarConexion}" oncomplete="sessionStorage.clear();"/>
                             </div>
-                            <div style="padding-top: 25px;">                                
-                                <p:commandLink action="#{loginBean.restaurarEditar}" immediate="true" > Recordar Contraseña </p:commandLink>  
+                            <div style="margin-top: 2em;font-size: 11px;color: black !important">                                
+                                <p:commandLink action="#{loginBean.restaurarEditar}" immediate="true"  style="text-decoration: none !important; color: #074d83;"> Recordar Contraseña </p:commandLink>  
                             </div>
                         </div>
                     </div>

@@ -1,0 +1,73 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+    <p:dialog header="Consultar Solicitudes" widgetVar="dialogoSolicitudBusqueda" appendTo="@(body)" modal="true" style="max-width: 90%;max-height: 90%;" dynamic="true">
+        <p:scrollPanel mode="native" style="max-height: 550px;">
+            <h:form id="frmSolicitudBusqueda">
+                <div align="right">
+                    <p:commandButton title="Refrescar" actionListener="#{selSolicitudBean.refrescar()}" oncomplete="PF('tablaWidgetSolicitud').filter()" icon="pi pi-sync"/>
+                </div>
+                <p:panelGrid id="panelSolicitudLista" style="height:auto;" columns="1">
+                    <p:dataTable id="tablaRegistrosSolicitudes" widgetVar="tablaWidgetSolicitud" var="obj" value="#{selSolicitudBean.lazyRegistros}" rowKey="#{obj.id}"
+                                 rows="10" paginator="true" lazy="true" reflow="true" styleClass="tablaNueva"
+                                 currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                                 paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                 rowsPerPageTemplate="5,10,30,50,100" 
+                                 emptyMessage="No se encontraron registros" selectionMode="single">
+                        <p:ajax event="rowSelect" listener="#{selSolicitudBean.onRowSelectSolicitud}" oncomplete="cerrarDialogoSolicitud()" />
+                        <p:column headerText="Id Solicitud" sortBy="#{obj.id}" filterBy="#{obj.id}">
+                            <f:facet name="filter">
+                                <p:inputText label="Id Solicitud" maxlength="15" style="width: 95%;" onchange="PF('tablaWidgetSolicitud').filter()"/>
+                            </f:facet>
+                            <h:outputText value="#{obj.id}"/>
+                        </p:column>
+                        <p:column headerText="Nombre" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}">
+                            <f:facet name="filter">
+                                <p:inputText label="Nombre" maxlength="128" style="width: 95%;" onchange="PF('tablaWidgetSolicitud').filter()"/>
+                            </f:facet>
+                            <h:outputText value="#{obj.nombre}"/>
+                        </p:column>
+                        <p:column headerText="Tipo"  filterBy="#{obj.tipo}">
+                            <f:facet name="filter">
+                                <p:selectOneMenu onchange="PF('tablaWidgetSolicitud').filter()">
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItem itemLabel="Mejora" itemValue="1" />
+                                    <f:selectItem itemLabel="Normativo" itemValue="2" />
+                                    <f:selectItem itemLabel="Nuevo" itemValue="3" />
+                                </p:selectOneMenu>
+                            </f:facet>
+                            <h:outputText value=" #{obj.tipoStr}"/>
+                        </p:column>
+                        <p:column headerText="Prioridad" filterBy="#{obj.prioridad}">
+                            <f:facet name="filter">
+                                <p:selectOneMenu onchange="PF('tablaWidgetSolicitud').filter()">
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItem itemLabel="Baja" itemValue="1" />
+                                    <f:selectItem itemLabel="Media" itemValue="2" />
+                                    <f:selectItem itemLabel="Alta" itemValue="3" />
+                                </p:selectOneMenu>
+                            </f:facet>
+                            <h:outputText value=" #{obj.prioridadStr}"/>
+                        </p:column>
+                        <p:column headerText="Estado" filterBy="#{obj.maeEstado}">
+                            <f:facet name="filter">
+                                <p:selectOneMenu onchange="PF('tablaWidgetSolicitud').filter()">
+                                    <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItem itemLabel="Autorizado" itemValue="128" />
+                                    <f:selectItem itemLabel="Creado" itemValue="129" />
+                                    <f:selectItem itemLabel="En Desarrollo" itemValue="130" />
+                                    <f:selectItem itemLabel="Priorizado" itemValue="131" />
+                                    <f:selectItem itemLabel="Terminado" itemValue="133" />
+                                    <f:selectItem itemLabel="Rechazado" itemValue="485" />
+                                </p:selectOneMenu>
+                            </f:facet>
+                            <h:outputText value="#{selSolicitudBean.nombreEstadoSolicitud(obj.maeEstado)}"/>
+                        </p:column>
+                    </p:dataTable>
+                </p:panelGrid>
+            </h:form>
+        </p:scrollPanel> 
+    </p:dialog>
+</ui:composition>

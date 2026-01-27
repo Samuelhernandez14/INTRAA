@@ -14,16 +14,16 @@
                         <span title="#{zonaBean.modulo.descripcion}">#{zonaBean.modulo.nombre}</span>
                     </f:facet>
                     <f:facet name="right">
-                        <p:commandButton rendered="#{zonaBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{zonaBean.refrescar}" icon="ui-icon-refresh"/>
-                        <p:commandButton rendered="#{zonaBean.accionCrear}" title="Crear" actionListener="#{zonaBean.crear}" icon="ui-icon-document"/>
+                        <p:commandButton rendered="#{zonaBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{zonaBean.refrescar}" icon="pi pi-sync " class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{zonaBean.accionCrear}" title="Crear" actionListener="#{zonaBean.crear}" icon="pi pi-file-o" class="boton-normal btn1"/>
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="obj" value="#{zonaBean.lazyZona}" rowKey="#{obj.id}"
-                             rows="#{zonaBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
+                             rows="#{zonaBean.tamanoPagina}" paginator="true" lazy="true" reflow="true" styleClass="tablaNueva"
                              currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                              rowsPerPageTemplate="5,10,30,50,100" 
-                             emptyMessage="No se encontraron registros">
+                             emptyMessage="No se encontraron registros" styleClass="tablaNueva" >
                     <p:column headerText="Nombre" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}">
                         <f:facet name="filter">
                             <p:inputText label="Nombre" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()"/>
@@ -46,9 +46,10 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
-                        <p:commandButton rendered="#{zonaBean.accionVer}" title="Ver" actionListener="#{zonaBean.ver(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{zonaBean.accionEditar}" title="Editar" actionListener="#{zonaBean.editar(obj.id)}" icon="ui-icon-pencil"/>
-                        <p:commandButton rendered="#{zonaBean.accionBorrar}" title="Borrar" action="#{zonaBean.borrar(obj.id)}" icon="ui-icon-trash">
+                        <p:commandButton rendered="#{zonaBean.accionVer}" title="Ver" actionListener="#{zonaBean.ver(obj.id)}" icon="pi pi-search
+"/>
+                        <p:commandButton rendered="#{zonaBean.accionEditar}" title="Editar" actionListener="#{zonaBean.editar(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{zonaBean.accionBorrar}" title="Borrar" action="#{zonaBean.borrar(obj.id)}" icon="pi pi-trash" class="boton-normal btn1">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
                     </p:column>
@@ -59,7 +60,7 @@
                     <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
                 </p:confirmDialog>
             </h:form>
-            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true">
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" styleClass="fullscreen-dialog">
                 <h:form id="frmVer">
                     <p:panelGrid id="panelVer" style="width: 550px;" columns="4"
                                         columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
@@ -78,14 +79,14 @@
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
-                                    <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true" style="width: 20%"/>
+                                    <p:commandButton value="Salir" class="boton-normal btn1" type="button" onclick="PF('dialogoVer').hide()" immediate="true" style="width: 20%"/>
                                 </p:column>
                             </p:row>
                         </f:facet>
                     </p:panelGrid>
                 </h:form>
             </p:dialog>
-            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true">
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true" styleClass="fullscreen-dialog">
                 <h:form id="frmCrear">
                     <p:panelGrid id="panelCrear" columns="4"
                                         columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
@@ -108,16 +109,16 @@
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
-                                    <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
+                                   <p:commandButton value="Guardar" type="button" class="boton btn-azul" onclick="guardarRemote()" validateClient="true"/>
                                     <p:remoteCommand name="guardarRemote" action ="#{zonaBean.guardar}" update="panelCrear"/>
-                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
+                                    <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
                                 </p:column>
                             </p:row>
                         </f:facet>
                     </p:panelGrid>
                 </h:form>
             </p:dialog>
-            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true">
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true"styleClass="fullscreen-dialog">
                 <h:form id="frmEditar">
                     <p:panelGrid id="panelEditar" columns="4"
                                         columnClasses="ui-grid-col-2,ui-grid-col-4,ui-grid-col-2,ui-grid-col-4"
@@ -140,9 +141,9 @@
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
-                                    <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true" style="width: 20%"/>
+                                    <p:commandButton value="Modificar" type="button" class="boton btn-azul"   onclick="modificarRemote()" validateClient="true" style="width: 20%"/>
                                     <p:remoteCommand name="modificarRemote" action="#{zonaBean.modificar}" update="panelEditar" />
-                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px; width: 20%"/>
+                                    <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px; width: 20%"/>
                                 </p:column>
                             </p:row>
                         </f:facet>

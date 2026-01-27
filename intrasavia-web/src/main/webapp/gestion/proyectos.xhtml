@@ -10,6 +10,24 @@
         <h:outputStylesheet name="css/modulo.css"/>
         <h:outputScript name="js/calendar-localization.js"/>
         <h:outputStylesheet name="css/gp.css"/>
+        <style>
+            .ui-panelgrid-footer{
+                width:100%;
+                margin:10px 0px;
+                position: fixed !important;
+                bottom: 0 !important;
+                left: 0;
+                width: 100%;
+            }
+            .ui-panelgrid-footer ui-widget-header{
+                width:100%;
+                margin:10px 0px;
+                position: fixed !important;
+                bottom: 0 !important;
+                left: 0;
+                width: 100%;
+            }
+        </style>
         <center>
             <!-- Listar -->
             <h:form id="frmProyectos">
@@ -18,8 +36,8 @@
                         <span title="#{proyectoBean.modulo.descripcion}">#{proyectoBean.modulo.nombre}</span>
                     </f:facet>
                     <f:facet name="right">
-                        <p:commandButton rendered="#{proyectoBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{proyectoBean.refrescar()}" icon="ui-icon-refresh"/>
-                        <p:commandButton rendered="#{proyectoBean.accionCrear}" title="Crear" actionListener="#{proyectoBean.crear()}" icon="ui-icon-document"/>
+                        <p:commandButton rendered="#{proyectoBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{proyectoBean.refrescar()}" icon="pi pi-sync" class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{proyectoBean.accionCrear}" title="Crear" actionListener="#{proyectoBean.crear()}" icon="pi pi-file-o" class="boton-normal btn1"/>
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable var="obj" value="#{proyectoBean.lazyProyecto}" paginator="true" rows="#{proyectoBean.tamanoPagina}" 
@@ -28,7 +46,7 @@
                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                              rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
                              widgetVar="tablaWidget"
-                             rowKey="#{obj.id}" reflow="true">
+                             rowKey="#{obj.id}" reflow="true" styleClass="tablaNueva">
 
                     <p:column headerText="Nombre" sortBy="#{obj.nombre}" filterBy="#{obj.nombre}">
                         <f:facet name="filter">
@@ -97,8 +115,8 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
-                        <p:commandButton rendered="#{proyectoBean.accionVer}" title="Ver" actionListener="#{proyectoBean.ver(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{proyectoBean.accionEditar}" title="Editar" actionListener="#{proyectoBean.editar(obj.id)}" icon="ui-icon-pencil"/>
+                        <p:commandButton rendered="#{proyectoBean.accionVer}" title="Ver" actionListener="#{proyectoBean.ver(obj.id)}" icon="pi pi-search" class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{proyectoBean.accionEditar}" title="Editar" actionListener="#{proyectoBean.editar(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
                     </p:column>
 
                 </p:dataTable>
@@ -109,8 +127,11 @@
             </h:form>
             <!-- Ver -->
             <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  draggable="false" resizable="false"
-                      width="100%" height="100%" closable="true" dynamic="true">
-                <p:scrollPanel mode="native">
+                      styleClass="fullscreen-dialog" closable="true" dynamic="true">
+                <h:form class="frmAuditoria" style="text-align: right;">
+                    <p:commandButton id="auditoria" class="boton-normal btn1" action="#{proyectoBean.getAuditoria(proyectoBean.objeto.auditoriaStrHTML)}" icon="pi pi-comment" title="Auditoria" />
+                </h:form>
+                <p:scrollPanel mode="native" style="height: 80vh">
                     <h:form id="frmVer">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;">
                             <p:panelGrid id="panelProyecto" style="width:100%;margin:10px 0px;">
@@ -134,7 +155,7 @@
                                         <p:outputLabel value="Nombre" />
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:outputLabel value="#{proyectoBean.objeto.nombre}" />
+                                        <p:inputTextarea maxlength="128" readonly="true" value="#{proyectoBean.objeto.nombre}" />
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Estado" />
@@ -211,7 +232,7 @@
                         </p:panel>
 
                         <p:panel id="pAgrupadores" header="Carpetas" style="margin-bottom:10px;">
-                            <p:dataTable id="tablaAgrupadores" var="agrupador" value="#{proyectoBean.listaAgrupadores}" widgetVar="tablaWidgetAgrupadores" scrollable="true" emptyMessage="No se encontraron registros">
+                            <p:dataTable id="tablaAgrupadores" var="agrupador" value="#{proyectoBean.listaAgrupadores}" widgetVar="tablaWidgetAgrupadores" scrollable="true" emptyMessage="No se encontraron registros" styleClass="tablaNueva" >
                                 <p:column headerText="Nombre">
                                     <h:outputText value="#{agrupador.nombre}"/>
                                 </p:column>
@@ -226,12 +247,15 @@
                             </p:dataTable>
                         </p:panel>
 
-                        <p:panelGrid  style="width:100%;margin:10px 0px">
+                        <p:panelGrid  style="width:100%;margin:10px 0px; position: fixed !important;
+                                      bottom: 0 !important;
+                                      left: 0;
+                                      width: 100%;">
                             <f:facet name="footer">
                                 <p:row>
                                     <p:column style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center;">
-                                            <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true" />
+                                            <p:commandButton value="Salir" class="boton-normal btn1" type="button" onclick="PF('dialogoVer').hide()" immediate="true" />
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
@@ -243,8 +267,8 @@
             </p:dialog>
             <!-- Crear -->
             <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true"  draggable="false" resizable="false"
-                      width="100%" height="100%" closable="true" dynamic="true">
-                <p:scrollPanel mode="native">
+                      styleClass="fullscreen-dialog" closable="true" dynamic="true">
+                <p:scrollPanel mode="native" style="height: 80vh">
                     <h:form id="frmCrear">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;">
                             <p:panelGrid id="panelProyecto" style="width:100%;margin:10px 0px;">
@@ -289,8 +313,8 @@
                                         <p:outputLabel value="Nombre" for="nombre" />
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:inputText id="nombre" label="Nombre" value="#{proyectoBean.objeto.nombre}" size="30" maxlength="32" required="true">
-                                        </p:inputText>
+                                        <p:inputTextarea  id="nombre" label="Nombre" value="#{proyectoBean.objeto.nombre}"  maxlength="128" required="true">
+                                        </p:inputTextarea>
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Estado" for="estado"/>
@@ -316,17 +340,17 @@
                                         <p:outputLabel value="Fecha Inicio" for="fechaDesde"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:calendar locale="es" id="fechaDesde" label="Fecha Inicio" binding="#{fechaDesde}" navigator="true" pattern="yyyy-MM-dd"  value="#{proyectoBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
-                                        </p:calendar>
+                                        <p:datePicker locale="es" id="fechaDesde" label="Fecha Inicio" binding="#{fechaDesde}" monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{proyectoBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
+                                        </p:datePicker>
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Fecha Fin" for="fechaFin"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:calendar locale="es" id="fechaFin" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd"  value="#{proyectoBean.objeto.fechaFin}" size="7" maxlength="10">
+                                        <p:datePicker locale="es" id="fechaFin" label="Fecha Fin" monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{proyectoBean.objeto.fechaFin}" size="7" maxlength="10">
                                             <f:validator validatorId="validarIntervaloFechas" />
                                             <f:attribute name="fechaDesde" value="#{fechaDesde}" />
-                                        </p:calendar>
+                                        </p:datePicker>
                                     </p:column>
                                 </p:row>
                             </p:panelGrid>
@@ -335,13 +359,13 @@
                         <p:panel id="pAgrupadores" header="Carpetas" style="margin-bottom:10px;">
                             <p:toolbar>
                                 <f:facet name="left" >
-                                    <p:commandButton rendered="#{proyectoBean.accionAdicional2}" title="Agregar Carpeta" actionListener="#{proyectoBean.adicionarAgrupador()}" icon="ui-icon-document" immediate="true"/>
+                                    <p:commandButton rendered="#{proyectoBean.accionAdicional2}" title="Agregar Carpeta" actionListener="#{proyectoBean.adicionarAgrupador()}" icon="pi pi-file-o" class="boton-normal btn1" immediate="true"/>
                                 </f:facet>
                                 <f:facet name="right">
 
                                 </f:facet>
                             </p:toolbar>
-                            <p:dataTable id="tablaAgrupadores" var="agrupador" value="#{proyectoBean.listaAgrupadores}" widgetVar="tablaWidgetAgrupadores" scrollable="true" emptyMessage="No se encontraron registros">
+                            <p:dataTable id="tablaAgrupadores" var="agrupador" value="#{proyectoBean.listaAgrupadores}" widgetVar="tablaWidgetAgrupadores" scrollable="true" emptyMessage="No se encontraron registros" styleClass="tablaNueva" >
                                 <p:column headerText="Nombre">
                                     <h:outputText value="#{agrupador.nombre}"/>
                                 </p:column>
@@ -356,13 +380,16 @@
                             </p:dataTable>
                         </p:panel>
 
-                        <p:panelGrid  style="width:100%;margin:10px 0px">
+                        <p:panelGrid  style="width:100%;margin:10px 0px; position: fixed !important;
+                                      bottom: 0 !important;
+                                      left: 0;
+                                      width: 100%;">
                             <f:facet name="footer">
                                 <p:row>
                                     <p:column style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center;">
-                                            <p:commandButton action="#{proyectoBean.guardar()}" value="Guardar"/>
-                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
+                                            <p:commandButton action="#{proyectoBean.guardar()}" value="Guardar" class="boton btn-azul" />
+                                            <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
@@ -374,8 +401,11 @@
             </p:dialog>
             <!-- Editar -->
             <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true" draggable="false" resizable="false"
-                      width="100%" height="100%" closable="true" dynamic="true">
-                <p:scrollPanel mode="native">
+                      styleClass="fullscreen-dialog" closable="true" dynamic="true">
+                <h:form class="frmAuditoria" style="text-align: right;">
+                    <p:commandButton id="auditoria" class="boton-normal btn1" action="#{proyectoBean.getAuditoria(proyectoBean.objeto.auditoriaStrHTML)}" icon="pi pi-comment" title="Auditoria" />
+                </h:form>
+                <p:scrollPanel mode="native" style="height: 90vh">
                     <h:form id="frmEditar">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;">
                             <p:panelGrid id="panelProyecto" style="width:100%;margin:10px 0px;">
@@ -421,8 +451,8 @@
                                         <p:outputLabel value="Nombre" for="nombre" />
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:inputText id="nombre" label="Nombre" value="#{proyectoBean.objeto.nombre}" size="30" maxlength="32" required="true">
-                                        </p:inputText>
+                                        <p:inputTextarea id="nombre" label="Nombre" value="#{proyectoBean.objeto.nombre}"  maxlength="128" required="true">
+                                        </p:inputTextarea>
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Estado" for="estado"/>
@@ -461,17 +491,16 @@
                                         <p:outputLabel value="Fecha Inicio" for="fechaInicio"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:calendar locale="es" id="fechaInicio" binding="#{fechaDesdeEditar}" label="Fecha Inicio" navigator="true" pattern="yyyy-MM-dd"  value="#{proyectoBean.objeto.fechaInicio}" size="7" maxlength="10" required="true">
-                                        </p:calendar>
+                                        <p:datePicker locale="es" id="fechaInicio" binding="#{fechaDesdeEditar}" label="Fecha Inicio" monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{proyectoBean.objeto.fechaInicio}" size="7" maxlength="10" required="true"/>
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Fecha Fin" for="fechaFin"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:calendar locale="es" id="fechaFin" label="Fecha Fin" navigator="true" pattern="yyyy-MM-dd"  value="#{proyectoBean.objeto.fechaFin}" size="7" maxlength="10">
+                                        <p:datePicker locale="es" id="fechaFin" label="Fecha Fin" monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"  value="#{proyectoBean.objeto.fechaFin}" size="7" maxlength="10">
                                             <f:validator validatorId="validarIntervaloFechasModificar" />
                                             <f:attribute name="fechaDesde" value="#{fechaDesdeEditar}" />
-                                        </p:calendar>
+                                        </p:datePicker>
                                     </p:column>
                                 </p:row>
 
@@ -500,13 +529,13 @@
                         <p:panel id="pAgrupadores" header="Carpetas" style="margin-bottom:10px;">
                             <p:toolbar>
                                 <f:facet name="left" >
-                                    <p:commandButton rendered="#{proyectoBean.accionAdicional2}" title="Crear Carpeta" actionListener="#{proyectoBean.adicionarAgrupador()}" icon="ui-icon-document" immediate="true"/>
+                                    <p:commandButton rendered="#{proyectoBean.accionAdicional2}" title="Crear Carpeta" actionListener="#{proyectoBean.adicionarAgrupador()}" icon="pi pi-file-o" class="boton-normal btn1" immediate="true"/>
                                 </f:facet>
                                 <f:facet name="right">
 
                                 </f:facet>
                             </p:toolbar>
-                            <p:dataTable id="tablaAgrupadores" var="agrupador" value="#{proyectoBean.listaAgrupadores}" widgetVar="tablaWidgetAgrupadores" scrollable="true" emptyMessage="No se encontraron registros">
+                            <p:dataTable id="tablaAgrupadores" var="agrupador" value="#{proyectoBean.listaAgrupadores}" widgetVar="tablaWidgetAgrupadores" scrollable="true" emptyMessage="No se encontraron registros" styleClass="tablaNueva" >
                                 <p:column headerText="Nombre">
                                     <h:outputText value="#{agrupador.nombre}"/>
                                 </p:column>
@@ -514,8 +543,8 @@
                                     <h:outputText value="#{agrupador.descripcion}"/>
                                 </p:column>
                                 <p:column headerText="Acciones" style="text-align: center;">
-                                    <p:commandButton rendered="#{proyectoBean.accionAdicional2 and agrupador.id != null}" title="Editar Carpeta" action="#{proyectoBean.editarAgrupador(agrupador.id)}" icon="ui-icon-pencil" immediate="true"/>
-                                    <p:commandButton rendered="#{proyectoBean.accionAdicional2 and agrupador.id != null}" title="Borrar Carpeta" action="#{proyectoBean.borrarAgrupador(agrupador.id)}" icon="ui-icon-trash" immediate="true">
+                                    <p:commandButton rendered="#{proyectoBean.accionAdicional2 and agrupador.id != null}" title="Editar Carpeta" action="#{proyectoBean.editarAgrupador(agrupador.id)}" icon="pi pi-pencil" class="boton-normal btn1" immediate="true"/>
+                                    <p:commandButton rendered="#{proyectoBean.accionAdicional2 and agrupador.id != null}" title="Borrar Carpeta" action="#{proyectoBean.borrarAgrupador(agrupador.id)}" icon="pi pi-trash" class="boton-normal btn1" immediate="true">
                                         <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                                     </p:commandButton>
                                     <p:commandButton rendered="#{proyectoBean.accionAdicional2 and agrupador.id == null}" title="Retirar Carpeta" action="#{proyectoBean.retirarAgrupador(agrupador.idInsertar)}" icon="ui-icon-close" immediate="true">
@@ -525,13 +554,16 @@
                             </p:dataTable>
                         </p:panel>
 
-                        <p:panelGrid  style="width:100%;margin:10px 0px">
+                        <p:panelGrid  style="width:100%;margin:10px 0px; position: fixed !important;
+                                      bottom: 0 !important;
+                                      left: 0;
+                                      width: 100%;">
                             <f:facet name="footer">
                                 <p:row>
                                     <p:column style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center;">
-                                            <p:commandButton action="#{proyectoBean.modificar()}" value="Guardar"/>
-                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px;"/>
+                                            <p:commandButton action="#{proyectoBean.modificar()}" value="Guardar" class="boton btn-azul" />
+                                            <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px;"/>
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
@@ -541,8 +573,8 @@
                 </p:scrollPanel>
             </p:dialog>
             <!-- Crear Carpeta -->
-            <p:dialog header="Crear Carpeta"  widgetVar="dialogoCrearAgrupador" appendTo="@(body)" modal="true" width="90%" dynamic="true">
-                <p:scrollPanel mode="native">
+            <p:dialog header="Crear Carpeta"  widgetVar="dialogoCrearAgrupador" appendTo="@(body)" modal="true" styleClass="fullscreen-dialog" dynamic="true">
+                <p:scrollPanel mode="native" style="height: 80vh">
                     <h:form id="frmCrearAgrupador">
                         <p:panelGrid id="panelCrearAgrupador" style="width:100%; margin:10px 10px;" >
                             <p:row>
@@ -563,14 +595,17 @@
                                 </p:column>
                             </p:row>
                         </p:panelGrid>
-                        <p:panelGrid style="width:100%; margin:10px 0px;">
+                        <p:panelGrid style="width:100%;margin:10px 0px; position: fixed !important;
+                                     bottom: 0 !important;
+                                     left: 0;
+                                     width: 100%;">
                             <f:facet name="footer">
                                 <p:row>
                                     <p:column colspan="4" style="text-align: center;">
                                         <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                            <p:commandButton value="Guardar" type="button" onclick="guardarAgrupadorRemote()" validateClient="true"/>
+                                            <p:commandButton value="Guardar" type="button" class="boton btn-azul" onclick="guardarAgrupadorRemote()" validateClient="true"/>
                                             <p:remoteCommand name="guardarAgrupadorRemote" action="#{proyectoBean.guardarAgrupador()}"  />
-                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrearAgrupador').hide()" immediate="true" style="margin-left: 5px;"/>                                           
+                                            <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoCrearAgrupador').hide()" immediate="true" style="margin-left: 5px;"/>                                           
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
@@ -580,8 +615,8 @@
                 </p:scrollPanel> 
             </p:dialog>
             <!-- Editar Carpeta -->
-            <p:dialog header="Editar Carpeta"  widgetVar="dialogoEditarAgrupador" appendTo="@(body)" modal="true" width="90%" dynamic="true">
-                <p:scrollPanel mode="native">
+            <p:dialog header="Editar Carpeta"  widgetVar="dialogoEditarAgrupador" appendTo="@(body)" modal="true" styleClass="fullscreen-dialog" closable="false" dynamic="true">
+                <p:scrollPanel mode="native" style="height: 80vh">
                     <h:form id="frmEditarAgrupador">
                         <p:panelGrid id="panelEditarAgrupador" style="width:100%; margin:10px 10px;" >
                             <p:row>
@@ -607,9 +642,9 @@
                                 <p:row>
                                     <p:column colspan="4" style="text-align: center;">
                                         <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                            <p:commandButton value="Guardar" type="button" onclick="modificarAgrupadorRemote()" validateClient="true"/>
+                                            <p:commandButton value="Guardar" type="button" class="boton btn-azul" onclick="modificarAgrupadorRemote()" validateClient="true"/>
                                             <p:remoteCommand name="modificarAgrupadorRemote" action="#{proyectoBean.modificarAgrupador()}"  />
-                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditarAgrupador').hide()" immediate="true" style="margin-left: 5px;"/>                                           
+                                            <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoEditarAgrupador').hide()" immediate="true" style="margin-left: 5px;"/>                                           
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>

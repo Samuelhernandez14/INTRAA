@@ -32,8 +32,8 @@
                         <p:outputLabel value="Fecha de proceso"/>
                     </f:facet>
                     <f:facet id="frmRecobrosRight" name="right">
-                        <p:commandButton rendered="#{recobroBean.accionAdicional1}" title="Extaer" actionListener="#{recobroBean.verExtraer()}" icon=" ui-icon-document"/>
-                        <p:commandButton rendered="#{recobroBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{recobroBean.refrescar()}" icon="ui-icon-refresh"/>
+                        <p:commandButton rendered="#{recobroBean.accionAdicional1}" title="Extaer" actionListener="#{recobroBean.verExtraer()}" icon="pi pi-file-o" class="boton-normal btn1" />
+                        <p:commandButton rendered="#{recobroBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{recobroBean.refrescar()}" icon="pi pi-sync " class="boton-normal btn1"/>
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable var="obj" value="#{recobroBean.lazyRecobro}" paginator="true" rows="#{recobroBean.tamanoPagina}" 
@@ -45,12 +45,12 @@
                              scrollable="true"
                              scrollWidth="100%"
                              style="font-size:11px;"
-                             rowKey="#{obj.id}" reflow="true">
+                             rowKey="#{obj.id}" reflow="true" styleClass="tablaNueva"  >
                     <p:column width="50" style="text-align: center;">
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
-                        <p:commandButton rendered="#{recobroBean.accionVer}" title="Ver" actionListener="#{recobroBean.ver(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{recobroBean.accionVer}" title="Ver" actionListener="#{recobroBean.ver(obj.id)}" icon="pi pi-search" class="boton-normal btn1"/>
                     </p:column>
 
                     <p:column width="120" headerText="Conciliación" sortBy="#{obj.numConciliacion}" filterBy="#{obj.numConciliacion}">
@@ -152,14 +152,16 @@
                 </p:dialog>
             </h:form>
             <!-- Ver -->
-            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true" width="60%">
-                <h:form id="frmVer">
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)"  modal="true" draggable="false" resizable="false"
+                      styleClass="fullscreen-dialog" closable="true">
+                <p:scrollPanel mode="native" style="height:80vh">
+                <h:form id="frmVer" >
                     <p:panelGrid id="panelVer">
                         <p:row>
                             <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Número de conciliación"/>
                             </p:column>
-                            <p:column class="ui-g-12">
+                            <p:column class="ui-g-10">
                                 <p:outputLabel value="#{recobroBean.objeto.numConciliacion}" title="#{recobroBean.objeto.numConciliacion}" />
                             </p:column>                            
                         </p:row>
@@ -167,7 +169,7 @@
                             <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Número del radicado"/>
                             </p:column>
-                            <p:column class="ui-g-12">
+                            <p:column class="ui-g-10">
                                 <p:outputLabel value="#{recobroBean.objeto.numRadica}" title="#{recobroBean.objeto.numRadica}" />
                             </p:column>                            
                         </p:row>
@@ -175,7 +177,7 @@
                             <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Numero de factura"/>
                             </p:column>
-                            <p:column class="ui-g-12">
+                            <p:column class="ui-g-10">
                                 <p:outputLabel value="#{recobroBean.objeto.numFactura}" title="#{recobroBean.objeto.numFactura}" />
                             </p:column>                            
                         </p:row>
@@ -183,7 +185,7 @@
                             <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Ítem"/>
                             </p:column>
-                            <p:column class="ui-g-12">
+                            <p:column class="ui-g-10">
                                 <p:outputLabel value="#{recobroBean.objeto.item}" title="#{recobroBean.objeto.item}" />
                             </p:column>                            
                         </p:row>
@@ -191,7 +193,7 @@
                             <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Código del servicio"/>
                             </p:column>
-                            <p:column class="ui-g-12">
+                            <p:column class="ui-g-10">
                                 <p:outputLabel value="#{recobroBean.objeto.codServicio}" title="#{recobroBean.objeto.codServicio}" />
                             </p:column>                            
                         </p:row>
@@ -199,7 +201,7 @@
                             <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Nombre del servicio"/>
                             </p:column>
-                            <p:column class="ui-g-12">
+                            <p:column class="ui-g-10">
                                 <p:outputLabel value="#{recobroBean.objeto.nomServicio}" title="#{recobroBean.objeto.nomServicio}" />
                             </p:column>                            
                         </p:row>
@@ -207,7 +209,7 @@
                             <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Fecha del servicio"/>
                             </p:column>
-                            <p:column class="ui-g-12">
+                            <p:column class="ui-g-10">
                                 <p:outputLabel value="#{recobroBean.objeto.fecServicio}" >
                                     <f:convertDateTime type="date" pattern="yyyy-MM-dd" timeZone="America/Bogota"/>
                                 </p:outputLabel>
@@ -217,7 +219,7 @@
                             <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Tipo de recobro"/>
                             </p:column>
-                            <p:column class="ui-g-12">
+                            <p:column class="ui-g-10">
                                 <p:outputLabel value="#{recobroBean.objeto.tipoRecobro}" title="#{recobroBean.objeto.tipoRecobro}" />
                             </p:column>                            
                         </p:row>
@@ -225,7 +227,7 @@
                             <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Valor del recobro"/>
                             </p:column>
-                            <p:column class="ui-g-12">
+                            <p:column class="ui-g-10">
                                 <p:outputLabel value="#{recobroBean.objeto.valorRecobroFormat}" title="#{recobroBean.objeto.valorRecobroFormat}" />
                             </p:column>                            
                         </p:row>
@@ -233,7 +235,7 @@
                             <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Número de nota debito"/>
                             </p:column>
-                            <p:column class="ui-g-12">
+                            <p:column class="ui-g-10">
                                 <p:outputLabel value="#{recobroBean.objeto.notaDebito}" title="#{recobroBean.objeto.notaDebito}" />
                             </p:column>                            
                         </p:row>
@@ -241,7 +243,7 @@
                             <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Concepto contable"/>
                             </p:column>
-                            <p:column class="ui-g-12">
+                            <p:column class="ui-g-10">
                                 <p:outputLabel value="#{recobroBean.objeto.codConceptoContable.nomConceptoContable}" title="#{recobroBean.objeto.codConceptoContable.nomConceptoContable}" />
                             </p:column>                            
                         </p:row>
@@ -249,7 +251,7 @@
                             <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Enviado a recobro"/>
                             </p:column>
-                            <p:column class="ui-g-12">
+                            <p:column class="ui-g-10">
                                 <p:outputLabel value="#{recobroBean.objeto.enviadoRecobro}" title="#{recobroBean.objeto.enviadoRecobro}" />
                             </p:column>                            
                         </p:row>
@@ -257,7 +259,7 @@
                             <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Conciliado"/>
                             </p:column>
-                            <p:column class="ui-g-12">
+                            <p:column class="ui-g-10">
                                 <p:outputLabel value="#{recobroBean.objeto.conciliado}" title="#{recobroBean.objeto.conciliado}" />
                             </p:column>                            
                         </p:row>
@@ -265,19 +267,32 @@
                             <p:column class="ui-widget-header ui-g-2">
                                 <p:outputLabel value="Observaciones"/>
                             </p:column>
-                            <p:column class="ui-g-12">
+                            <p:column class="ui-g-10">
                                 <p:outputLabel value="#{recobroBean.objeto.observacion}" title="#{recobroBean.objeto.observacion}" />
                             </p:column>                            
                         </p:row>
                     </p:panelGrid>
+                                            <p:panelGrid  style="width:100%;margin:10px 0px 6px 0px">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column colspan="4" style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                            <p:commandButton value="Salir" class="boton-normal btn1" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
                 </h:form>
+                </p:scrollPanel>
+
             </p:dialog>
             <!-- Extracciones -->
             <p:dialog header="Extracciones" widgetVar="dialogoExtracciones" appendTo="@(body)" width="60%"  modal="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmExtracciones">
                         <div class="ui-fluid">
-                            <p:commandButton rendered="#{recobroBean.accionAdicional2}" title="Refrescar" value="Extraer tabla" actionListener="#{recobroBean.extraer()}" icon="ui-icon-document"/>
+                            <p:commandButton rendered="#{recobroBean.accionAdicional2}" title="Refrescar" value="Extraer tabla" actionListener="#{recobroBean.extraer()}" icon="pi pi-file-o" class="boton-normal btn1"/>
                             <p:dataTable var="obj" value="#{recobroBean.listaDescargas}" widgetVar="anexoTable"
                                          emptyMessage="No se encontraron extracciones">
 

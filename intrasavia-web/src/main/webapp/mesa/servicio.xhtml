@@ -16,16 +16,16 @@
                         <span title="#{msServicioBean.modulo.descripcion}">#{msServicioBean.modulo.nombre}</span>
                     </f:facet>
                     <f:facet name="right">
-                        <p:commandButton rendered="#{msServicioBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{msServicioBean.refrescar}" icon="ui-icon-refresh"/>
-                        <p:commandButton rendered="#{msServicioBean.accionCrear}" title="Crear" actionListener="#{msServicioBean.crear}" icon="ui-icon-document"/>
+                        <p:commandButton rendered="#{msServicioBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{msServicioBean.refrescar}" icon="pi pi-sync " class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{msServicioBean.accionCrear}" title="Crear" actionListener="#{msServicioBean.crear}" icon="pi pi-file-o" class="boton-normal btn1"/>
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="obj" value="#{msServicioBean.lazyCategorias}" rowKey="#{obj.id}"
-                             rows="#{msServicioBean.tamanoPagina}" paginator="true" lazy="true" reflow="true"
+                             rows="#{msServicioBean.tamanoPagina}" paginator="true" lazy="true" reflow="true" styleClass="tablaNueva"
                              currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                              rowsPerPageTemplate="5,10,30,50,100" 
-                             emptyMessage="No se encontraron registros">
+                             emptyMessage="No se encontraron registros" styleClass="tablaNueva" >
                     
                     <p:column headerText="Id" filterBy="#{obj.id}">
                         <f:facet name="filter">
@@ -57,9 +57,10 @@
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
-                        <p:commandButton rendered="#{msServicioBean.accionVer}" title="Ver" actionListener="#{msServicioBean.ver(obj.id)}" icon="ui-icon-search"/>
-                        <p:commandButton rendered="#{msServicioBean.accionEditar}" title="Editar" actionListener="#{msServicioBean.editar(obj.id)}" icon="ui-icon-pencil"/>
-                        <p:commandButton rendered="#{msServicioBean.accionBorrar}" title="Borrar" action="#{msServicioBean.borrar(obj.id)}" icon="ui-icon-trash">
+                        <p:commandButton rendered="#{msServicioBean.accionVer}" title="Ver" actionListener="#{msServicioBean.ver(obj.id)}" icon="pi pi-search
+"/>
+                        <p:commandButton rendered="#{msServicioBean.accionEditar}" title="Editar" actionListener="#{msServicioBean.editar(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{msServicioBean.accionBorrar}" title="Borrar" action="#{msServicioBean.borrar(obj.id)}" icon="pi pi-trash" class="boton-normal btn1">
                             <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                         </p:commandButton>
                     </p:column>
@@ -105,7 +106,7 @@
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="4" style="text-align: center">
-                                    <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
+                                    <p:commandButton value="Salir" class="boton-normal btn1" type="button" onclick="PF('dialogoVer').hide()" immediate="true"/>
                                 </p:column>
                             </p:row>
                         </f:facet>
@@ -135,9 +136,9 @@
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="3" style="text-align: center">
-                                    <p:commandButton value="Guardar" type="button" onclick="guardarRemote()" validateClient="true"/>
+                                   <p:commandButton value="Guardar" type="button" class="boton btn-azul" onclick="guardarRemote()" validateClient="true"/>
                                     <p:remoteCommand name="guardarRemote" action ="#{msServicioBean.guardar}" update="panelCrear"/>
-                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
+                                    <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
                                 </p:column>
                             </p:row>
                         </f:facet>
@@ -178,9 +179,9 @@
                         <f:facet name="footer">
                             <p:row>
                                 <p:column colspan="3" style="text-align: center">
-                                    <p:commandButton value="Modificar" type="button" onclick="modificarRemote()" validateClient="true"/>
+                                    <p:commandButton value="Modificar" type="button" class="boton btn-azul"   onclick="modificarRemote()" validateClient="true"/>
                                     <p:remoteCommand name="modificarRemote" action="#{msServicioBean.modificar}" update="panelEditar" />
-                                    <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px;"/>
+                                    <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoEditar').hide()" immediate="true" style="margin-left: 5px;"/>
                                 </p:column>
                             </p:row>
                         </f:facet>

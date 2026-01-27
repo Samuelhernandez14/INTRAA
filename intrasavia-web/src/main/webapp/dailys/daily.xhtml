@@ -1,0 +1,556 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<ui:composition template="/home.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui">
+
+    <ui:define name="bodyJR">
+        <h:outputStylesheet name="css/modulo.css"/>
+
+        <center>
+            <style>
+                .ui-panelgrid-footer{
+                    width:100%;
+                    margin:10px 0px;
+                    position: fixed !important;
+                    bottom: 0 !important;
+                    left: 0;
+                    width: 100%;
+                }
+                .ui-panelgrid-footer ui-widget-header{
+                    width:100%;
+                    margin:10px 0px;
+                    position: fixed !important;
+                    bottom: 0 !important;
+                    left: 0;
+                    width: 100%;
+                }
+                .div.ui-panelgrid-footer ui-widget-header{
+                    width:100%;
+                    margin:10px 0px;
+                    position: fixed !important;
+                    bottom: 0 !important;
+                    left: 0;
+                    width: 100%;
+                }
+                .botonUsuario>button{
+                    width: 250px;
+                }
+
+
+            </style>
+            <!-- Listar  -->
+            <h:form id="frmDailys">
+                <p:row>
+
+                </p:row>
+                <p:toolbar>
+                    <f:facet name="left">
+                        <span title="#{dailyDailyBean.modulo.nombre}" style="text-align: left;display: inherit;padding-left: 2px;margin-bottom: 3px;margin-top: 3px; font-weight: bold ;">
+                            #{dailyDailyBean.modulo.nombre}
+                        </span>
+                    </f:facet>
+                    <f:facet name="right">
+                        <p:commandButton rendered="#{dailyDailyBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{dailyDailyBean.refrescar()}" icon="pi pi-sync " class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{dailyDailyBean.accionCrear}" title="Crear" actionListener="#{dailyDailyBean.crear()}" icon="pi pi-file-o" class="boton-normal btn1"/>
+                    </f:facet>
+                </p:toolbar>
+                <p:dataTable var="obj" value="#{dailyDailyBean.lazyDaily}" paginator="true" rows="#{dailyDailyBean.tamanoPagina}"
+                             emptyMessage="No se encontraron registros"
+                             currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
+                             widgetVar="tablaWidget" 
+                             rowKey="#{obj.id}" reflow="true" styleClass="tablaNueva"  >
+                    <p:column headerText="Nombre" filterBy="#{obj.nombre}" sortBy="#{obj.nombre}">
+                        <f:facet name="filter">
+                            <p:inputText label="Nombres" maxlength="64" style="width: 95%;" onchange="PF('tablaWidget').filter()" size="128"/>
+                        </f:facet>
+                        <h:outputText value="#{obj.nombre}" title="#{obj.nombre}"/>
+                    </p:column>
+                    <p:column headerText="Area" filterBy="#{obj.area.id}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;" >
+                                <f:selectItem itemLabel="--" itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{dailyDailyBean.listaAreasFiltro}" var="area" itemValue="#{area.id}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.area.nombre}" title="#{obj.area.descripcion}"/>
+                    </p:column>
+                    <p:column headerText="Periodicidad" filterBy="#{obj.periodicidad}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;">
+                                <f:selectItem itemLabel="--" itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{dailyDailyBean.listaPeriodicidadFiltro}" 
+                                               var="periodo" 
+                                               itemValue="#{periodo.key}" 
+                                               itemLabel="#{periodo.value}" />
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{dailyDailyBean.getNombrePeriodicidad(obj.periodicidad)}" />
+                    </p:column>
+                    <p:column headerText="Días" filterBy="#{obj.dias}">
+                        <f:facet name="filter">
+                            <p:selectCheckboxMenu onchange="PF('tablaWidget').filter()" 
+                                                  style="width: 85%;" 
+                                                  filter="true"
+                                                  filterMatchMode="contains"
+                                                  panelStyle="width:200px">
+                                <f:selectItems value="#{dailyDailyBean.listaDiasFiltro}" 
+                                               var="dia" 
+                                               itemValue="#{dia.key}" 
+                                               itemLabel="#{dia.value}" />
+                            </p:selectCheckboxMenu>
+                        </f:facet>
+                        <h:outputText value="#{dailyDailyBean.getDias(obj.dias)}" />
+                    </p:column>
+                    <p:column style="text-align: center;" headerText="Acciones">
+                        <p:commandButton rendered="#{dailyDailyBean.accionVer}" title="Ver" actionListener="#{dailyDailyBean.ver(obj.id)}" icon="pi pi-search" class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{dailyDailyBean.accionEditar}" title="Editar" actionListener="#{dailyDailyBean.editar(obj.id)}" icon="pi pi-pencil" class="boton-normal btn1"/>
+                        <p:commandButton rendered="#{dailyDailyBean.accionBorrar and obj.registros}" title="Borrar" action="#{dailyDailyBean.borrar(obj.id)}" icon="pi pi-trash" class="boton-normal btn1">
+                            <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
+                        </p:commandButton>
+                    </p:column>
+                </p:dataTable>
+
+                <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                    <p:commandButton value="Si" type="button" styleClass="ui-confirmdialog-yes" icon="ui-icon-check" style="left:25%"/>
+                    <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close" style="left:25%"/>
+                </p:confirmDialog>
+            </h:form>
+            <!-- Dialogo Ver -->
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  draggable="false" resizable="false"
+                      styleClass="fullscreen-dialog" dynamic="true" onHide="resetTablaDiasVer();" >
+                <h:form class="frmAuditoria" style="text-align: right;">
+                    <p:commandButton id="auditoria" class="boton-normal btn1" action="#{dailyDailyBean.getAuditoria(dailyDailyBean.objeto.auditoriaStrHTML)}" icon="pi pi-comment" title="Auditoria" />
+                </h:form>
+                <h:form id="frmVer">
+                    <p:scrollPanel mode="native" style="height : 78vh">
+                        <p:remoteCommand name="resetTablaDiasVer" action="#{dailyDailyBean.resetPaginaDias}" update="frmVer" oncomplete="try{PF('tablaDiasVerWidget').getPaginator().setPage(0);}catch(e){}" />
+                        <p:panel id="pnlDaily" header="Daily" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                            <p:panelGrid id="panelDaily" style="width: 100%; margin: 10px 0px;">
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-4">
+                                        <p:outputLabel value="Nombre"/>
+                                    </p:column>
+                                    <p:column class="ui-g-8">
+                                        <p:outputLabel value="#{dailyDailyBean.objeto.nombre}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-4">
+                                        <p:outputLabel value="Area"/>
+                                    </p:column>
+                                    <p:column class="ui-g-8">
+                                        <p:outputLabel value="#{dailyDailyBean.objeto.area.nombre}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Periodicidad"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{dailyDailyBean.getNombrePeriodicidad(dailyDailyBean.objeto.periodicidad)}"/>
+                                    </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Periodicidad"/>
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:outputLabel value="#{dailyDailyBean.getDias(dailyDailyBean.objeto.dias)}"/>
+                                    </p:column>
+                                </p:row>
+                            </p:panelGrid>
+                        </p:panel>
+                        <p:panel id="pnlDias" header="Dias">
+
+                            <p:dataTable
+                                var="obj" value="#{dailyDailyBean.objeto.dailyDiasList}" rowKey="#{obj.id}"   rowIndexVar="rowIndex"
+                                styleClass="tablaNueva"
+                                paginator="true" rows="10"
+                                emptyMessage="No se encontraron registros"
+                                currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                                paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                rowsPerPageTemplate="5,10,30,50,100" id="tablaDiasVer" lazy="true"
+                                widgetVar="tablaDiasVerWidget" scrollable="true" scrollHeight="200px" >
+                                <p:column headerText="Fecha" sortBy="#{obj.fecha}">
+                                    <h:outputText value="#{obj.fecha}">
+                                        <f:convertDateTime pattern="yyyy-MM-dd" />
+                                    </h:outputText>
+                                </p:column>
+
+                            </p:dataTable>
+                        </p:panel>
+                        <p:panelGrid  style="width:100%;margin:10px 0px">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center;">
+                                            <p:commandButton value="Salir" class="boton-normal btn1" type="button" onclick="PF('dialogoVer').hide()" immediate="true" />
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                    </p:scrollPanel>
+
+                </h:form>
+
+            </p:dialog>
+            <!-- Dialogo Crear -->
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true"  draggable="false" resizable="false"
+                      styleClass="fullscreen-dialog"  dynamic="true" onHide="limpiarDiasNuevos();"  closable="false">
+                <h:form id="frmCrear">
+                    <p:scrollPanel mode="native" style="height : 78vh">
+                        <p:panel id="pnlDaily" header="Daily" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                            <p:panelGrid id="panelDaily" style="width: 100%; margin: 10px 0px;">
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-4">
+                                        <p:outputLabel value="Nombre" for="nombre"/>
+                                    </p:column>
+                                    <p:column class="ui-g-8">
+                                        <p:inputText id="nombre" value="#{dailyDailyBean.objeto.nombre}" required="true" requiredMessage="El campo Nombre es requerido" size="128"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-4">
+                                        <p:outputLabel value="Area" for="area" />
+                                    </p:column>
+                                    <p:column class="ui-g-8">
+                                        <p:selectOneMenu id="area" label="Area" value="#{dailyDailyBean.objeto.area}" editable="fase"  required="true" filter="true" filterMatchMode="contains" converter="areaConverterDaily" style="width: 99%">
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                            <f:selectItems value="#{dailyDailyBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
+                                        </p:selectOneMenu>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-4">
+                                        <p:outputLabel value="Periodicidad" for="periodicidad" />
+                                    </p:column>
+                                    <p:column class="ui-g-8">
+                                        <p:selectOneMenu id="periodicidad" 
+                                                         value="#{dailyDailyBean.objeto.periodicidad}"
+                                                         required="true" 
+                                                         requiredMessage="El campo periodicidad es obligatorio">
+                                            <f:selectItem itemLabel="--" itemValue="" />
+                                            <f:selectItems value="#{dailyDailyBean.listaPeriodicidadSelectItems}" />
+                                        </p:selectOneMenu>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-4">
+                                        <p:outputLabel value="Dias" for="dias" />
+                                    </p:column>
+                                    <p:column class="ui-g-8">
+                                        <p:selectManyCheckbox id="dias" value="#{dailyDailyBean.diasSeleccionados}" layout="lineDirection" required="true" requiredMessage="Es necesario seleccionar al menos un dia">
+                                            <f:selectItems value="#{dailyDailyBean.listaDiasSelectItems}" />
+                                        </p:selectManyCheckbox>
+                                    </p:column>
+                                </p:row>
+                            </p:panelGrid>
+                        </p:panel>
+                        <p:panel id="pnlDiasCrear" header="Dias">
+                            <p:toolbar>
+                                <f:facet name="right">
+                                    <p:commandButton title="Agregar Día" 
+                                                     actionListener="#{dailyDailyBean.crearDia()}" 
+                                                     icon="pi pi-file-o" class="boton-normal btn1" 
+                                                     update="frmCrearDia" 
+                                                     oncomplete="PF('dialogoCrearDia').show()"/>
+                                </f:facet>
+                            </p:toolbar>
+                            <p:dataTable
+                                var="obj" 
+                                value="#{dailyDailyBean.diasNuevos}"
+                                emptyMessage="No hay días agregados"
+                                id="tablaDias" styleClass="tablaNueva"
+                                rowIndexVar="rowIndex" scrollable="true">
+
+                                <p:column headerText="Fecha">
+                                    <h:outputText value="#{obj.fecha}">
+                                        <f:convertDateTime pattern="dd/MM/yyyy" />
+                                    </h:outputText>
+                                </p:column>
+
+                                <p:column style="text-align: center;" headerText="Acciones">
+                                    <p:commandButton title="Editar" 
+                                                     actionListener="#{dailyDailyBean.editarDiaNuevo(obj, rowIndex)}" 
+                                                     icon="pi pi-pencil" class="boton-normal btn1"
+                                                     update="frmEditarDia" 
+                                                     oncomplete="PF('dialogoEditarDia').show()" />
+                                    <p:commandButton title="Eliminar" 
+                                                     actionListener="#{dailyDailyBean.eliminarDiaNuevoPorId(obj.id)}" 
+                                                     icon="pi pi-trash" class="boton-normal btn1"
+                                                     update="tablaDias">
+                                        <p:confirm header="Confirmación" 
+                                                   message="¿Está seguro que desea eliminar este día?" 
+                                                   icon="ui-icon-alert" />
+                                    </p:commandButton>
+                                </p:column>
+                            </p:dataTable>
+                        </p:panel>
+                        <p:panelGrid  style="width:100%;margin:10px 0px">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center;">
+                                            <p:commandButton action="#{dailyDailyBean.guardar()}" value="Guardar" class="boton btn-azul"/>
+                                            <p:commandButton value="Cancelar" class="boton btn-rojo"
+                                                             actionListener="#{dailyDailyBean.limpiarDiasNuevos()}"
+                                                             oncomplete="PF('dialogoCrear').hide();" 
+                                                             immediate="true" />
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                    </p:scrollPanel>
+
+                </h:form>
+            </p:dialog>
+            <!-- Dialogo Editar -->
+            <p:dialog header="Editar" widgetVar="dialogoEditar" appendTo="@(body)" modal="true"  draggable="false" resizable="false"
+                      styleClass="fullscreen-dialog"  dynamic="true" closable="false">
+                <h:form class="frmAuditoria" style="text-align: right;">
+                    <p:commandButton id="auditoria" class="boton-normal btn1" action="#{dailyDailyBean.getAuditoria(dailyDailyBean.objeto.auditoriaStrHTML)}" icon="pi pi-comment" title="Auditoria" />
+                </h:form>
+                <h:form id="frmEditar">
+                    <p:scrollPanel mode="native" style="height : 78vh">
+                        <p:panel id="pnlDaily" header="Daily" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                            <p:panelGrid id="panelDaily" style="width: 100%; margin: 10px 0px;">
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-4">
+                                        <p:outputLabel value="Nombre" for="nombreEditar"/>
+                                    </p:column>
+                                    <p:column class="ui-g-8">
+                                        <p:inputTextarea style="width: 100%" id="nombreEditar" value="#{dailyDailyBean.objeto.nombre}" required="true" requiredMessage="El campo nombre es requerido"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-4">
+                                        <p:outputLabel value="Area" for="areaEditar" />
+                                    </p:column>
+                                    <p:column class="ui-g-8">
+                                        <p:selectOneMenu id="areaEditar" label="Area" value="#{dailyDailyBean.objeto.area}" editable="fase"  required="true" filter="true" filterMatchMode="contains" converter="areaConverterDaily" style="width: 99%">
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                            <f:selectItems value="#{dailyDailyBean.listaAreas}" var="area" itemValue="#{area}" itemLabel="#{area.nombre}" itemDescription="#{area.descripcion}"/>
+                                        </p:selectOneMenu>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-4">
+                                        <p:outputLabel value="Periodicidad" for="periodicidad" />
+                                    </p:column>
+                                    <p:column class="ui-g-8">
+                                        <p:selectOneMenu id="periodicidad" 
+                                                         value="#{dailyDailyBean.objeto.periodicidad}"
+                                                         required="true" 
+                                                         requiredMessage="El campo periodicidad es obligatorio">
+                                            <f:selectItem itemLabel="--" itemValue="" />
+                                            <f:selectItems value="#{dailyDailyBean.listaPeriodicidadSelectItems}" />
+                                        </p:selectOneMenu>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-4">
+                                        <p:outputLabel value="Dias" for="diasEditar"/>
+                                    </p:column>
+                                    <p:column class="ui-g-8">
+                                        <p:selectManyCheckbox id="diasEditar" value="#{dailyDailyBean.diasSeleccionados}" layout="lineDirection" required="true" requiredMessage="Es necesario seleccionar al menos un dia">
+                                            <f:selectItems value="#{dailyDailyBean.listaDiasSelectItems}" />
+                                        </p:selectManyCheckbox>
+                                    </p:column>
+                                </p:row>
+                            </p:panelGrid>
+                        </p:panel>
+                        <p:panel id="pnlDias" header="Dias">
+                            <p:toolbar>
+                                <f:facet name="right">
+                                    <p:commandButton title="Crear Día" actionListener="#{dailyDailyBean.crearDia()}" icon="pi pi-file-o" class="boton-normal btn1" update="frmCrearDia" oncomplete="PF('dialogoCrearDia').show()"/>
+                                </f:facet>
+                            </p:toolbar>
+                            <p:dataTable
+                                var="obj" value="#{dailyDailyBean.objeto.dailyDiasList}" rowKey="#{obj.id}"   rowIndexVar="rowIndex"
+                                styleClass="tablaNueva"
+                                paginator="true" rows="30"
+                                emptyMessage="No se encontraron registros"
+                                currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
+                                paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                rowsPerPageTemplate="5,10,30,50,100" id="tablaDiasEditar" lazy="true"
+                                widgetVar="tablaDiasEditarWidget"  >
+
+                                <p:column headerText="Fecha" sortBy="#{obj.fecha}">
+                                    <h:outputText value="#{obj.fecha}">
+                                        <f:convertDateTime pattern="dd/MM/yyyy" />
+                                    </h:outputText>
+                                </p:column>
+                                <p:column headerText="Estado">
+                                    <h:outputText value="Pendiente por guardar" rendered="#{obj.pendienteGuardar}" style="color: orange; font-weight: bold;" />
+                                    <h:outputText value="Guardado" rendered="#{!obj.pendienteGuardar}" style="color: green;" />
+
+                                </p:column>
+                                <p:column style="text-align: center;" headerText="Acciones">
+                                    <!-- Pendientes por guardar -->
+                                    <p:commandButton rendered="#{obj.pendienteGuardar}" title="Editar"
+                                                     icon="pi pi-pencil" class="boton-normal btn1"
+                                                     update="frmEditarDia" 
+                                                     actionListener="#{dailyDailyBean.editarDiaNuevo(obj, rowIndex)}" 
+                                                     oncomplete="PF('dialogoEditarDia').show()"  />
+                                    <p:commandButton title="Eliminar" 
+                                                     rendered="#{obj.pendienteGuardar}" 
+                                                     actionListener="#{dailyDailyBean.eliminarDiaNuevoPorId(obj.id)}" 
+                                                     icon="pi pi-trash" class="boton-normal btn1"
+                                                     update="frmEditar:tablaDiasEditar" >
+                                        <p:confirm header="Confirmación" 
+                                                   message="¿Está seguro que desea eliminar este día?" 
+                                                   icon="ui-icon-alert" />
+                                    </p:commandButton>
+                                    <!-- Guardados -->
+                                    <p:commandButton rendered="#{!obj.pendienteGuardar}" title="Editar" icon="pi pi-pencil" class="boton-normal btn1" 
+                                                     actionListener="#{dailyDailyBean.editarDiaGuardado(obj)}" 
+                                                     update="frmEditarDia" 
+                                                     oncomplete="PF('dialogoEditarDia').show()"  />
+                                    <p:commandButton title="Eliminar2" 
+                                                     rendered="#{!obj.pendienteGuardar}"
+                                                     icon="pi pi-trash" class="boton-normal btn1"
+                                                     actionListener="#{dailyDailyBean.eliminarDiaGuardado(obj)}" 
+
+                                                     update="frmEditar:pnlDias" >
+                                        <p:confirm header="Confirmación" 
+                                                   message="¿Está seguro que desea eliminar este día?" 
+                                                   icon="ui-icon-alert" />
+                                    </p:commandButton>
+                                </p:column>
+                            </p:dataTable>
+                        </p:panel>
+                        <p:panelGrid  style="width:100%;margin:10px 0px">
+                            <f:facet name="footer">
+                                <p:row>
+                                    <p:column style="text-align: center">
+                                        <h:panelGroup style="display:block; text-align:center;">
+                                            <p:commandButton action="#{dailyDailyBean.modificar()}" value="Modificar" class="boton btn-azul" />
+                                            <p:commandButton value="Cancelar" class="boton btn-rojo"
+                                                             actionListener="#{dailyDailyBean.limpiarDiasNuevos()}"
+                                                             oncomplete="PF('dialogoEditar').hide();" 
+                                                             immediate="true" />
+                                        </h:panelGroup>
+                                    </p:column>
+                                </p:row>
+                            </f:facet>
+                        </p:panelGrid>
+                    </p:scrollPanel>
+
+                </h:form>
+
+            </p:dialog>
+            <!-- Dialogo Crear Dia -->
+            <p:dialog header="Crear Día" widgetVar="dialogoCrearDia" appendTo="@(body)" modal="true" styleClass="fullscreen-dialog" draggable="false" resizable="false" closable="true" dynamic="true">
+                <h:form id="frmCrearDia">
+                    <p:panelGrid style="width: 100%; margin: 10px 0px;">
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-4">
+                                <p:outputLabel value="Tipo de Selección" for="tipoSeleccion" />
+                            </p:column>
+                            <p:column class="ui-g-8">
+                                <p:selectOneRadio id="tipoSeleccion" value="#{dailyDailyBean.tipoSeleccion}">
+                                    <f:selectItem itemLabel="Fecha única" itemValue="unica" />
+                                    <f:selectItem itemLabel="Rango de fechas" itemValue="rango" />
+                                    <p:ajax update="panelFechas" />
+                                </p:selectOneRadio>
+                            </p:column>
+                        </p:row>
+                    </p:panelGrid>
+
+                    <p:panelGrid id="panelFechas" style="width: 100%; margin: 10px 0px;">
+                        <p:row rendered="#{dailyDailyBean.tipoSeleccion eq 'unica'}">
+                            <p:column class="ui-widget-header ui-g-4">
+                                <p:outputLabel value="Fecha" for="fechaDia" />
+                            </p:column>
+                            <p:column class="ui-g-8">
+                                <p:datePicker id="fechaDia" value="#{dailyDailyBean.dia.fecha}" pattern="dd/MM/yyyy" monthNavigator="true" yearNavigator="true" required="true" showIcon="true" />
+                            </p:column>
+                        </p:row>
+
+                        <p:row rendered="#{dailyDailyBean.tipoSeleccion eq 'rango'}">
+                            <p:column class="ui-widget-header ui-g-4">
+                                <p:outputLabel value="Fecha Inicio" for="fechaInicio" />
+                            </p:column>
+                            <p:column class="ui-g-8">
+                                <p:datePicker id="fechaInicio" value="#{dailyDailyBean.fechaInicio}" pattern="dd/MM/yyyy" monthNavigator="true" yearNavigator="true" required="true" showIcon="true" />
+                            </p:column>
+                        </p:row>
+
+                        <p:row rendered="#{dailyDailyBean.tipoSeleccion eq 'rango'}">
+                            <p:column class="ui-widget-header ui-g-4">
+                                <p:outputLabel value="Fecha Fin" for="fechaFin" />
+                            </p:column>
+                            <p:column class="ui-g-8">
+                                <p:datePicker id="fechaFin" value="#{dailyDailyBean.fechaFin}" pattern="dd/MM/yyyy" required="true" showIcon="true" />
+                            </p:column>
+                        </p:row>
+                    </p:panelGrid>
+
+                    <p:panelGrid style="width:100%;margin:10px 0px">
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column style="text-align: center">
+                                    <h:panelGroup style="display:block; text-align:center;">
+                                        <p:commandButton value="Guardar" class="boton btn-azul"
+                                                         actionListener="#{dailyDailyBean.guardarDia()}" 
+                                                         update="frmCrear:pnlDiasCrear frmEditar:pnlDias" 
+                                                         oncomplete="if(!args.validationFailed) PF('dialogoCrearDia').hide()" />                                        
+                                        <p:commandButton value="Cancelar"  type="button" class="boton btn-rojo" onclick="PF('dialogoCrearDia').hide()" immediate="true" />
+                                    </h:panelGroup>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+            <!-- Dialogo Editar Dia -->
+            <p:dialog header="Editar Día" widgetVar="dialogoEditarDia" appendTo="@(body)" modal="true" styleClass="fullscreen-dialog" draggable="false" resizable="false" closable="true" dynamic="true">
+                <h:form id="frmEditarDia">
+                    <p:panelGrid style="width: 100%; margin: 10px 0px;">
+                        <p:row>
+                            <p:column class="ui-widget-header ui-g-4">
+                                <p:outputLabel value="Fecha" for="fechaDiaEditar" />
+                            </p:column>
+                            <p:column class="ui-g-8">
+                                <p:datePicker id="fechaDiaEditar" value="#{dailyDailyBean.dia.fecha}" pattern="dd/MM/yyyy" required="true" showIcon="true" />
+                            </p:column>
+                        </p:row>
+                    </p:panelGrid>
+                    <p:panelGrid style="width:100%;margin:10px 0px">
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column style="text-align: center">
+                                    <h:panelGroup style="display:block; text-align:center;">
+                                        <p:commandButton value="Modificar"
+                                                         rendered="#{obj.pendienteGuardar}" 
+                                                         actionListener="#{dailyDailyBean.modificarDiaNuevo()}" 
+                                                         update="frmEditar:pnlDias frmCrear:pnlDias" 
+                                                         oncomplete="if(!args.validationFailed) PF('dialogoEditarDia').hide()" />   
+
+
+                                        <!-- Dia guardado en la bd -->
+                                        <p:commandButton value="Modificar" class="boton btn-azul"
+                                                         rendered="#{!obj.pendienteGuardar}" 
+                                                         actionListener="#{dailyDailyBean.modificarDiaGuardado()}" 
+                                                         update="frmEditar:PnlDias frmCrear:pnlDias" 
+                                                         oncomplete="if(!args.validationFailed) PF('dialogoEditarDia').hide()" />   
+                                        <p:commandButton value="Cancelar" class="boton btn-rojo"
+                                                         oncomplete="PF('dialogoEditarDia').hide()" 
+                                                         immediate="true" />
+
+                                    </h:panelGroup>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
+        </center>
+    </ui:define>
+</ui:composition>

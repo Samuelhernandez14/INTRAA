@@ -32,6 +32,7 @@ import javax.faces.context.FacesContext;
 import org.primefaces.event.FileUploadEvent;
 import org.primefaces.model.LazyDataModel;
 import java.util.Calendar;
+import java.util.LinkedHashMap;
 import org.primefaces.PrimeFaces;
 import org.primefaces.event.SelectEvent;
 import org.primefaces.event.UnselectEvent;
@@ -297,37 +298,37 @@ public class TareaBean extends Url {
         }
     }
 
-public void ver(int id) {
-    getObjeto().setId(id);
-    super.setAccion(ACCION_VER);
-    getTareaServicio().Accion(this);
+    public void ver(int id) {
+        getObjeto().setId(id);
+        super.setAccion(ACCION_VER);
+        getTareaServicio().Accion(this);
 
-    if (!super.isError()) {
-        // Validar nulls encadenados con cuidado
-        if (getObjeto() != null && getObjeto().getProyecto() != null &&
-            getObjeto().getProyecto().getId() != null && getHashProyectos() != null) {
+        if (!super.isError()) {
+            // Validar nulls encadenados con cuidado
+            if (getObjeto() != null && getObjeto().getProyecto() != null
+                    && getObjeto().getProyecto().getId() != null && getHashProyectos() != null) {
 
-            Proyecto proyecto = getHashProyectos().get(getObjeto().getProyecto().getId());
-            if (proyecto != null) {
-                getObjeto().setProyecto(proyecto);
+                Proyecto proyecto = getHashProyectos().get(getObjeto().getProyecto().getId());
+                if (proyecto != null) {
+                    getObjeto().setProyecto(proyecto);
+                }
+            } 
+
+            if (getObjeto() != null && getObjeto().getPersona() != null
+                    && getObjeto().getPersona().getId() != null && getHashPersonas() != null) {
+
+                Persona persona = getHashPersonas().get(getObjeto().getPersona().getId());
+                if (persona != null) {
+                    getObjeto().setPersona(persona);
+                }
             }
+
+            PrimeFaces.current().ajax().update("frmVer");
+            PrimeFaces.current().executeScript("PF('dialogoVer').show()");
         }
 
-        if (getObjeto() != null && getObjeto().getPersona() != null &&
-            getObjeto().getPersona().getId() != null && getHashPersonas() != null) {
-
-            Persona persona = getHashPersonas().get(getObjeto().getPersona().getId());
-            if (persona != null) {
-                getObjeto().setPersona(persona);
-            }
-        }
-
-        PrimeFaces.current().ajax().update("frmVer");
-        PrimeFaces.current().executeScript("PF('dialogoVer').show()");
+        procesoFinal();
     }
-
-    procesoFinal();
-}
 
     public void crear() {
         super.setAccion(ACCION_CREAR);
@@ -454,13 +455,29 @@ public void ver(int id) {
     --------FILTROS--------
     ------------------------*/
     public void cargarAgrupacionesFiltro() {
+        listaAgrupadoresFiltro = new ArrayList<>(); // Inicializa vacía por defecto
+
         try {
-            Integer proyectoId = Integer.parseInt(getParamConsulta().getFiltros().get("proyecto.id").toString());
-            if (proyectoId != null) {
-                listaAgrupadoresFiltro = getTareaServicio().consultarAgrupadoresPorProyecto(proyectoId);
+
+            Object idObj = getParamConsulta().getFiltros().get("proyecto.id");
+
+            if (idObj != null) {
+                String idStr = idObj.toString().trim();
+
+                if (!idStr.isEmpty()) {
+                    Integer proyectoId = Integer.valueOf(idStr);
+                    List<Agrupador> agrupadores = getTareaServicio().consultarAgrupadoresPorProyecto(proyectoId);
+
+                    if (agrupadores != null && !agrupadores.isEmpty()) {
+                        listaAgrupadoresFiltro = agrupadores;
+                    }
+                }
             }
+
+        } catch (NumberFormatException ex) {
+            addError("Error cargando las carpetas: ID de proyecto inválido. " + ex.getMessage());
         } catch (Exception ex) {
-            addError("Error cargando las carpetas: " + ex.toString());
+            addError("Error inesperado al cargar las carpetas: " + ex.getMessage());
         }
     }
 

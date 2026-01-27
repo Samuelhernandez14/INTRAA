@@ -16,7 +16,7 @@
                         <span title="#{ctcMedicamentosBean.modulo.descripcion}">#{ctcMedicamentosBean.modulo.nombre}</span>
                     </f:facet>
                     <f:facet name="right">
-                        <p:commandButton rendered="#{ctcMedicamentosBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{ctcMedicamentosBean.refrescar()}" icon="ui-icon-refresh"/>
+                        <p:commandButton rendered="#{ctcMedicamentosBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{ctcMedicamentosBean.refrescar()}" icon="pi pi-sync " class="boton-normal btn1"/>
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable var="obj" value="#{ctcMedicamentosBean.lazyCtc}" paginator="true" rows="#{ctcMedicamentosBean.tamanoPagina}" 
@@ -28,7 +28,7 @@
                              style="font-size:11px;"
                              scrollable="true"
                              scrollWidth="100%"
-                             rowKey="#{obj.id}" reflow="true">
+                             rowKey="#{obj.id}" reflow="true" styleClass="tablaNueva"  >
 
 
                     <p:column width="120" headerText="Tipo documento" sortBy="#{obj.afiliado.codTipoDocumento}" filterBy="#{obj.afiliado.codTipoDocumento}">

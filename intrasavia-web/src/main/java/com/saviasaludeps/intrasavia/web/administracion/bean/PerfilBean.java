@@ -18,8 +18,6 @@ import org.primefaces.event.RowEditEvent;
 import com.saviasaludeps.intrasavia.web.administracion.servicio.PerfilServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import java.util.Map;
-import java.util.stream.Collectors;
-import javax.faces.model.SelectItem;
 import org.primefaces.PrimeFaces;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
@@ -40,7 +38,6 @@ public class PerfilBean extends Url {
 
     private List<Permiso> permisos;
     private Permiso objetoPermiso;
-    private List<Modulo> modulosPadre;
 
     public PerfilBean() {
         this.objeto = new Perfil();
@@ -95,7 +92,6 @@ public class PerfilBean extends Url {
     @PostConstruct
     public void postConstruct() {
         listar();
-
     }
 
     public PerfilServicioIface getPerfilServicio() {
@@ -147,14 +143,6 @@ public class PerfilBean extends Url {
 
     public void setPermisos(List<Permiso> permisos) {
         this.permisos = permisos;
-    }
-
-    public List<Modulo> getModulosPadre() {
-        return modulosPadre;
-    }
-
-    public void setModulosPadre(List<Modulo> modulosPadre) {
-        this.modulosPadre = modulosPadre;
     }
 
     public void listar() {
@@ -243,10 +231,13 @@ public class PerfilBean extends Url {
 
     public void editarPermisos(Perfil obj) {
         setObjeto(obj);
+        this.permisos = null;
+
         getPerfilServicio().consultarListaPermisos(this);
-        PrimeFaces.current().ajax().update("frmEditarPermisos:panelEditarPermisos");
+
+
+        PrimeFaces.current().ajax().update("frmEditarPermisos:tablaPermisos");
         PrimeFaces.current().executeScript("PF('dialogoEditarPermisos').show()");
-        procesoFinal();
     }
 
     public void modificarPermiso(RowEditEvent event) {
@@ -254,6 +245,6 @@ public class PerfilBean extends Url {
         super.setAccion(ACCION_ADICIONAL_1);
         getPerfilServicio().Accion(this);
         generarMensajes();
-    }
+    } 
 
 }

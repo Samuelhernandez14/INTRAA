@@ -1,4 +1,3 @@
-
 package com.saviasaludeps.intrasavia.dominio.gestion;
 
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
@@ -30,6 +29,8 @@ public class Tarea extends Auditoria {
     public static final int ESTADO_SUSPENDIDO = 2;
     public static final int ESTADO_FINALIZADO = 3;
     public static final int ESTADO_CANCELADO = 4;
+
+    public static final int LONGITUD_CAMPO_CORTO = 20;
 
     private Integer id;
     private Proyecto proyecto;
@@ -338,5 +339,27 @@ public class Tarea extends Auditoria {
     public void setSolicitudId(String solicitudId) {
         this.solicitudId = solicitudId;
     }
-    
+
+    public String getProyectoCorto() {
+        String proyectoCorto = "";
+        if (getProyecto() != null) {
+            proyectoCorto = getProyecto().getNombre();
+            if (getProyecto().getNombre().length() >= LONGITUD_CAMPO_CORTO) {
+                return proyectoCorto.substring(0, LONGITUD_CAMPO_CORTO) + "...";
+            }
+        }
+        return proyectoCorto;
+    }
+
+    public String getNombreCorto() {
+        String nombreCorto = "";
+        if (getNombre() != null) {
+            nombreCorto = getNombre();
+            if (getNombre().length() >= LONGITUD_CAMPO_CORTO) {
+                return nombreCorto.substring(0, LONGITUD_CAMPO_CORTO) + "...";
+            }
+        }
+        return nombreCorto;
+    }
+
 }

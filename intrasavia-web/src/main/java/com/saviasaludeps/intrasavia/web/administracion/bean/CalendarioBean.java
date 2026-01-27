@@ -15,6 +15,7 @@ import java.time.LocalDateTime;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
@@ -38,6 +39,7 @@ public class CalendarioBean extends Url {
     private List<GnDiaHabil> registros;
     private ScheduleModel lazyEventModel;
     private Date selectedDate;
+    private Locale locale = new Locale("es", "CO"); // Español de Colombia
 
     public Date getSelectedDate() {
         return selectedDate;
@@ -59,19 +61,31 @@ public class CalendarioBean extends Url {
 
     @PostConstruct
     public void init() {
-        lazyEventModel = new LazyScheduleModel() {
-            @Override
-            public void loadEvents(LocalDateTime start, LocalDateTime end) {
-                getParamConsulta().setParametroConsulta1(DateUtils.asDate(start));
-                getParamConsulta().setParametroConsulta2(DateUtils.asDate(end));
-                refrescar();
-                for (GnDiaHabil obj : getRegistros()) {
-                    DefaultScheduleEvent event = DefaultScheduleEvent.builder().title("").startDate(DateUtils.asLocalDateTime(obj.getFecha())).endDate(DateUtils.asLocalDateTime(obj.getFecha())).editable(true).build();
-                    event.setStyleClass("myclass");
-                    addEvent(event);
+        try {
+            lazyEventModel = new LazyScheduleModel() {
+                @Override
+                public void loadEvents(LocalDateTime start, LocalDateTime end) {
+                    try {
+                        getParamConsulta().setParametroConsulta1(DateUtils.asDate(start));
+                        getParamConsulta().setParametroConsulta2(DateUtils.asDate(end));
+                        refrescar();
+                        if (getRegistros() != null) {
+                            for (GnDiaHabil obj : getRegistros()) {
+                                DefaultScheduleEvent event = DefaultScheduleEvent.builder().title("").startDate(DateUtils.asLocalDateTime(obj.getFecha())).endDate(DateUtils.asLocalDateTime(obj.getFecha())).editable(true).build();
+                                event.setStyleClass("myclass");
+                                addEvent(event);
+                            }
+                        }
+                    } catch (Exception e) {
+                        System.err.println("CalendarioBean - Error in loadEvents: " + e.getMessage());
+                        e.printStackTrace();
+                    }
                 }
-            }
-        };
+            };
+        } catch (Exception e) {
+            System.err.println("CalendarioBean - Error in init(): " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 
     public CalendarioServicioIface getCalendarioServicio() {
@@ -109,9 +123,22 @@ public class CalendarioBean extends Url {
         this.lazyEventModel = lazyEventModel;
     }
 
+    public Locale getLocale() {
+        return locale;
+    }
+
+    public void setLocale(Locale locale) {
+        this.locale = locale;
+    }
+
     public void refrescar() {
-        super.setAccion(Url.ACCION_LISTAR);
-        getCalendarioServicio().Accion(this);
+        try {
+            super.setAccion(Url.ACCION_LISTAR);
+            getCalendarioServicio().Accion(this);
+        } catch (Exception e) {
+            System.err.println("CalendarioBean - Error in refrescar(): " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 
     public void onEventSelect(SelectEvent selectEvent) {
@@ -136,7 +163,7 @@ public class CalendarioBean extends Url {
         PrimeFaces.current().ajax().update("frmCalendario");
         generarMensajes();
     }
-    
+
     public void onDateSelect(SelectEvent selectEvent) {
         LocalDateTime date = (LocalDateTime) selectEvent.getObject();
         Date fechaActual = new Date();
@@ -155,8 +182,10 @@ public class CalendarioBean extends Url {
             super.setAccion(ACCION_MODIFICAR);
             getCalendarioServicio().Accion(this);
         }
+        generarMensajes();
         PrimeFaces.current().ajax().update("frmCalendario");
         generarMensajes();
+
     }
 
 }

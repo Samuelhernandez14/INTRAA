@@ -87,7 +87,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             switch (bean.getAccion()) {
                 case Url.ACCION_LISTAR:
                     listar(bean);
-                    
+
                     break;
                 case Url.ACCION_VER:
                     ver(bean);
@@ -302,10 +302,12 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
                 bean.addError("Error: no se encuentra quien es la persona creadora de esta tarea.");
                 return;
             }
-            if (!tarea.getPersonaCrea().getId().equals(bean.getConexion().getUsuario().getPersona().getId())) {
-                bean.addError("Solamente " + tarea.getPersonaCrea().getNombreCompleto() + " puede editar la tarea");
+            if (!bean.getConexion().getUsuario().getPersona().getId().equals(tarea.getPersonaCrea().getId())
+                    && !bean.getConexion().getUsuario().getPersona().getId().equals(tarea.getPersona().getId())) {
+                bean.addError("Solo " + tarea.getPersonaCrea().getNombreCompleto() + " o " + tarea.getPersona().getNombreCompleto() + " pueden editar la tarea");
                 return;
             }
+
             bean.setEstadoAnterior(tarea.getEstado());
             //Actividades
             List<Actividad> listaActividades = getActividadRemoto().consultarTodas(
@@ -451,7 +453,7 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             bean.setListaAdjuntos(new ArrayList<Adjunto>());
             if (bean.getObjeto().getRecurrencia() == Tarea.RECURRENCIA_NO_RECURRENTE) {
                 String asunto = "Tarea Asignada";
-                String mensaje = "El usuario " + bean.getObjeto().getPersona().getNombreCompleto()
+                String mensaje = "El usuario " + bean.getObjeto().getPersonaCrea().getNombreCompleto()
                         + " le asigno la tarea " + bean.getObjeto().getId()
                         + " - " + bean.getObjeto().getNombre();
                 enviarCorreo(bean.getObjeto().getPersona().getCorreoElectronico(), asunto, mensaje);

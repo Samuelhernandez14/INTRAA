@@ -13,24 +13,34 @@
             .myclass .fc-event,
             .myclass a,
             .myclass .fc-event-inner{
-                background-color: red;
-                border-color: red;
+                background-color: #377ff0;
+                border-color: #377ff0;
                 color: white;
-                height: 80px;
-                font-size: 20px;
+                font-size: 0px;
+                text-align: center;
+            }
+
+            .myclass:hover,
+            .myclass .fc-event:hover,
+            .myclass a:hover,
+            .myclass .fc-event-inner:hover{
+                background-color: #E0E9F6;
+                border-color: #E0E9F6;
+                color: white;
+                font-size: 0px;
                 text-align: center;
             }
         </style>
         <center>
-            <p:panelGrid columnClasses="value" columns="1" style="width: 100%" >
+            <h:panelGrid columnClasses="value" style="width:90%;">
                 <h3 style="margin-top: 0">Administración de calendario días no hábiles</h3>
                 <h:form id="frmCalendario">
-                    <p:schedule id="schedule" value="#{calendarioBean.lazyEventModel}" initialDate="#{calendarioBean.selectedDate}" widgetVar="myschedule" timeZone="GMT-5" locale="es" rightHeaderTemplate="" style="width:85vw!important" >
+                    <p:schedule id="schedule" value="#{calendarioBean.lazyEventModel}" initialDate="#{calendarioBean.selectedDate}" widgetVar="myschedule" timeZone="GMT-5" locale="#{calendarioBean.locale}" rightHeaderTemplate="" >
                         <p:ajax event="dateSelect" listener="#{calendarioBean.onDateSelect}" />
                         <p:ajax event="eventSelect" listener="#{calendarioBean.onEventSelect}" />
                     </p:schedule>
                 </h:form>
-            </p:panelGrid>
+            </h:panelGrid>
         </center>
     </ui:define>
 </ui:composition>

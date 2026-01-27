@@ -242,7 +242,7 @@ public class MipresServicio extends GenericoServicio implements MipresLocal, Mip
         obj.setObservacion(ent.getObservacion());
         obj.setConclusion(ent.getConclusion());
         obj.setNumAutorizacion(ent.getNumAutorizacion());
-        obj.setAfiliado(castEntidadNegocio(ent.getIdAfiliado()));
+        //obj.setAfiliado(castEntidadNegocio(ent.getIdAfiliado()));
 //        obj.setAnexo4(ent.getAnexo4());
         obj.setIpsSede(castEntidadNegocio(ent.getIdIpsSede()));
         obj.setDiagnostico(castEntidadNegocio(ent.getIdDiagnostico()));

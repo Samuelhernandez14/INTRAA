@@ -11,11 +11,11 @@
             <h:outputStylesheet name="css/cssLayout.css"/>
             <h:outputStylesheet name="css/inicio.css"/>
             <h:outputStylesheet name="css/sistema.css"/>
+            <h:outputStylesheet name="css/menuLateral.css"/>
             <h:outputStylesheet name="primeicons/primeicons.css" library="primefaces" />
             <h:outputStylesheet library="webjars" name="primeflex/3.3.1/primeflex.min.css" />
             <meta content='text/html; charset=UTF-8' http-equiv="Content-Type"/>
             <link rel="icon" type="image/x-icon" href="/intrasavia/resources/images/icono.png"/>
-            <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css"/>
             <title>IntraSavia</title>
         </f:facet>
     </h:head>
@@ -24,6 +24,11 @@
             overflow-y: hidden!important;
             overflow-x: hidden!important;
             margin:0px;
+        }
+        .ui-dialog.ui-widget-content .ui-dialog-titlebar {
+
+            border-bottom: 1px solid #eee;
+            background-color: #f5f5f5;
         }
         .growl {
             width: 300px;
@@ -42,74 +47,102 @@
             padding-left: 5px;
         }
         .ui-panelgrid .ui-panelgrid-footer {
-            text-align: center;
-        }
-        .ui-dialog .ui-dialog-titlebar .ui-dialog-titlebar-maximize {
-            margin-right: 2em; /* Dar espacio para el botón close */
-        }
-    </style>
+            text-align: center!important;
 
+        }
+        .ui-menu.ui-widget li > .ui-menuitem-link {
+            padding: 0.3em 0;
+            width: 100%;
+            border-width: 1px 0px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: -4px;
+        }
+        /* Estilo para el item activo del menú */
+        .ui-menuitem-link.subitemActivo {
+            background-color: #22bd99 !important;
+            color: white !important;
+            font-weight: bold;
+        }
+
+        .ui-menuitem-link.subitemActivo .ui-menuitem-text {
+            color: white !important;
+        }
+
+        .ui-menuitem-link.subitemActivo .ui-menuitem-icon {
+            color: white !important;
+        }
+
+    </style>
     <script type="text/javascript">
         window.onload = function () {
-            document.getElementsByClassName('txtModulo').item(0).value = sessionStorage.getItem('Modulo');
+        document.getElementsByClassName('txtModulo').item(0).value = sessionStorage.getItem('Modulo');
         }
     </script>
     <div id="overlay">
         <div class="loader">Cargando...</div>
     </div>
-    <h:body style="background: white;">
+    <h:body style="background: #F8FAFD;">
         <f:view>
             <p:splitter layout="vertical" style="width: 100%">
-                <p:splitterPanel size="10" style="background: white">
-                    <table style="width: 100%;">
-                        <tr>
-                            <th style="width: 50%;text-align: left;">
-                        <h:graphicImage value="/resources/images/logo_aplicacion.png" style="height: 50px;" title="Sistema IntraSavia" />
-                        </th>
-                        <th style="text-align: right;">
-                        <h:form id="frmModulo">                                    
-                            <p:inputText id="txtModulo" class="txtModulo" value="#{homeBean.moduloAbierto}" style="visibility: hidden"/>
-                            <p:commandLink onclick="PrimeFaces.monitorDownload();" title="Ayuda" ajax="false" process="@form">
-                                <h:graphicImage value="/resources/images/ayuda.png" />
-                                <p:fileDownload value="#{homeBean.generarManual()}" />
-                            </p:commandLink>
-                        </h:form>                                
-                        </th>
-                        </tr>
-                    </table>
+                <p:splitterPanel size="10" style="background: #F8FAFD;">
+                    <div class="cabecera">
+                        <h:graphicImage value="/resources/images/logo_aplicacion.png" style="height: 44px; margin-left: 0.6rem;" title="Sistema Savia" />
+                        <div>
+                            <h:form id="frmModulo" styleClass="opcionesCabecera" >
+
+                                <p:selectOneMenu value="#{homeBean.empresa.id}" filter="true" filterMatchMode="contains" styleClass="cambioSede" required="true" style="width: 160px;" rendered="#{sessionScope.conexion.usuario.empresa.administradora}"> 
+                                    <p:ajax listener="#{homeBean.cambioEmpresa}" />
+                                    <f:selectItem itemLabel="#{sessionScope.conexion.empresa.nombreComercial}" itemValue="#{sessionScope.conexion.empresa.id}" />
+                                    <f:selectItems value="#{homeBean.empresasConFiltro}" var="emp" itemValue="#{emp.id}" itemLabel="#{emp.nombreComercial}" itemDescription="#{emp.nombreComercial} - #{emp.descripcion}"/>
+                                </p:selectOneMenu> 
+
+                                <p:commandButton onclick="PrimeFaces.monitorDownload();" icon="pi pi-question"  styleClass="itemOpcionCabecera" title="Ayuda" ajax="false" process="@form"  >
+                                    <p:fileDownload value="#{homeBean.generarManual()}" />
+                                </p:commandButton>                                
+                                <p:menuButton value="#{sessionScope.conexion.usuario.nombre}" iconPos="right" styleClass="botonUsuario" >
+                                    <p:menuitem value="Cambio Contraseña" action="#{homeBean.cambiarContrasena}" ajax="false"  icon="pi pi-key" styleClass="itemMenuDesplegable"/>                                 
+                                    <p:menuitem value="Salir del Sistema" action="#{homeBean.salir}" icon="pi pi-power-off" oncomplete="sessionStorage.clear();" styleClass="itemMenuDesplegable" />
+                                </p:menuButton>
+
+                            </h:form>
+                        </div>                        
+                    </div>
                 </p:splitterPanel>
                 <p:splitterPanel size="90" style="background: white">
                     <p:splitter>
-                        <p:splitterPanel styleClass="flex" size="10" style="max-width: 15vw" class="card" >    
-                            <p:scrollPanel style="max-height:88vh" mode="native">
+                        <p:splitterPanel styleClass="flex" size="10" style="min-width: 15vw;max-width: 15vw;" class="card lateral" >    
+                            <p:scrollPanel style="max-height:88vh; border: 0px;" mode="native">
                                 <h:form id="frmSelEmpBoton">
                                     <p:growl id="mensajeGeneral" escape="false" showSummary="true" showDetail="true" sticky="false" class="growl">
                                         <p:autoUpdate />
                                     </p:growl>
-                                    <p:panel header="Menu Principal" footer="Ver. #{homeBean.moduloVersion.version} (#{homeBean.moduloVersion.fechaVersion})">
-                                        <p:menu style="width: 100%;">
-                                            <p:submenu label="#{sessionScope.conexion.usuario.nombre}">
-                                                <p:menuitem>
-                                                    <h:selectOneMenu value="#{homeBean.empresa.id}" required="true" style="width: 170px;" rendered="#{sessionScope.conexion.usuario.empresa.administradora}"> 
-                                                        <p:ajax listener="#{homeBean.cambioEmpresa}" />
-                                                        <f:selectItem itemLabel="#{sessionScope.conexion.empresa.nombreComercial}" itemValue="#{sessionScope.conexion.empresa.id}" />
-                                                        <f:selectItems value="#{homeBean.empresasConFiltro}" var="emp" itemValue="#{emp.id}" itemLabel="#{emp.nombreComercial}" itemDescription="#{emp.nombreComercial} - #{emp.descripcion}"/>
-                                                    </h:selectOneMenu>
-                                                </p:menuitem>
-                                                <p:menuitem>
-                                                    <p:commandButton action="#{homeBean.refrescar}" title="Inicio" icon="ui-icon-home" oncomplete="sessionStorage.clear();"/>
-                                                    <p:commandButton action="#{homeBean.cambiarContrasena}" title="Cambio Contraseña" icon="ui-icon-key" />
-                                                    <p:commandButton action="#{homeBean.salir}" title="Salir del Sistema" icon="ui-icon-power" oncomplete="sessionStorage.clear();"/>
-                                                </p:menuitem>
-                                            </p:submenu>
-                                        </p:menu>
-                                        <p:panelMenu style="padding-top: 2px;" model="#{sessionScope.conexion.menuModel}"/>
-                                    </p:panel>                                    
-                                </h:form>
+                                    <p:panel  footer="Ver. #{homeBean.moduloVersion.version} (#{homeBean.moduloVersion.fechaVersion})" styleClass="principalLateral" >                                        
+                                        <div class="card ui-fluid ">
+                                            <p:growl id="msgs" showDetail="true" skipDetailIfEqualsSummary="true"/>
+                                            <div class="barraBuscar">
+                                                <p:outputLabel value="" for="selModulo" />
+                                                <p:selectOneMenu id="selModulo"
+                                                                value="#{homeBean.textoModulo}"
+                                                                filter="true"
+                                                                filterMatchMode="contains"
+                                                                style="width: 100%;">
+                                                    <f:selectItem itemLabel="--" itemValue="" noSelectionOption="true" />
+                                                    <f:selectItems value="#{homeBean.listaModulosDisponibles}" />
+                                                    <p:ajax event="change"
+                                                            listener="#{homeBean.onSelectModulo()}"
+                                                            onstart="document.documentElement.classList.add('progress'); $('#overlay').show();" />
+                                                </p:selectOneMenu>
+                                            </div>
+                                        </div>
+                                        <p:panelMenu  style="padding-top: 2px;" model="#{sessionScope.conexion.menuModel}"/>
+                                    </p:panel>                       
+                                </h:form> 
                             </p:scrollPanel>
                         </p:splitterPanel>
-                        <p:splitterPanel id="spliterVista" styleClass="flex" size="90" style="max-width: 85vw" class="card">
-                            <p:scrollPanel mode="native" style="max-height: 88vh;">
+                        <p:splitterPanel id="spliterVista" styleClass="flex" size="90" style="max-width: 85vw;background-color: #ffffff;" class="card">
+                            <p:scrollPanel mode="native" style="max-height: 88vh; background-color: #ffffff; padding: 0 .4em .4em .1em; border: 0px;">
                                 <ui:insert name="bodyJR">
                                     <center>
                                         <h:form id="frmDashBoard">
@@ -119,32 +152,116 @@
                                                 </a>
                                             </div>
                                         </h:form>
+
                                     </center>
-                                </ui:insert>
+                                </ui:insert>      
                             </p:scrollPanel>
                         </p:splitterPanel>
                     </p:splitter>
+
                 </p:splitterPanel>
             </p:splitter>
             <script>
-<!--TODO: add event, xhr, options> -->
+                // Manejo de peticiones AJAX con indicadores visuales
                 $(document).on("ajaxStart pfAjaxSend", function () {
-                    $("html").addClass("progress");
-                    $("#overlay").css("display", "block");
+                $("html").addClass("progress");
+                $("#overlay").css("display", "block");
                 }).on("ajaxStop pfAjaxComplete", function () {
-                    $("html").removeClass("progress");
-                    $("#overlay").css("display", "none");
+                $("html").removeClass("progress");
+                $("#overlay").css("display", "none");
+                }).on("ajaxError", function () {
+                $("html").removeClass("progress");
+                $("#overlay").css("display", "none");
                 });
+                // Función auxiliar vacía
                 function do_nothing() {
-                    return false;
+                return false;
                 }
+
+                // Deshabilitar tecla F5 (recarga de página)
                 function disableF5(e) {
-                    if ((e.which || e.keyCode) == 116)
+                if ((e.which || e.keyCode) == 116)
                         e.preventDefault();
                 }
-                ;
+
+                // Activar deshabilitación de F5 cuando el documento esté listo
                 $(document).ready(function () {
-                    $(document).on("keydown", disableF5);
+                $(document).on("keydown", disableF5);
+                // Interceptar clics en items del menú para guardar módulo y módulo padre
+                $(document).on("click", ".ui-menuitem-link", function () {
+                const href = $(this).attr("href");
+                const onclick = $(this).attr("onclick");
+                // Extraer el número de módulo del onclick existente
+                if (onclick &amp;&amp; onclick.includes("sessionStorage.setItem('Modulo',")) {
+                const match = onclick.match(/setItem\('Modulo',\s*'(\d+)'\)/);
+                if (match) {
+                const moduloId = match[1];
+                sessionStorage.setItem('Modulo', moduloId);
+                // Buscar el panel padre más cercano
+                const panelPadre = $(this).closest('.ui-panelmenu-panel');
+                if (panelPadre.length > 0) {
+                // Obtener el índice del panel padre
+                const indicePadre = $('.ui-panelmenu-panel').index(panelPadre);
+                sessionStorage.setItem('ModuloPadre', indicePadre);
+                }
+                }
+                }
+                });
+                });
+                // Manejo del estado del menú al cargar la página
+                window.addEventListener("load", function () {
+                const modulo = sessionStorage.getItem('Modulo');
+                const moduloPadre = sessionStorage.getItem('ModuloPadre');
+                if (modulo) {
+                // Buscar el enlace que contiene este módulo en su onclick
+                const enlaces = document.querySelectorAll('.ui-menuitem-link');
+                let enlaceActivo = null;
+                enlaces.forEach(enlace => {
+                const onclick = enlace.getAttribute('onclick');
+                if (onclick &amp;&amp;  onclick.includes("sessionStorage.setItem('Modulo','" + modulo + "')")) {
+                enlaceActivo = enlace;
+                enlace.classList.add('subitemActivo');
+                }
+                });
+                // Si se encontró el enlace activo y hay módulo padre, expandir ese panel
+                if (enlaceActivo &amp;&amp;  moduloPadre !== null) {
+                const paneles = document.querySelectorAll('.ui-panelmenu-panel');
+                const panelObjetivo = paneles[parseInt(moduloPadre)];
+                if (panelObjetivo) {
+                const header = panelObjetivo.querySelector('h3');
+                const content = panelObjetivo.querySelector('.ui-panelmenu-content');
+                const icono = header ? header.querySelector('span.ui-icon') : null;
+                if (header &amp;&amp;  content) {
+                header.classList.add('ui-state-active');
+                header.setAttribute('aria-expanded', 'true');
+                content.style.display = 'block';
+                content.setAttribute('aria-hidden', 'false');
+                if (icono) {
+                icono.classList.remove('ui-icon-triangle-1-e');
+                icono.classList.add('ui-icon-triangle-1-s');
+                }
+                }
+                }
+                }
+                } else {
+                // Si no hay módulo guardado, colapsar todos los menús padre
+                const paneles = document.querySelectorAll('.ui-panelmenu-panel');
+                paneles.forEach(panel => {
+                const header = panel.querySelector('h3');
+                const content = panel.querySelector('.ui-panelmenu-content');
+                const icono = header ? header.querySelector('span.ui-icon') : null;
+                if (header &amp;&amp;  content) {
+                header.classList.remove('ui-state-active');
+                header.setAttribute('aria-expanded', 'false');
+                content.style.display = 'none';
+                content.setAttribute('aria-hidden', 'true');
+                if (icono) {
+                icono.classList.remove('ui-icon-triangle-1-s');
+                icono.classList.add('ui-icon-triangle-1-e');
+                }
+                }
+                });
+                }
                 });
             </script>
         </f:view>

@@ -20,9 +20,9 @@
                     <f:facet name="left">
                         <span class="kanban_titulo_modulo" title="#{kanbanBean.modulo.descripcion}">#{kanbanBean.modulo.nombre}</span>
                         <div id="filtros_kanban">
-                            <p:outputLabel value="Proyecto" style="float:left;padding-top:5px;"></p:outputLabel>
+                            <p:outputLabel value="Proyecto" style="float:left;padding-top:5px; padding-left: 0px !important ; margin-left: 0px  !important;"></p:outputLabel>
                             <p:selectOneMenu value="#{kanbanBean.proyectoFiltro}" converter="proyectoConverterKanban"
-                                             var="p" style="float:left;padding-top:5px;margin-left: 6px;margin-right: 10px;" filter="true" filterMatchMode="contains">
+                                             var="p" style="float:left;padding-top:5px;margin-left: 6px;margin-right: 10px; width: 24%;" filter="true" filterMatchMode="contains">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
                                 <f:selectItems value="#{kanbanBean.listaProyectos}" var="proyecto" itemLabel="#{proyecto.nombre}" itemValue="#{proyecto}" />
                                 <p:ajax event="change" listener="#{kanbanBean.cargarAgrupacionesFiltro}" update="agrupadorFiltro" oncomplete="remoteActualizarKanban()" />
@@ -35,7 +35,7 @@
                                 <p:ajax listener="#{kanbanBean.cargarAgrupacionesFiltro}" update="agrupadorFiltro" />
                             </p:selectOneMenu>
                             <p:outputLabel value="Carpeta"  style="float:left;padding-top:5px;"></p:outputLabel>
-                            <p:selectOneMenu id="agrupadorFiltro" label="Carpeta" converter="agrupadorConverterKanbanFiltro" value="#{kanbanBean.agrupadorFiltro}" editable="fase" style="width: 15%;float: left;margin-left: 12px;margin-right: 12px;">
+                            <p:selectOneMenu id="agrupadorFiltro" label="Carpeta" converter="agrupadorConverterKanbanFiltro" value="#{kanbanBean.agrupadorFiltro}" editable="fase" style="width: 12%;float: left;margin-left: 12px;margin-right: 12px;">
                                 <f:selectItem itemLabel=" -- " itemValue="#{null}" />
                                 <f:selectItems value="#{kanbanBean.listaAgrupadoresFiltro}" var="agrupador" itemValue="#{agrupador}" itemLabel="#{agrupador.nombre}" itemDescription="#{agrupador.descripcion}"/>
                                 <p:ajax listener="#{kanbanBean.refrescar}" oncomplete="remoteActualizarKanban()" />
@@ -50,11 +50,11 @@
                                     <f:facet name="header">
                                         <h:outputText value="Asignado"/>
                                     </f:facet>
-                                    <h:outputText value="#{per.nombreCompleto}" />
-                                </p:column>
-                            </p:selectOneMenu>
-                            <p:commandButton rendered="#{kanbanBean.accionCrear}" title="Crear" actionListener="#{kanbanBean.crear}" icon="ui-icon-document" style="float:right;"/>
-                            <p:commandButton rendered="#{kanbanBean.accionListar}" title="Refrescar" actionListener="#{kanbanBean.listar}"  oncomplete="remoteActualizarKanban()" icon="ui-icon-refresh" style="float:right;"/>
+                                    <h:outputText value="#{per.nombreCompleto}" style="width: 13%" />
+                                </p:column> 
+                           </p:selectOneMenu>
+                            <p:commandButton rendered="#{kanbanBean.accionCrear}" title="Crear" actionListener="#{kanbanBean.crear}" icon="pi pi-file-o" class="boton-normal btn1" style="float:right;"/>
+                            <p:commandButton rendered="#{kanbanBean.accionListar}" title="Refrescar" actionListener="#{kanbanBean.listar}"  oncomplete="remoteActualizarKanban()" icon="pi pi-sync" style="float:right;"/>
                         </div>
                     </f:facet>
 
@@ -78,7 +78,7 @@
                 </div>
                 <h:form id="kanban">
                     <p:dashboard id="kanbanTareas" model="#{kanbanBean.model}"
-                                 binding="#{kanbanBean.dashboard}" >
+                                 binding="#{kanbanBean.dashboard}" styleClass="legacy" >
                         <p:ajax event="reorder" listener="#{kanbanBean.handleReorder}" oncomplete="remoteActualizarKanban()"/>
                     </p:dashboard>
                     <div style="clear:both" />
@@ -89,7 +89,7 @@
                 </p:confirmDialog>
             </h:form>
             <!-- Ver -->
-            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
+            <p:dialog header="Ver" widgetVar="dialogoVer" appendTo="@(body)" modal="true"  styleClass="fullscreen-dialog" dynamic="true" >
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmVer">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;" collapsed="true" toggleable="true">
@@ -250,7 +250,7 @@
                         </p:panel>
 
                         <p:panel id="pAdjuntos" header="Adjuntos" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{kanbanBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros">
+                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{kanbanBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros" styleClass="tablaNueva" >
                                 <p:column headerText="Nombre">
                                     <h:outputText value="#{adjunto.nombre}"/>
                                 </p:column>
@@ -274,7 +274,7 @@
                         </p:panel>
 
                         <p:panel id="pActividades" header="Actividades" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:dataTable id="tablaActividades" var="actividad" value="#{kanbanBean.listaActividades}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros">
+                            <p:dataTable id="tablaActividades" var="actividad" value="#{kanbanBean.listaActividades}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros" styleClass="tablaNueva" >
                                 <p:column headerText="Nombre" filterBy="#{actividad.persona.id}">
                                     <f:facet name="filter">
                                         <p:selectOneMenu onchange="PF('tablaWidgetActividades').filter()" style="width: 85%;">
@@ -321,7 +321,7 @@
                                 <p:row>
                                     <p:column style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center;">
-                                            <p:commandButton value="Salir" type="button" onclick="PF('dialogoVer').hide()" immediate="true" />
+                                            <p:commandButton value="Salir" class="boton-normal btn1" type="button" onclick="PF('dialogoVer').hide()" immediate="true" />
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
@@ -331,7 +331,7 @@
                 </p:scrollPanel>
             </p:dialog>
             <!-- Crear -->
-            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true"   width="90%" styleClass="modalTareas" dynamic="true">
+            <p:dialog header="Crear" widgetVar="dialogoCrear" appendTo="@(body)" modal="true"   styleClass="fullscreen-dialog" dynamic="true">
                 <h:form id="frmCrear">
                     <p:scrollPanel mode="native" style="height:500px">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;" collapsed="false" toggleable="true">
@@ -582,7 +582,7 @@
                         </p:panel>
                         <p:panel id="pAdjuntos" header="Adjuntos" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                             <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{kanbanBean.listaAdjuntos}" widgetVar="tablaWidgetActividades"
-                                         scrollable="true" emptyMessage="No se encontraron registros">
+                                         scrollable="true" emptyMessage="No se encontraron registros" styleClass="tablaNueva" >
                                 <p:column headerText="Nombre">
                                     <h:outputText value="#{adjunto.nombre}"/>
                                 </p:column>
@@ -598,7 +598,7 @@
                                     </h:outputText>
                                 </p:column>
                                 <p:column headerText="Acciones">
-                                    <p:commandButton title="Borrar" action="#{kanbanBean.retirarAdjunto(adjunto.idInsertar)}" icon="ui-icon-trash" update="tablaAdjuntos" immediate="true">
+                                    <p:commandButton title="Borrar" action="#{kanbanBean.retirarAdjunto(adjunto.idInsertar)}" icon="pi pi-trash" class="boton-normal btn1" update="tablaAdjuntos" immediate="true">
                                         <p:confirm header="Confirmación" message="Está seguro que desea eliminar?" icon="ui-icon-alert" />
                                     </p:commandButton>
                                 </p:column>
@@ -623,7 +623,7 @@
                                 <p:column style="text-align: center">
                                     <h:panelGroup style="display:block; text-align:center;">
                                         <p:commandButton action="#{kanbanBean.guardar()}" value="Guardar"/>
-                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
+                                        <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoCrear').hide()" immediate="true" style="margin-left: 5px;"/>
                                     </h:panelGroup>
                                 </p:column>
                             </p:row>
@@ -674,7 +674,7 @@
                                 <p:column style="text-align: center">
                                     <h:panelGroup style="display:block; text-align:center;">
                                         <p:commandButton action="#{kanbanBean.modificarAsignado()}" value="Confirmar"/>
-                                        <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoAsignar').hide()" 
+                                        <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoAsignar').hide()" 
                                                          immediate="true" style="margin-left: 5px;"/>
                                     </h:panelGroup>
                                 </p:column>
@@ -684,7 +684,7 @@
                 </h:form>
             </p:dialog>
             <!-- Gestionar -->
-            <p:dialog header="Gestionar" widgetVar="dialogoGestionar" appendTo="@(body)" modal="true"  width="90%" dynamic="true">
+            <p:dialog header="Gestionar" widgetVar="dialogoGestionar" appendTo="@(body)" modal="true"  styleClass="fullscreen-dialog" dynamic="true">
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmGestionar">
                         <p:panel id="pProyecto" header="Proyecto" style="margin-bottom:10px;" collapsed="true" toggleable="true">
@@ -844,7 +844,7 @@
                         </p:panel>
 
                         <p:panel id="pAdjuntos" header="Adjuntos" style="margin-bottom:10px;" collapsed="false" toggleable="true">
-                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{kanbanBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros">
+                            <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{kanbanBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros" styleClass="tablaNueva" >
                                 <p:column headerText="Nombre">
                                     <h:outputText value="#{adjunto.nombre}"/>
                                 </p:column>
@@ -884,7 +884,7 @@
                             <p:toolbar>
                                 <f:facet name="left" >
                                     <p:commandButton title="Registrar Tiempo" actionListener="#{kanbanBean.adicionarActividad(0)}" icon="ui-icon-clock" immediate="true"/>
-                                    <p:commandButton title="Registrar Comentario" actionListener="#{kanbanBean.adicionarActividad(2)}" icon="ui-icon-document" immediate="true"/>
+                                    <p:commandButton title="Registrar Comentario" actionListener="#{kanbanBean.adicionarActividad(2)}" icon="pi pi-file-o" class="boton-normal btn1" immediate="true"/>
 
                                 </f:facet>
                                 <f:facet name="right">
@@ -895,7 +895,7 @@
                                          widgetVar="tablaWidgetActividades" 
                                          scrollable="true" 
                                          emptyMessage="No se encontraron registros"
-                                         rowKey="#{actividad.id}" reflow="true">
+                                         rowKey="#{actividad.id}" reflow="true" styleClass="tablaNueva"  >
                                 <p:column headerText="Nombre" filterBy="#{actividad.persona.id}">
                                     <f:facet name="filter">
                                         <p:selectOneMenu onchange="PF('tablaWidgetActividades').filter()" style="width: 88%;" >
@@ -943,7 +943,7 @@
                                     <p:column style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center;">
                                             <p:commandButton action="#{kanbanBean.modificarGestion()}" value="Guardar" oncomplete="handleLocalesDialogComplete(xhr, status, args)" />
-                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoGestionar').hide()" immediate="true" style="margin-left: 5px;"/>
+                                            <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoGestionar').hide()" immediate="true" style="margin-left: 5px;"/>
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
@@ -1008,9 +1008,9 @@
                                 <p:row>
                                     <p:column colspan="4" style="text-align: center;">
                                         <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
-                                            <p:commandButton value="Guardar" type="button" onclick="guardarActividadRemote()" validateClient="true"/>
+                                           <p:commandButton value="Guardar" type="button" class="boton btn-azul" onclick="guardarActividadRemote()" validateClient="true"/>
                                             <p:remoteCommand name="guardarActividadRemote" action="#{kanbanBean.guardarActividad()}"  />
-                                            <p:commandButton value="Cancelar" type="button" onclick="PF('dialogoCrearActividad').hide()" immediate="true" style="margin-left: 5px;"/>                                           
+                                            <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoCrearActividad').hide()" immediate="true" style="margin-left: 5px;"/>                                           
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>

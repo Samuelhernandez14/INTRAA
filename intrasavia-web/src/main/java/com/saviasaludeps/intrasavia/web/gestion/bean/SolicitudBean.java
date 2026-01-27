@@ -32,8 +32,10 @@ import javax.annotation.PostConstruct;
 import javax.faces.application.FacesMessage;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
+import javax.faces.component.UIComponent;
 import javax.faces.context.ExternalContext;
 import javax.faces.context.FacesContext;
+import javax.faces.validator.ValidatorException;
 import org.primefaces.PrimeFaces;
 import org.primefaces.event.FileUploadEvent;
 import org.primefaces.event.ReorderEvent;
@@ -79,6 +81,12 @@ public class SolicitudBean extends Url {
     private LazyDataModel<GpSprint> lazySprints;
     private List<GpSprint> sprints;
     private SolicitudHistorico objetoHistorico;
+
+    private final static int LONGITUD_QUE = 2048;
+
+    private final static int LONGITUD_COMO = 4096;
+
+    private final static int LONGITUD_PROCESOS = 1024;
 
     static {
         listaTiposSolicitud = Solicitud.getTipos();
@@ -178,98 +186,6 @@ public class SolicitudBean extends Url {
     @PostConstruct
     public void postConstruct() {
         getSolicitudServicio().cargaInial(this);
-    }
-
-    public Solicitud getObjeto() {
-        return objeto;
-    }
-
-    public void setObjeto(Solicitud objeto) {
-        this.objeto = objeto;
-    }
-
-    public List<Solicitud> getRegistros() {
-        return registros;
-    }
-
-    public void setRegistros(List<Solicitud> registros) {
-        this.registros = registros;
-    }
-
-    public LazyDataModel<Solicitud> getLazyProyecto() {
-        return lazySolicitud;
-    }
-
-    public void setLazySolicitud(LazyDataModel<Solicitud> lazySolicitud) {
-        this.lazySolicitud = lazySolicitud;
-    }
-
-    public List<Sistema> getListaSistemas() {
-        return listaSistemas;
-    }
-
-    public void setListaSistemas(List<Sistema> listaSistemas) {
-        this.listaSistemas = listaSistemas;
-    }
-
-    public HashMap<Integer, Sistema> getHashSistemas() {
-        return hashSistemas;
-    }
-
-    public void setHashSistemas(HashMap<Integer, Sistema> hashSistemas) {
-        this.hashSistemas = hashSistemas;
-    }
-
-    public List<Persona> getListaPersonas() {
-        return listaPersonas;
-    }
-
-    public void setListaPersonas(List<Persona> listaPersonas) {
-        this.listaPersonas = listaPersonas;
-    }
-
-    public HashMap<Integer, Persona> getHashPersonas() {
-        return hashPersonas;
-    }
-
-    public void setHashPersonas(HashMap<Integer, Persona> hashPersonas) {
-        this.hashPersonas = hashPersonas;
-    }
-
-    public SolicitudServicioIface getSolicitudServicio() {
-        return solicitudServicio;
-    }
-
-    public void setSolicitudServicio(SolicitudServicioIface solicitudServicio) {
-        this.solicitudServicio = solicitudServicio;
-    }
-
-    public Map<String, Integer> getListaTiposSolicitud() {
-        return listaTiposSolicitud;
-    }
-
-    public List<GnMaestro> getListaTipoEstadoSolicitud() {
-        return listaTipoEstadoSolicitud;
-    }
-
-    public void setListaTipoEstadoSolicitud(List<GnMaestro> listaTipoEstadoSolicitud) {
-        this.listaTipoEstadoSolicitud = listaTipoEstadoSolicitud;
-    }
-
-    public List<GnMaestro> getListaTipoEstadoSolicitudEdicion() {
-        return listaTipoEstadoSolicitudEdicion;
-    }
-
-    public void setListaTipoEstadoSolicitudEdicion(List<GnMaestro> listaTipoEstadoSolicitudEdicion) {
-        this.listaTipoEstadoSolicitudEdicion = listaTipoEstadoSolicitudEdicion;
-    }
-
-    public HashMap<Integer, GnMaestro> getHashTipoEstadoSolicitud() {
-        return hashTipoEstadoSolicitud;
-    }
-
-    public void setHashTipoEstadoSolicitud(HashMap<Integer, GnMaestro> hashTipoEstadoSolicitud) {
-        this.hashTipoEstadoSolicitud = hashTipoEstadoSolicitud;
     }
 
     public String getTipoEstadoSolicitud(int id) {
@@ -383,11 +299,6 @@ public class SolicitudBean extends Url {
             if (objeto.getMaeEstado() != ESTADO_MAE_CANCELADO) {
                 this.objeto.setMaeEstado(ESTADO_MAE_AUTORIZADO);
                 this.objeto.setPersonaAsignada(this.objeto.getPersonaSistema());
-
-                FacesContext.getCurrentInstance().addMessage(null,
-                        new FacesMessage(FacesMessage.SEVERITY_INFO,
-                                "La solicitud ha sido autorizada correctamente", ""));
-                return;
             } else {
                 FacesContext.getCurrentInstance().addMessage(null,
                         new FacesMessage(FacesMessage.SEVERITY_WARN,
@@ -490,20 +401,13 @@ public class SolicitudBean extends Url {
     }
 
     public void autoCompletarResponsableSistema() {
-        try {
-
-        } catch (Exception ex) {
-
-        }
+        getSolicitudServicio().autoCompletarPersonaSistema(this);
+        objeto.setPersonaSistema(getHashPersonas().get(objeto.getPersonaSistema().getId()));
     }
 
     public void autoCompletarAsignadoSistema() {
         getSolicitudServicio().autoCompletarPersonaSistema(this);
-        objeto.setPersonaAsignada(getHashPersonas().get(objeto.getPersonaAsignada()));
-    }
-
-    public LazyDataModel<Solicitud> getLazySolicitud() {
-        return lazySolicitud;
+        objeto.setPersonaAsignada(getHashPersonas().get(objeto.getPersonaAsignada().getId()));
     }
 
     public boolean isAccionAutorizar(int idPersonaDirectivo, int estado) {
@@ -519,92 +423,31 @@ public class SolicitudBean extends Url {
                 || (isAccionAdicional1() && estado == Solicitud.ESTADO_MAE_CREADO);
     }
 
-    public List<Persona> getListaPersonasJefes() {
-        return listaPersonasJefes;
+    public void validarQue(FacesContext context, UIComponent component, Object value) throws ValidatorException {
+        String texto = (String) value;
+        if (texto != null && texto.length() > LONGITUD_QUE) {
+            throw new ValidatorException(
+                    new FacesMessage(FacesMessage.SEVERITY_ERROR,
+                            "El texto excede la longitud máxima de " + LONGITUD_QUE + " caracteres.",
+                            null));
+        }
     }
 
-    public void setListaPersonasJefes(List<Persona> listaPersonasJefes) {
-        this.listaPersonasJefes = listaPersonasJefes;
+    public void validarComo(FacesContext context, UIComponent component, Object value) throws ValidatorException {
+        String texto = (String) value;
+        if (texto != null && texto.length() > LONGITUD_COMO) {
+            throw new ValidatorException(
+                    new FacesMessage(FacesMessage.SEVERITY_ERROR,
+                            "El texto excede la longitud máxima de " + LONGITUD_COMO + " caracteres.",
+                            null));
+        }
     }
 
-    public HashMap<Integer, Persona> getHashPersonasJefes() {
-        return hashPersonasJefes;
-    }
-
-    public void setHashPersonasJefes(HashMap<Integer, Persona> hashPersonasJefes) {
-        this.hashPersonasJefes = hashPersonasJefes;
-    }
-
-    public HashMap<Integer, Persona> getHashPersonasSistema() {
-        return hashPersonasSistema;
-    }
-
-    public void setHashPersonasSistema(HashMap<Integer, Persona> hashPersonasSistema) {
-        this.hashPersonasSistema = hashPersonasSistema;
-    }
-
-    public List<Persona> getListaPersonasSistema() {
-        return listaPersonasSistema;
-    }
-
-    public void setListaPersonasSistema(List<Persona> listaPersonasSistema) {
-        this.listaPersonasSistema = listaPersonasSistema;
-    }
-
-    public SolicitudAdjunto getAdjunto() {
-        return adjunto;
-    }
-
-    public void setAdjunto(SolicitudAdjunto adjunto) {
-        this.adjunto = adjunto;
-    }
-
-    public List<SolicitudAdjunto> getListaAdjuntos() {
-        return listaAdjuntos;
-    }
-
-    public void setListaAdjuntos(List<SolicitudAdjunto> listaAdjuntos) {
-        this.listaAdjuntos = listaAdjuntos;
-    }
-
-    public ParamConsulta getParamConsulta2() {
-        return paramConsulta2;
-    }
-
-    public void setParamConsulta2(ParamConsulta paramConsulta2) {
-        this.paramConsulta2 = paramConsulta2;
-    }
-
-    public List<GpSprint> getListaSprints() {
-        return listaSprints;
-    }
-
-    public void setListaSprints(List<GpSprint> listaSprints) {
-        this.listaSprints = listaSprints;
-    }
-
-    public LazyDataModel<GpSprint> getLazySprints() {
-        return lazySprints;
-    }
-
-    public void setLazySprints(LazyDataModel<GpSprint> lazySprints) {
-        this.lazySprints = lazySprints;
-    }
-
-    public List<GpSprint> getSprints() {
-        return sprints;
-    }
-
-    public void setSprints(List<GpSprint> sprints) {
-        this.sprints = sprints;
-    }
-
-    public SolicitudHistorico getObjetoHistorico() {
-        return objetoHistorico;
-    }
-
-    public void setObjetoHistorico(SolicitudHistorico objetoHistorico) {
-        this.objetoHistorico = objetoHistorico;
+    public void validarProcesos(FacesContext context, UIComponent component, Object value) throws ValidatorException {
+        String texto = (String) value;
+        if (texto != null && texto.length() > LONGITUD_COMO) {
+            
+        }
     }
 
     // Mensajes de validacion 
@@ -806,4 +649,191 @@ public class SolicitudBean extends Url {
         PrimeFaces.current().executeScript("PF('dialogoComentario').hide()");
     }
 
+    /*--------------------
+     GETTERS AND SETTERS--
+    ----------------------
+     */
+    public List<Persona> getListaPersonasJefes() {
+        return listaPersonasJefes;
+    }
+
+    public void setListaPersonasJefes(List<Persona> listaPersonasJefes) {
+        this.listaPersonasJefes = listaPersonasJefes;
+    }
+
+    public HashMap<Integer, Persona> getHashPersonasJefes() {
+        return hashPersonasJefes;
+    }
+
+    public void setHashPersonasJefes(HashMap<Integer, Persona> hashPersonasJefes) {
+        this.hashPersonasJefes = hashPersonasJefes;
+    }
+
+    public HashMap<Integer, Persona> getHashPersonasSistema() {
+        return hashPersonasSistema;
+    }
+
+    public void setHashPersonasSistema(HashMap<Integer, Persona> hashPersonasSistema) {
+        this.hashPersonasSistema = hashPersonasSistema;
+    }
+
+    public List<Persona> getListaPersonasSistema() {
+        return listaPersonasSistema;
+    }
+
+    public void setListaPersonasSistema(List<Persona> listaPersonasSistema) {
+        this.listaPersonasSistema = listaPersonasSistema;
+    }
+
+    public SolicitudAdjunto getAdjunto() {
+        return adjunto;
+    }
+
+    public void setAdjunto(SolicitudAdjunto adjunto) {
+        this.adjunto = adjunto;
+    }
+
+    public List<SolicitudAdjunto> getListaAdjuntos() {
+        return listaAdjuntos;
+    }
+
+    public void setListaAdjuntos(List<SolicitudAdjunto> listaAdjuntos) {
+        this.listaAdjuntos = listaAdjuntos;
+    }
+
+    public ParamConsulta getParamConsulta2() {
+        return paramConsulta2;
+    }
+
+    public void setParamConsulta2(ParamConsulta paramConsulta2) {
+        this.paramConsulta2 = paramConsulta2;
+    }
+
+    public List<GpSprint> getListaSprints() {
+        return listaSprints;
+    }
+
+    public void setListaSprints(List<GpSprint> listaSprints) {
+        this.listaSprints = listaSprints;
+    }
+
+    public LazyDataModel<GpSprint> getLazySprints() {
+        return lazySprints;
+    }
+
+    public void setLazySprints(LazyDataModel<GpSprint> lazySprints) {
+        this.lazySprints = lazySprints;
+    }
+
+    public List<GpSprint> getSprints() {
+        return sprints;
+    }
+
+    public void setSprints(List<GpSprint> sprints) {
+        this.sprints = sprints;
+    }
+
+    public SolicitudHistorico getObjetoHistorico() {
+        return objetoHistorico;
+    }
+
+    public void setObjetoHistorico(SolicitudHistorico objetoHistorico) {
+        this.objetoHistorico = objetoHistorico;
+    }
+
+    public LazyDataModel<Solicitud> getLazySolicitud() {
+        return lazySolicitud;
+    }
+
+    public Solicitud getObjeto() {
+        return objeto;
+    }
+
+    public void setObjeto(Solicitud objeto) {
+        this.objeto = objeto;
+    }
+
+    public List<Solicitud> getRegistros() {
+        return registros;
+    }
+
+    public void setRegistros(List<Solicitud> registros) {
+        this.registros = registros;
+    }
+
+    public LazyDataModel<Solicitud> getLazyProyecto() {
+        return lazySolicitud;
+    }
+
+    public void setLazySolicitud(LazyDataModel<Solicitud> lazySolicitud) {
+        this.lazySolicitud = lazySolicitud;
+    }
+
+    public List<Sistema> getListaSistemas() {
+        return listaSistemas;
+    }
+
+    public void setListaSistemas(List<Sistema> listaSistemas) {
+        this.listaSistemas = listaSistemas;
+    }
+
+    public HashMap<Integer, Sistema> getHashSistemas() {
+        return hashSistemas;
+    }
+
+    public void setHashSistemas(HashMap<Integer, Sistema> hashSistemas) {
+        this.hashSistemas = hashSistemas;
+    }
+
+    public List<Persona> getListaPersonas() {
+        return listaPersonas;
+    }
+
+    public void setListaPersonas(List<Persona> listaPersonas) {
+        this.listaPersonas = listaPersonas;
+    }
+
+    public HashMap<Integer, Persona> getHashPersonas() {
+        return hashPersonas;
+    }
+
+    public void setHashPersonas(HashMap<Integer, Persona> hashPersonas) {
+        this.hashPersonas = hashPersonas;
+    }
+
+    public SolicitudServicioIface getSolicitudServicio() {
+        return solicitudServicio;
+    }
+
+    public void setSolicitudServicio(SolicitudServicioIface solicitudServicio) {
+        this.solicitudServicio = solicitudServicio;
+    }
+
+    public Map<String, Integer> getListaTiposSolicitud() {
+        return listaTiposSolicitud;
+    }
+
+    public List<GnMaestro> getListaTipoEstadoSolicitud() {
+        return listaTipoEstadoSolicitud;
+    }
+
+    public void setListaTipoEstadoSolicitud(List<GnMaestro> listaTipoEstadoSolicitud) {
+        this.listaTipoEstadoSolicitud = listaTipoEstadoSolicitud;
+    }
+
+    public List<GnMaestro> getListaTipoEstadoSolicitudEdicion() {
+        return listaTipoEstadoSolicitudEdicion;
+    }
+
+    public void setListaTipoEstadoSolicitudEdicion(List<GnMaestro> listaTipoEstadoSolicitudEdicion) {
+        this.listaTipoEstadoSolicitudEdicion = listaTipoEstadoSolicitudEdicion;
+    }
+
+    public HashMap<Integer, GnMaestro> getHashTipoEstadoSolicitud() {
+        return hashTipoEstadoSolicitud;
+    }
+
+    public void setHashTipoEstadoSolicitud(HashMap<Integer, GnMaestro> hashTipoEstadoSolicitud) {
+        this.hashTipoEstadoSolicitud = hashTipoEstadoSolicitud;
+    }
 }

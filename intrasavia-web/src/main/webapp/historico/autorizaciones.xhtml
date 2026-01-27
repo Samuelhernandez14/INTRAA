@@ -33,7 +33,7 @@
                     </f:facet>
                     <f:facet name="right">
                         <p:commandButton rendered="#{autorizacionBean.accionAdicional1}" title="Extaer" actionListener="#{autorizacionBean.verExtraer()}" icon=" ui-icon-document"/>
-                        <p:commandButton rendered="#{autorizacionBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{autorizacionBean.refrescar()}" icon="ui-icon-refresh"/>
+                        <p:commandButton rendered="#{autorizacionBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{autorizacionBean.refrescar()}" icon="pi pi-sync " class="boton-normal btn1"/>
                     </f:facet>
                 </p:toolbar>
                 <p:dataTable var="obj" value="#{autorizacionBean.lazyAuAnexo4Obj}" paginator="true" rows="#{autorizacionBean.tamanoPagina}" 
@@ -44,14 +44,15 @@
                              widgetVar="tablaWidget"
                              style="font-size:11px;"
                              scrollable="true"
-                             scrollWidth="100%"
-                             rowKey="#{obj.id}" reflow="true">
+                             scrollWidth="99%"
+                             rowKey="#{obj.id}" reflow="true" styleClass="tablaNueva"  >
 
                     <p:column width="50" style="text-align: center;">
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
-                        <p:commandButton rendered="#{autorizacionBean.accionVer}" title="Ver" actionListener="#{autorizacionBean.ver(obj.id)}" icon="ui-icon-search"/>
+                        <p:commandButton rendered="#{autorizacionBean.accionVer}" title="Ver" actionListener="#{autorizacionBean.ver(obj.id)}" icon="pi pi-search
+"/>
                     </p:column>
 
                     <p:column width="120" headerText="Tipo documento" sortBy="#{obj.anexo3.afiliado.codTipoDocumento}" filterBy="#{obj.anexo3.afiliado.codTipoDocumento}">
@@ -317,7 +318,7 @@
                 <p:scrollPanel mode="native" style="height:500px">
                     <h:form id="frmExtracciones">
                         <div class="ui-fluid">
-                            <p:commandButton rendered="#{autorizacionBean.accionAdicional3}" title="Refrescar" value="Extraer tabla" actionListener="#{autorizacionBean.extraer()}" icon="ui-icon-document"/>
+                            <p:commandButton rendered="#{autorizacionBean.accionAdicional3}" title="Refrescar" value="Extraer tabla" actionListener="#{autorizacionBean.extraer()}" icon="pi pi-file-o" class="boton-normal btn1"/>
                             <p:dataTable var="obj" value="#{autorizacionBean.listaDescargas}" widgetVar="anexoTable"
                                          emptyMessage="No se encontraron extracciones">
 
