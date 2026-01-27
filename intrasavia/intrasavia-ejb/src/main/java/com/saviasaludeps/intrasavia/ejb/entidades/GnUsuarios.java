@@ -150,6 +150,8 @@ public class GnUsuarios implements Serializable {
     private Date fechaHoraModifica;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosId", fetch = FetchType.LAZY)
     private List<GnRolesUsuario> gnRolesUsuarioList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosId", fetch = FetchType.LAZY)
+    private List<DailyRegistros> dailyRegistrosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosIdResponsable", fetch = FetchType.LAZY)
     private List<MsTikets> msTiketsList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosIdAsignado", fetch = FetchType.LAZY)
@@ -375,6 +377,15 @@ public class GnUsuarios implements Serializable {
 
     public void setGnRolesUsuarioList(List<GnRolesUsuario> gnRolesUsuarioList) {
         this.gnRolesUsuarioList = gnRolesUsuarioList;
+    }
+
+    @XmlTransient
+    public List<DailyRegistros> getDailyRegistrosList() {
+        return dailyRegistrosList;
+    }
+
+    public void setDailyRegistrosList(List<DailyRegistros> dailyRegistrosList) {
+        this.dailyRegistrosList = dailyRegistrosList;
     }
 
     @XmlTransient

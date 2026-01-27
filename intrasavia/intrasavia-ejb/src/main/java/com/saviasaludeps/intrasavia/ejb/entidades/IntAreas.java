@@ -91,6 +91,10 @@ public class IntAreas implements Serializable {
     private List<FiOrdenes> fiOrdenesList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "areasId", fetch = FetchType.LAZY)
     private List<GpProyectos> gpProyectosList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "intAreasId", fetch = FetchType.LAZY)
+    private List<DailyDaily> dailyDailyList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "intAreasId", fetch = FetchType.LAZY)
+    private List<DailyDias> dailyDiasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "areasId", fetch = FetchType.LAZY)
     private List<IntPersonas> intPersonasList;
     @OneToMany(mappedBy = "areasId", fetch = FetchType.LAZY)
@@ -215,6 +219,24 @@ public class IntAreas implements Serializable {
 
     public void setGpProyectosList(List<GpProyectos> gpProyectosList) {
         this.gpProyectosList = gpProyectosList;
+    }
+
+    @XmlTransient
+    public List<DailyDaily> getDailyDailyList() {
+        return dailyDailyList;
+    }
+
+    public void setDailyDailyList(List<DailyDaily> dailyDailyList) {
+        this.dailyDailyList = dailyDailyList;
+    }
+
+    @XmlTransient
+    public List<DailyDias> getDailyDiasList() {
+        return dailyDiasList;
+    }
+
+    public void setDailyDiasList(List<DailyDias> dailyDiasList) {
+        this.dailyDiasList = dailyDiasList;
     }
 
     @XmlTransient
