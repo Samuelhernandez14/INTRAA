@@ -19,7 +19,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author stive
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "gs_asignacion_usuarios")
