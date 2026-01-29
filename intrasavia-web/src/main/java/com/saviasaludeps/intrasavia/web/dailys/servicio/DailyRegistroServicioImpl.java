@@ -19,10 +19,8 @@ import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Objects;
 
 /**
  *
@@ -71,6 +69,9 @@ public class DailyRegistroServicioImpl extends AccionesBO implements DailyRegist
                 case Url.ACCION_BORRAR:
                     borrar(bean);
                     break;
+                case Url.ACCION_ADICIONAL_1:
+                    guardarTarea(bean);
+                    break;
             }
         }
     }
@@ -85,7 +86,7 @@ private void listar(DailyRegistroBean bean) {
                 String usuario = bean.getConexion().getUsuario().getId().toString();
                 bean.getParamConsulta().getFiltros().put("gnUsuariosId", usuario);
             }
-         
+
             bean.getParamConsulta().getFiltros().put("dailyDiasId", dia);
 
             bean.getParamConsulta().setCantidadRegistros(
@@ -122,27 +123,6 @@ private void listar(DailyRegistroBean bean) {
                 } catch (Exception e) {
                     bean.addError("Error al finalizar la tarea : " + e);
                 }
-            }
-            if (bean.getDailyTarea() != null) {
-
-                if (bean.getDailyTarea().getNombre() == null) {
-
-                } else {
-                    bean.auditoriaGuardar(bean.getDailyTarea());
-                    bean.getDailyTarea().setEstado(0);
-                    if (bean.getTareaFinalizar() != null) {
-
-                        bean.getDailyTarea().setFechaFin(java.sql.Date.valueOf(LocalDate.now()));
-
-                    }
-                    int idTarea = getDailyTareaRemoto().insertar(bean.getDailyTarea());
-
-                    bean.getDailyTarea().setId(idTarea);
-
-                    bean.getObjeto().setHice(bean.getDailyTarea());
-                    bean.getObjeto().setHace(bean.getDailyTarea());
-                }
-
             }
 
             bean.auditoriaGuardar(bean.getObjeto());
@@ -258,6 +238,47 @@ private void listar(DailyRegistroBean bean) {
             bean.addMensaje("Se elimino un registro de manera exitosa");
         } catch (Exception e) {
             bean.addError(e.getMessage());
+        }
+    }
+
+    private void guardarTarea(DailyRegistroBean bean) {
+        try {
+            if (bean.getDailyTarea() != null) {
+
+                if (bean.getDailyTarea().getNombre() == null) {
+
+                } else {
+                    bean.auditoriaGuardar(bean.getDailyTarea());
+                    bean.getDailyTarea().setEstado(0);
+                    if (bean.getTareaFinalizar() != null) {
+
+                        bean.getDailyTarea().setFechaFin(java.sql.Date.valueOf(LocalDate.now()));
+
+                    }
+                    if (bean.getDailyTarea().getRecurrencia() != null) {
+                        if (bean.getDailyTarea().getRecurrencia() == DailyTarea.RECURRENCIA_NO_RECURRENTE) {
+                            bean.getDailyTarea().setRecurrenciaDuracion(0);
+                        }
+                    } else if (bean.getDailyTarea().getRecurrencia() == null) {
+                        bean.getDailyTarea().setRecurrencia(DailyTarea.RECURRENCIA_NO_RECURRENTE);
+                    } else {
+                        bean.getDailyTarea().setRecurrenciaDuracion(0);
+
+                    }
+                    int idTarea = getDailyTareaRemoto().insertar(bean.getDailyTarea());
+
+                    bean.getDailyTarea().setId(idTarea);
+                    bean.getObjeto().setHice(bean.getDailyTarea());
+                    bean.getObjeto().setHace(bean.getDailyTarea());
+                    bean.setTareaRecienCreada(bean.getDailyTarea());
+
+                    bean.getTareasSeleccionadas().add(bean.getObjeto().getHice());
+                }
+
+            }
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
+
         }
     }
 

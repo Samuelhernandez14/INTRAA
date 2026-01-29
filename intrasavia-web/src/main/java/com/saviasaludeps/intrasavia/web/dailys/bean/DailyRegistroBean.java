@@ -49,6 +49,7 @@ public class DailyRegistroBean extends Url {
     private List<DailyTarea> listaTareas;
     private HashMap<Integer, DailyTarea> hashTareas;
     private DailyTarea dailyTarea;
+    private List<DailyTarea> tareasSeleccionadas;
     private DailyTarea tareaRecienCreada;
     private Boolean tareaSwitch;
     private DailyTarea tareaFinalizar;
@@ -68,12 +69,13 @@ public class DailyRegistroBean extends Url {
 
     private boolean agregarRegistro = false;
     private boolean isLider = false;
-    private String tituloPanel = "Crear Daily";
+    private String tituloPanel = "Crear Registro";
     private boolean habilitarGuardado = true;
     private DailyTarea tareaAnterior;
 
     public DailyRegistroBean() {
         this.objeto = new DailyRegistro();
+        this.tareasSeleccionadas = new ArrayList<>();
         Modulo mod = super.validarModulo(Modulo.ID_DAILY_REGISTROS);
         if (mod == null || getConexion().getUsuario().getPersona() == null || (getConexion().getUsuario().getPersona().isModProyectos() == false)) {
             super.redireccionar("/intrasavia/home.faces");
@@ -142,29 +144,56 @@ public class DailyRegistroBean extends Url {
         objeto.setHice(dailyTarea);
         objeto.setHace(dailyTarea);
         this.habilitarGuardado = false;
+        super.setAccion(ACCION_ADICIONAL_1);
+        getDailyRegistroServicio().Accion(this);
+        procesoFinal();
     }
 
     public void guardar() {
-        DailyDia dia = hashDias.get(diaSeleccionado);
-        getObjeto().setDailyDia(dia);
-        getObjeto().setUsuario(super.getConexion().getUsuario());
-        if (validarDuplicado()) {
-            super.setAccion(ACCION_GUARDAR);
-            getDailyRegistroServicio().Accion(this);
-            if (!super.isError()) {
-                this.objeto.setHice(dailyTarea);
-                limpiarCampos();
-                this.dailyTarea = new DailyTarea();
-                PrimeFaces.current().ajax().update("frmCrear:panelTarea");
-            }
-            this.dailyTarea = new DailyTarea();
-            this.habilitarGuardado = true;
-            procesoFinal();
-        } else {
-            FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "ADVERTENCIA", "No se puede crear un registro con la misma tarea para el mismo día"));
+        // Validar que se haya seleccionado al menos una tarea
+        if (tareasSeleccionadas == null || tareasSeleccionadas.isEmpty()) {
+            FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_WARN, "ADVERTENCIA", "Debe seleccionar al menos una tarea"));
             generarMensajes();
+            return;
         }
 
+        DailyDia dia = hashDias.get(diaSeleccionado);
+
+        // Crear un registro por cada tarea seleccionada
+        boolean todasValidas = true;
+        for (DailyTarea tarea : tareasSeleccionadas) {
+            DailyRegistro registroTemp = new DailyRegistro();
+            registroTemp.setDailyDia(dia);
+            registroTemp.setUsuario(super.getConexion().getUsuario());
+            registroTemp.setHice(tarea);
+            registroTemp.setHace(tarea);
+            registroTemp.setDescripcion(getObjeto().getDescripcion());
+            registroTemp.setImpedimento(getObjeto().getImpedimento());
+
+            // Validar que no exista duplicado
+            if (!validarDuplicadoParaTarea(registroTemp)) {
+                todasValidas = false;
+                FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "ADVERTENCIA", "La tarea '" + tarea.getNombre() + "' ya existe para el día seleccionado"));
+            } else {
+                // Asignar objeto temporalmente y guardar
+                this.objeto = registroTemp;
+                super.setAccion(ACCION_GUARDAR);
+                getDailyRegistroServicio().Accion(this);
+
+                if (super.isError()) {
+                    todasValidas = false;
+                }
+            }
+        }
+
+        if (todasValidas && !super.isError()) {
+            limpiarCampos();
+            this.tareasSeleccionadas = new ArrayList<>();
+            this.dailyTarea = new DailyTarea();
+            this.habilitarGuardado = true;
+            FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "ÉXITO", "Se agregaron los registros de manera exitosa"));
+        }
+        procesoFinal();
     }
 
     public void editar(DailyRegistro registro) {
@@ -194,7 +223,7 @@ public class DailyRegistroBean extends Url {
             }
         }
         this.tareaAnterior = objeto.getHice();
-        this.tituloPanel = "Editar Daily";
+        this.tituloPanel = "Editar Registro";
         PrimeFaces.current().ajax().update("frmRegistros");
         procesoFinal();
     }
@@ -215,10 +244,11 @@ public class DailyRegistroBean extends Url {
             if (!super.isError()) {
                 this.objeto = new DailyRegistro();
                 this.dailyTarea = new DailyTarea();
+                this.tareasSeleccionadas = new ArrayList<>();
                 PrimeFaces.current().ajax().update("frmCrear:panelTarea");
                 this.tituloPanel = "Crear Registro";
                 PrimeFaces.current().ajax().update("frmRegistros");
-
+                this.habilitarGuardado = true;
             }
             this.dailyTarea = new DailyTarea();
             procesoFinal();
@@ -270,7 +300,7 @@ public class DailyRegistroBean extends Url {
     ------------------------
      */
     public void onCampoChange() {
-        if (objeto.getHice() != null) {
+        if (tareasSeleccionadas != null && !tareasSeleccionadas.isEmpty()) {
             this.habilitarGuardado = false;
         } else {
             this.habilitarGuardado = true;
@@ -295,7 +325,7 @@ public class DailyRegistroBean extends Url {
             if (dailySeleccionadoObj != null && dailySeleccionadoObj.getArea() != null) {
                 Integer areaUsuario = getConexion().getUsuario().getPersona().getArea().getId();
                 Integer areaDailySeleccionado = dailySeleccionadoObj.getArea().getId();
-                
+
                 return Objects.equals(areaUsuario, areaDailySeleccionado);
             }
         }
@@ -338,6 +368,9 @@ public class DailyRegistroBean extends Url {
                 if (registros == null) {
                     registros = new ArrayList<>();
                 }
+
+                // Cargar tareas con recurrencia que formen parte de los registros del día
+                cargarTareasConRecurrenciaDelDia();
             } else {
 
                 agregarRegistro = false;
@@ -403,7 +436,76 @@ public class DailyRegistroBean extends Url {
         if (tareaSwitch) {
             getDailyTarea().setRecurrencia(0);
         }
-        PrimeFaces.current().ajax().update("frmCrear:panelTarea");
+        PrimeFaces.current().ajax().update("frmCrear");
+    }
+
+    /**
+     * Carga las tareas con recurrencia que formen parte de los registros del
+     * día actual y las preselecciona en el formulario
+     */
+    private void cargarTareasConRecurrenciaDelDia() {
+        try {
+            if (registros == null || registros.isEmpty()) {
+                // Si no hay registros, no preseleccionar nada
+                return;
+            }
+
+            // Obtener las tareas de los registros del día que tengan recurrencia != 0 y != null
+            List<DailyTarea> tareasConRecurrencia = new ArrayList<>();
+
+            for (DailyRegistro registro : registros) {
+                if (registro.getHice() != null) {
+                    DailyTarea tarea = registro.getHice();
+                    // Verificar que la tarea tenga recurrencia != 0 y != null
+                    if (tarea.getRecurrencia() != null && tarea.getRecurrencia() != 0) {
+                        // Evitar duplicados
+                        if (!tareasConRecurrencia.stream()
+                                .anyMatch(t -> t.getId() != null && t.getId().equals(tarea.getId()))) {
+                            tareasConRecurrencia.add(tarea);
+                        }
+                    }
+                }
+            }
+
+            // Preseleccionar las tareas en el objeto
+            if (!tareasConRecurrencia.isEmpty()) {
+                // Si el objeto no tiene hice, crear una lista vacía
+                if (objeto.getHice() == null) {
+                    // Para múltiples selecciones, necesitamos una lista
+                    // pero hice parece ser una sola tarea. Asignamos la primera
+                    objeto.setHice(tareasConRecurrencia.get(0));
+                }
+            }
+        } catch (Exception e) {
+            // En caso de error, simplemente no preseleccionar nada
+        }
+    }
+
+    /**
+     * Valida si existe duplicado para una tarea específica
+     */
+    private boolean validarDuplicadoParaTarea(DailyRegistro registroTemp) {
+        try {
+            if (registroTemp == null || registroTemp.getHice() == null || registroTemp.getDailyDia() == null) {
+                return false;
+            }
+
+            int tareaId = registroTemp.getHice().getId();
+            int diaId = registroTemp.getDailyDia().getId();
+            Integer usuarioId = getConexion().getUsuario().getId();
+
+            // Verificar existencia de registro por tarea + día + usuario
+            boolean existeRegistro = registros != null
+                    && registros.stream().anyMatch(r
+                            -> r.getHice() != null && r.getHice().getId() != null && r.getHice().getId().equals(tareaId)
+                    && r.getDailyDia() != null && r.getDailyDia().getId() != null && r.getDailyDia().getId().equals(diaId)
+                    && r.getUsuario() != null && r.getUsuario().getId() != null && r.getUsuario().getId().equals(usuarioId)
+                    );
+
+            return !existeRegistro;
+        } catch (Exception e) {
+            return true;
+        }
     }
 
     public boolean validarDuplicado() {
@@ -725,6 +827,14 @@ public class DailyRegistroBean extends Url {
 
     public void setTareaAnterior(DailyTarea tareaAnterior) {
         this.tareaAnterior = tareaAnterior;
+    }
+
+    public List<DailyTarea> getTareasSeleccionadas() {
+        return tareasSeleccionadas;
+    }
+
+    public void setTareasSeleccionadas(List<DailyTarea> tareasSeleccionadas) {
+        this.tareasSeleccionadas = tareasSeleccionadas;
     }
 
 }

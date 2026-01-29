@@ -116,29 +116,28 @@
                             <p:outputLabel value="Hice" for="Hice"/> 
                             <p:outputLabel value="Descripción" for="Descripcion"/> <p:outputLabel value="Impedimento" for="Impedimento"/> 
                             <p:outputPanel>
-                                <p:selectOneMenu id="Hice" 
-                                                 value="#{dailyRegistroBean.objeto.hice}"
-                                                 disabled="#{!dailyRegistroBean.puedeCrearRegistros()}"
-                                                 filterMatchMode="contains" 
-                                                 filter="true" 
-                                                 converter="dailyTareaConverter" 
-                                                 style="width: 200px">
-                                    <f:selectItem itemLabel="--" itemValue="#{null}" noSelectionOption="true"/> 
+
+                                <p:selectCheckboxMenu id="Hice" multiple="true" emptyLabel="" updateLabel="true"
+                                                      style="width: 300px; "  value="#{dailyRegistroBean.tareasSeleccionadas}"
+                                                      disabled="#{!dailyRegistroBean.puedeCrearRegistros()}"
+                                                      filterMatchMode="contains" 
+                                                      filter="true" 
+                                                      converter="dailyTareaConverter" >
                                     <f:selectItems value="#{dailyRegistroBean.listaTareas}" var="t" 
                                                    itemLabel="#{t.nombre}" itemValue="#{t}" /> 
-
                                     <!-- Detectar cambio -->
                                     <p:ajax event="change" listener="#{dailyRegistroBean.onCampoChange}" update="botonesPanel"/>
-                                </p:selectOneMenu>
+                                </p:selectCheckboxMenu>               
+
                                 <p:commandButton icon="pi pi-plus" 
                                                  disabled="#{!dailyRegistroBean.puedeCrearRegistros()}"
                                                  styleClass="ui-button-success btn-icono"
                                                  actionListener="#{dailyRegistroBean.crearTarea()}" 
                                                  oncomplete="PF('dialogoCrear').show()"
                                                  title="Agregar nueva tarea" 
-                                                 style="width: 20px; margin-left: 5px; height: 25px;"/>
+                                                 style="width: 20px; margin-left: 5px; height: 25px; align-items: center;"/>
 
-                                <p:commandButton icon="pi pi-check-circle" 
+                                <p:commandButton icon="pi pi-check-circle"    
                                                  disabled="#{!dailyRegistroBean.puedeCrearRegistros()}"
                                                  styleClass="ui-button-success btn-icono"
                                                  actionListener="#{dailyRegistroBean.finalizarTarea}" 
@@ -346,7 +345,7 @@
                         <p:panelGrid id="panelTarea" class="tblTareasModal" style="width:100%;margin:10px 0px;">
                             <p:row>
                                 <p:column class="ui-widget-header ui-g-2" rendered="#{!dailyTareaBean.tareaSwitch}">
-                                    <p:outputLabel value="Programación"/>
+                                    <p:outputLabel value="Programación" rendered="#{!dailyRegistroBean.tareaSwitch}"/>
                                 </p:column>
                                 <p:column class="ui-g-10">
                                     <p:selectOneRadio label="Programación" class="radio-button-tareas" 
@@ -444,6 +443,7 @@
                     </p:panel> 
                 </h:form>
             </p:dialog>
+
         </center>
     </ui:define>
 </ui:composition>
