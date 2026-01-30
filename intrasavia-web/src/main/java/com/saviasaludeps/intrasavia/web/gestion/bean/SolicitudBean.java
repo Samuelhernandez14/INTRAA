@@ -446,7 +446,7 @@ public class SolicitudBean extends Url {
     public void validarProcesos(FacesContext context, UIComponent component, Object value) throws ValidatorException {
         String texto = (String) value;
         if (texto != null && texto.length() > LONGITUD_COMO) {
-            
+
         }
     }
 
@@ -646,6 +646,8 @@ public class SolicitudBean extends Url {
     public void agregarComentario() {
         getObjeto().getListaSolicitudHistoricos().add(getObjetoHistorico());
         PrimeFaces.current().ajax().update("frmGestionar:pHistorico");
+        PrimeFaces.current().ajax().update("frmEditar:pHistorico");
+
         PrimeFaces.current().executeScript("PF('dialogoComentario').hide()");
     }
 

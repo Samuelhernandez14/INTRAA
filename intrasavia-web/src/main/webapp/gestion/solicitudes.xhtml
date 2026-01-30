@@ -1067,7 +1067,10 @@
                                 </f:facet>
                             </p:textEditor>
                         </p:panel>
-                        <p:panel id="pHistorico" class="tblModal" header="Historicos" collapsed="false" toggleable="true">
+                        <p:panel id="pHistorico" style="" class="tblModal" header="Historicos" collapsed="false" toggleable="true">
+                            <div align="right">
+                                <p:commandButton immediate="true" action="#{solicitudBean.ventanaComentario()}" icon="ui-icon-comment" value="Comentario" title="Agregar Comentario"/>
+                            </div>
                             <p:dataTable id="tablaHistoricos" var="historico" value="#{solicitudBean.objeto.listaSolicitudHistoricos}" widgetVar="tablaWidgetHistoricos" scrollable="true"               rows="10"
                                          paginator="true" 
                                          currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
@@ -1085,6 +1088,7 @@
                                     </h:outputText>
                                 </p:column>
                             </p:dataTable>
+
                         </p:panel>
                         <p:panel id="pAdjuntos" style="" class="tblModal" header="Adjuntos" collapsed="false" toggleable="true">
                             <p:dataTable id="tablaAdjuntos" var="adjunto" value="#{solicitudBean.listaAdjuntos}" widgetVar="tablaWidgetActividades" scrollable="true" emptyMessage="No se encontraron registros" styleClass="tablaNueva" >
@@ -1581,7 +1585,7 @@
             </p:dialog>
 
             <!-- Comentario -->
-            <p:dialog  header="Comentario" widgetVar="dialogoComentario" appendTo="@(body)" modal="true" style="width: 90%;max-height: 90%" dynamic="true">
+            <p:dialog  header="Comentario" widgetVar="dialogoComentario" appendTo="@(body)" modal="true" styleClass="fullscreen-dialog" dynamic="true">
                 <h:form id="frmComentario">
                     <p:scrollPanel mode="native" style="max-height: 550px">
                         <p:panel id="pDescripcion" header="Descripción" style="margin-bottom:10px;" collapsed="false" toggleable="true">
@@ -1602,7 +1606,7 @@
                                 <p:row>
                                     <p:column colspan="4" style="text-align: center">
                                         <h:panelGroup style="display:block; text-align:center;">
-                                            <p:commandButton value="Agregar" type="button" onclick="guardarComentarioRemote()" validateClient="true"/>
+                                            <p:commandButton value="Agregar" type="button" class="boton btn-azul" onclick="guardarComentarioRemote()" validateClient="true"/>
                                             <p:remoteCommand name="guardarComentarioRemote" action="#{solicitudBean.agregarComentario()}" />
                                             <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoComentario').hide()" immediate="true" style="margin-left: 5px;"/>
                                         </h:panelGroup>
