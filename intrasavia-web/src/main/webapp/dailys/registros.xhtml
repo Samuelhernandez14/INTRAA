@@ -117,36 +117,36 @@
                             <p:outputLabel value="Descripción" for="Descripcion"/> <p:outputLabel value="Impedimento" for="Impedimento"/> 
                             <p:outputPanel>
 
-                              
-                                    <!-- Multiple select para CREAR registros -->
-                                    <p:selectCheckboxMenu id="HiceMultiple" rendered="#{!dailyRegistroBean.editing}" multiple="true" emptyLabel="" updateLabel="true"
-                                                          style="width: 300px; "  value="#{dailyRegistroBean.tareasSeleccionadas}"
-                                                          disabled="#{!dailyRegistroBean.puedeCrearRegistros()}"
-                                                          filterMatchMode="contains" 
-                                                          filter="true" 
-                                                          converter="dailyTareaConverter" >
-                                        <f:selectItems value="#{dailyRegistroBean.listaTareas}" var="t" 
-                                                       itemLabel="#{t.nombre}" itemValue="#{t}" /> 
-                                        <!-- Detectar cambio -->
-                                        <p:ajax event="change" listener="#{dailyRegistroBean.onCampoChange}" update="botonesPanel"/>
-                                    </p:selectCheckboxMenu>
 
-                                    <!-- Single select para EDITAR registro -->
-                                    <p:selectOneMenu id="Hice" rendered="#{dailyRegistroBean.editing}"
-                                                     value="#{dailyRegistroBean.objeto.hice}"
-                                                     disabled="#{!dailyRegistroBean.puedeCrearRegistros()}"
-                                                     filterMatchMode="contains" 
-                                                     filter="true" 
-                                                     converter="dailyTareaConverter" 
-                                                     style="width: 200px">
-                                        <f:selectItem itemLabel="--" itemValue="#{null}" noSelectionOption="true"/> 
-                                        <f:selectItems value="#{dailyRegistroBean.listaTareas}" var="t" 
-                                                       itemLabel="#{t.nombre}" itemValue="#{t}" /> 
+                                <!-- Multiple select para CREAR registros -->
+                                <p:selectCheckboxMenu id="HiceMultiple" rendered="#{!dailyRegistroBean.editing}" multiple="true" emptyLabel="" updateLabel="true"
+                                                      style="width: 300px; "  value="#{dailyRegistroBean.tareasSeleccionadas}"
+                                                      disabled="#{!dailyRegistroBean.puedeCrearRegistros()}"
+                                                      filterMatchMode="contains" 
+                                                      filter="true" 
+                                                      converter="dailyTareaConverter" >
+                                    <f:selectItems value="#{dailyRegistroBean.listaTareas}" var="t" 
+                                                   itemLabel="#{t.nombre}" itemValue="#{t}" /> 
+                                    <!-- Detectar cambio -->
+                                    <p:ajax event="change" listener="#{dailyRegistroBean.onCampoChange}" update="botonesPanel"/>
+                                </p:selectCheckboxMenu>
 
-                                        <!-- Detectar cambio -->
-                                        <p:ajax event="change" listener="#{dailyRegistroBean.onCampoChange}" update="botonesPanel"/>
-                                    </p:selectOneMenu>
-         
+                                <!-- Single select para EDITAR registro -->
+                                <p:selectOneMenu id="Hice" rendered="#{dailyRegistroBean.editing}"
+                                                 value="#{dailyRegistroBean.objeto.hice}"
+                                                 disabled="#{!dailyRegistroBean.puedeCrearRegistros()}"
+                                                 filterMatchMode="contains" 
+                                                 filter="true" 
+                                                 converter="dailyTareaConverter" 
+                                                 style="width: 200px">
+                                    <f:selectItem itemLabel="--" itemValue="#{null}" noSelectionOption="true"/> 
+                                    <f:selectItems value="#{dailyRegistroBean.listaTareas}" var="t" 
+                                                   itemLabel="#{t.nombre}" itemValue="#{t}" /> 
+
+                                    <!-- Detectar cambio -->
+                                    <p:ajax event="change" listener="#{dailyRegistroBean.onCampoChange}" update="botonesPanel"/>
+                                </p:selectOneMenu>
+
 
                                 <p:commandButton icon="pi pi-plus" 
                                                  disabled="#{!dailyRegistroBean.puedeCrearRegistros()}"
@@ -212,7 +212,16 @@
                             Dailys
                         </f:facet>
 
-
+                        <p:column headerText="Id" >
+                            <p:cellEditor>
+                                <f:facet name="output">
+                                    <h:outputText value="#{obj.hice.id}"/>
+                                </f:facet>
+                                <f:facet name="input">
+                                    <h:inputText value="#{obj.hice.id}" />
+                                </f:facet>
+                            </p:cellEditor>
+                        </p:column>
                         <!-- Columna: Tarea (Hice) -->
                         <p:column headerText="Tarea">
                             <p:cellEditor>
