@@ -201,11 +201,11 @@ public class DailyRegistroBean extends Url {
         super.setAccion(Url.ACCION_EDITAR);
         getDailyRegistroServicio().Accion(this);
 
+        // Si el registro tiene tarea asignada, precargarla en la lista de seleccionadas
         if (objeto != null && objeto.getHice() != null) {
-            this.habilitarGuardado = false;
             Integer tareaId = objeto.getHice().getId();
+            DailyTarea match = null;
             if (tareaId != null) {
-                DailyTarea match = null;
                 if (hashTareas != null) {
                     match = hashTareas.get(tareaId);
                 }
@@ -219,11 +219,24 @@ public class DailyRegistroBean extends Url {
                 }
                 if (match != null) {
                     objeto.setHice(match);
+                    // Precargar selección para el checkbox menu
+                    this.tareasSeleccionadas = new ArrayList<>();
+                    this.tareasSeleccionadas.add(match);
+                    this.habilitarGuardado = false;
                 }
             }
+        } else {
+            // Asegurar que no queden selecciones residuales
+            this.tareasSeleccionadas = new ArrayList<>();
+            this.habilitarGuardado = true;
         }
+
         this.tareaAnterior = objeto.getHice();
         this.tituloPanel = "Editar Registro";
+        // Actualizar componentes relevantes (select y botones)
+        PrimeFaces.current().ajax().update("frmRegistros:Hice");
+        PrimeFaces.current().ajax().update("frmRegistros:HiceMultiple");
+        PrimeFaces.current().ajax().update("frmRegistros:botonesPanel");
         PrimeFaces.current().ajax().update("frmRegistros");
         procesoFinal();
     }
@@ -231,6 +244,7 @@ public class DailyRegistroBean extends Url {
     public void cancelar() {
         this.objeto = new DailyRegistro();
         this.dailyTarea = new DailyTarea();
+        this.tareasSeleccionadas = new ArrayList<>();
         listaTareas.removeIf(t -> t.getId() == null);
         this.tituloPanel = "Crear Registro";
         this.habilitarGuardado = true;
@@ -300,11 +314,9 @@ public class DailyRegistroBean extends Url {
     ------------------------
      */
     public void onCampoChange() {
-        if (tareasSeleccionadas != null && !tareasSeleccionadas.isEmpty()) {
-            this.habilitarGuardado = false;
-        } else {
-            this.habilitarGuardado = true;
-        }
+        boolean tieneSeleccion = (tareasSeleccionadas != null && !tareasSeleccionadas.isEmpty())
+                || (objeto != null && objeto.getHice() != null);
+        this.habilitarGuardado = !tieneSeleccion;
     }
 
     public void limpiarCampos() {
@@ -571,7 +583,8 @@ public class DailyRegistroBean extends Url {
                     return false;
                 }
             }
-            return false;
+            
+            return true;
         } catch (Exception e) {
 
         }
@@ -835,6 +848,10 @@ public class DailyRegistroBean extends Url {
 
     public void setTareasSeleccionadas(List<DailyTarea> tareasSeleccionadas) {
         this.tareasSeleccionadas = tareasSeleccionadas;
+    }
+
+    public boolean isEditing() {
+        return objeto != null && objeto.getId() != null;
     }
 
 }
