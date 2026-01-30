@@ -54,6 +54,10 @@ public class DailyRegistroBean extends Url {
     private Boolean tareaSwitch;
     private DailyTarea tareaFinalizar;
 
+    // Finalización solicitada por el usuario en el diálogo: se aplicará al guardar
+    private boolean finalizarSolicitado = false;
+    private List<DailyTarea> tareasAFinalizar;
+
     private List<DailyDailys> listaDailys;
     private HashMap<Integer, DailyDailys> hashDailys;
     private DailyDailys dailyDailys;
@@ -139,6 +143,12 @@ public class DailyRegistroBean extends Url {
         dailyTarea = new DailyTarea();
     }
 
+    public boolean canFinalizar() {
+        boolean tieneSeleccion = (tareasSeleccionadas != null && !tareasSeleccionadas.isEmpty())
+                || (objeto != null && objeto.getHice() != null);
+        return puedeCrearRegistros() && tieneSeleccion;
+    }
+
     public void guardarTarea() {
         dailyTarea.setPersona(super.getConexion().getUsuario().getPersona());
         dailyTarea.setId(0);
@@ -148,6 +158,21 @@ public class DailyRegistroBean extends Url {
         super.setAccion(ACCION_ADICIONAL_1);
         getDailyRegistroServicio().Accion(this);
         procesoFinal();
+
+        // Tras crear la tarea, agregarla a las seleccionadas para facilitar uso inmediato
+        if (tareaRecienCreada != null) {
+            // si algo externo puso tareaRecienCreada, añadirla
+            if (tareasSeleccionadas == null) {
+                tareasSeleccionadas = new ArrayList<>();
+            }
+            tareasSeleccionadas.add(tareaRecienCreada);
+        } else if (objeto != null && objeto.getHice() != null) {
+            if (tareasSeleccionadas == null) {
+                tareasSeleccionadas = new ArrayList<>();
+            }
+            tareasSeleccionadas.add(objeto.getHice());
+        }
+        PrimeFaces.current().ajax().update("frmRegistros:HiceMultiple");
     }
 
     public void guardar() {
@@ -188,6 +213,14 @@ public class DailyRegistroBean extends Url {
         }
 
         if (todasValidas && !super.isError()) {
+            // Si el usuario confirmó finalizar antes de guardar, aplicar finalización ahora
+            if (this.finalizarSolicitado && this.tareasAFinalizar != null && !this.tareasAFinalizar.isEmpty()) {
+                getDailyRegistroServicio().finalizarTareas(this);
+                // limpiar flags
+                this.finalizarSolicitado = false;
+                this.tareasAFinalizar = null;
+            }
+
             limpiarCampos();
             this.tareasSeleccionadas = new ArrayList<>();
             this.dailyTarea = new DailyTarea();
@@ -246,6 +279,9 @@ public class DailyRegistroBean extends Url {
         this.objeto = new DailyRegistro();
         this.dailyTarea = new DailyTarea();
         this.tareasSeleccionadas = new ArrayList<>();
+        // limpiar estado de finalización si el usuario cancela
+        this.finalizarSolicitado = false;
+        this.tareasAFinalizar = null;
         listaTareas.removeIf(t -> t.getId() == null);
         this.tituloPanel = "Crear Registro";
         this.habilitarGuardado = true;
@@ -264,6 +300,13 @@ public class DailyRegistroBean extends Url {
                 this.tituloPanel = "Crear Registro";
                 PrimeFaces.current().ajax().update("frmRegistros");
                 this.habilitarGuardado = true;
+
+                // Si se había solicitado finalizar, aplicarlo después de la modificación
+                if (this.finalizarSolicitado && this.tareasAFinalizar != null && !this.tareasAFinalizar.isEmpty()) {
+                    getDailyRegistroServicio().finalizarTareas(this);
+                    this.finalizarSolicitado = false;
+                    this.tareasAFinalizar = null;
+                }
             }
             this.dailyTarea = new DailyTarea();
             procesoFinal();
@@ -282,13 +325,61 @@ public class DailyRegistroBean extends Url {
         PrimeFaces.current().ajax().update("frmRegistros");
     }
 
-    public void finalizarTarea() {
+    /**
+     * Solicita confirmación para finalizar tarea(s). Si hay múltiples tareas
+     * seleccionadas se pregunta si se desean finalizar todas, si hay sólo una
+     * tarea (en edición) se pregunta si se desea finalizar la tarea
+     * seleccionada.
+     */
+    public void solicitarFinalizarTarea() {
+        // Determinar si hay selecciones múltiples (creación) o single (edición)
+        int count = 0;
+        if (tareasSeleccionadas != null) {
+            count = tareasSeleccionadas.size();
+        }
+        if (count > 1) {
+            mensajeConfirmacionFinalizar = "¿Desea finalizar las " + count + " tareas seleccionadas?";
+        } else if (count == 1) {
+            mensajeConfirmacionFinalizar = "¿Desea finalizar la tarea '" + tareasSeleccionadas.get(0).getNombre() + "'?";
+        } else if (objeto != null && objeto.getHice() != null) {
+            mensajeConfirmacionFinalizar = "¿Desea finalizar la tarea '" + objeto.getHice().getNombre() + "'?";
+        } else {
+            FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "ADVERTENCIA", "Debe seleccionar al menos una tarea para finalizar."));
+            generarMensajes();
+            return;
+        }
 
-        this.tareaFinalizar = objeto.getHice();
-        this.tareaFinalizar = objeto.getHace();
-        setTareaFinalizar(objeto.getHice());
-
+        // Mostrar dialogo de confirmación
+        PrimeFaces.current().ajax().update("frmRegistros:confirmFinalizarDlg");
+        PrimeFaces.current().executeScript("PF('confirmFinalizar').show();");
     }
+
+    /**
+     * Ejecuta la finalización después de la confirmación
+     */
+    public void confirmarFinalizar() {
+        // Al confirmar, marcamos la intención de finalizar y guardamos la lista para aplicarla AL GUARDAR
+        if (tareasSeleccionadas != null && !tareasSeleccionadas.isEmpty()) {
+            tareasAFinalizar = new ArrayList<>(tareasSeleccionadas);
+        } else if (objeto != null && objeto.getHice() != null) {
+            tareasAFinalizar = new ArrayList<>();
+            tareasAFinalizar.add(objeto.getHice());
+        } else {
+            FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "ADVERTENCIA", "No hay tareas para finalizar."));
+            generarMensajes();
+            return;
+        }
+
+        // Marcar que la finalización se aplicará cuando el usuario pulse Guardar
+        this.finalizarSolicitado = true;
+        this.habilitarGuardado = false; // habilitar botón Guardar
+        addMensaje("Las tareas seleccionadas se finalizarán al guardar el registro");
+        generarMensajes();
+        PrimeFaces.current().ajax().update("frmRegistros:botonesPanel");
+        PrimeFaces.current().executeScript("PF('confirmFinalizar').hide();");
+    }
+
+    private String mensajeConfirmacionFinalizar;
 
     private void procesoFinal() {
         if (!super.isError()) {
@@ -587,7 +678,7 @@ public class DailyRegistroBean extends Url {
                     return false;
                 }
             }
-            
+
             return true;
         } catch (Exception e) {
 
@@ -856,6 +947,26 @@ public class DailyRegistroBean extends Url {
 
     public boolean isEditing() {
         return objeto != null && objeto.getId() != null;
+    }
+
+    public String getMensajeConfirmacionFinalizar() {
+        return mensajeConfirmacionFinalizar;
+    }
+
+    public boolean isFinalizarSolicitado() {
+        return finalizarSolicitado;
+    }
+
+    public void setFinalizarSolicitado(boolean finalizarSolicitado) {
+        this.finalizarSolicitado = finalizarSolicitado;
+    }
+
+    public List<DailyTarea> getTareasAFinalizar() {
+        return tareasAFinalizar;
+    }
+
+    public void setTareasAFinalizar(List<DailyTarea> tareasAFinalizar) {
+        this.tareasAFinalizar = tareasAFinalizar;
     }
 
 }

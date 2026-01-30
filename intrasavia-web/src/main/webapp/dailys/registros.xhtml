@@ -156,13 +156,18 @@
                                                  title="Agregar nueva tarea" 
                                                  style="width: 20px; margin-left: 5px; height: 25px; align-items: center;"/>
 
-                                <p:commandButton icon="pi pi-check-circle"    
-                                                 disabled="#{!dailyRegistroBean.puedeCrearRegistros()}"
+                                <p:commandButton icon="pi pi-check-circle"                                          
                                                  styleClass="ui-button-success btn-icono"
-                                                 actionListener="#{dailyRegistroBean.finalizarTarea}" 
+                                                 actionListener="#{dailyRegistroBean.solicitarFinalizarTarea}"
                                                  title="Finalizar Tarea" 
                                                  style="width: 20px; margin-left: 5px; height: 25px;"/>
 
+                                <!-- Dialogo de confirmación para finalizar -->
+                                <p:confirmDialog widgetVar="confirmFinalizar" id="confirmFinalizarDlg" header="Confirmación" >
+                                    <h:outputText value="#{dailyRegistroBean.mensajeConfirmacionFinalizar}" />
+                                    <p:commandButton value="Sí" actionListener="#{dailyRegistroBean.confirmarFinalizar}" update="frmRegistros" styleClass="btn-azul" />
+                                    <p:commandButton value="No" onclick="PF('confirmFinalizar').hide();" type="button" styleClass="btn-rojo"/>
+                                </p:confirmDialog>
                             </p:outputPanel>
                             <p:inputTextarea id="Descripcion" value="#{dailyRegistroBean.objeto.descripcion}" disabled="#{!dailyRegistroBean.puedeCrearRegistros()}">
                             </p:inputTextarea>

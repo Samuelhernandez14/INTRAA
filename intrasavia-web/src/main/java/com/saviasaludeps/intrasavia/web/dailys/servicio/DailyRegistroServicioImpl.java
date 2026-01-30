@@ -47,7 +47,7 @@ public class DailyRegistroServicioImpl extends AccionesBO implements DailyRegist
     @Override
     public void Accion(DailyRegistroBean bean) {
         if (super.ValidarSesion(bean)) {
-            switch (bean.getAccion()) {
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 switch (bean.getAccion()) {
                 case Url.ACCION_LISTAR:
                     listar(bean);
                     break;
@@ -113,22 +113,12 @@ private void listar(DailyRegistroBean bean) {
 
     private void guardar(DailyRegistroBean bean) {
         try {
-
-            if (bean.getTareaFinalizar() != null && bean.getTareaFinalizar().getId() != 0) {
-                bean.getTareaFinalizar().setFechaFin(java.sql.Date.valueOf(LocalDate.now()));
-
-                try {
-                    getDailyTareaRemoto().finalizarTarea(bean.getTareaFinalizar());
-                    bean.addMensaje("Tarea Finalizada con exito");
-                } catch (Exception e) {
-                    bean.addError("Error al finalizar la tarea : " + e);
-                }
-            }
-
+            // Guardar el registro
             bean.auditoriaGuardar(bean.getObjeto());
             bean.getObjeto().setTerminalCrea(bean.getConexion().getIp());
             getDailyRegistroRemoto().insertar(bean.getObjeto());
 
+            // Refrescar lista de tareas pendientes para el usuario
             HashMap<Integer, DailyTarea> hashTareas = new HashMap<>();
             List<DailyTarea> listaTareas = new ArrayList<>();
             ParamConsulta paramTareas = new ParamConsulta();
@@ -148,7 +138,6 @@ private void listar(DailyRegistroBean bean) {
             bean.setHashTareas(hashTareas);
             bean.setDailyTarea(new DailyTarea());
 
-            bean.addMensaje("Se agrego un registro de manera exitosa");
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -173,16 +162,6 @@ private void listar(DailyRegistroBean bean) {
 
     private void modificar(DailyRegistroBean bean) {
         try {
-            if (bean.getTareaFinalizar() != null && bean.getTareaFinalizar().getId() != 0) {
-                bean.getTareaFinalizar().setFechaFin(java.sql.Date.valueOf(LocalDate.now()));
-
-                try {
-                    getDailyTareaRemoto().finalizarTarea(bean.getTareaFinalizar());
-                    bean.addMensaje("Tarea Finalizada con exito");
-                } catch (Exception e) {
-                    bean.addError("Error al finalizar la tarea : " + e);
-                }
-            }
             if (bean.getDailyTarea() != null) {
 
                 if (bean.getDailyTarea().getNombre() == null) {
@@ -190,11 +169,6 @@ private void listar(DailyRegistroBean bean) {
                 } else {
                     bean.auditoriaGuardar(bean.getDailyTarea());
                     bean.getDailyTarea().setEstado(0);
-                    if (bean.getTareaFinalizar() != null) {
-
-                        bean.getDailyTarea().setFechaFin(java.sql.Date.valueOf(LocalDate.now()));
-
-                    }
                     int idTarea = getDailyTareaRemoto().insertar(bean.getDailyTarea());
 
                     bean.getDailyTarea().setId(idTarea);
@@ -279,6 +253,58 @@ private void listar(DailyRegistroBean bean) {
         } catch (Exception e) {
             bean.addError(e.getMessage());
 
+        }
+    }
+
+    /**
+     * Finaliza las tareas que vienen en `bean.getTareasAFinalizar()` (lista
+     * marcada al confirmar). Este método se invoca directamente desde el bean
+     * después de guardar/modificar, para aplicar la finalización en el momento
+     * de guardado y evitar acciones adicionales.
+     */
+    public void finalizarTareas(DailyRegistroBean bean) {
+        try {
+            List<DailyTarea> listas = bean.getTareasAFinalizar();
+            if (listas != null && !listas.isEmpty()) {
+                for (DailyTarea tarea : listas) {
+                    try {
+                        tarea.setFechaFin(java.sql.Date.valueOf(LocalDate.now()));
+                        getDailyTareaRemoto().finalizarTarea(tarea);
+                    } catch (Exception e) {
+                        bean.addError("Error al finalizar tarea: " + (tarea != null ? tarea.getNombre() : "") + ": " + e.getMessage());
+                    }
+                }
+                bean.addMensaje("Se finalizaron las tareas seleccionadas");
+
+                // Refrescar lista de tareas pendientes para el usuario
+                try {
+                    HashMap<Integer, DailyTarea> hashTareas = new HashMap<>();
+                    List<DailyTarea> listaTareas = new ArrayList<>();
+                    ParamConsulta paramTareas = new ParamConsulta();
+                    paramTareas.setRegistrosPagina(Integer.MAX_VALUE);
+                    if (paramTareas.getFiltros() == null) {
+                        paramTareas.setFiltros(new HashMap<>());
+                    }
+                    paramTareas.getFiltros().put("estado", "0");
+                    paramTareas.getFiltros().put("persona.id", bean.getConexion().getUsuario().getPersona().getId().toString());
+
+                    listaTareas.addAll(getDailyTareaRemoto().consultarLista(paramTareas));
+                    bean.setListaTareas(listaTareas);
+
+                    for (DailyTarea tarea : listaTareas) {
+                        hashTareas.put(tarea.getId(), tarea);
+                    }
+                    bean.setHashTareas(hashTareas);
+                } catch (Exception ex) {
+                    // ignorar refresco de tareas si falla
+                }
+
+                // Limpiar los datos de finalización en el bean
+                bean.setFinalizarSolicitado(false);
+                bean.setTareasAFinalizar(null);
+            }
+        } catch (Exception e) {
+            bean.addError(e.getMessage());
         }
     }
 

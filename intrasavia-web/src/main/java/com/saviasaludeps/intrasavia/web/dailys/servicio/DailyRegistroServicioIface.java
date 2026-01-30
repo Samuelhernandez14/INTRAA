@@ -17,4 +17,10 @@ public interface DailyRegistroServicioIface {
      * @param bean
      */
     void cargaInial(DailyRegistroBean bean);
+
+    /**
+     * Finaliza las tareas indicadas en el bean. Esta operación se llama
+     * directamente desde el bean tras pulsar Guardar (no mediante acciones adicionales)
+     */
+    void finalizarTareas(DailyRegistroBean bean);
 }
