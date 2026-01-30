@@ -109,6 +109,7 @@ public class DailyRegistroBean extends Url {
 
     @PostConstruct
     public void postConstruct() {
+        // No seleccionar ningún Daily por defecto: la fecha se establecerá sólo cuando el usuario seleccione un Daily
         getDailyRegistroServicio().cargaInial(this);
     }
 
@@ -324,7 +325,10 @@ public class DailyRegistroBean extends Url {
     }
 
     public void onDailyChange() {
-        fechaSeleccionada = null;
+        // Si no hay fecha seleccionada, establecer hoy por defecto; si el usuario ya eligió una fecha, respetarla
+        if (fechaSeleccionada == null) {
+            fechaSeleccionada = new Date();
+        }
         diaSeleccionado = 0;
 
         validarDailyYDia();
