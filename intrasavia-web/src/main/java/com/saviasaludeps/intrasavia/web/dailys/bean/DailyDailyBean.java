@@ -944,8 +944,6 @@ public class DailyDailyBean extends Url {
 
         char p = periodicidad.charAt(0);
         switch (p) {
-            case UNICA:
-                return "Unica";
             case DIARIA:
                 return "Diaria";
             case SEMANAL:
@@ -956,8 +954,6 @@ public class DailyDailyBean extends Url {
                 return "Trimestral";
             case SEMESTRAL:
                 return "Semestral";
-            case ANUAL:
-                return "Anual";
             default:
                 return "Desconocido";
         }
