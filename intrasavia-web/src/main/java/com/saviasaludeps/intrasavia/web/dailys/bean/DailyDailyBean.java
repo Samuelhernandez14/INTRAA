@@ -1037,13 +1037,11 @@ public class DailyDailyBean extends Url {
 
     private void inicializarPeriodicidad() {
         periodicidad = new HashMap<>();
-        periodicidad.put(String.valueOf(UNICA), "Unica");
         periodicidad.put(String.valueOf(DIARIA), "Diaria");
         periodicidad.put(String.valueOf(SEMANAL), "Semanal");
         periodicidad.put(String.valueOf(MENSUAL), "Mensual");
         periodicidad.put(String.valueOf(TRIMESTRAL), "Trimestral");
         periodicidad.put(String.valueOf(SEMESTRAL), "Semestral");
-        periodicidad.put(String.valueOf(ANUAL), "Anual");
     }
 
     public void onTipoChange() {
@@ -1075,6 +1073,23 @@ public class DailyDailyBean extends Url {
                 }
             }
             PrimeFaces.current().ajax().update("frmCrear:periodicidad", "frmCrear:dias", "frmEditar:periodicidadEditar", "frmEditar:diasEditar");
+        } catch (Exception e) {
+            // ignore
+        }
+    }
+
+    public void onPeriodicidadChange() {
+        try {
+            if (objeto != null && objeto.getPeriodicidad() != null && objeto.getPeriodicidad().startsWith(String.valueOf(SEMANAL))) {
+                List<String> seleccionados = getDiasSeleccionados();
+                if (seleccionados != null && seleccionados.size() > 1) {
+                    List<String> single = new ArrayList<>();
+                    single.add(seleccionados.get(0));
+                    setDiasSeleccionados(single);
+                    objeto.setDias(single.get(0));
+                }
+            }
+            PrimeFaces.current().ajax().update("frmCrear:dias", "frmEditar:diasEditar");
         } catch (Exception e) {
             // ignore
         }

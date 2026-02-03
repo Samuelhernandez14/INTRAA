@@ -159,6 +159,24 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
             bean.getObjeto().setTerminalCrea(bean.getConexion().getIp());
             bean.getObjeto().setFechaHoraCrea(new Date());
 
+            // Validaciones para reuniones (tipo == 1)
+            if (bean.getObjeto().getTipo() != null && bean.getObjeto().getTipo().intValue() == 1) {
+                if (bean.getObjeto().getPeriodicidad() == null || bean.getObjeto().getPeriodicidad().trim().isEmpty()) {
+                    bean.addError("Debe seleccionar la periodicidad para reuniones");
+                    return;
+                }
+                if (bean.getObjeto().getPeriodicidad().startsWith("2")) { // Semanal
+                    if (bean.getObjeto().getDias() == null || bean.getObjeto().getDias().trim().length() != 1) {
+                        bean.addError("Para periodicidad semanal debe seleccionar exactamente un día");
+                        return;
+                    }
+                    if (bean.getObjeto().getFechaFin() == null) {
+                        bean.addError("Debe ingresar la Fecha Fin para periodicidad semanal");
+                        return;
+                    }
+                }
+            }
+
             // Si la periodicidad es "Diaria" y no se enviaron días, fijar por defecto Lunes-Viernes ANTES de persistir
             if (bean.getObjeto().getPeriodicidad() != null && bean.getObjeto().getPeriodicidad().startsWith("1")) {
                 if (bean.getObjeto().getDias() == null || bean.getObjeto().getDias().trim().isEmpty()) {
@@ -170,17 +188,17 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
             int dailyId = getDailyDailyRemoto().insertar(bean.getObjeto());
             bean.getObjeto().setId(dailyId);
 
-            // Si la periodicidad es "Diaria" y no se enviaron días, fijar por defecto Lunes-Viernes
+            // Generar o insertar días según periodicidad
             if (bean.getObjeto().getPeriodicidad() != null && bean.getObjeto().getPeriodicidad().startsWith("1")) {
                 if (bean.getObjeto().getDias() == null || bean.getObjeto().getDias().trim().isEmpty()) {
-                    // Representación: Lunes(1),Martes(2),Miércoles(3),Jueves(4),Viernes(5)
                     bean.getObjeto().setDias("12345");
                 }
                 // Generar e insertar días automáticamente desde hoy hasta fechaFin (se saltan sábados, domingos y días no hábiles)
                 insertarDiasDelDaily(bean, dailyId);
-
+            } else if (bean.getObjeto().getPeriodicidad() != null && bean.getObjeto().getPeriodicidad().startsWith("2")) {
+                // periodicidad semanal: generar días del día seleccionado hasta fechaFin
+                insertarDiasDelDaily(bean, dailyId);
             } else if (bean.getDiasNuevos() != null && !bean.getDiasNuevos().isEmpty()) {
-                bean.getObjeto().getId();
                 insertarDiasDelDaily(bean, dailyId);
             }
         } catch (Exception e) {
@@ -290,6 +308,78 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
                         bean.addMensaje("Se agregaron " + autoInsertados + " días automáticamente para la periodicidad diaria");
                     }
                 }
+                // Si periodicidad es semanal, generar sólo las fechas del día seleccionado entre hoy y fechaFin
+                else if (bean.getObjeto().getPeriodicidad() != null && bean.getObjeto().getPeriodicidad().startsWith("2")) {
+                    Date inicio = new Date();
+                    Date fin = bean.getObjeto().getFechaFin();
+                    if (fin == null) {
+                        return;
+                    }
+                    String diasStr = bean.getObjeto().getDias();
+                    if (diasStr == null || diasStr.trim().length() != 1) {
+                        return;
+                    }
+                    char diaChar = diasStr.trim().charAt(0);
+                    int desiredDow;
+                    switch (diaChar) {
+                        case '0': desiredDow = Calendar.SUNDAY; break;
+                        case '1': desiredDow = Calendar.MONDAY; break;
+                        case '2': desiredDow = Calendar.TUESDAY; break;
+                        case '3': desiredDow = Calendar.WEDNESDAY; break;
+                        case '4': desiredDow = Calendar.THURSDAY; break;
+                        case '5': desiredDow = Calendar.FRIDAY; break;
+                        case '6': desiredDow = Calendar.SATURDAY; break;
+                        default: return;
+                    }
+
+                    Calendar cal = Calendar.getInstance();
+                    cal.setTime(inicio);
+                    cal.set(Calendar.HOUR_OF_DAY, 0);
+                    cal.set(Calendar.MINUTE, 0);
+                    cal.set(Calendar.SECOND, 0);
+                    cal.set(Calendar.MILLISECOND, 0);
+
+                    Calendar calFin = Calendar.getInstance();
+                    calFin.setTime(fin);
+                    calFin.set(Calendar.HOUR_OF_DAY, 0);
+                    calFin.set(Calendar.MINUTE, 0);
+                    calFin.set(Calendar.SECOND, 0);
+                    calFin.set(Calendar.MILLISECOND, 0);
+
+                    int autoInsertados = 0;
+                    while (!cal.after(calFin)) {
+                        Date fecha = cal.getTime();
+                        int dow = cal.get(Calendar.DAY_OF_WEEK);
+                        if (dow == desiredDow) {
+                            if (isDiaHabil(fecha)) {
+                                long fechaTrunc = truncateDate(fecha).getTime();
+                                if (!fechasExistentes.contains(fechaTrunc)) {
+                                    DailyDia d = new DailyDia();
+                                    d.setId(null);
+
+                                    DailyDailys dailyReference = new DailyDailys();
+                                    dailyReference.setId(dailyId);
+                                    d.setDailyDaily(dailyReference);
+
+                                    if (bean.getObjeto().getArea() != null) {
+                                        d.setArea(bean.getObjeto().getArea());
+                                    }
+                                    d.setFecha(fecha);
+                                    d.setUsuarioCrea(bean.getConexion().getUsuario().getUsuarioNombre());
+                                    d.setTerminalCrea(bean.getConexion().getIp());
+                                    d.setFechaHoraCrea(new Date());
+                                    getDailyDiaRemoto().insertar(d);
+                                    fechasExistentes.add(fechaTrunc);
+                                    autoInsertados++;
+                                }
+                            }
+                        }
+                        cal.add(Calendar.DAY_OF_MONTH, 1);
+                    }
+                    if (autoInsertados>0) {
+                        bean.addMensaje("Se agregaron " + autoInsertados + " días automáticamente para la periodicidad semanal");
+                    }
+                }
             }
 
         } catch (Exception e) {
@@ -342,6 +432,23 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
             bean.getObjeto().setTerminalModifica(bean.getConexion().getIp());
             bean.getObjeto().setFechaHoraModifica(new Date());
 
+            // Validaciones para reuniones (tipo == 1)
+            if (bean.getObjeto().getTipo() != null && bean.getObjeto().getTipo().intValue() == 1) {
+                if (bean.getObjeto().getPeriodicidad() == null || bean.getObjeto().getPeriodicidad().trim().isEmpty()) {
+                    bean.addError("Debe seleccionar la periodicidad para reuniones");
+                    return;
+                }
+                if (bean.getObjeto().getPeriodicidad().startsWith("2")) { // Semanal
+                    if (bean.getObjeto().getDias() == null || bean.getObjeto().getDias().trim().length() != 1) {
+                        bean.addError("Para periodicidad semanal debe seleccionar exactamente un día");
+                        return;
+                    }
+                    if (bean.getObjeto().getFechaFin() == null) {
+                        bean.addError("Debe ingresar la Fecha Fin para periodicidad semanal");
+                        return;
+                    }
+                }
+            }
             // Si la periodicidad es "Diaria" y no se enviaron días, fijar por defecto Lunes-Viernes ANTES de actualizar
             if (bean.getObjeto().getPeriodicidad() != null && bean.getObjeto().getPeriodicidad().startsWith("1")) {
                 if (bean.getObjeto().getDias() == null || bean.getObjeto().getDias().trim().isEmpty()) {

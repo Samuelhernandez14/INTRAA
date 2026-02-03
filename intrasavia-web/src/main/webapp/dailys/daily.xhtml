@@ -281,6 +281,7 @@
                                                          disabled="#{dailyDailyBean.objeto.tipo eq '0'}">
                                             <f:selectItem itemLabel="--" itemValue="" />
                                             <f:selectItems value="#{dailyDailyBean.listaPeriodicidadSelectItems}" />
+                                            <p:ajax event="change" process="@this" listener="#{dailyDailyBean.onPeriodicidadChange}" update="dias" />
                                         </p:selectOneMenu>
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
@@ -417,6 +418,7 @@
                                                          disabled="#{dailyDailyBean.objeto.tipo eq '0'}">
                                             <f:selectItem itemLabel="--" itemValue="" />
                                             <f:selectItems value="#{dailyDailyBean.listaPeriodicidadSelectItems}" />
+                                            <p:ajax event="change" process="@this" listener="#{dailyDailyBean.onPeriodicidadChange}" update="diasEditar" />
                                         </p:selectOneMenu>
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
