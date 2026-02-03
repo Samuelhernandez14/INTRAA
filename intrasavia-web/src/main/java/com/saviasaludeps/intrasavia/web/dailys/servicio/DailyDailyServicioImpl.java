@@ -20,6 +20,11 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
+import com.saviasaludeps.intrasavia.negocio.administracion.CalendarioRemoto;
+import com.saviasaludeps.intrasavia.dominio.administracion.GnDiaHabil;
+import java.util.Calendar;
+import java.util.HashSet;
+import java.util.Set;
 
 /**
  *
@@ -41,6 +46,10 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
 
     private DailyRegistroRemoto getDailyRegistroRemoto() throws Exception {
         return (DailyRegistroRemoto) RemotoEJB.getEJBRemoto("DailyRegistroServicio", DailyRegistroRemoto.class.getName());
+    }
+
+    private CalendarioRemoto getCalendarioRemoto() throws Exception {
+        return (CalendarioRemoto) RemotoEJB.getEJBRemoto("CalendarioServicio", CalendarioRemoto.class.getName());
     }
 
     @Override
@@ -149,9 +158,28 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
             bean.getObjeto().setUsuarioCrea(bean.getConexion().getUsuario().getUsuarioNombre());
             bean.getObjeto().setTerminalCrea(bean.getConexion().getIp());
             bean.getObjeto().setFechaHoraCrea(new Date());
+
+            // Si la periodicidad es "Diaria" y no se enviaron días, fijar por defecto Lunes-Viernes ANTES de persistir
+            if (bean.getObjeto().getPeriodicidad() != null && bean.getObjeto().getPeriodicidad().startsWith("1")) {
+                if (bean.getObjeto().getDias() == null || bean.getObjeto().getDias().trim().isEmpty()) {
+                    // Representación: Lunes(1),Martes(2),Miércoles(3),Jueves(4),Viernes(5)
+                    bean.getObjeto().setDias("12345");
+                }
+            }
+
             int dailyId = getDailyDailyRemoto().insertar(bean.getObjeto());
             bean.getObjeto().setId(dailyId);
-            if (bean.getDiasNuevos() != null && !bean.getDiasNuevos().isEmpty()) {
+
+            // Si la periodicidad es "Diaria" y no se enviaron días, fijar por defecto Lunes-Viernes
+            if (bean.getObjeto().getPeriodicidad() != null && bean.getObjeto().getPeriodicidad().startsWith("1")) {
+                if (bean.getObjeto().getDias() == null || bean.getObjeto().getDias().trim().isEmpty()) {
+                    // Representación: Lunes(1),Martes(2),Miércoles(3),Jueves(4),Viernes(5)
+                    bean.getObjeto().setDias("12345");
+                }
+                // Generar e insertar días automáticamente desde hoy hasta fechaFin (se saltan sábados, domingos y días no hábiles)
+                insertarDiasDelDaily(bean, dailyId);
+
+            } else if (bean.getDiasNuevos() != null && !bean.getDiasNuevos().isEmpty()) {
                 bean.getObjeto().getId();
                 insertarDiasDelDaily(bean, dailyId);
             }
@@ -162,21 +190,106 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
 
     private void insertarDiasDelDaily(DailyDailyBean bean, int dailyId) {
         try {
-            for (DailyDia dia : bean.getDiasNuevos()) {
-                dia.setId(null);
-
-                DailyDailys dailyReference = new DailyDailys();
-                dailyReference.setId(dailyId);
-                dia.setDailyDaily(dailyReference);
-
-                if (bean.getObjeto().getArea() != null) {
-                    dia.setArea(bean.getObjeto().getArea());
+            // Obtener fechas existentes para evitar duplicados
+            Set<Long> fechasExistentes = new HashSet<>();
+            try {
+                List<DailyDia> existentes = getDailyDiaRemoto().consultarListaPorDaily(dailyId);
+                if (existentes != null) {
+                    for (DailyDia d : existentes) {
+                        fechasExistentes.add(truncateDate(d.getFecha()).getTime());
+                    }
                 }
-                dia.setUsuarioCrea(bean.getConexion().getUsuario().getUsuarioNombre());
-                dia.setTerminalCrea(bean.getConexion().getIp());
-                dia.setFechaHoraCrea(new Date());
-                // Insertar el día
-                getDailyDiaRemoto().insertar(dia);
+            } catch (Exception ex) {
+                // no interrumpir en caso de error al consultar existentes
+            }
+
+            // Si se enviaron días manuales, usarlos
+            if (bean.getDiasNuevos() != null && !bean.getDiasNuevos().isEmpty()) {
+                for (DailyDia dia : bean.getDiasNuevos()) {
+                    Date fecha = dia.getFecha();
+                    if (fecha == null) {
+                        continue;
+                    }
+                    long fechaTrunc = truncateDate(fecha).getTime();
+                    if (fechasExistentes.contains(fechaTrunc)) {
+                        continue;
+                    }
+
+                    dia.setId(null);
+
+                    DailyDailys dailyReference = new DailyDailys();
+                    dailyReference.setId(dailyId);
+                    dia.setDailyDaily(dailyReference);
+
+                    if (bean.getObjeto().getArea() != null) {
+                        dia.setArea(bean.getObjeto().getArea());
+                    }
+                    dia.setUsuarioCrea(bean.getConexion().getUsuario().getUsuarioNombre());
+                    dia.setTerminalCrea(bean.getConexion().getIp());
+                    dia.setFechaHoraCrea(new Date());
+                    // Insertar el día
+                    getDailyDiaRemoto().insertar(dia);
+                    fechasExistentes.add(fechaTrunc);
+                }
+            } else {
+                // Si periodicidad es diaria, generar automáticamente desde hoy hasta fechaFin
+                if (bean.getObjeto().getPeriodicidad() != null && bean.getObjeto().getPeriodicidad().startsWith("1")) {
+                    Date inicio = new Date();
+                    Date fin = bean.getObjeto().getFechaFin();
+                    if (fin == null) {
+                        return;
+                    }
+                    Calendar cal = Calendar.getInstance();
+                    cal.setTime(inicio);
+                    // Truncar inicio
+                    cal.set(Calendar.HOUR_OF_DAY, 0);
+                    cal.set(Calendar.MINUTE, 0);
+                    cal.set(Calendar.SECOND, 0);
+                    cal.set(Calendar.MILLISECOND, 0);
+
+                    Calendar calFin = Calendar.getInstance();
+                    calFin.setTime(fin);
+                    calFin.set(Calendar.HOUR_OF_DAY, 0);
+                    calFin.set(Calendar.MINUTE, 0);
+                    calFin.set(Calendar.SECOND, 0);
+                    calFin.set(Calendar.MILLISECOND, 0);
+
+                    int autoInsertados = 0;
+                    while (!cal.after(calFin)) {
+                        Date fecha = cal.getTime();
+                        int dow = cal.get(Calendar.DAY_OF_WEEK);
+                        // Saltar sábados y domingos
+                        if (dow != Calendar.SATURDAY && dow != Calendar.SUNDAY) {
+                            // Consultar calendario: si existe entrada, se considera no hábil y se omite
+                            if (isDiaHabil(fecha)) {
+                                long fechaTrunc = truncateDate(fecha).getTime();
+                                if (!fechasExistentes.contains(fechaTrunc)) {
+                                    DailyDia d = new DailyDia();
+                                    d.setId(null);
+
+                                    DailyDailys dailyReference = new DailyDailys();
+                                    dailyReference.setId(dailyId);
+                                    d.setDailyDaily(dailyReference);
+
+                                    if (bean.getObjeto().getArea() != null) {
+                                        d.setArea(bean.getObjeto().getArea());
+                                    }
+                                    d.setFecha(fecha);
+                                    d.setUsuarioCrea(bean.getConexion().getUsuario().getUsuarioNombre());
+                                    d.setTerminalCrea(bean.getConexion().getIp());
+                                    d.setFechaHoraCrea(new Date());
+                                    getDailyDiaRemoto().insertar(d);
+                                    fechasExistentes.add(fechaTrunc);
+                                    autoInsertados++;
+                                }
+                            }
+                        }
+                        cal.add(Calendar.DAY_OF_MONTH, 1);
+                    }
+                    if (autoInsertados>0) {
+                        bean.addMensaje("Se agregaron " + autoInsertados + " días automáticamente para la periodicidad diaria");
+                    }
+                }
             }
 
         } catch (Exception e) {
@@ -228,12 +341,26 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
             bean.getObjeto().setUsuarioModifica(bean.getConexion().getUsuario().getUsuarioNombre());
             bean.getObjeto().setTerminalModifica(bean.getConexion().getIp());
             bean.getObjeto().setFechaHoraModifica(new Date());
+
+            // Si la periodicidad es "Diaria" y no se enviaron días, fijar por defecto Lunes-Viernes ANTES de actualizar
+            if (bean.getObjeto().getPeriodicidad() != null && bean.getObjeto().getPeriodicidad().startsWith("1")) {
+                if (bean.getObjeto().getDias() == null || bean.getObjeto().getDias().trim().isEmpty()) {
+                    bean.getObjeto().setDias("12345");
+                }
+            }
+
             getDailyDailyRemoto().actualizar(bean.getObjeto());
             bean.addMensaje("Se actualizó un registro de manera exitosa");
+            // Si se especificaron días nuevos, insertarlos
             if (bean.getDiasNuevos() != null && !bean.getDiasNuevos().isEmpty()) {
                 bean.getObjeto().getId();
                 insertarDiasDelDaily(bean, bean.getObjeto().getId());
             }
+            // Si la periodicidad es diaria y no se pasaron días nuevos, generar automáticamente
+            else if (bean.getObjeto().getPeriodicidad() != null && bean.getObjeto().getPeriodicidad().startsWith("1")) {
+                insertarDiasDelDaily(bean, bean.getObjeto().getId());
+            }
+
             if (bean.getDiasModificar() != null && !bean.getDiasModificar().isEmpty()) {
                 bean.getObjeto().getId();
                 modificarDiasDelDaily(bean);
@@ -260,6 +387,7 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
             if (bean.getRegistros() == null || bean.getRegistros().isEmpty()) {
                 return;
             }
+
             DailyRegistroRemoto registroRemoto = getDailyRegistroRemoto();
             for (DailyDailys daily : bean.getRegistros()) {
                 boolean tieneRegistros = false;
@@ -294,6 +422,31 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
             }
         } catch (Exception ex) {
             bean.addError("Error al verificar registros asociados: " + ex.getMessage());
+        }
+    }
+
+    private Date truncateDate(Date fecha) {
+        if (fecha == null) return null;
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(fecha);
+        cal.set(Calendar.HOUR_OF_DAY, 0);
+        cal.set(Calendar.MINUTE, 0);
+        cal.set(Calendar.SECOND, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+        return cal.getTime();
+    }
+
+    private boolean isDiaHabil(Date fecha) {
+        try {
+            // Si no existe registro => hábil. Si existe, respetar el flag 'habil'.
+            GnDiaHabil d = getCalendarioRemoto().consultarDia(fecha);
+            if (d == null) {
+                return true;
+            }
+            return d.isHabil();
+        } catch (Exception ex) {
+            // Si ocurre error al consultar el calendario, asumimos hábil para no bloquear la operación
+            return true;
         }
     }
 

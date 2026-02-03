@@ -80,6 +80,17 @@
                         </f:facet>
                         <h:outputText value="#{obj.area.nombre}" title="#{obj.area.descripcion}"/>
                     </p:column>
+                    <p:column headerText="Tipo" filterBy="#{obj.tipo}">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tabladWidget').filter()">
+                                <f:selectItem itemLabel="--" itemValue="#{null}" noSelectionOption="true"/>
+                                <f:selectItem itemLabel="Daily" itemValue="0"/>
+                                <f:selectItem itemLabel="Reunión" itemValue="1"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{obj.tipoString}"/>
+
+                    </p:column>
                     <p:column headerText="Periodicidad" filterBy="#{obj.periodicidad}">
                         <f:facet name="filter">
                             <p:selectOneMenu onchange="PF('tablaWidget').filter()" style="width: 85%;">
@@ -149,6 +160,22 @@
                                     </p:column>
                                 </p:row>
                                 <p:row>
+                                    <p:column class="ui-widget-header ui-g-4">
+                                        <p:outputLabel value="Tipo"/>
+                                    </p:column>
+                                    <p:column class="ui-g-8">
+                                        <p:outputLabel value="#{dailyDailyBean.objeto.tipoString}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-4">
+                                        <p:outputLabel value="Dias"/>
+                                    </p:column>
+                                    <p:column class="ui-g-8">
+                                        <p:outputLabel value="#{dailyDailyBean.getDias(dailyDailyBean.objeto.dias)}"/>
+                                    </p:column>
+                                </p:row>   
+                                <p:row>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Periodicidad"/>
                                     </p:column>
@@ -156,12 +183,16 @@
                                         <p:outputLabel value="#{dailyDailyBean.getNombrePeriodicidad(dailyDailyBean.objeto.periodicidad)}"/>
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
-                                        <p:outputLabel value="Periodicidad"/>
+                                        <p:outputLabel value="Fecha Fin"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:outputLabel value="#{dailyDailyBean.getDias(dailyDailyBean.objeto.dias)}"/>
+                                        <p:outputLabel value="#{dailyDailyBean.objeto.fechaFin}">
+                                              <f:convertDateTime pattern="yyyy-MM-dd" />
+                                        </p:outputLabel>
                                     </p:column>
+
                                 </p:row>
+
                             </p:panelGrid>
                         </p:panel>
                         <p:panel id="pnlDias" header="Dias">
@@ -227,24 +258,46 @@
                                 </p:row>
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-4">
-                                        <p:outputLabel value="Periodicidad" for="periodicidad" />
+                                        <p:outputLabel value="Tipo" for="tipo" />
                                     </p:column>
                                     <p:column class="ui-g-8">
-                                        <p:selectOneMenu id="periodicidad" 
+                                        <p:selectOneMenu id="tipo" label="Tipo" value="#{dailyDailyBean.objeto.tipo}" editable="fase"  required="true" filter="true" filterMatchMode="contains" style="width: 99%">
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                            <f:selectItem itemLabel="Daily " itemValue="#{0}"/>
+                                            <f:selectItem itemLabel="Reunión " itemValue="#{1}"/>
+                                            <p:ajax event="change" process="@this" listener="#{dailyDailyBean.onTipoChange}" update="periodicidad dias" />
+                                        </p:selectOneMenu>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Periodicidad" for="periodicidad" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:selectOneMenu id="periodicidad" style=" width: 100%;"
                                                          value="#{dailyDailyBean.objeto.periodicidad}"
-                                                         required="true" 
-                                                         requiredMessage="El campo periodicidad es obligatorio">
+                                                         required="#{not (dailyDailyBean.objeto.tipo eq '0')}"
+                                                         requiredMessage="El campo periodicidad es obligatorio"
+                                                         disabled="#{dailyDailyBean.objeto.tipo eq '0'}">
                                             <f:selectItem itemLabel="--" itemValue="" />
                                             <f:selectItems value="#{dailyDailyBean.listaPeriodicidadSelectItems}" />
                                         </p:selectOneMenu>
                                     </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Fecha Fin" for="fechaFin" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:datePicker id="fechaFin" value="#{dailyDailyBean.objeto.fechaFin}" pattern="dd/MM/yyyy" monthNavigator="true" yearNavigator="true"  showIcon="true" />
+
+                                    </p:column>
                                 </p:row>
+
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-4">
                                         <p:outputLabel value="Dias" for="dias" />
                                     </p:column>
                                     <p:column class="ui-g-8">
-                                        <p:selectManyCheckbox id="dias" value="#{dailyDailyBean.diasSeleccionados}" layout="lineDirection" required="true" requiredMessage="Es necesario seleccionar al menos un dia">
+                                        <p:selectManyCheckbox id="dias" value="#{dailyDailyBean.diasSeleccionados}" layout="lineDirection" required="#{not (dailyDailyBean.objeto.periodicidad eq '1' or dailyDailyBean.objeto.tipo eq '0')}" requiredMessage="Es necesario seleccionar al menos un dia" disabled="#{dailyDailyBean.objeto.tipo eq '0'}">
                                             <f:selectItems value="#{dailyDailyBean.listaDiasSelectItems}" />
                                         </p:selectManyCheckbox>
                                     </p:column>
@@ -341,24 +394,45 @@
                                 </p:row>
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-4">
-                                        <p:outputLabel value="Periodicidad" for="periodicidad" />
+                                        <p:outputLabel value="Tipo" for="tipo" />
                                     </p:column>
                                     <p:column class="ui-g-8">
-                                        <p:selectOneMenu id="periodicidad" 
+                                        <p:selectOneMenu id="tipo" label="Tipo" value="#{dailyDailyBean.objeto.tipo}" editable="fase"  required="true" filter="true" filterMatchMode="contains" style="width: 99%">
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true"/>
+                                            <f:selectItem itemLabel="Daily " itemValue="#{0}"/>
+                                            <f:selectItem itemLabel="Reunión " itemValue="#{1}"/>
+                                            <p:ajax event="change" process="@this" listener="#{dailyDailyBean.onTipoChange}" update="periodicidad diasEditar" />
+                                        </p:selectOneMenu>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Periodicidad" for="periodicidad" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:selectOneMenu id="periodicidad" style=" width: 100%;"
                                                          value="#{dailyDailyBean.objeto.periodicidad}"
-                                                         required="true" 
-                                                         requiredMessage="El campo periodicidad es obligatorio">
+                                                         required="#{not (dailyDailyBean.objeto.tipo eq '0')}" 
+                                                         requiredMessage="El campo periodicidad es obligatorio"
+                                                         disabled="#{dailyDailyBean.objeto.tipo eq '0'}">
                                             <f:selectItem itemLabel="--" itemValue="" />
                                             <f:selectItems value="#{dailyDailyBean.listaPeriodicidadSelectItems}" />
                                         </p:selectOneMenu>
                                     </p:column>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Fecha Fin" for="fechaFin" />
+                                    </p:column>
+                                    <p:column class="ui-g-4">
+                                        <p:datePicker id="fechaFin" value="#{dailyDailyBean.objeto.fechaFin}" pattern="dd/MM/yyyy" monthNavigator="true" yearNavigator="true"  showIcon="true" />
+
+                                    </p:column>   
                                 </p:row>
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-4">
                                         <p:outputLabel value="Dias" for="diasEditar"/>
                                     </p:column>
                                     <p:column class="ui-g-8">
-                                        <p:selectManyCheckbox id="diasEditar" value="#{dailyDailyBean.diasSeleccionados}" layout="lineDirection" required="true" requiredMessage="Es necesario seleccionar al menos un dia">
+                                        <p:selectManyCheckbox id="diasEditar" value="#{dailyDailyBean.diasSeleccionados}" layout="lineDirection" required="#{not (dailyDailyBean.objeto.periodicidad eq '1' or dailyDailyBean.objeto.tipo eq '0')}" requiredMessage="Es necesario seleccionar al menos un dia" disabled="#{dailyDailyBean.objeto.tipo eq '0'}">
                                             <f:selectItems value="#{dailyDailyBean.listaDiasSelectItems}" />
                                         </p:selectManyCheckbox>
                                     </p:column>

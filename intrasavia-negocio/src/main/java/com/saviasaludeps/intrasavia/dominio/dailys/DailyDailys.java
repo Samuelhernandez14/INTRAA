@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.dominio.dailys;
 import com.saviasaludeps.intrasavia.dominio.generico.Auditoria;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import java.io.Serializable;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -21,6 +22,8 @@ public class DailyDailys extends Auditoria implements Serializable {
     private Area area;
     private String nombre;
     private List<DailyDia> dailyDiasList;
+    private Integer tipo;
+    private Date fechaFin;
 
     private transient boolean registros = false;
 
@@ -49,6 +52,16 @@ public class DailyDailys extends Auditoria implements Serializable {
         this.area = area;
     }
 
+    public DailyDailys(Integer id, String periodicidad, String dias, Area area, String nombre, List<DailyDia> dailyDiasList, Integer tipo) {
+        this.id = id;
+        this.periodicidad = periodicidad;
+        this.dias = dias;
+        this.area = area;
+        this.nombre = nombre;
+        this.dailyDiasList = dailyDiasList;
+        this.tipo = tipo;
+    }
+
     public DailyDailys(Integer id, String periodicidad, String dias, Area area, String nombre, List<DailyDia> dailyDiasList) {
         this.id = id;
         this.periodicidad = periodicidad;
@@ -56,6 +69,17 @@ public class DailyDailys extends Auditoria implements Serializable {
         this.area = area;
         this.nombre = nombre;
         this.dailyDiasList = dailyDiasList;
+    }
+
+    public DailyDailys(Integer id, String periodicidad, String dias, Area area, String nombre, List<DailyDia> dailyDiasList, Integer tipo, Date fechaFin) {
+        this.id = id;
+        this.periodicidad = periodicidad;
+        this.dias = dias;
+        this.area = area;
+        this.nombre = nombre;
+        this.dailyDiasList = dailyDiasList;
+        this.tipo = tipo;
+        this.fechaFin = fechaFin;
     }
 
     public Integer getId() {
@@ -112,6 +136,40 @@ public class DailyDailys extends Auditoria implements Serializable {
 
     public void setDailyDiasList(List<DailyDia> dailyDiasList) {
         this.dailyDiasList = dailyDiasList;
+    }
+
+    public Integer getTipo() {
+        return tipo;
+    }
+
+    public void setTipo(Integer tipo) {
+        this.tipo = tipo;
+    }
+
+    public Date getFechaFin() {
+        return fechaFin;
+    }
+
+    public void setFechaFin(Date fechaFin) {
+        this.fechaFin = fechaFin;
+    }
+
+    public String getTipoString() {
+        String tipoString = " ";
+        if (null == getTipo()) {
+            tipoString = "Sin tipo";
+        } else switch (getTipo()) {
+            case 1:
+                tipoString = "Reunión";
+                break;
+            case 0:
+                tipoString = "Daily";
+                break;
+            default:
+                tipoString = "Sin tipo";
+                break;
+        }
+        return tipoString;
     }
 
     @Override

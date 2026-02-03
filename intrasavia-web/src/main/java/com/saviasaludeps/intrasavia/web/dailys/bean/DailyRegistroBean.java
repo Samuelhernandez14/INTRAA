@@ -225,7 +225,7 @@ public class DailyRegistroBean extends Url {
             this.tareasSeleccionadas = new ArrayList<>();
             this.dailyTarea = new DailyTarea();
             this.habilitarGuardado = true;
-            FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "ÉXITO", "Se agregaron los registros de manera exitosa"));
+            FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "ÉXITO", "Se agregaron uno o más registros de manera exitosa."));
         }
         procesoFinal();
     }

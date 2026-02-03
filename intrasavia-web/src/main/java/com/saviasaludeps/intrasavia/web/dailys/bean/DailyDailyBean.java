@@ -1046,6 +1046,40 @@ public class DailyDailyBean extends Url {
         periodicidad.put(String.valueOf(ANUAL), "Anual");
     }
 
+    public void onTipoChange() {
+        try {
+            if (objeto != null && objeto.getTipo() != null && objeto.getTipo().intValue() == 0) {
+                // Set defaults for Daily: periodicidad = Diaria, dias = Lunes-Viernes
+                objeto.setPeriodicidad(String.valueOf(DIARIA));
+
+                List<String> seleccionados = new ArrayList<>();
+                seleccionados.add(String.valueOf(LUNES));
+                seleccionados.add(String.valueOf(MARTES));
+                seleccionados.add(String.valueOf(MIERCOLES));
+                seleccionados.add(String.valueOf(JUEVES));
+                seleccionados.add(String.valueOf(VIERNES));
+                setDiasSeleccionados(seleccionados);
+
+                // Ensure objeto.dias reflects the selection
+                objeto.setDias("12345");
+
+                // Clear any staged days to avoid stale data when switching to Daily
+                if (diasNuevos != null) {
+                    diasNuevos = new ArrayList<>();
+                }
+                if (diasEliminar != null) {
+                    diasEliminar = new ArrayList<>();
+                }
+                if (listaDias != null) {
+                    listaDias.clear();
+                }
+            }
+            PrimeFaces.current().ajax().update("frmCrear:periodicidad", "frmCrear:dias", "frmEditar:periodicidadEditar", "frmEditar:diasEditar");
+        } catch (Exception e) {
+            // ignore
+        }
+    }
+
     public List<String> getDiasSeleccionados() {
         List<String> seleccionados = new ArrayList<>();
         if (objeto != null && objeto.getDias() != null && !objeto.getDias().isEmpty()) {

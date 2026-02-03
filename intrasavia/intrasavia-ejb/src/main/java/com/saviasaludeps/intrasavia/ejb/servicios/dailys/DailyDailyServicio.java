@@ -175,6 +175,8 @@ public class DailyDailyServicio extends GenericoServicio implements DailyDailyLo
                     + " periodicidad = :periodicidad, "
                     + " dias = :dias, "
                     + " intAreasId = :intAreasId, "
+                    + " tipo = :tipo, "
+                    + " fechaFin =:fechaFin, "
                     + " usuarioModifica = :usuarioModifica, "
                     + " terminalModifica = :terminalModifica, "
                     + " fechaHoraModifica = :fechaHoraModifica, "
@@ -187,6 +189,8 @@ public class DailyDailyServicio extends GenericoServicio implements DailyDailyLo
             query.setParameter("dias", obj.getDias());
             IntAreas area = getEntityManager().find(IntAreas.class, obj.getArea().getId());
             query.setParameter("intAreasId", area);
+            query.setParameter("tipo", obj.getTipo());
+            query.setParameter("fechaFin", obj.getFechaFin());
 
             query.setParameter("usuarioModifica", obj.getUsuarioModifica());
             query.setParameter("terminalModifica", obj.getTerminalModifica());
@@ -233,6 +237,8 @@ public class DailyDailyServicio extends GenericoServicio implements DailyDailyLo
         if (per.getIntAreasId() != null) {
             obj.setArea(castEntidadNegocio(per.getIntAreasId()));
         }
+        obj.setTipo(per.getTipo());
+        obj.setFechaFin(per.getFechaFin());
         obj.setPeriodicidad(per.getPeriodicidad());
         obj.setFechaHoraCrea(per.getFechaHoraCrea());
         obj.setTerminalCrea(per.getTerminalCrea());
@@ -276,6 +282,8 @@ public class DailyDailyServicio extends GenericoServicio implements DailyDailyLo
             per.setIntAreasId(area);
         }
 
+        per.setTipo(obj.getTipo());
+        per.setFechaFin(obj.getFechaFin());
         // Campos de auditoría
         per.setUsuarioCrea(obj.getUsuarioCrea());
         per.setTerminalCrea(obj.getTerminalCrea());
