@@ -15,4 +15,7 @@ public interface DailyDailyServicioIface {
     void Accion(DailyDailyBean bean);
     
     void cargaInial(DailyDailyBean bean);
+
+    // Devuelve true si la fecha es hábil (no está marcada como no hábil en el calendario)
+    boolean esDiaHabil(java.util.Date fecha);
 }

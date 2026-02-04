@@ -129,6 +129,11 @@
                                                    itemLabel="#{t.nombre}" itemValue="#{t}" /> 
                                     <!-- Detectar cambio -->
                                     <p:ajax event="change" listener="#{dailyRegistroBean.onCampoChange}" update="botonesPanel"/>
+                                    <!-- Seleccionar / deseleccionar TODOS -->
+                                    <p:ajax event="toggleSelect"
+                                            process="@this"
+                                            listener="#{dailyRegistroBean.onToggleSelect}"
+                                            update="botonesPanel"/>
                                 </p:selectCheckboxMenu>
 
                                 <!-- Single select para EDITAR registro -->
@@ -156,18 +161,15 @@
                                                  title="Agregar nueva tarea" 
                                                  style="width: 20px; margin-left: 5px; height: 25px; align-items: center;"/>
 
-                                <p:commandButton icon="pi pi-check-circle"                                          
-                                                 styleClass="ui-button-success btn-icono"
-                                                 actionListener="#{dailyRegistroBean.solicitarFinalizarTarea}"
-                                                 title="Finalizar Tarea" 
-                                                 style="width: 20px; margin-left: 5px; height: 25px;"/>
+                                <p:commandButton icon="pi pi-check-circle" 
+                                                 title="Finalizar tarea"
+                                                 styleClass="ui-button-success btn-icono" 
+                                                 actionListener="#{dailyRegistroBean.finalizarTareasDirecto()}"
+                                                 process="@this"
+                                                 style="width: 20px; margin-left: 5px; height: 25px;"
+                                                 />
 
-                                <!-- Dialogo de confirmación para finalizar -->
-                                <p:confirmDialog widgetVar="confirmFinalizar" id="confirmFinalizarDlg" header="Confirmación" >
-                                    <h:outputText value="#{dailyRegistroBean.mensajeConfirmacionFinalizar}" />
-                                    <p:commandButton value="Sí" actionListener="#{dailyRegistroBean.confirmarFinalizar}" update="frmRegistros" styleClass="btn-azul" />
-                                    <p:commandButton value="No" onclick="PF('confirmFinalizar').hide();" type="button" styleClass="btn-rojo"/>
-                                </p:confirmDialog>
+
                             </p:outputPanel>
                             <p:inputTextarea id="Descripcion" value="#{dailyRegistroBean.objeto.descripcion}" disabled="#{!dailyRegistroBean.puedeCrearRegistros()}">
                             </p:inputTextarea>

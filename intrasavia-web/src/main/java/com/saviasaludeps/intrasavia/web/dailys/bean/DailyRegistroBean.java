@@ -214,7 +214,7 @@ public class DailyRegistroBean extends Url {
 
         if (todasValidas && !super.isError()) {
             // Si el usuario confirmó finalizar antes de guardar, aplicar finalización ahora
-            if (this.finalizarSolicitado && this.tareasAFinalizar != null && !this.tareasAFinalizar.isEmpty()) {
+            if (this.tareasAFinalizar != null && !this.tareasAFinalizar.isEmpty()) {
                 getDailyRegistroServicio().finalizarTareas(this);
                 // limpiar flags
                 this.finalizarSolicitado = false;
@@ -325,58 +325,36 @@ public class DailyRegistroBean extends Url {
         PrimeFaces.current().ajax().update("frmRegistros");
     }
 
-    /**
-     * Solicita confirmación para finalizar tarea(s). Si hay múltiples tareas
-     * seleccionadas se pregunta si se desean finalizar todas, si hay sólo una
-     * tarea (en edición) se pregunta si se desea finalizar la tarea
-     * seleccionada.
-     */
-    public void solicitarFinalizarTarea() {
-        // Determinar si hay selecciones múltiples (creación) o single (edición)
-        int count = 0;
-        if (tareasSeleccionadas != null) {
-            count = tareasSeleccionadas.size();
-        }
-        if (count > 1) {
-            mensajeConfirmacionFinalizar = "¿Desea finalizar las " + count + " tareas seleccionadas?";
-        } else if (count == 1) {
-            mensajeConfirmacionFinalizar = "¿Desea finalizar la tarea '" + tareasSeleccionadas.get(0).getNombre() + "'?";
-        } else if (objeto != null && objeto.getHice() != null) {
-            mensajeConfirmacionFinalizar = "¿Desea finalizar la tarea '" + objeto.getHice().getNombre() + "'?";
-        } else {
-            FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "ADVERTENCIA", "Debe seleccionar al menos una tarea para finalizar."));
+    public void finalizarTareasDirecto() {
+
+        if (tareasSeleccionadas == null || tareasSeleccionadas.isEmpty()) {
+            FacesContext.getCurrentInstance().addMessage(
+                    null,
+                    new FacesMessage(FacesMessage.SEVERITY_WARN,
+                            "ADVERTENCIA",
+                            "Debe seleccionar al menos una tarea para finalizar")
+            );
             generarMensajes();
             return;
         }
 
-        // Mostrar dialogo de confirmación
-        PrimeFaces.current().ajax().update("frmRegistros:confirmFinalizarDlg");
-        PrimeFaces.current().executeScript("PF('confirmFinalizar').show();");
-    }
-
-    /**
-     * Ejecuta la finalización después de la confirmación
-     */
-    public void confirmarFinalizar() {
-        // Al confirmar, marcamos la intención de finalizar y guardamos la lista para aplicarla AL GUARDAR
-        if (tareasSeleccionadas != null && !tareasSeleccionadas.isEmpty()) {
-            tareasAFinalizar = new ArrayList<>(tareasSeleccionadas);
-        } else if (objeto != null && objeto.getHice() != null) {
+        // Inicializar lista si es null
+        if (tareasAFinalizar == null) {
             tareasAFinalizar = new ArrayList<>();
-            tareasAFinalizar.add(objeto.getHice());
         } else {
-            FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "ADVERTENCIA", "No hay tareas para finalizar."));
-            generarMensajes();
-            return;
+            tareasAFinalizar.clear();
         }
 
-        // Marcar que la finalización se aplicará cuando el usuario pulse Guardar
+        tareasAFinalizar.addAll(tareasSeleccionadas);
+
+        // Marcar intención de finalizar (CLAVE)
         this.finalizarSolicitado = true;
-        this.habilitarGuardado = false; // habilitar botón Guardar
+
+        // Mantener coherencia con tu flujo
+        this.habilitarGuardado = false;
+
         addMensaje("Las tareas seleccionadas se finalizarán al guardar el registro");
         generarMensajes();
-        PrimeFaces.current().ajax().update("frmRegistros:botonesPanel");
-        PrimeFaces.current().executeScript("PF('confirmFinalizar').hide();");
     }
 
     private String mensajeConfirmacionFinalizar;
@@ -409,6 +387,14 @@ public class DailyRegistroBean extends Url {
         boolean tieneSeleccion = (tareasSeleccionadas != null && !tareasSeleccionadas.isEmpty())
                 || (objeto != null && objeto.getHice() != null);
         this.habilitarGuardado = !tieneSeleccion;
+    }
+
+    public void onToggleSelect() {
+        if (tareasSeleccionadas != null && !tareasSeleccionadas.isEmpty()) {
+            habilitarGuardado = true;
+        } else {
+            habilitarGuardado = false;
+        }
     }
 
     public void limpiarCampos() {

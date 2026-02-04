@@ -192,7 +192,6 @@
                                     </p:column>
 
                                 </p:row>
-
                             </p:panelGrid>
                         </p:panel>
                         <p:panel id="pnlDias" header="Dias">
@@ -333,7 +332,7 @@
                                                      actionListener="#{dailyDailyBean.editarDiaNuevo(obj, rowIndex)}" 
                                                      icon="pi pi-pencil" class="boton-normal btn1"
                                                      update="frmEditarDia" 
-                                                     oncomplete="PF('dialogoEditarDia').show()" />
+                                                     oncomplete="PF('dialogoEditarDia').show()" /> 
                                     <p:commandButton title="Eliminar" 
                                                      actionListener="#{dailyDailyBean.eliminarDiaNuevoPorId(obj.id)}" 
                                                      icon="pi pi-trash" class="boton-normal btn1"
@@ -469,11 +468,11 @@
                                 </p:column>
                                 <p:column style="text-align: center;" headerText="Acciones">
                                     <!-- Pendientes por guardar -->
-                                    <p:commandButton rendered="#{obj.pendienteGuardar}" title="Editar"
+                                 <!--   <p:commandButton rendered="#{obj.pendienteGuardar}" title="Editar"
                                                      icon="pi pi-pencil" class="boton-normal btn1"
                                                      update="frmEditarDia" 
                                                      actionListener="#{dailyDailyBean.editarDiaNuevo(obj, rowIndex)}" 
-                                                     oncomplete="PF('dialogoEditarDia').show()"  />
+                                                     oncomplete="PF('dialogoEditarDia').show()"  /> -->
                                     <p:commandButton title="Eliminar" 
                                                      rendered="#{obj.pendienteGuardar}" 
                                                      actionListener="#{dailyDailyBean.eliminarDiaNuevoPorId(obj.id)}" 
@@ -484,10 +483,10 @@
                                                    icon="ui-icon-alert" />
                                     </p:commandButton>
                                     <!-- Guardados -->
-                                    <p:commandButton rendered="#{!obj.pendienteGuardar}" title="Editar" icon="pi pi-pencil" class="boton-normal btn1" 
+                                  <!--   <p:commandButton rendered="#{!obj.pendienteGuardar}" title="Editar" icon="pi pi-pencil" class="boton-normal btn1" 
                                                      actionListener="#{dailyDailyBean.editarDiaGuardado(obj)}" 
                                                      update="frmEditarDia" 
-                                                     oncomplete="PF('dialogoEditarDia').show()"  />
+                                                     oncomplete="PF('dialogoEditarDia').show()"  /> -->
                                     <p:commandButton title="Eliminar2" 
                                                      rendered="#{!obj.pendienteGuardar}"
                                                      icon="pi pi-trash" class="boton-normal btn1"

@@ -12,10 +12,21 @@ import com.saviasaludeps.intrasavia.dominio.administracion.ModuloManual;
 import com.saviasaludeps.intrasavia.dominio.administracion.ModuloVersion;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.web.utilidades.Conexion;
+import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
+import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
+import com.saviasaludeps.intrasavia.dominio.dailys.DailyDailys;
+import com.saviasaludeps.intrasavia.dominio.dailys.DailyDia;
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.negocio.dailys.DailyDailyRemoto;
+import com.saviasaludeps.intrasavia.negocio.dailys.DailyDiaRemoto;
+import com.saviasaludeps.intrasavia.negocio.dailys.DailyRegistroRemoto;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.GregorianCalendar;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.faces.application.FacesMessage;
@@ -56,6 +67,8 @@ public class HomeBean extends Url implements java.io.Serializable {
     private String textoModulo;
     private transient java.util.Map<String, Modulo> moduloPorTexto = new java.util.HashMap<>();
     private List<String> listaModulosDisponibles = new ArrayList<>();
+
+    private List<String> dailysPendientesRegistro;
 
     @PostConstruct
     public void init() {
@@ -386,6 +399,113 @@ public class HomeBean extends Url implements java.io.Serializable {
 
     public void setListaModulosDisponibles(List<String> listaModulosDisponibles) {
         this.listaModulosDisponibles = listaModulosDisponibles;
+    }
+
+    
+    private boolean tienePermisoRegistros() {
+        if(listaModulosDisponibles.contains("Dailys")){
+            return true;
+        }else{
+            return false;
+        }
+    }
+
+    public List<String> getDailysPendientesRegistro() {
+        if (!tienePermisoRegistros()) {
+            dailysPendientesRegistro = new ArrayList<>();
+            return dailysPendientesRegistro;
+        }
+        
+        if (dailysPendientesRegistro != null) {
+            return dailysPendientesRegistro;
+        }
+        
+        dailysPendientesRegistro = new ArrayList<>();
+        try {
+            
+            Usuario usu = getConexion() != null ? getConexion().getUsuario() : null;
+            if (usu == null || usu.getPersona() == null || usu.getPersona().getArea() == null || usu.getId() == null) {
+                return dailysPendientesRegistro;
+            }
+            int areaId = usu.getPersona().getArea().getId();
+            int usuarioId = usu.getId();
+            Date hoy = truncarFecha(new Date());
+
+            DailyDailyRemoto dailyDailyRemoto = (DailyDailyRemoto) RemotoEJB.getEJBRemoto("DailyDailyServicio", DailyDailyRemoto.class.getName());
+            DailyDiaRemoto dailyDiaRemoto = (DailyDiaRemoto) RemotoEJB.getEJBRemoto("DailyDiaServicio", DailyDiaRemoto.class.getName());
+            DailyRegistroRemoto dailyRegistroRemoto = (DailyRegistroRemoto) RemotoEJB.getEJBRemoto("DailyRegistroServicio", DailyRegistroRemoto.class.getName());
+
+            ParamConsulta pcDaily = new ParamConsulta();
+            pcDaily.setFiltros(new HashMap<>());
+            pcDaily.getFiltros().put("area.id", String.valueOf(areaId));
+            pcDaily.setRegistrosPagina(500);
+            pcDaily.setPrimerRegistro(0);
+
+            List<DailyDailys> dailys = dailyDailyRemoto.consultarLista(pcDaily);
+            if (dailys == null) {
+                return dailysPendientesRegistro;
+            }
+
+            for (DailyDailys daily : dailys) {
+                List<DailyDia> dias = dailyDiaRemoto.consultarListaPorDaily(daily.getId());
+                if (dias == null) {
+                    continue;
+                }
+                for (DailyDia dia : dias) {
+                    if (!mismaFecha(dia.getFecha(), hoy)) {
+                        continue;
+                    }
+                    ParamConsulta pcReg = new ParamConsulta();
+                    pcReg.setFiltros(new HashMap<>());
+                    pcReg.getFiltros().put("dailyDiasId", String.valueOf(dia.getId()));
+                    pcReg.getFiltros().put("gnUsuariosId", String.valueOf(usuarioId));
+                    int cant = dailyRegistroRemoto.consultarCantidadLista(pcReg);
+                    if (cant == 0) {
+                        String nombre = daily.getNombre() != null ? daily.getNombre() : "Daily";
+                        if (!dailysPendientesRegistro.contains(nombre)) {
+                            dailysPendientesRegistro.add(nombre);
+                        }
+                        break;
+                    }
+                }
+            }
+        } catch (Exception e) {
+            dailysPendientesRegistro = new ArrayList<>();
+        }
+        return dailysPendientesRegistro;
+    }
+
+    public void setDailysPendientesRegistro(List<String> dailysPendientesRegistro) {
+        this.dailysPendientesRegistro = dailysPendientesRegistro;
+    }
+
+    public boolean isTieneDailyPendiente() {
+        if (!tienePermisoRegistros()) {
+            dailysPendientesRegistro = new ArrayList<>();
+            return false;
+        }
+        List<String> pendientes = getDailysPendientesRegistro();
+        return pendientes != null && !pendientes.isEmpty();
+    }
+
+    private static Date truncarFecha(Date fecha) {
+        if (fecha == null) {
+            return null;
+        }
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(fecha);
+        cal.set(Calendar.HOUR_OF_DAY, 0);
+        cal.set(Calendar.MINUTE, 0);
+        cal.set(Calendar.SECOND, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+        return cal.getTime();
+    }
+
+    private static boolean mismaFecha(Date a, Date b) {
+        if (a == null || b == null) {
+            return false;
+        }
+        return truncarFecha(a).equals(truncarFecha(b));
     }
 
 }

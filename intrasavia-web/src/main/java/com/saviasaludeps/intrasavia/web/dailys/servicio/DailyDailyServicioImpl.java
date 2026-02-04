@@ -558,6 +558,11 @@ public class DailyDailyServicioImpl extends AccionesBO implements DailyDailyServ
     }
 
     @Override
+    public boolean esDiaHabil(Date fecha) {
+        return isDiaHabil(fecha);
+    }
+
+    @Override
     public void cargaInial(DailyDailyBean bean) {
         try {
             //CARGAR AREAS
