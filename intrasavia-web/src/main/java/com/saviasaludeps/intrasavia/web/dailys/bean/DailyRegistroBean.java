@@ -143,6 +143,11 @@ public class DailyRegistroBean extends Url {
         dailyTarea = new DailyTarea();
     }
 
+  
+    public boolean isTieneTareasPendientes() {
+        return listaTareas != null && !listaTareas.isEmpty();
+    }
+
     public boolean canFinalizar() {
         boolean tieneSeleccion = (tareasSeleccionadas != null && !tareasSeleccionadas.isEmpty())
                 || (objeto != null && objeto.getHice() != null);

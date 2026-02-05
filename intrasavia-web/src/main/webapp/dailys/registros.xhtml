@@ -79,6 +79,7 @@
                                                  value="#{dailyRegistroBean.dailySeleccionado}"
                                                  filter="true" 
                                                  converter="javax.faces.Integer"
+                                                 disabled="#{dailyRegistroBean.tieneTareasPendientes}"
                                                  filterMatchMode="contains" style="width: 100%">
                                     <f:selectItem itemLabel="--" itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{dailyRegistroBean.listaDailys}" 
@@ -97,6 +98,7 @@
                                 <p:datePicker id="selectDia"
                                               value="#{dailyRegistroBean.fechaSeleccionada}"
                                               pattern="dd/MM/yyyy" monthNavigator="true" yearNavigator="true"
+                                              disabled="#{dailyRegistroBean.tieneTareasPendientes}"
                                               >
                                     <p:ajax event="dateSelect"
                                             update="panelTabla mensajeWrapper"
