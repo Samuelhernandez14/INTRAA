@@ -391,9 +391,9 @@ public class DailyRegistroBean extends Url {
 
     public void onToggleSelect() {
         if (tareasSeleccionadas != null && !tareasSeleccionadas.isEmpty()) {
-            habilitarGuardado = true;
-        } else {
             habilitarGuardado = false;
+        } else {
+            habilitarGuardado = true;
         }
     }
 
