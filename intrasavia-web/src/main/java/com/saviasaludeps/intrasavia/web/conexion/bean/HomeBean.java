@@ -316,7 +316,6 @@ public class HomeBean extends Url implements java.io.Serializable {
         try {
             externalContext.redirect("/intrasavia/home.faces");
         } catch (IOException ex) {
-            //TODO capturar error y mandar mensaje
         }
     }
 
@@ -402,12 +401,37 @@ public class HomeBean extends Url implements java.io.Serializable {
     }
 
     
+    
     private boolean tienePermisoRegistros() {
-        if(listaModulosDisponibles.contains("Dailys")){
-            return true;
-        }else{
+        if (getConexion() == null || getConexion().getModulos() == null) {
             return false;
         }
+
+       
+        Usuario usu = getConexion().getUsuario();
+        if (usu == null || usu.getPersona() == null || !usu.getPersona().isModProyectos()) {
+            return false;
+        }
+
+    
+        for (Modulo mod : getConexion().getModulos()) {
+            if (mod != null && mod.getId() != null && mod.getId() == Modulo.ID_DAILY_REGISTROS) {
+              
+                if (mod.isListarPermiso()
+                        || mod.isVerPermiso()
+                        || mod.isCrearPermiso()
+                        || mod.isEditarPermiso()
+                        || mod.isBorrarPermiso()) {
+                    return true;
+                }
+
+            
+                return false;
+            }
+        }
+
+    
+        return false;
     }
 
     public List<String> getDailysPendientesRegistro() {
