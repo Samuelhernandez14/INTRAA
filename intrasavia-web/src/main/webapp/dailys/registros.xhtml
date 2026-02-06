@@ -79,7 +79,6 @@
                                                  value="#{dailyRegistroBean.dailySeleccionado}"
                                                  filter="true" 
                                                  converter="javax.faces.Integer"
-                                                 disabled="#{dailyRegistroBean.tieneTareasPendientes}"
                                                  filterMatchMode="contains" style="width: 100%">
                                     <f:selectItem itemLabel="--" itemValue="#{null}" noSelectionOption="true"/>
                                     <f:selectItems value="#{dailyRegistroBean.listaDailys}" 
@@ -98,7 +97,6 @@
                                 <p:datePicker id="selectDia"
                                               value="#{dailyRegistroBean.fechaSeleccionada}"
                                               pattern="dd/MM/yyyy" monthNavigator="true" yearNavigator="true"
-                                              disabled="#{dailyRegistroBean.tieneTareasPendientes}"
                                               >
                                     <p:ajax event="dateSelect"
                                             update="panelTabla mensajeWrapper"
@@ -431,8 +429,9 @@
                                                   value="#{dailyRegistroBean.dailyTarea.fechaInicio}"
                                                   pattern="dd/MM/yyyy"
                                                   required="true"
-                                                  requiredMessage="La fecha de inicio es obligatoria"
-                                                  />
+                                                  requiredMessage="La fecha de inicio es obligatoria">
+                                        <p:ajax event="dateSelect" update="fechaFin"/>
+                                    </p:datePicker>
                                 </p:column>
 
                                 <p:column class="ui-widget-header ui-g-2">
@@ -444,6 +443,8 @@
                                     <p:datePicker id="fechaFin" 
                                                   value="#{dailyRegistroBean.dailyTarea.fechaFin}"
                                                   pattern="dd/MM/yyyy"
+                                                  validator="#{dailyRegistroBean.validarFechaFinTarea}"
+                                                  mindate="#{dailyRegistroBean.dailyTarea.fechaInicio}"
                                                   />
                                 </p:column>
 

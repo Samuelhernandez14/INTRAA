@@ -25,7 +25,9 @@ import javax.annotation.PostConstruct;
 import javax.faces.application.FacesMessage;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
+import javax.faces.component.UIComponent;
 import javax.faces.context.FacesContext;
+import javax.faces.validator.ValidatorException;
 import org.primefaces.PrimeFaces;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
@@ -143,6 +145,22 @@ public class DailyRegistroBean extends Url {
         dailyTarea = new DailyTarea();
     }
 
+    /**
+     * Valida que la fecha fin de la tarea no sea anterior a la fecha inicio.
+     * Se usa en el diálogo "Crear Tarea".
+     */
+    public void validarFechaFinTarea(FacesContext context, UIComponent component, Object value) throws ValidatorException {
+        Date fechaFin = (Date) value;
+        Date fechaInicio = (dailyTarea != null) ? dailyTarea.getFechaInicio() : null;
+
+        if (fechaFin != null && fechaInicio != null && fechaFin.before(fechaInicio)) {
+            throw new ValidatorException(
+                    new FacesMessage(FacesMessage.SEVERITY_ERROR,
+                            "La fecha fin no puede ser anterior a la fecha inicio.",
+                            null));
+        }
+    }
+
     public boolean canFinalizar() {
         boolean tieneSeleccion = (tareasSeleccionadas != null && !tareasSeleccionadas.isEmpty())
                 || (objeto != null && objeto.getHice() != null);
@@ -158,20 +176,6 @@ public class DailyRegistroBean extends Url {
         super.setAccion(ACCION_ADICIONAL_1);
         getDailyRegistroServicio().Accion(this);
         procesoFinal();
-
-        // Tras crear la tarea, agregarla a las seleccionadas para facilitar uso inmediato
-        if (tareaRecienCreada != null) {
-            // si algo externo puso tareaRecienCreada, añadirla
-            if (tareasSeleccionadas == null) {
-                tareasSeleccionadas = new ArrayList<>();
-            }
-            tareasSeleccionadas.add(tareaRecienCreada);
-        } else if (objeto != null && objeto.getHice() != null) {
-            if (tareasSeleccionadas == null) {
-                tareasSeleccionadas = new ArrayList<>();
-            }
-            tareasSeleccionadas.add(objeto.getHice());
-        }
         PrimeFaces.current().ajax().update("frmRegistros:HiceMultiple");
     }
 

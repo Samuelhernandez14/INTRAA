@@ -197,7 +197,7 @@
                         <p:panel id="pnlDias" header="Dias">
 
                             <p:dataTable
-                                var="obj" value="#{dailyDailyBean.objeto.dailyDiasList}" rowKey="#{obj.id}"   rowIndexVar="rowIndex"
+                                var="obj" value="#{dailyDailyBean.dailyDiasOrdenadosEditar}" rowKey="#{obj.id}"   rowIndexVar="rowIndex"
                                 styleClass="tablaNueva"
                                 paginator="true" rows="10"
                                 emptyMessage="No se encontraron registros"
@@ -287,7 +287,13 @@
                                         <p:outputLabel value="Fecha Fin" for="fechaFin" />
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:datePicker id="fechaFin" value="#{dailyDailyBean.objeto.fechaFin}" pattern="dd/MM/yyyy" monthNavigator="true" yearNavigator="true"  showIcon="true" />
+                                        <p:datePicker id="fechaFin"
+                                                      value="#{dailyDailyBean.objeto.fechaFin}"
+                                                      pattern="dd/MM/yyyy"
+                                                      monthNavigator="true"
+                                                      yearNavigator="true"
+                                                      showIcon="true"
+                                                       mindate="#{dailyDailyBean.fechaMinimaFin}" />
 
                                     </p:column>
                                 </p:row>
@@ -424,7 +430,13 @@
                                         <p:outputLabel value="Fecha Fin" for="fechaFin" />
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:datePicker id="fechaFin" value="#{dailyDailyBean.objeto.fechaFin}" pattern="dd/MM/yyyy" monthNavigator="true" yearNavigator="true"  showIcon="true" />
+                                        <p:datePicker id="fechaFin"
+                                                      value="#{dailyDailyBean.objeto.fechaFin}"
+                                                      pattern="dd/MM/yyyy"
+                                                      monthNavigator="true"
+                                                      yearNavigator="true"
+                                                      showIcon="true"
+                                                      mindate="#{dailyDailyBean.fechaMinimaFin}" />
 
                                     </p:column>   
                                 </p:row>
@@ -447,7 +459,7 @@
                                 </f:facet>
                             </p:toolbar>
                             <p:dataTable
-                                var="obj" value="#{dailyDailyBean.objeto.dailyDiasList}" rowKey="#{obj.id}"   rowIndexVar="rowIndex"
+                                var="obj" value="#{dailyDailyBean.getDailyDiasOrdenadosEditar()}" rowKey="#{obj.id}"   rowIndexVar="rowIndex"
                                 styleClass="tablaNueva"
                                 paginator="true" rows="30"
                                 emptyMessage="No se encontraron registros"

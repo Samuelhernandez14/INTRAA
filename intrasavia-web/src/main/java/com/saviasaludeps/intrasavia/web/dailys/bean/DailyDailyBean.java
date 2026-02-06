@@ -16,6 +16,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -78,6 +79,15 @@ public class DailyDailyBean extends Url {
     private HashMap<String, String> dias;
     private HashMap<String, String> periodicidad;
     private int indiceDiaNuevoEnEdicion = -1;
+
+    public Date getFechaMinimaFin() {
+        Calendar cal = Calendar.getInstance();
+        cal.set(Calendar.HOUR_OF_DAY, 0);
+        cal.set(Calendar.MINUTE, 0);
+        cal.set(Calendar.SECOND, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+        return cal.getTime();
+    }
 
     public DailyDailyBean() {
         this.objeto = new DailyDailys();
@@ -770,8 +780,16 @@ public class DailyDailyBean extends Url {
 
             diasEliminar.add(diaAEliminar);
 
+            // Eliminar de la lista de días gestionada en memoria
             if (listaDias != null) {
                 listaDias.remove(diaAEliminar);
+            }
+
+            // Eliminar también del objeto principal para que la tabla de pnlDias
+            // (value="#{dailyDailyBean.objeto.dailyDiasList}") se actualice de inmediato
+            if (objeto != null && objeto.getDailyDiasList() != null) {
+                objeto.getDailyDiasList().removeIf(d -> d != null && d.getId() != null
+                        && d.getId().equals(diaAEliminar.getId()));
             }
 
             if (getParamConsultaDias() != null) {
@@ -788,6 +806,55 @@ public class DailyDailyBean extends Url {
         } catch (Exception e) {
             addError("Error al eliminar día: " + e.getMessage());
         }
+    }
+
+
+    public List<DailyDia> getDailyDiasOrdenadosEditar() {
+        if (objeto == null || objeto.getDailyDiasList() == null) {
+            return new ArrayList<>();
+        }
+
+        List<DailyDia> copia = new ArrayList<>(objeto.getDailyDiasList());
+        Collections.sort(copia, (d1, d2) -> {
+            boolean p1 = d1 != null && d1.isPendienteGuardar();
+            boolean p2 = d2 != null && d2.isPendienteGuardar();
+
+            // Pendientes por guardar primero
+            if (p1 != p2) {
+                return p1 ? -1 : 1;
+            }
+
+            // Si ambos son pendientes, el último agregado debe ir de primero.
+            // Los días nuevos se crean con id negativo: -1, -2, -3... (entre más negativo, más reciente).
+            if (p1 && p2) {
+                Integer id1 = (d1 != null) ? d1.getId() : null;
+                Integer id2 = (d2 != null) ? d2.getId() : null;
+                if (id1 != null && id2 != null) {
+                    // ascendente: -3, -2, -1  => el más reciente (más negativo) queda primero
+                    return id1.compareTo(id2);
+                }
+                if (id1 == null && id2 == null) {
+                    return 0;
+                }
+                return (id1 == null) ? 1 : -1;
+            }
+
+            Date f1 = (d1 != null) ? d1.getFecha() : null;
+            Date f2 = (d2 != null) ? d2.getFecha() : null;
+
+            if (f1 == null && f2 == null) {
+                return 0;
+            }
+            if (f1 == null) {
+                return 1;
+            }
+            if (f2 == null) {
+                return -1;
+            }
+            return f1.compareTo(f2);
+        });
+
+        return copia;
     }
 
     private void actualizarTablas() {
