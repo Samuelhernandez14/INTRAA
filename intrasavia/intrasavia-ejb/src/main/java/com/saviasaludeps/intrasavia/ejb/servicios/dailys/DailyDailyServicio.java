@@ -55,6 +55,9 @@ public class DailyDailyServicio extends GenericoServicio implements DailyDailyLo
                         case "dias":
                             strQuery += construirFiltroDias(e.getValue());
                             break;
+                        case "tipo":
+                            strQuery += "AND d.tipo LIKE '%" + (String) e.getValue() + "%' ";
+                            break;
                     }
                 }
             }
@@ -98,6 +101,10 @@ public class DailyDailyServicio extends GenericoServicio implements DailyDailyLo
                         case "dias":
                             strQuery += construirFiltroDias(e.getValue());
                             break;
+                        case "tipo":
+                            strQuery += "AND d.tipo LIKE '%" + (String) e.getValue() + "%' ";
+                            break;
+
                     }
                 }
             }
@@ -260,8 +267,8 @@ public class DailyDailyServicio extends GenericoServicio implements DailyDailyLo
         return obj;
 
     }
-    
-    public static Persona castEntidadNegocio(IntPersonas per){
+
+    public static Persona castEntidadNegocio(IntPersonas per) {
         Persona obj = new Persona();
         obj.setId(per.getId());
         obj.setNombreCompleto(per.getNombreCompleto());
