@@ -105,6 +105,27 @@
                             </p:column>
 
                         </p:row>
+                        <p:row rendered="#{dailyRegistroBean.accionAdicional2}">
+                            <p:column class="ui-g-2 ui-widget-header" style="margin-left: -20px">
+                                <p:outputLabel value="Usuario" for="selectUsuario"/>
+                            </p:column>
+                            <p:column class="ui-g-10" colspan="3">
+                                <p:selectOneMenu id="selectUsuario"
+                                                 value="#{dailyRegistroBean.usuarioFiltroId}"
+                                                 filter="true"
+                                                 filterMatchMode="contains"
+                                                 style="width: 100%">
+                                    <f:selectItem itemLabel="-- Todos --" itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{dailyRegistroBean.listaPersonasArea}"
+                                                   var="p"
+                                                   itemLabel="#{p.nombreCompleto}"
+                                                   itemValue="#{p.usuario.id}"/>
+                                    <p:ajax event="change"
+                                            update="panelTabla mensajeWrapper"
+                                            listener="#{dailyRegistroBean.refrescar}" />
+                                </p:selectOneMenu>
+                            </p:column>
+                        </p:row>
                     </p:panelGrid>
                 </p:panel>
 

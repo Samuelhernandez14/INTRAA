@@ -9,10 +9,12 @@ import com.saviasaludeps.intrasavia.dominio.dailys.DailyDia;
 import com.saviasaludeps.intrasavia.dominio.dailys.DailyRegistro;
 import com.saviasaludeps.intrasavia.dominio.dailys.DailyTarea;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.negocio.dailys.DailyDailyRemoto;
 import com.saviasaludeps.intrasavia.negocio.dailys.DailyDiaRemoto;
 import com.saviasaludeps.intrasavia.negocio.dailys.DailyRegistroRemoto;
 import com.saviasaludeps.intrasavia.negocio.dailys.DailyTareaRemoto;
+import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.web.dailys.bean.DailyRegistroBean;
 import com.saviasaludeps.intrasavia.web.utilidades.AccionesBO;
 import com.saviasaludeps.intrasavia.web.utilidades.RemotoEJB;
@@ -44,10 +46,14 @@ public class DailyRegistroServicioImpl extends AccionesBO implements DailyRegist
         return (DailyTareaRemoto) RemotoEJB.getEJBRemoto("DailyTareaServicio", DailyTareaRemoto.class.getName());
     }
 
+    private PersonaRemoto getPersonaRemoto() throws Exception {
+        return (PersonaRemoto) RemotoEJB.getEJBRemoto("PersonaServicio", PersonaRemoto.class.getName());
+    }
+
     @Override
     public void Accion(DailyRegistroBean bean) {
         if (super.ValidarSesion(bean)) {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 switch (bean.getAccion()) {
+            switch (bean.getAccion()) {
                 case Url.ACCION_LISTAR:
                     listar(bean);
                     break;
@@ -82,9 +88,20 @@ private void listar(DailyRegistroBean bean) {
         try {
             int diaSeleccionado = bean.getDiaSeleccionado();
             String dia = String.valueOf(diaSeleccionado);
-            if (super.ValidarSesion(bean) && !bean.isAccionAdicional2()) {
-                String usuario = bean.getConexion().getUsuario().getId().toString();
-                bean.getParamConsulta().getFiltros().put("gnUsuariosId", usuario);
+            if (super.ValidarSesion(bean)) {
+                // Si NO tiene privilegio adicional 2, siempre filtrar por el usuario logueado
+                if (!bean.isAccionAdicional2()) {
+                    String usuario = bean.getConexion().getUsuario().getId().toString();
+                    bean.getParamConsulta().getFiltros().put("gnUsuariosId", usuario);
+                } else {
+                    // Si tiene privilegio adicional 2, permitir filtrar por usuario seleccionado
+                    if (bean.getUsuarioFiltroId() != null) {
+                        bean.getParamConsulta().getFiltros().put("gnUsuariosId", bean.getUsuarioFiltroId().toString());
+                    } else {
+                        // sin filtro de usuario: mostrar todos los usuarios (del día seleccionado)
+                        bean.getParamConsulta().getFiltros().remove("gnUsuariosId");
+                    }
+                }
             }
 
             bean.getParamConsulta().getFiltros().put("dailyDiasId", dia);
@@ -361,6 +378,18 @@ private void listar(DailyRegistroBean bean) {
                 hashDias.put(dias.getId(), dias);
             }
             bean.setHashDias(hashDias);
+
+            try {
+                Integer areaId = bean.getConexion().getUsuario().getPersona().getArea().getId(); 
+                Integer[] areasId = new Integer[]{areaId};
+                List<Persona> personasArea = new ArrayList<>();
+                personasArea.addAll(getPersonaRemoto().consultarTodasPorArea(
+                        areasId
+                ));
+                bean.setListaPersonasArea(personasArea);
+            } catch (Exception exPers) {
+                bean.setListaPersonasArea(new ArrayList<>());
+            }
         } catch (Exception ex) {
             bean.addError("Error cargando dailys: " + ex.getMessage());
 

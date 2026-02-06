@@ -10,6 +10,7 @@ import com.saviasaludeps.intrasavia.dominio.dailys.DailyDia;
 import com.saviasaludeps.intrasavia.dominio.dailys.DailyRegistro;
 import com.saviasaludeps.intrasavia.dominio.dailys.DailyTarea;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.web.dailys.servicio.DailyRegistroServicioIface;
 import com.saviasaludeps.intrasavia.web.dailys.servicio.DailyTareaServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
@@ -72,6 +73,10 @@ public class DailyRegistroBean extends Url {
     private int diaSeleccionado;
     private List<DailyDia> dias;
     private Date fechaSeleccionada;
+
+    // Filtro por usuario (solo para quienes tienen privilegio adicional 2 / ver otros usuarios)
+    private List<Persona> listaPersonasArea;
+    private Integer usuarioFiltroId; // id de GnUsuarios asociado a la persona seleccionada
 
     private boolean agregarRegistro = false;
     private boolean isLider = false;
@@ -818,6 +823,22 @@ public class DailyRegistroBean extends Url {
 
     public void setDailyDias(DailyDia dailyDias) {
         this.dailyDias = dailyDias;
+    }
+
+    public List<Persona> getListaPersonasArea() {
+        return listaPersonasArea;
+    }
+
+    public void setListaPersonasArea(List<Persona> listaPersonasArea) {
+        this.listaPersonasArea = listaPersonasArea;
+    }
+
+    public Integer getUsuarioFiltroId() {
+        return usuarioFiltroId;
+    }
+
+    public void setUsuarioFiltroId(Integer usuarioFiltroId) {
+        this.usuarioFiltroId = usuarioFiltroId;
     }
 
     public int getDiaSeleccionado() {
