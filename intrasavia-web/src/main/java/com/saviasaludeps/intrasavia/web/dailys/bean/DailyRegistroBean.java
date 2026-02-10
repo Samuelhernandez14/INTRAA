@@ -773,6 +773,31 @@ public class DailyRegistroBean extends Url {
         this.dailyTarea = dailyTarea;
     }
 
+    /**
+     * Indica si la tarea asociada a un registro pertenece al usuario logueado.
+     * Se valida contra la persona de la tarea y la persona de la conexión.
+     */
+    public boolean esTareaDelUsuario(DailyRegistro registro) {
+        try {
+            if (registro == null || registro.getHice() == null
+                    || registro.getHice().getPersona() == null
+                    || registro.getHice().getPersona().getId() == null) {
+                return false;
+            }
+            if (getConexion() == null
+                    || getConexion().getUsuario() == null
+                    || getConexion().getUsuario().getPersona() == null
+                    || getConexion().getUsuario().getPersona().getId() == null) {
+                return false;
+            }
+            Integer personaTareaId = registro.getHice().getPersona().getId();
+            Integer personaUsuarioId = getConexion().getUsuario().getPersona().getId();
+            return Objects.equals(personaTareaId, personaUsuarioId);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     public List<DailyDailys> getListaDailys() {
         return listaDailys;
     }

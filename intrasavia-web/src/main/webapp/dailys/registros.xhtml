@@ -298,7 +298,10 @@
                                 <!-- Finalizar tarea asociada al registro (solo si no está finalizada) -->
                                 <p:commandButton icon="pi pi-check-circle"
                                                  title="Finalizar tarea"
-                                                 rendered="#{dailyRegistroBean.puedeCrearRegistros() and obj.hice != null and obj.hice.estado == 0}"
+                                                 rendered="#{dailyRegistroBean.puedeCrearRegistros()
+                                                             and obj.hice != null
+                                                             and obj.hice.estado == 0
+                                                             and dailyRegistroBean.esTareaDelUsuario(obj)}"
                                                  actionListener="#{dailyRegistroBean.finalizarTareaIndividual(obj)}"
                                                  update="frmRegistros:tablaRegistros"
                                                  class="boton-normal btn1">
