@@ -187,7 +187,7 @@
                                     </p:column>
                                     <p:column class="ui-g-4">
                                         <p:outputLabel value="#{dailyDailyBean.objeto.fechaFin}">
-                                              <f:convertDateTime pattern="yyyy-MM-dd" />
+                                            <f:convertDateTime pattern="yyyy-MM-dd" />
                                         </p:outputLabel>
                                     </p:column>
 
@@ -241,7 +241,7 @@
                                         <p:outputLabel value="Nombre" for="nombre"/>
                                     </p:column>
                                     <p:column class="ui-g-8">
-                                        <p:inputText id="nombre" value="#{dailyDailyBean.objeto.nombre}" required="true" requiredMessage="El campo Nombre es requerido" size="128"/>
+                                        <p:inputText id="nombre" value="#{dailyDailyBean.objeto.nombre}" required="true" requiredMessage="El campo Nombre es requerido" maxlength="128" style=" width: 100%" />
                                     </p:column>
                                 </p:row>
                                 <p:row>
@@ -293,7 +293,7 @@
                                                       monthNavigator="true"
                                                       yearNavigator="true"
                                                       showIcon="true"
-                                                       mindate="#{dailyDailyBean.fechaMinimaFin}" />
+                                                      mindate="#{dailyDailyBean.fechaMinimaFin}" />
 
                                     </p:column>
                                 </p:row>
@@ -384,7 +384,8 @@
                                         <p:outputLabel value="Nombre" for="nombreEditar"/>
                                     </p:column>
                                     <p:column class="ui-g-8">
-                                        <p:inputTextarea style="width: 100%" id="nombreEditar" value="#{dailyDailyBean.objeto.nombre}" required="true" requiredMessage="El campo nombre es requerido"/>
+                                        <p:inputText id="nombreEditar" value="#{dailyDailyBean.objeto.nombre}" required="true" requiredMessage="El campo Nombre es requerido" maxlength="128" style=" width: 100%" />
+
                                     </p:column>
                                 </p:row>
                                 <p:row>

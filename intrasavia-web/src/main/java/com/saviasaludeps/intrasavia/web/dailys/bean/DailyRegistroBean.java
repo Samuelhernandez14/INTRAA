@@ -74,6 +74,8 @@ public class DailyRegistroBean extends Url {
     private List<DailyDia> dias;
     private Date fechaSeleccionada;
 
+    // Indica si el panel está en modo edición de registro (vs. creación)
+    private boolean editing = false;
     // Filtro por usuario (solo para quienes tienen privilegio adicional 2 / ver otros usuarios)
     private List<Persona> listaPersonasArea;
     private Integer usuarioFiltroId; // id de GnUsuarios asociado a la persona seleccionada
@@ -151,8 +153,8 @@ public class DailyRegistroBean extends Url {
     }
 
     /**
-     * Valida que la fecha fin de la tarea no sea anterior a la fecha inicio.
-     * Se usa en el diálogo "Crear Tarea".
+     * Valida que la fecha fin de la tarea no sea anterior a la fecha inicio. Se
+     * usa en el diálogo "Crear Tarea".
      */
     public void validarFechaFinTarea(FacesContext context, UIComponent component, Object value) throws ValidatorException {
         Date fechaFin = (Date) value;
@@ -244,38 +246,18 @@ public class DailyRegistroBean extends Url {
         super.setAccion(Url.ACCION_EDITAR);
         getDailyRegistroServicio().Accion(this);
 
-        // Si el registro tiene tarea asignada, precargarla en la lista de seleccionadas
+        // Limpiar selección previa y, si el registro tiene tarea, precargarla
+        this.tareasSeleccionadas = new ArrayList<>();
         if (objeto != null && objeto.getHice() != null) {
-            Integer tareaId = objeto.getHice().getId();
-            DailyTarea match = null;
-            if (tareaId != null) {
-                if (hashTareas != null) {
-                    match = hashTareas.get(tareaId);
-                }
-                if (match == null && listaTareas != null) {
-                    for (DailyTarea t : listaTareas) {
-                        if (t != null && t.getId() != null && t.getId().equals(tareaId)) {
-                            match = t;
-                            break;
-                        }
-                    }
-                }
-                if (match != null) {
-                    objeto.setHice(match);
-                    // Precargar selección para el checkbox menu
-                    this.tareasSeleccionadas = new ArrayList<>();
-                    this.tareasSeleccionadas.add(match);
-                    this.habilitarGuardado = false;
-                }
-            }
+            this.tareasSeleccionadas.add(objeto.getHice());
+            this.habilitarGuardado = false;
         } else {
-            // Asegurar que no queden selecciones residuales
-            this.tareasSeleccionadas = new ArrayList<>();
             this.habilitarGuardado = true;
         }
 
         this.tareaAnterior = objeto.getHice();
         this.tituloPanel = "Editar Registro";
+        this.editing = true;
         // Actualizar componentes relevantes (select y botones)
         PrimeFaces.current().ajax().update("frmRegistros:Hice");
         PrimeFaces.current().ajax().update("frmRegistros:HiceMultiple");
@@ -293,6 +275,7 @@ public class DailyRegistroBean extends Url {
         this.tareasAFinalizar = null;
         listaTareas.removeIf(t -> t.getId() == null);
         this.tituloPanel = "Crear Registro";
+        this.editing = false;
         this.habilitarGuardado = true;
         PrimeFaces.current().ajax().update("frmRegistros");
     }
@@ -307,6 +290,7 @@ public class DailyRegistroBean extends Url {
                 this.tareasSeleccionadas = new ArrayList<>();
                 PrimeFaces.current().ajax().update("frmCrear:panelTarea");
                 this.tituloPanel = "Crear Registro";
+                this.editing = false;
                 PrimeFaces.current().ajax().update("frmRegistros");
                 this.habilitarGuardado = true;
 
@@ -334,36 +318,43 @@ public class DailyRegistroBean extends Url {
         PrimeFaces.current().ajax().update("frmRegistros");
     }
 
-    public void finalizarTareasDirecto() {
+    /**
+     * Finaliza la tarea asociada a un registro concreto, de forma inmediata
+     * (sin depender del flujo de creación/guardado del registro).
+     */
+    public void finalizarTareaIndividual(DailyRegistro registro) {
+        try {
+            if (registro == null || registro.getHice() == null || registro.getHice().getId() == null) {
+                FacesContext.getCurrentInstance().addMessage(
+                        null,
+                        new FacesMessage(FacesMessage.SEVERITY_WARN,
+                                "ADVERTENCIA",
+                                "No se encontró la tarea asociada al registro seleccionado"));
+                generarMensajes();
+                return;
+            }
 
-        if (tareasSeleccionadas == null || tareasSeleccionadas.isEmpty()) {
+            // Preparar lista de tareas a finalizar (solo esta)
+            if (tareasAFinalizar == null) {
+                tareasAFinalizar = new ArrayList<>();
+            } else {
+                tareasAFinalizar.clear();
+            }
+            tareasAFinalizar.add(registro.getHice());
+
+            // Finalizar inmediatamente vía servicio
+            getDailyRegistroServicio().finalizarTareas(this);
+
+            // Refrescar la tabla de registros y tareas en memoria
+            refrescar();
+        } catch (Exception e) {
             FacesContext.getCurrentInstance().addMessage(
                     null,
-                    new FacesMessage(FacesMessage.SEVERITY_WARN,
-                            "ADVERTENCIA",
-                            "Debe seleccionar al menos una tarea para finalizar")
-            );
+                    new FacesMessage(FacesMessage.SEVERITY_ERROR,
+                            "ERROR",
+                            "Error al finalizar la tarea: " + e.getMessage()));
             generarMensajes();
-            return;
         }
-
-        // Inicializar lista si es null
-        if (tareasAFinalizar == null) {
-            tareasAFinalizar = new ArrayList<>();
-        } else {
-            tareasAFinalizar.clear();
-        }
-
-        tareasAFinalizar.addAll(tareasSeleccionadas);
-
-        // Marcar intención de finalizar (CLAVE)
-        this.finalizarSolicitado = true;
-
-        // Mantener coherencia con tu flujo
-        this.habilitarGuardado = false;
-
-        addMensaje("Las tareas seleccionadas se finalizarán al guardar el registro");
-        generarMensajes();
     }
 
     private String mensajeConfirmacionFinalizar;
@@ -646,39 +637,42 @@ public class DailyRegistroBean extends Url {
     
     public boolean validarDuplicadoEditar() {
         try {
-            if (getObjeto() == null || getObjeto().getHice() == null || getObjeto().getDailyDia() == null) {
-                return false;
+            if (getObjeto() == null || getObjeto().getHace() == null || getObjeto().getDailyDia() == null) {
+                // Si falta información clave, no bloquear la edición
+
+                return true;
             }
 
-            int tareaId = getObjeto().getHice().getId();
+            int tareaId = getObjeto().getHace().getId();
             int diaId = getObjeto().getDailyDia().getId();
             Integer usuarioId = getConexion().getUsuario().getId();
-            // 1) Verificar si listaTareas contiene la tarea por id (anyMatch)
-            boolean existeTarea = listaTareas != null
-                    && listaTareas.stream()
-                            .anyMatch(t -> t != null && t.getId() != null && t.getId().equals(tareaId));
+            getObjeto().setHice(getObjeto().getHace());
+            // Si la tarea no cambió respecto a la original, siempre permitir la modificación
+            if (tareaAnterior != null && tareaAnterior.getId() != null && tareaAnterior.getId().equals(tareaId)) {
+                return true;
+            }
 
-            // 2) Verificar existencia de registro por tarea + día + usuario (anyMatch sobre lista de registros)
-            boolean existeRegistro = registros != null
+            // Si la tarea cambió, verificar que no exista OTRO registro (distinto al actual)
+            // con la misma tarea + día + usuario
+            boolean existeOtroRegistro = registros != null
                     && registros.stream().anyMatch(r
-                            -> r.getHice() != null && r.getHice().getId() != null && r.getHice().getId().equals(tareaId)
+                            -> r.getId() != null
+                    && !r.getId().equals(getObjeto().getId())
+                    && r.getHice() != null && r.getHice().getId() != null && r.getHice().getId().equals(tareaId)
                     && r.getDailyDia() != null && r.getDailyDia().getId() != null && r.getDailyDia().getId().equals(diaId)
                     && r.getUsuario() != null && r.getUsuario().getId() != null && r.getUsuario().getId().equals(usuarioId)
                     );
 
-            if (existeRegistro & existeTarea) {
-                if (tareaAnterior != null && tareaAnterior.getId() != null && tareaAnterior.getId().equals(tareaId)) {
-                    return true;
-                } else {
-                    return false;
-                }
-            }
-
-            return true;
+            // Si existe otro con misma tarea+día+usuario, NO permitir; en otro caso, permitir
+            return !existeOtroRegistro;
         } catch (Exception e) {
-
+            // Ante cualquier error en la validación, no bloquear la modificación
+            return true;
         }
-        return false;
+        // Caso por defecto: permitir
+        // (no debería alcanzarse porque todos los caminos anteriores retornan)
+        // pero lo dejamos como seguridad para no bloquear
+        // la edición por un fallo inesperado.
     }
 
     public DailyRegistroServicioIface getDailyRegistroServicio() {
@@ -738,6 +732,24 @@ public class DailyRegistroBean extends Url {
     }
 
     public List<DailyTarea> getListaTareas() {
+        // En modo edición, asegurarse de incluir la tarea actual aunque ya esté finalizada
+        if (editing && objeto != null && objeto.getHice() != null) {
+            DailyTarea tareaActual = objeto.getHice();
+            if (listaTareas == null) {
+                listaTareas = new ArrayList<>();
+            }
+            boolean existe = false;
+            for (DailyTarea t : listaTareas) {
+                if (t != null && t.getId() != null && tareaActual.getId() != null
+                        && t.getId().equals(tareaActual.getId())) {
+                    existe = true;
+                    break;
+                }
+            }
+            if (!existe) {
+                listaTareas.add(tareaActual);
+            }
+        }
         return listaTareas;
     }
 
@@ -823,6 +835,14 @@ public class DailyRegistroBean extends Url {
 
     public void setDailyDias(DailyDia dailyDias) {
         this.dailyDias = dailyDias;
+    }
+
+    public boolean isEditing() {
+        return editing;
+    }
+
+    public void setEditing(boolean editing) {
+        this.editing = editing;
     }
 
     public List<Persona> getListaPersonasArea() {
@@ -954,10 +974,6 @@ public class DailyRegistroBean extends Url {
 
     public void setTareasSeleccionadas(List<DailyTarea> tareasSeleccionadas) {
         this.tareasSeleccionadas = tareasSeleccionadas;
-    }
-
-    public boolean isEditing() {
-        return objeto != null && objeto.getId() != null;
     }
 
     public String getMensajeConfirmacionFinalizar() {
