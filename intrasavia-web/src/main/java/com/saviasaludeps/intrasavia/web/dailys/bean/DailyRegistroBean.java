@@ -180,7 +180,7 @@ public class DailyRegistroBean extends Url {
         objeto.setHice(dailyTarea);
         objeto.setHace(dailyTarea);
         this.habilitarGuardado = false;
-        super.setAccion(ACCION_ADICIONAL_1);
+        super.setDoAccion(ACCION_CREAR);
         getDailyRegistroServicio().Accion(this);
         procesoFinal();
         PrimeFaces.current().ajax().update("frmRegistros:HiceMultiple");
@@ -245,6 +245,18 @@ public class DailyRegistroBean extends Url {
         this.objeto = registro;
         super.setAccion(Url.ACCION_EDITAR);
         getDailyRegistroServicio().Accion(this);
+
+        // Sincronizar objeto.hice con la instancia de listaTareas/hashTareas para que
+        // el select muestre la tarea seleccionada (misma referencia que las opciones)
+        if (objeto != null && objeto.getHice() != null && hashTareas != null) {
+            Integer idTarea = objeto.getHice().getId();
+            if (idTarea != null) {
+                DailyTarea tareaEnLista = hashTareas.get(idTarea);
+                if (tareaEnLista != null) {
+                    objeto.setHice(tareaEnLista);
+                }
+            }
+        }
 
         // Limpiar selección previa y, si el registro tiene tarea, precargarla
         this.tareasSeleccionadas = new ArrayList<>();
@@ -407,6 +419,7 @@ public class DailyRegistroBean extends Url {
             fechaSeleccionada = new Date();
         }
         diaSeleccionado = 0;
+        getTipoDailySeleccionado();
 
         validarDailyYDia();
     }
@@ -1019,6 +1032,20 @@ public class DailyRegistroBean extends Url {
 
     public void setTareasAFinalizar(List<DailyTarea> tareasAFinalizar) {
         this.tareasAFinalizar = tareasAFinalizar;
+    }
+
+    /**
+     * Retorna el tipo del daily seleccionado (Daily o Reunión).
+     * Si no hay daily seleccionado, retorna una cadena vacía.
+     */
+    public String getTipoDailySeleccionado() {
+        if (dailySeleccionado != 0 && hashDailys != null) {
+            DailyDailys dailySeleccionadoObj = hashDailys.get(dailySeleccionado);
+            if (dailySeleccionadoObj != null) {
+                return dailySeleccionadoObj.getTipoString();
+            }
+        }
+        return "";
     }
 
 }

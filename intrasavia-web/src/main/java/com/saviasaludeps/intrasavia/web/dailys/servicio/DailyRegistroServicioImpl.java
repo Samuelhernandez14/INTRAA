@@ -75,7 +75,11 @@ public class DailyRegistroServicioImpl extends AccionesBO implements DailyRegist
                 case Url.ACCION_BORRAR:
                     borrar(bean);
                     break;
-                case Url.ACCION_ADICIONAL_1:
+
+            }
+
+            switch (bean.getDoAccion()) {
+                case Url.ACCION_CREAR:
                     guardarTarea(bean);
                     break;
             }
@@ -380,7 +384,7 @@ private void listar(DailyRegistroBean bean) {
             bean.setHashDias(hashDias);
 
             try {
-                Integer areaId = bean.getConexion().getUsuario().getPersona().getArea().getId(); 
+                Integer areaId = bean.getConexion().getUsuario().getPersona().getArea().getId();
                 Integer[] areasId = new Integer[]{areaId};
                 List<Persona> personasArea = new ArrayList<>();
                 personasArea.addAll(getPersonaRemoto().consultarTodasPorArea(

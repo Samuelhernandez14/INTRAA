@@ -86,22 +86,33 @@
                                                    itemLabel="#{daily.nombre}" 
                                                    itemValue="#{daily.id}"/>
                                     <p:ajax event="change" 
-                                            update="selectDia panelTabla mensajeWrapper" 
+                                            update="selectDia panelTabla mensajeWrapper tipoDailyWrapper" 
                                             listener="#{dailyRegistroBean.onDailyChange()}"/>
                                 </p:selectOneMenu>
                             </p:column>
                             <p:column class="ui-g-2 ui-widget-header">
                                 <p:outputLabel value="Día:" for="selectDia"/>
                             </p:column>
-                            <p:column class="ui-g-4">
-                                <p:datePicker id="selectDia"
-                                              value="#{dailyRegistroBean.fechaSeleccionada}"
-                                              pattern="dd/MM/yyyy" monthNavigator="true" yearNavigator="true"
-                                              >
-                                    <p:ajax event="dateSelect"
-                                            update="panelTabla mensajeWrapper"
-                                            listener="#{dailyRegistroBean.onDiaChange}" />
-                                </p:datePicker>
+                            <p:column class="ui-g-2">
+                                <h:panelGroup layout="block" style="display: flex; align-items: center; gap: 10px;">
+                                    <p:datePicker id="selectDia"
+                                                  value="#{dailyRegistroBean.fechaSeleccionada}"
+                                                  pattern="dd/MM/yyyy" monthNavigator="true" yearNavigator="true"
+                                                  >
+                                        <p:ajax event="dateSelect"
+                                                update="panelTabla mensajeWrapper tipoDailyWrapper"
+                                                listener="#{dailyRegistroBean.onDiaChange}" />
+                                    </p:datePicker>
+
+                                </h:panelGroup>
+                            </p:column>
+                            <p:column class="ui-g-2">
+                                <h:panelGroup id="tipoDailyWrapper" layout="block" style="display: inline; margin-right: 20px;">
+                                    <p:outputLabel value="Tipo:" for="tipoDailyLabel" style="margin-right: 4px; font-weight: bold; color: #495057;"/>
+                                    <h:outputText id="tipoDailyLabel" 
+                                                  value="#{empty dailyRegistroBean.tipoDailySeleccionado ? '—' : dailyRegistroBean.tipoDailySeleccionado}"
+                                                  style="font-weight: bold; color: #495057;"/>
+                                </h:panelGroup>
                             </p:column>
 
                         </p:row>
