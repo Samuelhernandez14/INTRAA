@@ -97,6 +97,7 @@
                                     <f:selectItem itemLabel="#{sessionScope.conexion.empresa.nombreComercial}" itemValue="#{sessionScope.conexion.empresa.id}" />
                                     <f:selectItems value="#{homeBean.empresasConFiltro}" var="emp" itemValue="#{emp.id}" itemLabel="#{emp.nombreComercial}" itemDescription="#{emp.nombreComercial} - #{emp.descripcion}"/>
                                 </p:selectOneMenu> 
+                                <p:commandButton action="#{homeBean.refrescar}" title="Inicio" icon="pi pi-building-columns" oncomplete="sessionStorage.clear();" styleClass="itemOpcionCabecera"/>
 
                                 <p:commandButton onclick="PrimeFaces.monitorDownload();" icon="pi pi-question"  styleClass="itemOpcionCabecera" title="Ayuda" ajax="false" process="@form"  >
                                     <p:fileDownload value="#{homeBean.generarManual()}" />
