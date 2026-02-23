@@ -84,6 +84,34 @@
         <div class="loader">Cargando...</div>
     </div>
     <h:body style="background: #F8FAFD;">
+        <p:dialog id="mensaje"
+                  widgetVar="dlgMensaje"
+                  modal="true"
+                  closable="true"
+                  resizable="false" 
+                  appendTo="@(body)">
+
+            <p:panel id="pnlDailyPendiente"
+                     rendered="#{homeBean.tieneDailyPendiente}"
+                     style="margin-bottom: 0.5rem; border-left: 4px solid #f0ad4e;">
+
+                <f:facet name="header">
+                    <strong>Registro obligatorio</strong>
+                </f:facet>
+
+                <p>Debe llenar su registro (Daily) para el día de hoy.</p>
+
+                <ul style="margin: 0.5rem 0 0 1.2rem;">
+                    <ui:repeat value="#{homeBean.dailysPendientesRegistro}" var="nombreDaily">
+                        <li><strong>#{nombreDaily}</strong></li>
+                    </ui:repeat>
+                </ul>
+
+                <p style="margin-top: 0.5rem;">
+                    Por favor diríjase a <strong>Daily / Dailys</strong>.
+                </p>
+            </p:panel>
+        </p:dialog>
         <f:view>
             <p:splitter layout="vertical" style="width: 100%">
                 <p:splitterPanel size="10" style="background: #F8FAFD;">
@@ -125,10 +153,10 @@
                                             <div class="barraBuscar">
                                                 <p:outputLabel value="" for="selModulo" />
                                                 <p:selectOneMenu id="selModulo"
-                                                                value="#{homeBean.textoModulo}"
-                                                                filter="true"
-                                                                filterMatchMode="contains"
-                                                                style="width: 100%;">
+                                                                 value="#{homeBean.textoModulo}"
+                                                                 filter="true"
+                                                                 filterMatchMode="contains"
+                                                                 style="width: 100%;">
                                                     <f:selectItem itemLabel="--" itemValue="" noSelectionOption="true" />
                                                     <f:selectItems value="#{homeBean.listaModulosDisponibles}" />
                                                     <p:ajax event="change"
@@ -142,24 +170,12 @@
                                 </h:form> 
                             </p:scrollPanel>
                         </p:splitterPanel>
+
                         <p:splitterPanel id="spliterVista" styleClass="flex" size="90" style="max-width: 85vw;background-color: #ffffff;" class="card">
                             <p:scrollPanel mode="native" style="max-height: 88vh; background-color: #ffffff; padding: 0 .4em .4em .1em; border: 0px;">
                                 <ui:insert name="bodyJR">
                                     <center>
                                         <h:form id="frmDashBoard">
-                                            <p:panel id="pnlDailyPendiente" rendered="#{homeBean.tieneDailyPendiente}" styleClass="ui-message-warn" style="margin-bottom: 0.5rem; border-left: 4px solid #f0ad4e;">
-                                                <f:facet name="header">
-                                                    <span class="ui-icon ui-icon-alert" style="margin-right: 0.5rem;"></span>
-                                                    <strong>Registro obligatorio</strong>
-                                                </f:facet>
-                                                <p>Debe llenar su registro (Daily) para el día de hoy. El siguiente daily es obligatorio:</p>
-                                                <ul style="margin: 0.5rem 0 0 1.2rem;">
-                                                    <ui:repeat value="#{homeBean.dailysPendientesRegistro}" var="nombreDaily">
-                                                        <li><strong>#{nombreDaily}</strong></li>
-                                                    </ui:repeat>
-                                                </ul>
-                                                <p style="margin-top: 0.5rem;">Por favor diríjase a <strong>Daily / Dailys</strong> para completar su registro.</p>
-                                            </p:panel>
                                             <div style="background: url(/intrasavia/resources/images/home.png);background-size: cover;width:84vw;
                                                  height:87vh; background-repeat: no-repeat;background-position: center;overflow-y:hidden;">
                                                 <a title="Savia Salud EPS" href="http://www.saviasaludeps.com/" target="_blank">
@@ -175,6 +191,7 @@
 
                 </p:splitterPanel>
             </p:splitter>
+
             <script>
                 // Manejo de peticiones AJAX con indicadores visuales
                 $(document).on("ajaxStart pfAjaxSend", function () {

@@ -45,6 +45,7 @@ import org.primefaces.event.SelectEvent;
 import org.primefaces.model.DefaultStreamedContent;
 import org.primefaces.model.StreamedContent;
 import javax.faces.event.AjaxBehaviorEvent;
+import org.primefaces.PrimeFaces;
 
 /**
  *
@@ -67,6 +68,7 @@ public class HomeBean extends Url implements java.io.Serializable {
     private String textoModulo;
     private transient java.util.Map<String, Modulo> moduloPorTexto = new java.util.HashMap<>();
     private List<String> listaModulosDisponibles = new ArrayList<>();
+    private int mostro;
 
     private List<String> dailysPendientesRegistro;
 
@@ -76,6 +78,14 @@ public class HomeBean extends Url implements java.io.Serializable {
             Map<String, Object> sessionMap = FacesContext.getCurrentInstance().getExternalContext().getSessionMap();
             moduloVersion = (ModuloVersion) sessionMap.get("version");
             cargarModulosDisponibles();
+            Boolean yaMostrado = (Boolean) sessionMap.get("dailyDialogMostrado");
+
+            if ((yaMostrado == null || !yaMostrado) && isTieneDailyPendiente()) {
+
+                sessionMap.put("dailyDialogMostrado", true);
+
+                PrimeFaces.current().executeScript("PF('dlgMensaje').show()");
+            }
         } catch (Exception e) {
             moduloVersion = null;
         }
@@ -298,7 +308,7 @@ public class HomeBean extends Url implements java.io.Serializable {
         return "/home?faces-redirect=true";
     }
 
-    public void cambioEmpresa() {   
+    public void cambioEmpresa() {
         FacesContext context = javax.faces.context.FacesContext.getCurrentInstance();
         HttpSession session = (HttpSession) context.getExternalContext().getSession(false);
         Conexion conexion = (Conexion) session.getAttribute("conexion");
@@ -400,23 +410,19 @@ public class HomeBean extends Url implements java.io.Serializable {
         this.listaModulosDisponibles = listaModulosDisponibles;
     }
 
-    
-    
     private boolean tienePermisoRegistros() {
         if (getConexion() == null || getConexion().getModulos() == null) {
             return false;
         }
 
-       
         Usuario usu = getConexion().getUsuario();
         if (usu == null || usu.getPersona() == null || !usu.getPersona().isModProyectos()) {
             return false;
         }
 
-    
         for (Modulo mod : getConexion().getModulos()) {
             if (mod != null && mod.getId() != null && mod.getId() == Modulo.ID_DAILY_REGISTROS) {
-              
+
                 if (mod.isListarPermiso()
                         || mod.isVerPermiso()
                         || mod.isCrearPermiso()
@@ -425,12 +431,10 @@ public class HomeBean extends Url implements java.io.Serializable {
                     return true;
                 }
 
-            
                 return false;
             }
         }
 
-    
         return false;
     }
 
@@ -439,14 +443,14 @@ public class HomeBean extends Url implements java.io.Serializable {
             dailysPendientesRegistro = new ArrayList<>();
             return dailysPendientesRegistro;
         }
-        
+
         if (dailysPendientesRegistro != null) {
             return dailysPendientesRegistro;
         }
-        
+
         dailysPendientesRegistro = new ArrayList<>();
         try {
-            
+
             Usuario usu = getConexion() != null ? getConexion().getUsuario() : null;
             if (usu == null || usu.getPersona() == null || usu.getPersona().getArea() == null || usu.getId() == null) {
                 return dailysPendientesRegistro;
@@ -505,9 +509,9 @@ public class HomeBean extends Url implements java.io.Serializable {
 
     public boolean isTieneDailyPendiente() {
         if (!tienePermisoRegistros()) {
-            dailysPendientesRegistro = new ArrayList<>();
             return false;
         }
+
         List<String> pendientes = getDailysPendientesRegistro();
         return pendientes != null && !pendientes.isEmpty();
     }
@@ -530,6 +534,14 @@ public class HomeBean extends Url implements java.io.Serializable {
             return false;
         }
         return truncarFecha(a).equals(truncarFecha(b));
+    }
+
+    public int getMostro() {
+        return mostro;
+    }
+
+    public void setMostro(int mostro) {
+        this.mostro = mostro;
     }
 
 }
