@@ -241,5 +241,5 @@ public class SomosUsuarios implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.SomosUsuarios[ id=" + id + " ]";
     }
-    
+
 }

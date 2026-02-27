@@ -267,5 +267,5 @@ public class HistoricosInforme implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.HistoricosInforme[ id=" + id + " ]";
     }
-    
+
 }

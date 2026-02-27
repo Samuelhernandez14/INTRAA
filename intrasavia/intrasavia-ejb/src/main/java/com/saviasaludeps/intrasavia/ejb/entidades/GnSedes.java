@@ -251,5 +251,5 @@ public class GnSedes implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GnSedes[ id=" + id + " ]";
     }
-    
+
 }

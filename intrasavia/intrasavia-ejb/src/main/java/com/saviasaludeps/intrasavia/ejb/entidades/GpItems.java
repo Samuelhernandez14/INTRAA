@@ -230,5 +230,5 @@ public class GpItems implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GpItems[ id=" + id + " ]";
     }
-    
+
 }

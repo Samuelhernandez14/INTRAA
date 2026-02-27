@@ -516,5 +516,5 @@ public class TempAfiliados implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.TempAfiliados[ id=" + id + " ]";
     }
-    
+
 }

@@ -99,5 +99,5 @@ public class PlmeSeguimientos implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.PlmeSeguimientos[ id=" + id + " ]";
     }
-    
+
 }

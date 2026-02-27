@@ -171,5 +171,5 @@ public class DiasHabiles implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.DiasHabiles[ id=" + id + " ]";
     }
-    
+
 }

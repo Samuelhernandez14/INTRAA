@@ -217,5 +217,5 @@ public class GpTareaDependencias implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GpTareaDependencias[ id=" + id + " ]";
     }
-    
+
 }

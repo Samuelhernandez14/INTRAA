@@ -387,5 +387,5 @@ public class CmRevAutorizaciones implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.CmRevAutorizaciones[ id=" + id + " ]";
     }
-    
+
 }

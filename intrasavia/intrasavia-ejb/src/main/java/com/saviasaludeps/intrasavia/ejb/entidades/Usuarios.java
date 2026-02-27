@@ -517,5 +517,5 @@ public class Usuarios implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.Usuarios[ id=" + id + " ]";
     }
-    
+
 }

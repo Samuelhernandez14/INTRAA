@@ -124,5 +124,5 @@ public class GnSemaforos implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GnSemaforos[ id=" + id + " ]";
     }
-    
+
 }

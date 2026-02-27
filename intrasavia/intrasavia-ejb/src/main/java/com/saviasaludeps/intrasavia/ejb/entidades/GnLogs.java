@@ -212,5 +212,5 @@ public class GnLogs implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GnLogs[ id=" + id + " ]";
     }
-    
+
 }

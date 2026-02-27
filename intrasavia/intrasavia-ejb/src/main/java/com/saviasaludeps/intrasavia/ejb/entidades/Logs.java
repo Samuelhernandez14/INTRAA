@@ -212,5 +212,5 @@ public class Logs implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.Logs[ id=" + id + " ]";
     }
-    
+
 }

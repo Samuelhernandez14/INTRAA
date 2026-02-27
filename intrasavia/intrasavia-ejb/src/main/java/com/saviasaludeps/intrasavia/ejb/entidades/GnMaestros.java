@@ -294,5 +294,5 @@ public class GnMaestros implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GnMaestros[ id=" + id + " ]";
     }
-    
+
 }

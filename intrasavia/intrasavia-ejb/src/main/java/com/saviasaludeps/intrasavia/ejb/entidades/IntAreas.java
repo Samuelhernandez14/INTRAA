@@ -305,5 +305,5 @@ public class IntAreas implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.IntAreas[ id=" + id + " ]";
     }
-    
+
 }

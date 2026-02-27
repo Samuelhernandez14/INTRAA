@@ -264,6 +264,8 @@ public class IntPersonas implements Serializable {
     private List<GpSolicitudes> gpSolicitudesList3;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "intPersonasIdSolicita", fetch = FetchType.LAZY)
     private List<MsSolicitudes> msSolicitudesList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "intPersonasId", fetch = FetchType.LAZY)
+    private List<GpActaAceptacion> gpActaAceptacionList;
     @OneToMany(mappedBy = "personasId", fetch = FetchType.LAZY)
     private List<IntAreas> intAreasList;
     @OneToMany(mappedBy = "personasId", fetch = FetchType.LAZY)
@@ -815,6 +817,15 @@ public class IntPersonas implements Serializable {
     }
 
     @XmlTransient
+    public List<GpActaAceptacion> getGpActaAceptacionList() {
+        return gpActaAceptacionList;
+    }
+
+    public void setGpActaAceptacionList(List<GpActaAceptacion> gpActaAceptacionList) {
+        this.gpActaAceptacionList = gpActaAceptacionList;
+    }
+
+    @XmlTransient
     public List<IntAreas> getIntAreasList() {
         return intAreasList;
     }
@@ -856,5 +867,5 @@ public class IntPersonas implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.IntPersonas[ id=" + id + " ]";
     }
-    
+
 }

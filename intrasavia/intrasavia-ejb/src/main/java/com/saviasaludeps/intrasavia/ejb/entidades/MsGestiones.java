@@ -196,5 +196,5 @@ public class MsGestiones implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.MsGestiones[ id=" + id + " ]";
     }
-    
+
 }

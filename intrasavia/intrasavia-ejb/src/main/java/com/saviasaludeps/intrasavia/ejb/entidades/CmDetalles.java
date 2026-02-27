@@ -471,5 +471,5 @@ public class CmDetalles implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.CmDetalles[ id=" + id + " ]";
     }
-    
+
 }

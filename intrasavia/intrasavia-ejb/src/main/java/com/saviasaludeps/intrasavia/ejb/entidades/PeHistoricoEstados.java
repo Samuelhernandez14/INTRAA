@@ -74,5 +74,5 @@ public class PeHistoricoEstados implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.PeHistoricoEstados[ id=" + id + " ]";
     }
-    
+
 }

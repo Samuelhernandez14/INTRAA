@@ -153,5 +153,5 @@ public class GnMaestroRelaciones implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GnMaestroRelaciones[ id=" + id + " ]";
     }
-    
+
 }

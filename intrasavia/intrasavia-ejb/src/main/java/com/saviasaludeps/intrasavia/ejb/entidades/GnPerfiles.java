@@ -254,5 +254,5 @@ public class GnPerfiles implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GnPerfiles[ id=" + id + " ]";
     }
-    
+
 }

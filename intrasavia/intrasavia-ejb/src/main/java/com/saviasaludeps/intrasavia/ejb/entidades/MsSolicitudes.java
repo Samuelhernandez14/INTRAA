@@ -348,5 +348,5 @@ public class MsSolicitudes implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.MsSolicitudes[ id=" + id + " ]";
     }
-    
+
 }

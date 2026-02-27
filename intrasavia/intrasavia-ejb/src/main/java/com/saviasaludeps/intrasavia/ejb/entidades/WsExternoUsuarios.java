@@ -234,5 +234,5 @@ public class WsExternoUsuarios implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.WsExternoUsuarios[ id=" + id + " ]";
     }
-    
+
 }

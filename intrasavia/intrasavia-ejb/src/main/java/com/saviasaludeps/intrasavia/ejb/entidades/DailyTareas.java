@@ -284,5 +284,5 @@ public class DailyTareas implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.DailyTareas[ id=" + id + " ]";
     }
-    
+
 }

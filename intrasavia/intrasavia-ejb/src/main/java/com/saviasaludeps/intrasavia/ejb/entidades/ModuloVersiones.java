@@ -184,5 +184,5 @@ public class ModuloVersiones implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.ModuloVersiones[ id=" + id + " ]";
     }
-    
+
 }

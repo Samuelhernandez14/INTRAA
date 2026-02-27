@@ -157,6 +157,8 @@ public class GpSolicitudes implements Serializable {
     @JoinColumn(name = "sistemas_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private IntSistemas sistemasId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpSolicitudesId", fetch = FetchType.LAZY)
+    private List<GpActaAceptacion> gpActaAceptacionList;
 
     public GpSolicitudes() {
     }
@@ -408,6 +410,15 @@ public class GpSolicitudes implements Serializable {
         this.sistemasId = sistemasId;
     }
 
+    @XmlTransient
+    public List<GpActaAceptacion> getGpActaAceptacionList() {
+        return gpActaAceptacionList;
+    }
+
+    public void setGpActaAceptacionList(List<GpActaAceptacion> gpActaAceptacionList) {
+        this.gpActaAceptacionList = gpActaAceptacionList;
+    }
+
     @Override
     public int hashCode() {
         int hash = 0;
@@ -432,5 +443,5 @@ public class GpSolicitudes implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GpSolicitudes[ id=" + id + " ]";
     }
-    
+
 }

@@ -153,5 +153,5 @@ public class GnRolesUsuario implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GnRolesUsuario[ id=" + id + " ]";
     }
-    
+
 }

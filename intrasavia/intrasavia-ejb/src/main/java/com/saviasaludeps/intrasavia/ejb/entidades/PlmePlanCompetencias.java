@@ -113,5 +113,5 @@ public class PlmePlanCompetencias implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.PlmePlanCompetencias[ id=" + id + " ]";
     }
-    
+
 }

@@ -203,5 +203,5 @@ public class GsNotificaciones implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GsNotificaciones[ id=" + id + " ]";
     }
-    
+
 }

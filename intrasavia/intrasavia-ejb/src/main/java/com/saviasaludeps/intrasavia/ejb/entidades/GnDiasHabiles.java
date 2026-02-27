@@ -171,5 +171,5 @@ public class GnDiasHabiles implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GnDiasHabiles[ id=" + id + " ]";
     }
-    
+
 }

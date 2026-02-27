@@ -184,5 +184,5 @@ public class GnModuloVersiones implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GnModuloVersiones[ id=" + id + " ]";
     }
-    
+
 }

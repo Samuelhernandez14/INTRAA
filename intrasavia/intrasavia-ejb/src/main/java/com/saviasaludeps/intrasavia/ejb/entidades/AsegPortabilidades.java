@@ -430,5 +430,5 @@ public class AsegPortabilidades implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.AsegPortabilidades[ id=" + id + " ]";
     }
-    
+
 }

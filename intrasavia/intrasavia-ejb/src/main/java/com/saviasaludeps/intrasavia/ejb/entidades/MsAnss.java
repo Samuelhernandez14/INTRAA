@@ -434,5 +434,5 @@ public class MsAnss implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.MsAnss[ id=" + id + " ]";
     }
-    
+
 }

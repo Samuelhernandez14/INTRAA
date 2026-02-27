@@ -246,5 +246,5 @@ public class PcContratoSupervisiones implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.PcContratoSupervisiones[ id=" + id + " ]";
     }
-    
+
 }

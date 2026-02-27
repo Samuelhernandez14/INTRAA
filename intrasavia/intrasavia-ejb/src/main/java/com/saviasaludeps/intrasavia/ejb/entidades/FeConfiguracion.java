@@ -121,5 +121,5 @@ public class FeConfiguracion implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.FeConfiguracion[ id=" + id + " ]";
     }
-    
+
 }

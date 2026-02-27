@@ -93,5 +93,5 @@ public class IntCargos implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.IntCargos[ id=" + id + " ]";
     }
-    
+
 }

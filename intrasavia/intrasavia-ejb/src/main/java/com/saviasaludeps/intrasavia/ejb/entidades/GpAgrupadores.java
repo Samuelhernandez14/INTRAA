@@ -242,5 +242,5 @@ public class GpAgrupadores implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GpAgrupadores[ id=" + id + " ]";
     }
-    
+
 }

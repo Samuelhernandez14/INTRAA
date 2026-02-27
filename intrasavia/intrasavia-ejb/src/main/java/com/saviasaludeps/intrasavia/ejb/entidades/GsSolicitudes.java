@@ -392,5 +392,5 @@ public class GsSolicitudes implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GsSolicitudes[ id=" + id + " ]";
     }
-    
+
 }

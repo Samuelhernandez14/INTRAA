@@ -397,5 +397,5 @@ public class GpProyectos implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GpProyectos[ id=" + id + " ]";
     }
-    
+
 }

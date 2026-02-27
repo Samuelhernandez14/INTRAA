@@ -223,5 +223,5 @@ public class PcContratoObligaciones implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.PcContratoObligaciones[ id=" + id + " ]";
     }
-    
+
 }

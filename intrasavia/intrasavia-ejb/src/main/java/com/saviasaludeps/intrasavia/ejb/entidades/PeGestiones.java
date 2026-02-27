@@ -196,5 +196,5 @@ public class PeGestiones implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.PeGestiones[ id=" + id + " ]";
     }
-    
+
 }

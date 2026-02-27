@@ -265,5 +265,5 @@ public class BasesDatos implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.BasesDatos[ id=" + id + " ]";
     }
-    
+
 }

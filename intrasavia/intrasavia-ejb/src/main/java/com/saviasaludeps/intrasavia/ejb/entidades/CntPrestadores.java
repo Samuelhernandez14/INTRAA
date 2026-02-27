@@ -339,5 +339,5 @@ public class CntPrestadores implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadores[ id=" + id + " ]";
     }
-    
+
 }

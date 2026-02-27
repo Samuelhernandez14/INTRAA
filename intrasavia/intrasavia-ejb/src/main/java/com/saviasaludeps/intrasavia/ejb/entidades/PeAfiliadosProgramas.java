@@ -373,5 +373,5 @@ public class PeAfiliadosProgramas implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.PeAfiliadosProgramas[ id=" + id + " ]";
     }
-    
+
 }

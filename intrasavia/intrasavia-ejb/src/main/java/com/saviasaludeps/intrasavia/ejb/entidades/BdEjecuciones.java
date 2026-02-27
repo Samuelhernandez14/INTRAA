@@ -207,5 +207,5 @@ public class BdEjecuciones implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.BdEjecuciones[ id=" + id + " ]";
     }
-    
+
 }

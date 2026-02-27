@@ -124,5 +124,5 @@ public class PlmeActividades implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.PlmeActividades[ id=" + id + " ]";
     }
-    
+
 }

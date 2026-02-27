@@ -438,5 +438,5 @@ public class NovedadesAseguramiento implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.NovedadesAseguramiento[ id=" + id + " ]";
     }
-    
+
 }

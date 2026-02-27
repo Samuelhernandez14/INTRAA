@@ -77,5 +77,5 @@ public class MsAdjuntosPK implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.MsAdjuntosPK[ id=" + id + ", existe=" + existe + " ]";
     }
-    
+
 }

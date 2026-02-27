@@ -332,5 +332,5 @@ public class MsTiketCumplimientos implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.MsTiketCumplimientos[ id=" + id + " ]";
     }
-    
+
 }

@@ -165,6 +165,8 @@ public class GnUsuarios implements Serializable {
     private List<IntPersonas> intPersonasList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosIdResponsable", fetch = FetchType.LAZY)
     private List<MsSolicitudes> msSolicitudesList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gnUsuariosId", fetch = FetchType.LAZY)
+    private List<GpActaAceptacion> gpActaAceptacionList;
 
     public GnUsuarios() {
     }
@@ -441,6 +443,15 @@ public class GnUsuarios implements Serializable {
         this.msSolicitudesList = msSolicitudesList;
     }
 
+    @XmlTransient
+    public List<GpActaAceptacion> getGpActaAceptacionList() {
+        return gpActaAceptacionList;
+    }
+
+    public void setGpActaAceptacionList(List<GpActaAceptacion> gpActaAceptacionList) {
+        this.gpActaAceptacionList = gpActaAceptacionList;
+    }
+
     @Override
     public int hashCode() {
         int hash = 0;
@@ -465,5 +476,5 @@ public class GnUsuarios implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GnUsuarios[ id=" + id + " ]";
     }
-    
+
 }

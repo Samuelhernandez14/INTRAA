@@ -98,5 +98,5 @@ public class GnConfiguracion implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GnConfiguracion[ id=" + id + " ]";
     }
-    
+
 }

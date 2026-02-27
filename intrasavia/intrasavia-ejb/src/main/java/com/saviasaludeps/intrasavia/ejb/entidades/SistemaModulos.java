@@ -216,5 +216,5 @@ public class SistemaModulos implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.SistemaModulos[ id=" + id + " ]";
     }
-    
+
 }

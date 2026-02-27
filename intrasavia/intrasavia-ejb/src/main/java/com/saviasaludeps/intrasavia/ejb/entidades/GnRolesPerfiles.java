@@ -99,5 +99,5 @@ public class GnRolesPerfiles implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GnRolesPerfiles[ id=" + id + " ]";
     }
-    
+
 }

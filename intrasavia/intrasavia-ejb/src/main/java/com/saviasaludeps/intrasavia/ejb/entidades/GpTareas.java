@@ -469,5 +469,5 @@ public class GpTareas implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GpTareas[ id=" + id + " ]";
     }
-    
+
 }

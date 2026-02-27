@@ -254,5 +254,5 @@ public class EvdeCampanas implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.EvdeCampanas[ id=" + id + " ]";
     }
-    
+
 }

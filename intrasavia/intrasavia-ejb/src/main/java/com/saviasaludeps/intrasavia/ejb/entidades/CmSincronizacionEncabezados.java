@@ -262,5 +262,5 @@ public class CmSincronizacionEncabezados implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.CmSincronizacionEncabezados[ id=" + id + " ]";
     }
-    
+
 }

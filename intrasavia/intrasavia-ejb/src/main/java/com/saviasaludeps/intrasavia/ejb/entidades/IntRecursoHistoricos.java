@@ -198,5 +198,5 @@ public class IntRecursoHistoricos implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.IntRecursoHistoricos[ id=" + id + " ]";
     }
-    
+
 }

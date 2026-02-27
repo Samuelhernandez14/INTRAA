@@ -299,5 +299,5 @@ public class WsConexiones implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.WsConexiones[ id=" + id + " ]";
     }
-    
+
 }

@@ -8,6 +8,7 @@ import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
 import javax.persistence.Basic;
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
@@ -116,6 +117,8 @@ public class GpSprints implements Serializable {
     private int estado;
     @OneToMany(mappedBy = "gpSprintsId", fetch = FetchType.LAZY)
     private List<GpSolicitudes> gpSolicitudesList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpSprintsId", fetch = FetchType.LAZY)
+    private List<GpActaAceptacion> gpActaAceptacionList;
 
     public GpSprints() {
     }
@@ -271,6 +274,15 @@ public class GpSprints implements Serializable {
         this.gpSolicitudesList = gpSolicitudesList;
     }
 
+    @XmlTransient
+    public List<GpActaAceptacion> getGpActaAceptacionList() {
+        return gpActaAceptacionList;
+    }
+
+    public void setGpActaAceptacionList(List<GpActaAceptacion> gpActaAceptacionList) {
+        this.gpActaAceptacionList = gpActaAceptacionList;
+    }
+
     @Override
     public int hashCode() {
         int hash = 0;
@@ -295,5 +307,5 @@ public class GpSprints implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GpSprints[ id=" + id + " ]";
     }
-    
+
 }

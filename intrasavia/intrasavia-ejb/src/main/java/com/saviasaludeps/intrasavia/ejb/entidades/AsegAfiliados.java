@@ -1100,5 +1100,5 @@ public class AsegAfiliados implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.AsegAfiliados[ id=" + id + " ]";
     }
-    
+
 }

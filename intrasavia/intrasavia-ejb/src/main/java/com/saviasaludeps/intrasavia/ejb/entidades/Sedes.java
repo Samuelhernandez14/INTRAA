@@ -255,5 +255,5 @@ public class Sedes implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.Sedes[ id=" + id + " ]";
     }
-    
+
 }

@@ -183,5 +183,5 @@ public class IntPersonaHistoricos implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.IntPersonaHistoricos[ id=" + id + " ]";
     }
-    
+
 }

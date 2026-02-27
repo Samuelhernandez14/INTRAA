@@ -99,5 +99,5 @@ public class InformesZonas implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.InformesZonas[ id=" + id + " ]";
     }
-    
+
 }

@@ -480,5 +480,5 @@ public class CmFacturas implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.CmFacturas[ id=" + id + " ]";
     }
-    
+
 }

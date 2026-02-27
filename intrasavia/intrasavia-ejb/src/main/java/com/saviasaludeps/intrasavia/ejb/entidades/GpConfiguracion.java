@@ -276,5 +276,5 @@ public class GpConfiguracion implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GpConfiguracion[ id=" + id + " ]";
     }
-    
+
 }

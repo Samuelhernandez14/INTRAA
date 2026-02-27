@@ -273,5 +273,5 @@ public class GsAfiliados implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GsAfiliados[ id=" + id + " ]";
     }
-    
+
 }

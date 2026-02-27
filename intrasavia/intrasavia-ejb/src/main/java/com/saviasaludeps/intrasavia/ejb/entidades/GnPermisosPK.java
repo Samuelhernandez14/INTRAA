@@ -78,5 +78,5 @@ public class GnPermisosPK implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GnPermisosPK[ gnModulosId=" + gnModulosId + ", gnPerfilesId=" + gnPerfilesId + " ]";
     }
-    
+
 }

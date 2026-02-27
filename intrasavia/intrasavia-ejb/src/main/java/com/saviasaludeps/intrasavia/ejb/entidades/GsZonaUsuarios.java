@@ -372,5 +372,5 @@ public class GsZonaUsuarios implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GsZonaUsuarios[ id=" + id + " ]";
     }
-    
+
 }

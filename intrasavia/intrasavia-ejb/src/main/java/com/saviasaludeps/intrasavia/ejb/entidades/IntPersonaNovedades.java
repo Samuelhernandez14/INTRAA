@@ -219,5 +219,5 @@ public class IntPersonaNovedades implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.IntPersonaNovedades[ id=" + id + " ]";
     }
-    
+
 }

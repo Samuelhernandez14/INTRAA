@@ -185,5 +185,5 @@ public class WsTokens implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.WsTokens[ id=" + id + " ]";
     }
-    
+
 }

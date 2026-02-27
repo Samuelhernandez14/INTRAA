@@ -123,5 +123,5 @@ public class PlmePlanes implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.PlmePlanes[ id=" + id + " ]";
     }
-    
+
 }

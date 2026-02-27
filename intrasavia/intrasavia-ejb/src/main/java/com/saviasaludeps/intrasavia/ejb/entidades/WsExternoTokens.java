@@ -239,5 +239,5 @@ public class WsExternoTokens implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.WsExternoTokens[ id=" + id + " ]";
     }
-    
+
 }

@@ -152,5 +152,5 @@ public class ZonasHorarias implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.ZonasHorarias[ id=" + id + " ]";
     }
-    
+
 }

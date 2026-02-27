@@ -257,5 +257,5 @@ public class CmCierre implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.CmCierre[ id=" + id + " ]";
     }
-    
+
 }

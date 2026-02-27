@@ -236,5 +236,5 @@ public class CmInformes implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.CmInformes[ id=" + id + " ]";
     }
-    
+
 }

@@ -183,5 +183,5 @@ public class GsMensajes implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GsMensajes[ id=" + id + " ]";
     }
-    
+
 }

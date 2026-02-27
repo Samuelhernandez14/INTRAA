@@ -232,5 +232,5 @@ public class GnZonas implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GnZonas[ id=" + id + " ]";
     }
-    
+
 }

@@ -272,5 +272,5 @@ public class EvdeCompetencias implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.EvdeCompetencias[ id=" + id + " ]";
     }
-    
+
 }

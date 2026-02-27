@@ -333,5 +333,5 @@ public class AsegRegistroNovedades implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.AsegRegistroNovedades[ id=" + id + " ]";
     }
-    
+
 }

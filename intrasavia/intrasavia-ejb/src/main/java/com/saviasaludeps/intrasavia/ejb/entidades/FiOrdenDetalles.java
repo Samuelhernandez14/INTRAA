@@ -257,5 +257,5 @@ public class FiOrdenDetalles implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.FiOrdenDetalles[ id=" + id + " ]";
     }
-    
+
 }

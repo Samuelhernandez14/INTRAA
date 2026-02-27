@@ -387,5 +387,5 @@ public class Informes implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.Informes[ id=" + id + " ]";
     }
-    
+
 }

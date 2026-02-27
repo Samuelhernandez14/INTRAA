@@ -99,5 +99,5 @@ public class RolesPerfiles implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.RolesPerfiles[ id=" + id + " ]";
     }
-    
+
 }

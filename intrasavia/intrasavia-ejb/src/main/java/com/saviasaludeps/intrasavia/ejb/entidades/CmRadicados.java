@@ -204,5 +204,5 @@ public class CmRadicados implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.CmRadicados[ id=" + id + " ]";
     }
-    
+
 }

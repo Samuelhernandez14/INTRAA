@@ -263,5 +263,5 @@ public class AsegInformes implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.AsegInformes[ id=" + id + " ]";
     }
-    
+
 }

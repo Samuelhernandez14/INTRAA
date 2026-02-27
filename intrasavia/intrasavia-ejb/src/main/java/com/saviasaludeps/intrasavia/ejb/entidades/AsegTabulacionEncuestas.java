@@ -298,5 +298,5 @@ public class AsegTabulacionEncuestas implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.AsegTabulacionEncuestas[ id=" + id + " ]";
     }
-    
+
 }

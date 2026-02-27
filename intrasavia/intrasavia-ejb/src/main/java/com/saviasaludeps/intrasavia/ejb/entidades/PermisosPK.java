@@ -78,5 +78,5 @@ public class PermisosPK implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.PermisosPK[ perfilesId=" + perfilesId + ", modulosId=" + modulosId + " ]";
     }
-    
+
 }

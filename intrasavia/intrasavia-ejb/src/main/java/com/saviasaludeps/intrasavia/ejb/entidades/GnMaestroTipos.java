@@ -234,5 +234,5 @@ public class GnMaestroTipos implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GnMaestroTipos[ tipo=" + tipo + " ]";
     }
-    
+
 }

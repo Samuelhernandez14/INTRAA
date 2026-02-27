@@ -510,5 +510,5 @@ public class Empresas implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.Empresas[ id=" + id + " ]";
     }
-    
+
 }

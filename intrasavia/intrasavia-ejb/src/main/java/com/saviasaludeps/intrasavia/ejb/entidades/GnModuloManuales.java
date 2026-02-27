@@ -243,5 +243,5 @@ public class GnModuloManuales implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GnModuloManuales[ id=" + id + " ]";
     }
-    
+
 }

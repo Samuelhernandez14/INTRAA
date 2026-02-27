@@ -252,5 +252,5 @@ public class DailyDaily implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.DailyDaily[ id=" + id + " ]";
     }
-    
+
 }

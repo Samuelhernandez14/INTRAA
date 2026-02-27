@@ -153,5 +153,5 @@ public class RolesUsuario implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.RolesUsuario[ id=" + id + " ]";
     }
-    
+
 }

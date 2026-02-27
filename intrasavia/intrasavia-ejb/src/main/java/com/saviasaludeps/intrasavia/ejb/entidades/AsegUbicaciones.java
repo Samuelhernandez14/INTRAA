@@ -359,5 +359,5 @@ public class AsegUbicaciones implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.AsegUbicaciones[ id=" + id + " ]";
     }
-    
+
 }

@@ -123,5 +123,5 @@ public class EvdePreguntaSelecciones implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.EvdePreguntaSelecciones[ id=" + id + " ]";
     }
-    
+
 }

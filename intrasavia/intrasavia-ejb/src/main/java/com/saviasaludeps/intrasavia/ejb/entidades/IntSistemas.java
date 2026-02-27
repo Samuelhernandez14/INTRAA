@@ -278,5 +278,5 @@ public class IntSistemas implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.IntSistemas[ id=" + id + " ]";
     }
-    
+
 }
