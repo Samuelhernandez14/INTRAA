@@ -6,7 +6,9 @@ package com.saviasaludeps.intrasavia.ejb.entidades;
 
 import java.io.Serializable;
 import java.util.Date;
+import java.util.List;
 import javax.persistence.Basic;
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
@@ -17,12 +19,14 @@ import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
@@ -95,6 +99,8 @@ public class DailyRegistros implements Serializable {
     @JoinColumn(name = "gn_usuarios_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private GnUsuarios gnUsuariosId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "dailyRegistrosId", fetch = FetchType.LAZY)
+    private List<DailyTareasHistorico> dailyTareasHistoricoList;
 
     public DailyRegistros() {
     }
@@ -220,6 +226,15 @@ public class DailyRegistros implements Serializable {
 
     public void setGnUsuariosId(GnUsuarios gnUsuariosId) {
         this.gnUsuariosId = gnUsuariosId;
+    }
+
+    @XmlTransient
+    public List<DailyTareasHistorico> getDailyTareasHistoricoList() {
+        return dailyTareasHistoricoList;
+    }
+
+    public void setDailyTareasHistoricoList(List<DailyTareasHistorico> dailyTareasHistoricoList) {
+        this.dailyTareasHistoricoList = dailyTareasHistoricoList;
     }
 
     @Override

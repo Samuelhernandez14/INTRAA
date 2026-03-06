@@ -8,6 +8,7 @@ import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
 import javax.persistence.Basic;
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
@@ -107,6 +108,8 @@ public class DailyTareas implements Serializable {
     @JoinColumn(name = "personas_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private IntPersonas personasId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "dailyTareasId", fetch = FetchType.LAZY)
+    private List<DailyTareasHistorico> dailyTareasHistoricoList;
 
     public DailyTareas() {
     }
@@ -258,6 +261,15 @@ public class DailyTareas implements Serializable {
 
     public void setPersonasId(IntPersonas personasId) {
         this.personasId = personasId;
+    }
+
+    @XmlTransient
+    public List<DailyTareasHistorico> getDailyTareasHistoricoList() {
+        return dailyTareasHistoricoList;
+    }
+
+    public void setDailyTareasHistoricoList(List<DailyTareasHistorico> dailyTareasHistoricoList) {
+        this.dailyTareasHistoricoList = dailyTareasHistoricoList;
     }
 
     @Override
