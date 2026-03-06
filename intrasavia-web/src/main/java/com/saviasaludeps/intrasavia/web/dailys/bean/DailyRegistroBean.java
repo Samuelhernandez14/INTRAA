@@ -16,6 +16,8 @@ import com.saviasaludeps.intrasavia.web.dailys.servicio.DailyTareaServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import static com.saviasaludeps.intrasavia.web.utilidades.Url.ACCION_GUARDAR;
+import java.text.SimpleDateFormat;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -152,10 +154,6 @@ public class DailyRegistroBean extends Url {
         dailyTarea = new DailyTarea();
     }
 
-    /**
-     * Valida que la fecha fin de la tarea no sea anterior a la fecha inicio. Se
-     * usa en el diálogo "Crear Tarea".
-     */
     public void validarFechaFinTarea(FacesContext context, UIComponent component, Object value) throws ValidatorException {
         Date fechaFin = (Date) value;
         Date fechaInicio = (dailyTarea != null) ? dailyTarea.getFechaInicio() : null;
@@ -395,6 +393,26 @@ public class DailyRegistroBean extends Url {
     -- METODOS AUXILIARES --
     ------------------------
      */
+    public String getNombreArchivoExportacion() {
+        if (fechaSeleccionada == null) {
+            return "registros";
+        }
+
+        // Formatear fecha
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMdd");
+        String fecha = sdf.format(fechaSeleccionada);
+
+        // Buscar el daily en la lista
+        DailyDailys daily = listaDailys.stream()
+                .filter(d -> d.getId().equals(dailySeleccionado))
+                .findFirst()
+                .orElse(null);
+
+        String nombreDaily = (daily != null) ? daily.getNombre().replaceAll("\\s+", "_") : "daily";
+
+        return nombreDaily + "_" + fecha;
+    }
+
     public void onCampoChange() {
         boolean tieneSeleccion = (tareasSeleccionadas != null && !tareasSeleccionadas.isEmpty())
                 || (objeto != null && objeto.getHice() != null);
@@ -1035,8 +1053,8 @@ public class DailyRegistroBean extends Url {
     }
 
     /**
-     * Retorna el tipo del daily seleccionado (Daily o Reunión).
-     * Si no hay daily seleccionado, retorna una cadena vacía.
+     * Retorna el tipo del daily seleccionado (Daily o Reunión). Si no hay daily
+     * seleccionado, retorna una cadena vacía.
      */
     public String getTipoDailySeleccionado() {
         if (dailySeleccionado != 0 && hashDailys != null) {

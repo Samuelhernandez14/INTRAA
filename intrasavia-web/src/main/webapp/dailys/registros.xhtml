@@ -64,6 +64,12 @@
                                          icon="pi pi-sync" 
                                          update="frmRegistros"
                                          class="boton-normal btn1"/>
+
+                        <p:commandButton icon="pi pi-file-excel" class="boton-normal btn1" rendered="#{dailyRegistroBean.accionAdicional2}" >
+<p:dataExporter type="xls" target="tablaRegistros"
+                fileName="#{dailyRegistroBean.nombreArchivoExportacion}" />
+
+                        </p:commandButton>
                     </f:facet>
                 </p:toolbar>
 
@@ -139,6 +145,7 @@
                         </p:row>
                     </p:panelGrid>
                 </p:panel>
+
 
                 <!-- Tabla de Registros -->
                 <p:panel id="panelTabla">
@@ -223,6 +230,7 @@
                     </p:panel>
 
 
+
                     <p:dataTable id="tablaRegistros" 
                                  var="obj" 
                                  rendered="#{dailyRegistroBean.agregarRegistro}"
@@ -283,7 +291,7 @@
                             </p:cellEditor>
                         </p:column>
 
-                        <p:column headerText="Impedimento">
+                        <p:column headerText="Impedimento" exportValue="#{obj.impedimento ? 'SI' : 'NO'}">
                             <p:selectBooleanButton id="Impedimento" onLabel="SI" offLabel="NO" value="#{obj.impedimento}" disabled="true" /> 
                         </p:column>
                         <p:column headerText="Usuario" rendered="#{dailyRegistroBean.accionAdicional2}">
@@ -297,7 +305,7 @@
                             </p:cellEditor>
                         </p:column>
                         <!-- Columna: Acciones por registro / tarea -->
-                        <p:column headerText="Acciones" style="text-align:center">
+                        <p:column headerText="Acciones" style="text-align:center" exportable="false">
                             <h:panelGroup layout="block" style="display:inline-flex; gap:5px">
                                 <!-- Editar registro -->
                                 <p:commandButton rendered="#{dailyRegistroBean.accionEditar}"
