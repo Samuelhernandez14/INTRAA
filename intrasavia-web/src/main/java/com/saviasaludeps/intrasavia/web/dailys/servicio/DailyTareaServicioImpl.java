@@ -5,9 +5,14 @@
 package com.saviasaludeps.intrasavia.web.dailys.servicio;
 
 import com.saviasaludeps.intrasavia.dominio.dailys.DailyTarea;
+import com.saviasaludeps.intrasavia.dominio.dailys.DailyTareaHistorico;
+import com.saviasaludeps.intrasavia.dominio.dailys.DailyTareaHistorico;
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.negocio.dailys.DailyTareaRemoto;
+import com.saviasaludeps.intrasavia.negocio.dailys.DailyTareaHistoricoRemoto;
+import com.saviasaludeps.intrasavia.negocio.dailys.DailyTareaHistoricoRemoto;
 import com.saviasaludeps.intrasavia.negocio.registro.AreaRemoto;
 import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.web.dailys.bean.DailyTareaBean;
@@ -22,11 +27,16 @@ import java.util.List;
  *
  * @author AYPUERTA03-0347
  */
- public class DailyTareaServicioImpl extends AccionesBO implements DailyTareaServicioIface {
+public class DailyTareaServicioImpl extends AccionesBO implements DailyTareaServicioIface {
 
     private DailyTareaRemoto getDailyTareaRemoto() throws Exception {
         return (DailyTareaRemoto) RemotoEJB.getEJBRemoto("DailyTareaServicio", DailyTareaRemoto.class.getName());
     }
+
+    private DailyTareaHistoricoRemoto getDailyTareaHistoricoRemoto() throws Exception {
+        return (DailyTareaHistoricoRemoto) RemotoEJB.getEJBRemoto("DailyTareaHistoricoServicio", DailyTareaHistoricoRemoto.class.getName());
+    }
+
 
     private AreaRemoto getAreaRemoto() throws Exception {
         return (AreaRemoto) RemotoEJB.getEJBRemoto("AreaServicio", AreaRemoto.class.getName());
@@ -80,6 +90,22 @@ import java.util.List;
             DailyTarea dailyTarea = getDailyTareaRemoto().consultar(bean.getObjeto().getId());
 
             bean.setObjeto(dailyTarea);
+
+            // Cargar históricos de la tarea ordenados por fecha creación descendente
+            try {
+                ParamConsulta pc = new ParamConsulta();
+                pc.setRegistrosPagina(Integer.MAX_VALUE);
+                if (pc.getFiltros() == null) {
+                    pc.setFiltros(new HashMap<>());
+                }
+                pc.getFiltros().put("dailyTareasId", bean.getObjeto().getId().toString());
+                // Ordenar por fechaHoraCrea descendente
+                pc.setOrden("fechaHoraCrea desc");
+                List<DailyTareaHistorico> historicos = getDailyTareaHistoricoRemoto().consultarLista(pc);
+                bean.setHistoricos(historicos);
+            } catch (Exception exHist) {
+                bean.setHistoricos(new ArrayList<DailyTareaHistorico>());
+            }
         } catch (Exception e) {
             bean.addError("Error al cargar la información de la tarea: " + e.getMessage());
         }
@@ -137,6 +163,21 @@ import java.util.List;
             DailyTarea dailyTarea = getDailyTareaRemoto().consultar(bean.getObjeto().getId());
 
             bean.setObjeto(dailyTarea);
+
+            // Cargar históricos de la tarea ordenados por fecha creación descendente
+            try {
+                ParamConsulta pc = new ParamConsulta();
+                pc.setRegistrosPagina(Integer.MAX_VALUE);
+                if (pc.getFiltros() == null) {
+                    pc.setFiltros(new HashMap<>());
+                }
+                pc.getFiltros().put("dailyTareasId", bean.getObjeto().getId().toString());
+                pc.setOrden("fechaHoraCrea desc");
+                List<DailyTareaHistorico> historicos = getDailyTareaHistoricoRemoto().consultarLista(pc);
+                bean.setHistoricos(historicos);
+            } catch (Exception exHist) {
+                bean.setHistoricos(new ArrayList<DailyTareaHistorico>());
+            }
         } catch (Exception e) {
             bean.addError("Error al cargar la información de la tarea: " + e.getMessage());
         }
@@ -144,8 +185,13 @@ import java.util.List;
 
     private void modificar(DailyTareaBean bean) {
         try {
+            // Consultar estado anterior para poder registrar las diferencias en el histórico
+            DailyTarea anterior = getDailyTareaRemoto().consultar(bean.getObjeto().getId());
+
             bean.auditoriaModificar(bean.getObjeto());
             getDailyTareaRemoto().actualizar(bean.getObjeto());
+
+          
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }

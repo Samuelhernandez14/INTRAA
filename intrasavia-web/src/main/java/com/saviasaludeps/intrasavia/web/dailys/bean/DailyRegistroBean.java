@@ -194,7 +194,6 @@ public class DailyRegistroBean extends Url {
 
         DailyDia dia = hashDias.get(diaSeleccionado);
 
-        // Crear un registro por cada tarea seleccionada
         boolean todasValidas = true;
         for (DailyTarea tarea : tareasSeleccionadas) {
             DailyRegistro registroTemp = new DailyRegistro();
@@ -205,7 +204,6 @@ public class DailyRegistroBean extends Url {
             registroTemp.setDescripcion(getObjeto().getDescripcion());
             registroTemp.setImpedimento(getObjeto().getImpedimento());
 
-            // Validar que no exista duplicado
             if (!validarDuplicadoParaTarea(registroTemp)) {
                 todasValidas = false;
                 FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "ADVERTENCIA", "La tarea '" + tarea.getNombre() + "' ya existe para el día seleccionado"));

@@ -322,6 +322,29 @@
                                 </p:column>
                             </p:row>
                         </p:panelGrid>
+
+                        <!-- Histórico de la tarea -->
+                        <p:panel id="pHistoricoVer" header="Histórico de la tarea" style="margin-top:15px;">
+                            <p:dataTable id="tablaHistoricoVer"
+                                         value="#{dailyTareaBean.historicos}"
+                                         var="h"
+                                         emptyMessage="Sin movimientos registrados"
+                                         rows="10"
+                                         paginator="true"
+                                         paginatorAlwaysVisible="false">
+                                <p:column headerText="Fecha">
+                                    <h:outputText value="#{h.fechaHoraCrea}">
+                                        <f:convertDateTime pattern="yyyy-MM-dd HH:mm" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>
+                                <p:column headerText="Usuario">
+                                    <h:outputText value="#{h.usuarioCrea}"/>
+                                </p:column>
+                                <p:column headerText="Descripción">
+                                    <h:outputText value="#{h.descripcion}"/>
+                                </p:column>
+                            </p:dataTable>
+                        </p:panel>
                         <p:panelGrid  style="width:100%;margin:10px 0px 6px 0px">
                             <f:facet name="footer">
                                 <p:row>
@@ -334,6 +357,28 @@
                                 </p:row>
                             </f:facet>
                         </p:panelGrid>
+
+                        <!-- Histórico de la tarea -->
+                        <p:panel id="pHistoricoEditar" header="Histórico de la tarea" style="margin-top:15px;">
+                            <p:dataTable id="tablaHistoricoEditar"
+                                         var="h"
+                                         emptyMessage="Sin movimientos registrados"
+                                         rows="10"
+                                         paginator="true"
+                                         paginatorAlwaysVisible="false">
+                                <p:column headerText="Fecha">
+                                    <h:outputText value="#{h.fechaHoraCrea}">
+                                        <f:convertDateTime pattern="yyyy-MM-dd HH:mm" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>
+                                <p:column headerText="Usuario">
+                                    <h:outputText value="#{h.usuarioCrea}"/>
+                                </p:column>
+                                <p:column headerText="Descripción">
+                                    <h:outputText value="#{h.descripcion}"/>
+                                </p:column>
+                            </p:dataTable>
+                        </p:panel>
                     </p:panel>  
                 </h:form>
             </p:dialog>
@@ -404,8 +449,30 @@
                                     </p:outputLabel>
                                 </p:column>
                             </p:row>
-
                         </p:panelGrid>
+
+                        <!-- Histórico de la tarea (Ver) -->
+                        <p:panel id="pHistoricoVer" header="Histórico de la tarea" style="margin-top:15px;">
+                            <p:dataTable id="tablaHistoricoVer"
+                                         value="#{dailyTareaBean.historicos}"
+                                         var="h"
+                                         emptyMessage="Sin movimientos registrados"
+                                         rows="10"
+                                         paginator="true"
+                                         paginatorAlwaysVisible="false">
+                                <p:column headerText="Fecha">
+                                    <h:outputText value="#{h.fechaHoraCrea}">
+                                        <f:convertDateTime pattern="yyyy-MM-dd HH:mm" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>
+                                <p:column headerText="Usuario">
+                                    <h:outputText value="#{h.usuarioCrea}"/>
+                                </p:column>
+                                <p:column headerText="Descripción">
+                                    <h:outputText value="#{h.descripcion}"/>
+                                </p:column>
+                            </p:dataTable>
+                        </p:panel>
 
                         <p:panelGrid  style="width:100%;margin:10px 0px">
                             <f:facet name="footer">
@@ -507,6 +574,29 @@
                             </p:row>
 
                         </p:panelGrid>
+
+                        <!-- Histórico de la tarea (Editar) -->
+                        <p:panel id="pHistoricoEditar" header="Histórico de la tarea" style="margin-top:15px;">
+                            <p:dataTable id="tablaHistoricoEditar"
+                                         value="#{dailyTareaBean.historicos}"
+                                         var="h"
+                                         emptyMessage="Sin movimientos registrados"
+                                         rows="10"
+                                         paginator="true"
+                                         paginatorAlwaysVisible="false">
+                                <p:column headerText="Fecha">
+                                    <h:outputText value="#{h.fechaHoraCrea}">
+                                        <f:convertDateTime pattern="yyyy-MM-dd HH:mm" timeZone="America/Bogota"/>
+                                    </h:outputText>
+                                </p:column>
+                                <p:column headerText="Usuario">
+                                    <h:outputText value="#{h.usuarioCrea}"/>
+                                </p:column>
+                                <p:column headerText="Descripción">
+                                    <h:outputText value="#{h.descripcion}"/>
+                                </p:column>
+                            </p:dataTable>
+                        </p:panel>
                     </p:panel>
                     <p:panelGrid  style="width:100%;margin:10px 0px">
                         <f:facet name="footer">

@@ -7,6 +7,7 @@ package com.saviasaludeps.intrasavia.web.dailys.bean;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import static com.saviasaludeps.intrasavia.dominio.administracion.Modulo.ID_DAILY_TAREAS;
 import com.saviasaludeps.intrasavia.dominio.dailys.DailyTarea;
+import com.saviasaludeps.intrasavia.dominio.dailys.DailyTareaHistorico;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.registro.Area;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
@@ -37,6 +38,8 @@ public class DailyTareaBean extends Url {
     private List<DailyTarea> registros;
     private LazyDataModel<DailyTarea> lazyTarea;
     private Boolean tareaSwitch;
+
+    private List<DailyTareaHistorico> historicos;
 
     private List<Area> listaAreas;
     private List<Area> listaAreasFiltro;
@@ -230,10 +233,9 @@ public class DailyTareaBean extends Url {
     public void validarFechas() {
         if (objeto.getFechaInicio() != null && objeto.getFechaFin() != null) {
             if (objeto.getFechaInicio().after(objeto.getFechaFin())) {
-                // La fecha de inicio es posterior a la fecha fin
                 addMensaje("La fecha de inicio no puede ser mayor a la fecha fin");
                 generarMensajes();
-                objeto.setFechaFin(null); // Limpiar fecha fin inválida
+                objeto.setFechaFin(null); 
                 PrimeFaces.current().ajax().update("frmCrear:fechaFin");
             }
         }
@@ -354,6 +356,14 @@ public class DailyTareaBean extends Url {
         } else {
             objeto.setPersona(null);
         }
+    }
+
+    public List<DailyTareaHistorico> getHistoricos() {
+        return historicos;
+    }
+
+    public void setHistoricos(List<DailyTareaHistorico> historicos) {
+        this.historicos = historicos;
     }
 
 }
