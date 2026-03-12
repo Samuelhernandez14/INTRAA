@@ -105,6 +105,9 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                         case "proyecto.id":
                             strQuery += "AND t.gpAgrupadoresId.gpProyectosId.id = " + (String) e.getValue() + " ";
                             break;
+                        case "solicitud.id":
+                            strQuery += "AND t.gpSolicitudesId.id = " + (String) e.getValue() + " ";
+                            break;
                         case "persona.id":
                             strQuery += "AND t.personasId.id = " + (String) e.getValue() + " ";
                             break;
@@ -234,6 +237,9 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
                             break;
                         case "persona.id":
                             strQuery += "AND t.personasId.id = " + e.getValue() + " ";
+                            break;
+                        case "solicitud.id":
+                            strQuery += "AND t.gpSolicitudesId.id = " + e.getValue() + " ";
                             break;
                         case "nombre":
                             strQuery += "AND t.nombre LIKE '%" + (String) e.getValue() + "%' ";

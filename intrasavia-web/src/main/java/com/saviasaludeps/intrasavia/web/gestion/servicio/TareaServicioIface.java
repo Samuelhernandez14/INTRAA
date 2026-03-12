@@ -35,4 +35,9 @@ public interface TareaServicioIface {
     
     void consultarAsignadosPorNombre(TareaBean bean);  
 
+    /**
+     * Indica si ya existe al menos una tarea asociada a la solicitud indicada.
+     */
+    boolean existeTareaParaSolicitud(TareaBean bean, Integer solicitudId);
+
 }

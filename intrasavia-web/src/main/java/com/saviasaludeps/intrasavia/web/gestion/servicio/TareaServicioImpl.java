@@ -1,5 +1,6 @@
 package com.saviasaludeps.intrasavia.web.gestion.servicio;
 
+import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
 import com.saviasaludeps.intrasavia.dominio.gestion.Actividad;
 import com.saviasaludeps.intrasavia.dominio.gestion.Adjunto;
 import com.saviasaludeps.intrasavia.dominio.gestion.Agrupador;
@@ -144,6 +145,26 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
             cargas(bean);
         } else {
             System.err.println("Sesion inactiva");
+        }
+    }
+
+    @Override
+    public boolean existeTareaParaSolicitud(TareaBean bean, Integer solicitudId) {
+        if (solicitudId == null) {
+            return false;
+        }
+        try {
+            ParamConsulta pc = new ParamConsulta();
+            pc.setEmpresaId(bean.getConexion().getEmpresa().getId());
+            pc.setRegistrosPagina(1);
+            if (pc.getFiltros() == null) {
+                pc.setFiltros(new HashMap<>());
+            }
+            pc.getFiltros().put("solicitud.id", solicitudId.toString());
+            int cantidad = getTareaRemoto().consultarCantidadLista(pc);
+            return cantidad > 0;
+        } catch (Exception e) {
+            return false;
         }
     }
 

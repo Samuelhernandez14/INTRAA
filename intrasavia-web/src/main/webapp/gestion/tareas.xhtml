@@ -2037,6 +2037,20 @@
                     <div align="right">
                         <p:commandButton rendered="#{tareaBean.accionAdicional1}" title="Refrescar" actionListener="#{tareaBean.refrescarSolicitud()}" oncomplete="PF('tablaWidget').filter()" icon="pi pi-sync"/>
                     </div>
+                    <p:confirmDialog widgetVar="confirmSolicitudAsignada"
+                                     header="Confirmación"
+                                     message="La solicitud seleccionada ya se encuentra asignada a una tarea. ¿Desea asociarla de todas formas a esta tarea?"
+                                     severity="warn"
+                                     appendTo="@(body)">
+                        <p:commandButton value="Sí"
+                                         actionListener="#{tareaBean.confirmarSeleccionSolicitud}"
+                                         process="@this"
+                                         oncomplete="PF('confirmSolicitudAsignada').hide();"
+                                         update="frmCrear:pnlSolicitud frmEditar:pnlSolicitud"/>
+                        <p:commandButton value="No"
+                                         type="button"
+                                         onclick="PF('confirmSolicitudAsignada').hide();"/>
+                    </p:confirmDialog>
                     <p:scrollPanel mode="native" style="max-height: 550px;">
                         <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="obj" value="#{tareaBean.lazySolicitud}" rowKey="#{obj.id}"
                                      rows="#{tareaBean.tamanoPagina}" paginator="true" lazy="true" reflow="true" styleClass="tablaNueva" 
@@ -2101,6 +2115,8 @@
                 </h:form>
             </p:dialog>
 
+            <!-- Diálogo de confirmación cuando la solicitud ya está asignada a una tarea -->
+
             <!-- Consultar Solicitudes Editar  -->        
             <p:dialog header="Consultar Solicitudes" widgetVar="dialogoSolicitudEditar" appendTo="@(body)" modal="true" style="max-width: 90%;
                       max-height: 90%;" dynamic="true" onShow="PF('tablaWidget').filter()" onHide="asignarSolicitud()">
@@ -2108,6 +2124,20 @@
                     <div align="right">
                         <p:commandButton rendered="#{tareaBean.accionAdicional1}" title="Refrescar" actionListener="#{tareaBean.refrescarSolicitud()}" oncomplete="PF('tablaWidget').filter()" icon="pi pi-sync"/>
                     </div>
+                    <p:confirmDialog widgetVar="confirmSolicitudAsignada"
+                                     header="Confirmación"
+                                     message="La solicitud seleccionada ya se encuentra asignada a una tarea. ¿Desea asociarla de todas formas a esta tarea?"
+                                     severity="warn"
+                                     appendTo="@(body)">
+                        <p:commandButton value="Sí"
+                                         actionListener="#{tareaBean.confirmarSeleccionSolicitud}"
+                                         process="@this"
+                                         oncomplete="PF('confirmSolicitudAsignada').hide();"
+                                         update="frmCrear:pnlSolicitud frmEditar:pnlSolicitud"/>
+                        <p:commandButton value="No"
+                                         type="button"
+                                         onclick="PF('confirmSolicitudAsignada').hide();"/>
+                    </p:confirmDialog>
                     <p:scrollPanel mode="native" style="max-height: 550px;">
                         <p:dataTable id="tablaRegistros" widgetVar="tablaWidget" var="obj" value="#{tareaBean.lazySolicitud}" rowKey="#{obj.id}"
                                      rows="10" paginator="true" lazy="true" reflow="true" styleClass="tablaNueva" 

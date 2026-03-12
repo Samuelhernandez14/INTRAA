@@ -78,6 +78,10 @@ public class TareaBean extends Url {
     private String motivoReasignacion;
     private Boolean confirmarPersona;
 
+    // Selección temporal de solicitud para confirmación cuando ya tiene tarea asociada
+    private Solicitud solicitudSeleccionadaTmp;
+    private boolean seleccionSolicitudDesdeEditar;
+
     //Solicitudes 
     private ParamConsulta paramConsultaSolicitudes;
     private List<Solicitud> listaSolicitudes;
@@ -230,24 +234,53 @@ public class TareaBean extends Url {
         this.getParamConsultaSolicitudes().setEmpresaId(super.getConexion().getEmpresa().getId());
     }
 
+    /**
+     * Verifica si la solicitud indicada ya está asociada a alguna tarea.
+     */
+    private boolean existeTareaParaSolicitud(Integer solicitudId) {
+        try {
+            return getTareaServicio().existeTareaParaSolicitud(this, solicitudId);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     public void onRowSelectCrear(SelectEvent event) {
         Solicitud solicitud = (Solicitud) event.getObject();
-        this.getObjeto().setSolicitud(solicitud);
-        super.setAccion(ACCION_ADICIONAL_1);
-        super.setDoAccion(ACCION_LISTAR);
-        getTareaServicio().Accion(this);
-        if (getErrores().size() >= 1) {
+
+        // Si ya tiene tarea asociada, mostramos confirmación en vez de solo alerta fugaz
+        if (existeTareaParaSolicitud(solicitud.getId())) {
+            this.solicitudSeleccionadaTmp = solicitud;
+            this.seleccionSolicitudDesdeEditar = false;
+            addMensaje("La solicitud seleccionada ya se encuentra asignada a una tarea.");
             generarMensajes();
+            PrimeFaces.current().executeScript("PF('confirmSolicitudAsignada').show()");
             return;
         }
-        setParamConsultaSolicitudes(new ParamConsulta());
-        PrimeFaces.current().executeScript("PF('tablaWidget').clearFilters();");
-        PrimeFaces.current().executeScript("PF('dialogoSolicitudCrear').hide();");
-        PrimeFaces.current().ajax().update("frmCrear:pnlSolicitud");
+
+        aplicarSeleccionSolicitud(solicitud, false);
     }
 
     public void onRowSelectEditar(SelectEvent event) {
         Solicitud solicitud = (Solicitud) event.getObject();
+
+        // Si ya tiene tarea asociada, mostramos confirmación en vez de solo alerta fugaz
+        if (existeTareaParaSolicitud(solicitud.getId())) {
+            this.solicitudSeleccionadaTmp = solicitud;
+            this.seleccionSolicitudDesdeEditar = true;
+            addMensaje("La solicitud seleccionada ya se encuentra asignada a una tarea.");
+            generarMensajes();
+            PrimeFaces.current().executeScript("PF('confirmSolicitudAsignada').show()");
+            return;
+        }
+
+        aplicarSeleccionSolicitud(solicitud, true);
+    }
+
+    /**
+     * Aplica la selección de solicitud a la tarea actual (crear o editar).
+     */
+    private void aplicarSeleccionSolicitud(Solicitud solicitud, boolean desdeEditar) {
         this.getObjeto().setSolicitud(solicitud);
         super.setAccion(ACCION_ADICIONAL_1);
         super.setDoAccion(ACCION_LISTAR);
@@ -258,8 +291,26 @@ public class TareaBean extends Url {
         }
         setParamConsultaSolicitudes(new ParamConsulta());
         PrimeFaces.current().executeScript("PF('tablaWidget').clearFilters();");
-        PrimeFaces.current().executeScript("PF('dialogoSolicitudEditar').hide();");
-        PrimeFaces.current().ajax().update("frmEditar:pnlSolicitud");
+        if (desdeEditar) {
+            PrimeFaces.current().executeScript("PF('dialogoSolicitudEditar').hide();");
+            PrimeFaces.current().ajax().update("frmEditar:pnlSolicitud");
+        } else {
+            PrimeFaces.current().executeScript("PF('dialogoSolicitudCrear').hide();");
+            PrimeFaces.current().ajax().update("frmCrear:pnlSolicitud");
+        }
+        generarMensajes();
+    }
+
+    /**
+     * Confirmación desde el diálogo cuando la solicitud ya está asociada a otra tarea.
+     */
+    public void confirmarSeleccionSolicitud() throws InterruptedException {
+        if (solicitudSeleccionadaTmp == null) {
+            return;
+        }
+        aplicarSeleccionSolicitud(solicitudSeleccionadaTmp, seleccionSolicitudDesdeEditar);
+        solicitudSeleccionadaTmp = null;
+        Thread.sleep(10000);
     }
 
     public String getNombreEstadoSolicitud(Integer maeEstado) {
@@ -312,7 +363,7 @@ public class TareaBean extends Url {
                 if (proyecto != null) {
                     getObjeto().setProyecto(proyecto);
                 }
-            } 
+            }
 
             if (getObjeto() != null && getObjeto().getPersona() != null
                     && getObjeto().getPersona().getId() != null && getHashPersonas() != null) {
