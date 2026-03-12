@@ -37,7 +37,6 @@ public class DailyTareaServicioImpl extends AccionesBO implements DailyTareaServ
         return (DailyTareaHistoricoRemoto) RemotoEJB.getEJBRemoto("DailyTareaHistoricoServicio", DailyTareaHistoricoRemoto.class.getName());
     }
 
-
     private AreaRemoto getAreaRemoto() throws Exception {
         return (AreaRemoto) RemotoEJB.getEJBRemoto("AreaServicio", AreaRemoto.class.getName());
     }
@@ -190,8 +189,41 @@ public class DailyTareaServicioImpl extends AccionesBO implements DailyTareaServ
 
             bean.auditoriaModificar(bean.getObjeto());
             getDailyTareaRemoto().actualizar(bean.getObjeto());
-
-          
+            /**
+             * try { DailyTarea nueva = bean.getObjeto(); StringBuilder desc =
+             * new StringBuilder("Tarea modificada desde mantenimiento de
+             * tareas.");
+             *
+             * if (anterior != null && nueva != null) { // Cambios en
+             * descripción if ((anterior.getDescripcion() != null &&
+             * !anterior.getDescripcion().equals(nueva.getDescripcion())) ||
+             * (anterior.getDescripcion() == null && nueva.getDescripcion() !=
+             * null)) { desc.append(" Descripción modificada."); }
+             *
+             * // Cambios en nombre if ((anterior.getNombre() != null &&
+             * !anterior.getNombre().equals(nueva.getNombre())) ||
+             * (anterior.getNombre() == null && nueva.getNombre() != null)) {
+             * desc.append(" Nombre modificado."); }
+             *
+             * // Cambios en estado if (anterior.getEstado() != null &&
+             * nueva.getEstado() != null &&
+             * !anterior.getEstado().equals(nueva.getEstado())) { desc.append("
+             * Estado cambiado de ") .append(anterior.getEstado()) .append(" a
+             * ") .append(nueva.getEstado()) .append("."); } } 
+             *
+             * DailyTareaHistorico historico = new DailyTareaHistorico();
+             * historico.setDailyTarea(nueva);
+             * historico.setDescripcion(desc.toString());
+             *
+             * // Auditoría de creación: solo nombre de usuario (login)
+             * historico.setUsuarioCrea(bean.getConexion().getUsuario().getUsuario());
+             * historico.setTerminalCrea(bean.getConexion().getIp());
+             * historico.setFechaHoraCrea(new java.util.Date());
+             *
+             * getDailyTareaHistoricoRemoto().insertar(historico); } catch
+             * (Exception exHist) { // No bloquear la modificación si falla el
+             * histórico } *
+             */
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
@@ -226,7 +258,6 @@ public class DailyTareaServicioImpl extends AccionesBO implements DailyTareaServ
             bean.setListaPersonas(listaPersonas);        // ← Para el converter/selectOneMenu
             bean.setListaPersonasFiltro(listaPersonas);  // ← Para filtros de tabla
             bean.setHashPersonas(hashPersonas);
-
 
         } catch (Exception ex) {
             bean.addError("Error cargando personas: " + ex.getMessage());

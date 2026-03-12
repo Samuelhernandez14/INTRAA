@@ -281,8 +281,13 @@ public class TareaServicio extends GenericoServicio implements TareaLocal, Tarea
 
             strQuery += "ORDER BY ";
             if (paramConsulta.getOrden() != null) {
-                strQuery += "t." + paramConsulta.getOrden() + " "
-                        + (paramConsulta.isAscendente() ? "ASC" : "DESC");
+                String orden = paramConsulta.getOrden();
+                if (orden != null) {
+                    if (orden.equals("solicitud") || orden.startsWith("solicitud.")) {
+                        orden = orden.replaceFirst("^solicitud", "gpSolicitudesId");
+                    }
+                }
+                strQuery += "t." + orden + " " + (paramConsulta.isAscendente() ? "ASC" : "DESC");
             } else {
                 strQuery += "t.fechaInicio DESC";
             }

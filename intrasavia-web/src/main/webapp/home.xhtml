@@ -77,8 +77,11 @@
     </style>
     <script type="text/javascript">
         window.onload = function () {
-        document.getElementsByClassName('txtModulo').item(0).value = sessionStorage.getItem('Modulo');
-        }
+            var moduloInput = document.getElementsByClassName('txtModulo').item(0);
+            if (moduloInput) {
+                moduloInput.value = sessionStorage.getItem('Modulo');
+            }
+        };
     </script>
     <div id="overlay">
         <div class="loader">Cargando...</div>
