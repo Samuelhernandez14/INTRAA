@@ -503,4 +503,17 @@
             <value>#{dailyTareaServicio}</value>
         </managed-property>
     </managed-bean>
+    
+    <managed-bean>
+    <managed-bean-name>actaAceptacionBean</managed-bean-name>
+    <managed-bean-class>com.saviasaludeps.intrasavia.web.gestion.bean.ActaAceptacionBean</managed-bean-class>
+    <managed-bean-scope>view</managed-bean-scope>
+    <managed-property>
+        <property-name>actaServicio</property-name>
+        <value>#{actaAceptacionServicio}</value>
+    </managed-property>
+</managed-bean>
+
 </faces-config>
+
+

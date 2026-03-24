@@ -128,8 +128,11 @@ public class Modulo extends Auditoria {
     // Dailys
     public static final int ID_DAILY = 109;
     public static final int ID_DAILY_TAREAS = 110;
-    public static final int ID_DAILY_REGISTROS = 111;        
+    public static final int ID_DAILY_REGISTROS = 111;     
+    
+     public static final int ID_GESTION_ACTAS_ACEPTACION = 112;
 
+     
     public Modulo() {
     }
 

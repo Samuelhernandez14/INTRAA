@@ -124,5 +124,8 @@
     
     <bean id="dailyTareaServicio" class="com.saviasaludeps.intrasavia.web.dailys.servicio.DailyTareaServicioImpl">
     </bean>
+    
+    <bean id="actaAceptacionServicio" class="com.saviasaludeps.intrasavia.web.gestion.servicio.ActaAceptacionServicioImpl">
+    </bean>
 
 </beans>
