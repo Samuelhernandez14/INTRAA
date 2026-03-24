@@ -253,13 +253,6 @@ public class ActaAceptacionServicio extends GenericoServicio
         return listResult;
     }
 
-    // -------------------------------------------------------------------------
-    // MÉTODOS DE MAPEO (cast)
-    // -------------------------------------------------------------------------
-
-    /**
-     * Entidad JPA → dominio (vista de lista)
-     */
     public static ActaAceptacion castEntidadNegocio(GpActaAceptacion ent) {
         ActaAceptacion obj = new ActaAceptacion();
         obj.setId(ent.getId());
@@ -287,9 +280,7 @@ public class ActaAceptacionServicio extends GenericoServicio
         return obj;
     }
 
-    /**
-     * Entidad JPA → reporte (datos aplanados para JasperReports)
-     */
+
     public static ActaAceptacionReporte castEntidadNegocioReporte(GpActaAceptacion ent) {
         ActaAceptacionReporte rep = new ActaAceptacionReporte();
         try {
@@ -353,10 +344,8 @@ public class ActaAceptacionServicio extends GenericoServicio
         return rep;
     }
 
-    /**
-     * Gestión del acta: método deshabilitado hasta que el senior agregue
-     * los campos maeEstado, observacion, fechaSeguimiento a la entidad.
-     */
+
+     
     public void gestionar(ActaAceptacion obj) throws Exception {
         // TODO: habilitar cuando se agreguen los campos a GpActaAceptacion
         throw new UnsupportedOperationException(
@@ -364,9 +353,7 @@ public class ActaAceptacionServicio extends GenericoServicio
             + "pendientes en GpActaAceptacion");
     }
 
-    /**
-     * Dominio → entidad JPA
-     */
+  
     public static GpActaAceptacion castNegocioEntidad(ActaAceptacion obj) {
         GpActaAceptacion ent = new GpActaAceptacion();
         ent.setId(obj.getId());

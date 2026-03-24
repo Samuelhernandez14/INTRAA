@@ -143,26 +143,17 @@ public class ActaAceptacionServicioImpl extends AccionesBO implements ActaAcepta
         }
     }
 
-    /**
-     * Gestionar: guarda las HU seleccionadas en el acta.
-     * Por ahora actualiza el acta con el estado "gestionado".
-     * Cuando el senior agregue los campos a la entidad se expande aquí.
-     */
+
     private void gestionar(ActaAceptacionBean bean) {
         try {
-            // Las HU seleccionadas quedan en bean.getSolicitudesSeleccionadas()
-            // y están disponibles para el jasper vía bean.getObjeto().getSolicitudesHU()
-            // Por ahora solo confirmamos sin persistir hasta que se agreguen los campos
+    
             bean.addMensaje("Historias de Usuario asignadas al acta correctamente");
         } catch (Exception e) {
             bean.addError(e.getMessage());
         }
     }
 
-    /**
-     * Carga las solicitudes para el diálogo de gestión,
-     * aplicando filtros de sprint y módulo si están presentes.
-     */
+ 
     @Override
     public void cargarSolicitudesGestion(ActaAceptacionBean bean) {
         try {
