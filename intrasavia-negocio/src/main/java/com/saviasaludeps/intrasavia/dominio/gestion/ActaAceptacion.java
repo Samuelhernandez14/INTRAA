@@ -8,9 +8,6 @@ import java.util.Date;
 import java.util.List;
 
 /**
- * Clase de dominio para Actas de Aceptación.
- * Corresponde a la entidad GpActaAceptacion.
- *
  * @author shernanb
  */
 public class ActaAceptacion extends Auditoria {
@@ -24,7 +21,7 @@ public class ActaAceptacion extends Auditoria {
 
     // Gestión: estado, observación y seguimiento
     private Integer maeEstado;      // 1=Pendiente 2=En revisión 3=Aprobada 4=Rechazada 5=Cerrada
-    private String maeEstadoValor;  // Etiqueta calculada (para la vista)
+    private String maeEstadoValor; 
     private String observacion;
     private Date fechaSeguimiento;
     private List<Solicitud> solicitudesHU;

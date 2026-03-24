@@ -39,7 +39,7 @@ import org.primefaces.model.SortMeta;
 import org.primefaces.model.StreamedContent;
 
 /**
- * Bean JSF para Actas de Aceptación.
+ 
  *
  * @author shernanb
  */
@@ -132,9 +132,8 @@ public class ActaAceptacionBean extends Url implements Serializable {
         getActaServicio().cargaInicial(this);
     }
 
-    // -------------------------------------------------------------------------
+
     // Acciones CRUD
-    // -------------------------------------------------------------------------
 
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
@@ -194,9 +193,7 @@ public class ActaAceptacionBean extends Url implements Serializable {
         procesoFinal();
     }
 
-    // -------------------------------------------------------------------------
     // Gestionar — el PO selecciona las HU del acta
-    // -------------------------------------------------------------------------
 
     public void gestionar(int id) {
         objeto = new ActaAceptacion(id);
@@ -233,9 +230,7 @@ public class ActaAceptacionBean extends Url implements Serializable {
         procesoFinal();
     }
 
-    // -------------------------------------------------------------------------
-    // PDF
-    // -------------------------------------------------------------------------
+    // PDF--
 
     public void prepararReporte(int id) {
         try {
@@ -271,10 +266,8 @@ public class ActaAceptacionBean extends Url implements Serializable {
     public StreamedContent getFilePdf() { return filePdf; }
     public void setFilePdf(StreamedContent filePdf) { this.filePdf = filePdf; }
 
-    // -------------------------------------------------------------------------
     // Proceso final
-    // -------------------------------------------------------------------------
-
+    
     private void procesoFinal() {
         if (!super.isError()) {
             switch (getAccion()) {
@@ -313,9 +306,7 @@ public class ActaAceptacionBean extends Url implements Serializable {
         generarMensajes();
     }
 
-    // -------------------------------------------------------------------------
     // Getters y Setters
-    // -------------------------------------------------------------------------
 
     public ActaAceptacionServicioIface getActaServicio() { return actaServicio; }
     public void setActaServicio(ActaAceptacionServicioIface actaServicio) { this.actaServicio = actaServicio; }
