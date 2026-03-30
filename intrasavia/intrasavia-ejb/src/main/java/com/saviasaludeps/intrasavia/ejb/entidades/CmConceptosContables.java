@@ -27,7 +27,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author sgiraldov
+ * @author ccmartinez
  */
 @Entity
 @Table(name = "cm_conceptos_contables")
@@ -208,5 +208,5 @@ public class CmConceptosContables implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.CmConceptosContables[ id=" + id + " ]";
     }
-
+    
 }

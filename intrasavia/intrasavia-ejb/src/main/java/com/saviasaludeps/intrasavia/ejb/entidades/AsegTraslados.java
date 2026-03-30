@@ -26,7 +26,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author sgiraldov
+ * @author ccmartinez
  */
 @Entity
 @Table(name = "aseg_traslados")
@@ -335,5 +335,5 @@ public class AsegTraslados implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.AsegTraslados[ id=" + id + " ]";
     }
-
+    
 }

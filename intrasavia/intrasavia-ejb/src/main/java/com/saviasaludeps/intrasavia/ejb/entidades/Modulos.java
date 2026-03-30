@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author sgiraldov
+ * @author ccmartinez
  */
 @Entity
 @Table(name = "modulos")
@@ -505,5 +505,5 @@ public class Modulos implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.Modulos[ id=" + id + " ]";
     }
-
+    
 }

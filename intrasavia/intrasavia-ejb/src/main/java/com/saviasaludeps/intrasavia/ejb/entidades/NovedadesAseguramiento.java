@@ -23,7 +23,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author sgiraldov
+ * @author ccmartinez
  */
 @Entity
 @Table(name = "novedades_aseguramiento")
@@ -438,5 +438,5 @@ public class NovedadesAseguramiento implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.NovedadesAseguramiento[ id=" + id + " ]";
     }
-
+    
 }

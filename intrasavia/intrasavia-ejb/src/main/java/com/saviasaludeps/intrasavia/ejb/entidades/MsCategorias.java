@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author sgiraldov
+ * @author ccmartinez
  */
 @Entity
 @Table(name = "ms_categorias")
@@ -248,5 +248,5 @@ public class MsCategorias implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.MsCategorias[ id=" + id + " ]";
     }
-
+    
 }

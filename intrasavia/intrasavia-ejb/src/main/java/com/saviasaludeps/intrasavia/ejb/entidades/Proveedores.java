@@ -29,7 +29,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author sgiraldov
+ * @author ccmartinez
  */
 @Entity
 @Table(name = "proveedores")
@@ -363,5 +363,5 @@ public class Proveedores implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.Proveedores[ id=" + id + " ]";
     }
-
+    
 }

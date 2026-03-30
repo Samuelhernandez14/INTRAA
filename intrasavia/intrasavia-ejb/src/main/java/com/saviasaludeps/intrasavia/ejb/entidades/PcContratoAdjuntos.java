@@ -26,7 +26,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author sgiraldov
+ * @author ccmartinez
  */
 @Entity
 @Table(name = "pc_contrato_adjuntos")
@@ -171,5 +171,5 @@ public class PcContratoAdjuntos implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.PcContratoAdjuntos[ id=" + id + " ]";
     }
-
+    
 }

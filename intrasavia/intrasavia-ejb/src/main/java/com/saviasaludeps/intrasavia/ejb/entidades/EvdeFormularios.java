@@ -31,7 +31,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author sgiraldov
+ * @author ccmartinez
  */
 @Entity
 @Table(name = "evde_formularios")
@@ -298,5 +298,5 @@ public class EvdeFormularios implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.EvdeFormularios[ id=" + id + " ]";
     }
-
+    
 }

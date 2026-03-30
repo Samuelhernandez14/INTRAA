@@ -19,7 +19,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author sgiraldov
+ * @author ccmartinez
  */
 @Entity
 @Table(name = "gs_asignacion_usuarios")
@@ -135,5 +135,5 @@ public class GsAsignacionUsuarios implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GsAsignacionUsuarios[ id=" + id + " ]";
     }
-
+    
 }

@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author sgiraldov
+ * @author ccmartinez
  */
 @Entity
 @Table(name = "gp_solicitudes")
@@ -136,6 +136,9 @@ public class GpSolicitudes implements Serializable {
     private List<GpSolicitudAdjuntos> gpSolicitudAdjuntosList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpSolicitudesId", fetch = FetchType.LAZY)
     private List<GpSolicitudComentartios> gpSolicitudComentartiosList;
+    @JoinColumn(name = "gp_acta_aceptacion_id", referencedColumnName = "id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private GpActaAceptacion gpActaAceptacionId;
     @JoinColumn(name = "gp_sprints_id", referencedColumnName = "id")
     @ManyToOne(fetch = FetchType.LAZY)
     private GpSprints gpSprintsId;
@@ -157,8 +160,6 @@ public class GpSolicitudes implements Serializable {
     @JoinColumn(name = "sistemas_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private IntSistemas sistemasId;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "gpSolicitudesId", fetch = FetchType.LAZY)
-    private List<GpActaAceptacion> gpActaAceptacionList;
 
     public GpSolicitudes() {
     }
@@ -354,6 +355,14 @@ public class GpSolicitudes implements Serializable {
         this.gpSolicitudComentartiosList = gpSolicitudComentartiosList;
     }
 
+    public GpActaAceptacion getGpActaAceptacionId() {
+        return gpActaAceptacionId;
+    }
+
+    public void setGpActaAceptacionId(GpActaAceptacion gpActaAceptacionId) {
+        this.gpActaAceptacionId = gpActaAceptacionId;
+    }
+
     public GpSprints getGpSprintsId() {
         return gpSprintsId;
     }
@@ -410,15 +419,6 @@ public class GpSolicitudes implements Serializable {
         this.sistemasId = sistemasId;
     }
 
-    @XmlTransient
-    public List<GpActaAceptacion> getGpActaAceptacionList() {
-        return gpActaAceptacionList;
-    }
-
-    public void setGpActaAceptacionList(List<GpActaAceptacion> gpActaAceptacionList) {
-        this.gpActaAceptacionList = gpActaAceptacionList;
-    }
-
     @Override
     public int hashCode() {
         int hash = 0;
@@ -443,5 +443,5 @@ public class GpSolicitudes implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GpSolicitudes[ id=" + id + " ]";
     }
-
+    
 }

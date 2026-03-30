@@ -12,7 +12,7 @@ import javax.validation.constraints.NotNull;
 
 /**
  *
- * @author sgiraldov
+ * @author ccmartinez
  */
 @Embeddable
 public class GnPermisosPK implements Serializable {
@@ -78,5 +78,5 @@ public class GnPermisosPK implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GnPermisosPK[ gnModulosId=" + gnModulosId + ", gnPerfilesId=" + gnPerfilesId + " ]";
     }
-
+    
 }

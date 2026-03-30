@@ -21,7 +21,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author sgiraldov
+ * @author ccmartinez
  */
 @Entity
 @Table(name = "gn_roles_perfiles")
@@ -99,5 +99,5 @@ public class GnRolesPerfiles implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GnRolesPerfiles[ id=" + id + " ]";
     }
-
+    
 }

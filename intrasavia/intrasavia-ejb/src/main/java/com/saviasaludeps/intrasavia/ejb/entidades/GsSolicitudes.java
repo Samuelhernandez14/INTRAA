@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author sgiraldov
+ * @author ccmartinez
  */
 @Entity
 @Table(name = "gs_solicitudes")
@@ -392,5 +392,5 @@ public class GsSolicitudes implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GsSolicitudes[ id=" + id + " ]";
     }
-
+    
 }

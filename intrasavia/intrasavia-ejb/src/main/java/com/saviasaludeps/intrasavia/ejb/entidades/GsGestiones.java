@@ -26,7 +26,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author sgiraldov
+ * @author ccmartinez
  */
 @Entity
 @Table(name = "gs_gestiones")
@@ -179,5 +179,5 @@ public class GsGestiones implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GsGestiones[ id=" + id + " ]";
     }
-
+    
 }

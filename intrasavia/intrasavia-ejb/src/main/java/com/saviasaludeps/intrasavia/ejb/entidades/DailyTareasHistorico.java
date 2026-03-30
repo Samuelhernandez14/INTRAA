@@ -26,7 +26,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author sgiraldov
+ * @author ccmartinez
  */
 @Entity
 @Table(name = "daily_tareas_historico")
@@ -168,5 +168,5 @@ public class DailyTareasHistorico implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.DailyTareasHistorico[ id=" + id + " ]";
     }
-
+    
 }

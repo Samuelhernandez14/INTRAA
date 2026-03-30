@@ -29,7 +29,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author sgiraldov
+ * @author ccmartinez
  */
 @Entity
 @Table(name = "pc_contrato_historicos")
@@ -281,5 +281,5 @@ public class PcContratoHistoricos implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.PcContratoHistoricos[ id=" + id + " ]";
     }
-
+    
 }

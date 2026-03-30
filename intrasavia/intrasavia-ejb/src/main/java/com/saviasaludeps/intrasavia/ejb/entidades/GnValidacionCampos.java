@@ -23,7 +23,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author sgiraldov
+ * @author ccmartinez
  */
 @Entity
 @Table(name = "gn_validacion_campos")
@@ -133,5 +133,5 @@ public class GnValidacionCampos implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GnValidacionCampos[ id=" + id + " ]";
     }
-
+    
 }

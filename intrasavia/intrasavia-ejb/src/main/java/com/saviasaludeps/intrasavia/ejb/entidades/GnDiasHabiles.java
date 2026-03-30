@@ -23,7 +23,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author sgiraldov
+ * @author ccmartinez
  */
 @Entity
 @Table(name = "gn_dias_habiles")
@@ -171,5 +171,5 @@ public class GnDiasHabiles implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GnDiasHabiles[ id=" + id + " ]";
     }
-
+    
 }

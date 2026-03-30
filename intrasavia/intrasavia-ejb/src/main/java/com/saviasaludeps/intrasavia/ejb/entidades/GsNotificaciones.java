@@ -26,7 +26,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author sgiraldov
+ * @author ccmartinez
  */
 @Entity
 @Table(name = "gs_notificaciones")
@@ -203,5 +203,5 @@ public class GsNotificaciones implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GsNotificaciones[ id=" + id + " ]";
     }
-
+    
 }

@@ -27,7 +27,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author sgiraldov
+ * @author ccmartinez
  */
 @Entity
 @Table(name = "ws_servicios")
@@ -200,5 +200,5 @@ public class WsServicios implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.WsServicios[ id=" + id + " ]";
     }
-
+    
 }

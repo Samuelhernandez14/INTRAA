@@ -23,7 +23,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author sgiraldov
+ * @author ccmartinez
  */
 @Entity
 @Table(name = "inf_bases_datos")
@@ -238,5 +238,5 @@ public class InfBasesDatos implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.InfBasesDatos[ id=" + id + " ]";
     }
-
+    
 }

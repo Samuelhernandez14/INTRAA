@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author sgiraldov
+ * @author ccmartinez
  */
 @Entity
 @Table(name = "daily_daily")
@@ -252,5 +252,5 @@ public class DailyDaily implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.DailyDaily[ id=" + id + " ]";
     }
-
+    
 }

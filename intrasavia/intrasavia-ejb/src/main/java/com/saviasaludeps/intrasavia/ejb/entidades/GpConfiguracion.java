@@ -26,7 +26,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author sgiraldov
+ * @author ccmartinez
  */
 @Entity
 @Table(name = "gp_configuracion")
@@ -276,5 +276,5 @@ public class GpConfiguracion implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GpConfiguracion[ id=" + id + " ]";
     }
-
+    
 }

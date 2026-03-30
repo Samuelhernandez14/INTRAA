@@ -23,7 +23,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author sgiraldov
+ * @author ccmartinez
  */
 @Entity
 @Table(name = "evde_pregunta_selecciones")
@@ -123,5 +123,5 @@ public class EvdePreguntaSelecciones implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.EvdePreguntaSelecciones[ id=" + id + " ]";
     }
-
+    
 }

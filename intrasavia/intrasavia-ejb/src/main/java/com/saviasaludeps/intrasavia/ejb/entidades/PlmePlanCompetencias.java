@@ -24,7 +24,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author sgiraldov
+ * @author ccmartinez
  */
 @Entity
 @Table(name = "plme_plan_competencias")
@@ -113,5 +113,5 @@ public class PlmePlanCompetencias implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.PlmePlanCompetencias[ id=" + id + " ]";
     }
-
+    
 }

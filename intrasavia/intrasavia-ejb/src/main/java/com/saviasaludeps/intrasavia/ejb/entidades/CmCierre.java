@@ -24,7 +24,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author sgiraldov
+ * @author ccmartinez
  */
 @Entity
 @Table(name = "cm_cierre")
@@ -257,5 +257,5 @@ public class CmCierre implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.CmCierre[ id=" + id + " ]";
     }
-
+    
 }

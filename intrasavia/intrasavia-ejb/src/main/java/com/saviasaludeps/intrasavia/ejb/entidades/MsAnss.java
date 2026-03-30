@@ -28,7 +28,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author sgiraldov
+ * @author ccmartinez
  */
 @Entity
 @Table(name = "ms_anss")
@@ -434,5 +434,5 @@ public class MsAnss implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.MsAnss[ id=" + id + " ]";
     }
-
+    
 }

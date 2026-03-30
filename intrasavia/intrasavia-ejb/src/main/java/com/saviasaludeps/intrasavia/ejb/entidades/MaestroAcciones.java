@@ -24,7 +24,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author sgiraldov
+ * @author ccmartinez
  */
 @Entity
 @Table(name = "maestro_acciones")
@@ -148,5 +148,5 @@ public class MaestroAcciones implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.MaestroAcciones[ id=" + id + " ]";
     }
-
+    
 }

@@ -29,7 +29,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author sgiraldov
+ * @author ccmartinez
  */
 @Entity
 @Table(name = "pe_gestiones")
@@ -196,5 +196,5 @@ public class PeGestiones implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.PeGestiones[ id=" + id + " ]";
     }
-
+    
 }

@@ -23,7 +23,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author sgiraldov
+ * @author ccmartinez
  */
 @Entity
 @Table(name = "gs_adjuntos")
@@ -153,5 +153,5 @@ public class GsAdjuntos implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GsAdjuntos[ id=" + id + " ]";
     }
-
+    
 }

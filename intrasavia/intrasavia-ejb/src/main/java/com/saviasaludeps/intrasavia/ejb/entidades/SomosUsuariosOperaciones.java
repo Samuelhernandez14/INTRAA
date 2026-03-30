@@ -25,7 +25,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author sgiraldov
+ * @author ccmartinez
  */
 @Entity
 @Table(name = "somos_usuarios_operaciones")
@@ -148,5 +148,5 @@ public class SomosUsuariosOperaciones implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.SomosUsuariosOperaciones[ id=" + id + " ]";
     }
-
+    
 }
