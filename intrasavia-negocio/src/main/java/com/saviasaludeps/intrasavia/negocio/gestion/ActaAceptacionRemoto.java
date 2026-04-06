@@ -2,6 +2,7 @@ package com.saviasaludeps.intrasavia.negocio.gestion;
 
 import com.saviasaludeps.intrasavia.dominio.gestion.ActaAceptacion;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.dominio.gestion.Solicitud;
 import java.util.List;
 import javax.ejb.Remote;
 
@@ -22,4 +23,5 @@ public interface ActaAceptacionRemoto {
     void actualizar(ActaAceptacion obj) throws Exception;
     ActaAceptacion eliminar(int id) throws Exception;
     List<ActaAceptacion> consultarTodos(int empresaId) throws Exception;
+    List<Solicitud> consultarSolicitudesPorActa(int actaId) throws Exception;
 }

@@ -1,5 +1,7 @@
 /*
  * Módulo: Gestión de Proyectos - Actas de Aceptación
+ * Bean JSF – Relación 1:N via gp_solicitudes.gp_acta_aceptacion_id
+ * No modifica entidades JPA existentes.
  */
 package com.saviasaludeps.intrasavia.web.gestion.bean;
 
@@ -39,8 +41,6 @@ import org.primefaces.model.SortMeta;
 import org.primefaces.model.StreamedContent;
 
 /**
- 
- *
  * @author shernanb
  */
 @ManagedBean
@@ -53,30 +53,30 @@ public class ActaAceptacionBean extends Url implements Serializable {
     private List<ActaAceptacion> registros;
     private LazyDataModel<ActaAceptacion> lazyActa;
 
-    // Listas de soporte para combos
-    private List<Usuario>   listaUsuarios;
-    private HashMap<Integer, Usuario>   hashUsuarios;
-    private List<GpSprint>  listaSprints;
-    private HashMap<Integer, GpSprint>  hashSprints;
-    private List<Solicitud> listaSolicitudes;
-    private HashMap<Integer, Solicitud> hashSolicitudes;
-    private List<Persona>   listaPersonas;
-    private HashMap<Integer, Persona>   hashPersonas;
+    // Combos
+    private List<Usuario>              listaUsuarios;
+    private HashMap<Integer, Usuario>  hashUsuarios;
+    private List<GpSprint>             listaSprints;
+    private HashMap<Integer, GpSprint> hashSprints;
+    private List<Persona>              listaPersonas;
+    private HashMap<Integer, Persona>  hashPersonas;
 
-    // ---- Gestionar ----
-    // Solicitudes disponibles para seleccionar en el diálogo
-    private List<Solicitud> listaSolicitudesGestion;
-    // HU seleccionadas por el PO
-    private List<Solicitud> solicitudesSeleccionadas;
-    // Filtros del diálogo de gestión
+    // -------------------------------------------------------------------
+    // Diálogo de selección múltiple de HU (checkbox — igual que Sprint en tareas.xhtml)
+    // -------------------------------------------------------------------
+    private List<Solicitud> listaSolicitudesGestion;   // disponibles para elegir en el diálogo
+    private List<Solicitud> solicitudesSeleccionadas;  // binding del selection de la dataTable
+
+    // Filtros del diálogo
     private Integer filtroSprintId;
-    private Integer filtroSistemaId;  // filtra por sistemas (antes filtroModuloId)
-    // Lista de módulos para el filtro
-    private List<com.saviasaludeps.intrasavia.dominio.administracion.Modulo> listaModulos;
+    private Integer filtroSistemaId;
+    // origen del diálogo para saber qué panel actualizar al confirmar
+    private String  origenDialogo; // "crear" | "editar"
 
     // PDF
     private StreamedContent filePdf;
 
+    // ===================================================================
     public ActaAceptacionBean() {
         this.objeto = new ActaAceptacion();
         Modulo mod = super.validarModulo(Modulo.ID_GESTION_ACTAS_ACEPTACION);
@@ -89,19 +89,16 @@ public class ActaAceptacionBean extends Url implements Serializable {
                 private List<ActaAceptacion> datos;
 
                 @Override
-                public int count(Map<String, FilterMeta> filtros) {
+                public int count(Map<String, FilterMeta> f) {
                     return getParamConsulta().getCantidadRegistros();
                 }
 
                 @Override
-                public List<ActaAceptacion> load(int primerRegistro, int registrosPagina,
-                        Map<String, SortMeta> ordenMap, Map<String, FilterMeta> filtros) {
-                    getParamConsulta().setPrimerRegistro(primerRegistro);
-                    getParamConsulta().setRegistrosPagina(registrosPagina);
-                    getParamConsulta().setListaOrden(
-                            CompatibilidadPF.convertirFiltrosOrdenToHash(ordenMap));
-                    getParamConsulta().setFiltros(
-                            CompatibilidadPF.ConvertirFiltroMetaToHash(filtros));
+                public List<ActaAceptacion> load(int p, int r, Map<String, SortMeta> o, Map<String, FilterMeta> f) {
+                    getParamConsulta().setPrimerRegistro(p);
+                    getParamConsulta().setRegistrosPagina(r);
+                    getParamConsulta().setListaOrden(CompatibilidadPF.convertirFiltrosOrdenToHash(o));
+                    getParamConsulta().setFiltros(CompatibilidadPF.ConvertirFiltroMetaToHash(f));
                     refrescar();
                     datos = getRegistros();
                     setRowCount(getParamConsulta().getCantidadRegistros());
@@ -109,18 +106,12 @@ public class ActaAceptacionBean extends Url implements Serializable {
                 }
 
                 @Override
-                public String getRowKey(ActaAceptacion acta) {
-                    return acta.getId().toString();
-                }
+                public String getRowKey(ActaAceptacion a) { return a.getId().toString(); }
 
                 @Override
-                public ActaAceptacion getRowData(String actaId) {
-                    Integer id = Integer.valueOf(actaId);
-                    if (datos != null) {
-                        for (ActaAceptacion acta : datos) {
-                            if (id.equals(acta.getId())) return acta;
-                        }
-                    }
+                public ActaAceptacion getRowData(String k) {
+                    Integer id = Integer.valueOf(k);
+                    if (datos != null) for (ActaAceptacion a : datos) if (id.equals(a.getId())) return a;
                     return null;
                 }
             };
@@ -132,8 +123,9 @@ public class ActaAceptacionBean extends Url implements Serializable {
         getActaServicio().cargaInicial(this);
     }
 
-
-    // Acciones CRUD
+    // ===================================================================
+    // CRUD
+    // ===================================================================
 
     public void refrescar() {
         super.setAccion(Url.ACCION_LISTAR);
@@ -152,15 +144,21 @@ public class ActaAceptacionBean extends Url implements Serializable {
     public void crear() {
         super.setAccion(ACCION_CREAR);
         getActaServicio().Accion(this);
+        solicitudesSeleccionadas = new ArrayList<>();
         PrimeFaces.current().ajax().update("frmCrear");
         PrimeFaces.current().executeScript("PF('dialogoCrear').show()");
         procesoFinal();
     }
 
     public void guardar() {
+        // Pasar HU seleccionadas al objeto de dominio
+        objeto.setSolicitudesHU(solicitudesSeleccionadas != null ? solicitudesSeleccionadas : new ArrayList<>());
+        // Auditoría — igual que el resto del sistema (usa los campos heredados de Auditoria)
+        super.auditoriaGuardar(objeto);
         super.setAccion(ACCION_GUARDAR);
         getActaServicio().Accion(this);
         if (!super.isError()) {
+            solicitudesSeleccionadas = new ArrayList<>();
             PrimeFaces.current().executeScript("PF('dialogoCrear').hide();");
             PrimeFaces.current().ajax().update("frmActas");
         }
@@ -171,12 +169,18 @@ public class ActaAceptacionBean extends Url implements Serializable {
         objeto = new ActaAceptacion(id);
         super.setAccion(ACCION_EDITAR);
         getActaServicio().Accion(this);
+        // Pre-cargar las HU ya asociadas para que los checkboxes aparezcan marcados
+        solicitudesSeleccionadas = (objeto.getSolicitudesHU() != null)
+                ? new ArrayList<>(objeto.getSolicitudesHU())
+                : new ArrayList<>();
         PrimeFaces.current().ajax().update("frmEditar");
         PrimeFaces.current().executeScript("PF('dialogoEditar').show()");
         procesoFinal();
     }
 
     public void modificar() {
+        objeto.setSolicitudesHU(solicitudesSeleccionadas != null ? solicitudesSeleccionadas : new ArrayList<>());
+        super.auditoriaModificar(objeto);
         super.setAccion(ACCION_MODIFICAR);
         getActaServicio().Accion(this);
         if (!super.isError()) {
@@ -193,44 +197,65 @@ public class ActaAceptacionBean extends Url implements Serializable {
         procesoFinal();
     }
 
-    // Gestionar — el PO selecciona las HU del acta
+    // ===================================================================
+    // Diálogo de selección múltiple de HU — igual al patrón de Sprint en tareas.xhtml
+    // ===================================================================
 
-    public void gestionar(int id) {
-        objeto = new ActaAceptacion(id);
-        solicitudesSeleccionadas = new ArrayList<>();
+    /** Abre el diálogo de HU desde el formulario Crear. */
+    public void abrirDialogoHUCrear() {
+        origenDialogo  = "crear";
         filtroSprintId = null;
-        filtroSistemaId = null;
-        super.setAccion(ACCION_EDITAR);
-        getActaServicio().Accion(this);  // carga el acta
-        // Cargar todas las solicitudes disponibles
         getActaServicio().cargarSolicitudesGestion(this);
-        PrimeFaces.current().ajax().update("frmGestionar");
-        PrimeFaces.current().executeScript("PF('dialogoGestionar').show()");
-        procesoFinal();
+        PrimeFaces.current().ajax().update("frmDialogoSolicitudes");
+        PrimeFaces.current().executeScript("PF('dialogoSolicitudesHU').show()");
     }
 
+    /** Abre el diálogo de HU desde el formulario Editar. */
+    public void abrirDialogoHUEditar() {
+        origenDialogo  = "editar";
+        filtroSprintId = null;
+        getActaServicio().cargarSolicitudesGestion(this);
+        PrimeFaces.current().ajax().update("frmDialogoSolicitudes");
+        PrimeFaces.current().executeScript("PF('dialogoSolicitudesHU').show()");
+    }
+
+    /** Aplica filtro de sprint en el diálogo. */
     public void filtrarSolicitudesGestion() {
         getActaServicio().cargarSolicitudesGestion(this);
-        PrimeFaces.current().ajax().update("frmGestionar:tablaSolicitudesGestion");
+        PrimeFaces.current().ajax().update("frmDialogoSolicitudes:tablaSolicitudesHU");
     }
 
-    public void guardarGestion() {
-        if (solicitudesSeleccionadas == null || solicitudesSeleccionadas.isEmpty()) {
-            super.addError("Debe seleccionar al menos una Historia de Usuario");
-            generarMensajes();
-            return;
-        }
-        objeto.setSolicitudesHU(solicitudesSeleccionadas);
-        super.setAccion(ACCION_ADICIONAL_2);
-        getActaServicio().Accion(this);
-        if (!super.isError()) {
-            PrimeFaces.current().executeScript("PF('dialogoGestionar').hide();");
-            PrimeFaces.current().ajax().update("frmActas");
-        }
-        procesoFinal();
+    /**
+     * Confirma la selección y cierra el diálogo.
+     * El binding de selection en p:dataTable ya actualizó solicitudesSeleccionadas.
+     * Solo necesitamos cerrar y refrescar la tabla resumen del form de origen.
+     */
+    public void confirmarSeleccionHU() {
+        PrimeFaces.current().executeScript("PF('dialogoSolicitudesHU').hide()");
+         PrimeFaces.current().ajax().update(
+        "frmCrear:tablaHUSeleccionadas",
+        "frmEditar:tablaHUSeleccionadas"
+    );
     }
 
-    // PDF--
+    /**
+     * Quita manualmente una HU de la lista — botón X en la tabla resumen del form.
+     * @param solicitudId id de la solicitud a quitar
+     */
+    public void quitarHU(int solicitudId) {
+        if (solicitudesSeleccionadas != null) {
+            solicitudesSeleccionadas.removeIf(s -> s.getId() != null && s.getId() == solicitudId);
+        }
+        // Actualizar ambos formularios siempre — evita NPE cuando origenDialogo es null
+        PrimeFaces.current().ajax().update(
+            "frmCrear:tablaHUSeleccionadas",
+            "frmEditar:tablaHUSeleccionadas"
+        );
+    }
+
+    // ===================================================================
+    // PDF — Jasper
+    // ===================================================================
 
     public void prepararReporte(int id) {
         try {
@@ -238,17 +263,26 @@ public class ActaAceptacionBean extends Url implements Serializable {
             super.setAccion(ACCION_ADICIONAL_1);
             getActaServicio().Accion(this);
 
-            List<ActaAceptacionReporte> listaReporte = new ArrayList<>();
+            // Encabezado del acta (1 registro con datos fijos)
+            List<ActaAceptacionReporte> listaEncabezado = new ArrayList<>();
             if (objeto != null && objeto.getReporte() != null) {
-                listaReporte.add(objeto.getReporte());
+                listaEncabezado.add(objeto.getReporte());
             }
 
+            // Lista de HU asociadas — se pasan como PARAMETRO al Jasper
+            List<Solicitud> listaHU = (objeto.getSolicitudesHU() != null)
+                    ? objeto.getSolicitudesHU() : new ArrayList<>();
+
             InputStream is = getClass().getResourceAsStream("/reportes/acta_aceptacion.jasper");
-            JRBeanCollectionDataSource dataSource = new JRBeanCollectionDataSource(listaReporte);
+            JRBeanCollectionDataSource dsEncabezado = new JRBeanCollectionDataSource(listaEncabezado);
+
             Map<String, Object> parameters = new HashMap<>();
             parameters.put(JRParameter.REPORT_LOCALE, new Locale("es", "CO"));
-            final byte[] bytes = JasperRunManager.runReportToPdf(is, parameters, dataSource);
+            // Parámetros variables que consume el Jasper
+            parameters.put("LISTA_HU",    new JRBeanCollectionDataSource(listaHU));
+            parameters.put("CANTIDAD_HU", listaHU.size());
 
+            final byte[] bytes = JasperRunManager.runReportToPdf(is, parameters, dsEncabezado);
             filePdf = DefaultStreamedContent.builder()
                     .stream(() -> new ByteArrayInputStream(bytes))
                     .contentType("application/pdf")
@@ -258,104 +292,63 @@ public class ActaAceptacionBean extends Url implements Serializable {
         } catch (JRException ex) {
             filePdf = null;
             super.addError("Error generando PDF: " + ex.getMessage());
-            System.out.println("Error PDF ActaAceptacion: " + ex.toString() + ex.getMessage());
         }
         procesoFinal();
     }
 
-    public StreamedContent getFilePdf() { return filePdf; }
-    public void setFilePdf(StreamedContent filePdf) { this.filePdf = filePdf; }
-
-    // Proceso final
-    
+    // ===================================================================
+    // Proceso final — patrón idéntico al resto del sistema
+    // ===================================================================
     private void procesoFinal() {
         if (!super.isError()) {
             switch (getAccion()) {
-                case Url.ACCION_CREAR:
-                    crearLog(getObjeto().toString());
-                    break;
-                case Url.ACCION_VER:
-                    crearLog(getObjeto().toString());
-                    break;
-                case Url.ACCION_EDITAR:
-                    crearLog(getObjeto().toString());
-                    break;
                 case Url.ACCION_GUARDAR:
-                    crearLog(getObjeto().toString());
-                    PrimeFaces.current().ajax().update("frmActas");
-                    break;
                 case Url.ACCION_MODIFICAR:
-                    crearLog(getObjeto().toString());
-                    PrimeFaces.current().ajax().update("frmActas");
-                    break;
                 case Url.ACCION_BORRAR:
                     crearLog(getObjeto().toString());
                     PrimeFaces.current().ajax().update("frmActas");
                     break;
-                case Url.ACCION_LISTAR:
-                    crearLog(getObjeto().toString());
-                    break;
-                case Url.ACCION_ADICIONAL_2:
-                    crearLog(getObjeto().toString());
-                    PrimeFaces.current().ajax().update("frmActas");
-                    break;
                 default:
+                    crearLog(getObjeto().toString());
                     break;
             }
         }
         generarMensajes();
     }
 
+    // ===================================================================
     // Getters y Setters
-
-    public ActaAceptacionServicioIface getActaServicio() { return actaServicio; }
-    public void setActaServicio(ActaAceptacionServicioIface actaServicio) { this.actaServicio = actaServicio; }
-
-    public ActaAceptacion getObjeto() { return objeto; }
-    public void setObjeto(ActaAceptacion objeto) { this.objeto = objeto; }
-
-    public List<ActaAceptacion> getRegistros() { return registros; }
-    public void setRegistros(List<ActaAceptacion> registros) { this.registros = registros; }
-
-    public LazyDataModel<ActaAceptacion> getLazyActa() { return lazyActa; }
-    public void setLazyActa(LazyDataModel<ActaAceptacion> lazyActa) { this.lazyActa = lazyActa; }
-
-    public List<Usuario> getListaUsuarios() { return listaUsuarios; }
-    public void setListaUsuarios(List<Usuario> listaUsuarios) { this.listaUsuarios = listaUsuarios; }
-
-    public HashMap<Integer, Usuario> getHashUsuarios() { return hashUsuarios; }
-    public void setHashUsuarios(HashMap<Integer, Usuario> hashUsuarios) { this.hashUsuarios = hashUsuarios; }
-
-    public List<GpSprint> getListaSprints() { return listaSprints; }
-    public void setListaSprints(List<GpSprint> listaSprints) { this.listaSprints = listaSprints; }
-
-    public HashMap<Integer, GpSprint> getHashSprints() { return hashSprints; }
-    public void setHashSprints(HashMap<Integer, GpSprint> hashSprints) { this.hashSprints = hashSprints; }
-
-    public List<Solicitud> getListaSolicitudes() { return listaSolicitudes; }
-    public void setListaSolicitudes(List<Solicitud> listaSolicitudes) { this.listaSolicitudes = listaSolicitudes; }
-
-    public HashMap<Integer, Solicitud> getHashSolicitudes() { return hashSolicitudes; }
-    public void setHashSolicitudes(HashMap<Integer, Solicitud> hashSolicitudes) { this.hashSolicitudes = hashSolicitudes; }
-
-    public List<Persona> getListaPersonas() { return listaPersonas; }
-    public void setListaPersonas(List<Persona> listaPersonas) { this.listaPersonas = listaPersonas; }
-
-    public HashMap<Integer, Persona> getHashPersonas() { return hashPersonas; }
-    public void setHashPersonas(HashMap<Integer, Persona> hashPersonas) { this.hashPersonas = hashPersonas; }
-
-    public List<Solicitud> getListaSolicitudesGestion() { return listaSolicitudesGestion; }
-    public void setListaSolicitudesGestion(List<Solicitud> listaSolicitudesGestion) { this.listaSolicitudesGestion = listaSolicitudesGestion; }
-
-    public List<Solicitud> getSolicitudesSeleccionadas() { return solicitudesSeleccionadas; }
-    public void setSolicitudesSeleccionadas(List<Solicitud> solicitudesSeleccionadas) { this.solicitudesSeleccionadas = solicitudesSeleccionadas; }
-
-    public Integer getFiltroSprintId() { return filtroSprintId; }
-    public void setFiltroSprintId(Integer filtroSprintId) { this.filtroSprintId = filtroSprintId; }
-
-    public Integer getFiltroSistemaId() { return filtroSistemaId; }
-    public void setFiltroSistemaId(Integer filtroSistemaId) { this.filtroSistemaId = filtroSistemaId; }
-
-    public List<com.saviasaludeps.intrasavia.dominio.administracion.Modulo> getListaModulos() { return listaModulos; }
-    public void setListaModulos(List<com.saviasaludeps.intrasavia.dominio.administracion.Modulo> listaModulos) { this.listaModulos = listaModulos; }
+    // ===================================================================
+    public ActaAceptacionServicioIface getActaServicio()                                  { return actaServicio; }
+    public void setActaServicio(ActaAceptacionServicioIface s)                            { this.actaServicio = s; }
+    public ActaAceptacion getObjeto()                                                      { return objeto; }
+    public void setObjeto(ActaAceptacion o)                                                { this.objeto = o; }
+    public List<ActaAceptacion> getRegistros()                                             { return registros; }
+    public void setRegistros(List<ActaAceptacion> r)                                       { this.registros = r; }
+    public LazyDataModel<ActaAceptacion> getLazyActa()                                     { return lazyActa; }
+    public void setLazyActa(LazyDataModel<ActaAceptacion> l)                               { this.lazyActa = l; }
+    public List<Usuario> getListaUsuarios()                                                { return listaUsuarios; }
+    public void setListaUsuarios(List<Usuario> l)                                          { this.listaUsuarios = l; }
+    public HashMap<Integer, Usuario> getHashUsuarios()                                     { return hashUsuarios; }
+    public void setHashUsuarios(HashMap<Integer, Usuario> h)                               { this.hashUsuarios = h; }
+    public List<GpSprint> getListaSprints()                                                { return listaSprints; }
+    public void setListaSprints(List<GpSprint> l)                                          { this.listaSprints = l; }
+    public HashMap<Integer, GpSprint> getHashSprints()                                    { return hashSprints; }
+    public void setHashSprints(HashMap<Integer, GpSprint> h)                              { this.hashSprints = h; }
+    public List<Persona> getListaPersonas()                                                { return listaPersonas; }
+    public void setListaPersonas(List<Persona> l)                                          { this.listaPersonas = l; }
+    public HashMap<Integer, Persona> getHashPersonas()                                     { return hashPersonas; }
+    public void setHashPersonas(HashMap<Integer, Persona> h)                               { this.hashPersonas = h; }
+    public List<Solicitud> getListaSolicitudesGestion()                                    { return listaSolicitudesGestion; }
+    public void setListaSolicitudesGestion(List<Solicitud> l)                              { this.listaSolicitudesGestion = l; }
+    public List<Solicitud> getSolicitudesSeleccionadas()                                   { return solicitudesSeleccionadas; }
+    public void setSolicitudesSeleccionadas(List<Solicitud> l)                             { this.solicitudesSeleccionadas = l; }
+    public Integer getFiltroSprintId()                                                      { return filtroSprintId; }
+    public void setFiltroSprintId(Integer f)                                               { this.filtroSprintId = f; }
+    public Integer getFiltroSistemaId()                                                     { return filtroSistemaId; }
+    public void setFiltroSistemaId(Integer f)                                              { this.filtroSistemaId = f; }
+    public String getOrigenDialogo()                                                        { return origenDialogo; }
+    public void setOrigenDialogo(String o)                                                  { this.origenDialogo = o; }
+    public StreamedContent getFilePdf()                                                     { return filePdf; }
+    public void setFilePdf(StreamedContent f)                                               { this.filePdf = f; }
 }

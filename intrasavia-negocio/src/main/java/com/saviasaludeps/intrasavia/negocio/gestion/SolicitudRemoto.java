@@ -126,4 +126,11 @@ public interface SolicitudRemoto {
      */
     void actualizarSprint(Solicitud obj) throws Exception;
     
+     /**
+       * Actualiza solo el campo gp_acta_aceptacion_id de la solicitud.
+       * Se usa para asociar/desasociar la HU a un acta.
+       * @param obj solicitud con gpActaAceptacionId seteado (null para desasociar)
+      */
+    void actualizarActaAceptacion(Solicitud obj) throws Exception;
+    
 }

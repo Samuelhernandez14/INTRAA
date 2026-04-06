@@ -54,6 +54,7 @@ public class Solicitud extends Auditoria implements Serializable {
     private boolean habilitarAutorizacion;
     private SolicitudHistorico solicitudHistorico;
     private GpSprint gpSprintId;
+    private Integer gpActaAceptacionId;
 
     public List<Integer> listaGrupo;
     public static final int LONGITUD_CAMPO_CORTO = 20;
@@ -342,6 +343,14 @@ public class Solicitud extends Auditoria implements Serializable {
     public void setGpSprintId(GpSprint gpSprintId) {
         this.gpSprintId = gpSprintId;
     }
+    
+    public Integer getGpActaAceptacionId(){
+        return gpActaAceptacionId;
+    }
+    public void setGpActaAceptacionId(Integer gpActaAceptacionId) {
+        this.gpActaAceptacionId = gpActaAceptacionId;
+    }
+    
 
     @Override
     public int hashCode() {

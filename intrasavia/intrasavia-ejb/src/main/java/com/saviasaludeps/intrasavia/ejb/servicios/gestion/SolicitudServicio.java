@@ -351,16 +351,17 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
     public List<Solicitud> consultarTodos(int empresaId, Integer usuarioId) throws Exception {
         List<Solicitud> listResult = new ArrayList();
         try {
-
+            // GpSolicitudes no tiene empresasId — se consultan todas
             String strQuery = "FROM GpSolicitudes s "
-                    + "WHERE s.empresasId.id = :empresa_id ";
+                    + "WHERE 1 = 1 ";
             if (usuarioId != null) {
-                strQuery += "AND s.personasId.usuariosId.id = :usuario_id ";
+                strQuery += "AND (s.solicitantePersonasId.id = :usuario_id "
+                         + "OR s.asignadoPersonasId.id = :usuario_id "
+                         + "OR s.sistemaPersonasId.id = :usuario_id) ";
             }
             strQuery += "ORDER BY s.fechaHoraCrea ASC";
 
             Query query = getEntityManager().createQuery(strQuery);
-            query.setParameter("empresa_id", empresaId);
             if (usuarioId != null) {
                 query.setParameter("usuario_id", usuarioId);
             }
@@ -368,7 +369,6 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
             for (GpSolicitudes per : list) {
                 listResult.add(castEntidadNegocio(per));
             }
-
         } catch (NoResultException e) {
             listResult = new ArrayList();
         } catch (Exception e) {
@@ -803,6 +803,33 @@ public class SolicitudServicio extends GenericoServicio implements SolicitudLoca
             query.executeUpdate();
         } catch (NoResultException e) {
 
+        } catch (Exception e) {
+            Exception(ACTUALIZAR, e);
+        } finally {
+            cerrarEntityManager();
+        }
+    }
+    
+    @Override
+    public void actualizarActaAceptacion(Solicitud obj) throws Exception {
+        try {
+            String hql;
+            Query query;
+            if (obj.getGpActaAceptacionId() != null) {
+                hql = "UPDATE GpSolicitudes SET"
+                        + " gpActaAceptacionId.id = :actaId"
+                        + " WHERE id = :id";
+                query = getEntityManager().createQuery(hql);
+                query.setParameter("actaId", obj.getGpActaAceptacionId());
+            } else {
+                hql = "UPDATE GpSolicitudes SET"
+                        + " gpActaAceptacionId = null"
+                        + " WHERE id = :id";
+                query = getEntityManager().createQuery(hql);
+            }
+            query.setParameter("id", obj.getId());
+            query.executeUpdate();
+        } catch (NoResultException e) {
         } catch (Exception e) {
             Exception(ACTUALIZAR, e);
         } finally {
