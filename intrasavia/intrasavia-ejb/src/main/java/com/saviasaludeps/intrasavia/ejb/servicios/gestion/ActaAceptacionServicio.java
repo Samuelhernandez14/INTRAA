@@ -1,11 +1,9 @@
-/*
- * Módulo: Gestión de Proyectos - Actas de Aceptación
- */
 package com.saviasaludeps.intrasavia.ejb.servicios.gestion;
 
 import com.saviasaludeps.intrasavia.dominio.gestion.ActaAceptacion;
 import com.saviasaludeps.intrasavia.dominio.gestion.ActaAceptacionReporte;
 import com.saviasaludeps.intrasavia.dominio.generico.ParamConsulta;
+import com.saviasaludeps.intrasavia.dominio.gestion.Solicitud;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpActaAceptacion;
 import com.saviasaludeps.intrasavia.ejb.entidades.GnUsuarios;
 import com.saviasaludeps.intrasavia.ejb.entidades.GpSolicitudes;
@@ -54,9 +52,6 @@ public class ActaAceptacionServicio extends GenericoServicio
                             break;
                         case "gpSprintsId":
                             strQuery += "AND a.gpSprintsId.id = " + e.getValue() + " ";
-                            break;
-                        case "gpSolicitudesId":
-                            strQuery += "AND a.gpSolicitudesId.id = " + e.getValue() + " ";
                             break;
                     }
                 }
@@ -130,6 +125,8 @@ public class ActaAceptacionServicio extends GenericoServicio
             GpActaAceptacion ent = getEntityManager().find(GpActaAceptacion.class, id);
             if (ent != null) {
                 objRes = castEntidadNegocio(ent);
+                // Cargar las HU asociadas
+                objRes.setSolicitudesHU(consultarSolicitudesPorActa(id));
             }
         } catch (NoResultException e) {
             objRes = null;
@@ -149,6 +146,8 @@ public class ActaAceptacionServicio extends GenericoServicio
             if (ent != null) {
                 objRes = castEntidadNegocio(ent);
                 objRes.setReporte(castEntidadNegocioReporte(ent));
+                // También cargar HU para el reporte
+                objRes.setSolicitudesHU(consultarSolicitudesPorActa(id));
             }
         } catch (NoResultException e) {
             objRes = null;
@@ -177,43 +176,46 @@ public class ActaAceptacionServicio extends GenericoServicio
         return id;
     }
 
-    @Override
-    public void actualizar(ActaAceptacion obj) throws Exception {
-        try {
-            GpActaAceptacion ent = castNegocioEntidad(obj);
+ @Override
+public void actualizar(ActaAceptacion obj) throws Exception {
+    try {
+        GpActaAceptacion ent = castNegocioEntidad(obj);
 
-            String hql = "UPDATE GpActaAceptacion SET"
-                    + " asunto =:asunto,"
-                    + " actaNumero =:actaNumero,"
-                    + " lugar =:lugar,"
-                    + " fechaReunion =:fechaReunion,"
-                    + " fechaCumplimiento =:fechaCumplimiento,"
-                    + " gnUsuariosId.id =:gnUsuariosId,"
-                    + " gpSolicitudesId.id =:gpSolicitudesId,"
-                    + " gpSprintsId.id =:gpSprintsId,"
-                    + " intPersonasId.id =:intPersonasId"
-                    + " WHERE id =:id";
+        String hql = "UPDATE GpActaAceptacion SET"
+                + " asunto =:asunto,"
+                + " actaNumero =:actaNumero,"
+                + " lugar =:lugar,"
+                + " fechaReunion =:fechaReunion,"
+                + " fechaCumplimiento =:fechaCumplimiento,"
+                + " gnUsuariosId.id =:gnUsuariosId,"
+                + " gpSprintsId.id =:gpSprintsId,"
+                + " intPersonasId.id =:intPersonasId,"
+                + " usuarioModifica =:usuarioModifica,"
+                + " terminalModifica =:terminalModifica,"
+                + " fechaHoraModifica =:fechaHoraModifica"
+                + " WHERE id =:id";
 
-            Query query = getEntityManager().createQuery(hql);
-            query.setParameter("asunto", ent.getAsunto());
-            query.setParameter("actaNumero", ent.getActaNumero());
-            query.setParameter("lugar", ent.getLugar());
-            query.setParameter("fechaReunion", ent.getFechaReunion());
-            query.setParameter("fechaCumplimiento", ent.getFechaCumplimiento());
-            query.setParameter("gnUsuariosId", ent.getGnUsuariosId().getId());
-            query.setParameter("gpSolicitudesId", ent.getGpSolicitudesId().getId());
-            query.setParameter("gpSprintsId", ent.getGpSprintsId().getId());
-            query.setParameter("intPersonasId", ent.getIntPersonasId().getId());
-            query.setParameter("id", ent.getId());
-            query.executeUpdate();
-        } catch (NoResultException e) {
-            // no-op
-        } catch (Exception e) {
-            Exception(ACTUALIZAR, e);
-        } finally {
-            cerrarEntityManager();
-        }
+        Query query = getEntityManager().createQuery(hql);
+        query.setParameter("asunto", ent.getAsunto());
+        query.setParameter("actaNumero", ent.getActaNumero());
+        query.setParameter("lugar", ent.getLugar());
+        query.setParameter("fechaReunion", ent.getFechaReunion());
+        query.setParameter("fechaCumplimiento", ent.getFechaCumplimiento());
+        query.setParameter("gnUsuariosId", ent.getGnUsuariosId().getId());
+        query.setParameter("gpSprintsId", ent.getGpSprintsId().getId());
+        query.setParameter("intPersonasId", ent.getIntPersonasId().getId());
+        query.setParameter("usuarioModifica", ent.getUsuarioModifica());
+        query.setParameter("terminalModifica", ent.getTerminalModifica());
+        query.setParameter("fechaHoraModifica", ent.getFechaHoraModifica());
+        query.setParameter("id", ent.getId());
+        query.executeUpdate();
+    } catch (NoResultException e) {
+    } catch (Exception e) {
+        Exception(ACTUALIZAR, e);
+    } finally {
+        cerrarEntityManager();
     }
+}
 
     @Override
     public ActaAceptacion eliminar(int id) throws Exception {
@@ -232,6 +234,29 @@ public class ActaAceptacionServicio extends GenericoServicio
             cerrarEntityManager();
         }
         return obj;
+    }
+    
+        @Override
+    public List<Solicitud> consultarSolicitudesPorActa(int actaId) throws Exception {
+        List<Solicitud> listResult = new ArrayList<>();
+        try {
+            String strQuery = "FROM GpSolicitudes s "
+                    + "WHERE s.gpActaAceptacionId.id = :actaId "
+                    + "ORDER BY s.nombre ASC";
+            Query query = getEntityManager().createQuery(strQuery);
+            query.setParameter("actaId", actaId);
+            List<GpSolicitudes> list = query.getResultList();
+            for (GpSolicitudes ent : list) {
+                listResult.add(SolicitudServicio.castEntidadNegocio(ent));
+            }
+        } catch (NoResultException e) {
+            listResult = new ArrayList<>();
+        } catch (Exception e) {
+            Exception(CONSULTAR_TODOS, e);
+        } finally {
+            cerrarEntityManager();
+        }
+        return listResult;
     }
 
     @Override
@@ -252,6 +277,7 @@ public class ActaAceptacionServicio extends GenericoServicio
         }
         return listResult;
     }
+    
 
     public static ActaAceptacion castEntidadNegocio(GpActaAceptacion ent) {
         ActaAceptacion obj = new ActaAceptacion();
@@ -264,10 +290,6 @@ public class ActaAceptacionServicio extends GenericoServicio
         if (ent.getGnUsuariosId() != null) {
             obj.setGnUsuariosId(ent.getGnUsuariosId().getId());
             obj.setGnUsuariosNombre(ent.getGnUsuariosId().getNombre());
-        }
-        if (ent.getGpSolicitudesId() != null) {
-            obj.setGpSolicitudesId(ent.getGpSolicitudesId().getId());
-            obj.setGpSolicitudesNombre(ent.getGpSolicitudesId().getNombre());
         }
         if (ent.getGpSprintsId() != null) {
             obj.setGpSprintsId(ent.getGpSprintsId().getId());
@@ -300,19 +322,7 @@ public class ActaAceptacionServicio extends GenericoServicio
                 rep.setUsuarioTelefono(u.getTelefono());
             }
 
-            // Solicitud
-            if (ent.getGpSolicitudesId() != null) {
-                GpSolicitudes s = ent.getGpSolicitudesId();
-                rep.setSolicitudId(s.getId());
-                rep.setSolicitudNombre(s.getNombre());
-                rep.setSolicitudQue(s.getQue());
-                rep.setSolicitudPara(s.getPara());
-                rep.setSolicitudComo(s.getComo());
-                rep.setSolicitudCriteriosAceptacion(s.getCriteriosAceptacion());
-                rep.setSolicitudProcesosAfectados(s.getProcesosAfectados());
-                rep.setSolicitudPrioridad(s.getPrioridad());
-                rep.setSolicitudEstado(s.getMaeEstado());
-            }
+          
 
             // Sprint
             if (ent.getGpSprintsId() != null) {
@@ -365,15 +375,18 @@ public class ActaAceptacionServicio extends GenericoServicio
         if (obj.getGnUsuariosId() != null) {
             ent.setGnUsuariosId(new GnUsuarios(obj.getGnUsuariosId()));
         }
-        if (obj.getGpSolicitudesId() != null) {
-            ent.setGpSolicitudesId(new GpSolicitudes(obj.getGpSolicitudesId()));
-        }
         if (obj.getGpSprintsId() != null) {
             ent.setGpSprintsId(new GpSprints(obj.getGpSprintsId()));
         }
         if (obj.getIntPersonasId() != null) {
             ent.setIntPersonasId(new IntPersonas(obj.getIntPersonasId()));
         }
+        ent.setUsuarioCrea(obj.getUsuarioCrea());
+        ent.setTerminalCrea(obj.getTerminalCrea());
+        ent.setFechaHoraCrea(obj.getFechaHoraCrea());
+        ent.setUsuarioModifica(obj.getUsuarioModifica());
+        ent.setTerminalModifica(obj.getTerminalModifica());
+        ent.setFechaHoraModifica(obj.getFechaHoraModifica());
         return ent;
     }
 }
