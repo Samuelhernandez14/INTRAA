@@ -55,12 +55,12 @@ public class GpActaAceptacion implements Serializable {
     @Basic(optional = false)
     @Column(name = "id")
     private Integer id;
-    @Size(max = 64)
+    @Size(max = 128)
     @Column(name = "asunto")
     private String asunto;
     @Column(name = "acta_numero")
     private Integer actaNumero;
-    @Size(max = 64)
+    @Size(max = 128)
     @Column(name = "lugar")
     private String lugar;
     @Column(name = "fecha_reunion")
