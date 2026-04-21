@@ -19,6 +19,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -302,7 +303,10 @@ public class TareaBean extends Url {
     }
 
     /**
-     * Confirmación desde el diálogo cuando la solicitud ya está asociada a otra tarea.
+     * Confirmación desde el diálogo cuando la solicitud ya está asociada a otra
+     * tarea.
+     *
+     * @throws java.lang.InterruptedException
      */
     public void confirmarSeleccionSolicitud() throws InterruptedException {
         if (solicitudSeleccionadaTmp == null) {
@@ -726,6 +730,13 @@ public class TareaBean extends Url {
             if (activ.getIdInsertar() != null && idInsertar <= activ.getIdInsertar()) {
                 idInsertar = activ.getIdInsertar() + 1;
             }
+        }
+        if (!getTareaServicio().isDiaHabil(actividad.getFechaHora())) {
+            SimpleDateFormat formatoFecha = new SimpleDateFormat("dd/MM/yyyy");
+            String fechaFormateada = formatoFecha.format(actividad.getFechaHora());
+            addError("La fecha " + fechaFormateada + " es no hábil y no puede ser agregada.");
+            generarMensajes();
+            return;
         }
         actividad.setIdInsertar(idInsertar);
         actividad.setPersona(getConexion().getUsuario().getPersona());
