@@ -48,6 +48,11 @@
                         <span title="#{solicitudBean.modulo.descripcion}">#{solicitudBean.modulo.nombre}</span>
                     </f:facet>
                     <f:facet name="right">
+                        <p:commandButton icon="pi pi-file-excel" class="boton-normal btn1" rendered="#{solicitudBean.accionListar}" >
+                            <p:dataExporter type="xls" target="tablaRegistros"
+                                            fileName="solicitudes" />
+
+                        </p:commandButton>
                         <p:commandButton rendered="#{solicitudBean.accionListar}" title="Refrescar" ajax="false" actionListener="#{solicitudBean.refrescar}" icon="pi pi-sync" class="boton-normal btn1"/>
                         <p:commandButton rendered="#{solicitudBean.accionCrear}" title="Crear" actionListener="#{solicitudBean.crear}" icon="pi pi-file-o" class="boton-normal btn1"/>
                     </f:facet>
@@ -58,7 +63,7 @@
                              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                              rowsPerPageTemplate="5,10,30,50,100" id="tablaRegistros" lazy="true"
                              widgetVar="tablaWidget" styleClass="tablaNueva"
-                             rowKey="#{obj.id}" reflow="true"  draggableRows="true">
+                             rowKey="#{obj.id}" reflow="true"  draggableRows="true" >
 
                     <p:ajax event="rowReorder" listener="#{solicitudBean.onRowReorder}" />
 
@@ -155,7 +160,7 @@
                         </h:outputText>
                     </p:column>
 
-                    <p:column style="text-align: center;">
+                    <p:column style="text-align: center;" exportable="false">
                         <f:facet name="header">
                             <h:outputText value="Acciones"/>
                         </f:facet>    
