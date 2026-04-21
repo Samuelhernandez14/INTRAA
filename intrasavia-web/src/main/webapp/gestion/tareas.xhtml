@@ -1818,31 +1818,29 @@
                 </h:form>
             </p:dialog>
             <!-- Crear Actividad -->
-            <p:dialog header="Crear Actividad"  widgetVar="dialogoCrearActividad" appendTo="@(body)" modal="true" styleClass="fullscreen-dialog" dynamic="true">
+            <p:dialog header="Crear Actividad" widgetVar="dialogoCrearActividad" appendTo="@(body)" modal="true" styleClass="fullscreen-dialog" dynamic="true">
                 <p:scrollPanel mode="native" style="height:205px">
                     <h:form id="frmCrearActividad">
-                        <p:panelGrid id="panelCrearActividad" style="width:100%;
-                                     margin:10px 0px;" >
+                        <p:panelGrid id="panelCrearActividad" style="width:100%; margin:10px 0px;">
                             <p:row>
                                 <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel rendered="#{tareaBean.actividad.tipo eq 0}" value="Fecha" for="fechaHora"/>
                                 </p:column>
                                 <p:column class="ui-g-4">
                                     <p:datePicker rendered="#{tareaBean.actividad.tipo eq 0}" id="fechaHora" label="Fecha" monthNavigator="true" yearNavigator="true" pattern="yyyy-MM-dd"
-                                                  value="#{tareaBean.actividad.fechaHora}" size="7" maxlength="10" required="true" requiredMessage="Fecha : Este campo es obligatorio.">
-                                    </p:datePicker>
+                                                  value="#{tareaBean.actividad.fechaHora}" size="7" maxlength="10" required="true" requiredMessage="Fecha : Este campo es obligatorio."/>
                                 </p:column>
+
                                 <p:column class="ui-widget-header ui-g-2">
-                                    <p:outputLabel rendered="#{tareaBean.actividad.tipo eq 0}" value="Tiempo" for="tiempo" />
+                                    <p:outputLabel rendered="#{tareaBean.actividad.tipo eq 0}" value="Tiempo" for="tiempo"/>
                                 </p:column>
                                 <p:column class="ui-g-4">
                                     <p:inputNumber rendered="#{tareaBean.actividad.tipo eq 0}" id="tiempo" value="#{tareaBean.actividad.tiempo}" minValue="1" maxValue="1440" decimalPlaces="0" maxlength="4"
-                                                   symbol="min" symbolPosition="s" emptyValue="always" required="true">
-                                    </p:inputNumber>
+                                                   symbol="min" symbolPosition="s" emptyValue="always" required="true"/>
                                 </p:column>
                             </p:row>
 
-                            <p:row>                            
+                            <p:row>
                                 <p:column class="ui-widget-header ui-g-2">
                                     <p:outputLabel value="Descripción" for="descripcion"/>
                                 </p:column>
@@ -1852,25 +1850,38 @@
                             </p:row>
                         </p:panelGrid>
 
-                        <p:panelGrid style="width:100%;
-                                     margin:10px 0px;">
+                        <!-- Confirmación si el día es no hábil -->
+                        <p:confirmDialog id="dlgNoHabil" widgetVar="dlgNoHabil" header="Confirmación"
+                                         message="La fecha seleccionada es no hábil. ¿Desea continuar de todas formas?"
+                                          closable="false" appendTo="@(body)">
+                            <p:commandButton value="Sí" action="#{tareaBean.confirmarGuardarActividad}"
+                                             process="@this"
+                                             update="frmEditar:tablaActividades frmGestionar:tablaActividades"
+                                             oncomplete="PF('dlgNoHabil').hide(); PF('dialogoCrearActividad').hide()" />
+                            <p:commandButton value="No" onclick="PF('dlgNoHabil').hide()" type="button" />
+                        </p:confirmDialog>
+
+                        <p:panelGrid style="width:100%; margin:10px 0px;">
                             <f:facet name="footer">
                                 <p:row>
                                     <p:column colspan="4" style="text-align: center;">
-                                        <h:panelGroup style="display:block;
-                                                      text-align:center;
-                                                      margin-top: 10px;">
-                                            <p:commandButton value="Guardar" type="button" class="boton btn-azul" onclick="guardarActividadRemote()" validateClient="true"/>
-                                            <p:remoteCommand name="guardarActividadRemote" action="#{tareaBean.guardarActividad()}"  />
-                                            <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" onclick="PF('dialogoCrearActividad').hide()" immediate="true" style="margin-left: 5px;"/>                                           
+                                        <h:panelGroup style="display:block; text-align:center; margin-top: 10px;">
+                                            <!-- Botón Guardar -->
+                                            <p:commandButton value="Guardar" action="#{tareaBean.guardarActividad}" 
+                                                             update="frmEditar:tablaActividades frmGestionar:tablaActividades"
+                                                             process="@form" class="boton btn-azul" validateClient="true"/>
+                                            <!-- Botón Cancelar -->
+                                            <p:commandButton value="Cancelar" type="button" class="boton btn-rojo" 
+                                                             onclick="PF('dialogoCrearActividad').hide()" immediate="true" style="margin-left: 5px;"/>
                                         </h:panelGroup>
                                     </p:column>
                                 </p:row>
                             </f:facet>
                         </p:panelGrid>
                     </h:form>
-                </p:scrollPanel> 
+                </p:scrollPanel>
             </p:dialog>
+
             <!-- Asignar -->
             <p:dialog header="Asignar" widgetVar="dialogoAsignar" appendTo="@(body)" closable="false" modal="true" styleClass="fullscreen-dialog" dynamic="true">
                 <h:form id="frmAsignar">
