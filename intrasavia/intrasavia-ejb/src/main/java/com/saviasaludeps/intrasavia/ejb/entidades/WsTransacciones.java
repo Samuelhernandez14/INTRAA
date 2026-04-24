@@ -27,7 +27,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "ws_transacciones")
@@ -222,5 +222,5 @@ public class WsTransacciones implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.WsTransacciones[ id=" + id + " ]";
     }
-    
+
 }

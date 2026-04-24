@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "gn_maestros")
@@ -294,5 +294,5 @@ public class GnMaestros implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GnMaestros[ id=" + id + " ]";
     }
-    
+
 }

@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "personas")
@@ -593,5 +593,5 @@ public class Personas implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.Personas[ id=" + id + " ]";
     }
-    
+
 }

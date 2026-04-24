@@ -21,7 +21,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "informes_zonas")
@@ -99,5 +99,5 @@ public class InformesZonas implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.InformesZonas[ id=" + id + " ]";
     }
-    
+
 }

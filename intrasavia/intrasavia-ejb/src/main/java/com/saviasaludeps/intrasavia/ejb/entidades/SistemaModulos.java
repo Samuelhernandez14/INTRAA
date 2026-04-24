@@ -26,7 +26,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "sistema_modulos")
@@ -216,5 +216,5 @@ public class SistemaModulos implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.SistemaModulos[ id=" + id + " ]";
     }
-    
+
 }

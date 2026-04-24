@@ -26,7 +26,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "gp_solicitud_comentartios")
@@ -171,5 +171,5 @@ public class GpSolicitudComentartios implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GpSolicitudComentartios[ id=" + id + " ]";
     }
-    
+
 }

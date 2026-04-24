@@ -31,7 +31,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "fi_ordenes")
@@ -603,5 +603,5 @@ public class FiOrdenes implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.FiOrdenes[ id=" + id + " ]";
     }
-    
+
 }

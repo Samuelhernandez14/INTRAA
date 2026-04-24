@@ -29,7 +29,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "gp_solicitud_historicos")
@@ -210,5 +210,5 @@ public class GpSolicitudHistoricos implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GpSolicitudHistoricos[ id=" + id + " ]";
     }
-    
+
 }

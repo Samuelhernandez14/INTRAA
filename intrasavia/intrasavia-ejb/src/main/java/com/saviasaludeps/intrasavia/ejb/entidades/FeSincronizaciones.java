@@ -23,7 +23,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "fe_sincronizaciones")
@@ -213,5 +213,5 @@ public class FeSincronizaciones implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.FeSincronizaciones[ id=" + id + " ]";
     }
-    
+
 }

@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "cm_conciliaciones")
@@ -309,5 +309,5 @@ public class CmConciliaciones implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.CmConciliaciones[ id=" + id + " ]";
     }
-    
+
 }

@@ -28,7 +28,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "roles")
@@ -243,5 +243,5 @@ public class Roles implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.Roles[ id=" + id + " ]";
     }
-    
+
 }

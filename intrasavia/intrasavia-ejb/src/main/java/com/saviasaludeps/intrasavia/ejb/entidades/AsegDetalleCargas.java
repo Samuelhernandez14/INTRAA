@@ -27,7 +27,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "aseg_detalle_cargas")
@@ -153,5 +153,5 @@ public class AsegDetalleCargas implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.AsegDetalleCargas[ id=" + id + " ]";
     }
-    
+
 }

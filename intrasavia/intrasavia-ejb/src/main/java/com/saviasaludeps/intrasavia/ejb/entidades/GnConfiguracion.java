@@ -18,7 +18,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "gn_configuracion")
@@ -98,5 +98,5 @@ public class GnConfiguracion implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GnConfiguracion[ id=" + id + " ]";
     }
-    
+
 }

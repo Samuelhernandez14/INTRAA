@@ -19,7 +19,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "fe_configuracion")
@@ -121,5 +121,5 @@ public class FeConfiguracion implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.FeConfiguracion[ id=" + id + " ]";
     }
-    
+
 }

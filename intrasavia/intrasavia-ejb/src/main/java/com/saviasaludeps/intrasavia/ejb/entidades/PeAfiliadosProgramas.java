@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "pe_afiliados_programas")
@@ -373,5 +373,5 @@ public class PeAfiliadosProgramas implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.PeAfiliadosProgramas[ id=" + id + " ]";
     }
-    
+
 }

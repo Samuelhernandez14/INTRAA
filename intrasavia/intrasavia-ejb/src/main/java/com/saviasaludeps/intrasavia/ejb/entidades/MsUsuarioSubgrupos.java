@@ -26,7 +26,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "ms_usuario_subgrupos")
@@ -316,5 +316,5 @@ public class MsUsuarioSubgrupos implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.MsUsuarioSubgrupos[ id=" + id + " ]";
     }
-    
+
 }

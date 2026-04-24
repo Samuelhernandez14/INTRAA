@@ -26,7 +26,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "gn_maestro_accion_relaciones")
@@ -153,5 +153,5 @@ public class GnMaestroAccionRelaciones implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GnMaestroAccionRelaciones[ id=" + id + " ]";
     }
-    
+
 }

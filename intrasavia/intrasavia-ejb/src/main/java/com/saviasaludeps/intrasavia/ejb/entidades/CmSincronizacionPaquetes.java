@@ -27,7 +27,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "cm_sincronizacion_paquetes")
@@ -198,5 +198,5 @@ public class CmSincronizacionPaquetes implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.CmSincronizacionPaquetes[ id=" + id + " ]";
     }
-    
+
 }
