@@ -24,6 +24,7 @@ public class DailyDailys extends Auditoria implements Serializable {
     private List<DailyDia> dailyDiasList;
     private Integer tipo;
     private Date fechaFin;
+    private boolean aplicaMensaje;
 
     private transient boolean registros = false;
 
@@ -172,9 +173,17 @@ public class DailyDailys extends Auditoria implements Serializable {
         return tipoString;
     }
 
+    public boolean isAplicaMensaje() {
+        return aplicaMensaje;
+    }
+
+    public void setAplicaMensaje(boolean aplicaMensaje) {
+        this.aplicaMensaje = aplicaMensaje;
+    }
+
     @Override
     public String toString() {
-        return "DailyDailys{" + "id=" + id + ", periodicidad=" + periodicidad + ", dias=" + dias + ", area=" + area + ", nombre=" + nombre + ", dailyDiasList=" + dailyDiasList + ", registros=" + registros + '}';
+        return "DailyDailys{" + "id=" + id + ", periodicidad=" + periodicidad + ", dias=" + dias + ", area=" + area + ", nombre=" + nombre + ", dailyDiasList=" + dailyDiasList + ", tipo=" + tipo + ", fechaFin=" + fechaFin + ", aplicaMensaje=" + aplicaMensaje + ", registros=" + registros + '}';
     }
 
 }

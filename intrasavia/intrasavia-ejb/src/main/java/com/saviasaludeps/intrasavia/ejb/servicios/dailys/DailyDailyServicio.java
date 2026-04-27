@@ -58,6 +58,9 @@ public class DailyDailyServicio extends GenericoServicio implements DailyDailyLo
                         case "tipo":
                             strQuery += "AND d.tipo LIKE '%" + (String) e.getValue() + "%' ";
                             break;
+                        case "aplicaMensajeInicio":
+                            strQuery += " AND d.aplicaMensajeInicio = '" + e.getValue().toString() + "' ";
+                            break;
                     }
                 }
             }
@@ -102,7 +105,10 @@ public class DailyDailyServicio extends GenericoServicio implements DailyDailyLo
                             strQuery += construirFiltroDias(e.getValue());
                             break;
                         case "tipo":
-                            strQuery += "AND d.tipo LIKE '%" + (String) e.getValue() + "%' ";
+                            strQuery += " AND d.tipo LIKE '%" + (String) e.getValue() + "%' ";
+                            break;
+                        case "aplicaMensajeInicio":
+                            strQuery += " AND d.aplicaMensajeInicio = '" + e.getValue().toString() + "' ";
                             break;
 
                     }
@@ -184,6 +190,7 @@ public class DailyDailyServicio extends GenericoServicio implements DailyDailyLo
                     + " intAreasId = :intAreasId, "
                     + " tipo = :tipo, "
                     + " fechaFin =:fechaFin, "
+                    + " aplicaMensajeInicio =: aplicaMensajeInicio, "
                     + " usuarioModifica = :usuarioModifica, "
                     + " terminalModifica = :terminalModifica, "
                     + " fechaHoraModifica = :fechaHoraModifica, "
@@ -198,6 +205,7 @@ public class DailyDailyServicio extends GenericoServicio implements DailyDailyLo
             query.setParameter("intAreasId", area);
             query.setParameter("tipo", obj.getTipo());
             query.setParameter("fechaFin", obj.getFechaFin());
+            query.setParameter("aplicaMensajeInicio", obj.isAplicaMensaje());
 
             query.setParameter("usuarioModifica", obj.getUsuarioModifica());
             query.setParameter("terminalModifica", obj.getTerminalModifica());
@@ -247,6 +255,7 @@ public class DailyDailyServicio extends GenericoServicio implements DailyDailyLo
         obj.setTipo(per.getTipo());
         obj.setFechaFin(per.getFechaFin());
         obj.setPeriodicidad(per.getPeriodicidad());
+        obj.setAplicaMensaje(per.getAplicaMensajeInicio());
         obj.setFechaHoraCrea(per.getFechaHoraCrea());
         obj.setTerminalCrea(per.getTerminalCrea());
         obj.setUsuarioCrea(per.getUsuarioCrea());
@@ -291,6 +300,7 @@ public class DailyDailyServicio extends GenericoServicio implements DailyDailyLo
 
         per.setTipo(obj.getTipo());
         per.setFechaFin(obj.getFechaFin());
+        per.setAplicaMensajeInicio(obj.isAplicaMensaje());
         // Campos de auditoría
         per.setUsuarioCrea(obj.getUsuarioCrea());
         per.setTerminalCrea(obj.getTerminalCrea());
