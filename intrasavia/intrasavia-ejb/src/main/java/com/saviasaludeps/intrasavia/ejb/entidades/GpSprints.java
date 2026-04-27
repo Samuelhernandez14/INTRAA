@@ -28,7 +28,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "gp_sprints")
@@ -307,5 +307,5 @@ public class GpSprints implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GpSprints[ id=" + id + " ]";
     }
-    
+
 }

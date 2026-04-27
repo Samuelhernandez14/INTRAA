@@ -26,7 +26,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "pe_telefonos")
@@ -219,5 +219,5 @@ public class PeTelefonos implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.PeTelefonos[ id=" + id + " ]";
     }
-    
+
 }

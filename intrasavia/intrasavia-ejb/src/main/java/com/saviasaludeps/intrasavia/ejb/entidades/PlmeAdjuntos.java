@@ -21,7 +21,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "plme_adjuntos")
@@ -99,5 +99,5 @@ public class PlmeAdjuntos implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.PlmeAdjuntos[ id=" + id + " ]";
     }
-    
+
 }

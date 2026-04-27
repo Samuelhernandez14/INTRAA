@@ -31,7 +31,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "cm_sincronizacion_encabezados")
@@ -262,5 +262,5 @@ public class CmSincronizacionEncabezados implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.CmSincronizacionEncabezados[ id=" + id + " ]";
     }
-    
+
 }

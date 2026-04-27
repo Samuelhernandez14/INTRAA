@@ -23,7 +23,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "cm_rev_tecnologias")
@@ -196,5 +196,5 @@ public class CmRevTecnologias implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.CmRevTecnologias[ id=" + id + " ]";
     }
-    
+
 }

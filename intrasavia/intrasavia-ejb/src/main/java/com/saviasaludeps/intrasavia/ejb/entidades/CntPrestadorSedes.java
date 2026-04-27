@@ -25,7 +25,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "cnt_prestador_sedes")
@@ -388,5 +388,5 @@ public class CntPrestadorSedes implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.CntPrestadorSedes[ id=" + id + " ]";
     }
-    
+
 }

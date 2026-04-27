@@ -12,7 +12,7 @@ import javax.validation.constraints.NotNull;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Embeddable
 public class MsAdjuntosPK implements Serializable {
@@ -77,5 +77,5 @@ public class MsAdjuntosPK implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.MsAdjuntosPK[ id=" + id + ", existe=" + existe + " ]";
     }
-    
+
 }

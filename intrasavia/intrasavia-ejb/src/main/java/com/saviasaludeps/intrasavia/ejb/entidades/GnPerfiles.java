@@ -28,7 +28,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "gn_perfiles")
@@ -254,5 +254,5 @@ public class GnPerfiles implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GnPerfiles[ id=" + id + " ]";
     }
-    
+
 }

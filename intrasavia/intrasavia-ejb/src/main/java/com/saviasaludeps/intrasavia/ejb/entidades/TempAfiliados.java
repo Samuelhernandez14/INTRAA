@@ -25,7 +25,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "temp_afiliados")
@@ -516,5 +516,5 @@ public class TempAfiliados implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.TempAfiliados[ id=" + id + " ]";
     }
-    
+
 }

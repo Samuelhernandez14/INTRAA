@@ -26,7 +26,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "archivos_informe")
@@ -156,5 +156,5 @@ public class ArchivosInforme implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.ArchivosInforme[ id=" + id + " ]";
     }
-    
+
 }

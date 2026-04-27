@@ -26,7 +26,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "cm_rev_entregas")
@@ -168,5 +168,5 @@ public class CmRevEntregas implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.CmRevEntregas[ id=" + id + " ]";
     }
-    
+
 }

@@ -466,6 +466,8 @@ public class HomeBean extends Url implements java.io.Serializable {
             ParamConsulta pcDaily = new ParamConsulta();
             pcDaily.setFiltros(new HashMap<>());
             pcDaily.getFiltros().put("area.id", String.valueOf(areaId));
+            pcDaily.getFiltros().put("aplicaMensajeInicio", 1);
+            
             pcDaily.setRegistrosPagina(500);
             pcDaily.setPrimerRegistro(0);
 

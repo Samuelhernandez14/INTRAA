@@ -26,7 +26,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "gn_modulo_manuales")
@@ -243,5 +243,5 @@ public class GnModuloManuales implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.GnModuloManuales[ id=" + id + " ]";
     }
-    
+
 }

@@ -302,7 +302,8 @@ public class TareaBean extends Url {
     }
 
     /**
-     * Confirmación desde el diálogo cuando la solicitud ya está asociada a otra tarea.
+     * Confirmación desde el diálogo cuando la solicitud ya está asociada a otra
+     * tarea.
      */
     public void confirmarSeleccionSolicitud() throws InterruptedException {
         if (solicitudSeleccionadaTmp == null) {
@@ -714,13 +715,16 @@ public class TareaBean extends Url {
     }
 
     public void guardarActividad() {
+        // Validación de tiempo mínimo
         if (actividad.getTipo() == 0) {
             if (actividad.getTiempo() < Actividad.TIEMPO_MINIMO) {
-                addError("El tiempo minimo para una actividad es de 30 minutos");
+                addError("El tiempo mínimo para una actividad es de 30 minutos");
                 generarMensajes();
                 return;
             }
         }
+
+        // Calcular idInsertar
         int idInsertar = 1;
         for (Actividad activ : listaActividades) {
             if (activ.getIdInsertar() != null && idInsertar <= activ.getIdInsertar()) {
@@ -728,12 +732,43 @@ public class TareaBean extends Url {
             }
         }
         actividad.setIdInsertar(idInsertar);
+
+        // Validar si el día es hábil
+        if (!getTareaServicio().isDiaHabil(actividad.getFechaHora())) {
+            // Mostrar confirmación en lugar de guardar directamente
+            PrimeFaces.current().executeScript("PF('dlgNoHabil').show()");
+            return;
+        }
+
+        // Si es día hábil, guardar directamente
         actividad.setPersona(getConexion().getUsuario().getPersona());
         auditoriaGuardar(actividad);
         listaActividades.add(actividad);
+
+        // Actualizar tablas y cerrar diálogo
         PrimeFaces.current().ajax().update("frmEditar:tablaActividades");
         PrimeFaces.current().ajax().update("frmGestionar:tablaActividades");
         PrimeFaces.current().executeScript("PF('dialogoCrearActividad').hide()");
+    }
+
+    public void confirmarGuardarActividad() {
+        // Recalcular idInsertar por seguridad
+        int idInsertar = listaActividades.stream()
+                .filter(a -> a.getIdInsertar() != null)
+                .mapToInt(Actividad::getIdInsertar)
+                .max()
+                .orElse(0) + 1;
+
+        actividad.setIdInsertar(idInsertar);
+        actividad.setPersona(getConexion().getUsuario().getPersona());
+        auditoriaGuardar(actividad);
+        listaActividades.add(actividad);
+
+        // Actualizar tablas
+        PrimeFaces.current().ajax().update("frmEditar:tablaActividades");
+        PrimeFaces.current().ajax().update("frmGestionar:tablaActividades");
+        PrimeFaces.current().executeScript("PF('dlgNoHabil').hide();");
+        PrimeFaces.current().executeScript("PF('dialogoCrearActividad').hide();");
     }
 
     public void retirarActividad(int id) {

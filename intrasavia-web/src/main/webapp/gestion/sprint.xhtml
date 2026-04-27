@@ -217,12 +217,21 @@
                                          currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                                          paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                                          rowsPerPageTemplate="5,10,30,50,100" reflow="true" styleClass="tablaNueva"  scrollable="true" rows="5"
-                                         style="text-align: center">
+                                         style="text-align: center; margin-bottom: 25px;">
                                 <p:column headerText="Id" filterBy="#{solicitud.id}" sortBy="#{solicitud.id}">
                                     <f:facet name="filter">
                                         <p:inputText label="Id" style="width: 95%;" onchange="PF('tablaCrearSolicitudes').filter()" />
                                     </f:facet>
                                     <h:outputText value="#{solicitud.id}"/>
+                                </p:column>
+                                <p:column headerText="Sistema" filterBy="#{solicitud.sistemas.id}">
+                                    <f:facet name="filter">
+                                        <p:selectOneMenu onchange="PF('tablaCrearSolicitudes').filter()" style="width: 85%;" filter="true" filterMatchMode="contains">
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItems value="#{solicitudBean.listaSistemas}" var="sistemas" itemValue="#{sistemas.id}" itemLabel="#{sistemas.nombre}" itemDescription="#{sistemas.descripcion}"/>
+                                        </p:selectOneMenu>
+                                    </f:facet>
+                                    <h:outputText value="#{solicitudBean.getNombreSistema(solicitud.sistemas.id)}" title="#{solicitud.sistemas.id}"/>
                                 </p:column>
                                 <p:column headerText="Nombre" filterBy="#{solicitud.nombre}">
                                     <f:facet name="filter">
@@ -372,12 +381,21 @@
                                          emptyMessage="No se encontraron registros"
                                          currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}, Página {currentPage} de {totalPages}"
                                          paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                                         rowsPerPageTemplate="5,10,30,50,100" reflow="true" styleClass="tablaNueva"   rows="5" style="text-align: center">
+                                         rowsPerPageTemplate="5,10,30,50,100" reflow="true" styleClass="tablaNueva"   rows="5" style="text-align: center; margin-bottom: 25px;" >
                                 <p:column headerText="Id" filterBy="#{solicitud.id}" sortBy="#{solicitud.id}">
                                     <f:facet name="filter">
                                         <p:inputText label="Id" style="width: 95%;" onchange="PF('tablaVerSolicitudes').filter()" />
                                     </f:facet>
                                     <h:outputText value="#{solicitud.id}"/>
+                                </p:column>
+                                <p:column headerText="Sistema" filterBy="#{solicitud.sistemas.id}">
+                                    <f:facet name="filter">
+                                        <p:selectOneMenu onchange="PF('tablaVerSolicitudes').filter()" style="width: 85%;" filter="true" filterMatchMode="contains">
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItems value="#{solicitudBean.listaSistemas}" var="sistemas" itemValue="#{sistemas.id}" itemLabel="#{sistemas.nombre}" itemDescription="#{sistemas.descripcion}"/>
+                                        </p:selectOneMenu>
+                                    </f:facet>
+                                    <h:outputText value="#{solicitudBean.getNombreSistema(solicitud.sistemas.id)}" title="#{solicitud.sistemas.id}"/>
                                 </p:column>
                                 <p:column headerText="Nombre" filterBy="#{solicitud.nombre}">
                                     <f:facet name="filter">
@@ -536,6 +554,15 @@
                                     </f:facet>
                                     <h:outputText value="#{solicitud.id}"/>
                                 </p:column>
+                                <p:column headerText="Sistema" filterBy="#{solicitud.sistemas.id}">
+                                    <f:facet name="filter">
+                                        <p:selectOneMenu onchange="PF('tablaEditarSolicitudes').filter()" style="width: 85%;" filter="true" filterMatchMode="contains">
+                                            <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItems value="#{solicitudBean.listaSistemas}" var="sistemas" itemValue="#{sistemas.id}" itemLabel="#{sistemas.nombre}" itemDescription="#{sistemas.descripcion}"/>
+                                        </p:selectOneMenu>
+                                    </f:facet>
+                                    <h:outputText value="#{solicitudBean.getNombreSistema(solicitud.sistemas.id)}" title="#{solicitud.sistemas.id}"/>
+                                </p:column>
                                 <p:column headerText="Nombre" filterBy="#{solicitud.nombre}">
                                     <f:facet name="filter">
                                         <p:inputText label="Nombre" style="width: 95%;" onchange="PF('tablaEditarSolicitudes').filter()" />
@@ -606,6 +633,15 @@
                                     <p:inputText label="Id" maxlength="128" style="width: 95%;" onchange="PF('tablaWidgetSolicitudes').filter()"/>
                                 </f:facet>
                                 <h:outputText value="#{solicitud.id}"/>
+                            </p:column>
+                            <p:column headerText="Sistema" filterBy="#{solicitud.sistemas.id}">
+                                <f:facet name="filter">
+                                    <p:selectOneMenu onchange="PF('tablaWidgetSolicitudes').filter()" style="width: 85%;" filter="true" filterMatchMode="contains">
+                                        <f:selectItem itemLabel=" -- " itemValue="#{null}" noSelectionOption="true" />
+                                        <f:selectItems value="#{solicitudBean.listaSistemas}" var="sistemas" itemValue="#{sistemas.id}" itemLabel="#{sistemas.nombre}" itemDescription="#{sistemas.descripcion}"/>
+                                    </p:selectOneMenu>
+                                </f:facet>
+                                <h:outputText value="#{solicitudBean.getNombreSistema(solicitud.sistemas.id)}" title="#{solicitud.sistemas.id}"/>
                             </p:column>
                             <p:column headerText="Nombre" sortBy="#{solicitud.nombre}" filterBy="#{solicitud.nombre}">
                                 <f:facet name="filter">

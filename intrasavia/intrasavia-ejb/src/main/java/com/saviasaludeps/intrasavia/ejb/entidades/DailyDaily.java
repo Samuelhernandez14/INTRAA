@@ -30,7 +30,7 @@ import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "daily_daily")
@@ -43,6 +43,7 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "DailyDaily.findByNombre", query = "SELECT d FROM DailyDaily d WHERE d.nombre = :nombre"),
     @NamedQuery(name = "DailyDaily.findByTipo", query = "SELECT d FROM DailyDaily d WHERE d.tipo = :tipo"),
     @NamedQuery(name = "DailyDaily.findByFechaFin", query = "SELECT d FROM DailyDaily d WHERE d.fechaFin = :fechaFin"),
+    @NamedQuery(name = "DailyDaily.findByAplicaMensajeInicio", query = "SELECT d FROM DailyDaily d WHERE d.aplicaMensajeInicio = :aplicaMensajeInicio"),
     @NamedQuery(name = "DailyDaily.findByUsuarioCrea", query = "SELECT d FROM DailyDaily d WHERE d.usuarioCrea = :usuarioCrea"),
     @NamedQuery(name = "DailyDaily.findByTerminalCrea", query = "SELECT d FROM DailyDaily d WHERE d.terminalCrea = :terminalCrea"),
     @NamedQuery(name = "DailyDaily.findByFechaHoraCrea", query = "SELECT d FROM DailyDaily d WHERE d.fechaHoraCrea = :fechaHoraCrea"),
@@ -71,6 +72,8 @@ public class DailyDaily implements Serializable {
     @Column(name = "fecha_fin")
     @Temporal(TemporalType.TIMESTAMP)
     private Date fechaFin;
+    @Column(name = "aplica_mensaje_inicio")
+    private Boolean aplicaMensajeInicio;
     @Basic(optional = false)
     @NotNull
     @Size(min = 1, max = 128)
@@ -163,6 +166,14 @@ public class DailyDaily implements Serializable {
         this.fechaFin = fechaFin;
     }
 
+    public Boolean getAplicaMensajeInicio() {
+        return aplicaMensajeInicio;
+    }
+
+    public void setAplicaMensajeInicio(Boolean aplicaMensajeInicio) {
+        this.aplicaMensajeInicio = aplicaMensajeInicio;
+    }
+
     public String getUsuarioCrea() {
         return usuarioCrea;
     }
@@ -252,5 +263,5 @@ public class DailyDaily implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.DailyDaily[ id=" + id + " ]";
     }
-    
+
 }

@@ -26,7 +26,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "int_recurso_historicos")
@@ -198,5 +198,5 @@ public class IntRecursoHistoricos implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.IntRecursoHistoricos[ id=" + id + " ]";
     }
-    
+
 }

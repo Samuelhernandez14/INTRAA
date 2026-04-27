@@ -1094,7 +1094,8 @@ public class TareaServicioImpl extends AccionesBO implements TareaServicioIface 
 //        } catch (Exception ex) {
 //        }
     }
-
+    
+    @Override
     public boolean isDiaHabil(Date fecha) {
         try {
             if (getCalendarioRemoto().consultarDia(fecha) != null) {

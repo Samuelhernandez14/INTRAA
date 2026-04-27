@@ -26,7 +26,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "int_persona_novedades")
@@ -219,5 +219,5 @@ public class IntPersonaNovedades implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.IntPersonaNovedades[ id=" + id + " ]";
     }
-    
+
 }

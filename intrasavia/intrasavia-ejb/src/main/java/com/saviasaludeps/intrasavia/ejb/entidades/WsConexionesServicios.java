@@ -21,7 +21,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "ws_conexiones_servicios")
@@ -99,5 +99,5 @@ public class WsConexionesServicios implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.WsConexionesServicios[ id=" + id + " ]";
     }
-    
+
 }

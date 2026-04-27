@@ -26,7 +26,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author ccmartinez
+ * @author sgiraldov
  */
 @Entity
 @Table(name = "ms_tiket_cumplimientos")
@@ -332,5 +332,5 @@ public class MsTiketCumplimientos implements Serializable {
     public String toString() {
         return "com.saviasaludeps.intrasavia.ejb.entidades.MsTiketCumplimientos[ id=" + id + " ]";
     }
-    
+
 }
