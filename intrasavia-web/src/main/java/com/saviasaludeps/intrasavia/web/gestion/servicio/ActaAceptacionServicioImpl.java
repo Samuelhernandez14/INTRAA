@@ -14,6 +14,8 @@ import com.saviasaludeps.intrasavia.dominio.registro.Persona;
 import com.saviasaludeps.intrasavia.negocio.gestion.ActaAceptacionRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.GpSprintRemoto;
 import com.saviasaludeps.intrasavia.negocio.gestion.SolicitudRemoto;
+import com.saviasaludeps.intrasavia.dominio.registro.Sistema;
+import com.saviasaludeps.intrasavia.negocio.registro.SistemaRemoto;
 import com.saviasaludeps.intrasavia.negocio.administracion.UsuarioRemoto;
 import com.saviasaludeps.intrasavia.negocio.registro.PersonaRemoto;
 import com.saviasaludeps.intrasavia.web.gestion.bean.ActaAceptacionBean;
@@ -23,6 +25,7 @@ import com.saviasaludeps.intrasavia.web.utilidades.Url;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import org.primefaces.PrimeFaces;
 
 /**
  * @author shernanb
@@ -54,6 +57,10 @@ public class ActaAceptacionServicioImpl extends AccionesBO implements ActaAcepta
     private PersonaRemoto getPersonaRemoto() throws Exception {
         return (PersonaRemoto) RemotoEJB.getEJBRemoto(
                 "PersonaServicio", PersonaRemoto.class.getName());
+    }
+    private SistemaRemoto getSistemaRemoto() throws Exception {
+        return (SistemaRemoto) RemotoEJB.getEJBRemoto(
+                "SistemaServicio", SistemaRemoto.class.getName());
     }
 
     // ===================================================================
@@ -247,23 +254,26 @@ public class ActaAceptacionServicioImpl extends AccionesBO implements ActaAcepta
     public void cargarSolicitudesGestion(ActaAceptacionBean bean) {
         try {
             int empresaId = bean.getConexion().getEmpresa().getId();
-            Integer sprintId  = bean.getFiltroSprintId();
+            Integer sprintId = bean.getFiltroSprintId();
             Integer sistemaId = bean.getFiltroSistemaId();
 
-            // Traer todas las solicitudes de la empresa
-            List<Solicitud> todas = getSolicitudRemoto().consultarTodos(empresaId, null);
+            List<Solicitud> todas = getSolicitudRemoto()
+                    .consultarTodos(empresaId, null);
             List<Solicitud> filtradas = new ArrayList<>();
 
             for (Solicitud s : todas) {
                 boolean pasaSprint = (sprintId == null)
-                        || (s.getGpSprintId() != null && sprintId.equals(s.getGpSprintId().getId()));
+                        || (s.getGpSprintId() != null
+                        && sprintId.equals(s.getGpSprintId().getId()));
                 boolean pasaSistema = (sistemaId == null)
-                        || (s.getSistemas() != null && sistemaId.equals(s.getSistemas().getId()));
+                        || (s.getSistemas() != null
+                        && sistemaId.equals(s.getSistemas().getId()));
                 if (pasaSprint && pasaSistema) {
                     filtradas.add(s);
                 }
             }
             bean.setListaSolicitudesGestion(filtradas);
+            // NO hay PrimeFaces aquí — el update lo hace el Bean
         } catch (Exception e) {
             bean.addError("Error cargando solicitudes: " + e.getMessage());
         }
@@ -298,6 +308,9 @@ public class ActaAceptacionServicioImpl extends AccionesBO implements ActaAcepta
             for (Persona p : listaPersonas) hashPersonas.put(p.getId(), p);
             bean.setListaPersonas(listaPersonas);
             bean.setHashPersonas(hashPersonas);
+            List<Sistema> listaSistemas = getSistemaRemoto()
+                    .consultarTodos(bean.getConexion().getEmpresa().getId());
+            bean.setListaSistemas(listaSistemas);
 
         } catch (Exception e) {
             System.err.println("Error en cargaInicial ActaAceptacion: " + e.getMessage());

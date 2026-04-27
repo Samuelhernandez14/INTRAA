@@ -58,7 +58,7 @@
                         <p:commandButton rendered="#{actaAceptacionBean.accionCrear}"
                                          title="Crear"
                                          actionListener="#{actaAceptacionBean.crear()}"
-                                         icon="pi pi-book" class="boton-normal btn1"/>
+                                         icon="pi pi-file-o" class="boton-normal btn1"/>
                     </f:facet>
                 </p:toolbar>
 
@@ -154,9 +154,9 @@
             </h:form>
 
 
-            <!-- ============================================================ -->
+          
             <!-- VER                                                           -->
-            <!-- ============================================================ -->
+ 
             <p:dialog header="Ver Acta de Aceptación" widgetVar="dialogoVer"
                       draggable="false" resizable="false" styleClass="fullscreen-dialog"
                       closable="true" appendTo="@(body)" modal="true" dynamic="true">
@@ -248,8 +248,36 @@
                     <p:scrollPanel mode="native" style="height:80vh">
 
                         <!-- Datos del acta -->
-                        <p:panel header="Datos del Acta" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                        <p:panel header="Datos del Acta" style="margin-bottom:10px;"
+                                 collapsed="false" toggleable="true">
                             <p:panelGrid style="width:100%;margin:10px 0px">
+
+                                <!-- Fila 1: Módulo (reemplaza Asunto) -->
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Módulo" for="cModulo"/>
+                                    </p:column>
+                                    <p:column class="ui-g-10">
+                                        <p:selectOneMenu id="cModulo"
+                                                         value="#{actaAceptacionBean.moduloId}"
+                                                         required="false"
+                                                         requiredMessage="Módulo: Este campo es obligatorio."
+                                                         style="width:99%"
+                                                         filter="true"
+                                                         filterMatchMode="contains">
+                                            <p:ajax event="change"
+                                                    listener="#{actaAceptacionBean.onModuloChange()}"
+                                                    update="frmCrear:previewAsunto"
+                                                    process="frmCrear:cModulo frmCrear:cSprint"/>
+                                            <f:selectItem itemLabel="--" itemValue="#{null}"/>
+                                            <f:selectItems value="#{actaAceptacionBean.listaSistemas}"
+                                                           var="sis"
+                                                           itemLabel="#{sis.nombre}"
+                                                           itemValue="#{sis.id}"/>
+                                        </p:selectOneMenu>
+                                    </p:column>
+                                </p:row>
+                                <!-- Fila 3: N° Acta y Lugar -->
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="N° Acta" for="cActaNumero"/>
@@ -257,7 +285,7 @@
                                     <p:column class="ui-g-4">
                                         <p:inputNumber id="cActaNumero" label="N° Acta"
                                                        value="#{actaAceptacionBean.objeto.actaNumero}"
-                                                       decimalPlaces="0" required="true"
+                                                       decimalPlaces="0" required="false"
                                                        requiredMessage="N° Acta: Este campo es obligatorio."
                                                        style="width:99%"/>
                                     </p:column>
@@ -270,88 +298,110 @@
                                                      maxlength="64" style="width:99%"/>
                                     </p:column>
                                 </p:row>
-                                <p:row>
-                                    <p:column class="ui-widget-header ui-g-2">
-                                        <p:outputLabel value="Asunto" for="cAsunto"/>
-                                    </p:column>
-                                    <p:column class="ui-g-10">
-                                        <p:inputText id="cAsunto" label="Asunto"
-                                                     value="#{actaAceptacionBean.objeto.asunto}"
-                                                     maxlength="64" required="true"
-                                                     requiredMessage="Asunto: Este campo es obligatorio."
-                                                     style="width:99%"/>
-                                    </p:column>
-                                </p:row>
+
+                                <!-- Fila 4: Fechas con calendario que cierra al seleccionar -->
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Fecha Reunión" for="cFechaReunion"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:datePicker id="cFechaReunion" label="Fecha Reunión"
-                                                      inputStyle="width:99%"
+                                        <p:datePicker id="cFechaReunion"
+                                                      
+                                                      label="Fecha Reunión"
+                                                      
                                                       monthNavigator="true" yearNavigator="true"
-                                                      pattern="dd/MM/yyyy HH:mm" showTime="true"
+                                                      pattern="yyyy-MM-dd" 
                                                       value="#{actaAceptacionBean.objeto.fechaReunion}"
-                                                      required="true"
-                                                      requiredMessage="Fecha Reunión: Este campo es obligatorio."/>
+                                                      required="false"
+                                                      requiredMessage="Fecha Reunión: Este campo es obligatorio.">
+                                            <p:ajax event="dateSelect"
+                                                    oncomplete="PF('wvCFechaReunion').hide()"/>
+                                        </p:datePicker>
+                                        
+                                        
+
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Fecha Cumplimiento" for="cFechaCumplimiento"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:datePicker id="cFechaCumplimiento" label="Fecha Cumplimiento"
-                                                      inputStyle="width:99%"
+                                        <p:datePicker id="cFechaCumplimiento"
+                                                      widgetVar="wvCFechaCumplimiento"
+                                                      label="Fecha Cumplimiento"
+                                                      
                                                       monthNavigator="true" yearNavigator="true"
-                                                      pattern="dd/MM/yyyy HH:mm" showTime="true"
-                                                      value="#{actaAceptacionBean.objeto.fechaCumplimiento}"/>
+                                                      pattern="yyyy-MM-dd"
+                                                      value="#{actaAceptacionBean.objeto.fechaCumplimiento}">
+                                            <p:ajax event="dateSelect"
+                                                    oncomplete="PF('wvCFechaCumplimiento').hide()"/>
+                                        </p:datePicker>
                                     </p:column>
                                 </p:row>
+
+                                <!-- Fila 5: Usuario y Persona -->
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-2">
-                                        <p:outputLabel value="Usuario" for="cUsuario"/>
+                                        <p:outputLabel value="Analista" for="cUsuario"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                       <p:selectOneMenu id="cUsuario"
-                                                    value="#{actaAceptacionBean.objeto.gnUsuariosId}"
-                                                    required="true" style="width:99%"
-                                                    filter="true"
-                                                    filterMatchMode="contains">
-                                       <f:selectItem itemLabel="--" itemValue="#{null}"/>
-                                       <f:selectItems value="#{actaAceptacionBean.listaUsuarios}"
-                                                      var="u" itemLabel="#{u.nombre}" itemValue="#{u.id}"/>
-                                   </p:selectOneMenu>
+                                        <p:selectOneMenu id="cUsuario"
+                                                         value="#{actaAceptacionBean.objeto.gnUsuariosId}"
+                                                         required="false" style="width:99%"
+                                                         filter="true" filterMatchMode="contains">
+                                            <f:selectItem itemLabel="--" itemValue="#{null}"/>
+                                            <f:selectItems value="#{actaAceptacionBean.listaUsuarios}"
+                                                           var="u" itemLabel="#{u.nombre}" itemValue="#{u.id}"/>
+                                        </p:selectOneMenu>
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
-                                        <p:outputLabel value="Persona" for="cPersona"/>
+                                        <p:outputLabel value="Product Owner" for="cPersona"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                       <p:selectOneMenu id="cPersona"
-                                                        value="#{actaAceptacionBean.objeto.intPersonasId}"
-                                                        required="true" style="width:99%"
-                                                        filter="true"
-                                                        filterMatchMode="contains">
-                                           <f:selectItem itemLabel="--" itemValue="#{null}"/>
-                                           <f:selectItems value="#{actaAceptacionBean.listaPersonas}"
-                                                          var="per" itemLabel="#{per.nombreCompleto}" itemValue="#{per.id}"/>
-                                       </p:selectOneMenu>
+                                        <p:selectOneMenu id="cPersona"
+                                                         value="#{actaAceptacionBean.objeto.intPersonasId}"
+                                                         required="false" style="width:99%"
+                                                         filter="true" filterMatchMode="contains">
+                                            <f:selectItem itemLabel="--" itemValue="#{null}"/>
+                                            <f:selectItems value="#{actaAceptacionBean.listaPersonas}"
+                                                           var="per"
+                                                           itemLabel="#{per.nombreCompleto}"
+                                                           itemValue="#{per.id}"/>
+                                        </p:selectOneMenu>
                                     </p:column>
                                 </p:row>
+
+                                <!-- Fila 6: Sprint -->
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Sprint" for="cSprint"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
                                         <p:selectOneMenu id="cSprint"
-                                                        value="#{actaAceptacionBean.objeto.gpSprintsId}"
-                                                        required="true" style="width:99%"
-                                                        filter="true"
-                                                        filterMatchMode="contains">
-                                           <f:selectItem itemLabel="--" itemValue="#{null}"/>
-                                           <f:selectItems value="#{actaAceptacionBean.listaSprints}"
-                                                          var="sp" itemLabel="#{sp.nombre}" itemValue="#{sp.id}"/>
-                                       </p:selectOneMenu>
+                                                         value="#{actaAceptacionBean.objeto.gpSprintsId}"
+                                                         required="false" style="width:99%"
+                                                         filter="true" filterMatchMode="contains">
+                                            <p:ajax event="change"
+                                                    listener="#{actaAceptacionBean.onModuloChange()}"
+                                                    update="frmCrear:previewAsunto"
+                                                    process="frmCrear:cModulo frmCrear:cSprint"/>
+                                            <f:selectItem itemLabel="--" itemValue="#{null}"/>
+                                            <f:selectItems value="#{actaAceptacionBean.listaSprints}"
+                                                           var="sp" itemLabel="#{sp.nombre}" itemValue="#{sp.id}"/>
+                                        </p:selectOneMenu>
                                     </p:column>
                                     <p:column class="ui-g-6"/>
+                                </p:row>
+                                
+                                <!-- Fila : Preview asunto generado -->
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Asunto"/>
+                                    </p:column>
+                                    <p:column class="ui-g-10">
+                                        <p:outputLabel id="previewAsunto"
+                                                       value="#{actaAceptacionBean.objeto.asunto}"
+                                                       style="font-style:italic;color:#2c5aa0;font-weight:bold;"/>
+                                    </p:column>
                                 </p:row>
                             </p:panelGrid>
                         </p:panel>
@@ -401,7 +451,7 @@
                                     <p:column colspan="4" style="text-align:center">
                                         <h:panelGroup style="display:block;text-align:center;">
                                             <p:commandButton value="Guardar" type="button" class="boton btn-azul"
-                                                             onclick="guardarActaRemote();" validateClient="true"/>
+                                                             onclick="guardarActaRemote();" validateClient="false"/>
                                             <p:remoteCommand name="guardarActaRemote"
                                                              action="#{actaAceptacionBean.guardar}"
                                                              update="frmCrear"
@@ -428,8 +478,36 @@
                 <h:form id="frmEditar">
                     <p:scrollPanel mode="native" style="height:75vh">
 
-                        <p:panel header="Datos del Acta" style="margin-bottom:10px;" collapsed="false" toggleable="true">
+                        <p:panel header="Datos del Acta" style="margin-bottom:10px;"
+                                 collapsed="false" toggleable="true">
                             <p:panelGrid style="width:100%;margin:10px 0px">
+
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Módulo" for="eModulo"/>
+                                    </p:column>
+                                    <p:column class="ui-g-10">
+                                        <p:selectOneMenu id="eModulo"
+                                                         value="#{actaAceptacionBean.moduloId}"
+                                                         required="false"
+                                                         requiredMessage="Módulo: Este campo es obligatorio."
+                                                         style="width:99%"
+                                                         filter="true" filterMatchMode="contains">
+                                            <p:ajax event="change"
+                                                    listener="#{actaAceptacionBean.onModuloChange()}"
+                                                    update="frmEditar:previewAsunto"
+                                                    process="frmEditar:eModulo frmEditar:eSprint"/>
+                                            <f:selectItem itemLabel="--" itemValue="#{null}"/>
+                                            <f:selectItems value="#{actaAceptacionBean.listaSistemas}"
+                                                           var="sis"
+                                                           itemLabel="#{sis.nombre}"
+                                                           itemValue="#{sis.id}"/>
+                                        </p:selectOneMenu>
+                                    </p:column>
+                                </p:row>
+
+                                
+
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="N° Acta" for="eActaNumero"/>
@@ -437,7 +515,7 @@
                                     <p:column class="ui-g-4">
                                         <p:inputNumber id="eActaNumero" label="N° Acta"
                                                        value="#{actaAceptacionBean.objeto.actaNumero}"
-                                                       decimalPlaces="0" required="true"
+                                                       decimalPlaces="0" required="false"
                                                        requiredMessage="N° Acta: Este campo es obligatorio."
                                                        style="width:99%"/>
                                     </p:column>
@@ -450,72 +528,74 @@
                                                      maxlength="64" style="width:99%"/>
                                     </p:column>
                                 </p:row>
-                                <p:row>
-                                    <p:column class="ui-widget-header ui-g-2">
-                                        <p:outputLabel value="Asunto" for="eAsunto"/>
-                                    </p:column>
-                                    <p:column class="ui-g-10">
-                                        <p:inputText id="eAsunto" label="Asunto"
-                                                     value="#{actaAceptacionBean.objeto.asunto}"
-                                                     maxlength="64" required="true"
-                                                     requiredMessage="Asunto: Este campo es obligatorio."
-                                                     style="width:99%"/>
-                                    </p:column>
-                                </p:row>
+
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Fecha Reunión" for="eFechaReunion"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:datePicker id="eFechaReunion" label="Fecha Reunión"
-                                                      inputStyle="width:99%"
-                                                      monthNavigator="true" yearNavigator="true"
-                                                      pattern="dd/MM/yyyy HH:mm" showTime="true"
-                                                      value="#{actaAceptacionBean.objeto.fechaReunion}"
-                                                      required="true"
-                                                      requiredMessage="Fecha Reunión: Este campo es obligatorio."/>
+                                        
+                                        <p:datePicker id="eFechaReunion"
+                                                    widgetVar="wvEFechaReunion"
+                                                    label="Fecha Reunión"
+                                                    
+                                                    monthNavigator="true" yearNavigator="true"
+                                                    pattern="yyyy-MM-dd"
+                                                    value="#{actaAceptacionBean.objeto.fechaReunion}"
+                                                    required="false"
+                                                    requiredMessage="Fecha Reunión: Este campo es obligatorio.">
+                                          <p:ajax event="dateSelect"
+                                                  oncomplete="PF('wvEFechaReunion').hide()"/>
+                                      </p:datePicker>
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Fecha Cumplimiento" for="eFechaCumplimiento"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
-                                        <p:datePicker id="eFechaCumplimiento" label="Fecha Cumplimiento"
-                                                      inputStyle="width:99%"
-                                                      monthNavigator="true" yearNavigator="true"
-                                                      pattern="dd/MM/yyyy HH:mm" showTime="true"
-                                                      value="#{actaAceptacionBean.objeto.fechaCumplimiento}"/>
+                                        <p:datePicker id="eFechaCumplimiento"
+                                                    widgetVar="wvEFechaCumplimiento"
+                                                    label="Fecha Cumplimiento"
+                                                    
+                                                    monthNavigator="true" yearNavigator="true"
+                                                    pattern="yyyy-MM-dd"
+                                                    value="#{actaAceptacionBean.objeto.fechaCumplimiento}">
+                                          <p:ajax event="dateSelect"
+                                                  oncomplete="PF('wvEFechaCumplimiento').hide()"/>
+                                      </p:datePicker>                             
                                     </p:column>
                                 </p:row>
+
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-2">
-                                        <p:outputLabel value="Usuario" for="eUsuario"/>
+                                        <p:outputLabel value="Analista" for="eUsuario"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
                                         <p:selectOneMenu id="eUsuario"
                                                          value="#{actaAceptacionBean.objeto.gnUsuariosId}"
-                                                         required="true" style="width:99%"
-                                                         filter="true"
-                                                         filterMatchMode="contains">
+                                                         required="false" style="width:99%"
+                                                         filter="true" filterMatchMode="contains">
                                             <f:selectItem itemLabel="--" itemValue="#{null}"/>
                                             <f:selectItems value="#{actaAceptacionBean.listaUsuarios}"
                                                            var="u" itemLabel="#{u.nombre}" itemValue="#{u.id}"/>
                                         </p:selectOneMenu>
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
-                                        <p:outputLabel value="Persona" for="ePersona"/>
+                                        <p:outputLabel value="Product owner" for="ePersona"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
                                         <p:selectOneMenu id="ePersona"
                                                          value="#{actaAceptacionBean.objeto.intPersonasId}"
-                                                         required="true" style="width:99%"
-                                                         filter="true"
-                                                         filterMatchMode="contains">
+                                                         required="false" style="width:99%"
+                                                         filter="true" filterMatchMode="contains">
                                             <f:selectItem itemLabel="--" itemValue="#{null}"/>
                                             <f:selectItems value="#{actaAceptacionBean.listaPersonas}"
-                                                           var="per" itemLabel="#{per.nombreCompleto}" itemValue="#{per.id}"/>
+                                                           var="per"
+                                                           itemLabel="#{per.nombreCompleto}"
+                                                           itemValue="#{per.id}"/>
                                         </p:selectOneMenu>
                                     </p:column>
                                 </p:row>
+
                                 <p:row>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Sprint" for="eSprint"/>
@@ -523,15 +603,28 @@
                                     <p:column class="ui-g-4">
                                         <p:selectOneMenu id="eSprint"
                                                          value="#{actaAceptacionBean.objeto.gpSprintsId}"
-                                                         required="true" style="width:99%"
-                                                         filter="true"
-                                                         filterMatchMode="contains">
+                                                         required="false" style="width:99%"
+                                                         filter="true" filterMatchMode="contains">
+                                            <p:ajax event="change"
+                                                    listener="#{actaAceptacionBean.onModuloChange()}"
+                                                    update="frmEditar:previewAsunto"
+                                                    process="frmEditar:eModulo frmEditar:eSprint"/>
                                             <f:selectItem itemLabel="--" itemValue="#{null}"/>
                                             <f:selectItems value="#{actaAceptacionBean.listaSprints}"
                                                            var="sp" itemLabel="#{sp.nombre}" itemValue="#{sp.id}"/>
                                         </p:selectOneMenu>
                                     </p:column>
                                     <p:column class="ui-g-6"/>
+                                </p:row>
+                                
+                                <p:row>
+                                    <p:column class="ui-widget-header ui-g-2">
+                                        <p:outputLabel value="Asunto"/>
+                                    </p:column>
+                                    <p:column class="ui-g-10">
+                                        <p:outputLabel id="previewAsunto"
+                                                       value="#{actaAceptacionBean.objeto.asunto}"/>
+                                    </p:column>
                                 </p:row>
                             </p:panelGrid>
                         </p:panel>
@@ -580,7 +673,7 @@
                                     <p:column colspan="4" style="text-align:center">
                                         <h:panelGroup style="display:block;text-align:center;">
                                             <p:commandButton value="Modificar" type="button" class="boton btn-azul"
-                                                             onclick="modificarActaRemote()" validateClient="true"/>
+                                                             onclick="modificarActaRemote()" validateClient="false"/>
                                             <p:remoteCommand name="modificarActaRemote"
                                                              action="#{actaAceptacionBean.modificar}"
                                                              update="frmEditar"/>
@@ -599,129 +692,188 @@
 
        
             <p:dialog header="Seleccionar Historias de Usuario"
-            widgetVar="dialogoSolicitudesHU"
-            appendTo="@(body)" modal="true"
-            styleClass="fullscreen-dialog"
-            dynamic="true"
-            onShow="PF('tablaWidgetHU').filter()">
-      <h:form id="frmDialogoSolicitudes">
+                      widgetVar="dialogoSolicitudesHU"
+                      appendTo="@(body)" modal="true"
+                      styleClass="fullscreen-dialog"
+                      dynamic="true">
+                <h:form id="frmDialogoSolicitudes">
 
-          <!-- Filtro sprint -->
-          <p:panelGrid style="width:100%;margin-bottom:8px;">
-              <p:row>
-                  <p:column class="ui-widget-header ui-g-2">
-                      <p:outputLabel value="Sprint" for="filtroSprintHU"/>
-                  </p:column>
-                  <p:column class="ui-g-4">
-                      <p:selectOneMenu id="filtroSprintHU"
-                                       value="#{actaAceptacionBean.filtroSprintId}"
-                                       style="width:99%"
-                                       filter="true"
-                                       filterMatchMode="contains">
-                          <f:selectItem itemLabel="-- Todos --" itemValue="#{null}"/>
-                          <f:selectItems value="#{actaAceptacionBean.listaSprints}"
-                                         var="sp" itemLabel="#{sp.nombre}" itemValue="#{sp.id}"/>
-                      </p:selectOneMenu>
-                  </p:column>
-                  <p:column class="ui-g-2" style="text-align:left">
-                      <p:commandButton value="Filtrar" icon="pi pi-filter"
-                                       class="boton-normal btn1"
-                                       actionListener="#{actaAceptacionBean.filtrarSolicitudesGestion()}"
-                                       update="frmDialogoSolicitudes:tablaSolicitudesHU"
-                                       process="frmDialogoSolicitudes:filtroSprintHU"/>
-                  </p:column>
-                  <p:column class="ui-g-4"/>
-              </p:row>
-          </p:panelGrid>
-                      
-                <p:dataTable id="tablaSolicitudesHU"
-                   widgetVar="tablaWidgetHU"
-                   var="sol"
-                   value="#{actaAceptacionBean.listaSolicitudesGestion}"
-                   selection="#{actaAceptacionBean.solicitudesSeleccionadas}"
-                   rowKey="#{sol.id}"
-                   paginator="true" rows="10"
-                   rowsPerPageTemplate="5,10,25,50"
-                   paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                   currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}"
-                   emptyMessage="No se encontraron solicitudes"
-                   styleClass="tablaNueva"
-                   scrollable="true"
-                   scrollHeight="400"
-                   selectionPageOnly="false"
-                   selectionRowMode="none">
+                    <style>
+                        /* Checkbox azul */
+                        #frmDialogoSolicitudes .ui-chkbox-box {
+                            width: auto !important;
+                            height: auto !important;
+                            border-radius: 4px;
+                            transition: background-color .2s, color .2s, border-color .2s, box-shadow .2s, opacity .2s !important;
+                        }
+                        #frmDialogoSolicitudes .ui-chkbox-box.ui-state-active {
+                            background-color: #2196f3 !important;
+                            border-color: #2196f3 !important;
+                        }
+                        #frmDialogoSolicitudes .ui-chkbox-box .ui-chkbox-icon {
+                            font-size: 14px !important;
+                        }
+                        
+                    </style>
 
-          <p:column selectionBox="true" style="width:20px;text-align:center"/>
+                    <!-- Filtros superiores: Sprint y Módulo como selects con ajax -->
+                    <p:panelGrid style="width:100%;margin-bottom:8px;">
+                        <p:row>
+                            <p:column class="ui-widget-header" style="width:80px">
+                                <p:outputLabel value="Sprint"/>
+                            </p:column>
+                            <p:column style="width:35%">
+                                <p:selectOneMenu id="filtroSprintHU"
+                                                 value="#{actaAceptacionBean.filtroSprintId}"
+                                                 style="width:99%"
+                                                 filter="true"
+                                                 filterMatchMode="contains">
+                                    <p:ajax event="change"
+                                            listener="#{actaAceptacionBean.filtrarSolicitudesGestion()}"
+                                            update="frmDialogoSolicitudes:tablaSolicitudesHU"
+                                            process="frmDialogoSolicitudes:filtroSprintHU
+                                            frmDialogoSolicitudes:filtroModuloHU"/>
+                                    <f:selectItem itemLabel="-- Todos --" itemValue="#{null}"/>
+                                    <f:selectItems value="#{actaAceptacionBean.listaSprints}"
+                                                   var="sp" itemLabel="#{sp.nombre}" itemValue="#{sp.id}"/>
+                                </p:selectOneMenu>
+                            </p:column>
+                            <p:column class="ui-widget-header" style="width:80px">
+                                <p:outputLabel value="Módulo"/>
+                            </p:column>
+                            <p:column style="width:35%">
+                                <p:selectOneMenu id="filtroModuloHU"
+                                                 value="#{actaAceptacionBean.filtroSistemaId}"
+                                                 style="width:99%"
+                                                 filter="true"
+                                                 filterMatchMode="contains">
+                                    <p:ajax event="change"
+                                            listener="#{actaAceptacionBean.filtrarSolicitudesGestion()}"
+                                            update="frmDialogoSolicitudes:tablaSolicitudesHU"
+                                            process="frmDialogoSolicitudes:filtroSprintHU
+                                            frmDialogoSolicitudes:filtroModuloHU"/>
+                                    <f:selectItem itemLabel="-- Todos --" itemValue="#{null}"/>
+                                    <f:selectItems value="#{actaAceptacionBean.listaSistemas}"
+                                                   var="sis"
+                                                   itemLabel="#{sis.nombre}"
+                                                   itemValue="#{sis.id}"/>
+                                </p:selectOneMenu>
+                            </p:column>
+                            <p:column style="width:10%"/>
+                        </p:row>
+                    </p:panelGrid>
 
-          <p:column headerText="ID" sortBy="#{sol.id}"
-                    style="width:60px;text-align:center">
-              <h:outputText value="#{sol.id}"/>
-          </p:column>
+                    <!-- Tabla con checkbox y filtros tipo input like -->
+                    <p:dataTable id="tablaSolicitudesHU"
+                                 widgetVar="tablaWidgetHU"
+                                 var="sol"
+                                 value="#{actaAceptacionBean.listaSolicitudesGestion}"
+                                 selection="#{actaAceptacionBean.solicitudesSeleccionadas}"
+                                 rowKey="#{sol.id}"
+                                 paginator="true" rows="10"
+                                 rowsPerPageTemplate="5,10,25,50"
+                                 paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                 currentPageReportTemplate="Registros del {startRecord} al {endRecord} de {totalRecords}"
+                                 emptyMessage="No se encontraron solicitudes"
+                                 styleClass="tablaNueva"
+                                 scrollable="true"
+                                 scrollHeight="400"
+                                 selectionPageOnly="true"
+                                 selectionRowMode="none">
 
-          <p:column headerText="Nombre" sortBy="#{sol.nombre}"
-                    filterBy="#{sol.nombre}">
-              <f:facet name="filter">
-                  <p:inputText maxlength="128" style="width:95%;"
-                               onchange="PF('tablaWidgetHU').filter()"
-                               placeholder="Buscar nombre..."/>
-              </f:facet>
-              <h:outputText value="#{sol.nombre}" title="#{sol.nombre}"/>
-          </p:column>
+                        <!-- Checkbox column -->
+                        <p:column selectionBox="true"
+                                  style="width:24px !important; text-align:center;"/>
 
-          <p:column headerText="Sprint" sortBy="#{sol.gpSprintNombre}"
-                    filterBy="#{sol.gpSprintNombre}">
-              <f:facet name="filter">
-                  <p:inputText maxlength="64" style="width:95%;"
-                               onchange="PF('tablaWidgetHU').filter()"
-                               placeholder="Buscar sprint..."/>
-              </f:facet>
-              <h:outputText value="#{sol.gpSprintNombre}"/>
-          </p:column>
+                        <!-- ID — filtro input like -->
+                        <p:column headerText="ID"
+                                  sortBy="#{sol.id}"
+                                  filterBy="#{sol.id}"
+                                  filterMatchMode="contains"
+                                  style="width:70px;text-align:center">
+                            <f:facet name="filter">
+                                <p:inputText style="width:90%;"
+                                             onkeyup="PF('tablaWidgetHU').filter()"
+                                             placeholder="ID..."/>
+                            </f:facet>
+                            <h:outputText value="#{sol.id}"/>
+                        </p:column>
 
-          <p:column headerText="Sistema" sortBy="#{sol.sistemas.nombre}"
-                    filterBy="#{sol.sistemas.nombre}">
-              <f:facet name="filter">
-                  <p:inputText maxlength="64" style="width:95%;"
-                               onchange="PF('tablaWidgetHU').filter()"
-                               placeholder="Buscar sistema..."/>
-              </f:facet>
-              <h:outputText value="#{sol.sistemas.nombre}"/>
-          </p:column>
+                        <!-- Nombre — filtro input like -->
+                        <p:column headerText="Nombre"
+                                  sortBy="#{sol.nombre}"
+                                  filterBy="#{sol.nombre}"
+                                  filterMatchMode="contains">
+                            <f:facet name="filter">
+                                <p:inputText style="width:95%;"
+                                             onkeyup="PF('tablaWidgetHU').filter()"
+                                             placeholder="Buscar nombre..."/>
+                            </f:facet>
+                            <h:outputText value="#{sol.nombre}" title="#{sol.nombre}"/>
+                        </p:column>
 
-          <p:column headerText="Prioridad" style="width:80px;text-align:center">
-              <h:outputText value="#{sol.getPrioridadStr(sol.prioridad)}"/>
-          </p:column>
+                        <!-- Sprint — filtro input like -->
+                        <p:column headerText="Sprint"
+                                  sortBy="#{sol.gpSprintNombre}"
+                                  filterBy="#{sol.gpSprintNombre}"
+                                  filterMatchMode="contains">
+                            <f:facet name="filter">
+                                <p:inputText style="width:95%;"
+                                             onkeyup="PF('tablaWidgetHU').filter()"
+                                             placeholder="Buscar sprint..."/>
+                            </f:facet>
+                            <h:outputText value="#{sol.gpSprintNombre}"/>
+                        </p:column>
 
-          <p:column headerText="Estado" style="width:100px;text-align:center">
-              <h:outputText value="#{sol.maeEstadoStr}"/>
-          </p:column>
-      </p:dataTable>
+                        <!-- Módulo/Sistema — filtro input like -->
+                        <p:column headerText="Módulo"
+                                  sortBy="#{sol.sistemas.nombre}"
+                                  filterBy="#{sol.sistemas.nombre}"
+                                  filterMatchMode="contains">
+                            <f:facet name="filter">
+                                <p:inputText style="width:95%;"
+                                             onkeyup="PF('tablaWidgetHU').filter()"
+                                             placeholder="Buscar módulo..."/>
+                            </f:facet>
+                            <h:outputText value="#{sol.sistemas.nombre}"/>
+                        </p:column>
 
-          <p:panelGrid style="width:100%;margin:8px 0px">
-              <f:facet name="footer">
-                  <p:row>
-                      <p:column colspan="4" style="text-align:center">
-                          <h:panelGroup style="display:block;text-align:center;">
-                              <!-- CORRECCIÓN PRINCIPAL: process incluye la tabla completa -->
-                              <p:commandButton value="Confirmar selección"
-                                               icon="pi pi-check"
-                                               class="boton btn-azul"
-                                               actionListener="#{actaAceptacionBean.confirmarSeleccionHU()}"
-                                               process="frmDialogoSolicitudes:tablaSolicitudesHU"
-                                               update="frmCrear:tablaHUSeleccionadas
-                                                       frmEditar:tablaHUSeleccionadas"/>
-                              <p:commandButton value="Cancelar" type="button"
-                                               class="boton btn-rojo"
-                                               onclick="PF('dialogoSolicitudesHU').hide();"
-                                               immediate="true" style="margin-left:5px;"/>
-                          </h:panelGroup>
-                      </p:column>
-                  </p:row>
-              </f:facet>
-          </p:panelGrid>
+                        <p:column headerText="Prioridad"
+                                  style="width:80px;text-align:center">
+                            <h:outputText value="#{sol.getPrioridadStr(sol.prioridad)}"/>
+                        </p:column>
 
-      </h:form>
-  </p:dialog>
+                        <p:column headerText="Estado"
+                                  style="width:100px;text-align:center">
+                            <h:outputText value="#{sol.maeEstadoStr}"/>
+                        </p:column>
+                    </p:dataTable>
+
+                    <p:panelGrid style="width:100%;margin:8px 0px">
+                        <f:facet name="footer">
+                            <p:row>
+                                <p:column colspan="4" style="text-align:center">
+                                    <h:panelGroup style="display:block;text-align:center;">
+                                        <p:commandButton value="Confirmar selección"
+                                                         icon="pi pi-check"
+                                                         class="boton btn-azul"
+                                                         actionListener="#{actaAceptacionBean.confirmarSeleccionHU()}"
+                                                         process="frmDialogoSolicitudes:tablaSolicitudesHU"
+                                                         update="frmCrear:tablaHUSeleccionadas
+                                                         frmEditar:tablaHUSeleccionadas"/>
+                                        <p:commandButton value="Cancelar"
+                                                         type="button"
+                                                         class="boton btn-rojo"
+                                                         onclick="PF('dialogoSolicitudesHU').hide();"
+                                                         immediate="true"
+                                                         style="margin-left:5px;"/>
+                                    </h:panelGroup>
+                                </p:column>
+                            </p:row>
+                        </f:facet>
+                    </p:panelGrid>
+                </h:form>
+            </p:dialog>
 
             <p:messages id="mensajes" showDetail="true" showSummary="false" closable="true"/>
         </center>

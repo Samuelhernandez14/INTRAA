@@ -1,8 +1,4 @@
-/*
- * Módulo: Gestión de Proyectos - Actas de Aceptación
- * Bean JSF – Relación 1:N via gp_solicitudes.gp_acta_aceptacion_id
- * No modifica entidades JPA existentes.
- */
+
 package com.saviasaludeps.intrasavia.web.gestion.bean;
 
 import com.saviasaludeps.intrasavia.dominio.gestion.ActaAceptacion;
@@ -12,6 +8,7 @@ import com.saviasaludeps.intrasavia.dominio.gestion.Solicitud;
 import com.saviasaludeps.intrasavia.dominio.administracion.Modulo;
 import com.saviasaludeps.intrasavia.dominio.administracion.Usuario;
 import com.saviasaludeps.intrasavia.dominio.registro.Persona;
+import com.saviasaludeps.intrasavia.dominio.registro.Sistema;
 import com.saviasaludeps.intrasavia.web.gestion.servicio.ActaAceptacionServicioIface;
 import com.saviasaludeps.intrasavia.web.utilidades.CompatibilidadPF;
 import com.saviasaludeps.intrasavia.web.utilidades.Url;
@@ -75,6 +72,10 @@ public class ActaAceptacionBean extends Url implements Serializable {
 
     // PDF
     private StreamedContent filePdf;
+    //asunto
+    private Integer moduloId;
+    private String moduloNombre;
+    private List<Sistema> listaSistemas;
 
     // ===================================================================
     public ActaAceptacionBean() {
@@ -145,15 +146,17 @@ public class ActaAceptacionBean extends Url implements Serializable {
         super.setAccion(ACCION_CREAR);
         getActaServicio().Accion(this);
         solicitudesSeleccionadas = new ArrayList<>();
+        moduloId = null;
+        moduloNombre = "";
         PrimeFaces.current().ajax().update("frmCrear");
         PrimeFaces.current().executeScript("PF('dialogoCrear').show()");
         procesoFinal();
     }
 
     public void guardar() {
-        // Pasar HU seleccionadas al objeto de dominio
-        objeto.setSolicitudesHU(solicitudesSeleccionadas != null ? solicitudesSeleccionadas : new ArrayList<>());
-        // Auditoría — igual que el resto del sistema (usa los campos heredados de Auditoria)
+        construirAsunto();
+        objeto.setSolicitudesHU(solicitudesSeleccionadas != null
+                ? solicitudesSeleccionadas : new ArrayList<>());
         super.auditoriaGuardar(objeto);
         super.setAccion(ACCION_GUARDAR);
         getActaServicio().Accion(this);
@@ -165,21 +168,49 @@ public class ActaAceptacionBean extends Url implements Serializable {
         procesoFinal();
     }
 
+
     public void editar(int id) {
         objeto = new ActaAceptacion(id);
         super.setAccion(ACCION_EDITAR);
         getActaServicio().Accion(this);
-        // Pre-cargar las HU ya asociadas para que los checkboxes aparezcan marcados
         solicitudesSeleccionadas = (objeto.getSolicitudesHU() != null)
                 ? new ArrayList<>(objeto.getSolicitudesHU())
                 : new ArrayList<>();
+        // Recuperar moduloId desde asunto guardado
+        moduloId = null;
+        moduloNombre = "";
+        if (objeto.getAsunto() != null && listaSistemas != null) {
+            for (Sistema s : listaSistemas) {
+                if (objeto.getAsunto().contains(s.getNombre())) {
+                    moduloId = s.getId();
+                    moduloNombre = s.getNombre();
+                    break;
+                }
+            }
+        }
         PrimeFaces.current().ajax().update("frmEditar");
         PrimeFaces.current().executeScript("PF('dialogoEditar').show()");
         procesoFinal();
     }
+    
+    private void construirAsunto() {
+        String modulo = (moduloNombre != null && !moduloNombre.isEmpty())
+                ? moduloNombre : "";
+        String sprint = "";
+        if (objeto.getGpSprintsId() != null && getHashSprints() != null) {
+            GpSprint sp = getHashSprints().get(objeto.getGpSprintsId());
+            if (sp != null) {
+                sprint = sp.getNombre();
+            }
+        }
+        objeto.setAsunto("Certificado de aceptación – " + modulo + " – " + sprint);
+    }
+
 
     public void modificar() {
-        objeto.setSolicitudesHU(solicitudesSeleccionadas != null ? solicitudesSeleccionadas : new ArrayList<>());
+        construirAsunto();
+        objeto.setSolicitudesHU(solicitudesSeleccionadas != null
+                ? solicitudesSeleccionadas : new ArrayList<>());
         super.auditoriaModificar(objeto);
         super.setAccion(ACCION_MODIFICAR);
         getActaServicio().Accion(this);
@@ -196,10 +227,27 @@ public class ActaAceptacionBean extends Url implements Serializable {
         getActaServicio().Accion(this);
         procesoFinal();
     }
+    
+    
+    public void onModuloChange() {
+        if (moduloId != null && listaSistemas != null) {
+            for (Sistema s : listaSistemas) {
+                if (moduloId.equals(s.getId())) {
+                    moduloNombre = s.getNombre();
+                    break;
+                }
+            }
+        } else {
+            moduloNombre = "";
+        }
+        construirAsunto();
+        PrimeFaces.current().ajax().update(
+                "frmCrear:previewAsunto",
+                "frmEditar:previewAsunto"
+        );
+    }
 
-    // ===================================================================
-    // Diálogo de selección múltiple de HU — igual al patrón de Sprint en tareas.xhtml
-    // ===================================================================
+
 
     /** Abre el diálogo de HU desde el formulario Crear. */
     public void abrirDialogoHUCrear() {
@@ -279,7 +327,7 @@ public class ActaAceptacionBean extends Url implements Serializable {
             Map<String, Object> parameters = new HashMap<>();
             parameters.put(JRParameter.REPORT_LOCALE, new Locale("es", "CO"));
             // Parámetros variables que consume el Jasper
-            parameters.put("LISTA_HU",    new JRBeanCollectionDataSource(listaHU));
+            parameters.put("LISTA_HU", listaHU != null ? listaHU : new java.util.ArrayList<>());
             parameters.put("CANTIDAD_HU", listaHU.size());
 
             final byte[] bytes = JasperRunManager.runReportToPdf(is, parameters, dsEncabezado);
@@ -351,4 +399,11 @@ public class ActaAceptacionBean extends Url implements Serializable {
     public void setOrigenDialogo(String o)                                                  { this.origenDialogo = o; }
     public StreamedContent getFilePdf()                                                     { return filePdf; }
     public void setFilePdf(StreamedContent f)                                               { this.filePdf = f; }
+    public Integer getModuloId() { return moduloId; }
+    public void setModuloId(Integer moduloId) { this.moduloId = moduloId; }
+    public String getModuloNombre() { return moduloNombre; }
+    public void setModuloNombre(String moduloNombre) { this.moduloNombre = moduloNombre; }
+    public List<Sistema> getListaSistemas() { return listaSistemas; }
+    public void setListaSistemas(List<Sistema> l) { this.listaSistemas = l; }
+    
 }
