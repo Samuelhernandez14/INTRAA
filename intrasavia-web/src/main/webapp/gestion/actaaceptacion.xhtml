@@ -204,20 +204,56 @@
                         <!-- HU asociadas en modo Ver -->
                         <p:panel header="Historias de Usuario asociadas" style="margin-bottom:10px;" collapsed="false" toggleable="true">
                             <p:dataTable var="hu" value="#{actaAceptacionBean.objeto.solicitudesHU}"
-                                         emptyMessage="Sin Historias de Usuario asociadas." styleClass="tablaNueva">
-                                <p:column headerText="ID" style="width:60px;text-align:center">
+                                         emptyMessage="Sin Historias de Usuario asociadas."
+                                         styleClass="tablaNueva"
+                                         widgetVar="tablaHUVerWidget">
+
+                                <p:column headerText="ID"
+                                          sortBy="#{hu.id}"
+                                          filterBy="#{hu.id}"
+                                          filterMatchMode="contains"
+                                          style="width:60px;text-align:center">
+                                    <f:facet name="filter">
+                                        <p:inputText style="width:90%;"
+                                                     onkeyup="PF('tablaHUVerWidget').filter()"
+                                                     placeholder=""/>
+                                    </f:facet>
                                     <h:outputText value="#{hu.id}"/>
                                 </p:column>
+
                                 <p:column headerText="Nombre">
                                     <h:outputText value="#{hu.nombre}" title="#{hu.nombre}"/>
                                 </p:column>
-                                <p:column headerText="Sprint">
+
+                                <p:column headerText="Sprint"
+                                          sortBy="#{hu.gpSprintNombre}"
+                                          filterBy="#{hu.gpSprintNombre}"
+                                          filterMatchMode="contains">
+                                    <f:facet name="filter">
+                                        <p:selectOneMenu onchange="PF('tablaHUVerWidget').filter()"
+                                                         style="width:95%;" filter="true" filterMatchMode="contains">
+                                            <f:selectItem itemLabel="-- Todos --" itemValue="" noSelectionOption="true"/>
+                                            <f:selectItems value="#{actaAceptacionBean.listaSprints}"
+                                                           var="sp" itemLabel="#{sp.nombre}" itemValue="#{sp.nombre}"/>
+                                        </p:selectOneMenu>
+                                    </f:facet>
                                     <h:outputText value="#{hu.gpSprintNombre}"/>
                                 </p:column>
+
                                 <p:column headerText="Prioridad" style="width:80px;text-align:center">
                                     <h:outputText value="#{hu.getPrioridadStr(hu.prioridad)}"/>
                                 </p:column>
-                                <p:column headerText="Estado" style="width:100px;text-align:center">
+
+                                <p:column headerText="Estado"
+                                          sortBy="#{hu.maeEstadoStr}"
+                                          filterBy="#{hu.maeEstadoStr}"
+                                          filterMatchMode="contains"
+                                          style="width:100px;text-align:center">
+                                    <f:facet name="filter">
+                                        <p:inputText style="width:90%;"
+                                                     onkeyup="PF('tablaHUVerWidget').filter()"
+                                                     placeholder=""/>
+                                    </f:facet>
                                     <h:outputText value="#{hu.maeEstadoStr}"/>
                                 </p:column>
                             </p:dataTable>
@@ -306,17 +342,13 @@
                                     </p:column>
                                     <p:column class="ui-g-4">
                                         <p:datePicker id="cFechaReunion"
-                                                      
                                                       label="Fecha Reunión"
-                                                      
                                                       monthNavigator="true" yearNavigator="true"
-                                                      pattern="yyyy-MM-dd" 
+                                                      pattern="yyyy-MM-dd"
                                                       value="#{actaAceptacionBean.objeto.fechaReunion}"
                                                       required="false"
                                                       requiredMessage="Fecha Reunión: Este campo es obligatorio.">
-                                            <p:ajax event="dateSelect"
-                                                    oncomplete="PF('wvCFechaReunion').hide()"/>
-                                        </p:datePicker>
+                                        </p:datePicker>>
                                         
                                         
 
@@ -326,14 +358,10 @@
                                     </p:column>
                                     <p:column class="ui-g-4">
                                         <p:datePicker id="cFechaCumplimiento"
-                                                      widgetVar="wvCFechaCumplimiento"
                                                       label="Fecha Cumplimiento"
-                                                      
                                                       monthNavigator="true" yearNavigator="true"
                                                       pattern="yyyy-MM-dd"
                                                       value="#{actaAceptacionBean.objeto.fechaCumplimiento}">
-                                            <p:ajax event="dateSelect"
-                                                    oncomplete="PF('wvCFechaCumplimiento').hide()"/>
                                         </p:datePicker>
                                     </p:column>
                                 </p:row>
@@ -420,22 +448,58 @@
                                          var="hu"
                                          value="#{actaAceptacionBean.solicitudesSeleccionadas}"
                                          emptyMessage="No hay HU seleccionadas. Use 'Seleccionar HU'."
-                                         styleClass="tablaNueva">
-                                <p:column headerText="ID" style="width:60px;text-align:center">
+                                         styleClass="tablaNueva"
+                                         widgetVar="tablaHUCrearWidget">
+
+                                <p:column headerText="ID"
+                                          sortBy="#{hu.id}"
+                                          filterBy="#{hu.id}"
+                                          filterMatchMode="contains"
+                                          style="width:60px;text-align:center">
+                                    <f:facet name="filter">
+                                        <p:inputText style="width:90%;"
+                                                     onkeyup="PF('tablaHUCrearWidget').filter()"
+                                                     placeholder=""/>
+                                    </f:facet>
                                     <h:outputText value="#{hu.id}"/>
                                 </p:column>
+
                                 <p:column headerText="Nombre">
                                     <h:outputText value="#{hu.nombre}" title="#{hu.nombre}"/>
                                 </p:column>
-                                <p:column headerText="Sprint">
+
+                                <p:column headerText="Sprint"
+                                          sortBy="#{hu.gpSprintNombre}"
+                                          filterBy="#{hu.gpSprintNombre}"
+                                          filterMatchMode="contains">
+                                    <f:facet name="filter">
+                                        <p:selectOneMenu onchange="PF('tablaHUCrearWidget').filter()"
+                                                         style="width:95%;" filter="true" filterMatchMode="contains">
+                                            <f:selectItem itemLabel="-- Todos --" itemValue="" noSelectionOption="true"/>
+                                            <f:selectItems value="#{actaAceptacionBean.listaSprints}"
+                                                           var="sp" itemLabel="#{sp.nombre}" itemValue="#{sp.nombre}"/>
+                                        </p:selectOneMenu>
+                                    </f:facet>
                                     <h:outputText value="#{hu.gpSprintNombre}"/>
                                 </p:column>
+
                                 <p:column headerText="Prioridad" style="width:80px;text-align:center">
                                     <h:outputText value="#{hu.getPrioridadStr(hu.prioridad)}"/>
                                 </p:column>
-                                <p:column headerText="Estado" style="width:100px;text-align:center">
+
+                                <p:column headerText="Estado"
+                                          sortBy="#{hu.maeEstadoStr}"
+                                          filterBy="#{hu.maeEstadoStr}"
+                                          filterMatchMode="contains"
+                                          style="width:100px;text-align:center">
+                                    <f:facet name="filter">
+                                        <p:inputText style="width:90%;"
+                                                     onkeyup="PF('tablaHUCrearWidget').filter()"
+                                                     placeholder=""/>
+                                    </f:facet>
                                     <h:outputText value="#{hu.maeEstadoStr}"/>
                                 </p:column>
+
                                 <p:column style="width:50px;text-align:center">
                                     <p:commandButton icon="pi pi-times" title="Quitar"
                                                      class="boton-normal btn1" immediate="true"
@@ -536,32 +600,24 @@
                                     <p:column class="ui-g-4">
                                         
                                         <p:datePicker id="eFechaReunion"
-                                                    widgetVar="wvEFechaReunion"
-                                                    label="Fecha Reunión"
-                                                    
-                                                    monthNavigator="true" yearNavigator="true"
-                                                    pattern="yyyy-MM-dd"
-                                                    value="#{actaAceptacionBean.objeto.fechaReunion}"
-                                                    required="false"
-                                                    requiredMessage="Fecha Reunión: Este campo es obligatorio.">
-                                          <p:ajax event="dateSelect"
-                                                  oncomplete="PF('wvEFechaReunion').hide()"/>
-                                      </p:datePicker>
+                                                      label="Fecha Reunión"
+                                                      monthNavigator="true" yearNavigator="true"
+                                                      pattern="yyyy-MM-dd"
+                                                      value="#{actaAceptacionBean.objeto.fechaReunion}"
+                                                      required="false"
+                                                      requiredMessage="Fecha Reunión: Este campo es obligatorio.">
+                                        </p:datePicker>
                                     </p:column>
                                     <p:column class="ui-widget-header ui-g-2">
                                         <p:outputLabel value="Fecha Cumplimiento" for="eFechaCumplimiento"/>
                                     </p:column>
                                     <p:column class="ui-g-4">
                                         <p:datePicker id="eFechaCumplimiento"
-                                                    widgetVar="wvEFechaCumplimiento"
-                                                    label="Fecha Cumplimiento"
-                                                    
-                                                    monthNavigator="true" yearNavigator="true"
-                                                    pattern="yyyy-MM-dd"
-                                                    value="#{actaAceptacionBean.objeto.fechaCumplimiento}">
-                                          <p:ajax event="dateSelect"
-                                                  oncomplete="PF('wvEFechaCumplimiento').hide()"/>
-                                      </p:datePicker>                             
+                                                      label="Fecha Cumplimiento"
+                                                      monthNavigator="true" yearNavigator="true"
+                                                      pattern="yyyy-MM-dd"
+                                                      value="#{actaAceptacionBean.objeto.fechaCumplimiento}">
+                                        </p:datePicker>         
                                     </p:column>
                                 </p:row>
 
@@ -642,22 +698,58 @@
                                          var="hu"
                                          value="#{actaAceptacionBean.solicitudesSeleccionadas}"
                                          emptyMessage="No hay HU seleccionadas."
-                                         styleClass="tablaNueva">
-                                <p:column headerText="ID" style="width:60px;text-align:center">
+                                         styleClass="tablaNueva"
+                                         widgetVar="tablaHUEditarWidget">
+
+                                <p:column headerText="ID"
+                                          sortBy="#{hu.id}"
+                                          filterBy="#{hu.id}"
+                                          filterMatchMode="contains"
+                                          style="width:60px;text-align:center">
+                                    <f:facet name="filter">
+                                        <p:inputText style="width:90%;"
+                                                     onkeyup="PF('tablaHUEditarWidget').filter()"
+                                                     placeholder=""/>
+                                    </f:facet>
                                     <h:outputText value="#{hu.id}"/>
                                 </p:column>
+
                                 <p:column headerText="Nombre">
                                     <h:outputText value="#{hu.nombre}" title="#{hu.nombre}"/>
                                 </p:column>
-                                <p:column headerText="Sprint">
+
+                                <p:column headerText="Sprint"
+                                          sortBy="#{hu.gpSprintNombre}"
+                                          filterBy="#{hu.gpSprintNombre}"
+                                          filterMatchMode="contains">
+                                    <f:facet name="filter">
+                                        <p:selectOneMenu onchange="PF('tablaHUEditarWidget').filter()"
+                                                         style="width:95%;" filter="true" filterMatchMode="contains">
+                                            <f:selectItem itemLabel="-- Todos --" itemValue="" noSelectionOption="true"/>
+                                            <f:selectItems value="#{actaAceptacionBean.listaSprints}"
+                                                           var="sp" itemLabel="#{sp.nombre}" itemValue="#{sp.nombre}"/>
+                                        </p:selectOneMenu>
+                                    </f:facet>
                                     <h:outputText value="#{hu.gpSprintNombre}"/>
                                 </p:column>
+
                                 <p:column headerText="Prioridad" style="width:80px;text-align:center">
                                     <h:outputText value="#{hu.getPrioridadStr(hu.prioridad)}"/>
                                 </p:column>
-                                <p:column headerText="Estado" style="width:100px;text-align:center">
+
+                                <p:column headerText="Estado"
+                                          sortBy="#{hu.maeEstadoStr}"
+                                          filterBy="#{hu.maeEstadoStr}"
+                                          filterMatchMode="contains"
+                                          style="width:100px;text-align:center">
+                                    <f:facet name="filter">
+                                        <p:inputText style="width:90%;"
+                                                     onkeyup="PF('tablaHUEditarWidget').filter()"
+                                                     placeholder=""/>
+                                    </f:facet>
                                     <h:outputText value="#{hu.maeEstadoStr}"/>
                                 </p:column>
+
                                 <p:column style="width:50px;text-align:center">
                                     <p:commandButton icon="pi pi-times" title="Quitar"
                                                      class="boton-normal btn1" immediate="true"
@@ -716,52 +808,7 @@
                         
                     </style>
 
-                    <!-- Filtros superiores: Sprint y Módulo como selects con ajax -->
-                    <p:panelGrid style="width:100%;margin-bottom:8px;">
-                        <p:row>
-                            <p:column class="ui-widget-header" style="width:80px">
-                                <p:outputLabel value="Sprint"/>
-                            </p:column>
-                            <p:column style="width:35%">
-                                <p:selectOneMenu id="filtroSprintHU"
-                                                 value="#{actaAceptacionBean.filtroSprintId}"
-                                                 style="width:99%"
-                                                 filter="true"
-                                                 filterMatchMode="contains">
-                                    <p:ajax event="change"
-                                            listener="#{actaAceptacionBean.filtrarSolicitudesGestion()}"
-                                            update="frmDialogoSolicitudes:tablaSolicitudesHU"
-                                            process="frmDialogoSolicitudes:filtroSprintHU
-                                            frmDialogoSolicitudes:filtroModuloHU"/>
-                                    <f:selectItem itemLabel="-- Todos --" itemValue="#{null}"/>
-                                    <f:selectItems value="#{actaAceptacionBean.listaSprints}"
-                                                   var="sp" itemLabel="#{sp.nombre}" itemValue="#{sp.id}"/>
-                                </p:selectOneMenu>
-                            </p:column>
-                            <p:column class="ui-widget-header" style="width:80px">
-                                <p:outputLabel value="Módulo"/>
-                            </p:column>
-                            <p:column style="width:35%">
-                                <p:selectOneMenu id="filtroModuloHU"
-                                                 value="#{actaAceptacionBean.filtroSistemaId}"
-                                                 style="width:99%"
-                                                 filter="true"
-                                                 filterMatchMode="contains">
-                                    <p:ajax event="change"
-                                            listener="#{actaAceptacionBean.filtrarSolicitudesGestion()}"
-                                            update="frmDialogoSolicitudes:tablaSolicitudesHU"
-                                            process="frmDialogoSolicitudes:filtroSprintHU
-                                            frmDialogoSolicitudes:filtroModuloHU"/>
-                                    <f:selectItem itemLabel="-- Todos --" itemValue="#{null}"/>
-                                    <f:selectItems value="#{actaAceptacionBean.listaSistemas}"
-                                                   var="sis"
-                                                   itemLabel="#{sis.nombre}"
-                                                   itemValue="#{sis.id}"/>
-                                </p:selectOneMenu>
-                            </p:column>
-                            <p:column style="width:10%"/>
-                        </p:row>
-                    </p:panelGrid>
+                
 
                     <!-- Tabla con checkbox y filtros tipo input like -->
                     <p:dataTable id="tablaSolicitudesHU"
@@ -794,7 +841,7 @@
                             <f:facet name="filter">
                                 <p:inputText style="width:90%;"
                                              onkeyup="PF('tablaWidgetHU').filter()"
-                                             placeholder="ID..."/>
+                                             placeholder=""/>
                             </f:facet>
                             <h:outputText value="#{sol.id}"/>
                         </p:column>
@@ -807,7 +854,7 @@
                             <f:facet name="filter">
                                 <p:inputText style="width:95%;"
                                              onkeyup="PF('tablaWidgetHU').filter()"
-                                             placeholder="Buscar nombre..."/>
+                                             placeholder=""/>
                             </f:facet>
                             <h:outputText value="#{sol.nombre}" title="#{sol.nombre}"/>
                         </p:column>
@@ -818,9 +865,12 @@
                                   filterBy="#{sol.gpSprintNombre}"
                                   filterMatchMode="contains">
                             <f:facet name="filter">
-                                <p:inputText style="width:95%;"
-                                             onkeyup="PF('tablaWidgetHU').filter()"
-                                             placeholder="Buscar sprint..."/>
+                                <p:selectOneMenu onchange="PF('tablaWidgetHU').filter()"
+                                                 style="width:95%;" filter="true" filterMatchMode="contains">
+                                    <f:selectItem itemLabel="--" itemValue="" noSelectionOption="true"/>
+                                    <f:selectItems value="#{actaAceptacionBean.listaSprints}"
+                                                   var="sp" itemLabel="#{sp.nombre}" itemValue="#{sp.nombre}"/>
+                                </p:selectOneMenu>
                             </f:facet>
                             <h:outputText value="#{sol.gpSprintNombre}"/>
                         </p:column>
@@ -831,9 +881,12 @@
                                   filterBy="#{sol.sistemas.nombre}"
                                   filterMatchMode="contains">
                             <f:facet name="filter">
-                                <p:inputText style="width:95%;"
-                                             onkeyup="PF('tablaWidgetHU').filter()"
-                                             placeholder="Buscar módulo..."/>
+                                <p:selectOneMenu onchange="PF('tablaWidgetHU').filter()"
+                                                 style="width:95%;" filter="true" filterMatchMode="contains">
+                                    <f:selectItem itemLabel="--" itemValue="" noSelectionOption="true"/>
+                                    <f:selectItems value="#{actaAceptacionBean.listaSistemas}"
+                                                   var="sis" itemLabel="#{sis.nombre}" itemValue="#{sis.nombre}"/>
+                                </p:selectOneMenu>
                             </f:facet>
                             <h:outputText value="#{sol.sistemas.nombre}"/>
                         </p:column>
@@ -859,8 +912,8 @@
                                                          class="boton btn-azul"
                                                          actionListener="#{actaAceptacionBean.confirmarSeleccionHU()}"
                                                          process="frmDialogoSolicitudes:tablaSolicitudesHU"
-                                                         update="frmCrear:tablaHUSeleccionadas
-                                                         frmEditar:tablaHUSeleccionadas"/>
+                                                         update="frmCrear:tablaHUSeleccionadas frmEditar:tablaHUSeleccionadas"
+                                                         oncomplete="PF('dialogoSolicitudesHU').hide();"/>
                                         <p:commandButton value="Cancelar"
                                                          type="button"
                                                          class="boton btn-rojo"

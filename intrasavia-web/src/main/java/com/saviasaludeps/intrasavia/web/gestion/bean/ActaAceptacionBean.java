@@ -253,6 +253,7 @@ public class ActaAceptacionBean extends Url implements Serializable {
     public void abrirDialogoHUCrear() {
         origenDialogo  = "crear";
         filtroSprintId = null;
+        filtroSistemaId = null; 
         getActaServicio().cargarSolicitudesGestion(this);
         PrimeFaces.current().ajax().update("frmDialogoSolicitudes");
         PrimeFaces.current().executeScript("PF('dialogoSolicitudesHU').show()");
@@ -262,6 +263,7 @@ public class ActaAceptacionBean extends Url implements Serializable {
     public void abrirDialogoHUEditar() {
         origenDialogo  = "editar";
         filtroSprintId = null;
+        filtroSistemaId = null; 
         getActaServicio().cargarSolicitudesGestion(this);
         PrimeFaces.current().ajax().update("frmDialogoSolicitudes");
         PrimeFaces.current().executeScript("PF('dialogoSolicitudesHU').show()");
